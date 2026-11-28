@@ -411,3 +411,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   dál načtou: převodní tabulka starý → nový název při čtení (jako `legacy-cs-keys.json` u textů), zapisuje se jen nová podoba.
   Test, že každý starý název má převod a starý soubor/odkaz dá stejný profil.
 - Před tím: seznam všech českých id v datech a adresách; Worker logu a D1 nasazuje Bára.
+
+## Na příště: nepřátelská recenze přestavby (Bára 28. 11. 2026, první krok 29. 11.)
+- Fable zkritizuje všechno nové z přestavby 27.–28. 11. (commity `b62f8174..95de6008`): kroky 5–20 plánu úklidu
+  (`docs/code-health-plan.md`), hlavně jádro řezu a přehrávku v Node (`app/cut-core.js`, `evaluation/replay/node*.mjs`,
+  `cr-math.mjs`, nahraná plátna), registry (ortofota, hledání, vypínače), dělení `derive/`, `draw/`, `ortho/`, `app/`,
+  stavbu webu (`tools/build_site.mjs`, `build_boundaries.mjs`, `pages.yml`), verze modulů a `towns/shared.js`.
+- Až po ní další práce z backlogu (sdílený prostor, Dánsko, šrafy, zrychlení testů, angličtina v datech).
