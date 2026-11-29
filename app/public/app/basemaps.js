@@ -6,6 +6,7 @@ import { createDataLayers } from "../maplayers.js";
 import { t as tr, mark } from "../i18n.js";
 import { TOWN_BOUNDS, STATES } from "./boundaries.js";
 import { map } from "./map.js";
+import { reportStale } from "../stale.js";
 
 // Base maps. IPR services are drawn through ArcGIS export requests in Web Mercator, one per tile.
 // Each request renders a 512 px image covering four normal tiles (tileSize 512, zoomOffset -1):
@@ -102,7 +103,7 @@ onAmerica(async (towns) => {
   }
   creditCities();
 });
-const lateMap = () => { const c = map.getCenter(); if (isLate(c.lat, c.lng)) ensurePlace(c.lat, c.lng).catch((err) => console.warn("America", err)); };
+const lateMap = () => { const c = map.getCenter(); if (isLate(c.lat, c.lng)) ensurePlace(c.lat, c.lng).catch((err) => { if (!reportStale(err)) console.warn("America", err); }); };
 map.on("moveend", lateMap);
 const baseMaps = { [tr("app.map")]: L.layerGroup(kinds.map), [tr("app.orthophoto")]: L.layerGroup(kinds.ortho), [tr("app.surfaceMap")]: L.layerGroup(kinds.tech), "OpenStreetMap": osmLayer() };
 const BASE_KEY = "streetdesign-basemap-cr";

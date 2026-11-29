@@ -46,11 +46,22 @@ Plochy jsou povinné jen tam, kde je mapa povrchů (`SURFACE_MAPS` modulů, bod 
 ## Verze modulů
 
 Při stavbě webu (`tools/build_site.mjs`, naposled, až je `config.js` a CSP hotové) běží `versionSite` z `tools/version_modules.mjs` (jde spustit i samostatně: `node tools/version_modules.mjs <složka>`):
-do `index.html` vloží import mapu, která každému modulu `*.js` a `*.mjs` (mimo `errors.js` a Leaflet) dá `?v=<10 znaků SHA-256 obsahu>`,
-a vstupní `<script type="module" src>` dostane verzi sám (`src` import mapou neprochází). Statické `import` i `import()` tedy jdou
-na adresy s verzí, návštěvník se starou stránkou dostane celou starou sadu (nebo 404 a hlášku z `errors.js`), nikdy směs. Zdroje se
-nemění, lokální server také ne. Import mapa je inline skript, jeho hash je v `script-src` CSP (ne `unsafe-inline`). Hlídá
-`tests/module-versions.test.js` (sestaví web do dočasné složky). Co verzi nemá: soubory čtené `fetch` (JSON, ilustrace, dlaždice) a `ort/*.wasm`.
+každý modul `*.js` a `*.mjs` (mimo `errors.js` a Leaflet) přejmenuje na `<jméno>.<10 znaků SHA-256 obsahu>.js` a do `index.html` vloží
+import mapu `./x.js` → `./x.<hash>.js`; vstupní `<script type="module" src>` dostane hashované jméno sám (`src` import mapou neprochází).
+Statické `import` i `import()` tedy jdou přes mapu. Dotaz `?v=` by nestačil: GitHub Pages ho ignoruje a otevřené staré stránce by
+dynamickým importem (`late.js` → `america.js`, `sources.js`/`ortho.js` → `dmvs.js`, `ai-kerbs.js` → `ort`) dal nový soubor (recenze
+29. 11. 2026). Takhle stará stránka po novém nasazení dostane buď přesně soubor, který znala (stejný obsah = stejné jméno), nebo 404,
+nikdy směs. Zdroje se nemění, lokální server také ne. Import mapa je inline skript, její hash je v `script-src` CSP (ne `unsafe-inline`).
+
+Id sestavení (hash import mapy) je ve stránce (`<meta name="profily-build">`) a ve `version.json` vedle ní. Když se modul nenačte
+(událost `error` skriptu modulu, nezachycené odmítnutí `import()` nebo chyba, kterou moduly zachytí a předají přes `stale.js`
+`reportStale`/`staleImport` funkci `profilyModuleFailed` z `errors.js`), `errors.js` se zeptá na `version.json` mimo mezipaměť:
+jiné id = „Aplikace se aktualizovala, načtěte stránku znovu“, stejné id, žádná odpověď nebo stránka bez id (lokální server) =
+„Část aplikace se nepodařilo načíst“ (výpadek sítě není aktualizace). Hlídá `tests/module-versions.test.js` (sestaví web do dočasné
+složky), `tests/build-site.test.js` a `tests/errors.test.js`. Co verzi nemá: soubory čtené `fetch` (JSON, ilustrace, dlaždice) a `ort/*.wasm`.
+
+Výstupní složku `build_site.mjs` smaže jen tehdy, když je prázdná nebo obsahuje značku předchozí stavby `.profily-build`; jinak skončí
+chybou (překlep v cestě nesmaže cizí složku).
 
 ## Kde to běží a co obnovuje push (dříve CLAUDE.md)
 

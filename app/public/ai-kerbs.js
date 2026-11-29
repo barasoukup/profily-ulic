@@ -13,6 +13,7 @@
 // evaluation/ai-segmentation/compare.py measured it.
 import { orthoPatch } from "./lanes-ortho.js";
 import { flag } from "./flags.js";
+import { staleImport } from "./stale.js";
 
 const HALF = 41.6, PX = 416, R = 6378137;
 const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
@@ -70,7 +71,7 @@ async function download(url, part) {
 }
 async function model() {
   session ??= (async () => {
-    const ort = await import("./ort/ort.wasm.min.mjs");
+    const ort = await import("./ort/ort.wasm.min.mjs").catch(staleImport);
     ort.env.wasm.wasmPaths = new URL("./ort/", import.meta.url).href;
     ort.env.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
     // ?aimodel=kerbs-int8: another file in ai/ (comparing a smaller model on the same cuts).

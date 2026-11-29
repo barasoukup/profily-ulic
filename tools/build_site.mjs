@@ -13,7 +13,8 @@
 //   MAPY_KEY   the Mapy.com key for the street panorama
 //   LOG_URL    the Worker keeping the log of cuts (its origin also goes into the CSP, connect-src)
 //   DK_TOKEN   the Dataforsyningen token (Denmark's orthophoto and address search; public in the page by design)
-// The output folder is made new (an existing one is emptied first).
+// The output folder is made new: an existing one is deleted only when it is empty or holds the mark of an earlier build
+// (.profily-build), anything else stops the build (review 29. 11. 2026: a mistyped folder must not be wiped).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,6 +24,15 @@ import { writeRootSite } from "./build_root_site.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const warn = (msg) => console.log(`::warning::${msg}`);
+const MARK = ".profily-build";
+
+// Deletes the output of an earlier build; refuses a folder that is neither empty nor one.
+function clearOutput(out) {
+  if (!fs.existsSync(out)) return;
+  const items = fs.readdirSync(out);
+  if (items.length && !items.includes(MARK)) throw new Error(`${out}: not empty and not an earlier build (no ${MARK}), not deleting it`);
+  fs.rmSync(out, { recursive: true, force: true });
+}
 
 // A JSON string put in place of NAME = "" in config.js (any characters are safe; replace with a function: no $& in the value).
 function setConfig(file, name, value) {
@@ -32,15 +42,18 @@ function setConfig(file, name, value) {
   return fs.readFileSync(file, "utf8").includes(empty);
 }
 
-export function buildSite(out, from = ".", env = process.env) {
+// appDir: the app's sources (the tests give a copy with a local config.local.js).
+export function buildSite(out, from = ".", env = process.env, appDir = path.join(ROOT, "app/public")) {
   const own = (p) => path.join(from, p);
   const has = (p) => fs.existsSync(own(p));
   if (!has("site-zps.json")) throw new Error(`${own("site-zps.json")}: the paid-parking zones are missing (node tools/build_zps.mjs)`);
-  fs.rmSync(out, { recursive: true, force: true });
+  clearOutput(out);
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, MARK), "tools/build_site.mjs: this folder is a built site and may be deleted by the next build\n");
   const app = path.join(out, "profily"), data = path.join(app, "data");
   fs.mkdirSync(data, { recursive: true });
-  // The local file with the keys (git-ignored) never goes on the web.
-  fs.cpSync(path.join(ROOT, "app/public"), app, { recursive: true, filter: (f) => path.basename(f) !== "config.local.js" });
+  // The local file with the keys and the agents' working files (ignored by git, .gitignore) never go on the web.
+  fs.cpSync(appDir, app, { recursive: true, filter: (f) => !/^(config\.local\.js|zz-.*|evaluation-.*)$/.test(path.basename(f)) });
 
   const config = path.join(app, "config.js");
   const html = path.join(app, "index.html");
@@ -81,8 +94,8 @@ soubor na stát (index.json, formát v app/public/osmpack.js); tytéž soubory j
 © přispěvatelé OpenStreetMap, licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/).
 Vytvořeno skripty tools/build_osm_data.sh a tools/pack_osm_tiles.mjs v repozitáři této aplikace.
 `);
-  // Versions of the modules (tools/version_modules.mjs): an import map in index.html gives every module ?v=<hash of its
-  // content>, so a visitor never gets a mix of old and new modules after a deploy. Last, after config.js and the CSP
+  // Versions of the modules (tools/version_modules.mjs): every module renamed to <name>.<hash of its content>.js and an
+  // import map in index.html, so a visitor never gets a mix of old and new modules after a deploy (an old page gets a 404). Last, after config.js and the CSP
   // are final (the hash of the map goes into the CSP).
   const { count, hash } = versionSite(app);
   console.log(`verze modulů: ${count} souborů, import mapa ${hash}`);

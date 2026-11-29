@@ -6,6 +6,8 @@
 // The image is a PNG, decoded by dmvs.js (one code path for the browser and the evaluation in Node), loaded
 // only for a cut with tracks.
 
+import { staleImport } from "./stale.js";
+
 export const ORTHO_WMS = "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer";
 const RES = 0.25; // m per pixel
 const PAD = 5; // m beyond the outermost tracks along the cut (a bed reaches 2–5 m past its track)
@@ -53,7 +55,7 @@ export async function bedOrtho({ osm, frame, center = [0, 0], dir, half = 40, ti
   try {
     const r = await fetchImpl(url, { signal: AbortSignal.timeout(timeout) });
     if (!r.ok) return null;
-    const { decodePng } = await import("./dmvs.js");
+    const { decodePng } = await import("./dmvs.js").catch(staleImport);
     const img = await decodePng(await r.arrayBuffer());
     const pixel = (x, y) => {
       const [mx, my] = merc(...frame.toLonLat(x, y));

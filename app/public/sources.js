@@ -10,6 +10,7 @@ import { TOWNS } from "./towns/index.js";
 import { t, mark, text as textOf, place, ucfirst } from "./i18n.js";
 import { part } from "./data.js";
 import { inside } from "./places.js";
+import { staleImport } from "./stale.js";
 export { events } from "./gis.js";
 
 import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKOVANI, PARKING_LAYERS, parkingFields, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./queries.js";
@@ -30,7 +31,7 @@ export const osm = (lat, lon, r) => (town() ? town().osm(lat, lon, r) : isBrno()
 export const national = async (json, bbox, err, read) => {
   if (!err && json?.features?.length) return json;
   if (TOWNS[city.id]?.national) { if (err) throw err; return json; }
-  const surfaces = read || (await import("./dmvs.js")).surfaces;
+  const surfaces = read || (await import("./dmvs.js").catch(staleImport)).surfaces;
   let r;
   try { r = await surfaces(bbox, MTVU_LABELS, { wfs: true }); } catch {
     if (err) throw err;

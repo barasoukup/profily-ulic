@@ -3,6 +3,7 @@
 import { loadSprites } from "../profile.js";
 import { parseCutHash } from "../share.js";
 import { log } from "../log.js";
+import { reportStale } from "../stale.js";
 import { t as tr } from "../i18n.js";
 import { dataLayers } from "./basemaps.js";
 import { computeCut } from "./cut-core.js";
@@ -27,6 +28,8 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
     }
     showCut(out, keepWay);
   } catch (err) {
+    // A module that did not load (a new deploy or the network): errors.js says which (stale.js).
+    if (reportStale(err)) return;
     console.error(err);
     status(tr("app.dataCouldNotLoaded", { error: err.message }), "error");
   }
