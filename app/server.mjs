@@ -216,7 +216,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/parking") {
       const bbox = bboxParam(url);
       // The answer is the same either way, only the order of requests differs: one cache entry.
-      const body = await cached("parkovani2", bbox, () => parkovani(bbox, url.searchParams.get("zone") === "1"));
+      const body = await cached("parkovani3", bbox, () => parkovani(bbox, url.searchParams.get("zone") === "1"));
       res.writeHead(200, { "Content-Type": TYPES[".json"] });
       return res.end(body);
     }
