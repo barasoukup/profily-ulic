@@ -114,7 +114,8 @@
    "credits": [
     "Data: technická mapa © Královéhradecký kraj, IS DMVS ČÚZK, RÚIAN © ČÚZK, 2026 (CC BY 4.0, upraveno) · ortofoto © ČÚZK, 2025 (CC BY 4.0) · obruby vozovky: model AI učený na mapách povrchů © IPR Praha, Stadt Wien – data.wien.gv.at (CC BY 4.0), Geoportal Berlin (dl-de/zero-2-0), Freie und Hansestadt Hamburg (dl-de/by-2-0) · © přispěvatelé OpenStreetMap (ODbL)",
     "Ilustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0"
-   ]
+   ],
+   "errors": []
   }
  },
  {
@@ -290,7 +291,8 @@
    "credits": [
     "Data: © Statutární město Jihlava (pasport komunikací, parkování CC BY-SA, mobiliář), RÚIAN a katastr © ČÚZK, 2026 (CC BY 4.0, upraveno) · © přispěvatelé OpenStreetMap (ODbL)",
     "Ilustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0"
-   ]
+   ],
+   "errors": []
   }
  }
 ]

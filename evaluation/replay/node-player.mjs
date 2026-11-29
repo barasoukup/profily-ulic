@@ -105,6 +105,9 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     }
     out.misses = [...misses];
     out.notes = [...notes];
+    // The uncaught errors of the cut on their own (review 29. 11. 2026: compare.mjs counted them from the notes, the control set
+    // and tests/cut-core.test.js compare the fields and did not see them).
+    out.errors = notes.filter((n) => /^(uncaught|unhandled):/.test(n));
     // Readbacks the recording did not have (drawn in Node, close but not equal: README "Přehrávka v Node"); not compared.
     if (canvasStats.drawn > drawn) out.canvasDrawn = canvasStats.drawn - drawn;
     return out;

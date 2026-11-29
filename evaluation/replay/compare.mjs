@@ -12,6 +12,12 @@ const args = process.argv.slice(2), opt = (k) => args.find((a) => a.startsWith(`
 const [A, B] = args.filter((a) => !a.startsWith("--"));
 // A run in Node (node.mjs) writes only some of the fields (its _done.json lists them): only those are compared.
 const doneOf = (run) => { try { return JSON.parse(fs.readFileSync(path.join(OUT, run, "_done.json"), "utf8")); } catch { return {}; } };
+// Both runs over the same sample, both finished (review 29. 11. 2026: two samples compared cut by id, a crashed run as done).
+for (const run of [A, B]) if (doneOf(run).ok === false) { console.error(`${run}: the run did not finish (${doneOf(run).progress})`); process.exit(2); }
+if (doneOf(A).sample && doneOf(B).sample && doneOf(A).sample !== doneOf(B).sample) {
+  console.error(`${A} is of the sample ${doneOf(A).sample}, ${B} of ${doneOf(B).sample}: not the same cuts`);
+  process.exit(2);
+}
 const nodeFields = doneOf(A).fields || doneOf(B).fields;
 const only = opt("field")?.split(",") || nodeFields, ignore = (opt("ignore") || "").split(",").filter(Boolean), SHOW = Number(opt("show") ?? 8);
 const ids = (run) => fs.readdirSync(path.join(OUT, run)).filter((f) => /^\d+\.json$/.test(f)).map((f) => +f.slice(0, -5)).sort((a, b) => a - b);

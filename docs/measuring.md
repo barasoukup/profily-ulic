@@ -48,6 +48,14 @@ jádrem řezu (`app/public/app/cut-core.js`) nad nahrávkou bez prohlížeče, `
 (profil, řez, kredity, město, stavový řádek). Prohlížeč jen na kresbu (SVG, ilustrace, karty Návrhu) a na závěrečnou
 kontrolu; co Node neporovnává, je v `evaluation/replay/README.md` (Přehrávka v Node).
 
+**Po každé změně, která sahá na kresbu, kredity nebo vrstvy mapy, je povinná jedna přehrávka v prohlížeči** (recenze
+29. 11. 2026): Node kresbu, export ani vrstvy mapy neporovnává, jeho 0 rozdílů nic neříká o tom, co návštěvník uvidí.
+V souhrnu Node běhu (`node.mjs` vypíše `canvas: N recorded, M drawn in Node`, totéž `_done.json`) sledovat počet
+**drawn in Node**: tolik pláten se kreslilo v Node místo nahraných, protože je nahrávka nemá (nová kresba, změněné pořadí
+čtení obrázku). Jejich výsledek je blízký, ne stejný; čím víc jich je, tím méně běh v Node dokazuje. Běh v Node se vždy dělá
+do nové složky (bez `--keep` se smaže), `_done.json` s `ok: false` znamená, že běh nedoběhl, a `compare.mjs` takový běh ani
+běhy dvou různých vzorků neporovná; nezachycené chyby řezu jsou v poli `errors`, které porovnává i kontrolní sada.
+
 **Knihovna `evaluation/lib/`** (krok 19, 28. 11. 2026) drží, co měření opakují; nástroj z ní si vezme, co potřebuje:
 `sample.js` (vzorek podle délky sítě `lengthWeighted`, vzorek ze seznamu `randomSubset`, rozložení po skupinách `spread`,
 nahrané vzorky přehrávky `loadSample`), `collect.js` (profily řezů v Node nad nahrávkou: `collect({ cuts, switches })`, celý

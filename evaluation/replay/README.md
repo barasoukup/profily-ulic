@@ -45,7 +45,11 @@ node evaluation/replay/compare.mjs <běh v prohlížeči> cc-a                  
 ```
 
 - `--jobs=N` rozdělí vzorek mezi N procesů (každý nejdřív udělá řez před svým úsekem, kvůli `AGAIN_M`; výsledek je stejný
-  jako v jednom procesu), `--from/--to`, `--lang`, `--switches` (adresa jako v prohlížeči, čte ji `flags.js`).
+  jako v jednom procesu), `--from/--to` (i bez `--jobs` nejdřív řez před `--from`), `--lang`, `--switches` (adresa jako
+  v prohlížeči, čte ji `flags.js`). Složka běhu se při startu smaže; `--keep` pokračuje řezy, které ještě nejsou, jen se
+  stejným vzorkem, jazykem, vypínači a plátny (`_done.json`). `_done.json` má `ok: true` jen po úspěšném doběhnutí všech
+  procesů (spadlý potomek: `ok: false`, běh skončí chybou); `compare.mjs` nedoběhlý běh ani dva různé vzorky neporovná
+  (recenze 29. 11. 2026). Nezachycené chyby řezu jsou v poli `errors`.
 - **Co Node porovnává** (`_done.json` `fields`, `compare.mjs` bere jen ta pole): `status`, `statusClass`, `title`, `city`,
   `cut`, `stav`, `credits`, `misses`, `errors`, `failed`. **Co ne**: `svg`, `svgOtherArt`, `svgNavrh` (kresba a export),
   `shares`, `widthCheck`, `legend`, `cutInfo`, `ruleCheck`, `palette`, `editors`, `compare`, `restored`, `sub`,
