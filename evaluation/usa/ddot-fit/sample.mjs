@@ -11,7 +11,7 @@ const json = async (f) => JSON.parse(await fs.readFile(new URL(f, import.meta.ur
 const C = await import("../../../app/public/city.js");
 C.loadBounds(await json("../../../app/public/towns.json")); await import("../../../app/public/america.js");
 C.loadStates({ ...await json("../../../app/public/states.json"), ...await json("../../../app/public/states-america.json") }); C.loadTowns(await json("../../../app/public/towns-us.json"));
-const U = await import("../../../app/public/towns/usa.js"), { inRings } = await import("../../../app/public/towns/planimetrics.js");
+const U = await import("../../../app/public/towns/usa.js"), { inside: inRings } = await import("../../../app/public/places.js");
 const B = U.DC_SUBBLOCK, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ask = async (p) => { await sleep(2000); const r = await native(`${B}/query?${new URLSearchParams({ f: "json", ...p })}`, { headers: { "User-Agent": "profily-ulic evaluation" } }); return r.json(); };
 const ids = (await ask({ where: "TOTALPARKINGLANES>=2 AND ROADTYPE='1'", returnIdsOnly: "true" })).objectIds;

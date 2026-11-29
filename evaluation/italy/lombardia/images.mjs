@@ -10,6 +10,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { decodePng } from "../../../app/public/dmvs.js";
 import { encodePng } from "../../orthophoto/run.mjs";
+import { orthoPng, glueTiles } from "../../lib/ortho-images.js";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 // Lombardy (evaluation/italy/lombardia): no orthophoto with an open licence; Esri World Imagery only to look at, the
@@ -39,28 +40,6 @@ function bounds(segments, span) {
   return out;
 }
 
-const AT_TILES = "https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857";
-// tms: Estonia's tiles (level 18, y from the bottom, .jpg); url: another service's tiles of level 20 (url(z, x, y)).
-async function atImage([x0, y0, x1, y1], w, h, tms = false, url = null) {
-  const z = tms ? 18 : url ? 19 : 20, size = (2 * Math.PI * R) / 2 ** z;
-  const tx0 = Math.floor((x0 + Math.PI * R) / size), tx1 = Math.floor((x1 + Math.PI * R) / size);
-  const ty0 = Math.floor((Math.PI * R - y1) / size), ty1 = Math.floor((Math.PI * R - y0) / size);
-  const dir = await fs.mkdtemp(path.join((await import("node:os")).tmpdir(), "at-"));
-  const files = [];
-  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
-    const f = path.join(dir, `${ty}-${tx}.jpg`);
-    const r = await fetch(url ? url(z, tx, ty) : tms ? `https://tiles.maaamet.ee/tm/tms/1.0.0/foto@GMC/${z}/${tx}/${2 ** z - 1 - ty}.jpg` : `${AT_TILES}/${z}/${ty}/${tx}.jpeg`, { headers: { "User-Agent": "profily-ulic" } });
-    await fs.writeFile(f, Buffer.from(await r.arrayBuffer()));
-    files.push(f);
-  }
-  const cols = tx1 - tx0 + 1, png = path.join(dir, "out.png");
-  // The glued tiles, cut to the box (pixels of 256 a tile), resized to the box's size.
-  const cx = Math.round(((x0 + Math.PI * R) / size - tx0) * 256), cy = Math.round(((Math.PI * R - y1) / size - ty0) * 256);
-  const cw = Math.round(((x1 - x0) / size) * 256), ch = Math.round(((y1 - y0) / size) * 256);
-  await run("magick", ["montage", ...files, "-tile", `${cols}x`, "-geometry", "256x256+0+0", path.join(dir, "all.png")]);
-  await run("magick", [path.join(dir, "all.png"), "-crop", `${cw}x${ch}+${cx}+${cy}`, "+repage", "-resize", `${w}x${h}!`, "PNG24:" + png]);
-  return fs.readFile(png);
-}
 
 async function image(c, tMax) {
   const file = path.join(ROOT, "data", `${c.id}.png`);
@@ -74,134 +53,15 @@ async function image(c, tMax) {
   const k = Math.cos((c.lat * Math.PI) / 180), w = Math.round(((x1 - x0) * k) / RES), h = Math.round(((y1 - y0) * k) / RES);
   let buf;
   try { buf = await fs.readFile(file); } catch {
-    if (process.env.ORTHO === "de") {
-      // Germany (evaluation/germany/ab): the orthophoto of the town's Land (lanes-ortho.js DE_ORTHO) as a PNG.
-      const { DE_ORTHO, deWmsUrl } = await import("../../../app/public/lanes-ortho.js");
-      const land = { berlin: "BE", hamburg: "HH", aachen: "NW" }[c.town];
-      buf = Buffer.from(await (await fetch(deWmsUrl(DE_ORTHO[land], [x0, y0, x1, y1], w, h, "image/png"), { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer());
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file, buf);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "ch") {
-      // Switzerland and Liechtenstein (evaluation/switzerland/ab): SWISSIMAGE through swisstopo's WMS as a PNG.
-      const q = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "ch.swisstopo.swissimage", STYLES: "", CRS: "EPSG:3857",
-        BBOX: [x0, y0, x1, y1].join(","), WIDTH: w, HEIGHT: h, FORMAT: "image/png" });
-      buf = Buffer.from(await (await fetch(`https://wms.geo.admin.ch/?${q}`, { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer());
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file, buf);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "pl") {
-      // Poland (evaluation/poland/ab): GUGiK's orthophoto WMS (a JPEG, made a PNG).
-      const { PL_ORTHO } = await import("../../../app/public/lanes-ortho.js");
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file + ".img", Buffer.from(await (await fetch(PL_ORTHO([x0, y0, x1, y1], w, h), { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer()));
-      await run("magick", [file + ".img", "PNG24:" + file]);
-      await fs.rm(file + ".img");
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "fr") {
-      // France (evaluation/france/ab): IGN's orthophoto WMS (a JPEG, made a PNG).
-      const { FR_ORTHO } = await import("../../../app/public/lanes-ortho.js");
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file + ".img", Buffer.from(await (await fetch(FR_ORTHO([x0, y0, x1, y1], w, h), { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer()));
-      await run("magick", [file + ".img", "PNG24:" + file]);
-      await fs.rm(file + ".img");
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "si") {
-      // Slovenia (evaluation/slovenia): GURS's DOF025 WMS (a JPEG, made a PNG); the server hangs now and then: up to three tries.
-      const { SI_ORTHO } = await import("../../../app/public/lanes-ortho.js");
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      let r;
-      for (let i = 0; i < 3 && !r?.ok; i++) r = await fetch(SI_ORTHO([x0, y0, x1, y1], w, h), { headers: { "User-Agent": "profily-ulic" }, signal: AbortSignal.timeout(35000) }).catch(() => null);
-      if (!r?.ok) throw new Error("ortofoto GURS neodpovědělo");
-      await fs.writeFile(file + ".img", Buffer.from(await r.arrayBuffer()));
-      await run("magick", [file + ".img", "PNG24:" + file]);
-      await fs.rm(file + ".img");
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "fi") {
-      // Finland (evaluation/finland/ab): the town's orthophoto (lanes-ortho.js FI_ORTHO; Helsinki 2026, 5 cm) as a JPEG, made a PNG.
-      const { FI_ORTHO, fiOrthoAt } = await import("../../../app/public/lanes-ortho.js");
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file + ".img", Buffer.from(await (await fetch(FI_ORTHO[fiOrthoAt(c.lon, c.lat)[0]].url([x0, y0, x1, y1], w, h), { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer()));
-      await run("magick", [file + ".img", "PNG24:" + file]);
-      await fs.rm(file + ".img");
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "es") {
-      // Spain (evaluation/spain/ab): IGN's PNOA WMS (a JPEG, made a PNG).
-      const { ES_ORTHO } = await import("../../../app/public/lanes-ortho.js");
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file + ".img", Buffer.from(await (await fetch(ES_ORTHO([x0, y0, x1, y1], w, h), { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer()));
-      await run("magick", [file + ".img", "PNG24:" + file]);
-      await fs.rm(file + ".img");
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "pt") {
-      // Portugal (evaluation/portugal/ab): the newest DGT flight with a photo here (a white JPEG is tiny).
-      const { PT_ORTHO } = await import("../../../app/public/lanes-ortho.js");
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      let img;
-      for (const key of ["pt-25", "pt-21", "pt-18", "pt-sat"]) {
-        img = Buffer.from(await (await fetch(PT_ORTHO[key]([x0, y0, x1, y1], w, h), { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer());
-        if (img.length >= w * h * 0.02) break;
-        await new Promise((r) => setTimeout(r, 300));
-      }
-      await fs.writeFile(file + ".img", img);
-      await run("magick", [file + ".img", "PNG24:" + file]);
-      await fs.rm(file + ".img");
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "be") {
-      // Belgium (evaluation/belgium/ab): Flanders' orthophoto, else Wallonia's (a blank Flemish image is small).
-      const { BE_ORTHO } = await import("../../../app/public/lanes-ortho.js");
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      for (const r of ["vl", "wal"]) {
-        const b = Buffer.from(await (await fetch(BE_ORTHO[r].url([x0, y0, x1, y1], w, h, "image/png"), { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer());
-        await fs.writeFile(file + ".img", b);
-        await run("magick", [file + ".img", "-background", "white", "-flatten", "PNG24:" + file]);
-        await fs.rm(file + ".img");
-        if (b.length > 20000 || r === "wal") break;
-      }
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "nl") {
-      // The Netherlands (evaluation/netherlands/ab): PDOK's Luchtfoto (Actueel_orthoHR) through its WMS as a PNG.
-      const q = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "Actueel_orthoHR", STYLES: "", CRS: "EPSG:3857",
-        BBOX: [x0, y0, x1, y1].join(","), WIDTH: w, HEIGHT: h, FORMAT: "image/png" });
-      // PDOK answers a JPEG whatever the format asked: made a PNG with ImageMagick.
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file + ".jpg", Buffer.from(await (await fetch(`https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?${q}`, { headers: { "User-Agent": "profily-ulic" } })).arrayBuffer()));
-      await run("magick", [file + ".jpg", "PNG24:" + file]);
-      await fs.rm(file + ".jpg");
-      buf = await fs.readFile(file);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "ee") {
-      // Estonia (evaluation/estonia/ab): the Land and Spatial Development Board's TMS tiles of level 18.
-      buf = await atImage([x0, y0, x1, y1], w, h, true);
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file, buf);
-    } else if (process.env.ORTHO === "dk") {
-      // Denmark (evaluation/denmark/ab): GeoDanmark's spring orthophoto (lanes-ortho.js DK_ORTHO, with the app's token
-      // from DK_TOKEN or config.local.js, never printed), tiles of level 20 glued and cut to the box.
-      const { DK_ORTHO } = await import("../../../app/public/lanes-ortho.js");
-      buf = await atImage([x0, y0, x1, y1], w, h, false, (z, x, y) => DK_ORTHO(z, x, y));
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file, buf);
-      await new Promise((r) => setTimeout(r, 300));
-    } else if (process.env.ORTHO === "at") {
-      // Austria (evaluation/austria/ab): basemap.at's tiles of level 20 glued and cut to the box with ImageMagick.
-      buf = await atImage([x0, y0, x1, y1], w, h);
-      await fs.mkdir(path.dirname(file), { recursive: true });
-      await fs.writeFile(file, buf);
-    } else {
-    // World Imagery has no export: its tiles of level 20 glued as Austria's.
-    buf = await atImage([x0, y0, x1, y1], w, h, false, (z, x, y) => `${EXPORT.replace(/export$/, "tile")}/${z}/${y}/${x}`);
+    // ORTHO: the state's branch of the app's registry of orthophotos (evaluation/lib/ortho-images.js: de, ch, pl, fr, si, fi, es,
+    // pt, be, nl, ee, dk, at, sk); without it Esri's World Imagery, which has no export: its tiles of level 19 glued.
+    const branch = process.env.ORTHO;
+    buf = branch
+      ? await orthoPng(branch, c, [x0, y0, x1, y1], w, h)
+      : await glueTiles([x0, y0, x1, y1], w, h, { z: 19, url: (x, y) => `${EXPORT.replace(/export$/, "tile")}/19/${y}/${x}` });
     await fs.mkdir(path.dirname(file), { recursive: true });
     await fs.writeFile(file, buf);
     await new Promise((r) => setTimeout(r, 300)); // politely, one image at a time
-    }
   }
   const img = await decodePng(buf);
   const W = Math.round((2 * tMax) / RES), H = Math.round((2 * ALONG) / RES), out = new Uint8Array(W * H * 4);

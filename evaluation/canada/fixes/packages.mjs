@@ -5,12 +5,14 @@
 //   TOKEN=<file> node evaluation/canada/fixes/packages.mjs
 import fs from "node:fs/promises";
 import path from "node:path";
-import { orthoImage, DC_ORTHO } from "../../usa-dc/prepare.mjs";
+import { orthoImage } from "../../usa-dc/prepare.mjs";
 const HERE = path.dirname(new URL(import.meta.url).pathname), DATA = path.join(HERE, "data"), FOTO = path.join(DATA, "foto");
-import { NYS_ORTHO, MA_ORTHO } from "../../../app/public/lanes-ortho.js";
-const ORTHO = { dc: DC_ORTHO, toronto: "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho/MapServer/export", newyork: `${NYS_ORTHO}/export` };
-// (Each city's orthophoto as the app reads it: Boston MassGIS's tiles, New York the state's, Toronto the city's.)
-const orthoOf = (a) => (a.id.startsWith("ntrack") ? { service: ORTHO.newyork } : /^b(dual|track)/.test(a.id) ? { tiles: MA_ORTHO } : { service: a.lat < 41 ? ORTHO.dc : ORTHO.toronto });
+import { SOURCES } from "../../../app/public/ortho/registry.js";
+// Each city's orthophoto as the app reads it (its registry, app/public/ortho/sources/us.js, ca.js): Boston MassGIS's tiles, New York
+// the state's, Toronto the city's, Washington the District's (review 29. 11. 2026: the constants of lanes-ortho.js are gone).
+const exportOf = (id) => `${SOURCES[id].service.base}/export`;
+const orthoOf = (a) => (a.id.startsWith("ntrack") ? { service: exportOf("us-nyc") } : /^b(dual|track)/.test(a.id) ? { tiles: SOURCES["us-ma"].service.base }
+  : { service: exportOf(a.lat < 41 ? "us-dc" : "ca-tor") });
 const TOKEN = (await fs.readFile(process.env.TOKEN, "utf8")).trim();
 let seed = 261127;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
