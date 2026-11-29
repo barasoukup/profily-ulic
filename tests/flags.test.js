@@ -74,11 +74,16 @@ test("vypínače: čtení z adresy a v Node z objektu modulu", () => withLocatio
     assert.ok(offOf("PROFILY_TEST")("b") && !offOf("PROFILY_TEST")("c"));
     globalThis.location = { search: "?wien=1&off=x,y&lang=de&ai=0", href: "https://x.test/p/?wien=1&lang=de#rez=1" };
     assert.equal(flagsOf("PROFILY_TEST")("wien"), "1", "v prohlížeči jen adresa");
+    // Review 29. 11. 2026: a key only in the scope's object is never read where there is an address (a page could set it).
+    globalThis.PROFILY_TEST.dc = "0";
+    assert.equal(flagsOf("PROFILY_TEST")("dc"), null, "klíč jen v globalThis[scope] se v prohlížeči nečte");
     assert.ok(offOf("PROFILY_TEST")("y") && !offOf("PROFILY_TEST")("a"));
     assert.deepEqual(flagPairs(), [["wien", "1"], ["off", "x,y"], ["ai", "0"]]);
     assert.equal(addressWithout("lang"), "https://x.test/p/?wien=1#rez=1");
     globalThis.location = { search: "", href: "https://x.test/p/" };
     assert.equal(flagsOf(null)("wien"), null, "adresa se čte znovu, když se změní");
+    assert.equal(flagsOf("PROFILY_TEST")("dc"), null, "ani s prázdnou adresou");
+    assert.ok(!offOf("PROFILY_TEST")("a"), "ani ?off= z objektu");
   } finally {
     delete globalThis.PROFILY_TEST;
   }
