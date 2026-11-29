@@ -136,7 +136,7 @@ export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson
   // The surface maps of each module.
   const surfaces = [], holes = [];
   // The state entry a city lies in (city.js like; a Czech city has none).
-  const stateOf = (id) => (STATY[id] ? id : cityById(id).like || "cesko");
+  const stateOf = (id) => (STATY[id] ? id : cityById(id).like || "czechia");
   for (const [m, ids] of served) {
     if (!Array.isArray(m.SURFACE_MAPS)) { problems.push(`${ids[0]}: modul nemá SURFACE_MAPS`); continue; }
     const own = ids.filter((id) => states.includes(id));

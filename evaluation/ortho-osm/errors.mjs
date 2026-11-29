@@ -21,13 +21,13 @@ const BASE = "http://localhost:5293/?lang=cs&osm=balik";
 
 // Coarse kinds, the same for both: roadway (lanes, shoulders, bus and tram lanes), parking, sidewalk (and cycle
 // tracks), green, tram bed, other (paved areas, medians, walls…), unknown.
-const ROADWAY = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "krajnice", "cyklopruh", "ochranny_pruh", "obsluzna"]);
+const ROADWAY = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "shoulder", "cycle_lane", "advisory_cycle_lane", "access_road"]);
 const KINDS = ["vozovka", "stání", "chodník", "zeleň", "tram. těleso", "jiné", "neurčeno"];
-const estKind = (type) => (ROADWAY.has(type) ? "vozovka" : type === "parkovani" ? "stání" : ["chodnik", "chodnik_kola", "stezka_sdilena", "cyklostezka", "nastupiste"].includes(type) ? "chodník"
-  : ["zelen", "stromorad"].includes(type) ? "zeleň" : type === "tramvaj" ? "vozovka" : type === "nezname" ? "neurčeno" : "jiné");
+const estKind = (type) => (ROADWAY.has(type) ? "vozovka" : type === "parking" ? "stání" : ["sidewalk", "sidewalk_bikes", "shared_path", "cycle_track", "platform"].includes(type) ? "chodník"
+  : ["green", "tree_row"].includes(type) ? "zeleň" : type === "tramway" ? "vozovka" : type === "unknown" ? "neurčeno" : "jiné");
 const runKind = (c) => (c === 700 || c === 701 || (c >= 9700 && c < 9800 && !(c >= 9704 && c <= 9708)) ? "vozovka" : c === 704 || (c >= 9704 && c <= 9708) ? "stání"
   : c === 702 || c === 703 ? "chodník" : c >= 400 && c < 500 ? "zeleň" : c === 705 ? "vozovka" : "jiné"); // a tram bed is roadway (Bára 20. 11. 2026)
-const LANES = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "obsluzna"]);
+const LANES = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "access_road"]);
 
 function laid(p) {
   const out = [];
@@ -99,11 +99,11 @@ for (const city of CITIES.length ? CITIES : ["praha", "brno"]) {
       const r = runs.find((x) => x.s <= t && t < x.e), x = at(est, t);
       if (!r || !x || r.code === 601 || x.type === "budova") continue;
       conf[runKind(r.code)][estKind(x.type)] += 0.1;
-      if (x.type === "krajnice") { const kk = r.code; shoulder[kk] = (shoulder[kk] || 0) + 0.1; }
+      if (x.type === "shoulder") { const kk = r.code; shoulder[kk] = (shoulder[kk] || 0) + 0.1; }
       if (process.env.BED && r.code === 705) { (bed[c.n] ??= { name: c.cut.name, types: {} }).types[x.type] = ((bed[c.n].types[x.type] || 0) + 0.1); }
     }
     // The carriageway nearest the axis in both: its width, lanes, shoulders.
-    const eRoad = runsOf(est, (x) => ROADWAY.has(x.type) || x.type === "parkovani"), tRoad = runsOf(runs.map((r) => ({ ...r, type: runKind(r.code) })), (x) => x.type === "vozovka" || x.type === "stání");
+    const eRoad = runsOf(est, (x) => ROADWAY.has(x.type) || x.type === "parking"), tRoad = runsOf(runs.map((r) => ({ ...r, type: runKind(r.code) })), (x) => x.type === "vozovka" || x.type === "stání");
     const near = (rs) => rs.sort((a, b) => Math.min(Math.abs(a.s), Math.abs(a.e), a.s < 0 && a.e > 0 ? 0 : 99) - Math.min(Math.abs(b.s), Math.abs(b.e), b.s < 0 && b.e > 0 ? 0 : 99))[0];
     const eW = near([...eRoad]), tW = truth.way;
     if (eW && tW) {
@@ -120,7 +120,7 @@ for (const city of CITIES.length ? CITIES : ["praha", "brno"]) {
       for (let grew = true; grew;) { grew = false; for (const r of sorted) { if (r.e < lo && lo - r.e <= 4 && r.s < lo) { lo = r.s; grew = true; } if (r.s > hi && r.s - hi <= 4 && r.e > hi) { hi = r.e; grew = true; } } }
       return { lo, hi };
     };
-    const eEnv = envelope(runsOf(est, (x) => ROADWAY.has(x.type) || x.type === "parkovani" || x.type === "tramvaj")), tEnv = envelope(runsOf(runs.map((r) => ({ ...r, type: runKind(r.code) })), (x) => x.type === "vozovka" || x.type === "stání" || x.type === "tram. těleso"));
+    const eEnv = envelope(runsOf(est, (x) => ROADWAY.has(x.type) || x.type === "parking" || x.type === "tramway")), tEnv = envelope(runsOf(runs.map((r) => ({ ...r, type: runKind(r.code) })), (x) => x.type === "vozovka" || x.type === "stání" || x.type === "tram. těleso"));
     if (eEnv && tEnv) for (const [side, d] of [["A", eEnv.lo - tEnv.lo], ["B", tEnv.hi - eEnv.hi]]) {
       kerbD.push(d);
       { const tk = side === "A" ? tEnv.lo : tEnv.hi, park = runs.some((r) => runKind(r.code) === "stání" && (side === "A" ? r.s - tk < 1 && r.s >= tk - 0.5 : tk - r.e < 1 && r.e <= tk + 0.5));
@@ -134,19 +134,19 @@ for (const city of CITIES.length ? CITIES : ["praha", "brno"]) {
       if (d > 1) { ev.kerbIn.push({ ...id, v: d, side, note: `odhad ${fmt(gapE)}; MTVU ${fmt(gapT)}; obruba z: ${why}` }); for (const [q, w] of Object.entries(gapE)) gapIn[q] = (gapIn[q] || 0) + w; whyIn[why] = (whyIn[why] || 0) + 1; }
       else if (d < -1) ev.kerbOut.push({ ...id, v: -d, side, note: `odhad ${fmt(gapE)}; MTVU ${fmt(gapT)}; obruba z: ${why}` });
     }
-    const sh = est.filter((x) => x.type === "krajnice").reduce((a, x) => a + x.width, 0);
-    const shT = mtvu.filter((x) => x.type === "krajnice").reduce((a, x) => a + x.width, 0);
+    const sh = est.filter((x) => x.type === "shoulder").reduce((a, x) => a + x.width, 0);
+    const shT = mtvu.filter((x) => x.type === "shoulder").reduce((a, x) => a + x.width, 0);
     if (shT > 0) shoulderTruth++;
     if (sh > 0) ev.shoulder.push({ ...id, v: sh });
     if (sh >= 1.5) ev.shoulderWide.push({ ...id, v: sh });
     const ln = est.filter((x) => LANES.has(x.type)).length, lnT = mtvu.filter((x) => LANES.has(x.type)).length;
     if (ln > lnT) ev.lanesMore.push({ ...id, v: `${ln} místo ${lnT}` }); else if (ln < lnT) ev.lanesLess.push({ ...id, v: `${ln} místo ${lnT}` });
-    const un = est.filter((x) => x.type === "nezname").reduce((a, x) => a + x.width, 0);
+    const un = est.filter((x) => x.type === "unknown").reduce((a, x) => a + x.width, 0);
     if (un >= 1) {
       // What MTVU has under it, and where it lies: between two roadways of the estimate (inside) or beyond them (outside).
-      const under = {}, roads = est.filter((x) => ROADWAY.has(x.type) || x.type === "parkovani"), rLo = Math.min(...roads.map((x) => x.s)), rHi = Math.max(...roads.map((x) => x.e));
+      const under = {}, roads = est.filter((x) => ROADWAY.has(x.type) || x.type === "parking"), rLo = Math.min(...roads.map((x) => x.s)), rHi = Math.max(...roads.map((x) => x.e));
       let inside = 0, outside = 0;
-      for (const x of est.filter((q) => q.type === "nezname")) {
+      for (const x of est.filter((q) => q.type === "unknown")) {
         for (let t = x.s + 0.05; t < x.e; t += 0.1) { const r = runs.find((q) => q.s <= t && t < q.e); const kk = r ? (r.code === 601 ? "budova" : runKind(r.code)) : "nic"; under[kk] = (under[kk] || 0) + 0.1; }
         if (x.s >= rLo && x.e <= rHi) inside += x.width; else outside += x.width;
       }
@@ -154,7 +154,7 @@ for (const city of CITIES.length ? CITIES : ["praha", "brno"]) {
       unk.inside += inside; unk.outside += outside; for (const [q, w] of Object.entries(under)) unk.under[q] = (unk.under[q] || 0) + w;
     }
     // Per side: the sidewalk's width, green taken for sidewalk and back, parking.
-    const lo2 = Math.min(...est.filter((x) => ROADWAY.has(x.type) || x.type === "parkovani").map((x) => x.s)), hi2 = Math.max(...est.filter((x) => ROADWAY.has(x.type) || x.type === "parkovani").map((x) => x.e));
+    const lo2 = Math.min(...est.filter((x) => ROADWAY.has(x.type) || x.type === "parking").map((x) => x.s)), hi2 = Math.max(...est.filter((x) => ROADWAY.has(x.type) || x.type === "parking").map((x) => x.e));
     for (const [side, inner, sg] of [["A", lo2, -1], ["B", hi2, 1]]) {
       const t = truth.side?.[side];
       if (!t || truth.facade[side] === null) continue;
@@ -166,7 +166,7 @@ for (const city of CITIES.length ? CITIES : ["praha", "brno"]) {
       const fm = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([q, w]) => `${q} ${w.toFixed(1)}`).join(", ");
       const note = `odhad ${fm(gE)} | MTVU ${fm(gT)} | chodník MTVU ${t.sidewalk.toFixed(1)}, odhad ${mine.toFixed(1)}`;
       if (d > 1.5) ev.walkWide.push({ ...id, v: d, side, note }); else if (d < -1.5) ev.walkNarrow.push({ ...id, v: -d, side, note });
-      const pk = est.some((x) => x.type === "parkovani" && (sg < 0 ? x.s - lo2 < 3 : hi2 - x.e < 3));
+      const pk = est.some((x) => x.type === "parking" && (sg < 0 ? x.s - lo2 < 3 : hi2 - x.e < 3));
       if (t.parking && !pk) ev.parkMissed.push({ ...id, side }); else if (!t.parking && pk) ev.parkFalse.push({ ...id, side });
     }
   }

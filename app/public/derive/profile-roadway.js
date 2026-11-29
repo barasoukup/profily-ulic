@@ -21,7 +21,7 @@ const KERB_PARK_ALONG = 5;
 // footway along the street within WALK_OSM of the kerb.
 const BUILT_ALONG = 40, BUILT_OUT = 40, WALK_GREEN = 10, WALK_OSM = 12;
 // Lanes under trolley wires, and a street open to public transport but closed to other motor traffic.
-const WIRED = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo"]);
+const WIRED = new Set(["lane", "sharrow_lane", "bus", "bus_bike"]);
 
 // The street section of TSK whose line runs along the street nearest to the point at offset t (within
 // SECTION_NEAR): its class, or null.
@@ -64,7 +64,7 @@ const { cross, dir } = ctx;
 // or a building of OSM or of the surfaces has a corner within BUILT_ALONG along the street and BUILT_OUT out.
   function builtUp(ctx, kerb, k, edge) {
 const { osm, frame, polys, at, dir, normal } = ctx;
-  if (edge === "budova") return true;
+  if (edge === "building") return true;
   ctx.buildingRings ??= [
     ...(osm.elements || []).filter((el) => el.type === "area" && TUNED_BUILDING(el.tags)).map((el) => el.geometry.map((g) => frame.toXY(g.lon, g.lat))),
     ...polys.filter((p) => isBuilding(p.code)).flatMap((p) => p.rings || []),
@@ -115,7 +115,7 @@ function roadwayAxes(ctx, r) {
     // A cycle way (OSM highway=cycleway, or a path for bicycles) over the surface is a cycle track: a map that
     // draws it as a roadway (Bratislava's town map, Dunajská; Bára 16. 11. 2026) does not make it an access road.
     const bike = minor.some((c) => c.way.tags.highway === "cycleway" || (c.way.tags.highway === "path" && c.way.tags.bicycle === "designated"));
-    ctx.segs.push({ type: bike ? "cyklostezka" : foot ? "chodnik" : "obsluzna", s: r.s, e: r.e, source: "dtm" });
+    ctx.segs.push({ type: bike ? "cycle_track" : foot ? "sidewalk" : "access_road", s: r.s, e: r.e, source: "dtm" });
     return null;
   }
   const own = here.find((c) => c.way.id === way.id) || here[0];
@@ -165,9 +165,9 @@ function roadwaySides(ctx, r, rw) {
   // A cycle track a map measured right beside the kerb (Paris's Plan de voirie, 703) is the cycle way OSM tags on that
   // side (cycleway:<side>=lane on the road for a track beside it): no cycle lane in the roadway as well (the hostile
   // review of France: Rue de Cléry had a cycle lane 1.5 m and the map's track 1.35 m side by side). ?off=kolodvakrat.
-  const besideTrack = (x) => x?.code === 703 && !ORTHO_P.off?.has("kolodvakrat");
+  const besideTrack = (x) => x?.code === 703 && !ORTHO_P.off?.has("bikedouble");
   for (const [side, x] of [["L", kept[kept.indexOf(r) + 1]], ["R", kept[kept.indexOf(r) - 1]]]) {
-    if (besideTrack(x) && sideTagsLR[side].bike === "cyklopruh") sideTagsLR[side] = { ...sideTagsLR[side], bike: null };
+    if (besideTrack(x) && sideTagsLR[side].bike === "cycle_lane") sideTagsLR[side] = { ...sideTagsLR[side], bike: null };
   }
   // A city's register of parking stretches (Paris, towns/france.js: points in the middle of the strip with its length,
   // depth and arrangement) decides each kerb: a stretch reaching the cut whose point lies at this kerb, inside the
@@ -200,8 +200,8 @@ function roadwayKerbs(ctx, r, rw) {
   const ri = kept.indexOf(r);
   const after = (x) => runs.find((y) => y.s >= x.e - 0.01 && y !== x);
   const before = (x) => [...runs].reverse().find((y) => y.e <= x.s + 0.01 && y !== x);
-  const next = kept[ri + 1] || (edges.left === "volno" ? null : after(r));
-  const prev = kept[ri - 1] || (edges.right === "volno" ? null : before(r));
+  const next = kept[ri + 1] || (edges.left === "open" ? null : after(r));
+  const prev = kept[ri - 1] || (edges.right === "open" ? null : before(r));
   // Outer curbs, where the estimate of parked cars may go: not at a median, a tram bed or another roadway
   // (a sidewalk there or not, Bára).
   // A green strip up to 15 m with a roadway behind it is a median too (Ostrava č. 78).
@@ -239,10 +239,10 @@ function roadwayLanes(ctx, r, rw) {
   // fwd: the roadway's traffic runs along the cut's direction (undefined: not known); signs.js, a one-way roadway of a divided street.
   roads.push({ s: r.s, e: r.e, tags, fwd: ownAxis ? ownAxis.along !== (tags.oneway === "-1") : undefined });
   const noCars = carsBanned(tags), toBus = noCars && transitAllowed(tags);
-  segs.push(...splitRoadway(r, { guessPark, osmParkGive, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass }).map((x) => ({ ...x, mtvu: r.code, ...(noCars && x.type === "pruh" && (toBus ? { type: "bus" } : { noCar: true })),
+  segs.push(...splitRoadway(r, { guessPark, osmParkGive, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass }).map((x) => ({ ...x, mtvu: r.code, ...(noCars && x.type === "lane" && (toBus ? { type: "bus" } : { noCar: true })),
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport
     // (třída Míru in Pardubice: motor_vehicle=delivery, psv=yes).
-    trolley: trolley && (x.type === "bus" || x.type === "bus_cyklo" || toBus || (x.type === "pruh" && transitOnly(tags))),
+    trolley: trolley && (x.type === "bus" || x.type === "bus_bike" || toBus || (x.type === "lane" && transitOnly(tags))),
     // The wires hang over the lanes (drawn in the profile).
     wires: trolley && WIRED.has(x.type), roadClass })));
 }

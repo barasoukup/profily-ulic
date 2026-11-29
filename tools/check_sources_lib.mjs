@@ -8,10 +8,10 @@ import { AsyncLocalStorage } from "node:async_hooks";
 export const POINTS = {
   switzerland: { of: "switzerland", at: "47.374786, 8.536135" }, // Löwenstrasse, Zürich
   netherlands: { of: "netherlands", at: "52.369860, 4.895240" }, // Oudezijds Achterburgwal, Amsterdam
-  "bratislava-pasport": { of: "slovensko", at: "48.148683, 17.108843" }, // Hodžovo námestie
-  "zilina-pasport": { of: "slovensko", at: "49.221362, 18.734724" }, // Jesenského
-  "bystrica-pasport": { of: "slovensko", at: "48.739840, 19.149898" }, // Kollárova
-  "kosice-pasport": { of: "slovensko", at: "48.713249, 21.224115" }, // Toryská
+  "bratislava-pasport": { of: "slovakia", at: "48.148683, 17.108843" }, // Hodžovo námestie
+  "zilina-pasport": { of: "slovakia", at: "49.221362, 18.734724" }, // Jesenského
+  "bystrica-pasport": { of: "slovakia", at: "48.739840, 19.149898" }, // Kollárova
+  "kosice-pasport": { of: "slovakia", at: "48.713249, 21.224115" }, // Toryská
   wien: { of: "austria", at: "48.204797, 16.372960" }, // Johannesgasse
   berlin: { of: "germany", at: "52.515062, 13.398115" }, // Werderscher Markt
   hamburg: { of: "germany", at: "53.555403, 9.991654" }, // Neuer Jungfernstieg
@@ -155,7 +155,7 @@ export async function runChecks(deps, { only = [], pause } = {}) {
     await add("plochy (mapa povrchů)", (i) => sources.mtvu(bbox(i)), p.surface);
     if (!p.full) continue;
     await add("linie a body (koleje, ploty…)", (i) => sources.linie(bbox(i)));
-    if (p.id === "praha") await add("zóny placeného stání (soubor webu)", () => sources.zpsZones().then((b) => (b ? { features: b } : null)), true);
+    if (p.id === "prague") await add("zóny placeného stání (soubor webu)", () => sources.zpsZones().then((b) => (b ? { features: b } : null)), true);
     const inZone = await sources.zps(lat, lon).catch(() => undefined);
     await add("parkování", (i) => sources.parkovani(bbox(i), inZone));
     await add("budovy (podlaží)", (i) => sources.podlaznost(lat + i * 2e-6, lon));

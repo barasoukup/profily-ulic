@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const pair = (a, b) => [{ type: "cyklostezka", width: a, dir: "forward" }, { type: "cyklostezka", width: b, dir: "backward" }];
+const pair = (a, b) => [{ type: "cycle_track", width: a, dir: "forward" }, { type: "cycle_track", width: b, dir: "backward" }];
 const warn = (L, segs, i) => { const l = L(segs[i], segs, i); return !l ? null : segs[i].width < l.min - 0.005 ? "min" : segs[i].width < l.zaklad - 0.005 ? "zaklad" : null; };
 
 test("obousměrná stezka: celá šířka, ne polovina proti jednosměrné", async () => {
@@ -35,11 +35,11 @@ test("stezka bez směru (jednosměrná z OSM, derive.js) nedostane obousměrné 
   const { COUNTRIES } = await import("../app/public/countries/index.js");
   const { FI, DK, SI } = COUNTRIES;
   // derive.js carveCycleways puts OSM's one-way track in with 2 m and no direction.
-  const one = [{ type: "cyklopruh", width: 1.5 }, { type: "cyklostezka", width: 2 }];
+  const one = [{ type: "cycle_lane", width: 1.5 }, { type: "cycle_track", width: 2 }];
   for (const [code, L] of [["FI", FI.limits], ["DK", DK.limits], ["SI", SI.limits]]) assert.equal(warn(L, one, 1), null, code);
   // The same as a one-way track with its direction.
-  assert.deepEqual(DK.limits({ type: "cyklostezka", width: 2 }, [], 0), DK.limits({ type: "cyklostezka", width: 2, dir: "forward" }, [], 0));
+  assert.deepEqual(DK.limits({ type: "cycle_track", width: 2 }, [], 0), DK.limits({ type: "cycle_track", width: 2, dir: "forward" }, [], 0));
   // Two one-way tracks of one direction side by side are no two-way track.
-  const same = [{ type: "cyklostezka", width: 1.2, dir: "forward" }, { type: "cyklostezka", width: 1.2, dir: "forward" }];
+  const same = [{ type: "cycle_track", width: 1.2, dir: "forward" }, { type: "cycle_track", width: 1.2, dir: "forward" }];
   assert.equal(FI.limits(same[0], same, 0).zaklad, 1.5);
 });

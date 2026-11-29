@@ -13,7 +13,7 @@ const FILES = moduleFiles();
 const src = (f) => fs.readFileSync(new URL(f, DIR), "utf8");
 const L = Object.fromEntries(Object.keys(LANGS).map((l) => [l, JSON.parse(fs.readFileSync(new URL(`locales/${l}.json`, DIR), "utf8"))]));
 const CS = L.cs, EN = L.en;
-const CITY_CREDIT_CS = { cesko: "IS DMVS RÚIAN", brno: "", plzen: "RÚIAN" };
+const CITY_CREDIT_CS = { czechia: "IS DMVS RÚIAN", brno: "", plzen: "RÚIAN" };
 const LEGACY = JSON.parse(fs.readFileSync(new URL("locales/legacy-cs-keys.json", DIR), "utf8"));
 const names = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const KEY = /^[a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9-]+)+$/;
@@ -130,7 +130,7 @@ test("každé město má své texty: jména, zdroje a kredit složené ze slov j
     }
   }
   // The credit names the same sources in every language (the export adds the DMVS and RÚIAN when they are missing).
-  for (const l of Object.keys(L)) for (const id of ["cesko", "brno", "plzen"]) {
+  for (const l of Object.keys(L)) for (const id of ["czechia", "brno", "plzen"]) {
     globalThis.PROFILY_LANG = l;
     const { cityById: byId } = await import(`../app/public/city.js?credit-${l}`);
     const c = byId(id);

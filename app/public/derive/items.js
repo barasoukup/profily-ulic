@@ -9,18 +9,18 @@ const TREE_STRIP = 1.5; // width of a tree strip carved out of a sidewalk (m)
 // reach of half the usual spacing shows one at most cuts and never two of a row (Bára: tuned on the
 // Prague sample, evaluation/archive/praha-opendata/REPORT.md).
 export const REACH = {
-  strom: 8, // street trees, single (rows crossing the cut always count): about 8–16 m apart
-  lampa: 20, // street lamps (OSM, the technical map's poles without wires): about 25–32 m apart
+  tree: 8, // street trees, single (rows crossing the cut always count): about 8–16 m apart
+  lamp: 20, // street lamps (OSM, the technical map's poles without wires): about 25–32 m apart
   sloup: 20, // tram and trolleybus overhead-line poles: about 22–38 m apart
   zastavka: 15, // stop poles and shelters: one per stop, a platform is 15–60 m long
-  sloupek: 3, // bollards, planters: 2.5 m apart, a row ending short of the cut is not in it
-  lavicka: 6, // benches: single
+  bollard: 3, // bollards, planters: 2.5 m apart, a row ending short of the cut is not in it
+  bench: 6, // benches: single
   jine: 6, // everything else standing (bike racks, sign posts, taxi stands, terraces)
 };
-const REACH_GROUP = { lampa: "lampa", lavicka: "lavicka", sloupek: "sloupek", kvetinac: "sloupek", sloup_trakce: "sloup", oznacnik: "zastavka", pristresek: "zastavka" };
-export const reachOf = (kind, reach = REACH) => reach[REACH_GROUP[kind] || (kind === "strom" ? "strom" : "jine")] ?? REACH[REACH_GROUP[kind] || "jine"];
+const REACH_GROUP = { lamp: "lamp", bench: "bench", bollard: "bollard", planter: "bollard", overhead_pole: "sloup", stop_post: "zastavka", shelter: "zastavka" };
+export const reachOf = (kind, reach = REACH) => reach[REACH_GROUP[kind] || (kind === "tree" ? "tree" : "jine")] ?? REACH[REACH_GROUP[kind] || "jine"];
 const ROW_GAP = 1.5; // points of one kind this close across the street stand in one row: one is drawn (m)
-const STOP_GAP = { pristresek: 4, oznacnik: 4 }; // a stop's shelter or post: one within this across (m)
+const STOP_GAP = { shelter: 4, stop_post: 4 }; // a stop's shelter or post: one within this across (m)
 
 const SAME_POINT = 3; // a technical-map or open-data point this close to an OSM one of its kind is the same thing (m)
 const STOP_REACH = 40; // a shelter takes the tram/bus kind of the nearest stop node this close (m)
@@ -28,7 +28,7 @@ const PLATFORM_STRIP = 3; // waiting area of a stop along the curb of a wide sid
 
 const TM_TREE = 83130; // technical map: strom mimo park
 // Points of the technical map that are drawn as street furniture (TM_TREE is a tree).
-export const POINT_ITEM = { 26015: "sloup_trakce", 75240: "oznacnik", 75241: "oznacnik", 74110: "sloupek", 76010: "lampa" };
+export const POINT_ITEM = { 26015: "overhead_pole", 75240: "stop_post", 75241: "stop_post", 74110: "bollard", 76010: "lamp" };
 
 // Offsets along the cut of trees: tree rows crossing the cut and single trees within the reach of it
 // (street trees are spaced along the street, rarely on the cut). From OSM, and in Prague from the
@@ -39,7 +39,7 @@ export function treePositions(osm, frame, center, normal, half, lines = [], reac
     .map((el) => el.geometry.map((g) => frame.toXY(g.lon, g.lat)));
   const ts = lineCrossings(rows, center, normal, half).map((t) => ({ t, src: "osm" }));
   ts.push(...lineCrossings(lines.filter((l) => l.code === OD_ROW && l.pts).map((l) => l.pts), center, normal, half).map((t) => ({ t, src: "data" })));
-  const lim = reachOf("strom", reach);
+  const lim = reachOf("tree", reach);
   const take = ([x, y], src) => {
     const dx = x - center[0], dy = y - center[1];
     const along = Math.abs(dx * normal[1] - dy * normal[0]);
@@ -72,24 +72,24 @@ export function insertTrees(segs, trees, parked = [], unknownWalk = false) {
     const host = out[i];
     // A green strip turns into a tree row, at most TREE_ROW_MAX wide round the tree; a wider green area keeps the
     // rest (Bára 17. 11. 2026: Václavské náměstí drew a tree row of 8.75 m with one tree).
-    if (host?.type === "zelen" && host.e - host.s <= TREE_ROW_MAX) { host.type = "stromorad"; continue; }
-    if (host?.type === "zelen") {
+    if (host?.type === "green" && host.e - host.s <= TREE_ROW_MAX) { host.type = "tree_row"; continue; }
+    if (host?.type === "green") {
       let a = Math.max(host.s, t - TREE_ROW_MAX / 2), b = Math.min(host.e, t + TREE_ROW_MAX / 2);
       if (a === host.s) b = Math.min(host.e, host.s + TREE_ROW_MAX); else if (b === host.e) a = Math.max(host.s, host.e - TREE_ROW_MAX);
       if (a - host.s < 0.5) a = host.s;
       if (host.e - b < 0.5) b = host.e;
       const parts = [];
       if (a > host.s) parts.push({ ...host, e: a });
-      parts.push({ ...host, type: "stromorad", s: a, e: b });
+      parts.push({ ...host, type: "tree_row", s: a, e: b });
       if (b < host.e) parts.push({ ...host, s: b });
       out = [...out.slice(0, i), ...parts, ...out.slice(i + 1)];
       continue;
     }
-    if (host?.type === "parkovani") { parked.push({ kind: "strom", t, along: 0, parked: true }); continue; }
-    if (!host || !(WALK.has(host.type) || (unknownWalk && host.type === "nezname" && host.source !== "user"))) continue;
+    if (host?.type === "parking") { parked.push({ kind: "tree", t, along: 0, parked: true }); continue; }
+    if (!host || !(WALK.has(host.type) || (unknownWalk && host.type === "unknown" && host.source !== "user"))) continue;
     const s = Math.max(host.s, t - TREE_STRIP / 2), e = Math.min(host.e, t + TREE_STRIP / 2);
     // Leftover sidewalk slivers under 0.5 m join the tree strip.
-    const strip = { type: "stromorad", s: s - host.s < 0.5 ? host.s : s, e: host.e - e < 0.5 ? host.e : e, source: src };
+    const strip = { type: "tree_row", s: s - host.s < 0.5 ? host.s : s, e: host.e - e < 0.5 ? host.e : e, source: src };
     const parts = [];
     if (strip.s > host.s) parts.push({ ...host, e: strip.s });
     parts.push(strip);
@@ -114,12 +114,12 @@ export function insertPlatforms(segs, platforms, axisT) {
   for (const t of platforms) {
     const i = out.findIndex((x) => x.s <= t && x.e >= t);
     const host = out[i];
-    if (!host || !(WALK.has(host.type) || ["delici", "nezname"].includes(host.type))) continue;
-    if (host.e - host.s <= PLATFORM_STRIP + 1) { host.type = "nastupiste"; host.source = "osm"; continue; }
+    if (!host || !(WALK.has(host.type) || ["median", "unknown"].includes(host.type))) continue;
+    if (host.e - host.s <= PLATFORM_STRIP + 1) { host.type = "platform"; host.source = "osm"; continue; }
     const curbAtEnd = (host.s + host.e) / 2 < axisT; // the curb faces the street axis
     const strip = curbAtEnd
-      ? { type: "nastupiste", s: host.e - PLATFORM_STRIP, e: host.e, source: "osm" }
-      : { type: "nastupiste", s: host.s, e: host.s + PLATFORM_STRIP, source: "osm" };
+      ? { type: "platform", s: host.e - PLATFORM_STRIP, e: host.e, source: "osm" }
+      : { type: "platform", s: host.s, e: host.s + PLATFORM_STRIP, source: "osm" };
     const rest = curbAtEnd ? { ...host, e: strip.s } : { ...host, s: strip.e };
     out = [...out.slice(0, i), ...(curbAtEnd ? [rest, strip] : [strip, rest]), ...out.slice(i + 1)];
   }
@@ -128,26 +128,26 @@ export function insertPlatforms(segs, platforms, axisT) {
 
 // Street furniture, barriers and slopes found along the cut, as {kind, t}.
 export const TECH_ITEM = {
-  71522: "svodidlo", 71540: "svodidlo", 61530: "zabradli", 61209: "plot", 61210: "plot", 71210: "plot",
-  81210: "plot", 91210: "plot", 61422: "oporna_zed", 71422: "oporna_zed", 81422: "oporna_zed", 81214: "zivy_plot",
-  42105: "svah", 42107: "svah",
+  71522: "crash_barrier", 71540: "crash_barrier", 61530: "railing", 61209: "fence", 61210: "fence", 71210: "fence",
+  81210: "fence", 91210: "fence", 61422: "retaining_wall", 71422: "retaining_wall", 81422: "retaining_wall", 81214: "hedge",
+  42105: "slope", 42107: "slope",
 };
 export const BARRIER_ITEM = {
-  guard_rail: "svodidlo", jersey_barrier: "svodidlo", fence: "plot", wall: "plot", city_wall: "plot",
-  retaining_wall: "oporna_zed", hedge: "zivy_plot", handrail: "zabradli",
+  guard_rail: "crash_barrier", jersey_barrier: "crash_barrier", fence: "fence", wall: "fence", city_wall: "fence",
+  retaining_wall: "retaining_wall", hedge: "hedge", handrail: "railing",
 };
 
 export function nodeItem(t) {
-  if (t.highway === "street_lamp") return "lampa";
-  if (t.amenity === "bench") return "lavicka";
-  if (t.amenity === "bicycle_parking") return "stojan_kola";
-  if (t.amenity === "bicycle_rental") return "sdilena_kola";
-  if (t.amenity === "shelter" || (t.highway === "bus_stop" && t.shelter === "yes")) return "pristresek";
+  if (t.highway === "street_lamp") return "lamp";
+  if (t.amenity === "bench") return "bench";
+  if (t.amenity === "bicycle_parking") return "bike_rack";
+  if (t.amenity === "bicycle_rental") return "bike_share";
+  if (t.amenity === "shelter" || (t.highway === "bus_stop" && t.shelter === "yes")) return "shelter";
   if (t.amenity === "taxi") return "taxi";
-  if (["guidepost", "board", "map"].includes(t.information)) return "rozcestnik";
-  if (t.barrier === "bollard") return "sloupek";
-  if (t.barrier === "planter") return "kvetinac";
-  if (t.leisure === "outdoor_seating") return "zahradka";
+  if (["guidepost", "board", "map"].includes(t.information)) return "signpost";
+  if (t.barrier === "bollard") return "bollard";
+  if (t.barrier === "planter") return "planter";
+  if (t.leisure === "outdoor_seating") return "outdoor_seating";
   return null;
 }
 
@@ -191,7 +191,7 @@ export function itemPositions(osm, frame, center, normal, half, lines, reach = R
       const along = Math.abs(dx * normal[1] - dy * normal[0]);
       if (along > reachOf(kind, reach)) continue;
       const item = { kind, t: dx * normal[0] + dy * normal[1], along, stands: true };
-      if (kind === "pristresek" && shelterIsTram(el.tags || {}, x, y, stops)) item.tram = true;
+      if (kind === "shelter" && shelterIsTram(el.tags || {}, x, y, stops)) item.tram = true;
       items.push(item);
     } else if (el.type === "way" && BARRIER_ITEM[el.tags?.barrier]) {
       const pts = el.geometry.map((g) => frame.toXY(g.lon, g.lat));
@@ -217,8 +217,8 @@ export function itemPositions(osm, frame, center, normal, half, lines, reach = R
   }
   // A lamp on a traction pole (within SAME_POINT across the cut, both within reach) is the pole's lamp.
   for (const p of items) {
-    if (p.kind !== "sloup_trakce") continue;
-    const lamp = items.find((o) => o.kind === "lampa" && Math.abs(o.t - p.t) < SAME_POINT);
+    if (p.kind !== "overhead_pole") continue;
+    const lamp = items.find((o) => o.kind === "lamp" && Math.abs(o.t - p.t) < SAME_POINT);
     if (lamp) { p.lamp = true; lamp.drop = true; }
   }
   // One item of a row: of the same kind at about the same offset (the technical map and OSM drawing the
@@ -237,12 +237,12 @@ export function itemPositions(osm, frame, center, normal, half, lines, reach = R
 const ITEM_SHIFT = 3; // an OSM point this far off a kerb is moved onto it (m); further it is left out
 // A traction pole or a stop post in the tram bed (between the tracks, or a point a little off) stands on the
 // island or platform beside it, further than ITEM_SHIFT if need be: trams pass where it was drawn (Olšanská).
-const BED_SHIFT = { sloup_trakce: 4, oznacnik: 4 };
+const BED_SHIFT = { overhead_pole: 4, stop_post: 4 };
 const CENTER_POLE = 1.2; // a traction pole this close to the line between two tracks stands between them (m)
 
 // One of these in a part, the nearest to the cut along the street (Bára, náměstí Jana Palacha: three traction poles
 // of the technical map along a sidewalk drawn side by side in the cut; one is enough).
-const ONE_PER_PART = new Set(["sloup_trakce", "lampa"]);
+const ONE_PER_PART = new Set(["overhead_pole", "lamp"]);
 export function attachItems(segs, items) {
   for (const it of [...items].sort((a, b) => Math.abs(a.along ?? 0) - Math.abs(b.along ?? 0))) {
     let host = segs.find((x) => x.s <= it.t && x.e >= it.t);
@@ -250,9 +250,9 @@ export function attachItems(segs, items) {
     let center = false;
     // A traction pole between two tracks (within CENTER_POLE of where the two track parts meet) stands there,
     // with brackets over both (Bára's photo): trams pass on either side of it.
-    if (it.kind === "sloup_trakce" && host && /^tramvaj/.test(host.type)) {
+    if (it.kind === "overhead_pole" && host && /^tram/.test(host.type)) {
       const k = segs.indexOf(host);
-      const meet = [[segs[k - 1], host.s], [segs[k + 1], host.e]].find(([n, b]) => n && /^tramvaj/.test(n.type) && Math.abs(b - t) <= CENTER_POLE);
+      const meet = [[segs[k - 1], host.s], [segs[k + 1], host.e]].find(([n, b]) => n && /^tram/.test(n.type) && Math.abs(b - t) <= CENTER_POLE);
       if (meet) { t = meet[1]; center = true; host = t === host.s ? segs[k - 1] : host; }
     }
     if (!center && it.stands && (!host || TRAFFIC.has(host.type))) {
@@ -265,9 +265,9 @@ export function attachItems(segs, items) {
       host = near;
       t = Math.min(Math.max(t, near.s + inset), near.e - inset);
     }
-    if (!host || (it.parked && host.type !== "parkovani")) continue;
+    if (!host || (it.parked && host.type !== "parking")) continue;
     // One tree per parking part: it stands in the middle, behind the car.
-    if (it.parked) { if (!host.items?.some((o) => o.kind === "strom")) (host.items ||= []).push({ kind: "strom", f: 0.5 }); continue; }
+    if (it.parked) { if (!host.items?.some((o) => o.kind === "tree")) (host.items ||= []).push({ kind: "tree", f: 0.5 }); continue; }
     if (!center && ONE_PER_PART.has(it.kind) && host.items?.some((o) => o.kind === it.kind && !o.center)) continue;
     const item = { kind: it.kind, f: (t - host.s) / Math.max(host.e - host.s, 0.01) };
     if (it.tram) item.tram = true;

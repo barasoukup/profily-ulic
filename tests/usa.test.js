@@ -44,7 +44,7 @@ test("USA: DC je District, ne obdélník (ortofoto, mapa povrchů, město)", asy
   for (const [lat, lon] of [[38.8868, -77.0953], [38.9847, -77.0947], [38.9935, -77.0265], [38.8048, -77.0469], [38.8512, -77.0402], [38.8462, -77.3064]]) {
     assert.equal(orthoHereAt("us", lon, lat), false, `${lat},${lon}`);
     assert.equal(inArea(AREAS.dc, lon, lat), false, `${lat},${lon}`);
-    assert.equal(C.cityAt(lat, lon), "cizina");
+    assert.equal(C.cityAt(lat, lon), "abroad");
   }
   // The streets along the line are read (Southern, Western and Eastern Avenue).
   for (const [lat, lon] of [[38.8436094, -76.9725878], [38.96689, -77.07792], [38.96509, -77.00168]]) assert.equal(inArea(AREAS.dc, lon, lat), true, `${lat},${lon}`);
@@ -157,19 +157,19 @@ test("Ústí uličky je křižovatka (OSM service=alley i plocha uličky)", asyn
   const moved = awayFromJunctions({ elements: [way, alley] }, frame, near);
   assert.ok(Math.abs(moved.point[1]) >= 6 + 2 - 0.5, `posun ${moved.point[1]}`);
   const P = (await import("../app/public/ortho-osm.js")).P;
-  P.off = new Set(["ulicky"]);
+  P.off = new Set(["alleys"]);
   try { assert.equal(Math.abs(awayFromJunctions({ elements: [way, alley] }, frame, near).point[1]) < 0.01, true); } finally { P.off = new Set(); }
 });
 
 test("Spočítané pruhy: obousměrka se stáním se dělí od 4 m, bez počtu nebo bez stání od 5 m", async () => {
   const { splitTwoWayLane } = await import("../app/public/derive.js");
-  const segs = (beside = "parkovani") => [{ type: "chodnik", width: 2 }, { type: beside, width: 2 }, { type: "pruh", width: 4.3 }, { type: "chodnik", width: 2 }];
+  const segs = (beside = "parking") => [{ type: "sidewalk", width: 2 }, { type: beside, width: 2 }, { type: "lane", width: 4.3 }, { type: "sidewalk", width: 2 }];
   const a = segs(); splitTwoWayLane(a, { highway: "residential", lanes: "2" });
-  assert.equal(a.filter((s) => s.type === "pruh").length, 2);
+  assert.equal(a.filter((s) => s.type === "lane").length, 2);
   const b = segs(); splitTwoWayLane(b, { highway: "residential" });
-  assert.equal(b.filter((s) => s.type === "pruh").length, 1);
-  const c = segs("zelen"); splitTwoWayLane(c, { highway: "residential", lanes: "2" });
-  assert.equal(c.filter((s) => s.type === "pruh").length, 1);
+  assert.equal(b.filter((s) => s.type === "lane").length, 1);
+  const c = segs("green"); splitTwoWayLane(c, { highway: "residential", lanes: "2" });
+  assert.equal(c.filter((s) => s.type === "lane").length, 1);
 });
 
 test("Tepny Washingtonu: svodidla, ostrůvky mimo vozovku, stání u méně pruhů, chráněná cyklostezka, pruhy směru", async () => {
@@ -249,9 +249,9 @@ test("New York: planimetrie podél řezu (malovaný ostrůvek je vozovka), domy 
   assert.equal(N.nycHouse({ FEATURE_CODE: 5110, HEIGHT_ROOF: 10 }).garage, true);
   assert.deepEqual(N.nycHouse({ FEATURE_CODE: 1002, HEIGHT_ROOF: 30 }), {});
   // New York's norms in New York, DDOT's elsewhere in the state.
-  assert.match(US.limits({ type: "pruh", width: 3 }, [], -1, { id: "newyork" }).why, /NYC Street Design Manual/);
-  assert.match(US.limits({ type: "pruh", width: 3 }, [], -1, { id: "washington" }).why, /DDOT/);
-  assert.equal(US.limits({ type: "chodnik", width: 1 }, [], -1, { id: "newyork" }), null);
+  assert.match(US.limits({ type: "lane", width: 3 }, [], -1, { id: "newyork" }).why, /NYC Street Design Manual/);
+  assert.match(US.limits({ type: "lane", width: 3 }, [], -1, { id: "washington" }).why, /DDOT/);
+  assert.equal(US.limits({ type: "sidewalk", width: 1 }, [], -1, { id: "newyork" }), null);
   assert.ok(US.art.newyork["lamp-modern-left"] && US.art.newyork["bus-inbound"] === "bus-inbound");
 });
 

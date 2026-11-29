@@ -122,7 +122,7 @@ test("Španělsko: značky (S-11 / R-101 podle směru, R-301, autopista a autov�
   const ES = COUNTRIES.ES, f = ES.signs.file;
   assert.equal(f({ k: "oneway", dir: "forward" }), "S-11");
   assert.equal(f({ k: "oneway", dir: "backward" }), "R-101");
-  assert.equal(f({ k: "oneway", dir: "backward", plate: "protismer" }), "R-101-plus-S-880d");
+  assert.equal(f({ k: "oneway", dir: "backward", plate: "contraflow" }), "R-101-plus-S-880d");
   assert.equal(f({ k: "b20a", v: 30 }), "R-301-30");
   assert.equal(f({ k: "b20a", v: 35 }), null);
   assert.equal(f({ k: "ip14a", ref: "AP-7" }), "S-1");
@@ -131,17 +131,17 @@ test("Španělsko: značky (S-11 / R-101 podle směru, R-301, autopista a autov�
   assert.equal(f({ k: "ip14a", ref: "A-2;AP-7" }), "S-1");
   assert.equal(f({ k: "ip14a", ref: "C-32" }), null, "C-32 může být obojí: bez značky");
   assert.equal(f({ k: "ip14a" }), null);
-  assert.equal(ES.signs.label({ k: "zona30" }, null, "IZ 8a Zóna 30"), "Zóna 30", "tabule ZONA z katalogu 2003: bez kódu");
-  assert.equal(f({ k: "ztp" }), null, "vyhrazené stání jen s textem: nekreslí se");
+  assert.equal(ES.signs.label({ k: "zone30" }, null, "IZ 8a Zóna 30"), "Zóna 30", "tabule ZONA z katalogu 2003: bez kódu");
+  assert.equal(f({ k: "disabled" }), null, "vyhrazené stání jen s textem: nekreslí se");
   assert.equal(ES.lawNeed(false, 1, 2.5), 5, "obousměrka: dva průjezdné pruhy");
   assert.equal(ES.lawNeed(true, 1, 2.5), 3, "jednosměrka: 3 m k protějšímu okraji (čl. 91.2 a RGC)");
-  assert.equal(ES.limits({ type: "chodnik", width: 1.5 }, []).min, 1.8);
-  assert.deepEqual([ES.limits({ type: "cyklopruh", width: 1.2 }, []).min, ES.limits({ type: "cyklostezka", width: 1.2 }, []).zaklad], [1.4, 1.4], "1,4 m je minimum, 1 m jen výjimka");
+  assert.equal(ES.limits({ type: "sidewalk", width: 1.5 }, []).min, 1.8);
+  assert.deepEqual([ES.limits({ type: "cycle_lane", width: 1.2 }, []).min, ES.limits({ type: "cycle_track", width: 1.2 }, []).zaklad], [1.4, 1.4], "1,4 m je minimum, 1 m jen výjimka");
 });
 
 test("Španělsko: obytná ulice S-47 (20 km/h), S-28 jen s 10 km/h; výchozí rychlost podle čl. 50 RGC", async () => {
   const { deriveSigns, signFile } = await import("../app/public/signs.js");
-  const two = () => ({ segments: [{ type: "chodnik" }, { type: "pruh", dir: "backward" }, { type: "pruh" }, { type: "chodnik" }] });
+  const two = () => ({ segments: [{ type: "sidewalk" }, { type: "lane", dir: "backward" }, { type: "lane" }, { type: "sidewalk" }] });
   const drawn = (tags) => deriveSigns(two(), tags, { country: "ES" }).segments[2].signs?.map((x) => signFile(x, null, "ES")) || [];
   assert.deepEqual(drawn({ highway: "living_street" }), ["S-47"]);
   assert.deepEqual(drawn({ highway: "living_street", maxspeed: "20" }), ["S-47"], "20 km/h říká zóna sama");
@@ -170,9 +170,9 @@ test("Španělsko: odhad stání podle zákona nechá dva průjezdné pruhy (rec
   try {
     for (const w of [5, 6, 7, 9]) {
       const p = road(w), segs = p.segments.map((x) => `${x.type} ${x.width.toFixed(2)}`).join(", ");
-      assert.ok(p.segments.filter((x) => x.type === "pruh").every((x) => x.width >= 2.5 - 1e-6), `${w} m: ${segs}`);
+      assert.ok(p.segments.filter((x) => x.type === "lane").every((x) => x.width >= 2.5 - 1e-6), `${w} m: ${segs}`);
     }
-  } finally { C.setCity("praha"); }
+  } finally { C.setCity("prague"); }
 });
 
 test("Španělsko: katastr (osy dotazu, budova pod bodem, ne soused), pruhy z ortofota ne v Melille", async () => {

@@ -39,7 +39,7 @@ export function sideTags(tags, side) {
     // (half_on_kerb, half the car on the sidewalk, half in the roadway). kerbDepth: the car's depth.
     kerbPos,
     kerbDepth: kerbPos ? depth : 0,
-    bike: ["lane", "opposite_lane"].includes(cycle) ? "cyklopruh" : cycle === "soft_lane" ? "ochranny_pruh" : null,
+    bike: ["lane", "opposite_lane"].includes(cycle) ? "cycle_lane" : cycle === "soft_lane" ? "advisory_cycle_lane" : null,
     // A cycle track along the road, mapped on the road itself (cycleway:<side>=track; Denmark's usual way: the review of
     // 24. 11. 2026, 24 % of Copenhagen's streets), with its width where OSM has one (trackAlongRoad).
     track: cycle === "track" || cycle === "opposite_track",
@@ -59,11 +59,11 @@ export function sideTags(tags, side) {
   };
 }
 
-const BIKE_WIDTH = { cyklopruh: 1.5, ochranny_pruh: 1.5 }; // basic widths (Bára: the protective lane too 1.5 m)
+const BIKE_WIDTH = { cycle_lane: 1.5, advisory_cycle_lane: 1.5 }; // basic widths (Bára: the protective lane too 1.5 m)
 // A bike lane next to parking includes the door-opening clearance (TP 179 tab. 2, IPR Manuál
 // C.2): 1.75 m beside parallel parking, 2.0 m beside perpendicular or angled parking.
 const bikeWidth = (type, parkOrient) =>
-  !parkOrient ? BIKE_WIDTH[type] : parkOrient === "podelne" ? 1.75 : 2;
+  !parkOrient ? BIKE_WIDTH[type] : parkOrient === "parallel" ? 1.75 : 2;
 
 const MIN_LANE = 2.5; // narrowest driving lane kept when curb strips are carved out (m)
 const OSM_LANE_GIVE = 0.3; // what each lane of an estimated roadway may give up for parking tagged in OSM (m)
@@ -80,7 +80,7 @@ export const LANE_CAP_DEFAULT = 4;
 // MK I (the main network: rapid and the main collector roads) 3.75 m, as on OSM's motorways and trunks (ČSN 73
 // 6110 group A: 3.50 m lanes). A/B on the orthophoto (evaluation/archive/rules-2026-11): their marked lanes are about
 // 3.5 m; a cap of 4 m for MK II and 4.5 m for MK IV did not help, so there OSM decides.
-const LANE_CAP_CLASS = { dalnice: 3.75, mk1: 3.75 };
+const LANE_CAP_CLASS = { motorway: 3.75, local1: 3.75 };
 export const KRAJNICE_MIN = 1; // narrowest shoulder / hatched strip drawn (m)
 const BUS_FROM_SHOULDER = 2.75; // a shoulder taken for a bus lane OSM tags at that kerb (m)
 // Streets where cars commonly park at the curb even where neither TSK nor OSM says so.
@@ -141,7 +141,7 @@ export function splitRoadway(run, ctx) {
     if (st.kerbPos !== "half_on_kerb" || parked.includes(side) || !(ctx.kerbOpen ?? ["L", "R"]).includes(side)) continue;
     const w = st.kerbDepth / 2;
     if (room < w - 1e-6 || clear[side] < w - 0.1) continue;
-    edge.push({ side, type: "parkovani", w, orient: st.parkingOrient, source: "osm", position: "half_on_kerb" });
+    edge.push({ side, type: "parking", w, orient: st.parkingOrient, source: "osm", position: "half_on_kerb" });
     room -= w; clear[side] -= w;
   }
   const inner = width - edge.reduce((a, x) => a + x.w, 0);
@@ -153,7 +153,7 @@ export function splitRoadway(run, ctx) {
   const take = (side, w) => { left -= w; clear[side] -= w; };
   for (const [side, st] of [["L", sideL], ["R", sideR]]) {
     if (!st.bike) continue;
-    const w = bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "podelne" : null);
+    const w = bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
     if (fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); }
   }
   // Parking the data put there (OSM) stays when a little room is missing in an estimated roadway (the universal
@@ -166,7 +166,7 @@ export function splitRoadway(run, ctx) {
     if (!st.parking || parked.includes(side)) continue;
     const w = st.parkingWidth;
     if (fits(side, w) || ((run.guess || ctx.osmParkGive) && left + OSM_LANE_GIVE * lanesTotal >= w - 1e-6 && clear[side] >= w - 0.1)) {
-      edge.push({ side, type: "parkovani", w, orient: st.parkingOrient });
+      edge.push({ side, type: "parking", w, orient: st.parkingOrient });
       take(side, w);
     }
   }
@@ -197,20 +197,20 @@ export function splitRoadway(run, ctx) {
     const order = country.leftHand && !leftKerb ? [["L", sideL], ["R", sideR]] : [["R", sideR], ["L", sideL]];
     for (const [side, st] of order) {
       if (!lawful) break;
-      if (!(ctx.kerbOpen ?? ["L", "R"]).includes(side) || ctx.kerbBare?.includes(side) || parked.includes(side) || st.parkingNo || edge.some((x) => x.side === side && x.type === "parkovani")) continue;
+      if (!(ctx.kerbOpen ?? ["L", "R"]).includes(side) || ctx.kerbBare?.includes(side) || parked.includes(side) || st.parkingNo || edge.some((x) => x.side === side && x.type === "parking")) continue;
       // Switzerland (countries/CH.js parkByCycleLane: VRV Art. 19 Abs. 2): no parking on the roadway beside a cycle lane.
-      if (!country.parkByCycleLane && edge.some((x) => x.side === side && (x.type === "cyklopruh" || x.type === "ochranny_pruh"))) continue;
+      if (!country.parkByCycleLane && edge.some((x) => x.side === side && (x.type === "cycle_lane" || x.type === "advisory_cycle_lane"))) continue;
       const rest = width - edge.reduce((a, x) => a + x.w, 0) - GUESS_PARK_W;
       // The car's outer side, from the curb strips of this side and the strip itself.
       const own = edge.filter((x) => x.side === side).reduce((a, x) => a + x.w, 0) + GUESS_PARK_W;
       if (solidAt !== null ? (side === "R" ? solidAt - (s + own) : (e - own) - solidAt) < lawLane() - 1e-6 : rest < need - 1e-6) continue;
       const railGap = side === "R" ? lo - (s + own) : (e - own) - hi;
       if (railGap < LAW_RAIL - 1e-6) continue;
-      edge.push({ side, type: "parkovani", w: GUESS_PARK_W, orient: "podelne", source: "odhad" });
+      edge.push({ side, type: "parking", w: GUESS_PARK_W, orient: "parallel", source: "estimate" });
     }
   }
   // Parking sits at the curb, the bike lane between it and the traffic.
-  edge.sort((a, b) => (a.type === "parkovani" ? -1 : 0) - (b.type === "parkovani" ? -1 : 0));
+  edge.sort((a, b) => (a.type === "parking" ? -1 : 0) - (b.type === "parking" ? -1 : 0));
   const leftEdge = [], rightEdge = [];
   // § 25(3) holds for cars across the kerb too: the free width left beside them (lawFree), for the notice.
   const oneway = isOnewayTags(tags) || tags.junction === "roundabout";
@@ -233,13 +233,13 @@ export function splitRoadway(run, ctx) {
     // which two are the tram's; Bára 18. 11. 2026): the cars need the rest.
     const railLanes = ["railway:lanes", "railway:lanes:forward", "railway:lanes:backward"].reduce((a, k) => a + String(tags[k] || "").split("|").filter((v) => v === "tram").length, 0);
     const fitsBeside = (m) => {
-      const cars = m.filter((x) => x.type === "pruh");
+      const cars = m.filter((x) => x.type === "lane");
       const bothSides = cars.some((x) => x.e <= lo) && cars.some((x) => x.s >= hi);
       return cars.length >= Math.max(1, ctx.lanesTotal - railLanes) && (bothSides || isOnewayTags(tags));
     };
     const narrow = !fitsBeside(mid) && tramLanes(s, e, trams, dirAt, TRAM_LANE_HALF);
     if (narrow && fitsBeside(narrow)) mid = narrow;
-    if (fitsBeside(mid)) for (const x of mid) if (x.type === "tramvaj_v_pruhu") x.type = "tramvaj_pruh";
+    if (fitsBeside(mid)) for (const x of mid) if (x.type === "tram_mixed") x.type = "tram_lane";
   }
   // Tracks between the two carriageways of a dual road, which OSM maps as two one-way ways with the rails apart
   // (no embedded_rails), lie on a separate bed even where the map draws one roadway over all of it (Střelničná:
@@ -252,11 +252,11 @@ export function splitRoadway(run, ctx) {
     const wR = Math.min(lo - s, sep.R * cap), wL = Math.min(e - hi, sep.L * cap);
     if (wR >= sep.R * CAR_MIN && wL >= sep.L * CAR_MIN) {
       const src = trams.measured ? "dtm" : "osm";
-      const lanesOf = (a, b, n) => Array.from({ length: n }, (_, k) => ({ type: "pruh", s: a + (k * (b - a)) / n, e: a + ((k + 1) * (b - a)) / n, dir: dirAt(a + ((k + 0.5) * (b - a)) / n), source: src }));
+      const lanesOf = (a, b, n) => Array.from({ length: n }, (_, k) => ({ type: "lane", s: a + (k * (b - a)) / n, e: a + ((k + 1) * (b - a)) / n, dir: dirAt(a + ((k + 0.5) * (b - a)) / n), source: src }));
       const bs = s + wR, be = e - wL, bm = (bs + be) / 2;
       mid = [...lanesOf(s, bs, sep.R),
-        { type: "tramvaj", s: bs, e: bm, dir: "forward", bed: "panely", bedSource: "odhad", source: "odhad" },
-        { type: "tramvaj", s: bm, e: be, dir: "backward", bed: "panely", bedSource: "odhad", source: "odhad" },
+        { type: "tramway", s: bs, e: bm, dir: "forward", bed: "panels", bedSource: "estimate", source: "estimate" },
+        { type: "tramway", s: bm, e: be, dir: "backward", bed: "panels", bedSource: "estimate", source: "estimate" },
         ...lanesOf(be, e, sep.L)];
     }
   }
@@ -278,8 +278,8 @@ export function splitRoadway(run, ctx) {
       const both = !oneway && excess >= 2 * KRAJNICE_MIN;
       const outerL = oneway && dirAt((s + e) / 2) === (country.leftHand ? "forward" : "backward");
       const wR = both ? excess / 2 : outerL ? 0 : excess, wL = both ? excess / 2 : outerL ? excess : 0;
-      if (wR) { rightEdge.push({ type: "krajnice", s, e: s + wR, source: "odhad" }); s += wR; }
-      if (wL) { leftEdge.unshift({ type: "krajnice", s: e - wL, e, source: "odhad" }); e -= wL; }
+      if (wR) { rightEdge.push({ type: "shoulder", s, e: s + wR, source: "estimate" }); s += wR; }
+      if (wL) { leftEdge.unshift({ type: "shoulder", s: e - wL, e, source: "estimate" }); e -= wL; }
     }
     const lw = (e - s) / lanesTotal;
     // A two-way street of one OSM axis has half its lanes each way, wherever the axis lies (an axis off
@@ -290,7 +290,7 @@ export function splitRoadway(run, ctx) {
     for (let i = 0; i < lanesTotal; i++) {
       const ls = s + i * lw, le = ls + lw;
       const half = 2 * i + 1 === lanesTotal ? null : (2 * i + 1 < lanesTotal) !== !!country.leftHand ? "forward" : "backward";
-      mid.push({ type: "pruh", s: ls, e: le, dir: twoWaySingle ? undefined : (halves && half) || dirAt((ls + le) / 2) });
+      mid.push({ type: "lane", s: ls, e: le, dir: twoWaySingle ? undefined : (halves && half) || dirAt((ls + le) / 2) });
     }
     if (single) applyLaneTags(mid, tags, along);
   }
@@ -302,13 +302,13 @@ export function splitRoadway(run, ctx) {
   const curbLane = { R: mid[0], L: mid.at(-1) };
   for (const [side, st] of [["R", sideR], ["L", sideL]]) {
     const lane = curbLane[side];
-    if (st.sharrow && lane?.type === "pruh") {
-      lane.type = "pruh_piktokoridor";
+    if (st.sharrow && lane?.type === "lane") {
+      lane.type = "sharrow_lane";
       lane.bikeDir = st.contra ? flip(lane.dir) : lane.dir;
     }
   }
   for (const x of [...rightEdge, ...leftEdge]) {
-    if (x.type !== "cyklopruh" && x.type !== "ochranny_pruh") continue;
+    if (x.type !== "cycle_lane" && x.type !== "advisory_cycle_lane") continue;
     const side = x.s >= e - 1e-6 ? "L" : "R";
     const st = side === "L" ? sideL : sideR;
     const base = curbLane[side]?.dir || "forward";
@@ -320,18 +320,18 @@ export function splitRoadway(run, ctx) {
     const lane = curbLane[side];
     // bus:lanes / psv:lanes, when present, already placed the bus lanes lane by lane.
     const perLane = single && Object.keys(tags).some((k) => k.startsWith("bus:lanes") || k.startsWith("psv:lanes"));
-    if (st.bus && !perLane && lane?.type === "pruh" && mid.length > 1) lane.type = "bus";
-    if (st.shareBus && lane?.type === "bus") lane.type = "bus_cyklo";
+    if (st.bus && !perLane && lane?.type === "lane" && mid.length > 1) lane.type = "bus";
+    if (st.shareBus && lane?.type === "bus") lane.type = "bus_bike";
   }
   // A bus lane OSM tags along a kerb where all the lanes it counts are the cars' (lanes=1, oneway=yes, busway:left=lane
   // with oneway:psv=no: the contraflow bus lane of Rue La Fayette in Paris): the shoulder the cap left at that kerb, wide
   // enough for a bus, is the bus lane; contraflow on a one-way street's left (busway:<side>:oneway=-1). ?off=buskrajnice.
-  if (!ORTHO_P.off?.has("buskrajnice")) {
+  if (!ORTHO_P.off?.has("busshoulder")) {
     for (const [side, st, list] of [["R", sideR, rightEdge], ["L", sideL, leftEdge]]) {
       const lane = curbLane[side], k = side === "R" ? list.at(-1) : list[0];
-      if (!st.bus || lane?.type === "bus" || lane?.type === "bus_cyklo" || k?.type !== "krajnice" || k.e - k.s < BUS_FROM_SHOULDER) continue;
+      if (!st.bus || lane?.type === "bus" || lane?.type === "bus_bike" || k?.type !== "shoulder" || k.e - k.s < BUS_FROM_SHOULDER) continue;
       const against = tags[`busway:${st.osmSide}:oneway`] === "-1" || (isOnewayTags(tags) && st.osmSide === drivingLeft(tags) && tags["oneway:psv"] === "no");
-      k.type = st.shareBus ? "bus_cyklo" : "bus"; k.dir = against ? flip(lane?.dir || "forward") : lane?.dir || "forward"; k.source = "osm";
+      k.type = st.shareBus ? "bus_bike" : "bus"; k.dir = against ? flip(lane?.dir || "forward") : lane?.dir || "forward"; k.source = "osm";
     }
   }
   // One-way street open to cyclists both ways with no marking: they share the lane in contraflow.
@@ -389,8 +389,8 @@ function applyLaneTags(lanes, tags, along) {
   const wayBwdBike = bikeList(":backward");
   const fwdBike = sameAsWay ? wayFwdBike : wayBwdBike, bwdBike = sameAsWay ? wayBwdBike : wayFwdBike;
   const bikeOk = (v) => v === "designated" || v === "yes";
-  if (fwdBike?.length === fwd.length) fwd.forEach((l, i) => { if (l.type === "bus" && bikeOk(fwdBike[i])) l.type = "bus_cyklo"; });
-  if (bwdBike?.length === bwd.length) bwd.forEach((l, i) => { if (l.type === "bus" && bikeOk(bwdBike[i])) l.type = "bus_cyklo"; });
+  if (fwdBike?.length === fwd.length) fwd.forEach((l, i) => { if (l.type === "bus" && bikeOk(fwdBike[i])) l.type = "bus_bike"; });
+  if (bwdBike?.length === bwd.length) bwd.forEach((l, i) => { if (l.type === "bus" && bikeOk(bwdBike[i])) l.type = "bus_bike"; });
   // lanes:bus / lanes:psv on a one-way street: that many lanes from the right curb.
   const nBus = parseInt(tags["lanes:bus"] || tags["lanes:psv"], 10);
   if (oneway && nBus > 0 && nBus < lanes.length) {

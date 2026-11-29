@@ -9,4 +9,4 @@ export const fmt = (v) => `${num(v)} m`;
 // Manuál C.2: a basic lane 3.00 m in important streets, 2 × 2.75 m (2 × 2.50 m at low volumes) in calm streets.
 // Zákon 13/1997 Sb. § 6 and its decree: MK I is a rapid or a collector road (A or B), MK II a collector or service
 // road; TSK does not say which, so MK I and II take group B and only motorways group A.
-export const GROUP = { dalnice: "A", mk1: "B", mk2: "B", sil1: "B", sil2: "B", mk3: "C", sil3: "C", mk4: "D" };
+export const GROUP = { motorway: "A", local1: "B", local2: "B", road1: "B", road2: "B", local3: "C", road3: "C", local4: "D" };

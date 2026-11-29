@@ -25,14 +25,14 @@ test("sdílená zóna: v Česku jen podle značky IZ 10a, jinde i shared_space=y
   assert.equal(zoneOf({ highway: "residential", shared_space: "yes" }, "CZ"), null);
   assert.equal(zoneOf({ highway: "residential", traffic_sign: "CZ:IZ10a" }, "CZ"), "shared");
   assert.equal(zoneOf({ highway: "residential", shared_space: "yes" }, "AT"), "shared");
-  assert.deepEqual(streetSigns({ highway: "residential", shared_space: "yes" }, "AT"), [{ k: "sdilena" }]);
+  assert.deepEqual(streetSigns({ highway: "residential", shared_space: "yes" }, "AT"), [{ k: "shared_zone" }]);
 });
 
 test("značka sdílené zóny ve Švýcarsku 2.59.5 (Begegnungszone) a ve Francii B52 (zone de rencontre)", () => {
-  assert.deepEqual(streetSigns(living, "CH"), [{ k: "sdilena" }]);
-  assert.equal(signFile({ k: "sdilena" }, null, "CH"), "2.59.5");
-  assert.deepEqual(streetSigns(living, "FR"), [{ k: "sdilena" }]);
-  assert.equal(signFile({ k: "sdilena" }, null, "FR"), "B52");
+  assert.deepEqual(streetSigns(living, "CH"), [{ k: "shared_zone" }]);
+  assert.equal(signFile({ k: "shared_zone" }, null, "CH"), "2.59.5");
+  assert.deepEqual(streetSigns(living, "FR"), [{ k: "shared_zone" }]);
+  assert.equal(signFile({ k: "shared_zone" }, null, "FR"), "B52");
   assert.deepEqual(streetSigns(living, "CZ"), [{ k: "ip26a" }]);
 });
 
@@ -59,49 +59,49 @@ test("kdo je v pruhu zóny", () => {
 });
 
 test("obytná zóna s obrubami a chodníky: lidé v pruhu, dělení zůstává", () => {
-  const p = { segments: [seg("chodnik", 2), seg("pruh", 4), seg("chodnik", 2)] };
+  const p = { segments: [seg("sidewalk", 2), seg("lane", 4), seg("sidewalk", 2)] };
   assert.equal(markZones(p, living, { code: "CZ", measured: true }), 1);
-  assert.deepEqual(p.segments.map((s) => [s.type, s.zone]), [["chodnik", undefined], ["pruh", "home"], ["chodnik", undefined]]);
+  assert.deepEqual(p.segments.map((s) => [s.type, s.zone]), [["sidewalk", undefined], ["lane", "home"], ["sidewalk", undefined]]);
 });
 
 test("jednolitá plocha jen bez obrub: jedna vozovka mapy od fasády k fasádě", () => {
-  const p = { segments: [seg("zelen", 1), seg("pruh", 2.5), seg("pruh", 2.5)] };
+  const p = { segments: [seg("green", 1), seg("lane", 2.5), seg("lane", 2.5)] };
   markZones(p, { ...living, sidewalk: "both" }, { code: "CZ", measured: true });
-  assert.deepEqual(p.segments.map((s) => [s.type, s.width, s.zone]), [["zelen", 1, undefined], ["shared_space", 5, "home"]]);
+  assert.deepEqual(p.segments.map((s) => [s.type, s.width, s.zone]), [["green", 1, undefined], ["shared_space", 5, "home"]]);
   // In Switzerland the same street is a shared zone.
-  const q = { segments: [seg("pruh", 5)] };
+  const q = { segments: [seg("lane", 5)] };
   markZones(q, living, { code: "CH", measured: true });
   assert.deepEqual(q.segments.map((s) => [s.type, s.zone]), [["shared_space", "shared"]]);
 });
 
 test("jednolitá plocha jen z mapy povrchů, v odhadu nikdy (ani při sidewalk=no); s plochou v datech zůstává pruh", () => {
-  const est = () => ({ segments: [seg("pruh", 4.5, "odhad")] });
+  const est = () => ({ segments: [seg("lane", 4.5, "estimate")] });
   for (const tags of [living, { ...living, sidewalk: "no" }, { ...living, sidewalk: "both" }]) {
     const b = est();
     markZones(b, tags, { code: "DE" });
-    assert.equal(b.segments[0].type, "pruh", "odhad z OSM a ortofota sdílený prostor nedělá (Bára 29. 11. 2026)");
+    assert.equal(b.segments[0].type, "lane", "odhad z OSM a ortofota sdílený prostor nedělá (Bára 29. 11. 2026)");
   }
-  const c = { segments: [seg("plocha", 1), seg("pruh", 3)] };
+  const c = { segments: [seg("paved_area", 1), seg("lane", 3)] };
   markZones(c, living, { code: "CZ", measured: true });
-  assert.deepEqual(c.segments.map((s) => s.type), ["plocha", "pruh"]);
+  assert.deepEqual(c.segments.map((s) => s.type), ["paved_area", "lane"]);
   // A cycle street is no shared space.
-  const d = { segments: [seg("pruh", 4)] };
+  const d = { segments: [seg("lane", 4)] };
   markZones(d, { highway: "residential", bicycle_road: "yes" }, { code: "DE", measured: true });
-  assert.deepEqual([d.segments[0].type, d.segments[0].zone], ["pruh", "cycle"]);
+  assert.deepEqual([d.segments[0].type, d.segments[0].zone], ["lane", "cycle"]);
 });
 
 test("vypínač ?off=zones: žádná zóna ani jednolitá plocha", () => {
-  const p = { segments: [seg("pruh", 5)] };
+  const p = { segments: [seg("lane", 5)] };
   ORTHO_P.off = new Set(["zones"]);
   try { assert.equal(markZones(p, living, { code: "CZ", measured: true }), 0); } finally { ORTHO_P.off = null; }
-  assert.deepEqual(p.segments, [seg("pruh", 5)]);
+  assert.deepEqual(p.segments, [seg("lane", 5)]);
 });
 
 test("export do Streetmixu: sdílený prostor je jízdní pruh v úrovni vozovky; uložený soubor zónu drží", () => {
-  const { data } = toStreetmix({ segments: [{ type: "shared_space", width: 5, zone: "home" }], edges: { left: "budova", right: "budova" } }, "Ulice");
+  const { data } = toStreetmix({ segments: [{ type: "shared_space", width: 5, zone: "home" }], edges: { left: "building", right: "building" } }, "Ulice");
   const s = data.street.segments[0];
   assert.deepEqual([s.type, s.variantString, s.elevation], ["drive-lane", "outbound|car", 0]);
-  const p = cleanProfile({ segments: [{ type: "shared_space", width: 5, zone: "home" }, { type: "pruh", width: 3, zone: "nic" }, { type: "chodnik", width: 2, zone: "home" }] });
+  const p = cleanProfile({ segments: [{ type: "shared_space", width: 5, zone: "home" }, { type: "lane", width: 3, zone: "nic" }, { type: "sidewalk", width: 2, zone: "home" }] });
   assert.equal(p.segments[0].zone, "home");
   assert.equal(p.segments[1].zone, undefined, "neznámá zóna");
 });

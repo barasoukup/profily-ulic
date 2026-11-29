@@ -1,14 +1,19 @@
-// What visitors corrected and designed, from the log of edits (kind "upravy", app/public/app.js logEdits):
-// each record as a short list of changes, then the most common changes per kind (oprava = the detection was
-// wrong, navrh = what people want of their streets). Run from logging/ (wrangler signed in to Bára's account):
+// What visitors corrected and designed, from the log of edits (kind "edits", app/public/app.js logEdits):
+// each record as a short list of changes, then the most common changes per kind (correction = the detection was
+// wrong, proposal = what people want of their streets; the rows of before 29. 11. 2026 have upravy, oprava and navrh, read
+// as the new names, events.js). Run from logging/ (wrangler signed in to Bára's account):
 //   node edits.mjs            all records
-//   node edits.mjs oprava     only corrections of the data
+//   node edits.mjs correction  only corrections of the data
 import { execFileSync } from "node:child_process";
+import { eventNow } from "./events.js";
+import { LEGACY, newId } from "../app/public/legacy-ids.js";
 
-const only = process.argv[2];
-const sql = `SELECT ts, detail, city, street, lat, lon, bearing, reach_left, reach_right, way_id, profile FROM events WHERE kind='upravy'${only ? ` AND detail='${only.replace(/\W/g, "")}'` : ""} ORDER BY id`;
+// The new name and the old one of a kind or a detail, as SQL (the rows keep the names they were written with).
+const both = (table, now) => [now, ...Object.keys(LEGACY[table]).filter((k) => LEGACY[table][k] === now)].map((x) => `'${x.replace(/\W/g, "")}'`).join(", ");
+const only = process.argv[2] && newId("logDetail", process.argv[2]);
+const sql = `SELECT ts, detail, city, street, lat, lon, bearing, reach_left, reach_right, way_id, profile FROM events WHERE kind IN (${both("logKind", "edits")})${only ? ` AND detail IN (${both("logDetail", only)})` : ""} ORDER BY id`;
 const out = execFileSync("npx", ["wrangler", "d1", "execute", "profily-ulic-log", "--remote", "--json", "--command", sql], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-const rows = JSON.parse(out)[0].results;
+const rows = JSON.parse(out)[0].results.map((r) => ({ ...r, ...eventNow({ kind: "edits", detail: r.detail, city: r.city, profile: JSON.parse(r.profile) }) }));
 
 const m = (w) => `${(+w).toFixed(2).replace(".", ",")} m`;
 const name = (x) => x.t + (x.o ? ` ${x.o}` : "") + (x.e ? ` (${x.e})` : "");
@@ -41,9 +46,9 @@ function changes(a, b) {
 
 const tally = {};
 for (const r of rows) {
-  const { pred, po } = JSON.parse(r.profile);
+  const { before: pred, after: po } = r.profile;
   const list = changes(pred, po);
-  console.log(`\n${r.ts.slice(0, 16).replace("T", " ")}  ${r.detail.toUpperCase()}  ${r.street || "?"} (${r.city})  #rez=${(+r.lat).toFixed(6)},${(+r.lon).toFixed(6)},${Math.round(r.bearing * 10) / 10}${r.reach_left != null ? `,${(+r.reach_left).toFixed(1)},${(+r.reach_right).toFixed(1)}${r.way_id ? `,${r.way_id}` : ""}` : ""}`);
+  console.log(`\n${r.ts.slice(0, 16).replace("T", " ")}  ${r.detail.toUpperCase()}  ${r.street || "?"} (${r.city})  #cut=${(+r.lat).toFixed(6)},${(+r.lon).toFixed(6)},${Math.round(r.bearing * 10) / 10}${r.reach_left != null ? `,${(+r.reach_left).toFixed(1)},${(+r.reach_right).toFixed(1)}${r.way_id ? `,${r.way_id}` : ""}` : ""}`);
   for (const c of list) console.log("   " + c);
   // For the summary: a change without its widths ("pruh: … → …", "+ cyklopruh").
   for (const c of new Set(list.map((c) => c.replace(/\s*[\d,]+ m/g, "").replace(/: →$/, ": šířka")))) {

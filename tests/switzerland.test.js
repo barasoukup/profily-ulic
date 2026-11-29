@@ -48,32 +48,32 @@ test("Švýcarsko: značky SSV (2.49 zákaz zastavení, 2.50 zákaz stání, 4.0
   assert.equal(signFile({ k: "b29" }, null, "CH"), "2.50");
   assert.equal(signFile({ k: "oneway", dir: "forward" }, null, "CH"), "4.08");
   assert.equal(signFile({ k: "oneway", dir: "backward" }, null, "CH"), "2.02");
-  assert.equal(signFile({ k: "oneway", dir: "forward", plate: "protismer" }, null, "CH"), "4.08.1");
-  assert.equal(signFile({ k: "b1", plate: "obsluha" }, null, "CH"), null, "Zubringerdienst je jen text");
+  assert.equal(signFile({ k: "oneway", dir: "forward", plate: "contraflow" }, null, "CH"), "4.08.1");
+  assert.equal(signFile({ k: "b1", plate: "access_only" }, null, "CH"), null, "Zubringerdienst je jen text");
   assert.equal(signFile({ k: "b20a", v: 30 }, null, "CH"), "2.30");
-  assert.equal(signFile({ k: "ztp" }, null, "CH"), "4.17");
-  assert.equal(plateFile({ k: "ztp" }, null, "CH"), "5.34.4");
+  assert.equal(signFile({ k: "disabled" }, null, "CH"), "4.17");
+  assert.equal(plateFile({ k: "disabled" }, null, "CH"), "5.34.4");
   // The zones exactly (the review: Wohn- and Fussgängerzone were swapped). A living street is a Begegnungszone, a shared
   // zone (Bára 29. 11. 2026); Switzerland has no home zone of its own since 2002.
-  assert.equal(signFile({ k: "sdilena" }, null, "CH"), "2.59.5", "sdílená zóna = Begegnungszone");
+  assert.equal(signFile({ k: "shared_zone" }, null, "CH"), "2.59.5", "sdílená zóna = Begegnungszone");
   assert.equal(signFile({ k: "ip26a" }, null, "CH"), null);
   assert.equal(signFile({ k: "ip27a" }, null, "CH"), "2.59.3", "pěší zóna = Fussgängerzone");
-  assert.equal(signFile({ k: "zona30" }, null, "CH"), "2.59.1");
+  assert.equal(signFile({ k: "zone30" }, null, "CH"), "2.59.1");
   assert.equal(signFile({ k: "c9a" }, null, "CH"), "2.63.1");
   assert.equal(signFile({ k: "c10a" }, null, "CH"), "2.63");
   assert.equal(signFile({ k: "ip20a" }, null, "CH"), "2.64");
   assert.match(signLabel({ k: "b28" }, "CH"), /^SSV 2\.49 /);
   assert.equal(signFile({ k: "b28" }, null, "LI"), "2.49", "Lichtenštejnsko má stejná čísla");
-  C.setCity("praha");
+  C.setCity("prague");
 });
 
 test("Švýcarsko: normy podle kantonálních příruček, bez varování, kde zdroj chybí; Lichtenštejnsko jako Švýcarsko se svým zákonem", async () => {
   const { COUNTRIES } = await import("../app/public/countries/index.js");
   const CH = COUNTRIES.CH, LI = COUNTRIES.LI;
-  assert.equal(CH.limits({ type: "chodnik" }, [{ type: "chodnik" }], 0).min, 1.8);
-  assert.equal(CH.limits({ type: "cyklopruh" }, [{ type: "cyklopruh" }], 0).min, 1.5);
-  assert.equal(CH.limits({ type: "cyklopruh" }, [{ type: "cyklopruh" }, { type: "parkovani" }], 0).min, 2);
-  assert.equal(CH.limits({ type: "pruh", roadClass: "residential" }, [{ type: "pruh" }], 0), null, "místní ulice: zdroj nenalezen");
+  assert.equal(CH.limits({ type: "sidewalk" }, [{ type: "sidewalk" }], 0).min, 1.8);
+  assert.equal(CH.limits({ type: "cycle_lane" }, [{ type: "cycle_lane" }], 0).min, 1.5);
+  assert.equal(CH.limits({ type: "cycle_lane" }, [{ type: "cycle_lane" }, { type: "parking" }], 0).min, 2);
+  assert.equal(CH.limits({ type: "lane", roadClass: "residential" }, [{ type: "lane" }], 0), null, "místní ulice: zdroj nenalezen");
   assert.deepEqual(CH.tramBelt({}, 6), []);
   assert.equal(CH.lawNeed(true, 1, 2.5), 3);
   assert.equal(CH.lawNeed(false, 2, 2.5), 5);
@@ -121,7 +121,7 @@ test("Švýcarsko: zákonný odhad stání nedá auta vedle cyklopruhu (VRV čl.
   assert.equal(COUNTRIES.LI.parkByCycleLane, false);
   assert.equal(D.default.parkByCycleLane, true);
   assert.equal(COUNTRIES.CZ.parkByCycleLane ?? D.default.parkByCycleLane, true);
-  C.setCity("praha");
+  C.setCity("prague");
 });
 
 test("Švýcarsko: obousměrka 10 m s cyklopruhy nemá odhadnuté stání (VRV čl. 19 odst. 2), bez cyklopruhů ano", async () => {
@@ -139,8 +139,8 @@ test("Švýcarsko: obousměrka 10 m s cyklopruhy nemá odhadnuté stání (VRV �
   try {
     const lanes = road(10, { "cycleway:both": "lane" }), plain = road(10, {});
     const s = (p) => p.segments.map((x) => `${x.type} ${x.width.toFixed(2)}`).join(", ");
-    assert.ok(lanes.segments.some((x) => x.type === "cyklopruh"), s(lanes));
-    assert.equal(lanes.segments.filter((x) => x.type === "parkovani" && x.source === "odhad").length, 0, s(lanes));
-    assert.ok(plain.segments.some((x) => x.type === "parkovani" && x.source === "odhad"), s(plain));
-  } finally { C.setCity("praha"); }
+    assert.ok(lanes.segments.some((x) => x.type === "cycle_lane"), s(lanes));
+    assert.equal(lanes.segments.filter((x) => x.type === "parking" && x.source === "estimate").length, 0, s(lanes));
+    assert.ok(plain.segments.some((x) => x.type === "parking" && x.source === "estimate"), s(plain));
+  } finally { C.setCity("prague"); }
 });

@@ -11,7 +11,7 @@ const DTM_WFS = ["https://jck.krajdtm.cz", "https://pak.krajdtm.cz", "https://vy
   "https://dtm.jmk.cz", "https://dtm.kraj-lbc.cz", "https://dtm.kr-karlovarsky.cz", "https://dtm.zlinskykraj.cz"];
 
 // Order of the city switch.
-export const NAMES = { praha: "Praha", brno: "Brno", jihlava: "Jihlava", most: "Most", opava: "Opava", pardubice: "Pardubice", plzen: "Plzeň", usti: "Ústí nad Labem",
+export const NAMES = { prague: "Praha", brno: "Brno", jihlava: "Jihlava", most: "Most", opava: "Opava", pardubice: "Pardubice", plzen: "Plzeň", usti: "Ústí nad Labem",
   ostrava: "Ostrava", "frydek-mistek": "Frýdek-Místek", karvina: "Karviná", trebic: "Třebíč", prerov: "Přerov" };
 
 export const SITES = {
@@ -23,7 +23,7 @@ export const SITES = {
     description: "Příčné profily brněnských ulic od fasády k fasádě z technické mapy Jihomoravského kraje, otevřených dat Brna a OpenStreetMap. Profil upravíte, porovnáte se stavem a uložíte jako obrázek.",
     ogDescription: "Příčné profily brněnských ulic z technické mapy a otevřených dat Brna: od fasády k fasádě, upravitelné, s brněnskými ilustracemi.",
     ogAlt: "Příčný profil brněnské ulice s tramvajemi, chodníky a domy, vedle název Profily ulic",
-    stav: "z technické mapy, dat Brna a OSM",
+    existing: "z technické mapy, dat Brna a OSM",
     parking: "úseky placeného stání",
     // Map images from Brno's GIS and the DMVS (ČÚZK); on a click the city's GIS and open data (ArcGIS Online).
     img: ["https://gis.brno.cz", "https://dmvs.cuzk.gov.cz"],
@@ -39,7 +39,7 @@ export const SITES = {
     description: "Příčné profily jihlavských ulic od fasády k fasádě z pasportu komunikací a dat města Jihlavy a OpenStreetMap. Profil upravíte, porovnáte se stavem a uložíte jako obrázek.",
     ogDescription: "Příčné profily jihlavských ulic z pasportu komunikací a dat města: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil jihlavské ulice s trolejbusem v pruhu pro BUS, chodníky a domy, vedle název Profily ulic",
-    stav: "z dat města Jihlavy a OSM",
+    existing: "z dat města Jihlavy a OSM",
     parking: "parkovací místa města",
     img: ["https://gis.jihlava-city.cz"],
     connect: ["https://gis.jihlava-city.cz", "https://ags.cuzk.gov.cz"], // RÚIAN of ČÚZK for the houses
@@ -54,7 +54,7 @@ export const SITES = {
     description: "Příčné profily mosteckých ulic od fasády k fasádě z technické mapy města Mostu a OpenStreetMap. Profil upravíte, porovnáte se stavem a uložíte jako obrázek.",
     ogDescription: "Příčné profily mosteckých ulic z technické mapy a dat města: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil mostecké ulice s tramvají, chodníky a domy, vedle název Profily ulic",
-    stav: "z technické mapy Mostu a OSM",
+    existing: "z technické mapy Mostu a OSM",
     parking: "parkoviště z technické mapy",
     img: ["https://mapy.mesto-most.cz"],
     connect: ["https://mapy.mesto-most.cz", "https://ags.cuzk.gov.cz"],
@@ -69,7 +69,7 @@ export const SITES = {
     description: "Příčné profily opavských ulic od fasády k fasádě z účelové mapy a dat města Opavy a OpenStreetMap. Profil upravíte, porovnáte se stavem a uložíte jako obrázek.",
     ogDescription: "Příčné profily opavských ulic z účelové mapy a dat města: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil opavské ulice s trolejbusem, chodníky a domy, vedle název Profily ulic",
-    stav: "z účelové mapy Opavy a OSM",
+    existing: "z účelové mapy Opavy a OSM",
     parking: "parkovací stání města",
     img: ["https://mapy.opava-city.cz"],
     connect: ["https://mapy.opava-city.cz", "https://ags.cuzk.gov.cz"],
@@ -86,7 +86,7 @@ export const SITES = {
     ogAlt: "Příčný profil pardubické ulice s trolejbusem, chodníky a domy, vedle název Profily ulic",
     // The card's data line and credit (tools/build_og.mjs): no town data, the DTM of ČÚZK.
     ogData: "z technické mapy ČÚZK a OSM.", ogCredit: "Pardubický kraj, ČÚZK, OSM",
-    stav: "z technické mapy ČÚZK a OSM",
+    existing: "z technické mapy ČÚZK a OSM",
     parking: "parkoviště z technické mapy",
     // The national DTM (map images and the type of a surface), the regions' DTM as WFS (dtmwfs.js, anywhere in
     // the nine regions that have it) and RÚIAN of ČÚZK; no town GIS.
@@ -103,7 +103,7 @@ export const SITES = {
     description: "Příčné profily plzeňských ulic od fasády k fasádě z technické mapy a dat města Plzně a OpenStreetMap. Profil upravíte, porovnáte se stavem a uložíte jako obrázek.",
     ogDescription: "Příčné profily plzeňských ulic z technické mapy a dat města: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil plzeňské ulice s tramvají, chodníky a domy, vedle název Profily ulic",
-    stav: "z technické mapy Plzně a OSM",
+    existing: "z technické mapy Plzně a OSM",
     parking: "parkoviště z technické mapy a placené zóny",
     img: ["https://ags.plzen.eu"],
     // RÚIAN of ČÚZK for a house outside the city's 3D buildings (gis.js ruianBuilding).
@@ -120,7 +120,7 @@ export const SITES = {
     ogDescription: "Příčné profily ústeckých ulic z technické mapy ČÚZK a parkovacích míst města: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil ústecké ulice s chodníky, stáním a domy, vedle název Profily ulic",
     ogData: "z technické mapy ČÚZK, dat města a OSM.", ogCredit: "Ústecký kraj, ČÚZK, Ústí nad Labem, OSM",
-    stav: "z technické mapy ČÚZK, dat Ústí a OSM",
+    existing: "z technické mapy ČÚZK, dat Ústí a OSM",
     parking: "parkovací místa města",
     // The national DTM and RÚIAN of ČÚZK; on a click the town's parking places (mapy.usti.cz).
     img: ["https://dmvs.cuzk.gov.cz"],
@@ -139,7 +139,7 @@ export const SITES = {
     description: "Příčné profily ostravských ulic od fasády k fasádě z technické mapy města Ostravy a OpenStreetMap. Profil upravíte, porovnáte se stavem a uložíte jako obrázek.",
     ogDescription: "Příčné profily ostravských ulic z technické mapy města: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil ostravské ulice s tramvají, chodníky a domy, vedle název Profily ulic",
-    stav: "z technické mapy Ostravy a OSM",
+    existing: "z technické mapy Ostravy a OSM",
     parking: "úseky placeného stání",
     img: [],
     // The city's ArcGIS (technical map, tram axes, paid parking); RÚIAN of ČÚZK for the houses.
@@ -155,7 +155,7 @@ export const SITES = {
     ogDescription: "Příčné profily ulic Frýdku-Místku z pasportu komunikací a technické mapy: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil ulice ve Frýdku-Místku s chodníky a domy, vedle název Profily ulic",
     ogData: "z pasportu města, technické mapy ČÚZK a OSM.", ogCredit: "Frýdek-Místek, Moravskoslezský kraj, ČÚZK, OSM",
-    stav: "z pasportu Frýdku-Místku, technické mapy ČÚZK a OSM",
+    existing: "z pasportu Frýdku-Místku, technické mapy ČÚZK a OSM",
     parking: "parkoviště z technické mapy",
     img: ["https://dmvs.cuzk.gov.cz"],
     // The town's T-MAPY WFS (passports of roads, green, furniture, lighting); the national DTM and RÚIAN of ČÚZK.
@@ -172,7 +172,7 @@ export const SITES = {
     ogDescription: "Příčné profily karvinských ulic z pasportu komunikací a technické mapy: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil karvinské ulice s chodníky a domy, vedle název Profily ulic",
     ogData: "z pasportu města, technické mapy ČÚZK a OSM.", ogCredit: "Karviná, Moravskoslezský kraj, ČÚZK, OSM",
-    stav: "z pasportu Karviné, technické mapy ČÚZK a OSM",
+    existing: "z pasportu Karviné, technické mapy ČÚZK a OSM",
     parking: "parkoviště z technické mapy",
     img: ["https://dmvs.cuzk.gov.cz"],
     connect: ["https://gis.karvina.cz", "https://dmvs.cuzk.gov.cz", "https://ags.cuzk.gov.cz"],
@@ -188,7 +188,7 @@ export const SITES = {
     ogDescription: "Příčné profily třebíčských ulic z pasportu komunikací a technické mapy: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil třebíčské ulice s chodníky a domy, vedle název Profily ulic",
     ogData: "z pasportu města, technické mapy ČÚZK a OSM.", ogCredit: "Třebíč, Kraj Vysočina, ČÚZK, OSM",
-    stav: "z pasportu Třebíče, technické mapy ČÚZK a OSM",
+    existing: "z pasportu Třebíče, technické mapy ČÚZK a OSM",
     parking: "parkoviště z pasportu a technické mapy",
     img: ["https://dmvs.cuzk.gov.cz"],
     connect: ["https://gis.trebic.cz", "https://dmvs.cuzk.gov.cz", "https://ags.cuzk.gov.cz"],
@@ -203,7 +203,7 @@ export const SITES = {
     description: "Příčné profily přerovských ulic od fasády k fasádě z technické mapy města Přerova a OpenStreetMap. Profil upravíte, porovnáte se stavem a uložíte jako obrázek.",
     ogDescription: "Příčné profily přerovských ulic z technické mapy města: od fasády k fasádě, upravitelné.",
     ogAlt: "Příčný profil přerovské ulice s chodníky a domy, vedle název Profily ulic",
-    stav: "z technické mapy Přerova a OSM",
+    existing: "z technické mapy Přerova a OSM",
     parking: "parkoviště z technické mapy",
     img: [],
     // The city's technical map as vector tiles (ArcGIS VectorTileServer); RÚIAN of ČÚZK for the houses.

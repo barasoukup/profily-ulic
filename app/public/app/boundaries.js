@@ -7,7 +7,7 @@ const statesJson = fetch("states.json").then((r) => (r.ok ? r.json() : null), ()
 // and the territories of the Slovak towns' sources. Without them those cuts are their state's rest.
 const townsJson = Promise.all(["towns-sk.json", "towns-at.json"].map((f) => fetch(f).then((r) => (r.ok ? r.json() : null), () => null)));
 export const TOWN_BOUNDS = await fetch("towns.json").then((r) => (r.ok ? r.json() : null), () => null);
-// Without the file every cut keeps the current city (rather than all becoming "cesko").
+// Without the file every cut keeps the current city (rather than all becoming "czechia").
 if (TOWN_BOUNDS) loadBounds(TOWN_BOUNDS); else console.warn("towns.json se nenačetl: město se podle polohy nepozná");
 // The states (tools/build_boundaries.mjs): a cut outside the cities is in Czechia, in Slovakia or elsewhere (city.js cityAt).
 // Loaded with the cities' file (both before the first cut, a linked one included).

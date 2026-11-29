@@ -37,7 +37,7 @@ vnitřní podobu kódu.
 
 | Pravidlo | Hlídá |
 |---|---|
-| Názvy v kódu a souborech anglicky (nové identifikátory, id, soubory, složky: `austria`, `signs-AT`); stávající česká id v uložených řezech a logu se nepřejmenovávají. | recenzent |
+| Názvy v kódu a souborech anglicky (nové identifikátory, id, soubory, složky: `austria`, `signs-AT`). Id v datech řezů, odkazu, adrese, úložišti a logu jsou od 29. 11. 2026 anglicky; stará česká jen čte převodní tabulka `app/public/legacy-ids.js` (`docs/english-ids.md`). | test (`tests/legacy-ids.test.js`) |
 | Text pro uživatele vždy přes `t("oblast.jméno")` s klíčem anglicky a textem ve všech 24 `app/public/locales/<jazyk>.json` (čeština v `cs.json`); nový text `node tools/i18n_add.mjs <klíč> "<cs>" "<en>"`. | `tests/i18n.test.js` |
 | Jazyk ≠ stát: jazyky malými (cs, sk, en), státy velkými ISO (CZ, SK, AT). Podmínka na stát jen v `app/public/countries/<ISO>.js`, jinde ne. | test (podmínky na stát, dnešní výjimky jen méně) |
 | Sdílený kód bez výjimek pro jedno město nebo stát: oprava je obecná. Výjimka jen s měřením, že obecná oprava škodí; jinak se výjimka odstraní. | recenzent |

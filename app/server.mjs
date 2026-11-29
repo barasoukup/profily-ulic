@@ -6,6 +6,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SITES } from "../tools/cities.mjs";
+import { LEGACY } from "./public/legacy-ids.js";
 import { TILE, decodeTile, mergePieces } from "./public/osmtile.js";
 import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKOVANI, PARKING_LAYERS, parkingFields, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./public/queries.js";
 
@@ -179,6 +180,9 @@ function pointParam(url, d = 5) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
+  // The API's Czech paths of before 29. 11. 2026 (/api/parkovani …) answer as the English ones (legacy-ids.js api).
+  const api = /^\/api\/([a-z]+)$/.exec(url.pathname)?.[1];
+  if (api && Object.hasOwn(LEGACY.api, api)) url.pathname = `/api/${LEGACY.api[api]}`;
   try {
     // Evaluations only (EVAL_SAVE=1, never in the deployed site, which is static): a page script saves its results
     // into evaluation/universal/data/<name>.json (evaluation/universal, Bára 17. 11. 2026).
@@ -209,26 +213,26 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { "Content-Type": TYPES[".json"] });
       return res.end(body);
     }
-    if (url.pathname === "/api/parkovani") {
+    if (url.pathname === "/api/parking") {
       const bbox = bboxParam(url);
       // The answer is the same either way, only the order of requests differs: one cache entry.
       const body = await cached("parkovani2", bbox, () => parkovani(bbox, url.searchParams.get("zone") === "1"));
       res.writeHead(200, { "Content-Type": TYPES[".json"] });
       return res.end(body);
     }
-    if (url.pathname === "/api/podlaznost") {
+    if (url.pathname === "/api/floors") {
       const [lat, lon] = pointParam(url, 6);
       const body = await cached("podlaznost3", `${lat},${lon}`, () => podlaznost(lat, lon));
       res.writeHead(200, { "Content-Type": TYPES[".json"] });
       return res.end(body);
     }
-    if (url.pathname === "/api/linie") {
+    if (url.pathname === "/api/lines") {
       const bbox = bboxParam(url);
       const body = await cached("linie", bbox, () => koleje(bbox));
       res.writeHead(200, { "Content-Type": TYPES[".json"] });
       return res.end(body);
     }
-    if (url.pathname === "/api/body") {
+    if (url.pathname === "/api/points") {
       const bbox = bboxParam(url);
       const body = await cached("body", bbox, () => koleje(bbox, TM_POINTS, POINT_WHERE));
       res.writeHead(200, { "Content-Type": TYPES[".json"] });
@@ -256,7 +260,7 @@ const server = http.createServer(async (req, res) => {
     // (Only the page: the folder also holds the city's illustrations.)
     const site = Object.keys(SITES).find((c) => [c, `${c}/`, `${c}/index.html`].includes(rel));
     if (site) {
-      res.writeHead(302, { Location: `/?mesto=${site}` });
+      res.writeHead(302, { Location: `/?city=${site}` });
       return res.end();
     }
     // data/… (OSM tiles, parking zones) is served from app/data, as the web build places it next to the app.
@@ -264,7 +268,7 @@ const server = http.createServer(async (req, res) => {
     const base = rel.startsWith("data/") ? dataDir : PUBLIC;
     const file = path.normalize(path.join(base, rel.startsWith("data/") ? rel.slice(5) : rel));
     if (!file.startsWith(base + path.sep)) throw Object.assign(new Error("forbidden"), { code: "ENOENT" });
-    // A byte range (the packed OSM tiles of a country, ?osm=balik: osmpack.js reads them in pieces, as from R2).
+    // A byte range (the packed OSM tiles of a country, ?osm=pack: osmpack.js reads them in pieces, as from R2).
     const range = /^bytes=(\d+)-(\d+)$/.exec(req.headers.range || "");
     if (range && rel.startsWith("data/")) {
       const fh = await fs.open(file);

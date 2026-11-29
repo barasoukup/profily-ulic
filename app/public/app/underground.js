@@ -7,17 +7,20 @@ import { layersControl } from "./basemaps.js";
 import { map } from "./map.js";
 import { cutSpan } from "./reach.js";
 import { state, $, render } from "./state.js";
+import { storedItem } from "./storage.js";
+
+const NETWORKS_KEY = "profily-networks";
 
 // Networks under the street (site.js, a trial, Prague only): off by default; the switch by the profile asks for
 // them, draws them under the Stav profile and turns on their own layer of the map (which the layer control can
 // then turn off alone).
-function siteOn() { try { return localStorage.getItem("profily-site") === "1"; } catch { return false; } }
-// ?site=1 in a link turns it on (for trying it out).
-if (flag("site") === "1") try { localStorage.setItem("profily-site", "1"); } catch {}
+function siteOn() { try { return storedItem(localStorage, NETWORKS_KEY) === "1"; } catch { return false; } }
+// ?networks=1 in a link (?site=1 before 29. 11. 2026) turns it on (for trying it out).
+if (flag("networks") === "1") try { localStorage.setItem(NETWORKS_KEY, "1"); } catch {}
 $("#site-btn").setAttribute("aria-pressed", String(siteOn()));
 $("#site-btn").onclick = () => {
   const on = !siteOn();
-  try { localStorage.setItem("profily-site", on ? "1" : "0"); } catch {}
+  try { localStorage.setItem(NETWORKS_KEY, on ? "1" : "0"); } catch {}
   $("#site-btn").setAttribute("aria-pressed", String(on));
   if (on) map.addLayer(netLayer); else map.removeLayer(netLayer);
   loadUnderground();
@@ -27,7 +30,7 @@ export function loadUnderground() {
   // Only where a city publishes its networks (Prague, Brno): elsewhere no switch at all; asked only when switched on.
   const net = state.cut ? netAt(state.cut.city, state.cut.lat, state.cut.lon) : null, here = !!net;
   if (here !== netInControl) { if (here) layersControl.addOverlay(netLayer, tr("common.undergroundNetworks")); else layersControl.removeLayer(netLayer); netInControl = here; }
-  $("#site-btn").hidden = !here || state.mode === "porovnat";
+  $("#site-btn").hidden = !here || state.mode === "compare";
   $("#net-hint").hidden = !undergroundFor();
   if (here) $("#net-hint").textContent = `${tr("app.undergroundNetworksNotExports")} ${net.credit()}`;
   if (!siteOn() || !here || state.underground?.cut === state.cut) return;
@@ -57,5 +60,5 @@ export function drawNetLines() {
 export function undergroundFor() {
   const items = state.underground?.cut === state.cut ? state.underground.items : null;
   // In Stav and Návrh (a design wider or narrower than the street has them stretched to it), not in Porovnat.
-  return siteOn() && state.mode !== "porovnat" && items?.length ? { items, span: cutSpan(state.cut), kinds: NET_KINDS } : null;
+  return siteOn() && state.mode !== "compare" && items?.length ? { items, span: cutSpan(state.cut), kinds: NET_KINDS } : null;
 }

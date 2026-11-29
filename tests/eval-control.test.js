@@ -18,12 +18,12 @@ test("control set: two recorded cuts give 0 changes", async () => {
 
 test("control set: an expected value that no longer holds is a changed cut", async () => {
   const worse = structuredClone(control);
-  worse.cuts[1].hash.stav = "0000000000"; // as if the profile of the second cut were another
-  worse.cuts[1].parts = "pruh 3";
+  worse.cuts[1].hash.existing = "0000000000"; // as if the profile of the second cut were another
+  worse.cuts[1].parts = "lane 3";
   const res = await checkControl({ control: worse, data: DIR });
   assert.equal(res.changed.length, 1);
   assert.equal(res.changed[0].name, worse.cuts[1].name);
-  assert.deepEqual(res.changed[0].fields, ["stav"]);
-  assert.equal(res.changed[0].before.parts, "pruh 3");
-  assert.match(formatCheck(res), new RegExp(`${worse.cuts[1].name}.*stav`));
+  assert.deepEqual(res.changed[0].fields, ["existing"]);
+  assert.equal(res.changed[0].before.parts, "lane 3");
+  assert.match(formatCheck(res), new RegExp(`${worse.cuts[1].name}.*existing`));
 });

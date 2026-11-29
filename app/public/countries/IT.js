@@ -21,32 +21,32 @@ const IT_LANE = { min: 0, zaklad: 2.75, why: t("country.it.laneLocalStreetCatego
 const inZone = (segs, k) => (segs || []).some((x) => x?.signs?.some((g) => g.k === k));
 function limitsIT(s, segs = [], i = -1) {
   switch (s.type) {
-    case "chodnik":
+    case "sidewalk":
       return { min: 0.9, zaklad: 1.5, why: t("country.it.sidewalkAccessibleRouteLeast") };
-    case "chodnik_kola": case "stezka_sdilena":
+    case "sidewalk_bikes": case "shared_path":
       // D.M. 557/1999 art. 4 c. 5: a shared path "adeguatamente incrementata" over the minima of art. 7, without a figure
       // (a recommendation): orange below the two-way cycle track's 2.5 m, no red.
       return { min: 0, zaklad: 2.5, why: t("country.it.sharedPathPedestriansCyclists") };
-    case "cyklopruh":
+    case "cycle_lane":
       return { min: 1, zaklad: 1.5, why: t("country.it.oneWayCycleLane") };
-    case "cyklostezka": {
+    case "cycle_track": {
       // D.M. 557/1999 art. 7 c. 1: 1.50 m a lane, two lanes 1.25 m each (2.50 m); c. 2: 1.00 m on a short stretch. A track
       // without a direction is two-way (OSM's default for a cycleway); derive.js cycleTrack splits a wide two-way one in halves.
       if (!s.dir) return { min: 1, zaklad: 2.5, why: t("country.it.twoWayCycleTrack") };
-      const half = [segs[i - 1], segs[i + 1]].some((x) => x?.type === "cyklostezka" && x.dir && x.dir !== s.dir);
+      const half = [segs[i - 1], segs[i + 1]].some((x) => x?.type === "cycle_track" && x.dir && x.dir !== s.dir);
       return half ? { min: 1, zaklad: 1.25, why: t("country.it.halfTwoWayCycle") }
         : { min: 1, zaklad: 1.5, why: t("country.it.oneWayCycleLane") };
     }
     case "bus":
       // Binding only for new roads (as the sidewalk's 1.5 m): orange, not red (the review of 23. 11. 2026).
       return { min: 0, zaklad: 3.5, why: t("country.it.busLane35") };
-    case "pruh": case "pruh_piktokoridor": {
+    case "lane": case "sharrow_lane": {
       if (s.turn || inZone(segs, "ip26a")) return null;
       return IT_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x?.roadClass)?.roadClass]] || IT_LANE;
     }
-    case "parkovani":
-      if (s.orient === "sikme") return { min: 0, zaklad: 4.8, why: t("country.it.angledParking45Strip") };
-      return s.orient === "kolme" ? { min: 0, zaklad: 5, why: t("country.it.perpendicularParkingStrip5") }
+    case "parking":
+      if (s.orient === "angled") return { min: 0, zaklad: 4.8, why: t("country.it.angledParking45Strip") };
+      return s.orient === "perpendicular" ? { min: 0, zaklad: 5, why: t("country.it.perpendicularParkingStrip5") }
         : { min: 1.8, zaklad: 2, why: t("country.it.parallelParkingStrip2") };
     default:
       return null;
@@ -57,24 +57,24 @@ function limitsIT(s, segs = [], i = -1) {
 // 495/1992, figures II.x; Wikimedia Commons). Texts of official acts are not protected (art. 5 of L. 633/1941), the
 // figures read as part of them (NORMS.md C). Italy has no sign of a shared zone, a cycle street or a cycle zone; a
 // reserved bus lane is a panel "Uso corsie" (II.337–340) Commons does not draw: no sign.
-const IT_FILE = { b1: "II-46", b11: "II-58", b8: "II-55", b30: "II-54", b28: "II-75", b29: "II-74", ip11a: "II-76", ztp: "II-79a-invalidi", ip14a: "II-345-autostrada",
-  ip15a: "II-314", zona30: "II-323a-30", ip26a: "II-318", ip27a: "II-320", c8a: "II-90", c9a: "II-92b", c10a: "II-92a", c7a: "II-88" };
+const IT_FILE = { b1: "II-46", b11: "II-58", b8: "II-55", b30: "II-54", b28: "II-75", b29: "II-74", ip11a: "II-76", disabled: "II-79a-invalidi", ip14a: "II-345-autostrada",
+  ip15a: "II-314", zone30: "II-323a-30", ip26a: "II-318", ip27a: "II-320", c8a: "II-90", c9a: "II-92b", c10a: "II-92a", c7a: "II-88" };
 const IT_CODE = { ...Object.fromEntries(Object.entries(IT_FILE).map(([k, v]) => [k, v.replace(/^II-(\d+)([a-z]?).*$/, (m, n, l) => `II.${n}${l ? `/${l}` : ""}`)])) };
 const IT_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // II.349 where the lane goes away (a one-way street), II.47 where it comes towards the viewer (no entry); with cyclists
   // in contraflow II.47 with the plate II.4/b and a bicycle (drawn in the file).
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? "II-47-plus-II-4b" : "II-47") : "II-349";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? "II-47-plus-II-4b" : "II-47") : "II-349";
   if (s.k === "b20a") return IT_SPEEDS.includes(s.v) ? `II-50-${s.v}` : null;
   // An area pedonale lets bikes in by itself (CdS art. 3 point 2; NORMS.md B3): no plate needed.
   if (s.k === "ip27a") return IT_FILE.ip27a;
-  if (s.plate && !["podelne", "kolme", "sikme", "protismer"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled", "contraflow"].includes(s.plate)) return null;
   return IT_FILE[s.k] || null;
 }
 // A one-way sign from the data has no direction of its own (signs.js; signFile takes the part's): the label names both
 // figures then, as the Czech "IP 4b / B 2". II.58 bans "autoveicoli", not motorcycles (NORMS.md C2): its own name.
-const onewayCode = (x) => (x.dir === "backward" ? "II.47" : x.dir === "forward" ? "II.349" : "II.349 / II.47") + (x.plate === "protismer" && x.dir !== "forward" ? " + II.4/b" : "");
+const onewayCode = (x) => (x.dir === "backward" ? "II.47" : x.dir === "forward" ? "II.349" : "II.349 / II.47") + (x.plate === "contraflow" && x.dir !== "forward" ? " + II.4/b" : "");
 const signLabel = (x, own, label) => {
   if (x.k === "b11") return `${IT_CODE.b11} ${t("country.it.noEntryCarsMotorcycles")}`;
   const code = x.k === "oneway" ? onewayCode(x) : x.k === "b20a" ? "II.50" : IT_CODE[x.k];

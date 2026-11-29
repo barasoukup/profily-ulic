@@ -32,7 +32,7 @@ const naTown = (p) => (p ? NA_TOWNS.find((t) => inOldTown(t.places, p)) : undefi
 const NA_FLATS = new Set(["apartments", "dormitory", "condominium"]);
 const NA_SHOPS = new Set(["retail", "commercial", "shop", "supermarket", "restaurant", "kiosk"]);
 const NA_ROWS = new Set(["terrace", "semidetached_house", "townhouse"]);
-const NA_OWN = new Set(["kostel", "garaz"]); // a look of the house's use stays
+const NA_OWN = new Set(["church_house", "garage_house"]); // a look of the house's use stays
 // What a footprint covers (m²) and one house of a joined row (block: derive.js blockShape).
 const partArea = (b) => (b ? (b.length * b.width * b.fill) / Math.max(1, b.parts) : 0);
 const inRow = (b) => !!b && b.parts >= 3;
@@ -41,12 +41,12 @@ const inRow = (b) => !!b && b.parts >= 3;
 export function northAmericaLook(style, info, n) {
   const type = info?.type, b = info?.block, y = yearOf(info), p = placeOf(info), town = naTown(p), area = partArea(b);
   if (NA_OWN.has(style)) return undefined;
-  if (style === "skola") return n >= 5 ? "kancelar" : "brickblock"; // not the Czech school's red roof
-  if (style === "hala") return NA_SHOPS.has(type) ? (n >= 2 || inRow(b) ? "mainstreet" : "stripmall") : undefined; // works and warehouses stay halls
-  const office = style === "kancelar" || info?.office || (OFFICE.has(type) && type !== "commercial" && type !== "hotel");
+  if (style === "school_house") return n >= 5 ? "office_block" : "brickblock"; // not the Czech school's red roof
+  if (style === "hall") return NA_SHOPS.has(type) ? (n >= 2 || inRow(b) ? "mainstreet" : "stripmall") : undefined; // works and warehouses stay halls
+  const office = style === "office_block" || info?.office || (OFFICE.has(type) && type !== "commercial" && type !== "hotel");
   // An office of masonry walls (CAMA) is no glass tower (evaluation/north-america-art/cama).
-  if (office) return y >= 1990 && n >= 10 && !/brick|stone|concrete/.test(info?.material || "") ? "glasstower" : "kancelar";
-  if (NA_SHOPS.has(type)) return n >= 5 ? (y >= 1990 ? "podium" : "kancelar") : n >= 2 || (!n && inRow(b)) ? "mainstreet" : "stripmall";
+  if (office) return y >= 1990 && n >= 10 && !/brick|stone|concrete/.test(info?.material || "") ? "glasstower" : "office_block";
+  if (NA_SHOPS.has(type)) return n >= 5 ? (y >= 1990 ? "podium" : "office_block") : n >= 2 || (!n && inRow(b)) ? "mainstreet" : "stripmall";
   const row = () => {
     // A joined row of no known kind at the sidewalk of a main street: shops (Queen Street West; the review of 25. 11. 2026).
     if (info?.main && info.atWalk && inRow(b) && !HOUSE_TYPES.has(type) && !NA_ROWS.has(type)) return "mainstreet";
@@ -59,19 +59,19 @@ export function northAmericaLook(style, info, n) {
     return town.look;
   };
   const flats = () => {
-    if (y >= 1990) return n >= 8 ? "glasstower" : !n || n >= 4 ? "podium" : "moderni";
+    if (y >= 1990) return n >= 8 ? "glasstower" : !n || n >= 4 ? "podium" : "modern";
     if (y >= 1946 && n >= 6) return "slab";
     if (!y && n >= 13) return "slab";
     if (town?.tall && n >= 5 && n <= 6 && !(y > 1920)) return town.tall;
     return "brickblock";
   };
   if (NA_FLATS.has(type) || type === "hotel") return flats();
-  if (n >= 5) return inRow(b) && town?.tall && n <= 6 ? town.tall : !type && !y && p && inOldTown(NA_DOWNTOWNS, p) ? "kancelar" : flats();
+  if (n >= 5) return inRow(b) && town?.tall && n <= 6 ? town.tall : !type && !y && p && inOldTown(NA_DOWNTOWNS, p) ? "office_block" : flats();
   if (type === "detached" || type === "bungalow" || type === "cabin" || type === "farm") return town?.look === "baygable" || town?.deck ? row() : "framehouse";
   if (NA_ROWS.has(type) || HOUSE_TYPES.has(type)) return inRow(b) || NA_ROWS.has(type) || b?.parts === 2 || town?.deck || town?.look !== "porchrow" ? row() : "framehouse";
   // No kind: a joined row of small houses, one small house alone, a big footprint.
   if (!b && !n) return town ? row() : "framehouse"; // nothing known at all
-  if (b && area > 450) return inOldTown(NA_DOWNTOWNS, p) ? "kancelar" : n === 1 ? "stripmall" : flats();
+  if (b && area > 450) return inOldTown(NA_DOWNTOWNS, p) ? "office_block" : n === 1 ? "stripmall" : flats();
   if (inRow(b)) return row();
   if (!b) return town ? row() : "framehouse";
   return area > 300 || n >= 4 ? flats() : b.parts === 2 || (town && town.look !== "porchrow") ? row() : "framehouse";

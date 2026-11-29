@@ -14,7 +14,7 @@ const failing = async () => { throw new Error("DMVS 503"); };
 const area = { attributes: { CTMTP_KOD: 701 } };
 
 test("výpadek technické mapy města: plochy z technické mapy ČÚZK", async () => {
-  setCity("praha");
+  setCity("prague");
   const r = await national({ features: [] }, "14.42,50.08,14.43,50.09", new Error("503"), dmvs([area]));
   assert.equal(r.features.length, 1);
   assert.ok(r.dmvs && r.fallback, "export uvede ČÚZK, aplikace řekne proč");
@@ -25,7 +25,7 @@ test("výpadek technické mapy města: plochy z technické mapy ČÚZK", async (
 });
 
 test("prázdná odpověď města: ČÚZK, a když neodpoví, je to poznat", async () => {
-  setCity("praha");
+  setCity("prague");
   assert.deepEqual(await national({ features: [area] }, "x", undefined, failing), { features: [area] }, "město má data, ČÚZK se neptá");
   const r = await national({ features: [] }, "x", undefined, dmvs([area]));
   assert.ok(r.dmvs && !r.fallback);
@@ -37,7 +37,7 @@ test("prázdná odpověď města: ČÚZK, a když neodpoví, je to poznat", asyn
 });
 
 test("co řezu chybí, aplikace řekne", () => {
-  setCity("praha");
+  setCity("prague");
   const full = ok({ features: [area] });
   assert.deepEqual(outage({ surfaces: full, lines: ok({ features: [] }), parking: ok({ features: [] }) }), { note: "", text: "", error: false });
 
@@ -68,7 +68,7 @@ test("co řezu chybí, aplikace řekne", () => {
 });
 
 test("technická mapa jen s čarami (Středočeský kraj): hláška podle toho, co z nich vzešlo", () => {
-  setCity("cesko");
+  setCity("czechia");
   const ok = (value) => ({ status: "fulfilled", value });
   const lines = outage({ surfaces: ok({ features: [], linesOnly: true }), lines: ok({}), parking: ok({}) });
   assert.equal(t(lines.note), " · mapa povrchů tu má jen čáry, jen odhad");
@@ -181,9 +181,9 @@ test("kusy z čar: OSM sidewalk:left/right podle směru ulice, i po Otočit", as
 });
 
 test("mimo Česko se technické mapy ČÚZK neptá a neříká, že neodpovídá", async () => {
-  setCity("slovensko");
-  // Without the towns' passports (?pasport=0): no request leaves the test.
-  globalThis.PROFILY_SK = { pasport: "0", zbgis: "0", hrany: "0" };
+  setCity("slovakia");
+  // Without the towns' passports (?passport=0): no request leaves the test.
+  globalThis.PROFILY_SK = { passport: "0", zbgis: "0", edges: "0" };
   const { sources } = await import("../app/public/towns/slovakia.js");
   const s = await sources.surfaces("17.1,48.14,17.11,48.15");
   delete globalThis.PROFILY_SK;
@@ -193,7 +193,7 @@ test("mimo Česko se technické mapy ČÚZK neptá a neříká, že neodpovídá
   assert.equal(t(r.note), " · odhad z ortofota a OSM");
   assert.match(r.text, /^Mapu povrchů tu zatím nemáme/);
   assert.equal(r.error, false);
-  setCity("praha");
+  setCity("prague");
 });
 
 test("domy na Slovensku: druh a výška ze ZBGIS", async () => {

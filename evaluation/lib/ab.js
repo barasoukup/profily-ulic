@@ -3,24 +3,24 @@
 // order A/B random and recorded, un-blinded afterwards. Pure functions over plain data.
 
 // ---------- Measures of a profile ----------
-const ROADWAY = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "tramvaj", "krajnice", "parkovani", "cyklopruh", "ochranny_pruh", "obsluzna"]);
-const SIDEWALK = new Set(["chodnik", "chodnik_kola", "stezka_sdilena"]);
+const ROADWAY = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "tramway", "shoulder", "parking", "cycle_lane", "advisory_cycle_lane", "access_road"]);
+const SIDEWALK = new Set(["sidewalk", "sidewalk_bikes", "shared_path"]);
 const sum = (segs, set) => +segs.filter((s) => set.has(s.type)).reduce((a, s) => a + s.width, 0).toFixed(2);
 export function measures(p) {
   if (!p?.segments) return null;
   const total = p.segments.reduce((a, s) => a + s.width, 0);
-  const unknown = p.segments.filter((s) => s.type === "nezname").reduce((a, s) => a + s.width, 0);
+  const unknown = p.segments.filter((s) => s.type === "unknown").reduce((a, s) => a + s.width, 0);
   return {
     total: +total.toFixed(2), roadway: sum(p.segments, ROADWAY), sidewalk: sum(p.segments, SIDEWALK),
     edges: [p.edges?.left, p.edges?.right], unknown: +(total ? unknown / total : 0).toFixed(3),
     osmEstimate: /odhad z OSM/.test(p.notice || ""), parts: p.segments.length,
     // Street furniture by kind, tree strips, parking strips and how many of them are estimates.
     items: p.segments.flatMap((s) => (s.items || []).map((it) => it.kind)).sort().join(","),
-    trees: p.segments.filter((s) => s.type === "stromorad").length,
-    parking: p.segments.filter((s) => s.type === "parkovani").map((s) => s.source).sort().join(","),
+    trees: p.segments.filter((s) => s.type === "tree_row").length,
+    parking: p.segments.filter((s) => s.type === "parking").map((s) => s.source).sort().join(","),
     // The parts in order with their kind of tram bed and lane widths rounded to 0.25 m (PARTS=1).
     kinds: p.segments.map((s) => s.type + (s.bed ? `:${s.bed}` : "") + (s.withBus ? "+bus" : "") + (s.position ? `@${s.position}` : "")).join(","),
-    lanes: p.segments.filter((s) => s.type === "pruh" || s.type === "krajnice").map((s) => `${s.type[0]}${Math.round(s.width * 4) / 4}`).join(","),
+    lanes: p.segments.filter((s) => s.type === "lane" || s.type === "shoulder").map((s) => `${s.type[0]}${Math.round(s.width * 4) / 4}`).join(","),
   };
 }
 // How two sets of measures differ (empty: the same). items: also street furniture, trees and parking (ITEMS=1); parts: also the

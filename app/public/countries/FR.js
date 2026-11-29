@@ -11,23 +11,23 @@ import { franceDetails, franceLook } from "../house-looks.js";
 // it). Cycling by CEREMA's national recommendations (second hand: the ministry's annex and Paris's guide citing them)
 // and Paris's guide of 2023; parking by Paris's guide; lanes by Grand Lyon's reference of 2010, only as the base
 // (orange; Lyon's is a city's figure). No warning for a bus lane alone, a tram belt (no source found) or angled parking.
-const lanes = (segs) => segs.filter((x) => x.type === "pruh" || x.type === "pruh_piktokoridor");
+const lanes = (segs) => segs.filter((x) => x.type === "lane" || x.type === "sharrow_lane");
 function limitsFR(s, segs) {
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       // 1.2 m only with no wall nor obstacle on either side (de part et d'autre): a sidewalk at a facade has one (the
       // hostile review); the arrêté as published in 2007, a later amendment not verified (NORMS.md).
       return { min: 1.4, zaklad: 1.8, why: t("country.fr.sidewalkLeast14") };
-    case "stezka_sdilena":
+    case "shared_path":
       return { min: 0, zaklad: 3, why: t("country.fr.greenwayVoieVertePedestrians") };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 1.6, zaklad: 2, why: t("country.fr.oneWayCycleTrack") };
-    case "cyklopruh":
+    case "cycle_lane":
       // Paris's 1 m is for a short stretch only (the hostile review): Lyon's 1.2 m as the minimum.
       return { min: 1.2, zaklad: 1.5, why: t("country.fr.cycleLane15") };
-    case "bus_cyklo":
+    case "bus_bike":
       return { min: 3, zaklad: 3.2, why: t("country.fr.sharedBusCycleLane") };
-    case "pruh": case "pruh_piktokoridor": {
+    case "lane": case "sharrow_lane": {
       if (s.turn) return null;
       const L = lanes(segs), oneway = L.length > 0 && L.every((x) => (x.dir ?? "forward") === (L[0].dir ?? "forward"));
       // Two lanes or more one way: Grand Lyon's 2.5 m (double voie; the hostile review).
@@ -35,9 +35,9 @@ function limitsFR(s, segs) {
       return oneway ? { min: 0, zaklad: 3, why: t("country.fr.laneOneWayStreet") }
         : { min: 0, zaklad: 2.75, why: t("country.fr.laneTwoWayStreet") };
     }
-    case "parkovani":
-      if (s.orient === "sikme") return null;
-      return s.orient === "kolme" ? { min: 4.5, zaklad: 5, why: t("country.fr.perpendicularParkingLength5") }
+    case "parking":
+      if (s.orient === "angled") return null;
+      return s.orient === "perpendicular" ? { min: 4.5, zaklad: 5, why: t("country.fr.perpendicularParkingLength5") }
         : { min: 1.8, zaklad: 2, why: t("country.fr.parallelParking25") };
     default:
       return null;
@@ -50,20 +50,20 @@ function limitsFR(s, segs) {
 // CC BY-SA of a redrawing on Commons is not credited. France has no sign of a cycle street, a paid zone or a path
 // split between walkers and cyclists; no plate for the disabled's parking without "SAUF" (left out).
 const FR_FILE = { b1: "B0", b11: "B7b", b8: "B9b", b30: "B9a", b28: "B6d", b29: "B6a1", ip11a: "C1a", ip14a: "C207", ip15a: "C107", ip20a: "B27a",
-  zona30: "B30-30", sdilena: "B52", ip27a: "B54", c8a: "B22a", c9a: "C115", c7a: "B22b" };
-const FR_CODE = { ...FR_FILE, zona30: "B30" };
+  zone30: "B30-30", shared_zone: "B52", ip27a: "B54", c8a: "B22a", c9a: "C115", c7a: "B22b" };
+const FR_CODE = { ...FR_FILE, zone30: "B30" };
 const FR_SPEEDS = [20, 30, 50, 70, 80, 90, 110, 130];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // C12 where the lane goes away (a one-way street), B1 where it comes towards the viewer (no entry); with cyclists in
   // contraflow B1 with the plate M9v2 "sauf cyclistes" (drawn in the file).
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? "B1-plus-M9" : "B1") : "C12";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? "B1-plus-M9" : "B1") : "C12";
   if (s.k === "b20a") return FR_SPEEDS.includes(s.v) ? `B14-${s.v}` : null;
-  if (s.plate && !["podelne", "kolme", "sikme", "protismer"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled", "contraflow"].includes(s.plate)) return null;
   return FR_FILE[s.k] || null;
 }
 const signLabel = (x, own, label) => {
-  const code = x.k === "oneway" ? (x.dir === "backward" ? "B1" + (x.plate === "protismer" ? " + M9v2" : "") : "C12") : x.k === "b20a" ? "B14" : FR_CODE[x.k];
+  const code = x.k === "oneway" ? (x.dir === "backward" ? "B1" + (x.plate === "contraflow" ? " + M9v2" : "") : "C12") : x.k === "b20a" ? "B14" : FR_CODE[x.k];
   return code ? `${code} ${label.replace(CZ_CODE, "")}` : label;
 };
 

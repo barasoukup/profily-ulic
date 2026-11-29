@@ -16,7 +16,7 @@ function greenRoof(g, name, x, top, right) {
   for (let u = x0 + a + 6; u < x0 + b - 4; u += 12) el("circle", { cx: u, cy: y - 10, r: 6, fill: (u / 12) % 2 < 1 ? "#6aa84f" : "#86b55a" }, g);
 }
 
-export const ROADWAY = new Set(["pruh", "krajnice", "obsluzna", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "cyklopruh", "ochranny_pruh", "parkovani"]);
+export const ROADWAY = new Set(["lane", "shoulder", "access_road", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "cycle_lane", "advisory_cycle_lane", "parking"]);
 
 // Which side of an item (at f of part i) the nearest roadway lies on, "left" or "right" (by metres along the
 // profile), or null when there is none.
@@ -84,7 +84,7 @@ function drawLamp(g, it, x, top, right) {
 
 function drawBikeRack(g, it, x, top, right) {
   if (!it.along) return sprite(g, "bike-rack-perpendicular-left", x, top);
-  const rack = artKey() === "praha" ? "#3a332e" : "#7c8082", tyre = "#2c2c2c", frame = "#5f7f8e";
+  const rack = artKey() === "prague" ? "#3a332e" : "#7c8082", tyre = "#2c2c2c", frame = "#5f7f8e";
   el("rect", { x: x - 8, y: top - 104, width: 16, height: 5, rx: 2.5, fill: tyre }, g); // the saddle, behind and higher
   el("ellipse", { cx: x, cy: top - 33, rx: 4, ry: 32, fill: "none", stroke: tyre, "stroke-width": 4 }, g); // the wheel, edge-on
   el("path", { d: `M${x} ${top - 66} L${x} ${top - 92}`, stroke: frame, "stroke-width": 4, "stroke-linecap": "round" }, g); // the fork
@@ -98,7 +98,7 @@ function drawBikeRack(g, it, x, top, right) {
 
 function drawTramPole(g, it, x, top, right) {
   const line = (attrs) => el("rect", attrs, g);
-  // The city's own pole (praha/tram-pole-*): its bracket over the tracks, on the right half pointing left;
+  // The city's own pole (prague/tram-pole-*): its bracket over the tracks, on the right half pointing left;
   // a pole between the tracks (it.center) carries brackets over both (Bára's photo, Prague).
   const lamp = it.lamp ? "-lamp" : "";
   if (ownSprite(`tram-pole${lamp}-left`)) {
@@ -133,40 +133,40 @@ export function drawItem(g, it, x, top, right) {
   switch (it.kind) {
     // The lamp's arm reaches over the street: on the right half the arm points left. Its foot (not
     // the middle of the picture) stands at x: x = 348 in the "left" picture, 22 in the "right" one.
-    case "lampa": return drawLamp(g, it, x, top, right);
+    case "lamp": return drawLamp(g, it, x, top, right);
     // The Prague bench has its back on the left: on the right half it turns to face the street too.
-    case "lavicka": return sprite(g, "bench-center", x, top, right);
-    case "strom": return sprite(g, "tree", x, top);
+    case "bench": return sprite(g, "bench-center", x, top, right);
+    case "tree": return sprite(g, "tree", x, top);
     // A rack across the street shows a bike from its side; one along it (it.along, Magdalena) a bike from the front
     // beside the rack seen edge-on (about 0.8 m of room in a row instead of 1.9 m; app.js spreadItems).
-    case "stojan_kola": return drawBikeRack(g, it, x, top, right);
-    case "sdilena_kola": return sprite(g, "bikeshare-left", x, top);
-    case "pristresek": case "pristresek_zeleny": {
+    case "bike_rack": return drawBikeRack(g, it, x, top, right);
+    case "bike_share": return sprite(g, "bikeshare-left", x, top);
+    case "shelter": case "shelter_green": {
       const side = right ? "right" : "left";
       // A green roof (rainwater management 5.1.1): the city's own picture of it where there is one.
       // (A tram stop keeps its own shelter, with the roof laid on it.)
-      if (it.kind === "pristresek_zeleny" && !it.tram && ownSprite(`transit-shelter-green-${side}`)) return sprite(g, `transit-shelter-green-${side}`, x, top);
+      if (it.kind === "shelter_green" && !it.tram && ownSprite(`transit-shelter-green-${side}`)) return sprite(g, `transit-shelter-green-${side}`, x, top);
       // A tram stop's own shelter where the city has one (Prague, Brno), else the bus stop's.
       const name = it.tram && ownSprite(`transit-shelter-tram-${side}`) ? `transit-shelter-tram-${side}` : `transit-shelter-01-${side}`;
       sprite(g, name, x, top);
-      if (it.kind === "pristresek_zeleny") greenRoof(g, name, x, top, right);
+      if (it.kind === "shelter_green") greenRoof(g, name, x, top, right);
       return;
     }
-    case "sloupek": return sprite(g, "bollard", x, top);
+    case "bollard": return sprite(g, "bollard", x, top);
     // Tram overhead-line pole (technical map): a 9 m steel pole with its bracket over the tracks; a street
     // lamp mounted on it (OSM) is drawn with it.
-    case "sloup_trakce": return drawTramPole(g, it, x, top, right);
+    case "overhead_pole": return drawTramPole(g, it, x, top, right);
     // Stop pole (označník zastávky, technical map).
-    case "oznacnik":
+    case "stop_post":
       if (ownSprite("stop-post-left")) return sprite(g, `stop-post${it.tram ? "-tram" : ""}-${right ? "right" : "left"}`, x, top);
       line({ x: x - 4, y: top - 280, width: 8, height: 280, fill: "#3d3b36" });
       line({ x: x - 26, y: top - 300, width: 52, height: 64, fill: "#fff", stroke: "#b5302a", "stroke-width": 5 });
       el("text", { x, y: top - 256, "text-anchor": "middle", "font-size": 30, "font-weight": "bold", fill: "#1f1f1d" }, g).textContent = "Z";
       return;
-    case "kvetinac": return sprite(g, "planter-box", x, top);
-    case "svodidlo": return sprite(g, "guardrail", x, top);
-    case "zahradka": return sprite(g, "cafe-seating-occupied", x, top);
-    case "zivy_plot": {
+    case "planter": return sprite(g, "planter-box", x, top);
+    case "crash_barrier": return sprite(g, "guardrail", x, top);
+    case "outdoor_seating": return sprite(g, "cafe-seating-occupied", x, top);
+    case "hedge": {
       // A hedge seen along the street: a dense green block 1.3 m high and 0.8 m wide with a rounded top, not the small
       // bush a green part draws in its middle (Bára 27. 11. 2026: the hedge on Stübelallee in Dresden was drawn as one
       // bush among the lawn's own and nobody saw it).
@@ -174,21 +174,21 @@ export function drawItem(g, it, x, top, right) {
       for (const [dx, dy, r, c] of [[-16, -98, 17, "#78a64a"], [14, -108, 15, "#4d7a2e"], [-12, -60, 16, "#4d7a2e"], [16, -44, 14, "#78a64a"], [-6, -20, 13, "#78a64a"]]) el("circle", { cx: x + dx, cy: top + dy, r, fill: c }, g);
       return;
     }
-    case "plot":
+    case "fence":
       line({ x: x - 4, y: top - 150, width: 8, height: 150, fill: "#6b6a65" });
       for (let k = 0; k < 3; k++) line({ x: x - 30, y: top - 140 + k * 45, width: 60, height: 5, fill: "#6b6a65" });
       return;
-    case "zabradli":
+    case "railing":
       // A railing seen along the street: its post 1.1 m high, the handrail on top and a rail halfway (on a bridge's edge
       // it.f is 0 or 1; drawn just inside the part).
       line({ x: x - 3, y: top - 110, width: 6, height: 110, fill: "#55534d" });
       line({ x: x - 9, y: top - 116, width: 18, height: 10, rx: 4, fill: "#55534d" });
       line({ x: x - 7, y: top - 58, width: 14, height: 6, fill: "#55534d" });
       return;
-    case "oporna_zed":
+    case "retaining_wall":
       line({ x: x - 15, y: top - 120, width: 30, height: 120, fill: "#a39e92" });
       return;
-    case "rozcestnik":
+    case "signpost":
       line({ x: x - 4, y: top - 230, width: 8, height: 230, fill: "#3d3b36" });
       line({ x: x - 40, y: top - 240, width: 80, height: 60, fill: "#2f5f8f" });
       return;
@@ -197,7 +197,7 @@ export function drawItem(g, it, x, top, right) {
       line({ x: x - 45, y: top - 250, width: 90, height: 45, fill: "#e8c23a" });
       el("text", { x, y: top - 218, "text-anchor": "middle", "font-size": 30, fill: "#1f1f1d" }, g).textContent = "TAXI";
       return;
-    case "svah":
+    case "slope":
       el("path", { d: `M ${x - 40} ${top} L ${x} ${top - 40} L ${x + 40} ${top} Z`, fill: "#9b7f5f", opacity: 0.6 }, g);
       return;
   }

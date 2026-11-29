@@ -10,17 +10,17 @@ import { mediterraneanDetails, mediterraneanLook, spainAfter, spainRoof } from "
 // of 1.80 m on the accessible pedestrian route); the rest the ministry's recommendations for cycling infrastructure
 // (2023/2024), which give the city's lanes and parking too. No warning for a bus lane, a bus lane with bikes, a tram
 // belt (no source found) or a shared path (5 m undivided: it would shine almost everywhere; for Bára).
-const lanes = (segs) => segs.filter((x) => x.type === "pruh" || x.type === "pruh_piktokoridor");
+const lanes = (segs) => segs.filter((x) => x.type === "lane" || x.type === "sharrow_lane");
 function limitsES(s, segs) {
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 1.8, zaklad: 2, why: t("country.es.sidewalkFreeWidthAccessible") };
     // 1.4 m is the minimum, 1 m only an exception on a short stretch (the review of 23. 11. 2026); the guide has no
     // wider recommended width, so no orange. Its widths are without the lines and buffers; a two-way track (2.6 m,
     // exceptionally 2.2 m) is only in the text (the profile does not tell a two-way track).
-    case "cyklostezka": case "cyklopruh":
+    case "cycle_track": case "cycle_lane":
       return { min: 1.4, zaklad: 1.4, why: t("country.es.oneWayCycleLane") };
-    case "pruh": case "pruh_piktokoridor": {
+    case "lane": case "sharrow_lane": {
       if (s.turn) return null;
       // Several lanes one way may narrow to 2.5 m; one lane a direction keeps 3 m (Bára 23. 11. 2026, the review 14: the
       // guide's 2.50–3.00 m, "no dimensionar por encima de los 3,00 m").
@@ -29,9 +29,9 @@ function limitsES(s, segs) {
         ? { min: 0, zaklad: 2.5, why: t("country.es.laneCarriagewaySeveralLanes") }
         : { min: 0, zaklad: 3, why: t("country.es.laneUrbanStreet2") };
     }
-    case "parkovani":
-      if (s.orient === "sikme") return { min: 0, zaklad: 4, why: t("country.es.angledParkingStrip4") };
-      return s.orient === "kolme" ? { min: 4.5, zaklad: 5, why: t("country.es.perpendicularParkingStrip5") }
+    case "parking":
+      if (s.orient === "angled") return { min: 0, zaklad: 4, why: t("country.es.angledParkingStrip4") };
+      return s.orient === "perpendicular" ? { min: 4.5, zaklad: 5, why: t("country.es.perpendicularParkingStrip5") }
         : { min: 1.8, zaklad: 2, why: t("country.es.parallelParkingStrip2") };
     default:
       return null;
@@ -44,8 +44,8 @@ function limitsES(s, segs) {
 // 23. 11. 2026 for France: "Značky jsou volně"). Spain has no sign of a cycle street or a paid zone; the disabled's and
 // reserved parking only with a text (left out).
 const ES_FILE = { b1: "R-100", b11: "R-102", b8: "R-114", b30: "R-116", b28: "R-307", b29: "R-308", ip11a: "S-17", ip15a: "S-3", ip20a: "S-51a-bus",
-  zona30: "S-30", ip26a: "S-28", sdilena: "S-47", ip27a: "S-30a", c8a: "R-407a", c9a: "S-33", c10a: "S-41", c7a: "R-410" };
-const ES_CODE = { ...ES_FILE, ip20a: "S-51a", zona30: null };
+  zone30: "S-30", ip26a: "S-28", shared_zone: "S-47", ip27a: "S-30a", c8a: "R-407a", c9a: "S-33", c10a: "S-41", c7a: "R-410" };
+const ES_CODE = { ...ES_FILE, ip20a: "S-51a", zone30: null };
 const ES_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
 // A motorway is an autopista (S-1) where one of its refs says so (AP-…, "E-15;AP-7" too), an autovía (S-1a) where one is
 // A-…; other refs (C-32, R-2, M-12: either kind) and none: no sign (the review of 23. 11. 2026).
@@ -57,9 +57,9 @@ const num = (v) => { const m = /^(\d+)/.exec(String(v ?? "")); return m ? Number
 // The zone a living street is (zones.js): a shared one, a home zone (estancia y juego) only at 10 km/h (Bára 29. 11. 2026).
 const esLivingStreet = (tags) => (num(tags.maxspeed) === 10 ? "home" : "shared");
 const esZones = (z, tags) => z.flatMap((x) => {
-  if (tags.highway !== "living_street" || (x.k !== "ip26a" && x.k !== "sdilena")) return [x];
+  if (tags.highway !== "living_street" || (x.k !== "ip26a" && x.k !== "shared_zone")) return [x];
   const v = num(tags.maxspeed);
-  return v === 10 ? [{ k: "ip26a" }] : !v || v === 20 ? [{ k: "sdilena" }] : [];
+  return v === 10 ? [{ k: "ip26a" }] : !v || v === 20 ? [{ k: "shared_zone" }] : [];
 });
 // RGC art. 50.1 (NORMS.md B4): in a town 20 km/h on a single platform, 30 with one lane a direction, 50 with two or more
 // (lanes reserved for buses not counted). The town's speed is drawn only where it differs from these. OSM does not tell
@@ -74,15 +74,15 @@ function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // S-11 where the lane goes away (a one-way street), R-101 where it comes towards the viewer (no entry); with cyclists
   // in contraflow (art. 153.6 of the RGC) R-101 with the plate S-880d "EXCEPTO" (drawn in the file).
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? "R-101-plus-S-880d" : "R-101") : "S-11";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? "R-101-plus-S-880d" : "R-101") : "S-11";
   if (s.k === "b20a") return ES_SPEEDS.includes(s.v) ? `R-301-${s.v}` : null;
   if (s.k === "ip14a") return motorway(s);
-  if (s.plate && !["podelne", "kolme", "sikme", "protismer"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled", "contraflow"].includes(s.plate)) return null;
   return ES_FILE[s.k] || null;
 }
 const signLabel = (x, own, label) => {
-  if (x.k === "zona30") return label.replace(CZ_CODE, "");
-  const code = x.k === "oneway" ? (x.dir === "backward" ? "R-101" + (x.plate === "protismer" ? " + S-880d" : "") : "S-11") : x.k === "b20a" ? "R-301" : x.k === "ip14a" ? motorway(x) : ES_CODE[x.k];
+  if (x.k === "zone30") return label.replace(CZ_CODE, "");
+  const code = x.k === "oneway" ? (x.dir === "backward" ? "R-101" + (x.plate === "contraflow" ? " + S-880d" : "") : "S-11") : x.k === "b20a" ? "R-301" : x.k === "ip14a" ? motorway(x) : ES_CODE[x.k];
   return code ? `${code} ${label.replace(CZ_CODE, "")}` : label;
 };
 
@@ -110,7 +110,7 @@ export default {
   tramBelt: () => [],
   // zoneSpeed: S-28 hides no speed (its R-301 10 is drawn), S-47 says 20 (signs.js).
   signs: { dir: "signs-ES", file: signFile, plate: () => null, label: signLabel, drawable: (x, seg) => !!signFile(x, seg),
-    zones: esZones, zoneSpeed: { ip27a: 20, zona30: 30, sdilena: 20 }, townSpeed: esTownSpeed },
+    zones: esZones, zoneSpeed: { ip27a: 20, zone30: 30, shared_zone: 20 }, townSpeed: esTownSpeed },
   bedOrtho: null,
   laneOrtho: "es",
   orthoEstimate: true,

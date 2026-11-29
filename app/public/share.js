@@ -1,7 +1,13 @@
 // A design carried in the address: the parts of Návrh (and of Stav when its data were corrected by
-// hand), packed small (deflate, base64url) after the cut in the link: #rez=…&navrh=…&stav=….
+// hand), packed small (deflate, base64url) after the cut in the link: #cut=…&proposal=…&existing=…. The links of before
+// 29. 11. 2026 (#rez=…&navrh=…&stav=…, Czech ids in the parts) are read too (legacy-ids.js).
 // Only what the drawing needs travels: types, widths and their settings, edge kinds and looks.
 import { t } from "./i18n.js";
+import { LEGACY } from "./legacy-ids.js";
+
+// The link of a cut: #cut=, or #rez= of the links of before.
+export const isCutHash = (h) => /^#(?:cut|rez)=/.test(h);
+const OLD_PARAM = Object.fromEntries(Object.entries(LEGACY.link).map(([old, now]) => [now, old]));
 const SEG_KEYS = ["type", "width", "dir", "bikeDir", "orient", "use", "turn", "items", "source", "bed", "withBus", "roadClass", "position", "signs", "trolley", "wires", "color", "under", "permeable", "underSize", "zone"];
 const EDGE_KEYS = ["left", "right", "leftStyle", "rightStyle", "leftLevels", "rightLevels"];
 
@@ -33,19 +39,19 @@ export async function unpackProfile(text) {
   return { segments: o.s, edges: o.e || {} };
 }
 
-// The cut's link: #rez=lat,lon,bearing,left,right,way. The last number is the OSM way the cut belongs to (Bára 25. 11.
-// 2026: of 226 cuts opened again at the same point 10 took the other carriageway): a sixth number after the reach, so a
+// The cut's link: #cut=lat,lon,bearing,left,right,way (#rez= before 29. 11. 2026, still read). The last number is the
+// OSM way the cut belongs to (Bára 25. 11. 2026: of 226 cuts opened again at the same point 10 took the other carriageway): a sixth number after the reach, so a
 // page that does not know it, and logging/worker.js CUT_PATH, read the link as before. Links without it open as before.
 // The bearing has one decimal (Bára 25. 11. 2026: with whole degrees a link's profile was centimetres, rarely a part, off
 // the click's); a whole one is written without it, and links of whole degrees open as before.
 export const linkBearing = (b) => Math.round(b * 10) / 10 || 0;
 export function cutHash(cut, reach) {
   const way = Number.isSafeInteger(cut.wayId) && cut.wayId > 0 ? `,${cut.wayId}` : "";
-  return `#rez=${cut.lat.toFixed(6)},${cut.lon.toFixed(6)},${linkBearing(cut.bearing)},${reach.left.toFixed(1)},${reach.right.toFixed(1)}${way}`;
+  return `#cut=${cut.lat.toFixed(6)},${cut.lon.toFixed(6)},${linkBearing(cut.bearing)},${reach.left.toFixed(1)},${reach.right.toFixed(1)}${way}`;
 }
-// "#rez=…" anywhere in a text (an address, the copied position): { lat, lon, bearing, reach, way } or null.
+// "#cut=…" (or the old "#rez=…") anywhere in a text (an address, the copied position): { lat, lon, bearing, reach, way } or null.
 export function parseCutHash(text) {
-  const h = text.match(/#rez=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+),([\d.]+)(?:,(\d{1,15}))?)?/);
+  const h = text.match(/#(?:cut|rez)=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)(?:,([\d.]+),([\d.]+)(?:,(\d{1,15}))?)?/);
   return h && { lat: +h[1], lon: +h[2], bearing: +h[3], reach: h[4] ? { left: +h[4], right: +h[5] } : null, way: h[6] ? +h[6] : null };
 }
 // Is it the same cut as a saved one (a reload)? A link without the way is, as before, whatever the way; one of whole
@@ -54,8 +60,9 @@ const sameBearing = (link, cut) => linkBearing(link) === linkBearing(cut) || (Nu
 export const sameCut = (a, b) => !!a && !!b && a.lat.toFixed(6) === b.lat.toFixed(6) && a.lon.toFixed(6) === b.lon.toFixed(6) && sameBearing(a.bearing, b.bearing)
   && (!a.way || !b.wayId || a.way === b.wayId);
 
-// The design parameters of a #rez= address: {navrh, stav} as packed strings (either may be missing).
+// The design parameters of a #cut= address: {proposal, existing} as packed strings (either may be missing); a link of
+// before 29. 11. 2026 has them as #rez=…&navrh=…&stav=….
 export function designParams(hash) {
-  const q = new URLSearchParams(hash.replace(/^#rez=[^&]*&?/, ""));
-  return { navrh: q.get("navrh"), stav: q.get("stav") };
+  const q = new URLSearchParams(hash.replace(/^#(?:cut|rez)=[^&]*&?/, ""));
+  return { proposal: q.get("proposal") ?? q.get(OLD_PARAM.proposal), existing: q.get("existing") ?? q.get(OLD_PARAM.existing) };
 }

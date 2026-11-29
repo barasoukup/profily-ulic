@@ -29,49 +29,49 @@ export const SIGNS = {
   ip11f: t("signs.ip11fParkingPartly"),
   ip11g: t("signs.ip11gParkingPartly"),
   ip12: t("signs.ip12ReservedParking"),
-  ztp: t("signs.ip12O1"),
+  disabled: t("signs.ip12O1"),
   ip14a: t("signs.iz1aMotorway"),
   ip15a: t("signs.iz2aRoadMotor"),
   ip20a: t("signs.ip20aBusLane"),
-  zona30: t("signs.iz8a30Km"),
+  zone30: t("signs.iz8a30Km"),
   ip26a: t("signs.iz5aHomeZone"),
   ip27a: t("signs.iz6aPedestrianZone"),
-  cyklozona: t("signs.iz9aCycleZone"),
-  sdilena: t("signs.iz10aSharedZone"),
+  cycle_zone: t("signs.iz9aCycleZone"),
+  shared_zone: t("signs.iz10aSharedZone"),
   c7a: t("signs.c7aFootpath"),
 };
 // The parts each sign can stand under in Návrh (Bára: no motorway under a sidewalk). Signs drawn from the data stay
 // whatever part they are on.
-const LANE = ["pruh", "pruh_piktokoridor", "obsluzna", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "shared_space"];
-const WALK = ["chodnik", "chodnik_kola", "stezka_sdilena", "nastupiste"];
-const PARKING = ["parkovani"];
+const LANE = ["lane", "sharrow_lane", "access_road", "bus", "bus_bike", "tram_mixed", "tram_lane", "shared_space"];
+const WALK = ["sidewalk", "sidewalk_bikes", "shared_path", "platform"];
+const PARKING = ["parking"];
 const SIGN_PARTS = {
-  b1: LANE, b11: LANE, b20a: LANE, oneway: LANE, ip14a: LANE, ip15a: LANE, zona30: LANE, ip26a: LANE, cyklozona: LANE, sdilena: LANE,
-  b8: [...LANE, ...WALK], b30: [...WALK, "cyklostezka"], ip27a: [...LANE, ...WALK],
+  b1: LANE, b11: LANE, b20a: LANE, oneway: LANE, ip14a: LANE, ip15a: LANE, zone30: LANE, ip26a: LANE, cycle_zone: LANE, shared_zone: LANE,
+  b8: [...LANE, ...WALK], b30: [...WALK, "cycle_track"], ip27a: [...LANE, ...WALK],
   b28: [...LANE, ...PARKING], b29: [...LANE, ...PARKING],
-  c8a: ["cyklostezka"], c7a: WALK, c9a: ["stezka_sdilena", "chodnik_kola", "chodnik", "cyklostezka"], c10a: ["stezka_sdilena", "chodnik_kola", "chodnik", "cyklostezka"],
-  ip11a: PARKING, ip11d: PARKING, ip11e: PARKING, ip11f: PARKING, ip11g: PARKING, ip12: PARKING, ztp: PARKING,
-  ip20a: ["bus", "bus_cyklo"],
+  c8a: ["cycle_track"], c7a: WALK, c9a: ["shared_path", "sidewalk_bikes", "sidewalk", "cycle_track"], c10a: ["shared_path", "sidewalk_bikes", "sidewalk", "cycle_track"],
+  ip11a: PARKING, ip11d: PARKING, ip11e: PARKING, ip11f: PARKING, ip11g: PARKING, ip12: PARKING, disabled: PARKING,
+  ip20a: ["bus", "bus_bike"],
 };
 export const signFits = (k, type) => !SIGN_PARTS[k] || SIGN_PARTS[k].includes(type);
 // Dodatkové tabulky (plate) of a sign: text of E 13, or a key of a pictogram. Czech on the plate itself (a Czech
 // sign), translated in the label.
-export const PLATES = { kola: "s cyklisty", kolo: "i pro cyklisty", protismer: "cyklisté v protisměru", obsluha: "Mimo dopravní obsluhy", podelne: "podélné", kolme: "kolmé", sikme: "šikmé" };
-const PLATE_LABEL = { kola: t("signs.cyclists"), kolo: t("signs.cyclesPermitted"), protismer: t("signs.contraflowCycling"), obsluha: t("signs.exceptAccess"),
-  podelne: t("common.parallel"), kolme: t("common.perpendicular"), sikme: t("common.angled") };
+export const PLATES = { cyclists: "s cyklisty", cycles_allowed: "i pro cyklisty", contraflow: "cyklisté v protisměru", access_only: "Mimo dopravní obsluhy", parallel: "podélné", perpendicular: "kolmé", angled: "šikmé" };
+const PLATE_LABEL = { cyclists: t("signs.cyclists"), cycles_allowed: t("signs.cyclesPermitted"), contraflow: t("signs.contraflowCycling"), access_only: t("signs.exceptAccess"),
+  parallel: t("common.parallel"), perpendicular: t("common.perpendicular"), angled: t("common.angled") };
 // Every sign with a plate that deriveSigns makes, as a sign of its own in the palette of Návrh (so that what the
 // data draw can be chosen by hand too), labelled as drawn: one-way with contraflow cyclists is IP 4c (B 2 +
 // E 12b when the lane comes towards the viewer), not IP 4b with a plate (a user, 11. 11. 2026); the manner of
 // parking makes IP 11b or IP 11c. Other plates are dropped (validate.js).
 export const SIGN_CHOICES = {
-  "oneway+protismer": { k: "oneway", plate: "protismer", label: t("signs.ip4cB2") },
-  "ip11a+podelne": { k: "ip11a", plate: "podelne", label: t("signs.ip11cParkingParallel") },
-  "ip11a+kolme": { k: "ip11a", plate: "kolme", label: t("signs.ip11bParkingPerpendicular") },
-  "ip11a+sikme": { k: "ip11a", plate: "sikme", label: t("signs.ip11bParkingAngled") },
-  "ip20a+kolo": { k: "ip20a", plate: "kolo", label: t("signs.ip20aBusLaneCycles") },
-  "ip27a+kola": { k: "ip27a", plate: "kola", label: t("signs.iz6aPedestrianZoneCyclists") },
-  "b1+obsluha": { k: "b1", plate: "obsluha", label: t("signs.b1E13") },
-  "b11+obsluha": { k: "b11", plate: "obsluha", label: t("signs.b11E13") },
+  "oneway+contraflow": { k: "oneway", plate: "contraflow", label: t("signs.ip4cB2") },
+  "ip11a+parallel": { k: "ip11a", plate: "parallel", label: t("signs.ip11cParkingParallel") },
+  "ip11a+perpendicular": { k: "ip11a", plate: "perpendicular", label: t("signs.ip11bParkingPerpendicular") },
+  "ip11a+angled": { k: "ip11a", plate: "angled", label: t("signs.ip11bParkingAngled") },
+  "ip20a+cycles_allowed": { k: "ip20a", plate: "cycles_allowed", label: t("signs.ip20aBusLaneCycles") },
+  "ip27a+cyclists": { k: "ip27a", plate: "cyclists", label: t("signs.iz6aPedestrianZoneCyclists") },
+  "b1+access_only": { k: "b1", plate: "access_only", label: t("signs.b1E13") },
+  "b11+access_only": { k: "b11", plate: "access_only", label: t("signs.b11E13") },
 };
 export const signChoice = (x) => SIGN_CHOICES[`${x.k}+${x.plate}`];
 // The label of a sign in Návrh and in the title of a drawn sign. In another state (city.country, ISO 3166-1) the
@@ -89,15 +89,15 @@ export const signDir = (country = "CZ") => countryOf(country).signs.dir;
 // C55: Denmark's C 55 (signs-DK/, the red ring of C 21 with the number); 329: Lithuania's (signs-LT/, the ring of 302).
 export const SPEED_TEMPLATES = new Set(["B20a", "253", "10a", "274", "2.30", "C55", "329"]);
 
-const ROAD = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "obsluzna", "shared_space"]);
-const CARRIAGEWAY = new Set([...ROAD, "parkovani", "cyklopruh", "ochranny_pruh", "krajnice", "tramvaj"]);
-const WALK_TYPES = new Set(["chodnik", "chodnik_kola", "stezka_sdilena"]);
+const ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "access_road", "shared_space"]);
+const CARRIAGEWAY = new Set([...ROAD, "parking", "cycle_lane", "advisory_cycle_lane", "shoulder", "tramway"]);
+const WALK_TYPES = new Set(["sidewalk", "sidewalk_bikes", "shared_path"]);
 const yes = (v) => ["yes", "designated", "permissive"].includes(v);
 const num = (v) => { const m = /^(\d+)/.exec(String(v ?? "")); return m ? Number(m[1]) : undefined; };
 
 // The speed that the zone sign already says (no B 20a of its own); a state may give its own (countries/<ISO>.js
 // signs.zoneSpeed: Spain's S-28 stands with its R-301 10, Monaco draws no zone signs).
-const ZONE_SPEED = { ip26a: 20, ip27a: 20, zona30: 30, cyklozona: 30, sdilena: 20 };
+const ZONE_SPEED = { ip26a: 20, ip27a: 20, zone30: 30, cycle_zone: 30, shared_zone: 20 };
 const zoneSpeedOf = (country) => countryOf(country).signs.zoneSpeed || ZONE_SPEED;
 // The town's speed without a sign (50 unless the state says otherwise: countries/<ISO>.js signs.townSpeed).
 const townSpeedOf = (tags, country) => countryOf(country).signs.townSpeed?.(tags) ?? 50;
@@ -130,15 +130,15 @@ export function streetSigns(tags = {}, country = "CZ") {
   // The zone (zones.js): what a living street is, the state says (Bára 29. 11. 2026: CH, FR a shared zone); the shared
   // zone (IZ 10a, vyhl. 386/2023) by the sign in traffic_sign, elsewhere also by shared_space=yes (countries/<ISO>.js sharedZone).
   const kind = zoneOf(tags, country);
-  if (hw === "living_street") z.push({ k: kind === "shared" ? "sdilena" : "ip26a" });
-  else if (hw === "pedestrian") z.push(yes(tags.bicycle) ? { k: "ip27a", plate: "kola" } : { k: "ip27a" });
-  else if (kind === "cycle" || kind === "cycleCars") z.push({ k: "cyklozona" });
-  else if (kind === "shared") z.push({ k: "sdilena" });
-  else if (/zone:?30$|:30$/.test(zone) && !/rural|urban$/.test(zone)) z.push({ k: "zona30" });
+  if (hw === "living_street") z.push({ k: kind === "shared" ? "shared_zone" : "ip26a" });
+  else if (hw === "pedestrian") z.push(yes(tags.bicycle) ? { k: "ip27a", plate: "cyclists" } : { k: "ip27a" });
+  else if (kind === "cycle" || kind === "cycleCars") z.push({ k: "cycle_zone" });
+  else if (kind === "shared") z.push({ k: "shared_zone" });
+  else if (/zone:?30$|:30$/.test(zone) && !/rural|urban$/.test(zone)) z.push({ k: "zone30" });
   // Entry bans of the whole street, with the exception of local traffic (destination).
   const ban = (v) => v === "no" || v === "destination" || v === "private";
-  if (ban(tags.access) || ban(tags.vehicle)) z.push({ k: "b1", ...((tags.access || tags.vehicle) === "destination" ? { plate: "obsluha" } : {}) });
-  else if (ban(tags.motor_vehicle)) z.push({ k: "b11", ...(tags.motor_vehicle === "destination" ? { plate: "obsluha" } : {}) });
+  if (ban(tags.access) || ban(tags.vehicle)) z.push({ k: "b1", ...((tags.access || tags.vehicle) === "destination" ? { plate: "access_only" } : {}) });
+  else if (ban(tags.motor_vehicle)) z.push({ k: "b11", ...(tags.motor_vehicle === "destination" ? { plate: "access_only" } : {}) });
   // A state's own zones (countries/<ISO>.js signs.zones; Spain: a living street is S-47 unless it is 10 km/h).
   const own = countryOf(country).signs.zones;
   return own ? own(z, tags) : z;
@@ -156,7 +156,7 @@ function streetSpeed(tags, zones, showDefault = false, country = "CZ") {
 export function deriveSigns(profile, tags = {}, ctx = {}) {
   const segs = profile.segments;
   const road = segs.map((s, i) => (ROAD.has(s.type) ? i : -1)).filter((i) => i >= 0);
-  const lanes = road.filter((i) => segs[i].type !== "obsluzna");
+  const lanes = road.filter((i) => segs[i].type !== "access_road");
   const tagsOf = roadTagsOf(profile, tags);
   // The rules of each roadway, for all its lanes together (one-way, speed per lane).
   const groups = new Map();
@@ -187,7 +187,7 @@ export function deriveSigns(profile, tags = {}, ctx = {}) {
     const speed = streetSpeed(tg, rules, signed && groups.size > 1, ctx.country);
     for (const i of ls) {
       const out = [];
-      if (oneway) out.push({ k: "oneway", ...(contra ? { plate: "protismer" } : {}) });
+      if (oneway) out.push({ k: "oneway", ...(contra ? { plate: "contraflow" } : {}) });
       // Speed per lane (maxspeed:lanes counts the lanes from the left in the way's direction), per direction,
       // or of the street; a zone sign says its own speed.
       const v = lanesSpeed.length === ls.length && forward.length === ls.length ? lanesSpeed[ls.indexOf(i)]
@@ -202,18 +202,18 @@ export function deriveSigns(profile, tags = {}, ctx = {}) {
     const t = s.type;
     // Under the lane only the round bus symbol of IP 20a (Bára).
     // In a bus and bike lane the blue bike symbol stands under it (Bára).
-    if (t === "bus" || t === "bus_cyklo") out.push({ k: "ip20a", ...(t === "bus_cyklo" ? { plate: "kolo" } : {}) });
+    if (t === "bus" || t === "bus_bike") out.push({ k: "ip20a", ...(t === "bus_bike" ? { plate: "cycles_allowed" } : {}) });
     // Road markings (cycle lanes, piktokoridor, tram lane, turn arrows) are in the drawing itself (Bára).
-    else if (t === "cyklostezka") out.push({ k: "c8a" });
+    else if (t === "cycle_track") out.push({ k: "c8a" });
     // A divided path (C 10a) shows its pedestrians on their real side (vyhláška: the symbols as the halves lie):
     // OSM does not say which, so the pedestrians away from the roadway and the cyclists beside it (Bára).
-    else if (t === "stezka_sdilena") out.push(tags.segregated === "yes" ? { k: "c10a", walk: walkSide(segs, i) } : { k: "c9a" });
-    else if (t === "parkovani" && s.source !== "odhad") {
-      if (s.use === "ztp") out.push({ k: "ztp" });
+    else if (t === "shared_path") out.push(tags.segregated === "yes" ? { k: "c10a", walk: walkSide(segs, i) } : { k: "c9a" });
+    else if (t === "parking" && s.source !== "estimate") {
+      if (s.use === "disabled") out.push({ k: "disabled" });
       else if (s.use) out.push({ k: "ip12" });
       // Cars on the sidewalk (IP 11d, e) or partly on it (IP 11f, g): parallel, or perpendicular and oblique.
       else if (s.position) {
-        const along = (s.orient || "podelne") === "podelne";
+        const along = (s.orient || "parallel") === "parallel";
         out.push({ k: s.position === "on_kerb" ? (along ? "ip11e" : "ip11d") : along ? "ip11g" : "ip11f" });
       } else out.push({ k: "ip11a", ...(s.orient ? { plate: s.orient } : {}) });
     }

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-globalThis.PROFILY_SK = { pasport: "0", zbgis: "0", hrany: "0" };
+globalThis.PROFILY_SK = { passport: "0", zbgis: "0", edges: "0" };
 const C = await import("../app/public/city.js");
 const SK = await import("../app/public/towns/slovakia.js");
 const read = (f) => fs.readFileSync(new URL(`../app/public/${f}`, import.meta.url), "utf8");

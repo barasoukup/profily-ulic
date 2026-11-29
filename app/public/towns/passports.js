@@ -1,5 +1,5 @@
 // The road passports of towns without a city module of their own (found 13.–15. 11. 2026, in the app from
-// 16. 11. 2026). Anywhere else in the Czech Republic ("cesko"), a cut inside one of these towns (passports.json,
+// 16. 11. 2026). Anywhere else in the Czech Republic ("czechia"), a cut inside one of these towns (passports.json,
 // tools/build_passports.mjs) takes the passport's surfaces and the national DTM of ČÚZK elsewhere, as the towns'
 // modules do (towns/overlay.js overDmvs); a passport with nothing in the box leaves the DTM alone (withPassports):
 //   roznov: T-MAPY PaKom WFS (ms:pk-pov), as Karviná;

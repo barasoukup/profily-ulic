@@ -5,7 +5,7 @@ import { bboxOf, inside } from "./geometry.js";
 
 // Distance from the city centre (km; Old Town Square in Prague, náměstí Svobody in Brno): the inner
 // city of tenements versus the outer estates.
-// Distance from the centre of the cut's city (city.js centre); far out where no centre is known ("cesko").
+// Distance from the centre of the cut's city (city.js centre); far out where no centre is known ("czechia").
 export const centreKm = ([lon, lat]) => {
   const c = city.centre;
   return c ? Math.hypot((lon - c[0]) * 111.32 * Math.cos((c[1] * Math.PI) / 180), (lat - c[1]) * 111.2) : 99;
@@ -19,7 +19,7 @@ export const centreKm = ([lon, lat]) => {
 // ?off=vsedomy: the look reads the tuned ones only.
 export const TUNED_BUILDING = (t) => !!t?.building && (t["building:levels"] !== undefined || t.height !== undefined || t["roof:levels"] !== undefined);
 export function buildingAt(osm, frame, p) {
-  const all = (osm.elements || []).filter((el) => el.type === "area" && (TUNED_BUILDING(el.tags) || (el.tags?.building && el.tags.building !== "roof" && !ORTHO_P.off?.has("vsedomy"))))
+  const all = (osm.elements || []).filter((el) => el.type === "area" && (TUNED_BUILDING(el.tags) || (el.tags?.building && el.tags.building !== "roof" && !ORTHO_P.off?.has("allhouses"))))
     .map((el) => {
       const ring = el.geometry.map((g) => frame.toXY(g.lon, g.lat));
       return { el, ring, rings: [ring, ...(el.holes || []).map((r) => r.map((g) => frame.toXY(g.lon, g.lat)))], bbox: bboxOf(ring) };

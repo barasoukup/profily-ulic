@@ -1,6 +1,6 @@
 // What differs between the cities the app knows: data sources, map, wording, illustrations. One page for
 // the whole Czech Republic (Bára 10. 11. 2026): a cut takes the city it lies in (cityAt, by the boundaries
-// of towns.json), anywhere else "cesko" (the national DTM of ČÚZK, RÚIAN and OSM). `city` is the city of
+// of towns.json), anywhere else "czechia" (the national DTM of ČÚZK, RÚIAN and OSM). `city` is the city of
 // the current cut, changed in place by setCity, so modules read it at the time they need it.
 // The city's texts (server, dataName, dataShort, techMap, parkingSource, rulesHead, credit) are not here but in the
 // languages' files, city.<id>.<field> (locales/cs.json the Czech; i18n.js cityTexts): a town without its own takes its
@@ -28,25 +28,25 @@ export const MTVU_LABELS = {
 
 const CITIES = {
   // Anywhere outside the cities above: the national DTM of ČÚZK (dmvs.js), RÚIAN houses, OSM.
-  cesko: {
-    id: "cesko",
+  czechia: {
+    id: "czechia",
     cover: "Českou republiku",
     view: [49.8, 15.5],
     centre: null, // no inner town known: houses by RÚIAN and their block
     inCity: "v Česku",
     adjective: "české",
     mapLabel: "Mapa",
-    art: "cesko",
+    art: "czechia",
     artLabel: "Ilustrace",
     artTitle: "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     innerKm: 0, estateKm: 0.5,
     example: "49.907481, 16.442219",
     // Prague's furniture (copies in cesko/); the neutral tram and bus (generic/, profile.js).
     artMap: Object.fromEntries(Object.entries(TOWN_ART).filter(([k]) => !k.startsWith("bus-"))),
   },
-  praha: {
-    id: "praha",
+  prague: {
+    id: "prague",
     cover: "Prahu", // "Data pokrývají jen …"
     view: [50.0817, 14.4176],
     // Old Town Square: the inner city of tenements versus the outer estates (derive.js centreKm).
@@ -55,10 +55,10 @@ const CITIES = {
     inCity: "v Praze",
     adjective: "pražské",
     mapLabel: "Mapa Prahy",
-    art: "praha",
+    art: "prague",
     artLabel: "Pražské ilustrace",
     artTitle: "Kreslit pražskými ilustracemi (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     // What only Prague's data have. roadOnPath: a paved path of the map under a street's axis is its roadway
     // (derive.js); slowServer: IPR's server is often overloaded (no timeout, the outage says so); paidZoneFile: the
     // boxes of the paid zones (data/zps.json, sources.js zps, maplayers.js); builtAgeTiles: IPR's "Vývoj zástavby"
@@ -196,7 +196,7 @@ const CITIES = {
     art: "usti",
     artLabel: "Ilustrace",
     artTitle: "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     // Old inner town (pitched-roof tenements) within innerKm of the centre, estates from estateKm (profile.js).
     innerKm: 0.7, estateKm: 1.5,
     example: "50.660700, 14.032200",
@@ -215,7 +215,7 @@ const CITIES = {
     art: "ostrava",
     artLabel: "Ilustrace",
     artTitle: "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     // Old inner town (pitched-roof tenements) within innerKm of the centre, estates from estateKm (profile.js).
     innerKm: 1.0, estateKm: 2.0,
     example: "49.835500, 18.292400",
@@ -231,10 +231,10 @@ const CITIES = {
     adjective: "frýdecko-místecké",
     mapLabel: "Mapa Frýdku-Místku",
     // No illustrations of its own yet: those of the rest of the country (Prague's furniture, the neutral vehicles of generic/).
-    art: "cesko",
+    art: "czechia",
     artLabel: "Ilustrace",
     artTitle: "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     // Old inner town (pitched-roof tenements) within innerKm of the centre, estates from estateKm (profile.js).
     innerKm: 0.6, estateKm: 1.2,
     example: "49.683700, 18.350400",
@@ -250,10 +250,10 @@ const CITIES = {
     adjective: "karvinské",
     mapLabel: "Mapa Karviné",
     // No illustrations of its own yet: those of the rest of the country (Prague's furniture, the neutral vehicles of generic/).
-    art: "cesko",
+    art: "czechia",
     artLabel: "Ilustrace",
     artTitle: "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     // Old inner town (pitched-roof tenements) within innerKm of the centre, estates from estateKm (profile.js).
     innerKm: 0.5, estateKm: 1.0,
     example: "49.854200, 18.542000",
@@ -269,10 +269,10 @@ const CITIES = {
     adjective: "třebíčské",
     mapLabel: "Mapa Třebíče",
     // No illustrations of its own yet: those of the rest of the country (Prague's furniture, the neutral vehicles of generic/).
-    art: "cesko",
+    art: "czechia",
     artLabel: "Ilustrace",
     artTitle: "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     // Old inner town (pitched-roof tenements) within innerKm of the centre, estates from estateKm (profile.js).
     innerKm: 0.6, estateKm: 1.2,
     example: "49.215000, 15.879900",
@@ -288,10 +288,10 @@ const CITIES = {
     adjective: "přerovské",
     mapLabel: "Mapa Přerova",
     // No illustrations of its own yet: those of the rest of the country (Prague's furniture, the neutral vehicles of generic/).
-    art: "cesko",
+    art: "czechia",
     artLabel: "Ilustrace",
     artTitle: "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    emptyImg: "praha/t3-inbound.svg",
+    emptyImg: "prague/t3-inbound.svg",
     // Old inner town (pitched-roof tenements) within innerKm of the centre, estates from estateKm (profile.js).
     innerKm: 0.7, estateKm: 1.5,
     example: "49.455500, 17.451000",
@@ -301,18 +301,18 @@ const CITIES = {
 };
 
 // Outside the Czech Republic (Bára 15. 11. 2026): Slovakia, whose OSM tiles the app has, and anywhere else
-// ("cizina": the margins of the OSM extracts beyond the borders). No technical map, no RÚIAN: the profile is the
+// ("abroad": the margins of the OSM extracts beyond the borders). No technical map, no RÚIAN: the profile is the
 // estimate from OSM and the orthophoto (ortho-osm.js), the houses are OSM's (towns/slovakia.js). dataName null: no
-// map to fail. Prague's furniture and the neutral vehicles of generic/, as in "cesko".
+// map to fail. Prague's furniture and the neutral vehicles of generic/, as in "czechia".
 const abroad = (id, country, cover, inCity, adjective, view, example) => ({
-  ...CITIES.cesko, id, like: "cesko", abroad: true, country, cover, inCity, adjective, view, example,
+  ...CITIES.czechia, id, like: "czechia", abroad: true, country, cover, inCity, adjective, view, example,
   dataName: null, techMap: null,
   credit: "",
   centre: null, innerKm: 0, estateKm: 0.5,
 });
 Object.assign(CITIES, {
   // The houses of ZBGIS (towns/slovakia.js); the orthophoto is credited where it was read (creditLines).
-  slovensko: abroad("slovensko", "SK", "Slovensko", "na Slovensku", "slovenské", [48.7, 19.7], "48.146736, 17.106998"),
+  slovakia: abroad("slovakia", "SK", "Slovensko", "na Slovensku", "slovenské", [48.7, 19.7], "48.146736, 17.106998"),
   // Austria (Bára 16. 11. 2026): basemap.at's orthophoto and OSM (towns/austria.js).
   austria: abroad("austria", "AT", "Rakousko", "v Rakousku", "rakouské", [47.6, 14.1], "48.209900, 16.374800"),
   // Germany (Bára 17. 11. 2026): the orthophotos of the Länder and OSM, the street surfaces of Berlin, Hamburg and
@@ -364,10 +364,10 @@ Object.assign(CITIES, {
   spain: abroad("spain", "ES", "Španělsko", "ve Španělsku", "španělské", [40.2, -3.7], "40.416800, -3.703800"),
   // Portugal (Bára 23. 11. 2026): DGT's orthophotos and OSM (towns/portugal.js).
   portugal: abroad("portugal", "PT", "Portugalsko", "v Portugalsku", "portugalské", [39.6, -8.0], "38.722200, -9.139300"),
-  cizina: abroad("cizina", null, "cizinu", "v cizině", "zahraniční", [49.8, 15.5], "48.146736, 17.106998"),
+  abroad: abroad("abroad", null, "cizinu", "v cizině", "zahraniční", [49.8, 15.5], "48.146736, 17.106998"),
 });
 // The rest of Slovakia and of Austria draws the state's own set (countries/<ISO>.js art).
-// (The Czech furniture's map of "cesko" is not theirs: the state's set has its furniture, profile.js.)
+// (The Czech furniture's map of "czechia" is not theirs: the state's set has its furniture, profile.js.)
 for (const c of Object.values(CITIES)) if (c.abroad && c.country) { c.art = c.id; delete c.artMap; }
 
 // The Slovak and Austrian cities (step 4b of docs/architecture-countries.md; Bára 16. 11. 2026: cities everywhere, as
@@ -389,7 +389,7 @@ const VIEW = { bratislava: [48.1440, 17.1100], kosice: [48.7190, 21.2580], zilin
   piestany: [48.5918, 17.8273], hlohovec: [48.4310, 17.8030], zvolen: [48.5762, 19.1371],
   wien: [48.2085, 16.3731], graz: [47.0707, 15.4395], linz: [48.3059, 14.2862], salzburg: [47.8, 13.045], innsbruck: [47.2654, 11.3927],
   washington: [38.8977, -77.0365], newyork: [40.758, -73.9855], boston: [42.3603, -71.0578], bostonmetro: [42.3603, -71.0578], toronto: [43.6535, -79.3839], sanfrancisco: [37.7793, -122.4193] };
-for (const id of STATE_TOWNS.SK) CITIES[id] = stateTown(id, "slovensko", VIEW[id]);
+for (const id of STATE_TOWNS.SK) CITIES[id] = stateTown(id, "slovakia", VIEW[id]);
 for (const id of STATE_TOWNS.AT) CITIES[id] = stateTown(id, "austria", VIEW[id]);
 for (const id of STATE_TOWNS.US) CITIES[id] = stateTown(id, "usa", VIEW[id]);
 // Boston's metro: its data and its rules of width (countries/US.js limitsBoston), not DC's: its texts are Boston's
@@ -398,8 +398,8 @@ for (const id of STATE_TOWNS.CA) CITIES[id] = stateTown(id, "canada", VIEW[id]);
 // San Francisco (26. 11. 2026): its own surface map (towns/sanfrancisco.js) and its own norms (countries/US.js), not DC's
 // (its texts city.sanfrancisco.* in locales/<lang>.json).
 
-// Towns with no data of their own (the national DTM of ČÚZK, as "cesko"), only their own vehicles.
-const artTown = (id, inCity, adjective, art) => ({ ...CITIES.cesko, id, like: "cesko", inCity, adjective, art: id, artMap: { ...art, ...TOWN_ART } });
+// Towns with no data of their own (the national DTM of ČÚZK, as "czechia"), only their own vehicles.
+const artTown = (id, inCity, adjective, art) => ({ ...CITIES.czechia, id, like: "czechia", inCity, adjective, art: id, artMap: { ...art, ...TOWN_ART } });
 Object.assign(CITIES, {
   olomouc: artTown("olomouc", "v Olomouci", "olomoucké", TRAM),
   liberec: artTown("liberec", "v Liberci", "liberecké", TRAM),
@@ -444,25 +444,25 @@ export const city = {};
 // what differs by state (norms, signs, orthophoto, houses, illustrations…). city.country stays its ISO code.
 export let country = countryOf(null);
 // The state of a city by its id (before it is the current one).
-export const countryOfCity = (id) => { const c = CITIES[id] || CITIES.cesko; return countryOf("country" in c ? c.country : "CZ"); };
+export const countryOfCity = (id) => { const c = CITIES[id] || CITIES.czechia; return countryOf("country" in c ? c.country : "CZ"); };
 export function setCity(id) {
   for (const k of Object.keys(city)) delete city[k];
   // country: the state of the cut (ISO 3166-1: "CZ", "SK"; null elsewhere), for its data, norms and signs; the
   // language of the interface is the visitor's (i18n.js), not the place's.
-  const c = { country: "CZ", ...(CITIES[id] || CITIES.cesko) };
+  const c = { country: "CZ", ...(CITIES[id] || CITIES.czechia) };
   // The city's texts in the page's language (locales/<lang>.json city.<id>.*: its name in sentences, its data, its credits).
   Object.assign(city, c, cityTexts(c.id, c.like));
   country = countryOf(city.country);
   return city;
 }
-setCity(globalThis.PROFILY_CITY || "praha");
+setCity(globalThis.PROFILY_CITY || "prague");
 
 // The city a point lies in, by the boundaries of the cities (towns.json, tools/build_boundaries.mjs); elsewhere its
 // state (below). Before the file has loaded (or without it) the current city.
 let bounds = null;
 export const loadBounds = (json) => { bounds = Object.entries(json).map(([id, rings]) => boxed(id, rings)); };
 // The states (states.json, tools/build_boundaries.mjs): the Czech Republic (RÚIAN) and Slovakia; a point in neither is
-// "cizina". Without the file (or before it has loaded) a point outside the cities is "cesko", as before.
+// "abroad". Without the file (or before it has loaded) a point outside the cities is "czechia", as before.
 let states = null;
 // The land borders of a state of COAST whose neighbours are abroad (states.json land_<id>: lines, not rings; Bára
 // 24. 11. 2026): its vertices, and the lines.
@@ -545,9 +545,9 @@ export function cityAt(lat, lon) {
   if (!bounds) return city.id;
   const own = within(bounds, lat, lon);
   if (own) return own;
-  if (!states) return "cesko";
+  if (!states) return "czechia";
   const state = stateEntry(lat, lon);
-  if (!state || /^(foreign|closed)_/.test(state)) return "cizina";
+  if (!state || /^(foreign|closed)_/.test(state)) return "abroad";
   const town = within(towns.filter((b) => CITIES[b.id].like === state), lat, lon);
   return town || state;
 }

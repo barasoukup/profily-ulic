@@ -47,8 +47,8 @@ function parkingBands(result, st, carriages) {
         const edge = side === "s" ? c.s + 0.1 : c.e - 0.1;
         if (edge >= ps && edge <= pe) { at = seg; break; }
       }
-      if (!at || at.type !== "pruh" || at.width < w + LANE_LEFT) continue;
-      const i = result.segments.indexOf(at), park = { type: "parkovani", width: +w.toFixed(2), source: "ortofoto", orient: "podelne" };
+      if (!at || at.type !== "lane" || at.width < w + LANE_LEFT) continue;
+      const i = result.segments.indexOf(at), park = { type: "parking", width: +w.toFixed(2), source: "orthophoto", orient: "parallel" };
       at.width = +(at.width - park.width).toFixed(2);
       // Screen order runs from extent[1] down: the low kerb (s) comes after the lane, the high one (e) before.
       result.segments.splice(side === "s" ? i + 1 : i, 0, park);
@@ -64,8 +64,8 @@ let lastWhy = "";
 const why = (c, text) => globalThis.__lanesWhy?.push({ s: c.s, e: c.e, why: text });
 const fail = (text) => { lastWhy = text; return null; };
 const CARRIAGE = (c) => c === 700 || c === 701 || c === 704 || (c >= 9700 && c < 9800);
-const RAISED = new Set(["chodnik", "chodnik_kola", "stezka_sdilena", "predzahradka", "zelen", "stromorad", "nastupiste", "cyklostezka", "tramvaj", "railway", "delici", "plocha", "zahradka", "voda", "zed", "nezname"]);
-const BLOCK = new Set(["pruh", "krajnice"]);
+const RAISED = new Set(["sidewalk", "sidewalk_bikes", "shared_path", "front_garden", "green", "tree_row", "platform", "cycle_track", "tramway", "railway", "median", "paved_area", "outdoor_seating", "water", "wall", "unknown"]);
+const BLOCK = new Set(["lane", "shoulder"]);
 const SNAP = 0.6;
 // ?off=<switch>,<switch>: a rule of this file off for the comparison (the same parameter as app.js ORTHO_P.off).
 const ONE_LANE_MAX = 4.25; // a lane wider than this (m) is two where the rules had two
@@ -139,10 +139,10 @@ function hatched(w, c, band, st, H) {
     ws.parts = w.parts.filter((p) => ((p.s + p.e) / 2 < mid) === (q === 0)).map((p) => ({ seg: p.seg, s: Math.max(p.s, ws.s), e: Math.min(p.e, ws.e) })).filter((p) => p.e - p.s > 0.05);
     return { s, e, ws };
   });
-  const lane = (q) => sides[1 - q].ws.parts.find((p) => p.seg.type === "pruh")?.seg;
+  const lane = (q) => sides[1 - q].ws.parts.find((p) => p.seg.type === "lane")?.seg;
   const done = sides.map(({ s, e, ws }, q) => {
     if (e - s < 2) return null;
-    if (!ws.parts.length) { const o = lane(q); ws.parts = [{ seg: { type: "pruh", ...(o?.dir ? { dir: o.dir === "forward" ? "backward" : "forward" } : {}) }, s: ws.s, e: ws.e }]; }
+    if (!ws.parts.length) { const o = lane(q); ws.parts = [{ seg: { type: "lane", ...(o?.dir ? { dir: o.dir === "forward" ? "backward" : "forward" } : {}) }, s: ws.s, e: ws.e }]; }
     const lines = laneLines(st, H, s, e);
     const segs = lines.length ? measured(ws, { s, e }, lines, lines.solid, st.fine) : null;
     return segs || sideByWidth(ws, e - s, q);
@@ -150,13 +150,13 @@ function hatched(w, c, band, st, H) {
   if (done.some((x) => !x)) return fail("šrafy: strana nevyšla");
   const hw = (w.e - w.s) - done.flat().reduce((x, g) => x + g.width, 0);
   if (hw < HATCH.wMin - 0.5) return fail("šrafy: pás nevyšel");
-  return [...done[0], { type: "krajnice", width: +hw.toFixed(2), source: "ortofoto", hatched: true }, ...done[1]];
+  return [...done[0], { type: "shoulder", width: +hw.toFixed(2), source: "orthophoto", hatched: true }, ...done[1]];
 }
 // A side with no usable lines: lanes of 3.5 m at most 4 m wide, a shoulder at the kerb for the rest from KRAJNICE (1 m).
 function sideByWidth(ws, width, q) {
   const n = Math.max(1, Math.round(width / 3.5)), lw = Math.min(width / n, 4), rest = width - n * lw;
-  const old = ws.parts.filter((p) => p.seg.type === "pruh").map((p) => p.seg), lanes = Array.from({ length: n }, (_, i) => ({ ...(old[Math.min(old.length - 1, i)] || { type: "pruh" }), type: "pruh", width: +(lw + (rest < 1 ? rest / n : 0)).toFixed(2), source: "ortofoto" }));
-  if (rest >= 1) { const sh = { type: "krajnice", width: +rest.toFixed(2), source: "odhad" }; return q === 0 ? [sh, ...lanes] : [...lanes, sh]; }
+  const old = ws.parts.filter((p) => p.seg.type === "lane").map((p) => p.seg), lanes = Array.from({ length: n }, (_, i) => ({ ...(old[Math.min(old.length - 1, i)] || { type: "lane" }), type: "lane", width: +(lw + (rest < 1 ? rest / n : 0)).toFixed(2), source: "orthophoto" }));
+  if (rest >= 1) { const sh = { type: "shoulder", width: +rest.toFixed(2), source: "estimate" }; return q === 0 ? [sh, ...lanes] : [...lanes, sh]; }
   return lanes;
 }
 // A roadway of only lanes and shoulders, laid on the map's carriageway c: pieces between the kerbs and the lines.
@@ -171,7 +171,7 @@ function measured(w, c, lines, solid = [], fine = true) {
   const list = pieces.map((p, q) => ({ ...p, kind: kinds[q] })).filter((p) => p.kind !== "join");
   // Everything joined (two pieces, both joined to each other: Banská Bystrica, the A/B test of 16. 11. 2026): nothing to measure.
   if (!list.length) return fail("vše spojené");
-  if (list.some((p) => p.kind === "pruh" && p.w > (p.wide ? LANE_MAX + LANE_MIN : LANE_MAX))) return fail("pruh moc široký");
+  if (list.some((p) => p.kind === "lane" && p.w > (p.wide ? LANE_MAX + LANE_MIN : LANE_MAX))) return fail("pruh moc široký");
   shouldersAtKerbs(m, list);
   const unfit = fitToProfile(m, list) || checkLanes(m, list);
   if (unfit) return fail(unfit);
@@ -186,17 +186,17 @@ function classifyPieces(m) {
   // At a kerb a piece under LANE_MIN is a shoulder, but behind a dashed line it belongs to the lane: a lane being
   // added widens there (Jedovnická; Bára).
   const kerbLine = (q) => (q === 0 ? solid[0] : solid[lines.length - 1]);
-  const kinds = pieces.map((p, q) => ((q === 0 || q === pieces.length - 1) && (p.w < EDGE_MIN || (p.w < LANE_MIN && kerbLine(q) === false)) ? "join" : (q === 0 || q === pieces.length - 1) && p.w < LANE_MIN ? "krajnice" : p.w >= LANE_MIN && p.w <= LANE_MAX ? "pruh" : null));
+  const kinds = pieces.map((p, q) => ((q === 0 || q === pieces.length - 1) && (p.w < EDGE_MIN || (p.w < LANE_MIN && kerbLine(q) === false)) ? "join" : (q === 0 || q === pieces.length - 1) && p.w < LANE_MIN ? "shoulder" : p.w >= LANE_MIN && p.w <= LANE_MAX ? "lane" : null));
   // A lane-wide piece between two solid lines with lanes on both sides is a paved median, not a lane (Brněnská: a
   // crash barrier between edge lines; Bára).
   // Only one such piece, and only where it would be a lane more than the rules had: solid lines between all the
   // lanes (Barrandovský most, 4 lanes each way) are no median (report of 14. 11. 2026).
-  const had = w.parts.filter((p) => p.seg.type === "pruh").length;
+  const had = w.parts.filter((p) => p.seg.type === "lane").length;
   const median = [];
   for (let q = 1; q < pieces.length - 1; q++) {
-    if (kinds[q] === "pruh" && solid[q - 1] && solid[q] && kinds[q - 1] !== "krajnice" && kinds[q + 1] !== "krajnice") median.push(q);
+    if (kinds[q] === "lane" && solid[q - 1] && solid[q] && kinds[q - 1] !== "shoulder" && kinds[q + 1] !== "shoulder") median.push(q);
   }
-  if (median.length === 1 && kinds.filter((k) => k === "pruh").length > had) kinds[median[0]] = "stred";
+  if (median.length === 1 && kinds.filter((k) => k === "lane").length > had) kinds[median[0]] = "stred";
   Object.assign(m, { pieces, kinds, had });
 }
 
@@ -206,11 +206,11 @@ function splitDoublePieces({ pieces, kinds, had }) {
   for (let q = pieces.length - 1; q >= 0; q--) {
     const p = pieces[q];
     if (kinds[q] !== null || p.w < 2 * LANE_MIN || p.w > 2 * LANE_MAX) continue;
-    const lanes = kinds.filter((k, i) => k === "pruh" || (k === null && i !== q)).length + 2;
+    const lanes = kinds.filter((k, i) => k === "lane" || (k === null && i !== q)).length + 2;
     if (lanes > had) continue;
     const mid = (p.s + p.e) / 2;
     pieces.splice(q, 1, { s: p.s, e: mid, w: mid - p.s }, { s: mid, e: p.e, w: p.e - mid });
-    kinds.splice(q, 1, "pruh", "pruh");
+    kinds.splice(q, 1, "lane", "lane");
   }
 }
 
@@ -219,19 +219,19 @@ function splitDoublePieces({ pieces, kinds, had }) {
 // rules had them, 16. 11. 2026): the lane as wide as the others found here (else 3.5 m), the shoulder the rest, an
 // estimate. A wide lane between two lines was tried too and gave fewer right lane counts.
 function splitWideKerbPieces({ w, pieces, kinds, had }) {
-  const lanesHere = pieces.filter((p, q) => kinds[q] === "pruh").map((p) => p.w).sort((x, y) => x - y);
+  const lanesHere = pieces.filter((p, q) => kinds[q] === "lane").map((p) => p.w).sort((x, y) => x - y);
   const usual = Math.min(4.25, Math.max(3, lanesHere.length ? lanesHere[lanesHere.length >> 1] : 3.5));
   for (let q = pieces.length - 1; q >= 0; q--) {
     const p = pieces[q], kerb = q === 0 || q === pieces.length - 1;
     if (kinds[q] !== null) continue;
-    const ruled = (q === 0 ? w.parts[0] : w.parts.at(-1)).seg.type === "krajnice";
+    const ruled = (q === 0 ? w.parts[0] : w.parts.at(-1)).seg.type === "shoulder";
     // ...and only while that gives no more lanes than the rules had (Brno: 4.85 m was a lane too many).
-    const lanesThen = kinds.filter((k) => k === "pruh").length + 1;
+    const lanesThen = kinds.filter((k) => k === "lane").length + 1;
     if (kerb && ruled && lanesThen <= had && p.w > LANE_MAX && p.w - usual >= 0.5 && p.w - usual <= OUTER_MAX) {
       const lane = { s: q === 0 ? p.e - usual : p.s, e: q === 0 ? p.e : p.s + usual, w: usual };
       const shoulder = { s: q === 0 ? p.s : p.s + usual, e: q === 0 ? p.e - usual : p.e, w: p.w - usual, rules: true };
       pieces.splice(q, 1, ...(q === 0 ? [shoulder, lane] : [lane, shoulder]));
-      kinds.splice(q, 1, ...(q === 0 ? ["krajnice", "pruh"] : ["pruh", "krajnice"]));
+      kinds.splice(q, 1, ...(q === 0 ? ["shoulder", "lane"] : ["lane", "shoulder"]));
     }
   }
 }
@@ -241,8 +241,8 @@ function splitWideKerbPieces({ w, pieces, kinds, had }) {
 // The lane it joins must still look like one (else the rules stay: 324, worn asphalt taken for the centre line).
 function joinKerbPieces({ pieces, kinds, fine }) {
   let strict = -1;
-  const lineShoulder = (q) => kinds[q] === "krajnice" && !pieces[q].rules; // not one estimated behind a missed line
-  if (!fine && lineShoulder(0) !== lineShoulder(kinds.length - 1) && kinds.filter((k) => k === "krajnice").length < 2) {
+  const lineShoulder = (q) => kinds[q] === "shoulder" && !pieces[q].rules; // not one estimated behind a missed line
+  if (!fine && lineShoulder(0) !== lineShoulder(kinds.length - 1) && kinds.filter((k) => k === "shoulder").length < 2) {
     const q = lineShoulder(0) ? 0 : kinds.length - 1;
     if (pieces.length > 2) { kinds[q] = "join"; strict = q; }
   }
@@ -255,14 +255,14 @@ function joinKerbPieces({ pieces, kinds, fine }) {
 // (Poděbradská); when that is not known, a shoulder up to SHOULDER_MAX if it would be one lane more than the rules had.
 function shouldersAtKerbs({ w, lines, solid, had }, list) {
   for (const side of ["s", "e"]) {
-    const ruled = (side === "s" ? w.parts[0] : w.parts.at(-1)).seg.type === "krajnice", end = side === "s" ? list[0] : list.at(-1);
+    const ruled = (side === "s" ? w.parts[0] : w.parts.at(-1)).seg.type === "shoulder", end = side === "s" ? list[0] : list.at(-1);
     const line = side === "s" ? lines.indexOf(end.e) : lines.indexOf(end.s);
-    const more = list.filter((p) => p.kind === "pruh").length > had;
+    const more = list.filter((p) => p.kind === "lane").length > had;
     // Never the roadway's last lane: of two pieces behind solid lines the first becomes the shoulder and the other stays the lane
     // (Výškovická in Ostrava: a lane and a hatched strip, both made shoulders and the roadway left without a lane;
     // Bára 27. 11. 2026).
-    const lastLane = list.filter((p) => p.kind === "pruh").length <= 1;
-    if (ruled && end.kind === "pruh" && !lastLane && ((solid[line] === true && end.w <= LANE_MAX) || (solid[line] === undefined && more && end.w <= SHOULDER_MAX))) end.kind = "krajnice";
+    const lastLane = list.filter((p) => p.kind === "lane").length <= 1;
+    if (ruled && end.kind === "lane" && !lastLane && ((solid[line] === true && end.w <= LANE_MAX) || (solid[line] === undefined && more && end.w <= SHOULDER_MAX))) end.kind = "shoulder";
   }
 }
 
@@ -270,14 +270,14 @@ function shouldersAtKerbs({ w, lines, solid, had }, list) {
 // one, from 1 m), else to the outer lanes evenly. Returns why it does not fit, or null.
 function fitToProfile({ w, c }, list) {
   let delta = (w.e - w.s) - (c.e - c.s);
-  const ruleSide = (side) => (side === "s" ? w.parts[0] : w.parts.at(-1)).seg.type === "krajnice";
+  const ruleSide = (side) => (side === "s" ? w.parts[0] : w.parts.at(-1)).seg.type === "shoulder";
   const sides = ["s", "e"].filter(ruleSide);
   if (Math.abs(delta) > 0.05) {
     const share = delta / (sides.length || 2);
     for (const side of sides.length ? sides : ["s", "e"]) {
       const end = side === "s" ? list[0] : list.at(-1);
-      if (end.kind === "krajnice" || !sides.length || share < 1) end.w += share;
-      else if (side === "s") list.unshift({ w: share, kind: "krajnice", rules: true }); else list.push({ w: share, kind: "krajnice", rules: true });
+      if (end.kind === "shoulder" || !sides.length || share < 1) end.w += share;
+      else if (side === "s") list.unshift({ w: share, kind: "shoulder", rules: true }); else list.push({ w: share, kind: "shoulder", rules: true });
     }
     if (list.some((p) => p.w < EDGE_MIN)) return "rozdíl šířky nevyjde";
   }
@@ -286,8 +286,8 @@ function fitToProfile({ w, c }, list) {
 
 // After that every lane must still look like one, or the rules' profile stays. Returns why not, or null.
 function checkLanes({ w, had }, list) {
-  if (list.some((p) => p.kind === "pruh" && (p.w < LANE_MIN - 0.2 || p.w > (p.wide ? LANE_MAX + LANE_MIN : LANE_MAX + 0.25)))) return "závěrečná kontrola šířek";
-  const lanes = list.filter((p) => p.kind === "pruh");
+  if (list.some((p) => p.kind === "lane" && (p.w < LANE_MIN - 0.2 || p.w > (p.wide ? LANE_MAX + LANE_MIN : LANE_MAX + 0.25)))) return "závěrečná kontrola šířek";
+  const lanes = list.filter((p) => p.kind === "lane");
   // One lane wider than a lane is where the rules had two (a two-way road): the centre line was not found, and the one found
   // (a worn trace, a patch) is no edge line (silnice 230 by Mariánské Lázně: 6.45 m, a line 1.3 m from the kerb made a lane of
   // 4.73 m and a shoulder of 1.7 m). The rules' lanes stay.
@@ -297,20 +297,20 @@ function checkLanes({ w, had }, list) {
 
 // The roadway's parts from the pieces: each lane keeps what the rules' lane under it had (direction, kind).
 function buildParts({ w }, list) {
-  const oldLanes = w.parts.filter((p) => p.seg.type === "pruh"), lanes = list.filter((p) => p.kind === "pruh");
+  const oldLanes = w.parts.filter((p) => p.seg.type === "lane"), lanes = list.filter((p) => p.kind === "lane");
   let li = 0;
   const segs = list.map((p) => {
-    if (p.kind === "krajnice" || p.kind === "stred") return { type: "krajnice", width: +p.w.toFixed(2), source: p.rules ? "odhad" : "ortofoto" };
+    if (p.kind === "shoulder" || p.kind === "stred") return { type: "shoulder", width: +p.w.toFixed(2), source: p.rules ? "estimate" : "orthophoto" };
     const from = oldLanes.length === lanes.length ? oldLanes[li] : oldLanes[Math.min(oldLanes.length - 1, Math.floor((li * oldLanes.length) / lanes.length))];
     li++;
-    const seg = { ...(from?.seg || { type: "pruh" }), type: "pruh", width: +p.w.toFixed(2), source: "ortofoto" };
+    const seg = { ...(from?.seg || { type: "lane" }), type: "lane", width: +p.w.toFixed(2), source: "orthophoto" };
     if (oldLanes.length !== lanes.length) delete seg.turn;
     return seg;
   });
   // Across a paved median the lanes run the way the rules' outer lanes on that side run (the rules may have made
   // the median a lane of its own direction).
   const mid = list.findIndex((p) => p.kind === "stred");
-  if (mid >= 0 && oldLanes.length) list.forEach((p, q) => { if (p.kind === "pruh" && segs[q].dir) segs[q].dir = (q < mid ? oldLanes[0] : oldLanes.at(-1)).seg.dir; });
+  if (mid >= 0 && oldLanes.length) list.forEach((p, q) => { if (p.kind === "lane" && segs[q].dir) segs[q].dir = (q < mid ? oldLanes[0] : oldLanes.at(-1)).seg.dir; });
   // The roadway keeps its width to the centimetre (rounding goes to the last part).
   const last = segs.at(-1);
   last.width = +(last.width + (w.e - w.s) - segs.reduce((x, q) => x + q.width, 0)).toFixed(2);
@@ -347,11 +347,11 @@ function redraw(w, lines, fine = true) {
     // At a kerb (the roadway's own edge) a piece up to 2.5 m is a shoulder (a sliver under EDGE_MIN joins its neighbour);
     // anything else must be a lane (2.5–4.75 m), or the block stays as the rules drew it.
     const atKerb = (p) => Math.abs(p.s - w.s) < 0.01 || Math.abs(p.e - w.e) < 0.01;
-    const kinds = pieces.map((p) => (atKerb(p) && p.w < EDGE_MIN ? "join" : atKerb(p) && p.w < LANE_MIN ? "krajnice" : p.w >= LANE_MIN && p.w <= LANE_MAX ? "pruh" : null));
+    const kinds = pieces.map((p) => (atKerb(p) && p.w < EDGE_MIN ? "join" : atKerb(p) && p.w < LANE_MIN ? "shoulder" : p.w >= LANE_MIN && p.w <= LANE_MAX ? "lane" : null));
     if (kinds.includes(null) || pieces.length < 2) { lastWhy ||= "jiné části, kus není pruh"; keep(); continue; }
     // ČÚZK: a shoulder only where both kerbs of the roadway have one (as in measured()).
     if (!fine && pieces.length > 2) {
-      const ends = [0, kinds.length - 1].filter((q) => kinds[q] === "krajnice" && atKerb(pieces[q]));
+      const ends = [0, kinds.length - 1].filter((q) => kinds[q] === "shoulder" && atKerb(pieces[q]));
       const kerbs = [0, kinds.length - 1].filter((q) => atKerb(pieces[q]));
       if (ends.length === 1 && kerbs.length === 2) kinds[ends[0]] = "join";
     }
@@ -359,15 +359,15 @@ function redraw(w, lines, fine = true) {
     if (kinds[0] === "join") { pieces[1].s = pieces[0].s; pieces[1].w = pieces[1].e - pieces[1].s; }
     if (kinds.at(-1) === "join") { const o = pieces.at(-2); o.e = pieces.at(-1).e; o.w = o.e - o.s; }
     const keepPieces = pieces.filter((_, q) => kinds[q] !== "join"), keepKinds = kinds.filter((x) => x !== "join");
-    if (keepPieces.some((p, q) => keepKinds[q] === "pruh" && p.w > LANE_MAX)) { lastWhy ||= "jiné části, pruh moc široký"; keep(); continue; }
+    if (keepPieces.some((p, q) => keepKinds[q] === "lane" && p.w > LANE_MAX)) { lastWhy ||= "jiné části, pruh moc široký"; keep(); continue; }
     // The lanes take what the rules' lanes had: in order when there are as many, else from the lane they overlap most.
-    const oldLanes = list.filter((p) => p.seg.type === "pruh"), newLanes = keepKinds.filter((x) => x === "pruh").length;
+    const oldLanes = list.filter((p) => p.seg.type === "lane"), newLanes = keepKinds.filter((x) => x === "lane").length;
     let li = 0;
     keepPieces.forEach((p, q) => {
-      if (keepKinds[q] === "krajnice") { segs.push({ type: "krajnice", width: +p.w.toFixed(2), source: "ortofoto" }); return; }
+      if (keepKinds[q] === "shoulder") { segs.push({ type: "shoulder", width: +p.w.toFixed(2), source: "orthophoto" }); return; }
       const from = oldLanes.length === newLanes ? oldLanes[li] : oldLanes.reduce((b, o) => (Math.min(o.e, p.e) - Math.max(o.s, p.s) > Math.min(b.e, p.e) - Math.max(b.s, p.s) ? o : b), oldLanes[0] || list[0]);
       li++;
-      const seg = { ...(from?.seg || { type: "pruh" }), type: "pruh", width: +p.w.toFixed(2), source: "ortofoto" };
+      const seg = { ...(from?.seg || { type: "lane" }), type: "lane", width: +p.w.toFixed(2), source: "orthophoto" };
       if (oldLanes.length !== newLanes) delete seg.turn; // the arrows belonged to the lanes as the rules drew them
       segs.push(seg);
     });

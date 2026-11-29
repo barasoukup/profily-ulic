@@ -226,7 +226,7 @@ export const DC_MAP = {
   id: "dc", area: AREAS.dc, on: dcOn, service: DC_PLAN, fields: "DESCRIPTION",
   layers: [1, 11, 10].map((id) => ({ id, code: (a) => dcCode(id, a.DESCRIPTION) })),
   junction: { layer: 10, test: (a) => /intersection/i.test(a.DESCRIPTION || "") },
-  alleys: { layer: 10, where: "DESCRIPTION = 'Alley'", test: (a) => /alley/i.test(a.DESCRIPTION || ""), source: "DC Planimetrics", off: () => off("ulicky") },
+  alleys: { layer: 10, where: "DESCRIPTION = 'Alley'", test: (a) => /alley/i.test(a.DESCRIPTION || ""), source: "DC Planimetrics", off: () => off("alleys") },
   prepare: (runs) => { if (!off("dcarterials")) islandsBeside(runs); },
   extra: (bbox) => (ddotOn() ? subBlock(bbox).catch(() => null) : undefined),
   adjust: inventory,

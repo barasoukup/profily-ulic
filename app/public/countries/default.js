@@ -20,41 +20,41 @@ const laneByClass = (cls) => LANE_BY_GROUP[GROUP[cls]];
 
 // Width a part should have: [minimum, basic], or null when the manual gives none for it.
 function limits(s, segs, i) {
-  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parkovani");
+  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking");
   switch (s.type) {
-    case "chodnik": case "chodnik_kola": case "stezka_sdilena":
+    case "sidewalk": case "sidewalk_bikes": case "shared_path":
       // Minimum narrowed sidewalk 1.5 m (1.2 m in exceptions), basic 2–2.5 m. Beside cars parked on it (OSM
       // on_kerb / half_on_kerb) the same holds for what the cars leave free.
       if (parking?.position) return { min: 1.5, zaklad: 2, why: parking.position === "on_kerb" ? t("country.default.remainingPavementBesideParking") : t("country.default.remainingPavementBesideParkingHalf") };
       return { min: 1.5, zaklad: 2, why: t("country.default.pavementNarrowedMin1") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       // A turning lane: about 2.5 m in tight places (Manuál C.2); narrower is orange (Bára 11. 11. 2026).
       if (s.turn) return { min: 0, zaklad: 2.5, why: t("country.default.turnLaneAbout2") };
       return laneByClass(s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass) || { min: 2.5, zaklad: 3, why: t("country.default.trafficLaneStandard3") };
-    case "bus": case "bus_cyklo":
-      return s.type === "bus_cyklo"
+    case "bus": case "bus_bike":
+      return s.type === "bus_bike"
         ? { min: 4.25, zaklad: 4.25, why: norm("busAndCycleLane", [[null, [4.25, 4.5]]]) }
         : { min: 3, zaklad: 3.25, why: norm("busLane", [[null, 3.25]]) };
-    case "cyklopruh": case "ochranny_pruh": {
+    case "cycle_lane": case "advisory_cycle_lane": {
       if (parking) {
-        const perp = parking.orient === "kolme" || parking.orient === "sikme";
+        const perp = parking.orient === "perpendicular" || parking.orient === "angled";
         return perp
           ? { min: 2, zaklad: 2, why: norm("cycleLaneBesidePerpendicular", [["min", 2]]) }
           : { min: 1.75, zaklad: 1.75, why: norm("cycleLaneBesideParallel", [["min", 1.75]]) };
       }
-      return s.type === "ochranny_pruh"
+      return s.type === "advisory_cycle_lane"
         ? { min: 1.25, zaklad: 1.5, why: norm("protectedCycleLane", [["std", 1.5], ["min", 1.25]]) }
         : { min: 1.5, zaklad: 1.5, why: norm("cycleLaneKerb", [[null, 1.5]]) };
     }
     // Below these widths orange only (Bára 11. 11. 2026).
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 0, zaklad: 2.5, why: norm("cycleTrack", [[null, 2.5]]) };
-    case "nastupiste":
+    case "platform":
       return { min: 0, zaklad: [segs[i - 1], segs[i + 1]].some((x) => /^tramvaj/.test(x?.type || "")) ? 2.5 : 2, why: t("country.default.stopPlatformClearWidth") };
-    case "parkovani":
+    case "parking":
       // Angled stalls keep the rules of perpendicular ones, their depth by the angle (Manuál C.2): 2.5 × 5 m at 45°
       // is about 5.3 m deep, at 30° 4.7 m.
-      return s.orient === "kolme" || s.orient === "sikme"
+      return s.orient === "perpendicular" || s.orient === "angled"
         ? { min: 4.5, zaklad: 5, why: norm("perpendicularAngledParking", [[null, 5]], ["4,5 m s přesahem nad chodník"]) }
         : { min: 2, zaklad: 2, why: norm("parallelParking", [[null, 2]]) };
     default:
@@ -68,22 +68,22 @@ const SPEEDS = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // IP 4c (vyhl. 205/2025): one-way with contraflow cyclists, in place of IP 4b + E 12a.
-  if (s.k === "oneway") return dir === "backward" ? "B2" : s.plate === "protismer" ? "IP4c" : "IP4b";
+  if (s.k === "oneway") return dir === "backward" ? "B2" : s.plate === "contraflow" ? "IP4c" : "IP4b";
   // Oblique stalls have the sign of perpendicular ones (IP 11b, Bára).
-  if (s.k === "ip11a") return s.plate === "podelne" ? "IP11c" : s.plate ? "IP11b" : "IP11a";
-  if (s.k === "ip27a" && s.plate === "kola") return "IZ6a-bikes";
+  if (s.k === "ip11a") return s.plate === "parallel" ? "IP11c" : s.plate ? "IP11b" : "IP11a";
+  if (s.k === "ip27a" && s.plate === "cyclists") return "IZ6a-bikes";
   // C 10a: the design has the pedestrians on the right; the side of the path (walk) when the data know it.
   if (s.k === "c10a") return s.walk === "left" ? "C10a" : "C10a-walk-right";
   if (s.k === "b20a") return SPEEDS.includes(s.v) ? `B20a-${s.v}` : "B20a";
   return { b1: "B1", b2: "B2", b8: "B8", b11: "B11", b28: "B28", b29: "B29", b30: "B30", c8a: "C8a", c9a: "C9a", c10a: "C10a",
     ip11d: "IP11d", ip11e: "IP11e", ip11f: "IP11f", ip11g: "IP11g",
-    ip12: "IP12", ztp: "IP12-disabled", ip14a: "IZ1a", ip15a: "IZ2a", ip20a: "IP20a-symbol", zona30: "IZ8a-30",
-    ip26a: "IZ5a", ip27a: "IZ6a", cyklozona: "IZ9a", sdilena: "IZ10a", c7a: "C7a" }[s.k] || s.k;
+    ip12: "IP12", disabled: "IP12-disabled", ip14a: "IZ1a", ip15a: "IZ2a", ip20a: "IP20a-symbol", zone30: "IZ8a-30",
+    ip26a: "IZ5a", ip27a: "IZ6a", cycle_zone: "IZ9a", shared_zone: "IZ10a", c7a: "C7a" }[s.k] || s.k;
 }
 function plateFile(s, seg) {
-  if (s.plate === "protismer") return (s.dir ?? seg?.dir) === "backward" ? "E12b" : null; // IP 4c says it itself
-  if (s.plate === "obsluha") return "E13";
-  if (s.plate === "kolo") return "C8a"; // the round bike symbol under the bus of IP 20a
+  if (s.plate === "contraflow") return (s.dir ?? seg?.dir) === "backward" ? "E12b" : null; // IP 4c says it itself
+  if (s.plate === "access_only") return "E13";
+  if (s.plate === "cycles_allowed") return "C8a"; // the round bike symbol under the bus of IP 20a
   return null;
 }
 
@@ -130,7 +130,7 @@ export default {
   tramBelt(belt, w) {
     // 6.5 m at least, 7 m as the standard and 8 m with the overhead-line poles between the tracks (Manuál C.2; Bára:
     // 6.5–7 m without poles is orange).
-    const poles = belt.some((x) => x.items?.some((it) => it.kind === "sloup_trakce"));
+    const poles = belt.some((x) => x.items?.some((it) => it.kind === "overhead_pole"));
     if (w < 6.5 - 0.005) return [{ level: "min", text: t("country.default.tramCorridorWNarrower", { w: fmt(w) }) }];
     if (poles && w < 8 - 0.005) return [{ level: "zaklad", text: t("country.default.tramCorridorOverheadLine", { w: fmt(w) }) }];
     if (!poles && w < 7 - 0.005) return [{ level: "zaklad", text: t("country.default.tramCorridorWNarrowerStandard", { w: fmt(w) }) }];

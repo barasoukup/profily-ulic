@@ -33,7 +33,7 @@ const parcelCode = (a) => LAND_USE[a.zpusobyvyuzitipozemku] ?? LAND_KIND[a.druhp
 // made a roadway (the DTM's blank gap) is a verge, as dmvs.js has it outside such a gap. ?orez=0: as before.
 const flag = flagsOf("PROFILY_OPTS");
 export function trimGuessedRoads(own, dtm, bbox) {
-  if (flag("orez") === "0") return dtm;
+  if (flag("trim") === "0") return dtm;
   const [x0, y0, x1, y1] = bbox.split(",").map(Number), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   if (!own.features.some((f) => f.attributes?.CTVUK_KOD === 701 && f.geometry?.rings && inside(f.geometry.rings, cx, cy))) return dtm;
   const features = [];

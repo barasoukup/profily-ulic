@@ -21,8 +21,8 @@ const [SAMPLE = "sample", RUN = `node-${SAMPLE}`] = args.filter((a) => !a.starts
 const LANG = opt("lang") || "cs", FROM = Number(opt("from") ?? 0), TO = Number(opt("to") ?? Infinity), JOBS = Number(opt("jobs") || 1);
 const PART = opt("part"); // "k/N": one of the processes of --jobs
 const KEEP = args.includes("--keep");
-// The page's address as the replay in the page has it (?osm=balik: the packed OSM tiles that were recorded).
-const SEARCH = `replay=play&run=${RUN}&sample=${SAMPLE}&lang=${LANG}&osm=balik${opt("switches") ? "&" + opt("switches") : ""}`;
+// The page's address as the replay in the page has it (?osm=pack: the packed OSM tiles that were recorded).
+const SEARCH = `replay=play&run=${RUN}&sample=${SAMPLE}&lang=${LANG}&osm=pack${opt("switches") ? "&" + opt("switches") : ""}`;
 const all = JSON.parse(fs.readFileSync(path.join(HERE, `${SAMPLE}.json`), "utf8"));
 const chosen = all.filter((p) => p.id >= FROM && p.id <= TO);
 const dir = path.join(OUT, RUN), DONE = path.join(dir, "_done.json");

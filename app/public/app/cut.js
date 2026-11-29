@@ -19,11 +19,11 @@ import { loadUnderground } from "./underground.js";
 export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = null, wantName = null, wantWay = null) {
   logEdits(); // what was done with the previous cut, before it is replaced
   try {
-    const out = await computeCut({ lat, lon, keepWay, bearing, reach, wantName, wantWay, shown: () => state.cut, navrhEdited: () => state.navrhEdited },
+    const out = await computeCut({ lat, lon, keepWay, bearing, reach, wantName, wantWay, shown: () => state.cut, proposalEdited: () => state.proposalEdited },
       { onStatus: (text) => status(text), onCityChange: loadSprites });
     if (!out.cut) {
       // A click with no street found is logged too (Bára: how many try outside the Czech Republic).
-      if (out.noStreet) log("bez_ulice", out.noStreet);
+      if (out.noStreet) log("no_street", out.noStreet);
       return status(out.status.text, out.status.kind);
     }
     showCut(out, keepWay);
@@ -38,16 +38,16 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
 // The cut computed becomes the page's: its state (Stav, a new Návrh unless the design is kept), the map, the log, the
 // browser's storage, the status line and the drawing.
 function showCut(out, keepWay) {
-  if (!keepWay) state.navrhEdited = false;
+  if (!keepWay) state.proposalEdited = false;
   state.cut = out.cut;
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
-  log("rez", out.logCut);
-  state.stav = out.stav;
+  log("cut", out.logCut);
+  state.existing = out.existing;
   // For the evaluation (evaluation/holdout, the replay's light capture): the surfaces along the cut and how the profile came.
   globalThis.__profilyEval = out.eval;
-  state.computed = structuredClone(state.stav); // the detection, for the log of corrections
-  state.stavEdited = false;
-  if (!state.navrhEdited) state.navrh = structuredClone(state.stav);
+  state.computed = structuredClone(state.existing); // the detection, for the log of corrections
+  state.existingEdited = false;
+  if (!state.proposalEdited) state.proposal = structuredClone(state.existing);
   state.selected = null;
   state.edge = null;
   state.fixing = false;

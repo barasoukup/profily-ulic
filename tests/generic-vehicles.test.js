@@ -8,12 +8,12 @@ test("místa bez vlastních vozidel kreslí neutrální tramvaj a autobus, vlast
   const P = await import("../app/public/profile.js");
   const C = await import("../app/public/city.js");
   const art = (id) => P.artSet(C.cityById(id).art);
-  for (const id of ["cesko", "cizina", "germany", "austria", "frydek-mistek"]) {
+  for (const id of ["czechia", "abroad", "germany", "austria", "frydek-mistek"]) {
     assert.equal(art(id)["streetcar-inbound"], "../generic/tram-inbound", id);
     assert.equal(art(id)["bus-outbound"], "../generic/bus-outbound", id);
   }
   // Own vehicles stay.
-  for (const [id, tram, bus] of [["praha", "t3-inbound", "bus-inbound"], ["brno", "t3-inbound", "bus-inbound"], ["most", "tram-inbound", "bus-inbound"],
+  for (const [id, tram, bus] of [["prague", "t3-inbound", "bus-inbound"], ["brno", "t3-inbound", "bus-inbound"], ["most", "tram-inbound", "bus-inbound"],
     ["wien", "tram-inbound", "bus-inbound"], ["bratislava", "tram-inbound", "bus-inbound"], ["olomouc", "tram-inbound", "bus-inbound"]]) {
     assert.equal(art(id)["streetcar-inbound"], tram, id);
     assert.equal(art(id)["bus-inbound"], bus, id);
@@ -21,9 +21,9 @@ test("místa bez vlastních vozidel kreslí neutrální tramvaj a autobus, vlast
   // A town with its own bus but no tram, and Slovakia's own generic bus.
   assert.equal(art("jihlava")["bus-inbound"], "bus-inbound");
   assert.equal(art("jihlava")["streetcar-inbound"], "../generic/tram-inbound");
-  assert.equal(art("slovensko")["bus-inbound"], "bus-inbound");
+  assert.equal(art("slovakia")["bus-inbound"], "bus-inbound");
   // Trolleybuses are not made generic.
-  assert.equal(art("cesko")["trolleybus-inbound"], undefined);
+  assert.equal(art("czechia")["trolleybus-inbound"], undefined);
   // Every vehicle file of every set exists.
   for (const id of C.CITY_IDS) {
     const a = C.cityById(id).art, set = P.artSet(a);

@@ -15,7 +15,7 @@ const MC_SIGNS = new Set(["b1", "b11", "b8", "b30", "b28", "b29", "ip11a", "ip20
 const MC_SPEEDS = [30, 50, 70];
 function signFile(s, seg) {
   if (s.k === "b20a") return MC_SPEEDS.includes(s.v) ? FR.signs.file(s, seg) : null;
-  if (!MC_SIGNS.has(s.k) || (s.k === "oneway" && s.plate === "protismer")) return null;
+  if (!MC_SIGNS.has(s.k) || (s.k === "oneway" && s.plate === "contraflow")) return null;
   return FR.signs.file(s, seg);
 }
 

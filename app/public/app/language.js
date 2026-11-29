@@ -16,7 +16,7 @@ translatePage();
     // The page reloads in the other language: the mode goes along (Fable: Návrh fell back to Stav).
     // The tab's own cut goes along too (Bára: the profile was derived again): the browser keeps one saved cut for all
     // its tabs, the last one derived, so another tab's reload would not find its own.
-    b.onclick = () => { if (l === lang) return; try { sessionStorage.setItem("profily-rezim", state.mode); if (state.stav) sessionStorage.setItem("profily-tab", JSON.stringify({ cut: state.cut, stav: state.stav, navrh: state.navrh, navrhEdited: state.navrhEdited })); } catch {} setLang(l); };
+    b.onclick = () => { if (l === lang) return; try { sessionStorage.setItem("profily-mode", state.mode); if (state.existing) sessionStorage.setItem("profily-tab", JSON.stringify({ cut: state.cut, existing: state.existing, proposal: state.proposal, proposalEdited: state.proposalEdited })); } catch {} setLang(l); };
     list.append(b);
   }
 }

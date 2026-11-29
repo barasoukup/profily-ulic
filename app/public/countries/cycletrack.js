@@ -7,7 +7,7 @@ import { t } from "../i18n.js";
 import { fmt } from "../norms.js";
 
 export function cycleTrackLimits(s, segs = [], i = -1, single, twoWay) {
-  const other = s.dir && [segs[i - 1], segs[i + 1]].find((x) => x?.type === "cyklostezka" && x.dir && x.dir !== s.dir);
+  const other = s.dir && [segs[i - 1], segs[i + 1]].find((x) => x?.type === "cycle_track" && x.dir && x.dir !== s.dir);
   if (!other || !twoWay) return single;
   const w = other.width || 0;
   return {

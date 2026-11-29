@@ -2,7 +2,7 @@
 // REPORT.md, method M2): the surfaces derive.js needs are made up of the OSM buildings, a carriageway whose kerbs are
 // read on the orthophoto of the click (lanes-ortho.js laneImage) near where OSM expects them (width, lanes, parking,
 // tram tracks), and sidewalks from the kerbs to the buildings. Every surface but the buildings is an estimate
-// (guess: the parts are "odhad"). Against MTVU (Prague, Brno, simple cuts): kerbs within 0.5 m at 39–49 %, within 1 m
+// (guess: the parts are "estimate"). Against MTVU (Prague, Brno, simple cuts): kerbs within 0.5 m at 39–49 %, within 1 m
 // at 57–69 %, against 26–35 % / 51–59 % from OSM alone; with an OSM width tag much better.
 //
 // The entry (docs/code-health-plan.md step 14, Bára 28. 11. 2026): its parts are in ortho/ — osm-along.js (what OSM has

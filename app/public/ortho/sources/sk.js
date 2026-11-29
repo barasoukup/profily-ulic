@@ -5,5 +5,5 @@
 export const sources = [
   { id: "sk", res: 0.1, balance: true, credit: "credits.orthophotoGkuBratislavaNlc",
     service: { type: "xyz", base: "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ortofoto_hres/MapServer/tile", z: 19, px: 512 },
-    map: { kind: "tiles", state: "slovensko", limit: "kept", maxNativeZoom: 19, attribution: "ortofoto © GKÚ Bratislava, NLC (ZBGIS)" } },
+    map: { kind: "tiles", state: "slovakia", limit: "kept", maxNativeZoom: 19, attribution: "ortofoto © GKÚ Bratislava, NLC (ZBGIS)" } },
 ];

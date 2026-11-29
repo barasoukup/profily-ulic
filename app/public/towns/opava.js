@@ -116,7 +116,7 @@ async function parking(bbox) {
     for (const f of json.features || []) {
       if (!f.geometry?.rings) continue;
       const special = n === 9 || /^V10f/.test(f.attributes?.TYP || "");
-      features.push({ attributes: { KIND: special ? "specialni" : "useky", PS_ZPS: 1 }, geometry: f.geometry });
+      features.push({ attributes: { KIND: special ? "reserved" : "useky", PS_ZPS: 1 }, geometry: f.geometry });
     }
   }
   return { features };

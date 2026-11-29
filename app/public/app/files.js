@@ -13,22 +13,23 @@ import { map } from "./map.js";
 import { defaultReach, cutEnds, cutSpan } from "./reach.js";
 import { state, $, status, current, streetName, render } from "./state.js";
 import { save } from "./storage.js";
+import { savedNow } from "../legacy-ids.js";
 
 // The sources of an export: the cut's, and the British signs' licence also when the signs came only in the Design
 // (backlog 26. 11. 2026: it was counted from the Stav alone).
 function exportSources() {
   const src = { ...(state.cut?.sources || {}) };
   const ogl = country.signs.ogl;
-  if (ogl && [state.stav, state.navrh].some((p) => p?.segments?.some((s) => s.signs?.some((x) => ogl.has(country.signs.file(x, s)))))) src.ukSigns = true;
+  if (ogl && [state.existing, state.proposal].some((p) => p?.segments?.some((s) => s.signs?.some((x) => ogl.has(country.signs.file(x, s)))))) src.ukSigns = true;
   return src;
 }
 export function exportSvgs() {
   const title = state.cut ? streetName(state.cut) : tr("app.profile");
   const credits = exportCredits(exportSources());
-  if (state.mode === "porovnat" || !state.stav) {
-    return [buildSvg(state.stav, { title: `${title} – ${tr("app.existing")}`, credits }), buildSvg(state.navrh, { title: `${title} – ${tr("app.proposal")}`, credits })];
+  if (state.mode === "compare" || !state.existing) {
+    return [buildSvg(state.existing, { title: `${title} – ${tr("app.existing")}`, credits }), buildSvg(state.proposal, { title: `${title} – ${tr("app.proposal")}`, credits })];
   }
-  return [buildSvg(current(), { title: `${title} – ${state.mode === "navrh" ? tr("app.proposal") : tr("app.existing")}`, credits })];
+  return [buildSvg(current(), { title: `${title} – ${state.mode === "proposal" ? tr("app.proposal") : tr("app.existing")}`, credits })];
 }
 function download(name, blob) {
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
@@ -38,12 +39,12 @@ function download(name, blob) {
 const fileBase = () => (state.cut ? streetName(state.cut) : "profil").replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase();
 $("#btn-export-svg").onclick = () => {
   log("export", { detail: "svg", ...cutLog() });
-  if (!state.stav) return;
+  if (!state.existing) return;
   download(`${fileBase()}-${state.mode}.svg`, new Blob([svgString(exportSvgs())], { type: "image/svg+xml" }));
 };
 $("#btn-export-png").onclick = async () => {
   log("export", { detail: "png", ...cutLog() });
-  if (!state.stav) return;
+  if (!state.existing) return;
   const text = svgString(exportSvgs());
   const vb = text.match(/viewBox="([^"]+)"/)?.[1].split(" ").map(Number);
   if (!vb) return;
@@ -58,10 +59,11 @@ $("#btn-export-png").onclick = async () => {
   canvas.toBlob((b) => download(`${fileBase()}-${state.mode}.png`, b), "image/png");
 };
 $("#btn-save").onclick = () => {
-  if (!state.stav) return;
-  log("ulozeni", cutLog());
-  const data = { app: "streetdesign-pilot", version: 1, cut: state.cut, stav: state.stav, navrh: state.navrh, navrhEdited: state.navrhEdited,
-    zdroje: exportCredits(exportSources()).join("\n"),
+  if (!state.existing) return;
+  log("save", cutLog());
+  // version 2: the English ids (29. 11. 2026); a file of version 1 is read through legacy-ids.js.
+  const data = { app: "streetdesign-pilot", version: 2, cut: state.cut, existing: state.existing, proposal: state.proposal, proposalEdited: state.proposalEdited,
+    credits: exportCredits(exportSources()).join("\n"),
     licence: tr("app.dataUnderTheirSources") };
   download(`${fileBase()}.json`, new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
 };
@@ -97,9 +99,9 @@ function mirror(p) {
   };
 }
 $("#btn-flip").onclick = () => {
-  if (!state.stav || !state.cut) return;
-  state.stav = mirror(state.stav);
-  state.navrh = mirror(state.navrh);
+  if (!state.existing || !state.cut) return;
+  state.existing = mirror(state.existing);
+  state.proposal = mirror(state.proposal);
   if (state.computed) state.computed = mirror(state.computed);
   const r = state.cut.reach || defaultReach();
   const sp = state.cut.span && { left: state.cut.span.right, right: state.cut.span.left };
@@ -122,11 +124,12 @@ $("#btn-flip").onclick = () => {
 // The place of a saved cut, before it is restored (late.js): without a connection its state is unknown, the profile shows.
 export const savedPlace = (data) => { const { lat, lon } = data?.cut || {}; return typeof lat === "number" && typeof lon === "number" ? ensurePlace(lat, lon).catch((err) => console.warn("America", err)) : null; };
 export function restore(data) {
-  cleanProfile(data?.stav, tr("app.existing"));
-  if (data.navrh) cleanProfile(data.navrh, tr("app.proposal"));
+  savedNow(data); // a file or a saved cut of before 29. 11. 2026: stav, navrh, Czech ids (legacy-ids.js)
+  cleanProfile(data?.existing, tr("app.existing"));
+  if (data.proposal) cleanProfile(data.proposal, tr("app.proposal"));
   data.cut = cleanCut(data.cut);
   undoStack.length = redoStack.length = 0;
-  Object.assign(state, { cut: data.cut, stav: data.stav, navrh: data.navrh || structuredClone(data.stav), navrhEdited: !!data.navrhEdited, selected: null });
+  Object.assign(state, { cut: data.cut, existing: data.existing, proposal: data.proposal || structuredClone(data.existing), proposalEdited: !!data.proposalEdited, selected: null });
   // The saved cut's city (its illustrations follow once loaded).
   if (state.cut) {
     setCity(cityAt(state.cut.lat, state.cut.lon));

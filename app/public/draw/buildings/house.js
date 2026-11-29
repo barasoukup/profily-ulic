@@ -46,17 +46,17 @@ function makeHouse(hs) {
   const det = REGIONAL.has(kind) || AMERICA[kind] ? houseDetails(kind, info) : {};
   const pal = (k) => (k === kind && det.palette ? det.palette : PALETTES[k])[seed % (k === kind && det.palette ? det.palette : PALETTES[k]).length];
   const accent = pal(PALETTES[kind] ? kind : style);
-  const med = MED_LOOKS.has(kind), brick = kind === "cihlovy" || kind === "stit" || kind === "dansky", wood = style === "drevo";
-  const factory = style === "hala" && ["industrial", "manufacture"].includes(info?.type);
-  const sawtooth = factory && IPR_ROOF[info?.roofType] !== "plocha";
-  const shop = style === "hala" && ["retail", "supermarket"].includes(info?.type);
-  const office = kind === "kancelar";
+  const med = MED_LOOKS.has(kind), brick = kind === "brick" || kind === "gable" || kind === "danish", wood = style === "drevo";
+  const factory = style === "hall" && ["industrial", "manufacture"].includes(info?.type);
+  const sawtooth = factory && IPR_ROOF[info?.roofType] !== "panel";
+  const shop = style === "hall" && ["retail", "supermarket"].includes(info?.type);
+  const office = kind === "office_block";
   // Window frames: brown wood in the cube, anthracite in a new house, cream elsewhere.
   // White frames in the north and in Paris.
-  const WF = kind === "kostka" ? "#6b4a35" : kind === "novyrd" ? "#3c3f43" : brick || wood || kind === "stenstad" || kind === "haussmann" || kind === "hanza" ? "#f4f2ec" : FRAME;
+  const WF = kind === "cube_house" ? "#6b4a35" : kind === "new_house" ? "#3c3f43" : brick || wood || kind === "stenstad" || kind === "haussmann" || kind === "hanseatic" ? "#f4f2ec" : FRAME;
   const tile = ROOF_PICK[kind]?.[(seed >> 1) % ROOF_PICK[kind].length] || ROOF_OF[kind] || [ROOF.tile, ROOF.tileDark];
   // A panel house is one colour: the light shade of its insulation colour (Bára: no two-tone field).
-  const wall = style === "plocha" ? (office ? pal("plochaWall") : tint(accent, 1.22)) : factory ? BRICK : style === "hala" ? "#cdd4d9" : accent;
+  const wall = style === "panel" ? (office ? pal("plochaWall") : tint(accent, 1.22)) : factory ? BRICK : style === "hall" ? "#cdd4d9" : accent;
   const shade = tint(wall, 0.88), dark = tint(wall, 0.7), trim = tint(wall, 1.12);
   const X = (d) => (side === "left" ? x + EDGE - d : x + d);
   const poly = (pts, fill, extra = {}) => el("path", { d: "M" + pts.map(([d, z]) => `${X(d)} ${surface - z}`).join(" L") + " Z", fill, ...extra }, g);
@@ -96,18 +96,18 @@ function addWindowHelpers(hs) {
     const luck = (((n + seed * 31) * 2654435761) >>> 0) % 13; // scatters the lit panes, flowers and curtains
     const lit = luck === 5;
     box(d - 10, d + w + 10, z - 22, z - 10, shade); // shadow under the sill
-    if (kind === "vila" || kind === "sorela") box(d - 20, d + w + 20, z - 12, z + h + 22, trim, outline); // the window surround (šambrána)
-    if (kind === "sorela") box(d - 30, d + w + 30, z + h + 22, z + h + 34, tint(trim, 0.95), outline); // and a little cornice over it
+    if (kind === "villa_house" || kind === "socialist_realist") box(d - 20, d + w + 20, z - 12, z + h + 22, trim, outline); // the window surround (šambrána)
+    if (kind === "socialist_realist") box(d - 30, d + w + 30, z + h + 22, z + h + 34, tint(trim, 0.95), outline); // and a little cornice over it
     if (wood) box(d - 16, d + w + 16, z - 12, z + h + 26, "#f6f4ee", outline); // the white boards round a wooden window
     if (med || kind === "stenstad" || kind === "haussmann") box(d - 14, d + w + 14, z - 10, z + h + 16, tint(wall, 1.08)); // the surround a shade lighter
     if (brick) box(d - 10, d + w + 10, z + h + 7, z + h + 24, "#d8cfb5"); // a sandstone lintel
     box(d - 7, d + w + 7, z - 7, z + h + 7, WF);
     box(d, d + w, z, z + h, lit ? LIT : GLASS);
     poly([[d + w * 0.5, z + h], [d + w, z + h], [d + w, z + h * 0.55]], lit ? "#f8e7b5" : GLINT);
-    if (kind !== "novyrd") box(d + w / 2 - 3, d + w / 2 + 3, z, z + h, WF);
-    if (kind !== "statek") box(d, d + w, z + h * (kind === "kostka" ? 0.62 : 0.7) - 3, z + h * (kind === "kostka" ? 0.62 : 0.7) + 3, WF);
+    if (kind !== "new_house") box(d + w / 2 - 3, d + w / 2 + 3, z, z + h, WF);
+    if (kind !== "village_house") box(d, d + w, z + h * (kind === "cube_house" ? 0.62 : 0.7) - 3, z + h * (kind === "cube_house" ? 0.62 : 0.7) + 3, WF);
     else box(d, d + w, z + h * 0.5 - 3, z + h * 0.5 + 3, WF); // a village window: a cross
-    if (kind === "drevak") box(d, d + w, z + h * 0.35 - 3, z + h * 0.35 + 3, WF); // six panes
+    if (kind === "wooden") box(d, d + w, z + h * 0.35 - 3, z + h * 0.35 + 3, WF); // six panes
     if (brick) box(d, d + w, z + h * 0.45 - 3, z + h * 0.45 + 3, WF); // the sash window's meeting rail
     box(d - 12, d + w + 12, z - 12, z - 4, dark); // sill
     if (kind === "haussmann" && z > f.ground) { // a French window: its low iron guard instead of a flower box
@@ -124,7 +124,7 @@ function addWindowHelpers(hs) {
   };
   // The south's shutters beside a window (persiane: louvred leaves, now and then one closed over it), or Spain's roller
   // blind let partly down under its box.
-  const shutterCol = kind === "kypr" ? pal("kyprShutter") : kind === "malta" ? pal("maltaAccent") : pal("stredomoriShutter");
+  const shutterCol = kind === "cypriot" ? pal("kyprShutter") : kind === "malta" ? pal("maltaAccent") : pal("stredomoriShutter");
   const shutters = (d, z, w, h, n) => {
     const luck = (((n + seed * 31) * 2654435761) >>> 0) % 13;
     if (det.blinds) {

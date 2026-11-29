@@ -52,7 +52,7 @@ test("písmo a Leaflet z vlastního webu, CSP bez Googlu a unpkg", () => {
 // The credits of an export: the region of the cut, ČÚZK with the year, the DMVS standing in, the orthophoto.
 test("zdroje exportu podle města a kraje řezu", async () => {
   const { creditLines, cityById } = await import("../app/public/city.js");
-  const [cz, art] = creditLines(cityById("cesko"), { region: "Pardubický kraj" });
+  const [cz, art] = creditLines(cityById("czechia"), { region: "Pardubický kraj" });
   assert.match(cz, /technická mapa © Pardubický kraj, IS DMVS ČÚZK/);
   assert.match(cz, /RÚIAN © ČÚZK, 2026/);
   assert.match(cz, /© přispěvatelé OpenStreetMap \(ODbL\)/);
@@ -60,39 +60,39 @@ test("zdroje exportu podle města a kraje řezu", async () => {
   assert.match(art, /creativecommons\.org\/licenses\/by-sa\/4\.0/);
   assert.doesNotMatch(art, /Bára/);
   assert.match(creditLines(cityById("olomouc"), {}, true)[0], /© kraje,/); // the region unknown
-  const [praha, prahaArt] = creditLines(cityById("praha"), { ortho: true, dmvs: true, region: "Středočeský kraj" }, true);
+  const [praha, prahaArt] = creditLines(cityById("prague"), { ortho: true, dmvs: true, region: "Středočeský kraj" }, true);
   assert.match(praha, /MHMP, Geoportál Praha/);
   assert.match(praha, /ortofoto © ČÚZK, 2025/);
   assert.match(praha, /technická mapa © Středočeský kraj, IS DMVS ČÚZK/);
   assert.match(prahaArt, /Bára Soukupová \(MIT\)/);
-  assert.doesNotMatch(creditLines(cityById("praha"))[0], /DMVS|orthophoto/);
+  assert.doesNotMatch(creditLines(cityById("prague"))[0], /DMVS|orthophoto/);
 
   // Cyprus: the DLS buildings only where a house of the DLS was drawn (backlog, 26. 11. 2026).
   assert.doesNotMatch(creditLines(cityById("cyprus"), {})[0], /Department of Lands/);
   assert.match(creditLines(cityById("cyprus"), { cyDls: true })[0], /budovy © Department of Lands and Surveys/);
 });
 test("bývalé stránky měst přesměrují i s řezem", () => {
-  assert.match(redirectPage("brno"), /location\.replace\("\.\.\/\?mesto=brno" \+ location\.hash\)/);
+  assert.match(redirectPage("brno"), /location\.replace\("\.\.\/\?city=brno" \+ location\.hash\)/);
 });
 test("město podle polohy řezu: přídavné jméno města", async () => {
   const C = await loadCities();
   assert.equal(C.setCity("plzen").adjective, "plzeňské");
-  C.setCity("praha");
+  C.setCity("prague");
 });
 test("stát řezu: země města, kredity a texty (hranice jsou v states.test.js)", async () => {
   const C = await loadCities();
-  const sk = C.setCity("slovensko");
+  const sk = C.setCity("slovakia");
   assert.ok(sk.abroad && !sk.techMap && !sk.dataName);
   assert.equal(sk.country, "SK");
   assert.equal(C.setCity("brno").country, "CZ");
-  assert.equal(C.setCity("cesko").country, "CZ");
-  assert.equal(C.setCity("cizina").country, null);
+  assert.equal(C.setCity("czechia").country, "CZ");
+  assert.equal(C.setCity("abroad").country, null);
   assert.equal(C.setCity("austria").country, "AT");
-  C.setCity("slovensko");
+  C.setCity("slovakia");
   assert.match(C.creditLines(sk, { orthoCity: "sk" })[0], /^Data: budovy © GKÚ Bratislava \(ZBGIS, CC BY 4\.0\) · ortofoto © GKÚ Bratislava, NLC/);
   // Elsewhere abroad no data of its own to credit: the line starts with OSM.
-  assert.match(C.creditLines(C.setCity("cizina"))[0], /^Data: © přispěvatelé OpenStreetMap/);
-  C.setCity("praha");
+  assert.match(C.creditLines(C.setCity("abroad"))[0], /^Data: © přispěvatelé OpenStreetMap/);
+  C.setCity("prague");
 });
 
 // The towns' passports (towns/passports.js): the page may ask their servers, a point takes its town.
@@ -133,8 +133,8 @@ test("slovenská města podle hranic ze ZBGIS (towns-sk.json): Šamorín ani Sv�
   const skArtAt = (lat, lon) => C.cityById(C.cityAt(lat, lon)).art;
   assert.equal(skArtAt(48.1467, 17.107), "bratislava"); // Suché mýto
   assert.equal(skArtAt(48.1905, 17.0243), "bratislava"); // Dúbravka
-  assert.equal(skArtAt(48.0305, 17.3100), "slovensko"); // Šamorín
-  assert.equal(skArtAt(48.2525, 17.2155), "slovensko"); // Svätý Jur
+  assert.equal(skArtAt(48.0305, 17.3100), "slovakia"); // Šamorín
+  assert.equal(skArtAt(48.2525, 17.2155), "slovakia"); // Svätý Jur
   assert.equal(skArtAt(48.7206, 21.258), "kosice");
   assert.equal(C.inSkTown("nitra", 18.084, 48.309), true);
   assert.equal(C.inSkTown("neznamo", 18.084, 48.309), undefined);
@@ -152,19 +152,19 @@ test("placeAt: stát, město, ilustrace a zdroje s vlastním územím", async ()
   // Step 4b: the Slovak and Austrian cities by their boundaries, with their own illustrations and their state's sources.
   assert.deepEqual(placeAt(48.1467, 17.107), { country: "SK", city: "bratislava", art: "bratislava", sources: ["bratislava-pasport", "bratislava-tm"] });
   assert.deepEqual(placeAt(48.309, 18.084), { country: "SK", city: "nitra", art: "nitra", sources: ["nitra-kresba"] });
-  assert.deepEqual(placeAt(48.594, 17.832), { country: "SK", city: "piestany", art: "slovensko", sources: ["piestany-kresba"] }); // no set of its own
-  assert.deepEqual(placeAt(48.0305, 17.31), { country: "SK", city: "slovensko", art: "slovensko", sources: ["bratislava-tm"] }); // Šamorín: Bratislava's box, not the town
+  assert.deepEqual(placeAt(48.594, 17.832), { country: "SK", city: "piestany", art: "slovakia", sources: ["piestany-kresba"] }); // no set of its own
+  assert.deepEqual(placeAt(48.0305, 17.31), { country: "SK", city: "slovakia", art: "slovakia", sources: ["bratislava-tm"] }); // Šamorín: Bratislava's box, not the town
   assert.deepEqual(placeAt(48.2085, 16.3731), { country: "AT", city: "wien", art: "wien", sources: ["wien"] });
   assert.deepEqual(placeAt(48.31, 16.33), { country: "AT", city: "austria", art: "austria", sources: ["wien"] }); // Klosterneuburg: Vienna's box, not the city
   assert.deepEqual(placeAt(47.8, 13.045), { country: "AT", city: "salzburg", art: "salzburg", sources: ["salzburg"] });
-  assert.deepEqual(placeAt(50.0817, 14.4176), { country: "CZ", city: "praha", art: "praha", sources: [] });
-  assert.deepEqual(placeAt(47.87, 17.269), { country: null, city: "cizina", art: "cesko", sources: [] });
+  assert.deepEqual(placeAt(50.0817, 14.4176), { country: "CZ", city: "prague", art: "prague", sources: [] });
+  assert.deepEqual(placeAt(47.87, 17.269), { country: null, city: "abroad", art: "czechia", sources: [] });
   // The other cities take their state's sources and texts.
   const { TOWNS } = await import("../app/public/towns/index.js");
-  assert.equal(TOWNS.bratislava, TOWNS.slovensko);
+  assert.equal(TOWNS.bratislava, TOWNS.slovakia);
   assert.equal(TOWNS.graz, TOWNS.austria);
   C.setCity("kosice");
   assert.equal(C.city.country, "SK");
-  assert.equal(C.city.credit, C.cityById("slovensko").credit);
-  C.setCity("praha");
+  assert.equal(C.city.credit, C.cityById("slovakia").credit);
+  C.setCity("prague");
 });

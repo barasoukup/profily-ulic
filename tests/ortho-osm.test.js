@@ -36,11 +36,11 @@ test("ortofoto a OSM: obruby z hran snímku, chodníky k domům OSM, vše odhad"
   assert.deepEqual(polys.map((p) => p.code), [701, 601, 601, 702, 702]);
   const p = deriveProfile({ center: [0, 0], dir, half: 40, polys, osm: osm({ highway: "secondary" }), frame, way: osm({ highway: "secondary" }).elements[0] });
   assert.ok(!p.estimate);
-  assert.deepEqual(p.edges, { left: "budova", right: "budova", ...Object.fromEntries(Object.entries(p.edges).filter(([k]) => k.endsWith("Info"))) });
-  const sw = p.segments.filter((s) => s.type === "chodnik");
+  assert.deepEqual(p.edges, { left: "building", right: "building", ...Object.fromEntries(Object.entries(p.edges).filter(([k]) => k.endsWith("Info"))) });
+  const sw = p.segments.filter((s) => s.type === "sidewalk");
   assert.equal(sw.length, 2);
-  assert.ok(sw.every((s) => Math.abs(s.width - 4.5) < 0.2 && s.source === "odhad"), JSON.stringify(sw));
-  const road = p.segments.filter((s) => !["chodnik"].includes(s.type)).reduce((a, s) => a + s.width, 0);
+  assert.ok(sw.every((s) => Math.abs(s.width - 4.5) < 0.2 && s.source === "estimate"), JSON.stringify(sw));
+  const road = p.segments.filter((s) => !["sidewalk"].includes(s.type)).reduce((a, s) => a + s.width, 0);
   assert.ok(Math.abs(road - 7) < 0.3, String(road));
 });
 
@@ -84,8 +84,8 @@ test("ortofoto a OSM: trávník z OSM mezi obrubou a domem je zeleň, voda konec
   assert.deepEqual(polys.slice(1, 4).map((p) => p.code), [601, 401, 501]);
   const p = deriveProfile({ center: [0, 0], dir, half: 40, polys, osm: els, frame, way: els.elements[0] });
   // t = −x: the lawn (x −6…−4) lies at t 4…6, past the 3.5 m kerb on the west side; the river (x 4…30) east, the profile's right.
-  assert.ok(p.segments.some((s) => s.type === "zelen" && Math.abs(s.width - 2) < 0.2), JSON.stringify(p.segments.map((s) => [s.type, s.width])));
-  assert.equal(p.edges.right, "voda");
+  assert.ok(p.segments.some((s) => s.type === "green" && Math.abs(s.width - 2) < 0.2), JSON.stringify(p.segments.map((s) => [s.type, s.width])));
+  assert.equal(p.edges.right, "water");
 });
 
 test("ortofoto a OSM: dům v parku zůstane domem, sidewalk=no a daleký dům nedá desítky metrů plochy", () => {
@@ -93,7 +93,7 @@ test("ortofoto a OSM: dům v parku zůstane domem, sidewalk=no a daleký dům ne
   const els = { elements: [osm().elements[0], house(-16, -8), park] };
   const polys = orthoOsmPolys({ osm: els, frame, dir, way: els.elements[0], st: image() });
   const p = deriveProfile({ center: [0, 0], dir, half: 40, polys, osm: els, frame, way: els.elements[0] });
-  assert.equal(p.edges.left, "budova"); // west (t > 0): the house inside the park
+  assert.equal(p.edges.left, "building"); // west (t > 0): the house inside the park
   // A village road without sidewalks, houses 30 m off on a plain image: no 26 m of paving, the profile ends.
   const far = { elements: [{ ...osm({ sidewalk: "no" }).elements[0] }, house(30, 40), house(-40, -30)] };
   const q = orthoOsmPolys({ osm: far, frame, dir, way: far.elements[0], st: image(3.5, 0) });
@@ -138,7 +138,7 @@ test("ortofoto a OSM: ulice ze dvou jednosměrných vozovek má obě vozovky a s
   // Between the carriageways a median, not a sidewalk.
   assert.ok(polys.some((p) => p.label === "dělicí pás (odhad)"));
   const p = deriveProfile({ center: [0, 0], dir, half: 40, polys, osm: { elements: els }, frame, way: els[0] });
-  assert.ok(!p.segments.some((s) => s.type === "nezname"), JSON.stringify(p.segments.map((s) => s.type)));
+  assert.ok(!p.segments.some((s) => s.type === "unknown"), JSON.stringify(p.segments.map((s) => s.type)));
 });
 
 test("ortofoto a OSM: velký dům, jehož zadní strana je mimo okno, ulici ukončí (Drevená)", () => {
@@ -209,7 +209,7 @@ test("ortofoto a OSM: samostatný chodník OSM přebije trávník ZBGIS až k do
   const polys = orthoOsmPolys({ osm: { elements: [...els, walk] }, frame, dir, way: els[0], st: null, areas });
   const p = deriveProfile({ center: [0, 0], dir, half: 40, polys, osm: { elements: [...els, walk] }, frame, way: els[0], reach: { left: 40, right: 40 } });
   const kinds = p.segments.map((s) => s.type);
-  assert.ok(kinds.includes("zelen") && kinds.filter((k) => k === "chodnik").length >= 1, JSON.stringify(p.segments.map((s) => [s.type, s.width])));
+  assert.ok(kinds.includes("green") && kinds.filter((k) => k === "sidewalk").length >= 1, JSON.stringify(p.segments.map((s) => [s.type, s.width])));
   // The piece by the house on that side is the sidewalk (7.5 … 8 ⊂ it), not the lawn.
   const sw = polys.filter((q) => q.code === 702 && q.label === "chodník (OSM)").map((q) => q.rings[0].map(([x]) => -x)).map((ts) => [Math.min(...ts), Math.max(...ts)]);
   assert.ok(sw.some(([a, b]) => a <= 5.6 && Math.abs(b - 8) < 0.1), JSON.stringify(sw));
@@ -255,12 +255,12 @@ test("ortofoto a OSM: ulice na mostě přes vodu OSM: voda pod mostem profil neu
   const now = run();
   const types = (r) => JSON.stringify(r.p.segments.map((s) => s.type));
   assert.ok(!now.polys.some((q) => q.code === 501), JSON.stringify(now.polys.map((q) => q.code)));
-  assert.ok(!now.p.segments.some((s) => s.type === "voda"), types(now));
-  assert.ok(now.p.segments.some((s) => s.type === "chodnik"), types(now));
+  assert.ok(!now.p.segments.some((s) => s.type === "water"), types(now));
+  assert.ok(now.p.segments.some((s) => s.type === "sidewalk"), types(now));
   // The same street at ground level (a road along a mapped river) keeps the water.
   const ground = { ...bridgeWay, tags: { highway: "secondary", sidewalk: "both" } };
   assert.ok(orthoOsmPolys({ osm: { elements: [ground, river] }, frame, dir, way: ground, st: image() }).some((q) => q.code === 501));
-  P.off = new Set(["mostvoda"]);
+  P.off = new Set(["bridgewater"]);
   assert.ok(run().polys.some((q) => q.code === 501));
   P.off = new Set();
 });

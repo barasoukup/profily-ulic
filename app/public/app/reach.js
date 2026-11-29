@@ -9,7 +9,7 @@ export const MAX_HALF = 103, HALF_PAD = 3;
 export const MIN_REACH = 3; // shortest profile side the user can drag the cut end to (m)
 export const defaultReach = () => ({ left: MAX_REACH, right: MAX_REACH });
 export const WIDE_REACH = 35;
-const WIDE_END = new Set(["plocha", "delici", "zelen", "stromorad", "chodnik", "tramvaj", "railway"]); // a median's or a promenade's parts
+const WIDE_END = new Set(["paved_area", "median", "green", "tree_row", "sidewalk", "tramway", "railway"]); // a median's or a promenade's parts
 // A side of a new cut that may reach WIDE_REACH (evaluation/archive/unification, Bára 25. 11. 2026: a rule of the data at the cut,
 // not of a state; it replaced the states' wideRoads and wideStreets: A/B of 112 cuts, 6 changed, better 4 : 2, Paris's
 // boulevards as before, the states without a map unchanged): a motorway or an expressway, or a main street ending at the reach in a median's, promenade's or

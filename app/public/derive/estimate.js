@@ -20,10 +20,10 @@ function estimatePath(tags) {
   // A cycle way with walkers on it unsegregated, or a footway or path for bicycles, is shared; a cycle way alone a cycle
   // track; anything else a sidewalk-like walk.
   const shared = tags.highway === "cycleway" ? ["designated", "yes"].includes(tags.foot) && tags.segregated !== "yes" : tags.bicycle === "designated";
-  const type = shared ? "stezka_sdilena" : tags.highway === "cycleway" ? "cyklostezka" : "chodnik";
+  const type = shared ? "shared_path" : tags.highway === "cycleway" ? "cycle_track" : "sidewalk";
   const w = parseFloat(String(tags.width || "").replace(",", "."));
   const width = w > 0.5 && w < 12 ? w : PATH_WIDTH[tags.highway] || 2;
-  return { segments: [{ type, width: round(width), source: w > 0.5 && w < 12 ? "osm" : "odhad" }], edges: { left: "volno", right: "volno" }, runs: [], axisT: 0, estimate: true, path: true };
+  return { segments: [{ type, width: round(width), source: w > 0.5 && w < 12 ? "osm" : "estimate" }], edges: { left: "open", right: "open" }, runs: [], axisT: 0, estimate: true, path: true };
 }
 
 export function estimateFromOsm(way) {
@@ -34,12 +34,12 @@ export function estimateFromOsm(way) {
   const total = parseFloat(tags.width) || null;
   const segs = [];
   const sw = tags.sidewalk && tags.sidewalk !== "no" && tags.sidewalk !== "none";
-  if (sw) segs.push({ type: "chodnik", width: DEFAULT_WIDTH.chodnik, source: "odhad" });
-  const lw = total ? total / lanes : DEFAULT_WIDTH.pruh;
+  if (sw) segs.push({ type: "sidewalk", width: DEFAULT_WIDTH.sidewalk, source: "estimate" });
+  const lw = total ? total / lanes : DEFAULT_WIDTH.lane;
   for (let i = 0; i < lanes; i++) {
-    segs.push({ type: "pruh", width: round(lw), source: total ? "osm" : "odhad", dir: oneway || (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
+    segs.push({ type: "lane", width: round(lw), source: total ? "osm" : "estimate", dir: oneway || (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
   }
-  if (sw) segs.push({ type: "chodnik", width: DEFAULT_WIDTH.chodnik, source: "odhad" });
+  if (sw) segs.push({ type: "sidewalk", width: DEFAULT_WIDTH.sidewalk, source: "estimate" });
   // estimate: no surface to derive from (app.js then tries the orthophoto and OSM, ortho-osm.js).
-  return { segments: segs, edges: { left: "volno", right: "volno" }, runs: [], axisT: 0, estimate: true };
+  return { segments: segs, edges: { left: "open", right: "open" }, runs: [], axisT: 0, estimate: true };
 }

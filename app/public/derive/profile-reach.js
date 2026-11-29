@@ -59,7 +59,7 @@ export function findAxisRun(ctx) {
   // ?off=osafix: none, Prague's old behaviour). A paved strip under the axis between two roadways is a median, whose
   // axis is the street's middle (Prague č. 42, Generála Šišky: a single OSM axis on the 1.5 m paved divider of two
   // roadways, which the old rules made a lane and moved off the middle); ?off=osaroad drops that test.
-  const axisFix = STREETS.has(way.tags?.highway) && !ORTHO_P.off?.has("osafix"), guarded = !ORTHO_P.off?.has("osaroad");
+  const axisFix = STREETS.has(way.tags?.highway) && !ORTHO_P.off?.has("axisfix"), guarded = !ORTHO_P.off?.has("axismedian");
   const gap = (r) => (axisT < r.s ? r.s - axisT : axisT > r.e ? axisT - r.e : 0);
   const roadsNear = (side) => runs.some((r) => carriage(r.code) && gap(r) <= AXIS_SNAP && (side < 0 ? r.e <= axisT : r.s >= axisT));
   const onDivider = guarded && roadsNear(-1) && roadsNear(1);
@@ -149,26 +149,26 @@ export function walkToEdges(ctx) {
   const byHand = { L: (reach?.left ?? 0) > MAX_REACH + 0.5, R: (reach?.right ?? 0) > MAX_REACH + 0.5 };
   const onBridgeWay = way.tags?.bridge && way.tags.bridge !== "no", SIDEWALKS = new Set([702, 703]);
   const stopAt = (r, limit, k, step) => {
-    if (isBuilding(r.code)) return "budova";
-    if (byHand[step > 0 ? "L" : "R"]) return Math.min(Math.abs(r.s - ref), Math.abs(r.e - ref)) > limit ? "volno" : null;
+    if (isBuilding(r.code)) return "building";
+    if (byHand[step > 0 ? "L" : "R"]) return Math.min(Math.abs(r.s - ref), Math.abs(r.e - ref)) > limit ? "open" : null;
     // A narrow "other structure" is a wall or parapet (e.g. an embankment wall): the profile goes on.
-    if (isMinorStructure(r.code) && r.e - r.s >= WALL_MAX) return "stavba";
+    if (isMinorStructure(r.code) && r.e - r.s >= WALL_MAX) return "structure";
     if (inMedian(r)) return null;
     // A street on a bridge ends with the bridge: past its outer sidewalk lies the ground under it (Bára, Hlávkův
     // most); a roadway right after a sidewalk is the other half of the bridge (Brno, a paved median).
-    if (onBridgeWay && SIDEWALKS.has(runs[k - step]?.code) && !SIDEWALKS.has(r.code) && !carriage(r.code)) return "volno";
-    if (r.code >= 500 && r.code < 600 && r.e - r.s >= OPEN_LAND) return "voda";
-    if (r.code === 300) return "zahrada";
-    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) return "zelen";
+    if (onBridgeWay && SIDEWALKS.has(runs[k - step]?.code) && !SIDEWALKS.has(r.code) && !carriage(r.code)) return "open";
+    if (r.code >= 500 && r.code < 600 && r.e - r.s >= OPEN_LAND) return "water";
+    if (r.code === 300) return "garden";
+    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) return "green";
     // A large parking area beside the street is the edge of the profile, not a parking lane.
-    if (r.code === 704 && r.e - r.s >= OPEN_LAND) return "parkoviste";
+    if (r.code === 704 && r.e - r.s >= OPEN_LAND) return "car_park";
     // No technical-map surface over a wide stretch: nothing more to measure on this side.
-    if (r.code === null && r.e - r.s >= OPEN_LAND) return "volno";
-    if (Math.min(Math.abs(r.s - ref), Math.abs(r.e - ref)) > limit) return "volno";
+    if (r.code === null && r.e - r.s >= OPEN_LAND) return "open";
+    if (Math.min(Math.abs(r.s - ref), Math.abs(r.e - ref)) > limit) return "open";
     return null;
   };
   const walk = () => {
-    let lo = i0, hi = i0, right = "volno", left = "volno";
+    let lo = i0, hi = i0, right = "open", left = "open";
     while (lo > 0) { const s = stopAt(runs[lo - 1], reachR, lo - 1, -1); if (s) { right = s; break; } lo--; }
     while (hi < runs.length - 1) { const s = stopAt(runs[hi + 1], reachL, hi + 1, 1); if (s) { left = s; break; } hi++; }
     return { lo, hi, right, left };
@@ -188,8 +188,8 @@ export function walkToEdges(ctx) {
     if (byHand[step > 0 ? "L" : "R"]) continue;
     forks = true;
   }
-  const pastL = !byHand.L && handSet(reach?.left) && left !== "budova" && reach.left > runs[hi].e - ref + 0.5;
-  const pastR = !byHand.R && handSet(reach?.right) && right !== "budova" && reach.right > ref - runs[lo].s + 0.5;
+  const pastL = !byHand.L && handSet(reach?.left) && left !== "building" && reach.left > runs[hi].e - ref + 0.5;
+  const pastR = !byHand.R && handSet(reach?.right) && right !== "building" && reach.right > ref - runs[lo].s + 0.5;
   if (pastL || pastR) {
     byHand.L ||= pastL;
     byHand.R ||= pastR;
@@ -199,8 +199,8 @@ export function walkToEdges(ctx) {
   Object.assign(ctx, { lo, hi, edges, forks, byHand });
 }
 
-// Phase 5: the runs inside the reach, cut at a fence or wall; sets ctx.kept and the edges of the profile ("volno",
-// "plot"). Returns a finished profile (the estimate from OSM) when nothing is left.
+// Phase 5: the runs inside the reach, cut at a fence or wall; sets ctx.kept and the edges of the profile ("open",
+// "fence"). Returns a finished profile (the estimate from OSM) when nothing is left.
 export function keepRuns(ctx) {
   const { center, normal, half, way, cross, runs, lines, reach, lo, hi, ref, edges, byHand, reachL, reachR } = ctx;
   // A fence or wall beyond the outermost carriageway is the edge of the street (Bára: what is behind
@@ -214,7 +214,7 @@ export function keepRuns(ctx) {
   const road = runs.slice(lo, hi + 1).filter(isCarriage);
   const roadMin = Math.min(ref, ...road.map((r) => r.s)), roadMax = Math.max(ref, ...road.map((r) => r.e));
   // A fence along a building's façade (within FENCE_AT_FACADE of it) leaves the building as the edge.
-  const nearL = edges.left === "budova" ? FENCE_AT_FACADE : 0.05, nearR = edges.right === "budova" ? FENCE_AT_FACADE : 0.05;
+  const nearL = edges.left === "building" ? FENCE_AT_FACADE : 0.05, nearR = edges.right === "building" ? FENCE_AT_FACADE : 0.05;
   // A side the user dragged to a reach of his own (not the default, beyond the fence too) is his: the fence does not end it (Bára
   // 27. 11. 2026, Palackého třída in Pardubice: the cut's end at 19.9 m, the map's fence 6 m off, a sidewalk and the house
   // behind it; the fence is drawn as an item and the profile goes on to the reach).
@@ -223,7 +223,7 @@ export function keepRuns(ctx) {
   // street: the profile goes on past it. A fence round a garden or a yard (green or other land behind it) stays the edge.
   // ?off=zabradli: as before.
   const RAIL_KERB = 1, BEHIND = new Set([702, 703, 1003]);
-  const railing = (t, sg) => !ORTHO_P.off?.has("zabradli") && Math.abs(t - (sg > 0 ? roadMax : roadMin)) <= RAIL_KERB + 0.3 && [0.3, 1.2].some((d) => BEHIND.has(runs.find((r) => sg * (r.e - (t + sg * d)) > 0 && sg * (r.s - (t + sg * d)) <= 0)?.code));
+  const railing = (t, sg) => !ORTHO_P.off?.has("railing") && Math.abs(t - (sg > 0 ? roadMax : roadMin)) <= RAIL_KERB + 0.3 && [0.3, 1.2].some((d) => BEHIND.has(runs.find((r) => sg * (r.e - (t + sg * d)) > 0 && sg * (r.s - (t + sg * d)) <= 0)?.code));
   const fenceAway = (side) => handSet(reach?.[side]);
   const fenceL = byHand.L || fenceAway("left") ? Infinity : Math.min(Infinity, ...fenceTs.filter((t) => t > roadMax + 0.3 && t < runs[hi].e - nearL && !railing(t, 1)));
   const fenceR = byHand.R || fenceAway("right") ? -Infinity : Math.max(-Infinity, ...fenceTs.filter((t) => t < roadMin - 0.3 && t > runs[lo].s + nearR && !railing(t, -1)));
@@ -244,12 +244,12 @@ export function keepRuns(ctx) {
   })).filter((r) => r.e - r.s > 0.05), cross, lineCrossings(lines.filter((l) => isLine(l) && GUARD_RAILS.has(l.code)).map((l) => l.pts), center, normal, half));
   // A profile cut short by the user ends in open space, not at the building behind.
   if (!kept.length) return { ...estimateFromOsm(way), runs };
-  if (kept[0].s > runs[lo].s + 0.05) edges.right = "volno";
-  if (kept.at(-1).e < runs[hi].e - 0.05) edges.left = "volno";
-  if (Math.abs(kept[0].s - fenceR) < 0.06) edges.right = "plot";
-  if (Math.abs(kept.at(-1).e - fenceL) < 0.06) edges.left = "plot";
+  if (kept[0].s > runs[lo].s + 0.05) edges.right = "open";
+  if (kept.at(-1).e < runs[hi].e - 0.05) edges.left = "open";
+  if (Math.abs(kept[0].s - fenceR) < 0.06) edges.right = "fence";
+  if (Math.abs(kept.at(-1).e - fenceL) < 0.06) edges.left = "fence";
   // A strip under FENCE_SLIVER between the sidewalk and the fence (the fence base, a kerb) joins its neighbour.
-  if (edges.left === "plot" && kept.length > 1 && kept.at(-1).e - kept.at(-1).s < FENCE_SLIVER) { kept.at(-2).e = kept.at(-1).e; kept.pop(); }
-  if (edges.right === "plot" && kept.length > 1 && kept[0].e - kept[0].s < FENCE_SLIVER) { kept[1].s = kept[0].s; kept.shift(); }
+  if (edges.left === "fence" && kept.length > 1 && kept.at(-1).e - kept.at(-1).s < FENCE_SLIVER) { kept.at(-2).e = kept.at(-1).e; kept.pop(); }
+  if (edges.right === "fence" && kept.length > 1 && kept[0].e - kept[0].s < FENCE_SLIVER) { kept[1].s = kept[0].s; kept.shift(); }
   ctx.kept = kept;
 }

@@ -38,6 +38,6 @@ test("Pasport: odhadnuté vozovky DTM kolem vozovky pasportu pod středem řezu 
   assert.equal(got.region, "r");
   assert.deepEqual(got.features.map((f) => f.attributes.CTVUK_KOD), [401, 701, 401], "barva bez typu pryč, parcela silnice zeleň, změřená vozovka zůstává");
   assert.equal(trimGuessedRoads(own, dtm, "4,-1,6,1"), dtm, "pasport nemá vozovku pod středem: beze změny");
-  globalThis.PROFILY_OPTS = { orez: "0" };
+  globalThis.PROFILY_OPTS = { trim: "0" };
   try { assert.equal(trimGuessedRoads(own, dtm, "-1,-1,1,1"), dtm); } finally { delete globalThis.PROFILY_OPTS; }
 });

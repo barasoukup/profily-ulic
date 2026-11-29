@@ -20,47 +20,47 @@ function otherPart(ctx, r) {
   const { kept, cross, tramTs, way, axisT, dir, segs } = ctx;
   const type = typeFromMtvu(r.code);
   if (r.code === MEDIAN) {
-    segs.push({ type: "delici", s: r.s, e: r.e, source: "dtm" });
+    segs.push({ type: "median", s: r.s, e: r.e, source: "dtm" });
   } else if (isMinorStructure(r.code)) {
-    segs.push({ type: "zed", s: r.s, e: r.e, source: "dtm" });
+    segs.push({ type: "wall", s: r.s, e: r.e, source: "dtm" });
   } else if (r.code === OSM_PLATFORM) {
-    segs.push({ type: "nastupiste", s: r.s, e: r.e, source: "osm" });
+    segs.push({ type: "platform", s: r.s, e: r.e, source: "osm" });
   } else if (isTskParking(r.code)) {
-    segs.push({ type: "parkovani", s: r.s, e: r.e, source: "tsk", orient: r.orient, use: r.use });
+    segs.push({ type: "parking", s: r.s, e: r.e, source: "parking_data", orient: r.orient, use: r.use });
   } else if (r.code === OSM_OUTDOOR) {
-    segs.push({ type: "zahradka", s: r.s, e: r.e, source: "osm" });
+    segs.push({ type: "outdoor_seating", s: r.s, e: r.e, source: "osm" });
   } else if (r.code === OSM_PARKING) {
-    segs.push({ type: "parkovani", s: r.s, e: r.e, source: "osm", orient: r.orient });
-  } else if (type === "tramvaj" && dtmTramIn(ctx, r) && [kept[kept.indexOf(r) - 1], kept[kept.indexOf(r) + 1]].every((n) => n && (n.code === 700 || n.code === 701))) {
+    segs.push({ type: "parking", s: r.s, e: r.e, source: "osm", orient: r.orient });
+  } else if (type === "tramway" && dtmTramIn(ctx, r) && [kept[kept.indexOf(r) - 1], kept[kept.indexOf(r) + 1]].every((n) => n && (n.code === 700 || n.code === 701))) {
     // The national DTM's tram area with the roadway on both sides and no curb or green between: the tracks lie
     // in the roadway (Olomouc, Sokolská; Bára), a track each way when it is wide enough.
     const parts = r.e - r.s > 5 ? [[r.s, (r.s + r.e) / 2, "forward"], [(r.s + r.e) / 2, r.e, "backward"]] : [[r.s, r.e, undefined]];
-    for (const [a, b, d] of parts) segs.push({ type: "tramvaj_v_pruhu", s: a, e: b, dir: d, source: "dtm" });
-  } else if (type === "tramvaj" || (type === "zelen" && r.e - r.s >= GRASS_BED_MIN && tramTs.some((t) => t > r.s + 0.5 && t < r.e - 0.5))) {
+    for (const [a, b, d] of parts) segs.push({ type: "tram_mixed", s: a, e: b, dir: d, source: "dtm" });
+  } else if (type === "tramway" || (type === "green" && r.e - r.s >= GRASS_BED_MIN && tramTs.some((t) => t > r.s + 0.5 && t < r.e - 0.5))) {
     // A separate tram bed (MTVU 705 and the towns' equivalents), or a green area with tracks in it: a bed
     // of grass. Wider than 5 m it carries a track each way.
-    const bed = type === "zelen" ? { kind: "trava", source: "dtm" } : bedOf(cross, r);
+    const bed = type === "green" ? { kind: "grass", source: "dtm" } : bedOf(cross, r);
     // A green area is a bed only round its tracks (1.75 m beyond the outer axes); the rest stays green (Werichova:
     // a 36 m lawn with two tracks drew two trams of 18 m).
     let s0 = r.s, e0 = r.e;
-    if (type === "zelen") {
+    if (type === "green") {
       const ins = tramTs.filter((t) => t > r.s && t < r.e);
       s0 = Math.max(r.s, Math.min(...ins) - 1.75); e0 = Math.min(r.e, Math.max(...ins) + 1.75);
       if (s0 - r.s < 0.5) s0 = r.s;
       if (r.e - e0 < 0.5) e0 = r.e;
-      if (s0 > r.s) segs.push({ type: "zelen", s: r.s, e: s0, source: r.code === null ? "odhad" : "dtm" });
+      if (s0 > r.s) segs.push({ type: "green", s: r.s, e: s0, source: r.code === null ? "estimate" : "dtm" });
     }
     const parts = e0 - s0 > 5 ? [[s0, (s0 + e0) / 2, "forward"], [(s0 + e0) / 2, e0, "backward"]] : [[s0, e0, undefined]];
-    for (const [a, b, d] of parts) segs.push({ type: "tramvaj", s: a, e: b, dir: d, bed: bed.kind, bedSource: bed.source, source: "dtm" });
-    if (e0 < r.e) segs.push({ type: "zelen", s: e0, e: r.e, source: r.code === null ? "odhad" : "dtm" });
+    for (const [a, b, d] of parts) segs.push({ type: "tramway", s: a, e: b, dir: d, bed: bed.kind, bedSource: bed.source, source: "dtm" });
+    if (e0 < r.e) segs.push({ type: "green", s: e0, e: r.e, source: r.code === null ? "estimate" : "dtm" });
   } else if (type === "railway") {
     // A railway track of OSM beside the street (ortho-osm.js heavyRail): a gravel bed; a narrow gauge is drawn narrower.
     segs.push({ type: "railway", s: r.s, e: r.e, source: "osm", ...(cross.some((c) => c.way.tags?.railway === "narrow_gauge" && c.t > r.s - 0.3 && c.t < r.e + 0.3) && { narrow: true }) });
-  } else if (type === "cyklostezka") {
+  } else if (type === "cycle_track") {
     segs.push(...cycleTrack(r, cross, dir));
   } else {
-    if (type === "chodnik") segs.push(...sidewalkUse(r, cross, way, axisT, dir));
-    else segs.push({ type, s: r.s, e: r.e, source: r.code === null ? "odhad" : "dtm", ...(type === "parkovani" && r.orient && { orient: r.orient }) });
+    if (type === "sidewalk") segs.push(...sidewalkUse(r, cross, way, axisT, dir));
+    else segs.push({ type, s: r.s, e: r.e, source: r.code === null ? "estimate" : "dtm", ...(type === "parking" && r.orient && { orient: r.orient }) });
   }
 }
 
@@ -69,18 +69,18 @@ function fixTramParts(ctx) {
   const { segs, cross, tramTs, ortho, at, dir, way } = ctx;
   // Tracks with no car lane beside them in their roadway, while the cars have lanes of their own
   // elsewhere in the street, lie between the carriageways (Patočkova): a tram belt.
-  if (segs.some((x) => x.type === "pruh")) {
+  if (segs.some((x) => x.type === "lane")) {
     for (let i = 0; i < segs.length; i++) {
-      if (segs[i].type !== "tramvaj_v_pruhu") continue;
+      if (segs[i].type !== "tram_mixed") continue;
       let j = i;
-      while (segs[j + 1]?.type === "tramvaj_v_pruhu") j++;
-      const besideCars = [segs[i - 1], segs[j + 1]].some((x) => x && TRAFFIC.has(x.type) && x.type !== "tramvaj_v_pruhu");
+      while (segs[j + 1]?.type === "tram_mixed") j++;
+      const besideCars = [segs[i - 1], segs[j + 1]].some((x) => x && TRAFFIC.has(x.type) && x.type !== "tram_mixed");
       // Tracks of a street with rails in its roadway (embedded_rails) are a reserved tram lane, level with it;
       // without, the tracks lie apart from the carriageway: a separate tram bed (Bára).
       if (!besideCars) {
         for (let k = i; k <= j; k++) {
-          if (segs[k].embedded) segs[k].type = "tramvaj_pruh";
-          else Object.assign(segs[k], { type: "tramvaj", bed: "panely", bedSource: "odhad" });
+          if (segs[k].embedded) segs[k].type = "tram_lane";
+          else Object.assign(segs[k], { type: "tramway", bed: "panels", bedSource: "estimate" });
         }
       }
       i = j;

@@ -44,12 +44,12 @@ test("Dánsko: okraje vozovek a parkovací plochy Kodaně", async () => {
   assert.equal(u.searchParams.get("typeNames"), "k101:vejkant");
   assert.equal(u.searchParams.get("bbox"), "55.6895,12.5525,55.69,12.5535,urn:ogc:def:crs:EPSG::4326");
   // Parking: the angle tells perpendicular (90°) from angled, car sharing is reserved.
-  assert.equal(D.parkingOrient("Afmærket skråparkering, 90°"), "kolme");
-  assert.equal(D.parkingOrient("Uafmærket skråparkering, 45°"), "sikme");
+  assert.equal(D.parkingOrient("Afmærket skråparkering, 90°"), "perpendicular");
+  assert.equal(D.parkingOrient("Uafmærket skråparkering, 45°"), "angled");
   assert.equal(D.parkingOrient("Afmærket parkering"), undefined);
   const p = D.kbhParking(fixture("dk-kbh-parkering.json")).features;
   assert.equal(p.length, 9);
-  assert.ok(p.some((f) => f.attributes.ORIENT === "sikme" && f.attributes.KIND === "specialni"), "sdílená auta");
+  assert.ok(p.some((f) => f.attributes.ORIENT === "angled" && f.attributes.KIND === "reserved"), "sdílená auta");
   assert.ok(p.every((f) => f.attributes.PS_ZPS >= 1 && Array.isArray(f.geometry.rings[0][0])));
   // On by default (Bára 24. 11. 2026, though the licence of the layers is not stated); switched off nothing is asked.
   globalThis.PROFILY_DK = {};
@@ -152,20 +152,20 @@ test("Dánsko: značky a normy", async () => {
   assert.equal(f({ k: "oneway", dir: "forward" }), null, "E 19 je šipka podél ulice");
   assert.equal(f({ k: "c10a", walk: "left" }), "D26");
   assert.equal(f({ k: "c10a" }), "D26.2");
-  assert.equal(f({ k: "sdilena" }), null);
-  assert.equal(f({ k: "zona30" }), null);
+  assert.equal(f({ k: "shared_zone" }), null);
+  assert.equal(f({ k: "zone30" }), null);
   const { SPEED_TEMPLATES } = await import("../app/public/signs.js");
   assert.ok(SPEED_TEMPLATES.has("C55"));
   assert.match(DK.signs.label({ k: "b29" }, null, "B 29 Zákaz stání"), /^C 62 Zákaz stání$/);
   // Recommendations are orange; the two-way cycle track (circular 95/1984, second hand) too (tests/cycle-track.test.js).
   const L = (s, segs = [s], i = 0) => DK.limits(s, segs, i);
-  assert.equal(L({ type: "chodnik" }).min, 0);
-  assert.equal(L({ type: "chodnik" }).zaklad, 1.5);
-  assert.equal(L({ type: "cyklostezka" }).zaklad, 1.8, "bez směru jako jednosměrná");
-  assert.equal(L({ type: "cyklostezka", dir: "forward" }).min, 0);
-  const segs = [{ type: "parkovani", orient: "podelne" }, { type: "cyklopruh" }];
+  assert.equal(L({ type: "sidewalk" }).min, 0);
+  assert.equal(L({ type: "sidewalk" }).zaklad, 1.5);
+  assert.equal(L({ type: "cycle_track" }).zaklad, 1.8, "bez směru jako jednosměrná");
+  assert.equal(L({ type: "cycle_track", dir: "forward" }).min, 0);
+  const segs = [{ type: "parking", orient: "parallel" }, { type: "cycle_lane" }];
   assert.equal(L(segs[1], segs, 1).zaklad, 1.8);
-  assert.equal(L({ type: "pruh" }).min, 0);
+  assert.equal(L({ type: "lane" }).min, 0);
   assert.equal(DK.freeLane, 3);
   assert.equal(DK.socialistLooks, false);
   assert.deepEqual(DK.tramBelt([], 5), []);
@@ -173,20 +173,20 @@ test("Dánsko: značky a normy", async () => {
 
 test("Dánsko: cyklostezka podél silnice z OSM (cycleway:<strana>=track)", async () => {
   const D = await import("../app/public/derive.js");
-  const seg = () => [{ type: "chodnik", width: 4, source: "odhad" }, { type: "pruh", width: 3.5 }, { type: "pruh", width: 3.5 }, { type: "chodnik", width: 4, source: "odhad" }];
+  const seg = () => [{ type: "sidewalk", width: 4, source: "estimate" }, { type: "lane", width: 3.5 }, { type: "lane", width: 3.5 }, { type: "sidewalk", width: 4, source: "estimate" }];
   // Both sides: a track of the OSM width beside the roadway, the sidewalk keeps the rest; directions by the side.
   let s = seg();
   assert.equal(D.trackAlongRoad(s, { highway: "secondary", "cycleway:both": "track", "cycleway:both:width": "2.2" }), 2);
-  assert.deepEqual(s.map((x) => [x.type, x.width, x.dir]), [["chodnik", 1.8, undefined], ["cyklostezka", 2.2, "backward"], ["pruh", 3.5, undefined], ["pruh", 3.5, undefined], ["cyklostezka", 2.2, "forward"], ["chodnik", 1.8, undefined]]);
+  assert.deepEqual(s.map((x) => [x.type, x.width, x.dir]), [["sidewalk", 1.8, undefined], ["cycle_track", 2.2, "backward"], ["lane", 3.5, undefined], ["lane", 3.5, undefined], ["cycle_track", 2.2, "forward"], ["sidewalk", 1.8, undefined]]);
   // The way's right is the profile's left when the profile looks against the way.
   s = seg();
   D.trackAlongRoad(s, { highway: "secondary", "cycleway:right": "track" }, false);
-  assert.equal(s[1].type, "cyklostezka");
-  assert.equal(s.at(-2).type, "pruh");
+  assert.equal(s[1].type, "cycle_track");
+  assert.equal(s.at(-2).type, "lane");
   // A narrow estimated sidewalk keeps 1 m; a map's own surfaces give nothing.
-  s = [{ type: "chodnik", width: 2.5, source: "odhad" }, { type: "pruh", width: 3.5 }];
+  s = [{ type: "sidewalk", width: 2.5, source: "estimate" }, { type: "lane", width: 3.5 }];
   D.trackAlongRoad(s, { "cycleway:left": "track" });
-  assert.deepEqual(s.map((x) => [x.type, x.width]), [["chodnik", 1], ["cyklostezka", 1.5], ["pruh", 3.5]]);
-  s = [{ type: "chodnik", width: 4, source: "dtm" }, { type: "pruh", width: 3.5 }];
+  assert.deepEqual(s.map((x) => [x.type, x.width]), [["sidewalk", 1], ["cycle_track", 1.5], ["lane", 3.5]]);
+  s = [{ type: "sidewalk", width: 4, source: "dtm" }, { type: "lane", width: 3.5 }];
   assert.equal(D.trackAlongRoad(s, { "cycleway:left": "track" }), 0);
 });

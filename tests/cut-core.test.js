@@ -9,7 +9,7 @@ import { startPlayer, FIELDS } from "../evaluation/replay/node-player.mjs";
 
 const DIR = new URL("./fixtures/cut-core/", import.meta.url).pathname;
 const expected = JSON.parse(fs.readFileSync(`${DIR}expected.json`, "utf8"));
-const { play } = await startPlayer({ data: DIR, search: "lang=cs&osm=balik", canvases: false });
+const { play } = await startPlayer({ data: DIR, search: "lang=cs&osm=pack", canvases: false });
 const fields = (o) => Object.fromEntries(FIELDS.filter((k) => k in o).map((k) => [k, o[k]]));
 
 for (const { point, name, out } of expected) {
@@ -25,13 +25,13 @@ test("úprava Návrhu během načítání řezu se nezahodí bez hlášky", asyn
   const { point, name } = expected[1];
   let edited = false, askedEarly = null;
   const input = {
-    navrhEdited: () => edited,
+    proposalEdited: () => edited,
     shown: () => { askedEarly ??= edited; return null; },
   };
   // The design is edited as soon as the page says it is loading (the first status line).
   const got = await play(point, name, { input, deps: { onStatus: () => { edited = true; } } });
   assert.equal(askedEarly, true, "the cut shown is asked after the data have come");
   assert.match(got.status, /Nový řez: návrh začíná znovu/);
-  const none = await play(point, name, { input: { navrhEdited: () => false } });
+  const none = await play(point, name, { input: { proposalEdited: () => false } });
   assert.doesNotMatch(none.status, /Nový řez: návrh začíná znovu/);
 });

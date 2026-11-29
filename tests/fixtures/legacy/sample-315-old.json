@@ -1,0 +1,360 @@
+{
+  "app": "streetdesign-pilot",
+  "version": 1,
+  "cut": {
+    "lat": 50.12731191807935,
+    "lon": 14.414574704036944,
+    "bearing": -85.31911113074295,
+    "wayId": 48164334,
+    "name": "Mazurská",
+    "city": "praha",
+    "reach": {
+      "left": 22,
+      "right": 22
+    },
+    "span": {
+      "left": 14.32,
+      "right": 29.88
+    },
+    "sources": {
+      "orthoCity": "ipr"
+    },
+    "note": ""
+  },
+  "stav": {
+    "segments": [
+      {
+        "type": "chodnik",
+        "width": 5.6,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 4.7,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "svah",
+            "f": 0.988
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.66,
+        "source": "ortofoto",
+        "dir": "backward",
+        "roadClass": "mk2"
+      },
+      {
+        "type": "pruh",
+        "width": 3.88,
+        "source": "ortofoto",
+        "dir": "forward",
+        "roadClass": "mk2"
+      },
+      {
+        "type": "chodnik",
+        "width": 6.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "svah",
+            "f": 0.001
+          }
+        ]
+      },
+      {
+        "type": "zelen",
+        "width": 4.56,
+        "source": "dtm"
+      },
+      {
+        "type": "stromorad",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 1.45,
+        "source": "dtm"
+      },
+      {
+        "type": "stromorad",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 2.83,
+        "source": "dtm"
+      },
+      {
+        "type": "chodnik",
+        "width": 4.05,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 0.7,
+        "source": "dtm"
+      }
+    ],
+    "edges": {
+      "right": "budova",
+      "left": "zelen",
+      "rightInfo": {
+        "levels": 13,
+        "km": 4.5,
+        "block": {
+          "length": 216.4,
+          "width": 19.4,
+          "fill": 0.67,
+          "parts": 1,
+          "area": 2835
+        },
+        "tint": 3,
+        "type": "residential",
+        "footprint": 2835,
+        "own": {
+          "rect": 0.67,
+          "length": 216.4,
+          "width": 19.4
+        },
+        "around": {
+          "built": 0.17,
+          "green": 0.41
+        },
+        "cornice": 13,
+        "roof": 0,
+        "roofType": 3,
+        "iprKind": 1,
+        "newBuild": false,
+        "area": 268,
+        "src": "ipr",
+        "built": 1978,
+        "panel": 1,
+        "period": 1990,
+        "at": [
+          14.41461,
+          50.12762
+        ]
+      }
+    }
+  },
+  "navrh": {
+    "segments": [
+      {
+        "type": "chodnik",
+        "width": 5.6,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 4.7,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "svah",
+            "f": 0.988
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.66,
+        "source": "ortofoto",
+        "dir": "backward",
+        "roadClass": "mk2"
+      },
+      {
+        "type": "pruh",
+        "width": 3.88,
+        "source": "ortofoto",
+        "dir": "forward",
+        "roadClass": "mk2"
+      },
+      {
+        "type": "chodnik",
+        "width": 6.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "svah",
+            "f": 0.001
+          }
+        ]
+      },
+      {
+        "type": "zelen",
+        "width": 4.56,
+        "source": "dtm"
+      },
+      {
+        "type": "stromorad",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 1.45,
+        "source": "dtm"
+      },
+      {
+        "type": "stromorad",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 2.83,
+        "source": "dtm"
+      },
+      {
+        "type": "chodnik",
+        "width": 4.05,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 0.7,
+        "source": "dtm"
+      },
+      {
+        "type": "chodnik",
+        "width": 3,
+        "items": [
+          {
+            "kind": "lampa",
+            "f": 0.2,
+            "h": 6
+          },
+          {
+            "kind": "stojan_kola",
+            "f": 0.5,
+            "along": true
+          },
+          {
+            "kind": "lavicka",
+            "f": 0.8
+          }
+        ],
+        "permeable": "nezpevneny",
+        "under": "ryha"
+      },
+      {
+        "type": "parkovani",
+        "width": 5,
+        "orient": "kolme",
+        "use": "ztp",
+        "signs": [
+          {
+            "k": "ip11a",
+            "plate": "kolme"
+          },
+          {
+            "k": "ztp"
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.25,
+        "dir": "forward",
+        "roadClass": "mk3",
+        "signs": [
+          {
+            "k": "zona30"
+          },
+          {
+            "k": "oneway",
+            "plate": "protismer",
+            "dir": "forward"
+          }
+        ]
+      },
+      {
+        "type": "tramvaj",
+        "width": 7,
+        "dir": "forward",
+        "bed": "trava",
+        "items": [
+          {
+            "kind": "sloup_trakce",
+            "f": 0.5
+          }
+        ]
+      },
+      {
+        "type": "pruleh",
+        "width": 2,
+        "under": "nadrz"
+      },
+      {
+        "type": "cyklopruh",
+        "width": 1.75,
+        "dir": "backward",
+        "source": "user"
+      },
+      {
+        "type": "stezka_sdilena",
+        "width": 3,
+        "signs": [
+          {
+            "k": "c10a",
+            "walk": "left"
+          },
+          {
+            "k": "cyklozona"
+          }
+        ]
+      }
+    ],
+    "edges": {
+      "right": "budova",
+      "left": "zelen",
+      "rightInfo": {
+        "levels": 13,
+        "km": 4.5,
+        "block": {
+          "length": 216.4,
+          "width": 19.4,
+          "fill": 0.67,
+          "parts": 1,
+          "area": 2835
+        },
+        "tint": 3,
+        "type": "residential",
+        "footprint": 2835,
+        "own": {
+          "rect": 0.67,
+          "length": 216.4,
+          "width": 19.4
+        },
+        "around": {
+          "built": 0.17,
+          "green": 0.41
+        },
+        "cornice": 13,
+        "roof": 0,
+        "roofType": 3,
+        "iprKind": 1,
+        "newBuild": false,
+        "area": 268,
+        "src": "ipr",
+        "built": 1978,
+        "panel": 1,
+        "period": 1990,
+        "at": [
+          14.41461,
+          50.12762
+        ]
+      },
+      "leftStyle": "sikma",
+      "rightStyle": "vila"
+    }
+  },
+  "navrhEdited": true,
+  "zdroje": "Data: © IPR Praha (technická mapa, podlažnosti a vývoj zástavby), TSK hl. m. Prahy (parkování) a MHMP, Geoportál Praha (stromy a uliční úseky), CC BY 4.0, upraveno · ortofoto © IPR Praha, 2024 · © přispěvatelé OpenStreetMap (ODbL)\nIlustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0",
+  "licence": "Data podléhají licencím svých zdrojů."
+}

@@ -3,10 +3,10 @@ import { country } from "../city.js";
 import { t, num } from "../i18n.js";
 import { ROADWAY, WALK } from "./part-types.js";
 
-export const ORIENT = { parallel: "podelne", diagonal: "sikme", perpendicular: "kolme" };
+export const ORIENT = { parallel: "parallel", diagonal: "angled", perpendicular: "perpendicular" };
 
 // Without a tag, the depth of the parking strip tells the orientation (a car is ~2 m wide, ~4.5 m long).
-export const orientFromDepth = (w) => (w < 3.2 ? "podelne" : w < PERP_MIN ? "sikme" : "kolme");
+export const orientFromDepth = (w) => (w < 3.2 ? "parallel" : w < PERP_MIN ? "angled" : "perpendicular");
 // ČSN 73 6056: perpendicular stalls are 5.0 m deep, 4.5 m where cars overhang the kerb.
 export const PERP_MIN = 4.5;
 
@@ -22,13 +22,13 @@ export function orientFromStalls(poly, dir) {
   let area = 0;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) area += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
   const depth = Math.abs(area) / 2 / (length || 1);
-  if (depth >= 4.9) return "kolme";
-  if (depth < 3) return "podelne";
-  if (poly.count < 2) return depth >= 4 ? "sikme" : undefined;
+  if (depth >= 4.9) return "perpendicular";
+  if (depth < 3) return "parallel";
+  if (poly.count < 2) return depth >= 4 ? "angled" : undefined;
   const perStall = length / poly.count;
   // A section 4 m deep or more cannot be parallel parking (driveways between stalls inflate the length per stall).
-  if (depth >= 4) return perStall >= 3.4 ? "sikme" : "kolme";
-  return perStall >= 4.8 ? "podelne" : perStall >= 3.4 ? "sikme" : "kolme";
+  if (depth >= 4) return perStall >= 3.4 ? "angled" : "perpendicular";
+  return perStall >= 4.8 ? "parallel" : perStall >= 3.4 ? "angled" : "perpendicular";
 }
 
 const ISLAND_MAX = 6; // widest paved strip between carriageways still taken as an island (m)
@@ -40,8 +40,8 @@ export function markIslands(segs, keep = []) {
     if (!WALK.has(x.type) || x.e - x.s > ISLAND_MAX) return;
     if (keep.some(({ t, sg }) => Math.abs((sg < 0 ? x.s : x.e) - t) < 0.3)) return;
     // Between two carriageways: a parking strip (e.g. a small car park beyond the sidewalk) does not count.
-    const lane = (y) => ROADWAY.has(y?.type) && y.type !== "parkovani";
-    if (lane(segs[i - 1]) && lane(segs[i + 1])) x.type = "delici";
+    const lane = (y) => ROADWAY.has(y?.type) && y.type !== "parking";
+    if (lane(segs[i - 1]) && lane(segs[i + 1])) x.type = "median";
   });
   return segs;
 }
@@ -54,7 +54,7 @@ export function markIslands(segs, keep = []) {
 // there), down to KERB_CAR_MIN (on_kerb) or KERB_HALF_MIN (the sidewalk half); below that nothing is carved and the
 // profile's notice says so. A part beside the kerb that is no sidewalk (green, a paved area) takes the car alike.
 const KERB_REST = 0.5, KERB_CAR_MIN = 1, KERB_HALF_MIN = 0.3;
-const KERB_HOST = new Set([...WALK, "zelen", "nezname"]);
+const KERB_HOST = new Set([...WALK, "green", "unknown"]);
 const fmtM = (v) => `${num(v)} m`;
 export function carveKerbParking(segs, reqs, notes = []) {
   let out = segs;
@@ -63,7 +63,7 @@ export function carveKerbParking(segs, reqs, notes = []) {
     const L = q.side === "L"; // L: the sidewalk lies at larger offsets, beyond q.at
     const gap = (x) => (L ? x.s - q.at : q.at - x.e);
     if (q.bay) {
-      const bay = out.find((x) => x.type === "parkovani" && Math.abs(gap(x)) < 0.1);
+      const bay = out.find((x) => x.type === "parking" && Math.abs(gap(x)) < 0.1);
       if (bay && !bay.position) bay.position = q.pos;
       continue;
     }
@@ -100,7 +100,7 @@ export function carveKerbParking(segs, reqs, notes = []) {
     // From the roadway half (or the kerb) to the cut edge in the sidewalk; thin parts between go with the car.
     const from = L ? (piece ? piece.s : host.s) : host.e - take;
     const to = L ? host.s + take : (piece ? piece.e : host.e);
-    const park = { type: "parkovani", s: from, e: to, source: "osm", orient: q.orient, position: q.pos };
+    const park = { type: "parking", s: from, e: to, source: "osm", orient: q.orient, position: q.pos };
     if (piece?.lawFree !== undefined) Object.assign(park, { lawFree: piece.lawFree, lawNeed: piece.lawNeed });
     const rest = L ? { ...host, s: park.e } : { ...host, e: park.s };
     const lo = Math.min(hi, pi < 0 ? hi : pi), up = Math.max(hi, pi < 0 ? hi : pi);
@@ -116,10 +116,10 @@ export function carveKerbParking(segs, reqs, notes = []) {
 export function mergeParking(segs) {
   for (let i = 0; i < segs.length - 1; i++) {
     const a = segs[i], b = segs[i + 1];
-    if (a.type !== "parkovani" || b.type !== "parkovani") continue;
-    const [keep, extra, extraIdx] = b.source === "tsk" && a.source !== "tsk" ? [b, a, i] : [a, b, i + 1];
+    if (a.type !== "parking" || b.type !== "parking") continue;
+    const [keep, extra, extraIdx] = b.source === "parking_data" && a.source !== "parking_data" ? [b, a, i] : [a, b, i + 1];
     const lane = segs[extraIdx === i ? i - 1 : i + 2];
-    if (keep.source === "tsk" && extra.source !== "tsk" && ROADWAY.has(lane?.type) && lane.type !== "parkovani") {
+    if (keep.source === "parking_data" && extra.source !== "parking_data" && ROADWAY.has(lane?.type) && lane.type !== "parking") {
       if (extraIdx === i) lane.e = extra.e; else lane.s = extra.s;
       lane.source = "dtm";
     } else {
@@ -137,17 +137,17 @@ export function mergeParking(segs) {
 // strip borrows the missing depth from the sidewalk / green strip behind it.
 export function perpDepth(segs) {
   segs.forEach((x, i) => {
-    if (x.type !== "parkovani" || x.e - x.s >= PERP_MIN) return;
-    if ((x.orient || orientFromDepth(x.e - x.s)) !== "kolme") return;
+    if (x.type !== "parking" || x.e - x.s >= PERP_MIN) return;
+    if ((x.orient || orientFromDepth(x.e - x.s)) !== "perpendicular") return;
     const need = PERP_MIN - (x.e - x.s);
-    const raised = (y) => y && (WALK.has(y.type) || ["zelen", "stromorad"].includes(y.type)) && y.e - y.s > need + 1;
+    const raised = (y) => y && (WALK.has(y.type) || ["green", "tree_row"].includes(y.type)) && y.e - y.s > need + 1;
     const prev = segs[i - 1], next = segs[i + 1];
     // The kerb side is the raised neighbour (the other side is the roadway).
     const host = raised(next) && !raised(prev) ? next : raised(prev) && !raised(next) ? prev : null;
     // Nothing to borrow from: a strip this shallow cannot hold perpendicular stalls.
-    if (!host) { x.orient = "sikme"; return; }
+    if (!host) { x.orient = "angled"; return; }
     if (host === next) { x.e += need; host.s += need; } else { x.s -= need; host.e -= need; }
-    x.orient = "kolme";
+    x.orient = "perpendicular";
     x.overhang = true;
   });
   return segs;

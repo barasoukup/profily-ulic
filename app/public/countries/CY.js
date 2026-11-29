@@ -15,7 +15,7 @@ import { mediterraneanDetails, mediterraneanLook, cyprusFirst } from "../house-l
 const CY_MAIN = new Set(["A", "B"]);
 const mainStreet = (s, segs = []) => CY_MAIN.has(GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]);
 // A cycle lane against the traffic of the lane beside it (derive.js gives a contraflow lane the other direction).
-const DRIVING = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo"]);
+const DRIVING = new Set(["lane", "sharrow_lane", "bus", "bus_bike"]);
 function contraflowLane(s, segs = [], i = -1) {
   if (!s.dir || i < 0) return false;
   for (let d = 1; d < segs.length; d++) for (const x of [segs[i - d], segs[i + d]]) if (x && DRIVING.has(x.type) && x.dir) return x.dir !== s.dir;
@@ -25,19 +25,19 @@ function limitsCY(s, segs, i) {
   switch (s.type) {
     // The manual's footway widths are recommendations for new streets ("a guide to good practice only", which gives a
     // footpath 1.2 m): no red, the basic width orange (the review of 23. 11. 2026).
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 0, zaklad: mainStreet(s, segs) ? 2.5 : 2, why: t("country.cy.sidewalk2MLocal") };
-    case "cyklopruh":
+    case "cycle_lane":
       return contraflowLane(s, segs, i) ? { min: 2, zaklad: 2, why: t("country.cy.cycleLane15") }
         : { min: 1.5, zaklad: 1.5, why: t("country.cy.cycleLane15") };
     // A track without a direction is a two-way one (OSM's default): 3 m orange, 2 m red as one way.
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 2, zaklad: s.dir ? 2 : 3, why: t("country.cy.cycleTrackOneWay") };
     case "bus":
       return { min: 3, zaklad: 3.5, why: t("country.cy.busLane35") };
-    case "bus_cyklo":
+    case "bus_bike":
       return { min: 3.5, zaklad: 4, why: t("country.cy.sharedBusCycleLane") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return null;
       return { min: 0, zaklad: mainStreet(s, segs) ? 3.5 : 3, why: t("country.cy.trafficLane3M") };
     default:
@@ -58,10 +58,10 @@ const CY_FILE = { b1: "b1", b11: "b11", b8: "b8", b30: "b30", b28: "b28", b29: "
 const CY_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
-  if (s.k === "oneway") return s.plate === "protismer" ? null : dir === "backward" ? "noentry" : "oneway";
+  if (s.k === "oneway") return s.plate === "contraflow" ? null : dir === "backward" ? "noentry" : "oneway";
   if (s.k === "c10a") return s.walk === "left" ? "c10a-walk-left" : "c10a";
   if (s.k === "b20a") return CY_SPEEDS.includes(s.v) ? `speed-${s.v}` : null;
-  if (s.plate && !["podelne", "kolme", "sikme", "protismer"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled", "contraflow"].includes(s.plate)) return null;
   return CY_FILE[s.k] || null;
 }
 const signLabel = (x, own, label) => label.replace(CZ_CODE, "");

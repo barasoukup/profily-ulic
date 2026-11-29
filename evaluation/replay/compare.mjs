@@ -8,6 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { OUT } from "./paths.mjs";
+import { outNow } from "./legacy-out.mjs";
+import { newId } from "../../app/public/legacy-ids.js";
 const args = process.argv.slice(2), opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const [A, B] = args.filter((a) => !a.startsWith("--"));
 // A run in Node (node.mjs) writes only some of the fields (its _done.json lists them): only those are compared.
@@ -19,9 +21,10 @@ if (doneOf(A).sample && doneOf(B).sample && doneOf(A).sample !== doneOf(B).sampl
   process.exit(2);
 }
 const nodeFields = doneOf(A).fields || doneOf(B).fields;
-const only = opt("field")?.split(",") || nodeFields, ignore = (opt("ignore") || "").split(",").filter(Boolean), SHOW = Number(opt("show") ?? 8);
+// (A run of before 29. 11. 2026 names the profile stav: the names of now, legacy-out.mjs.)
+const only = (opt("field")?.split(",") || nodeFields)?.map((k) => newId("file", k)), ignore = (opt("ignore") || "").split(",").filter(Boolean), SHOW = Number(opt("show") ?? 8);
 const ids = (run) => fs.readdirSync(path.join(OUT, run)).filter((f) => /^\d+\.json$/.test(f)).map((f) => +f.slice(0, -5)).sort((a, b) => a - b);
-const read = (run, id) => JSON.parse(fs.readFileSync(path.join(OUT, run, `${id}.json`), "utf8"));
+const read = (run, id) => outNow(JSON.parse(fs.readFileSync(path.join(OUT, run, `${id}.json`), "utf8")));
 const drop = (o) => {
   for (const k of ignore) {
     const [a, ...rest] = k.split(".");
@@ -76,7 +79,7 @@ for (const id of a) {
   }
 }
 // A run that found no street anywhere would compare equal to itself: how many cuts of each run have a profile.
-const stats = (run) => { let ok = 0, no = 0, fail = 0, miss = 0; for (const id of ids(run)) { const o = read(run, id); if (o.failed) fail++; else if (o.stav) ok++; else no++; if (o.misses?.length) miss++; } return `${ok} s profilem, ${no} bez, ${fail} spadlo, ${miss} s chybějící odpovědí`; };
+const stats = (run) => { let ok = 0, no = 0, fail = 0, miss = 0; for (const id of ids(run)) { const o = read(run, id); if (o.failed) fail++; else if (o.existing) ok++; else no++; if (o.misses?.length) miss++; } return `${ok} s profilem, ${no} bez, ${fail} spadlo, ${miss} s chybějící odpovědí`; };
 console.log(`${A}: ${stats(A)}\n${B}: ${stats(B)}`);
 console.log(`${A} → ${B}: ${same} stejně, ${diff} jinak${missing.length ? `, ${missing.length} chybí v ${B}` : ""}${diff ? " · " + Object.entries(count).map(([k, n]) => `${k} ${n}`).join(", ") : ""}`);
 process.exitCode = diff || missing.length ? 1 : 0;

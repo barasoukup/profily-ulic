@@ -16,7 +16,7 @@ import { state, $, status, streetName } from "./state.js";
 
 // Address search (search.js, RÚIAN of ČÚZK): the map moves there; an address on a street or a street is cut
 // like a click at the nearest point of that street. The log gets only the kind of place, never the query.
-mountSearch(map, { status, services: () => { const c = map.getCenter(); return countryOfCity(cityAt(c.lat, c.lng)).search; }, inVienna: () => { const c = map.getCenter(); return placeAt(c.lat, c.lng).sources.includes("wien"); }, inCzechia: () => { const c = map.getCenter(); return countryOfCity(cityAt(c.lat, c.lng)).code === "CZ"; }, onPick: ({ item, cut }) => { log("hledani", { detail: item.type === "AdresniMisto" ? "adresa" : item.type === "Ulice" ? "ulice" : "misto" }); if (cut) cutAt(cut.lat, cut.lon, false, null, null, item.at?.street || null); } });
+mountSearch(map, { status, services: () => { const c = map.getCenter(); return countryOfCity(cityAt(c.lat, c.lng)).search; }, inVienna: () => { const c = map.getCenter(); return placeAt(c.lat, c.lng).sources.includes("wien"); }, inCzechia: () => { const c = map.getCenter(); return countryOfCity(cityAt(c.lat, c.lng)).code === "CZ"; }, onPick: ({ item, cut }) => { log("search", { detail: item.type === "AdresniMisto" ? "address" : item.type === "Ulice" ? "street" : "place" }); if (cut) cutAt(cut.lat, cut.lon, false, null, null, item.at?.street || null); } });
 map.on("click", (e) => cutAt(e.latlng.lat, e.latlng.lng));
 sources.events.addEventListener("retry", (e) => {
   if (document.body.classList.contains("loading")) status(tr("app.serverNotRespondingTrying", { server: city.abroad && e.detail.host ? e.detail.host : city.server, n: e.detail.attempt, of: e.detail.of }));

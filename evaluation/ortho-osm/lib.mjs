@@ -47,7 +47,7 @@ export function truthOf(c, axisT) {
   const way = ways.filter((w) => gap(w) <= 4 && w.s > -39.9 && w.e < 39.9).sort((x, y) => gap(x) - gap(y))[0] || null;
   // The facades: the ends of the app's profile on MTVU where it stopped at a building (left = larger t).
   const ext = c.a.extent, edges = c.a.edges || {};
-  const facade = { A: edges.right === "budova" ? ext[0] : null, B: edges.left === "budova" ? ext[1] : null };
+  const facade = { A: edges.right === "building" ? ext[0] : null, B: edges.left === "building" ? ext[1] : null };
   const t = { way, facade, ends: { A: ext[0], B: ext[1] }, endKind: { A: edges.right, B: edges.left } };
   if (!way) return t;
   // Per side, between the kerb and the facade (or the profile's end): sidewalks, greenery, other.

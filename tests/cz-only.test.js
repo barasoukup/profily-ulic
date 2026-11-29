@@ -60,8 +60,8 @@ test("mapa: vrstvy českých, slovenských a rakouských služeb jen na svém ú
   const { MAP_LAYERS } = await import("../app/public/lanes-ortho.js");
   for (const e of MAP_LAYERS) assert.ok((e.map.state || e.map.states || e.map.town) && ["kept", "inside", "none", "own"].includes(e.map.limit), e.id);
   const by = Object.fromEntries(MAP_LAYERS.map((e) => [e.id, e.map]));
-  assert.deepEqual([by.cuzk.state, by.cuzk.limit], ["cesko", "kept"]);
-  assert.deepEqual([by.sk.state, by.sk.limit], ["slovensko", "kept"]);
+  assert.deepEqual([by.cuzk.state, by.cuzk.limit], ["czechia", "kept"]);
+  assert.deepEqual([by.sk.state, by.sk.limit], ["slovakia", "kept"]);
   assert.deepEqual([by.at.state, by.at.limit], ["austria", "kept"]);
   assert.deepEqual([by.brno.town, by.brno.limit], ["brno", "none"]);
   assert.match(src("app/ortho-layers.js"), /kept: \(Base, area\) => keptInside\(Base, area\.rings\)/);

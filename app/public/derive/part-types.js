@@ -1,14 +1,14 @@
 // Sets of part types shared by the derivation.
 
 
-export const TRAM_KINDS = new Set(["tramvaj_v_pruhu", "tramvaj_pruh", "tramvaj"]);
+export const TRAM_KINDS = new Set(["tram_mixed", "tram_lane", "tramway"]);
 
 // Surfaces people walk on, where trees, platforms and kerb parking can be placed.
-export const WALK = new Set(["chodnik", "chodnik_kola", "stezka_sdilena", "plocha"]);
+export const WALK = new Set(["sidewalk", "sidewalk_bikes", "shared_path", "paved_area"]);
 
 // A narrow raised paved strip between two carriageways is a median / traffic island.
-export const ROADWAY = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "tramvaj", "cyklopruh", "ochranny_pruh", "parkovani", "krajnice"]);
+export const ROADWAY = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "tramway", "cycle_lane", "advisory_cycle_lane", "parking", "shoulder"]);
 
 // Parts where a lamp, bench or other standing thing cannot be: vehicles drive or park there.
-export const TRAFFIC = new Set(["pruh", "pruh_piktokoridor", "obsluzna", "krajnice", "bus", "bus_cyklo", "tramvaj_v_pruhu",
-  "cyklopruh", "ochranny_pruh", "parkovani", "tramvaj", "tramvaj_pruh"]);
+export const TRAFFIC = new Set(["lane", "sharrow_lane", "access_road", "shoulder", "bus", "bus_bike", "tram_mixed",
+  "cycle_lane", "advisory_cycle_lane", "parking", "tramway", "tram_lane"]);

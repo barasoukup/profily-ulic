@@ -15,7 +15,7 @@ export { events } from "./gis.js";
 
 import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKOVANI, PARKING_LAYERS, parkingFields, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./queries.js";
 // Brno asks the city's services on a click, as Prague asks IPR's; only the OSM tiles are files.
-// A town (towns/<id>.js, also "cesko" anywhere else) brings its own sources; read for the city of the
+// A town (towns/<id>.js, also "czechia" anywhere else) brings its own sources; read for the city of the
 // current cut each time.
 const town = () => TOWNS[city.id]?.sources;
 const isBrno = () => city.id === "brno";
@@ -141,8 +141,8 @@ export async function prahaLines(bbox, opts = {}) {
   // The points are asked once, without retries, so a slow answer never holds the profile up for long.
   const once = (url) => fetch(url, { signal: AbortSignal.timeout(POINTS_TIMEOUT) }).then((r) => (r.ok ? r.json() : null)).then((j) => (j?.error ? null : j));
   const [lines, points, open] = await Promise.all([
-    STATIC ? query(TM_LINES, params(LINE_WHERE)) : getJSON(`/api/linie?bbox=${bbox}`),
-    opts.points === false ? null : once(STATIC ? `${TM_POINTS}?${new URLSearchParams(params(POINT_WHERE))}` : `/api/body?bbox=${bbox}`)
+    STATIC ? query(TM_LINES, params(LINE_WHERE)) : getJSON(`/api/lines?bbox=${bbox}`),
+    opts.points === false ? null : once(STATIC ? `${TM_POINTS}?${new URLSearchParams(params(POINT_WHERE))}` : `/api/points?bbox=${bbox}`)
       .catch((err) => { console.warn("body technické mapy", err.message); return null; }),
     opts.opendata === false ? null : prahaOpendata(bbox).catch(() => undefined),
   ]);
@@ -445,7 +445,7 @@ export async function parkovani(bbox, inZone) {
   return iprParking(bbox, inZone);
 }
 async function iprParking(bbox, inZone) {
-  if (!STATIC) return getJSON(`/api/parkovani?bbox=${bbox}${inZone ? "&zone=1" : ""}`);
+  if (!STATIC) return getJSON(`/api/parking?bbox=${bbox}${inZone ? "&zone=1" : ""}`);
   const layer = async (n, kind) => {
     const json = await query(`${PARKOVANI}/${n}/query`, { ...envelope(bbox), outFields: parkingFields(n) });
     return (json.features || []).map((f) => ({ ...f, attributes: { ...f.attributes, KIND: kind } }));
@@ -498,7 +498,7 @@ export async function vyvoj(lat, lon) {
 export async function podlaznost(lat, lon) {
   if (town()) return town().podlaznost(lat, lon);
   if (isBrno()) return brnoPodlaznost(lat, lon);
-  if (!STATIC) return getJSON(`/api/podlaznost?lat=${lat}&lon=${lon}`);
+  if (!STATIC) return getJSON(`/api/floors?lat=${lat}&lon=${lon}`);
   const json = await query(PODLAZNOST, {
     geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: "4326", spatialRel: "esriSpatialRelIntersects",
     outFields: PODLAZNOST_FIELDS, returnGeometry: "false", f: "json",

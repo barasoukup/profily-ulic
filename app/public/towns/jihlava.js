@@ -184,7 +184,7 @@ async function parking(bbox) {
     const { druh_stani: kind, rezim, pocet_mist: count } = f.attributes || {};
     if (!rezim || /^Zákaz/.test(rezim)) continue;
     for (const ring of parkingStrip(f.geometry?.paths, JI_DEPTH[kind] || 2.0, roadway, lat)) {
-      features.push({ attributes: { KIND: JI_SPECIAL.has(rezim) ? "specialni" : "useky", PS_ZPS: count || 0 }, geometry: { rings: [ring] } });
+      features.push({ attributes: { KIND: JI_SPECIAL.has(rezim) ? "reserved" : "useky", PS_ZPS: count || 0 }, geometry: { rings: [ring] } });
     }
   }
   return { features };

@@ -4,14 +4,14 @@ import { drawFunctionalistFacade, drawModernFacade, drawPanelFacade, drawPostwar
 import { drawTownFacade } from "./facades-town.js";
 
 // The windows and the ground floor, by the look.
-const FACADES = { factory: drawFactoryFacade, hall: drawHallFacade, office: drawOfficeFacade, moderni: drawModernFacade, funkce: drawFunctionalistFacade,
-  povalecny: drawPostwarFacade, plocha: drawPanelFacade, kostel: drawChurchFacade, garaz: drawGarageFacade, skola: drawSchoolFacade, town: drawTownFacade };
+const FACADES = { factory: drawFactoryFacade, hall: drawHallFacade, office: drawOfficeFacade, modern: drawModernFacade, functionalist: drawFunctionalistFacade,
+  postwar: drawPostwarFacade, panel: drawPanelFacade, church_house: drawChurchFacade, garage_house: drawGarageFacade, school_house: drawSchoolFacade, town: drawTownFacade };
 function facadeLook({ factory, style, office, kind }) {
   if (factory) return "factory";
-  if (style === "hala") return "hall";
+  if (style === "hall") return "hall";
   if (office) return "office";
-  if (["moderni", "funkce", "povalecny", "plocha"].includes(style)) return style;
-  return ["kostel", "garaz", "skola"].includes(kind) ? kind : "town";
+  if (["modern", "functionalist", "postwar", "panel"].includes(style)) return style;
+  return ["church_house", "garage_house", "school_house"].includes(kind) ? kind : "town";
 }
 // Windows and the ground floor. A panel house and a school keep their windows (and columns) for a set-back floor
 // (setBack(z of the floor, n, its front): below).

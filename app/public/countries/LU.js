@@ -11,15 +11,15 @@ import { luxembourgLook } from "../house-looks.js";
 // not a lane's: no warning for a lane, a tram belt or parking.
 function limitsLU(s) {
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 1.5, zaklad: 2, why: t("country.lu.sidewalkLeast15") };
-    case "cyklopruh":
+    case "cycle_lane":
       return { min: 1.5, zaklad: 1.5, why: t("country.lu.cycleLaneVoieCyclable") };
-    case "ochranny_pruh":
+    case "advisory_cycle_lane":
       return { min: 1.25, zaklad: 1.5, why: t("country.lu.advisoryCycleLaneVoie") };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 1.2, zaklad: 1.5, why: t("country.lu.oneWayCycleTrack") };
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 3, zaklad: 3.5, why: t("country.lu.busLane35") };
     default:
       return null;
@@ -29,14 +29,14 @@ function limitsLU(s) {
 // The signs of the state LU (app/public/signs-LU/, README there; Code de la route, arrêté grand-ducal of
 // 23. 11. 1955; Wikimedia Commons, public domain and CC BY-SA 4.0 by GilPe). Speed signs exist only for 50 and 70.
 const LU_FILE = { b1: "C_2", b11: "C_3a", b8: "C_3c", b30: "C_3g", b28: "C_19", b29: "C_18", ip11a: "E_23", ip14a: "E_15", ip15a: "E_17",
-  ip20a: "D_10", zona30: "H_1_1", ip26a: "E_25a", ip27a: "E_27a", c8a: "D_4", c9a: "D_5b", c10a: "D_5a", c7a: "D_5" };
+  ip20a: "D_10", zone30: "H_1_1", ip26a: "E_25a", ip27a: "E_27a", c8a: "D_4", c9a: "D_5b", c10a: "D_5a", c7a: "D_5" };
 const LU_SPEEDS = [50, 70];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // E,13a where the lane goes away, C,1a (no entry) where it comes towards the viewer; with a plate for cyclists left out.
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? null : "C_1a") : "E_13a";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? null : "C_1a") : "E_13a";
   if (s.k === "b20a") return LU_SPEEDS.includes(s.v) ? `C_14_${s.v}` : null;
-  if (s.plate && !["podelne", "kolme", "sikme"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled"].includes(s.plate)) return null;
   return LU_FILE[s.k] || null;
 }
 const signLabel = (x, own, label) => {

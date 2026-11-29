@@ -22,7 +22,7 @@ const STEP = 0.1;
 
 // max: how far beyond the last surface the end may lie (countries/<ISO>.js besideMax; Germany 25 m for Aachen's front
 // gardens of 15–18 m, A/B of 17. 11. 2026; else BESIDE_MAX).
-// aiSurf: the model's kinds across the cut (ai-kerbs.js aiSurface: t → "chodník", "zeleň", "vozovka", "budova", "jiné" or
+// aiSurf: the model's kinds across the cut (ai-kerbs.js aiSurface: t → "chodník", "zeleň", "vozovka", "building", "jiné" or
 // null), where it read the orthophoto: the pieces take its kinds as the estimate's sidewalks and front gardens do without
 // the map (Bára 24. 11. 2026, evaluation/finland/ab3: Helsinki's gardens beyond YLRE were "plocha (odhad)", the image's
 // green share there is near nil; the model told them). ?off=mapfill: as before (also the house beside the cut below).

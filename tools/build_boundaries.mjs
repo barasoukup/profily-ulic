@@ -41,7 +41,7 @@ async function nutsRings(codes) {
 
 // ---- states.json, states-america.json
 // The boundaries of the states the app has OSM tiles of (Bára 15. 11. 2026), so a cut outside the cities of
-// towns.json takes its state (city.js cityAt): "cesko" (RÚIAN Stát, ČÚZK), "slovensko" (ZBGIS of ÚGKK SR, layer
+// towns.json takes its state (city.js cityAt): "czechia" (RÚIAN Stát, ČÚZK), "slovakia" (ZBGIS of ÚGKK SR, layer
 // Slovenská republika), "austria" (Eurostat GISCO 2024, 1 : 1 000 000, © EuroGeographics; the BEV's WFS is off, Bára
 // 16. 11. 2026), "germany" (GISCO as Austria, Bára 17. 11. 2026), "netherlands" (GISCO, the European part; 20. 11. 2026), "belgium" and "luxembourg" (GISCO, 20. 11. 2026), "poland" (the national PRG of GUGiK, exact, before Austria and Germany; 21. 11. 2026), "france" (GISCO, metropolitan; 22. 11. 2026), "spain" (GISCO with the islands, Ceuta, Melilla; 23. 11. 2026), "portugal" (GISCO with Madeira and the Azores; 23. 11. 2026), "slovenia" (GISCO, 23. 11. 2026), "finland" (GISCO with Åland, 23. 11. 2026), "denmark" (GISCO with Bornholm, without the Faroes and Greenland, 23. 11. 2026), "switzerland" and "liechtenstein" (swisstopo's
 // A state's land borders (GISCO's boundary lines, COAS_FLAG "F"; LEFT_URI and RIGHT_URI are ISO 3166-1 alpha-3).
@@ -52,7 +52,7 @@ async function giscoLand(iso3) {
     .flatMap((f) => (f.geometry.type === "MultiLineString" ? f.geometry.coordinates : [f.geometry.coordinates]))
     .map((l) => l.map(([x, y]) => [+x.toFixed(4), +y.toFixed(4)]));
 }
-// swissBOUNDARIES3D through api3.geo.admin.ch, open data "© swisstopo", 17. 11. 2026); a point in none is "cizina". The
+// swissBOUNDARIES3D through api3.geo.admin.ch, open data "© swisstopo", 17. 11. 2026); a point in none is "abroad". The
 // order matters: Czechia, Slovakia, Switzerland and Liechtenstein first (their borders are exact, GISCO's coarser), so a
 // point by their border with Austria or Germany takes theirs (Büsingen and Campione are holes of Switzerland's ring). Simplified to about 30 m, written into app/public/states.json and kept in the repository
 // (boundaries change rarely): node tools/build_boundaries.mjs states, or node tools/build_boundaries.mjs states germany for one
@@ -254,8 +254,8 @@ function closedFar(rings, onBorder, coarse0 = 0.01, islands = 0) {
 const NORDHAVN = [[12.6174,55.6999],[12.6176,55.6994],[12.6181,55.699],[12.6189,55.6987],[12.6198,55.6986],[12.6404,55.6986],[12.6414,55.6987],[12.6421,55.699],[12.6427,55.6995],[12.6492,55.7092],[12.6447,55.723],[12.6442,55.7235],[12.6434,55.7238],[12.6425,55.7239],[12.6299,55.7241],[12.6289,55.724],[12.6288,55.724],[12.6264,55.7227],[12.6259,55.7223],[12.6174,55.6999]];
 
 const BUILD = {
-  cesko: () => rings(CZ, { where: "1=1", outFields: "nazev" }),
-  slovensko: () => rings(SK, { geometry: "19.70,48.67", geometryType: "esriGeometryPoint", sr: 4326, layers: "all:0", tolerance: 2,
+  czechia: () => rings(CZ, { where: "1=1", outFields: "nazev" }),
+  slovakia: () => rings(SK, { geometry: "19.70,48.67", geometryType: "esriGeometryPoint", sr: 4326, layers: "all:0", tolerance: 2,
     mapExtent: "16.8,47.7,22.6,49.7", imageDisplay: "800,600,96", returnGeometry: true }),
   switzerland: () => swiss("CH"),
   liechtenstein: () => swiss("LI"),
@@ -371,12 +371,12 @@ async function buildStates(only = []) {
 
 // The boundaries of the cities the app knows (RÚIAN obce from ČÚZK, simplified to about 20 m), so a cut
 // takes the data sources, illustrations and texts of the city it lies in (city.js cityAt); anywhere else
-// in the Czech Republic it is "cesko". Written into app/public/towns.json and kept in the repository
+// in the Czech Republic it is "czechia". Written into app/public/towns.json and kept in the repository
 // (a few kB; boundaries change rarely)
 async function buildTownsCz() {
   const OBEC = "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Prohlizeci_sluzba_nad_daty_RUIAN/MapServer/12/query";
   // RÚIAN codes of the cities (obec).
-  const CODES = { praha: 554782, brno: 582786, jihlava: 586846, most: 567027, opava: 505927, pardubice: 555134, plzen: 554791, usti: 554804,
+  const CODES = { prague: 554782, brno: 582786, jihlava: 586846, most: 567027, opava: 505927, pardubice: 555134, plzen: 554791, usti: 554804,
     ostrava: 554821, "frydek-mistek": 598003, karvina: 598917, trebic: 590266, prerov: 511382,
     // Towns with only their own vehicles (city.js artTown).
     olomouc: 500496, liberec: 563889, hradec: 569810, budejovice: 544256, zlin: 585068 };

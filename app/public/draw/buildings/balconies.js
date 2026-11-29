@@ -24,12 +24,12 @@ export function addBalconyHelpers(hs) {
 }
 
 // The regional looks: balconies, galleries, cornices (docs/house-types-europe.md), by the look.
-const BALCONIES = { haussmann: drawHaussmannBalconies, med: drawMediterraneanBalconies, cihlovy: drawBrickHouseBalconies, dansky: drawDanishBalconies,
+const BALCONIES = { haussmann: drawHaussmannBalconies, med: drawMediterraneanBalconies, brick: drawBrickHouseBalconies, danish: drawDanishBalconies,
   gabled: drawGabledBalconies, stenstad: drawStenstadBalconies };
 function balconyLook({ kind, med, seed, full }) {
   if (kind === "haussmann") return kind;
   if (med) return "med";
-  if (kind === "cihlovy" || kind === "dansky") return kind;
+  if (kind === "brick" || kind === "danish") return kind;
   if (GABLE_RISE[kind]) return "gabled";
   return kind === "stenstad" && seed % 3 === 0 && full >= 4 ? "stenstad" : null;
 }
@@ -83,7 +83,7 @@ function drawMediterraneanBalconies(hs) {
       }
       poly([[-80, z + h], [0, z + h], [0, z + h + 26], [-74, z + h + 8]], tint(col, 0.8), outline);
     }
-  } else if (kind === "kypr") {
+  } else if (kind === "cypriot") {
     if (full >= 2) balcony(floorZ(1), 80, 95, 12); // one balcony over the entrance
   } else {
     for (let k = 1; k < full; k++) {
@@ -118,11 +118,11 @@ function drawDanishBalconies(hs) {
 
 function drawGabledBalconies(hs) {
   const { arch, box, f, kind, outline, pal } = hs;
-  box(-8, EDGE, f.ground - 14, f.ground, kind === "hanza" ? "#bdb6a4" : "#d8cfb5", outline); // a band over the hall
-  if (kind === "hanza") { // the limestone portal round the door (in the front column under a gable turned towards us)
+  box(-8, EDGE, f.ground - 14, f.ground, kind === "hanseatic" ? "#bdb6a4" : "#d8cfb5", outline); // a band over the hall
+  if (kind === "hanseatic") { // the limestone portal round the door (in the front column under a gable turned towards us)
     const dd = gableOn(kind) ? gableAxes(kind)[0] - 65 : 0;
     box(6 + dd, 124 + dd, 0, Math.min(240, f.ground * 0.72) + 60, "#bdb6a4", outline);
-    box(16 + dd, 114 + dd, 14, Math.min(240, f.ground * 0.72) + 10, pal("hanza") === "#efeee6" ? "#6b4a30" : DOOR);
+    box(16 + dd, 114 + dd, 14, Math.min(240, f.ground * 0.72) + 10, pal("hanseatic") === "#efeee6" ? "#6b4a30" : DOOR);
     arch(65 + dd, Math.min(240, f.ground * 0.72) + 10, 49, "#bdb6a4");
     arch(65 + dd, Math.min(240, f.ground * 0.72) + 10, 41, GLASS);
   }

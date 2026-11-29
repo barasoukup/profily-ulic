@@ -15,7 +15,7 @@ const LAYERS = [7, 3]; // průběh linií TMIS (neautorizované), TMIS ADS (auto
 // Brno was tried and left out (12. 11. 2026): its technical map publishes only pieces of the networks' drawing (577
 // pieces of water mains in the whole city, none around a cut of Olomoucká), not their routes (commit 3beb56d has
 // the code that read them: one identify over the layers 25–34 of PUBLIC/opendata_umps).
-export const NET_CITIES = { praha: () => t("site.dataIprPraha") };
+export const NET_CITIES = { prague: () => t("site.dataIprPraha") };
 // Other towns that publish their networks' lines (Bára 16. 11. 2026, found by a data hunt; no depth in any of them,
 // Třebíč and Žilina left out: none on 10 random cuts, their layers cover a few streets;
 // so they are drawn at their kind's usual depth, dashed; a size (DN) where the layer has one): by the place of the

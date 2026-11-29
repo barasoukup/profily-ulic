@@ -39,20 +39,20 @@ import * as lithuania from "./lithuania.js";
 import * as abroad from "./abroad.js";
 
 /** @type {Object<string, import("../types.js").Town>} */
-export const TOWNS = { cesko: czechia, jihlava, most, opava, pardubice, plzen, usti, ostrava, "frydek-mistek": frydekMistek, karvina, trebic, prerov,
+export const TOWNS = { czechia: czechia, jihlava, most, opava, pardubice, plzen, usti, ostrava, "frydek-mistek": frydekMistek, karvina, trebic, prerov,
   // Towns with only their own vehicles: the national data.
   olomouc: czechia, liberec: czechia, hradec: czechia, budejovice: czechia, zlin: czechia,
   // Slovakia, Austria, Germany, Switzerland, Liechtenstein, the Netherlands, Belgium and Luxembourg: their national and towns' sources; elsewhere OSM only.
-  slovensko: slovakia, austria, germany, switzerland, liechtenstein: switzerland, netherlands, belgium, luxembourg, poland, france, spain, portugal, monaco, cyprus, malta, italy, estonia, slovenia, finland, denmark, lithuania, cizina: abroad };
+  slovakia: slovakia, austria, germany, switzerland, liechtenstein: switzerland, netherlands, belgium, luxembourg, poland, france, spain, portugal, monaco, cyprus, malta, italy, estonia, slovenia, finland, denmark, lithuania, abroad: abroad };
 
 // Where a point lies (docs/architecture-countries.md): its state (ISO code), its city (towns.json, else the rest of the
 // state), its illustrations (city.js art: its own set or its state's), and the
 // sources with a territory of their own that have it (each module's AREAS).
 // The other cities of a state take their state's sources (Bratislava, Vienna…: towns/slovakia.js, towns/austria.js).
-// (Every module's AREAS; the switches of the sources, ?pasport=0, ?tm=1…, are not considered: where a source could answer.)
+// (Every module's AREAS; the switches of the sources, ?passport=0, ?tm=1…, are not considered: where a source could answer.)
 let AREAS = [];
 const complete = () => {
-  for (const id of CITY_IDS) if (!TOWNS[id] && TOWNS[cityById(id).like] && cityById(id).like !== "cesko") TOWNS[id] = TOWNS[cityById(id).like];
+  for (const id of CITY_IDS) if (!TOWNS[id] && TOWNS[cityById(id).like] && cityById(id).like !== "czechia") TOWNS[id] = TOWNS[cityById(id).like];
   AREAS = [...new Set(Object.values(TOWNS))].flatMap((m) => Object.entries(m.AREAS || {}).map(([id, area]) => ({ m, id, area })));
 };
 complete();

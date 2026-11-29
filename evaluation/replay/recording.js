@@ -11,10 +11,14 @@ const headerOf = (init, name) => {
 };
 // A time in the request (the Dutch BGT's datetime=now) would never match the recording: the key without it.
 // The site's data folders renamed on 27. 11. 2026 (data/vyvoj → built-up-age, brno/parkovani → parking, plzen/zony.json →
-// zones.json): recordings and requests under the new names, so old recordings and old code still meet.
+// zones.json), and the API's paths on 29. 11. 2026 (/api/parkovani → parking …, as legacy-ids.js api; this file runs in
+// the page too, without the app's modules): recordings and requests under
+// the new names, so old recordings and old code still meet.
 export const stamp = (k) => k.replace(/([?&]datetime=)[^&\s]*/g, "$1NOW")
   .replace(/^(\w+ SELF\/data\/)(?:vyvoj\/)/, "$1built-up-age/").replace(/^(\w+ SELF\/data\/brno\/)parkovani\//, "$1parking/")
-  .replace(/^(\w+ SELF\/data\/plzen\/)zony\.json/, "$1zones.json");
+  .replace(/^(\w+ SELF\/data\/plzen\/)zony\.json/, "$1zones.json")
+  .replace(/^(\w+ SELF\/api\/)parkovani\?/, "$1parking?").replace(/^(\w+ SELF\/api\/)podlaznost\?/, "$1floors?")
+  .replace(/^(\w+ SELF\/api\/)linie\?/, "$1lines?").replace(/^(\w+ SELF\/api\/)body\?/, "$1points?");
 // The key of a request: the app's own server by its path only (the recording and a replay may be served on other ports).
 export const keyOf = (u, init, origin) => {
   const range = headerOf(init, "range"), b = init?.body;

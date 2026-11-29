@@ -3,25 +3,27 @@ import { setSignsShown, getSignsShown, totalWidth } from "../profile.js";
 import { log } from "../log.js";
 import { cutLog, logEdits } from "./logging.js";
 import { state, $, render } from "./state.js";
+import { storedItem } from "./storage.js";
+import { newId } from "../legacy-ids.js";
 
 document.querySelectorAll(".seg-toggle button").forEach((b) => b.addEventListener("click", () => {
-  if (b.dataset.mode !== state.mode && b.dataset.mode !== "stav") log(b.dataset.mode, cutLog());
+  if (b.dataset.mode !== state.mode && b.dataset.mode !== "existing") log(b.dataset.mode, cutLog());
   if (b.dataset.mode !== state.mode) logEdits();
   state.mode = b.dataset.mode;
   state.selected = null;
   state.fixing = false;
   // Until the proposal is edited, it follows the current (possibly corrected) existing state.
-  if (state.stav && !state.navrhEdited) state.navrh = structuredClone(state.stav);
+  if (state.existing && !state.proposalEdited) state.proposal = structuredClone(state.existing);
   render();
 }));
 // The row of traffic signs: shown or not, remembered per browser (Bára 27. 11. 2026).
-const SIGNS_KEY = "profily-znacky";
-try { if (localStorage.getItem(SIGNS_KEY) === "ne") setSignsShown(false); } catch {}
+const SIGNS_KEY = "profily-signs";
+try { if (newId("yesNo", storedItem(localStorage, SIGNS_KEY)) === "no") setSignsShown(false); } catch {}
 const showSignsSwitch = () => $("#btn-signs").setAttribute("aria-checked", String(getSignsShown()));
 showSignsSwitch();
 $("#btn-signs").addEventListener("click", () => {
   setSignsShown(!getSignsShown());
-  try { localStorage.setItem(SIGNS_KEY, getSignsShown() ? "ano" : "ne"); } catch {}
+  try { localStorage.setItem(SIGNS_KEY, getSignsShown() ? "yes" : "no"); } catch {}
   showSignsSwitch();
   render();
 });
@@ -32,6 +34,6 @@ $("#btn-fix").onclick = () => {
   state.selected = null;
   if (!state.fixing) logEdits();
   // Corrections keep the street's width: the width measured before them is the target (renderWidthCheck).
-  if (state.fixing) { state.fixBase ??= totalWidth(state.stav); log("oprava", cutLog()); }
+  if (state.fixing) { state.fixBase ??= totalWidth(state.existing); log("correction", cutLog()); }
   render();
 };

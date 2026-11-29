@@ -5,7 +5,12 @@
 //   GET  /export   all events as CSV (or ?since=2026-11-01), with the header "Authorization: Bearer <EXPORT_TOKEN>"
 //   POST /contact  a message from the About dialog (app/public/about.js), kept in the table contacts; answers 204
 // Setup: logging/README.md.
-const KINDS = new Set(["rez", "export", "ulozeni", "sdileni", "navrh", "porovnat", "oprava", "hledani", "upravy", "hlaseni", "bez_ulice"]);
+import { eventNow } from "./events.js";
+
+// The kinds of events (English since 29. 11. 2026). A page of before (still open in a browser, or cached) sends the Czech
+// names (rez, upravy, hlaseni …): they are taken and stored under the new ones (app/public/legacy-ids.js), so the table
+// holds one name for each kind from the deploy on; the rows of before keep their old names (edits.mjs and reports.mjs read both).
+const KINDS = new Set(["cut", "export", "save", "share", "proposal", "compare", "correction", "search", "edits", "report", "no_street"]);
 // An edit record carries two short profiles (log.js shortProfile), a report a visitor's text and the profile.
 const MAX_BODY = 16384;
 // Per address, a few events a second at most (one isolate's memory: a guard against a loop, not a wall).
@@ -21,7 +26,7 @@ const tooMany = (ip) => {
 const profileText = (p) => { const s = JSON.stringify(p); return s.length <= 15000 ? s : null; };
 const num = (v, lo, hi) => (typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi ? v : null);
 // A report's profile kept within bounds whatever the page sent: the text 1 000 characters, ten short categories.
-const reportOf = (p) => ({ ...p, text: str(p.text, 1000), co: Array.isArray(p.co) ? p.co.slice(0, 10).map((c) => str(c, 30)).filter(Boolean) : [] });
+const reportOf = (p) => ({ ...p, text: str(p.text, 1000), topics: Array.isArray(p.topics) ? p.topics.slice(0, 10).map((c) => str(c, 30)).filter(Boolean) : [] });
 const str = (v, n) => (typeof v === "string" && v ? v.slice(0, n) : null);
 
 // A message to Bára from the About dialog (Bára 24. 11. 2026): the text (required, at most CONTACT_MAX characters), an
@@ -40,7 +45,7 @@ export const CONTACT_MAX = 3000, CONTACT_PER_HOUR = 5, MAIL_PER_HOUR = 2, MAIL_A
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
 // The cut's link: our own page (a path and the switches of its query, ?lang=sk&vilnius=1) with only the position after
 // #rez= (the review: anything after an allowed start passed, a script or a CR/LF too).
-const CUT_PATH = /^\/[A-Za-z0-9._~\/-]{0,200}(\?[A-Za-z0-9._~=&%-]{0,200})?#rez=[0-9.,-]{1,120}$/;
+const CUT_PATH = /^\/[A-Za-z0-9._~\/-]{0,200}(\?[A-Za-z0-9._~=&%-]{0,200})?#(?:cut|rez)=[0-9.,-]{1,120}$/;
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const b64 = (s) => { let bin = ""; for (const b of new TextEncoder().encode(s)) bin += String.fromCharCode(b); return btoa(bin); };
 // The address as it is counted: IPv4 whole, IPv6 its first 64 bits (expanded, so "2001:db8::1" and "2001:db8:0:0::2" are one).
@@ -113,7 +118,9 @@ export default {
       if (text.length > MAX_BODY) return new Response("size", { status: 413, headers: cors });
       let e;
       try { e = JSON.parse(text); } catch { return new Response("json", { status: 400, headers: cors }); }
-      if (!e || typeof e !== "object" || !KINDS.has(e.kind)) return new Response("kind", { status: 400, headers: cors });
+      if (!e || typeof e !== "object" || Array.isArray(e)) return new Response("kind", { status: 400, headers: cors });
+      eventNow(e);
+      if (!KINDS.has(e.kind)) return new Response("kind", { status: 400, headers: cors });
       // The state of the cut (ISO 3166-1, step 4b of docs/architecture-countries.md) next to its city.
       const values = [
         e.kind, str(e.detail, 20), str(e.city, 30), str(e.street, 120), str(e.highway, 40),
@@ -122,7 +129,7 @@ export default {
         // (the review of 23. 11. 2026; Washington DC 25. 11. 2026).
         num(e.lat, -90, 90), num(e.lon, -180, 180), num(e.bearing, -360, 360),
         num(e.reachLeft, 0, 100), num(e.reachRight, 0, 100), str(e.session, 40),
-        e.profile && typeof e.profile === "object" && (e.kind === "upravy" || e.kind === "hlaseni") ? profileText(e.kind === "hlaseni" ? reportOf(e.profile) : e.profile) : null,
+        e.profile && typeof e.profile === "object" && (e.kind === "edits" || e.kind === "report") ? profileText(e.kind === "report" ? reportOf(e.profile) : e.profile) : null,
       ];
       const country = typeof e.country === "string" && /^[A-Z]{2}$/.test(e.country) ? e.country : null;
       const COLS = "kind, detail, city, street, highway, way_id, lat, lon, bearing, reach_left, reach_right, session, profile";

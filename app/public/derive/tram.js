@@ -11,15 +11,15 @@ export const CAR_MIN = 2.5; // narrowest leftover space treated as a separate ca
 
 // The surface of a separate tram bed from the OSM tram ways in it: grass, gravel (ballast), asphalt or panels
 // (other paving: concrete, plates, sett); unknown → decided by bedSurfaces below, as an estimate.
-const BED_OF_SURFACE = { grass: "trava", grass_paver: "trava", gravel: "strk", fine_gravel: "strk", ballast: "strk", pebblestone: "strk", asphalt: "asfalt" };
+const BED_OF_SURFACE = { grass: "grass", grass_paver: "grass", gravel: "gravel", fine_gravel: "gravel", ballast: "gravel", pebblestone: "gravel", asphalt: "asphalt" };
 export function bedOf(cross, r) {
   const tags = cross.filter((c) => c.t > r.s - 0.3 && c.t < r.e + 0.3 && c.way.tags?.railway === "tram").map((c) => c.way.tags);
   for (const t of tags) {
     const v = t["railway:track_bed"] || t["tram:bed"] || t.surface;
     if (BED_OF_SURFACE[v]) return { kind: BED_OF_SURFACE[v], source: "osm" };
-    if (v) return { kind: "panely", source: "osm" };
+    if (v) return { kind: "panels", source: "osm" };
   }
-  return { kind: "panely", source: "odhad" };
+  return { kind: "panels", source: "estimate" };
 }
 // A bed no source describes (Bára 10. 11. 2026, A/B in evaluation/archive/rules-2026-11/REPORT.md, section 4): grass
 // where the orthophoto is green (ortho.js), else the rules: asphalt where buses use the tracks (nowadays mostly
@@ -28,21 +28,21 @@ export function bedOf(cross, r) {
 // as an estimate. segs: the parts in cut order (s, e); rails: track axes; ortho: the
 // orthophoto (ortho.js bedOrtho, or none); at: offset → point; dir: along the street; highway: the street's.
 const BED_WIDE = 6;
-const ROADWAY_PART = new Set(["pruh", "pruh_piktokoridor", "obsluzna", "krajnice", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "parkovani", "cyklopruh", "ochranny_pruh"]);
+const ROADWAY_PART = new Set(["lane", "sharrow_lane", "access_road", "shoulder", "bus", "bus_bike", "tram_mixed", "tram_lane", "parking", "cycle_lane", "advisory_cycle_lane"]);
 export function bedSurfaces(segs, { rails = [], ortho, at, dir, highway } = {}) {
   for (let i = 0; i < segs.length; i++) {
-    if (segs[i].type !== "tramvaj" || segs[i].bedSource !== "odhad") continue;
+    if (segs[i].type !== "tramway" || segs[i].bedSource !== "estimate") continue;
     let j = i;
-    while (segs[j + 1]?.type === "tramvaj" && segs[j + 1].bedSource === "odhad") j++;
+    while (segs[j + 1]?.type === "tramway" && segs[j + 1].bedSource === "estimate") j++;
     const bed = segs.slice(i, j + 1), s = bed[0].s, e = bed.at(-1).e;
     const seen = ortho?.look && at ? ortho.look(s, e, rails.filter((t) => t > s && t < e), at, dir)?.kind : null;
     const bus = bed.some((x) => x.withBus);
     const between = segs.slice(0, i).some((x) => ROADWAY_PART.has(x.type)) && segs.slice(j + 1).some((x) => ROADWAY_PART.has(x.type));
-    const kind = seen === "trava" ? "trava"
-      : bus ? "asfalt"
-      : highway === "pedestrian" || city.bedPanels ? "panely" // Plzeň: mostly panel beds about 6 m wide (A/B)
-      : !between || e - s >= BED_WIDE - 1e-9 ? "strk" : "panely";
-    for (const x of bed) Object.assign(x, { bed: kind, bedSource: "odhad" });
+    const kind = seen === "grass" ? "grass"
+      : bus ? "asphalt"
+      : highway === "pedestrian" || city.bedPanels ? "panels" // Plzeň: mostly panel beds about 6 m wide (A/B)
+      : !between || e - s >= BED_WIDE - 1e-9 ? "gravel" : "panels";
+    for (const x of bed) Object.assign(x, { bed: kind, bedSource: "estimate" });
     i = j;
   }
   return segs;
@@ -133,7 +133,7 @@ export function tramLanes(s, e, trams, dirAt, half = TRAM_HALF) {
   const carGap = (a, b) => {
     const n = Math.max(1, Math.floor((b - a) / 2.75));
     const w = (b - a) / n;
-    for (let k = 0; k < n; k++) out.push({ type: "pruh", s: a + k * w, e: a + (k + 1) * w, dir: dirOf(a + (k + 0.5) * w), source: src });
+    for (let k = 0; k < n; k++) out.push({ type: "lane", s: a + k * w, e: a + (k + 1) * w, dir: dirOf(a + (k + 0.5) * w), source: src });
   };
   if (env[0].s - s >= CAR_MIN) carGap(s, env[0].s); else env[0].s = s;
   for (let i = 0; i < env.length - 1; i++) if (env[i + 1].s - env[i].e >= CAR_MIN) carGap(env[i].e, env[i + 1].s);
@@ -147,7 +147,7 @@ export function tramLanes(s, e, trams, dirAt, half = TRAM_HALF) {
   // Trams keep right too: tracks right of the middle of the tram belt run with the street.
   const mid = (ts[0] + ts[ts.length - 1]) / 2;
   const trackDir = (t) => (ts.length === 1 ? dirOf(t) : t > mid ? "backward" : "forward");
-  for (const x of env) out.push({ type: "tramvaj_v_pruhu", s: x.s, e: x.e, dir: trackDir(x.t), source: src });
+  for (const x of env) out.push({ type: "tram_mixed", s: x.s, e: x.e, dir: trackDir(x.t), source: src });
   return out;
 }
 
@@ -155,12 +155,12 @@ export function tramLanes(s, e, trams, dirAt, half = TRAM_HALF) {
 // track (Josefstädter Straße in 2019: 1.97 m). It takes the rest from the sidewalk or paving beside it, which keeps
 // at least 1.5 m. Returns the parts widened.
 const TRAM_LANE_MIN = 3.0;
-const TAKE_FROM = new Set(["chodnik", "plocha", "nezname", "zelen"]);
+const TAKE_FROM = new Set(["sidewalk", "paved_area", "unknown", "green"]);
 export function widenNarrowTrams(segments) {
   let n = 0;
   for (let i = 0; i < segments.length; i++) {
     const s = segments[i];
-    if (!["tramvaj_v_pruhu", "tramvaj_pruh"].includes(s.type) || s.width >= TRAM_LANE_MIN) continue;
+    if (!["tram_mixed", "tram_lane"].includes(s.type) || s.width >= TRAM_LANE_MIN) continue;
     for (const j of [i - 1, i + 1]) {
       const nb = segments[j], need = +(TRAM_LANE_MIN - s.width).toFixed(2);
       if (!nb || !TAKE_FROM.has(nb.type) || nb.width - need < 1.5) continue;
@@ -174,7 +174,7 @@ export function widenNarrowTrams(segments) {
 // Tram tracks of OSM across a part the profile only estimated (a median, unknown, green or paved; Vajanského nábrežie,
 // Botanická, Staničné námestie): a tram bed of TRAM_TRACK m a track about them, cut out of that part (its own part
 // when the tracks fill it).
-const TRAM_TRACK = 3.3, CARVE_TRAM = new Set(["delici", "nezname", "zelen", "plocha"]);
+const TRAM_TRACK = 3.3, CARVE_TRAM = new Set(["median", "unknown", "green", "paved_area"]);
 export function carveTramTracks(segments, cross = []) {
   // One track mapped twice (two ways 0.1 m apart: Staničné námestie) is one.
   const rails = cross.filter((c) => c.tags?.railway === "tram").map((c) => c.at).sort((a, b) => a - b).filter((t, k, all) => !k || t - all[k - 1] > 1.5);
@@ -190,7 +190,7 @@ export function carveTramTracks(segments, cross = []) {
     let a = Math.max(x, Math.min(mid - w / 2, x + part.width - w)), b = a + w;
     if (a - x < 0.5) a = x;
     if (x + part.width - b < 0.5) b = x + part.width;
-    const beds = inside.map((_, k) => ({ type: "tramvaj", width: round((b - a) / inside.length), source: "osm", bed: "panely", bedGuess: true }));
+    const beds = inside.map((_, k) => ({ type: "tramway", width: round((b - a) / inside.length), source: "osm", bed: "panels", bedGuess: true }));
     const pieces = [...(a - x > 0 ? [{ ...part, width: round(a - x) }] : []), ...beds, ...(x + part.width - b > 0 ? [{ ...part, width: round(x + part.width - b) }] : [])];
     segments.splice(q, 1, ...pieces);
     q += pieces.length - 1;

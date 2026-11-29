@@ -19,7 +19,7 @@ import { city } from "../city.js";
 // Guide (v2, 2020) and NACTO's guides. The DEM is binding for new streets in DC, but DDOT may keep existing conditions
 // and the app reads existing streets (and the metro beyond DC), so orange only (Bára 24. 11. 2026: no invented values).
 // No tram belt: neither NACTO nor DC's Streetcar Design Criteria give one.
-const PARKED = (segs, i) => [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parkovani");
+const PARKED = (segs, i) => [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking");
 // San Francisco (26. 11. 2026, evaluation/usa/sf/NORMS.md): DDOT's manual is not its law. The sidewalks by the minimums of
 // the Better Streets Plan's street types as SFMTA's dataset Sidewalk Widths of 2014 (DataSF 4g86-grxu, a study by AECOM)
 // gives them to each block: the least 10 ft in neighbourhood residential streets, 12 ft in most others, 6 ft in alleys,
@@ -29,13 +29,13 @@ const PARKED = (segs, i) => [segs[i - 1], segs[i + 1]].find((x) => x?.type === "
 // Industrial streets are not told: OSM's tiles of the app have no landuse (they keep the 10 ft of the others).
 function limitsSF(s, segs, i, street = null) {
   switch (s.type) {
-    case "chodnik":
+    case "sidewalk":
       if (street?.kind === "alley") return { min: 0, zaklad: 1.83, why: t("country.us.sidewalkAlleyLeast6") };
       if (street?.kind === "service") return null;
       return { min: 0, zaklad: 3.05, why: t("country.us.sidewalkSanFranciscoStreet") };
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return PARKED(segs, i) ? { min: 0, zaklad: 1.52, why: t("country.us.cycleLaneBesideParking") } : null;
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 0, zaklad: 3.05, why: t("country.us.busLane1012") };
     default:
       return null;
@@ -47,27 +47,27 @@ function limitsUS(s, segs = [], i = -1, place = city, street = null) {
   if (place?.id === "sanfrancisco") return limitsSF(s, segs, i, street);
   if (BOSTON_TOWNS.has(place?.id)) return limitsBoston(s, segs, i);
   switch (s.type) {
-    case "chodnik":
+    case "sidewalk":
       return { min: 0, zaklad: 1.83, why: t("country.us.sidewalkClearWalkingWidth") };
-    case "chodnik_kola": case "stezka_sdilena":
+    case "sidewalk_bikes": case "shared_path":
       return { min: 0, zaklad: 3.05, why: norm("sharedPath", [["min", { ft: 10 }]], ["DDOT DEM 2023"]) };
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return { min: 0, zaklad: 1.52, why: PARKED(segs, i)
         ? t("country.us.cycleLaneBesideParking")
         : norm("cycleLane", [["min", { ft: 5 }], ["rec", { ft: 6 }]], ["DDOT DEM 2023"]) };
-    case "cyklostezka": {
+    case "cycle_track": {
       // A half of a two-way track by the whole track (countries/cycletrack.js).
       return cycleTrackLimits(s, segs, i, { min: 0, zaklad: 1.52, why: t("country.us.oneWayProtectedCycle") },
         { min: 0, zaklad: 2.44, why: norm("twoWayCycleTrack", [[null, { ft: 10 }], ["tight", { ft: 8 }]], ["DDOT Bicycle Facility Design Guide 2020"]) });
     }
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 0, zaklad: 3.05, why: t("country.us.busLane1012") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return { min: 0, zaklad: 2.74, why: norm("turnLane", [["min", { ft: 9 }], ["rec", { ft: 10 }]], ["DDOT DEM 2023"]) };
       return { min: 0, zaklad: 3.05, why: t("country.us.trafficLane10Ft") };
-    case "parkovani":
-      if (s.orient === "kolme") return { min: 0, zaklad: 5.49, why: norm("perpendicularParking", [["depth", { ft: 18 }]], ["DDOT DEM 2023"]) };
-      if (s.orient === "sikme") return { min: 0, zaklad: 5.38, why: t("country.us.angledParking45Depth") };
+    case "parking":
+      if (s.orient === "perpendicular") return { min: 0, zaklad: 5.49, why: norm("perpendicularParking", [["depth", { ft: 18 }]], ["DDOT DEM 2023"]) };
+      if (s.orient === "angled") return { min: 0, zaklad: 5.38, why: t("country.us.angledParking45Depth") };
       return { min: 0, zaklad: 2.13, why: t("country.us.parallelParking8Ft") };
     default:
       return null;
@@ -79,17 +79,17 @@ function limitsUS(s, segs = [], i = -1, place = city, street = null) {
 // of the sidewalk (it refers to the ADA), no width of a turn lane nor of an angled or perpendicular stall: none.
 function limitsNYC(s, segs, i) {
   switch (s.type) {
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return { min: 0, zaklad: 1.52, why: t("country.us.cycleLaneTypically5") };
-    case "cyklostezka":
+    case "cycle_track":
       return cycleTrackLimits(s, segs, i, { min: 0, zaklad: 1.22, why: t("country.us.oneWayProtectedCycleTrack") },
         { min: 0, zaklad: 2.44, why: t("country.us.twoWayProtectedCycle") });
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 0, zaklad: 3.35, why: norm("busLaneKerbside", [["min", { ft: 11 }]], ["NYC Street Design Manual", "Curb Bus Lane"]) };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       return { min: 0, zaklad: 3.05, why: t("country.us.trafficLaneTypically10") };
-    case "parkovani":
-      return s.orient === "kolme" || s.orient === "sikme" ? null : { min: 0, zaklad: 1.83, why: t("country.us.parallelParkingTypically8") };
+    case "parking":
+      return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 0, zaklad: 1.83, why: t("country.us.parallelParkingTypically8") };
     default:
       return null;
   }
@@ -101,19 +101,19 @@ function limitsNYC(s, segs, i) {
 // them: none is warned of.
 function limitsBoston(s) {
   switch (s.type) {
-    case "chodnik":
+    case "sidewalk":
       return { min: 0, zaklad: 2.13, why: t("country.us.sidewalkTotalLeast7") };
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return { min: 0, zaklad: 1.52, why: t("country.us.cycleLaneLeast5Ft") };
     case "bus":
       return { min: 0, zaklad: 3.35, why: norm("busLane", [["min", { ft: 11 }]], ["Boston Complete Streets Guidelines 2013", ["page", "103"]]) };
-    case "bus_cyklo":
+    case "bus_bike":
       return { min: 0, zaklad: 3.66, why: t("country.us.sharedBusCycleLane") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       return { min: 0, zaklad: 3.05, why: s.turn ? norm("turnLane", [["min", { ft: 10 }]], ["Boston Complete Streets Guidelines 2013", ["page", "103"]])
         : t("country.us.trafficLaneLeast10") };
-    case "parkovani":
-      return s.orient === "kolme" || s.orient === "sikme" ? null : { min: 0, zaklad: 2.13, why: norm("parallelParking", [["min", { ft: 7 }]], ["Boston Complete Streets Guidelines 2013", ["page", "103"]]) };
+    case "parking":
+      return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 0, zaklad: 2.13, why: norm("parallelParking", [["min", { ft: 7 }]], ["Boston Complete Streets Guidelines 2013", ["page", "103"]]) };
     default:
       return null;
   }

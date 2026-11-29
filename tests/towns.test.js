@@ -15,7 +15,7 @@ const MODULES = [...new Map(Object.entries(TOWNS).map(([id, m]) => [m, id])).ent
 
 // Prague and Brno ask their services in sources.js itself (isBrno, IPR), they have no module.
 test("moduly měst: každé město z city.js má modul (kromě Prahy a Brna)", () => {
-  assert.deepEqual(CITY_IDS.filter((id) => !TOWNS[id] && !["praha", "brno"].includes(id)), []);
+  assert.deepEqual(CITY_IDS.filter((id) => !TOWNS[id] && !["prague", "brno"].includes(id)), []);
 });
 
 test("moduly měst: sources má pět funkcí, které sources.js a app.js volají", () => {

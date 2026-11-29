@@ -11,7 +11,7 @@ test("USA kreslí severoamerický mobiliář, Washington svůj označník, spole
   const C = await loadCities({ america: true, towns: ["towns-us.json"] });
   const art = (id) => P.artSet(C.cityById(id).art);
   assert.equal(art("usa")["lamp-modern-left"], "../northamerica/lamp-left");
-  assert.equal(art("usa")["reeds-left"], "../cesko/reeds-left");
+  assert.equal(art("usa")["reeds-left"], "../czechia/reeds-left");
   // The shared cobra head is Washington's lamp too (Bára 25. 11. 2026); its globe is the lamp up to 5 m.
   assert.equal(art("washington")["lamp-modern-left"], "../northamerica/lamp-left");
   assert.equal(art("washington")["lamp-post-top"], "lamp-globe-left");

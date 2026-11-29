@@ -17,7 +17,7 @@ test("Belgie: čáry GRB a PICC jako kandidáti obrub, vypínač ?hrany=0", asyn
     { attributes: { NATUR_DESC: "Passage piéton" }, geometry: { paths: [[[5.57, 50.642], [5.571, 50.642]]] } },
   ] });
   assert.equal(picc.length, 1, "jen okraje částí ulice, ne strouha ani přechod");
-  globalThis.PROFILY_BE = { hrany: "0" };
+  globalThis.PROFILY_BE = { edges: "0" };
   try { assert.deepEqual((await B.sources.lines("5.57,50.64,5.58,50.65")).edges, []); } finally { delete globalThis.PROFILY_BE; }
 });
 
@@ -75,16 +75,16 @@ test("Belgie a Lucembursko: značky, normy, zákon o stání", async () => {
   assert.equal(BE.signs.file({ k: "oneway" }, { dir: "backward" }), "C1");
   assert.equal(BE.signs.file({ k: "b20a", v: 30 }), "C43_30");
   assert.equal(BE.signs.file({ k: "b20a", v: 40 }), null);
-  assert.equal(BE.signs.file({ k: "ztp" }), null, "E9 s tabulkou ZTP není nakreslená");
+  assert.equal(BE.signs.file({ k: "disabled" }), null, "E9 s tabulkou ZTP není nakreslená");
   assert.equal(LU.signs.file({ k: "oneway" }, { dir: "forward" }), "E_13a");
   assert.equal(LU.signs.file({ k: "b20a", v: 30 }), null, "lucemburská 30 jako SVG chybí");
   assert.equal(LU.signs.label({ k: "c9a" }, true, "x"), "D,5b x");
-  assert.equal(BE.limits({ type: "chodnik" }, [], 0).min, 1.5);
-  assert.equal(LU.limits({ type: "chodnik" }, [], 0).zaklad, 2);
-  assert.equal(BE.limits({ type: "pruh" }, [{ type: "pruh" }], 0), null, "zdroj jen pro hlavní silnice Flander: bez varování");
-  assert.equal(BE.limits({ type: "cyklostezka" }).min, 1.3);
-  assert.equal(BE.limits({ type: "parkovani", orient: "podelne" }), null);
-  assert.equal(LU.limits({ type: "cyklostezka" }).min, 1.2);
+  assert.equal(BE.limits({ type: "sidewalk" }, [], 0).min, 1.5);
+  assert.equal(LU.limits({ type: "sidewalk" }, [], 0).zaklad, 2);
+  assert.equal(BE.limits({ type: "lane" }, [{ type: "lane" }], 0), null, "zdroj jen pro hlavní silnice Flander: bez varování");
+  assert.equal(BE.limits({ type: "cycle_track" }).min, 1.3);
+  assert.equal(BE.limits({ type: "parking", orient: "parallel" }), null);
+  assert.equal(LU.limits({ type: "cycle_track" }).min, 1.2);
   assert.equal(LU.parkGuess, true, "Bára 21. 11. 2026: bez obecné šířky se smí stát skoro všude");
   assert.equal(BE.lawNeed(true, 1, 2.5), 3);
 });

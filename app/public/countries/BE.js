@@ -12,17 +12,17 @@ import { belgiumDetails, belgiumLook } from "../house-looks.js";
 // the hostile review).
 function limitsBE(s) {
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 1.5, zaklad: 1.8, why: t("country.be.sidewalkClearWalkingWidth") };
-    case "stezka_sdilena":
+    case "shared_path":
       return { min: 2, zaklad: 2.5, why: t("country.be.sharedPathPedestriansCyclists") };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 1.3, zaklad: 2, why: t("country.be.oneWayCycleTrack") };
-    case "cyklopruh":
+    case "cycle_lane":
       return { min: 1.1, zaklad: 1.3, why: t("country.be.markedCycleLane1") };
-    case "ochranny_pruh":
+    case "advisory_cycle_lane":
       return { min: 0.7, zaklad: 1.7, why: t("country.be.advisoryCycleLaneFlanders") };
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 2.75, zaklad: 3.25, why: t("country.be.busLane325") };
     default:
       return null;
@@ -33,16 +33,16 @@ function limitsBE(s) {
 // domain). No plates drawn (a sign with one is left out); the disabled's E9 needs a plate (not drawn), a reserved
 // space has no sign of its own.
 const BE_FILE = { b1: "C3", b11: "C5_C7_C9", b8: "C11", b30: "C19", b28: "E3", b29: "E1", ip11a: "E9", ip14a: "F5", ip15a: "F9", ip20a: "F17",
-  zona30: "F4a", ip26a: "F12a", ip27a: "F103", c8a: "D07", c9a: "D10", c10a: "D09", c7a: "D11", cyklozona: "F111" };
+  zone30: "F4a", ip26a: "F12a", ip27a: "F103", c8a: "D07", c9a: "D10", c10a: "D09", c7a: "D11", cycle_zone: "F111" };
 const BE_CODE = { ...BE_FILE, b11: "C5 + C7 + C9", c8a: "D7", c10a: "D9", b20a: "C43", ip11a: "E9a" };
 const BE_SPEEDS = [30, 50, 70, 90, 100, 110, 120];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // F19 where the lane goes away (a one-way street), C1 where it comes towards the viewer (no entry); with cyclists in
   // contraflow C1 needs the plate M2 (not drawn: left out).
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? null : "C1") : "F19";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? null : "C1") : "F19";
   if (s.k === "b20a") return BE_SPEEDS.includes(s.v) ? `C43_${s.v}` : null;
-  if (s.plate && !["podelne", "kolme", "sikme"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled"].includes(s.plate)) return null;
   return BE_FILE[s.k] || null;
 }
 const signLabel = (x, own, label) => {

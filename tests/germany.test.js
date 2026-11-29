@@ -73,10 +73,10 @@ test("Německo: stání podle zákona nenechá dva pruhy po 1,55 m (obousměrka 
   try {
     for (const [w, parks] of [[5.1, 0], [7.1, 1], [9.1, 2]]) {
       const p = road(w), segs = p.segments.map((x) => `${x.type} ${x.width.toFixed(2)}`).join(", ");
-      assert.ok(p.segments.filter((x) => x.type === "pruh").every((x) => x.width >= 2.5 - 1e-6), `${w} m: ${segs}`);
-      assert.equal(p.segments.filter((x) => x.type === "parkovani" && x.source === "odhad").length, parks, `${w} m: ${segs}`);
+      assert.ok(p.segments.filter((x) => x.type === "lane").every((x) => x.width >= 2.5 - 1e-6), `${w} m: ${segs}`);
+      assert.equal(p.segments.filter((x) => x.type === "parking" && x.source === "estimate").length, parks, `${w} m: ${segs}`);
     }
-  } finally { C.setCity("praha"); }
+  } finally { C.setCity("prague"); }
 });
 
 test("Německo: paneláky jen v zemích bývalé NDR (countries/DE.js atPlace podle laender.json)", async () => {
@@ -100,11 +100,11 @@ test("stání zakreslené v OSM se do o něco užší odhadnuté vozovky vejde v
   };
   C.setCity("germany");
   try {
-    const p = road(true), park = p.segments.filter((x) => x.type === "parkovani");
+    const p = road(true), park = p.segments.filter((x) => x.type === "parking");
     assert.equal(park.length, 1, p.segments.map((x) => `${x.type} ${x.width.toFixed(2)}`).join(", "));
     assert.ok(Math.abs(park[0].width - 2) < 1e-6, "stání 2 m, ne zúžené");
-    assert.equal(road(false).segments.filter((x) => x.type === "parkovani").length, 0, "změřená vozovka: staré pravidlo");
-  } finally { C.setCity("praha"); }
+    assert.equal(road(false).segments.filter((x) => x.type === "parking").length, 0, "změřená vozovka: staré pravidlo");
+  } finally { C.setCity("prague"); }
 });
 
 test("koleje z OSM vedle tělesa z mapy města se posunou do něj (Neue Schönhauser Straße), jinde zůstanou", async () => {

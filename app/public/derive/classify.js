@@ -65,7 +65,7 @@ export function capParallelBay(runs, axisT) {
   const out = [];
   for (let i = 0; i < runs.length; i++) {
     const r = runs[i];
-    if (r.code !== OSM_PARKING || r.orient !== "podelne" || r.e - r.s <= PARALLEL_BAY_MAX + 0.3) { out.push(r); continue; }
+    if (r.code !== OSM_PARKING || r.orient !== "parallel" || r.e - r.s <= PARALLEL_BAY_MAX + 0.3) { out.push(r); continue; }
     const inner = axisT < r.s ? "s" : axisT > r.e ? "e" : null;
     if (!inner) { out.push(r); continue; }
     const cut = inner === "s" ? r.e - PARALLEL_BAY_MAX : r.s + PARALLEL_BAY_MAX;

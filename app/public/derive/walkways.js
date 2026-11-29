@@ -18,7 +18,7 @@ function bikeDir(t, d, dir) {
 // Without a way of its own, the street's sidewalk:<side>:bicycle tag tells.
 const SEG_MIN = 0.9; // m: the narrowest half of a segregated path told by its width tags
 export function sidewalkUse(r, cross, way, axisT, dir) {
-  const plain = [{ type: "chodnik", s: r.s, e: r.e, source: "dtm" }];
+  const plain = [{ type: "sidewalk", s: r.s, e: r.e, source: "dtm" }];
   const c = cross.find((x) => x.t > r.s && x.t < r.e && ["footway", "path", "cycleway", "pedestrian"].includes(x.way.tags?.highway));
   let t = c?.way.tags;
   if (!t) {
@@ -43,7 +43,7 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
     // The cycle half lies on the roadway side (the side nearer the street axis).
     const bikeLow = Math.abs(r.s - axisT) < Math.abs(r.e - axisT);
     const m = bikeLow ? r.s + bikeW : r.e - bikeW;
-    const halves = [{ type: "cyklostezka", source: "osm" }, { type: "chodnik", source: "osm" }];
+    const halves = [{ type: "cycle_track", source: "osm" }, { type: "sidewalk", source: "osm" }];
     if (!bikeLow) halves.reverse();
     return [{ ...halves[0], s: r.s, e: m }, { ...halves[1], s: m, e: r.e }];
   }
@@ -51,7 +51,7 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
   const shared = bikes === "designated" && (t.highway !== "cycleway" || t.foot === "designated" || t.segregated === "no");
   // Cyclists one way only (oneway:bicycle, else oneway): the part has that direction (the walkers keep both).
   const bd = shared && c ? bikeDir(t, c.d, dir) : null;
-  return [{ type: shared ? "stezka_sdilena" : "chodnik_kola", s: r.s, e: r.e, ...(bd && { dir: bd }), source: "dtm" }];
+  return [{ type: shared ? "shared_path" : "sidewalk_bikes", s: r.s, e: r.e, ...(bd && { dir: bd }), source: "dtm" }];
 }
 
 // A cycle track (MTVU 703) takes its direction from the OSM cycleway running in it: one-way
@@ -59,17 +59,17 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
 export function cycleTrack(r, cross, dir) {
   const c = cross.find((x) => x.t > r.s && x.t < r.e &&
     (x.way.tags?.highway === "cycleway" || x.way.tags?.bicycle === "designated"));
-  if (!c) return [{ type: "cyklostezka", s: r.s, e: r.e, source: "dtm" }];
+  if (!c) return [{ type: "cycle_track", s: r.s, e: r.e, source: "dtm" }];
   const t = c.way.tags;
   const bd = bikeDir(t, c.d, dir);
   if (bd) {
-    return [{ type: "cyklostezka", s: r.s, e: r.e, dir: bd, source: "dtm" }];
+    return [{ type: "cycle_track", s: r.s, e: r.e, dir: bd, source: "dtm" }];
   }
   // TP 179 kap. 4.9: a two-way cycle path is at least 2.5 m wide (one-way min. 2.0 m).
-  if (r.e - r.s < 2.5) return [{ type: "cyklostezka", s: r.s, e: r.e, source: "dtm" }];
+  if (r.e - r.s < 2.5) return [{ type: "cycle_track", s: r.s, e: r.e, source: "dtm" }];
   const m = (r.s + r.e) / 2;
   return [
-    { type: "cyklostezka", s: r.s, e: m, dir: country.leftHand ? "backward" : "forward", source: "dtm" },
-    { type: "cyklostezka", s: m, e: r.e, dir: country.leftHand ? "forward" : "backward", source: "dtm" },
+    { type: "cycle_track", s: r.s, e: m, dir: country.leftHand ? "backward" : "forward", source: "dtm" },
+    { type: "cycle_track", s: m, e: r.e, dir: country.leftHand ? "forward" : "backward", source: "dtm" },
   ];
 }

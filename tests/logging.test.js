@@ -19,17 +19,20 @@ function fakeDb() {
   };
 }
 const env = (db) => ({ DB: db, ALLOWED_ORIGINS: "https://barasoukup.github.io,http://localhost:5173", EXPORT_TOKEN: "t" });
-const post = (body, origin = "https://barasoukup.github.io") => new Request("https://w.example/log", { method: "POST", body: JSON.stringify(body), headers: { Origin: origin, "Content-Type": "text/plain" } });
+// Each event from an address of its own (the Worker lets 30 events in 10 s through from one).
+let sender = 0;
+const post = (body, origin = "https://barasoukup.github.io") => new Request("https://w.example/log", { method: "POST", body: JSON.stringify(body), headers: { Origin: origin, "Content-Type": "text/plain", "CF-Connecting-IP": `10.0.0.${++sender % 250}` } });
 
 test("záznam řezu: uloží se přesně, cizí původ a neznámý druh se odmítnou", async () => {
   const db = fakeDb();
   const cut = { kind: "rez", detail: "klik", city: "most", street: "tř. Budovatelů", highway: "secondary", wayId: 46195319, lat: 50.4998439, lon: 13.6384523, bearing: 25, reachLeft: 22, reachRight: 37.6, session: "s1" };
   assert.equal((await worker.fetch(post(cut), env(db))).status, 204);
-  assert.deepEqual(db.rows[0], ["rez", "klik", "most", "tř. Budovatelů", "secondary", 46195319, 50.4998439, 13.6384523, 25, 22, 37.6, "s1", null, null]);
+  // A page of before 29. 11. 2026 sends the Czech names (rez, klik): kept under the English ones.
+  assert.deepEqual(db.rows[0], ["cut", "click", "most", "tř. Budovatelů", "secondary", 46195319, 50.4998439, 13.6384523, 25, 22, 37.6, "s1", null, null]);
   assert.equal((await worker.fetch(post(cut, "https://evil.example"), env(db))).status, 403);
   assert.equal((await worker.fetch(post({ ...cut, kind: "x" }), env(db))).status, 400);
   // A click with no street (outside the data): only where, rounded, and why.
-  assert.equal((await worker.fetch(post({ kind: "bez_ulice", detail: "bez_dat", city: "cesko", lat: 48.21, lon: 16.37, session: "s1" }), env(db))).status, 204);
+  assert.equal((await worker.fetch(post({ kind: "no_street", detail: "no_data", city: "czechia", lat: 48.21, lon: 16.37, session: "s1" }), env(db))).status, 204);
   db.rows.pop();
   for (const body of [null, 123, []]) assert.equal((await worker.fetch(post(body), env(db))).status, 400);
   assert.equal(db.rows.length, 1);
@@ -38,25 +41,36 @@ test("záznam řezu: uloží se přesně, cizí původ a neznámý druh se odmí
 test("záznam úprav: dva krátké profily, jen u druhu upravy", async () => {
   const db = fakeDb();
   const { shortProfile } = await import("../app/public/log.js");
-  const pred = shortProfile({ edges: { left: "budova", right: "budova" }, segments: [{ type: "chodnik", width: 3, items: [{ kind: "lampa" }] }, { type: "pruh", width: 6.5, dir: "forward", signs: [{ k: "b20a", v: 30 }] }] });
-  assert.deepEqual(pred, { l: "budova", r: "budova", s: [{ t: "chodnik", w: 3 }, { t: "pruh", w: 6.5, d: "forward", z: ["b20a:30"] }] });
-  const po = { ...pred, s: [pred.s[0], { t: "cyklopruh", w: 1.5 }, { t: "pruh", w: 5 }] };
-  assert.equal((await worker.fetch(post({ kind: "upravy", detail: "navrh", profile: { pred, po } }), env(db))).status, 204);
-  assert.deepEqual(JSON.parse(db.rows[0][12]), { pred, po });
+  const pred = shortProfile({ edges: { left: "building", right: "building" }, segments: [{ type: "sidewalk", width: 3, items: [{ kind: "lamp" }] }, { type: "lane", width: 6.5, dir: "forward", signs: [{ k: "b20a", v: 30 }] }] });
+  assert.deepEqual(pred, { l: "building", r: "building", s: [{ t: "sidewalk", w: 3 }, { t: "lane", w: 6.5, d: "forward", z: ["b20a:30"] }] });
+  const po = { ...pred, s: [pred.s[0], { t: "cycle_lane", w: 1.5 }, { t: "lane", w: 5 }] };
+  assert.equal((await worker.fetch(post({ kind: "edits", detail: "proposal", profile: { pred, po } }), env(db))).status, 204);
+  // The fields of before (pred, po; Czech ids in the parts) are kept as the new ones.
+  assert.deepEqual(JSON.parse(db.rows[0][12]), { before: pred, after: po });
+  const old = { l: "budova", r: "volno", s: [{ t: "chodnik", w: 3 }, { t: "parkovani", w: 2, o: "kolme" }, { t: "pruh", w: 3, z: ["ip11a+podelne", "zona30"] }] };
+  await worker.fetch(post({ kind: "upravy", detail: "navrh", city: "praha", profile: { pred: old, po: old } }), env(db));
+  const now = { l: "building", r: "open", s: [{ t: "sidewalk", w: 3 }, { t: "parking", w: 2, o: "perpendicular" }, { t: "lane", w: 3, z: ["ip11a+parallel", "zone30"] }] };
+  assert.deepEqual(db.rows.at(-1).slice(0, 3), ["edits", "proposal", "prague"]);
+  assert.deepEqual(JSON.parse(db.rows.at(-1)[12]), { before: now, after: now });
+  db.rows.pop();
   await worker.fetch(post({ kind: "rez", profile: { pred, po } }), env(db));
   assert.equal(db.rows[1][12], null);
 });
 
 test("hlášení chyby: text a profil se uloží", async () => {
   const db = fakeDb();
-  const profile = { co: ["pruhy"], text: "vlevo chybí cyklopruh", vypocet: { l: "budova", r: "budova", s: [{ t: "pruh", w: 3.5 }] } };
-  assert.equal((await worker.fetch(post({ kind: "hlaseni", street: "Národní", profile }), env(db))).status, 204);
+  const profile = { topics: ["lanes"], text: "vlevo chybí cyklopruh", computed: { l: "building", r: "building", s: [{ t: "lane", w: 3.5 }] } };
+  assert.equal((await worker.fetch(post({ kind: "report", street: "Národní", profile }), env(db))).status, 204);
   assert.deepEqual(JSON.parse(db.rows[0][12]), profile);
   // The text is cut to 1 000 characters and the categories to ten, so the record is always whole JSON.
-  await worker.fetch(post({ kind: "hlaseni", profile: { ...profile, text: "x".repeat(5000), co: Array(50).fill("pruhy") } }), env(db));
+  await worker.fetch(post({ kind: "report", profile: { ...profile, text: "x".repeat(5000), topics: Array(50).fill("lanes") } }), env(db));
   const long = JSON.parse(db.rows[1][12]);
   assert.equal(long.text.length, 1000);
-  assert.equal(long.co.length, 10);
+  assert.equal(long.topics.length, 10);
+  // A report of before 29. 11. 2026: kind hlaseni, fields co, vypocet, opraveno, the topic in Czech.
+  await worker.fetch(post({ kind: "hlaseni", profile: { co: ["pruhy"], text: "x", vypocet: { l: "budova", r: "budova", s: [{ t: "pruh", w: 3.5 }] }, opraveno: true } }), env(db));
+  assert.equal(db.rows.at(-1)[0], "report");
+  assert.deepEqual(JSON.parse(db.rows.at(-1)[12]), { topics: ["lanes"], text: "x", computed: profile.computed, corrected: true });
 });
 
 test("export jen s tokenem", async () => {
@@ -75,7 +89,7 @@ test("bez LOG_URL stránka nic neposílá", async () => {
   const old = nav.sendBeacon;
   nav.sendBeacon = () => { sent++; return true; };
   const { log } = await import("../app/public/log.js");
-  log("rez", { city: "praha" });
+  log("rez", { city: "prague" });
   nav.sendBeacon = old;
   assert.equal(sent, 0);
 });

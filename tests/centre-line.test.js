@@ -52,7 +52,7 @@ function cutWith(img, tags, road = 11) {
   const g = [frame.toLonLat(0, -100), frame.toLonLat(0, 100)].map(([lon, lat]) => ({ lat, lon }));
   const way = { type: "way", id: 1, tags, geometry: g };
   const r = deriveOn({ polys, elements: [way], frame, way, lanesImage: img });
-  return r.segments.filter((s) => s.type === "parkovani").length;
+  return r.segments.filter((s) => s.type === "parking").length;
 }
 test("zákon o stání se středovou čárou: plná čára měří 3 m k čáře, žádná čára stání vylučuje, bez snímku platí OSM", () => {
   const was = { c: country.centreLine, p: country.parkOnRoadway, g: country.parkGuess, f: country.freeLane };

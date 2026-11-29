@@ -11,7 +11,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const [SAMPLE, IDS, DIR, SWITCHES = ""] = process.argv.slice(2);
 const ids = IDS.split(",").map(Number);
 const used = new Map();
-const { play } = await startPlayer({ data: DATA, search: `lang=cs&osm=balik${SWITCHES ? "&" + SWITCHES : ""}`, onServe: (e) => used.set(`${e.key}|${e.cut}|${e.sha}`, e), canvases: false });
+const { play } = await startPlayer({ data: DATA, search: `lang=cs&osm=pack${SWITCHES ? "&" + SWITCHES : ""}`, onServe: (e) => used.set(`${e.key}|${e.cut}|${e.sha}`, e), canvases: false });
 const points = JSON.parse(fs.readFileSync(path.join(HERE, `${SAMPLE}.json`), "utf8")).filter((p) => ids.includes(p.id));
 const expected = [];
 for (const p of points) expected.push({ point: { id: p.id, lat: p.lat, lon: p.lon, town: p.town }, name: p.rec || `${SAMPLE}:${p.id}`, out: await play(p, p.rec || `${SAMPLE}:${p.id}`) });

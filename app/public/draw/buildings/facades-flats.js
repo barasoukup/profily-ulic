@@ -118,7 +118,7 @@ export function drawPostwarFacade(hs) {
     box(d - 10, d + w + 10, z - 12, z - 5, "#b9b6ae"); // the sill
     if ((luck === 2 || luck === 9) && !lit) for (let i = 0; i < 5; i++) dot(d + 10 + (i * (w - 20)) / 4, z + 5, 8, i % 2 ? "#e2607a" : "#6fae4f");
   };
-  const win = WINDOWS.povalecny, wd = (126 + EDGE - 30 - win.w) / 2; // in the axis between the door and the back
+  const win = WINDOWS.postwar, wd = (126 + EDGE - 30 - win.w) / 2; // in the axis between the door and the back
   const wd2 = 2 * wd + win.w / 2 - 60; // the next window, on the pitch from the balcony door, across the cut
   for (const [i, d] of [wd, wd2].entries()) shuttered(d, plinth[0] + 0.3 * f.ground, win.w, win.h * f.storey, i);
   for (let k = 1; k < full; k++) {

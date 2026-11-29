@@ -14,7 +14,7 @@ const floorLabelAt = (x, side) => (side === "left" ? { x: x + 12, "text-anchor":
 
 export function drawEdge(svg, x, kind, side, surface, info, style) {
   const g = el("g", {}, svg);
-  if (kind === "budova" && cityArt()) {
+  if (kind === "building" && cityArt()) {
     let top = drawPrahaBuilding(g, x, side, surface, info, style);
     if (top < labelTop) {
       // Cut off above the view: a torn edge in the background colour says the building goes on.
@@ -31,11 +31,11 @@ export function drawEdge(svg, x, kind, side, surface, info, style) {
     const h = buildingHeight(info);
     if (lv || h) {
       const text = lv ? (lv.cornice && lv.roof ? tr("profile.nRoofFl", { n: lv.cornice, roof: lv.roof }) : tr("profile.nFl", { n: lv.n }))
-        : buildingStyle(info, style) === "hala" ? tr("profile.hall") : "";
+        : buildingStyle(info, style) === "hall" ? tr("profile.hall") : "";
       el("text", { ...floorLabelAt(x, side), y: top - 25, "font-size": 32, fill: "#4f4e49", class: "lbl-floor", "data-w": EDGE - 24, "data-free": 1 }, g).textContent =
         [text, h ? `${info.height ? "" : "≈ "}${fmt(h).replace(/[,.]00 /, " ")}` : ""].filter(Boolean).join(" · ");
     }
-  } else if (kind === "budova") {
+  } else if (kind === "building") {
     const h = buildingHeight(info);
     const lv = buildingLevels(info);
     const top = h ? surface - h * 100 : 120;
@@ -63,36 +63,36 @@ export function drawEdge(svg, x, kind, side, surface, info, style) {
       el("text", { ...floorLabelAt(x, side), y: top - 25, "font-size": 32, fill: "#4f4e49", class: "lbl-floor", "data-w": EDGE - 24, "data-free": 1 }, g).textContent =
         text + (h ? ` · ${info.height ? "" : "≈ "}${fmt(h).replace(/[,.]00 /, " ")}` : "");
     }
-  } else if (kind === "stavba") {
+  } else if (kind === "structure") {
     // Minor structure (garage, kiosk, wall): a low block.
     el("rect", { x, y: surface, width: EDGE, height: 60 + GROUND - surface, fill: "#e6e3da" }, g);
     const bx = side === "left" ? x + EDGE - 220 : x;
     el("rect", { x: bx, y: surface - 260, width: 220, height: 260, fill: "#cfc8ba", stroke: "#b9ad97", "stroke-width": 3 }, g);
-  } else if (kind === "zahrada") {
+  } else if (kind === "garden") {
     el("rect", { x, y: surface, width: EDGE, height: 60 + GROUND - surface, fill: "#a7c66b" }, g);
     const fx = side === "left" ? x + EDGE - 10 : x;
     el("rect", { x: fx, y: surface - 140, width: 10, height: 140, fill: "#6b6a65" }, g);
     for (let k = 0; k < 4; k++) el("rect", { x: side === "left" ? x + EDGE - 160 : x, y: surface - 140 + k * 40, width: 170, height: 6, fill: "#6b6a65" }, g);
     sprite(g, "bush", x + EDGE / 2, surface);
     sprite(g, "tree", side === "left" ? x + 120 : x + EDGE - 120, surface);
-  } else if (kind === "voda") {
+  } else if (kind === "water") {
     el("rect", { x, y: GROUND + 20, width: EDGE, height: 80, fill: "#7fa9cf" }, g);
-  } else if (kind === "plot") {
+  } else if (kind === "fence") {
     // Fence or wall: the ground behind it is outside the street.
     el("rect", { x, y: surface, width: EDGE, height: 60 + GROUND - surface, fill: "#e6e3da" }, g);
     const fx = side === "left" ? x + EDGE - 10 : x;
     el("rect", { x: fx, y: surface - 160, width: 10, height: 160, fill: "#6b6a65" }, g);
     for (let k = 0; k < 3; k++) el("rect", { x: side === "left" ? x + EDGE - 120 : x, y: surface - 150 + k * 50, width: 130, height: 6, fill: "#6b6a65" }, g);
-  } else if (kind === "parkoviste") {
+  } else if (kind === "car_park") {
     el("rect", { x, y: GROUND, width: EDGE, height: 60, fill: "#7b7b78" }, g);
     sprite(g, "car-sideways-left", x + EDGE / 2, GROUND);
-  } else if (kind === "zelen") {
+  } else if (kind === "green") {
     el("rect", { x, y: surface, width: EDGE, height: 60 + GROUND - surface, fill: "#8fbf55" }, g);
     sprite(g, "tree", x + EDGE / 2, surface);
   } else {
     el("rect", { x, y: surface, width: EDGE, height: 60 + GROUND - surface, fill: "#e6e3da" }, g);
   }
   el("text", { class: "lbl-t", "data-row": 1, "data-w": EDGE, x: x + EDGE / 2, y: GROUND + DROP + 215, "text-anchor": "middle", "font-size": 30, fill: "#6b6a65" },
-    g).textContent = { budova: tr("common.building"), stavba: tr("common.smallStructure"), voda: tr("profile.waterRiverPond"), zahrada: tr("profile.gardenMeadowOffStreet"), zelen: tr("profile.greeneryOffStreet"), parkoviste: tr("profile.carParkOffStreet"), plot: tr("profile.behindFenceOffStreet") }[kind] || "";
+    g).textContent = { building: tr("common.building"), structure: tr("common.smallStructure"), water: tr("profile.waterRiverPond"), garden: tr("profile.gardenMeadowOffStreet"), green: tr("profile.greeneryOffStreet"), car_park: tr("profile.carParkOffStreet"), fence: tr("profile.behindFenceOffStreet") }[kind] || "";
   return g;
 }

@@ -22,7 +22,7 @@ test("Kypr: jízda vlevo, značky a normy", async () => {
   assert.equal(f({ k: "oneway", dir: "forward" }), "oneway");
   assert.equal(f({ k: "oneway", dir: "backward" }), "noentry");
   assert.equal(f({ k: "oneway" }, { dir: "backward" }), "noentry", "směr podle pruhu");
-  assert.equal(f({ k: "zona30" }), null, "zónu 30 Kodex nemá");
+  assert.equal(f({ k: "zone30" }), null, "zónu 30 Kodex nemá");
   assert.equal(f({ k: "ip27a" }), null, "pěší zónu Kodex nemá (Bára 23. 11. 2026: nekreslit)");
   assert.equal(f({ k: "c10a", walk: "left" }), "c10a-walk-left", "chodci na své straně");
   // Each key on the sign the review checked against the Code (NORMS.md C2; signs-CY/README.md), not just some file.
@@ -38,17 +38,17 @@ test("Kypr: jízda vlevo, značky a normy", async () => {
   // The files under the Open Government Licence (their credit in the export) are those of signs-licence.json.
   const ogl = Object.entries(JSON.parse(fs.readFileSync(new URL("../evaluation/cyprus/signs-licence.json", import.meta.url), "utf8"))).filter(([, v]) => /OGL/.test(v.lic)).map(([k]) => k).sort();
   assert.deepEqual([...CY.signs.ogl].sort(), ogl);
-  assert.equal(CY.limits({ type: "parkovani", orient: "kolme" }), null, "rozměry stání nenalezeny");
+  assert.equal(CY.limits({ type: "parking", orient: "perpendicular" }), null, "rozměry stání nenalezeny");
   // The manual is a recommendation: the sidewalk only orange, by the street's class (review of 23. 11. 2026).
-  const walk = (roadClass) => { const x = CY.limits({ type: "chodnik" }, [{ type: "chodnik" }, { type: "pruh", roadClass }], 0); return [x.min, x.zaklad]; };
-  assert.deepEqual(walk("mk4"), [0, 2]);
-  assert.deepEqual(walk("mk2"), [0, 2.5], "sběrná (OSM primary, secondary)");
-  assert.equal(CY.limits({ type: "pruh", roadClass: "mk2" }, [], 0).zaklad, 3.5);
-  assert.equal(CY.limits({ type: "pruh", roadClass: "mk4" }, [], 0).zaklad, 3);
-  const lane = (dir) => { const segs = [{ type: "cyklopruh", dir }, { type: "pruh", dir: "forward" }]; return CY.limits(segs[0], segs, 0); };
+  const walk = (roadClass) => { const x = CY.limits({ type: "sidewalk" }, [{ type: "sidewalk" }, { type: "lane", roadClass }], 0); return [x.min, x.zaklad]; };
+  assert.deepEqual(walk("local4"), [0, 2]);
+  assert.deepEqual(walk("local2"), [0, 2.5], "sběrná (OSM primary, secondary)");
+  assert.equal(CY.limits({ type: "lane", roadClass: "local2" }, [], 0).zaklad, 3.5);
+  assert.equal(CY.limits({ type: "lane", roadClass: "local4" }, [], 0).zaklad, 3);
+  const lane = (dir) => { const segs = [{ type: "cycle_lane", dir }, { type: "lane", dir: "forward" }]; return CY.limits(segs[0], segs, 0); };
   assert.equal(lane("forward").min, 1.5);
   assert.equal(lane("backward").min, 2, "cyklopruh v protisměru 2 m");
-  assert.equal(CY.limits({ type: "cyklostezka", dir: "forward" }, [], 0).zaklad, 2);
-  assert.equal(CY.limits({ type: "cyklostezka" }, [], 0).zaklad, 3, "obousměrná");
+  assert.equal(CY.limits({ type: "cycle_track", dir: "forward" }, [], 0).zaklad, 2);
+  assert.equal(CY.limits({ type: "cycle_track" }, [], 0).zaklad, 3, "obousměrná");
 });
 

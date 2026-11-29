@@ -213,7 +213,7 @@ function addMapAreas(cx) {
 // ?off=mostvoda: as before.
 function addOsmGreens(cx) {
   const { frame, decks, tu, o, bboxOf, rect, polys } = cx;
-  const overGround = levelOf(o.own.tags) > 0 && o.own.tags.bridge && o.own.tags.bridge !== "no" && !P.off?.has("mostvoda");
+  const overGround = levelOf(o.own.tags) > 0 && o.own.tags.bridge && o.own.tags.bridge !== "no" && !P.off?.has("bridgewater");
   // With the bridge's deck mapped (deckSpans) only what lies under the deck goes: water or green beside it or between
   // two decks of one bridge (Vilnius, w-9 of evaluation/archive/bridge-water/blind) stays.
   for (const el of o.greens) {

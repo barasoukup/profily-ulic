@@ -15,11 +15,11 @@ const limits = (s, segs, i, street) => country.limits(s, segs, i, city, street);
 
 // Tram parts that make a belt of their own: the reserved tram lane and the separate tram bed (not the tram in a
 // lane with cars).
-const BELT = new Set(["tramvaj_pruh", "tramvaj"]);
+const BELT = new Set(["tram_lane", "tramway"]);
 // The parts of a one-way carriageway that cars and contraflow cyclists share, and the cycle lanes that give the
 // cyclists a lane of their own.
-const CONTRA_RUN = new Set(["pruh", "pruh_piktokoridor", "krajnice"]);
-const BIKE_LANE = new Set(["cyklopruh", "ochranny_pruh"]);
+const CONTRA_RUN = new Set(["lane", "sharrow_lane", "shoulder"]);
+const BIKE_LANE = new Set(["cycle_lane", "advisory_cycle_lane"]);
 
 // [{i, level, text}] for the parts of a profile that break the rules.
 export function checkRules(profile, street = null) {
@@ -44,11 +44,11 @@ export function checkRules(profile, street = null) {
     const run = segs.slice(i, j);
     const bikeLane = [segs[i - 1], segs[j]].some((x) => BIKE_LANE.has(x?.type));
     // null: the state has no rule for it (Germany): the lanes keep their own warnings.
-    if (!bikeLane && country.contraflow(false, run) && run.some((x) => x.signs?.some((g) => g.k === "oneway" && g.plate === "protismer"))) {
+    if (!bikeLane && country.contraflow(false, run) && run.some((x) => x.signs?.some((g) => g.k === "oneway" && g.plate === "contraflow"))) {
       for (let k = out.length - 1; k >= 0; k--) if (out[k].i >= i && out[k].i < j) out.splice(k, 1);
       // The basic width and the minimum by the state (countries/<ISO>.js contraflow), beside parking or not; the run itself
     // too, for a state whose rule holds only on some roads (Slovenia: tertiary and up, contraflowSI).
-      const parked = [segs[i - 1], segs[j], ...run].some((x) => x?.type === "parkovani");
+      const parked = [segs[i - 1], segs[j], ...run].some((x) => x?.type === "parking");
       const { lo, base, why } = country.contraflow(parked, run);
       const v = { label: t("rules.carriageway"), w: fmt(w), why };
       if (w < lo - 0.005) out.push({ i, level: "min", text: t("rules.carriagewayWBelowMinimum", v), short: t("rules.labelWBelowMinimum2", v), why });
@@ -141,8 +141,8 @@ const treesOf = (p) => {
   const out = [];
   let x = 0;
   p.segments.forEach((s, i) => {
-    if (s.type === "stromorad") out.push({ i, x: x + s.width / 2 });
-    for (const it of s.items || []) if (it.kind === "strom") out.push({ i, x: x + it.f * s.width });
+    if (s.type === "tree_row") out.push({ i, x: x + s.width / 2 });
+    for (const it of s.items || []) if (it.kind === "tree") out.push({ i, x: x + it.f * s.width });
     x += s.width;
   });
   return out;

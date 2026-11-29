@@ -24,7 +24,7 @@ test("pokrytí: coverage.json odpovídá modulům a je malý", async () => {
   assert.ok(text.length < 400_000, `${text.length} B`);
   const of = (id) => coverage.features.find((f) => f.properties.id === id)?.properties.c;
   // A few places by what the modules say.
-  assert.equal(of("cesko"), "surface");
+  assert.equal(of("czechia"), "surface");
   assert.equal(of("netherlands"), "surface");
   assert.equal(of("wien"), "surface");
   assert.equal(of("bratislava-pasport"), "surface");
@@ -64,7 +64,7 @@ test("pokrytí: každá třída má plochu, každý modul je zařazený, města 
   const ids = new Set(coverage.features.map((f) => f.properties.id));
   const stateIds = new Set(coverage.features.filter((f) => /^[a-z]+$/.test(f.properties.id)).map((f) => f.properties.id));
   for (const [id, m] of Object.entries(TOWNS)) {
-    const state = stateIds.has(id) ? id : cityById(id).like || "cesko";
+    const state = stateIds.has(id) ? id : cityById(id).like || "czechia";
     assert.ok(stateIds.has(state), `${id}: stát ${state} bez třídy`);
     const full = coverage.features.find((f) => f.properties.id === state)?.properties.c === "surface";
     for (const e of m.SURFACE_MAPS) if (!e.startsWith("-") && e !== "all" && !full) assert.ok(ids.has(e), `${id}: ${e} chybí v mapě`);
