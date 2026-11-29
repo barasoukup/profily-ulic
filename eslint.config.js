@@ -11,7 +11,9 @@ const rules = {
 };
 
 export default [
-  { ignores: ["app/public/leaflet/**", "app/public/fonts/**", "node_modules/**", "vendor/**", "data/**", "evaluation/**", "app/data/**", "app/cache/**"] },
+  { ignores: ["app/public/leaflet/**", "app/public/fonts/**", "node_modules/**", "vendor/**", "data/**", "evaluation/**", "app/data/**", "app/cache/**",
+    // the agents' working files in the app's folder, ignored by git too (review 29. 11. 2026: a collector lying there failed the lint)
+    "app/public/zz-*", "app/public/evaluation-*"] },
   // The app: ES modules in the browser, Leaflet as the global L.
   { files: ["app/public/**/*.js"], languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: { ...globals.browser, L: "readonly" } }, rules },
   // The local server, the build tools and the tests: Node.
