@@ -56,3 +56,4 @@ Seznam se **smí jen zkracovat**: když kód výjimku opraví, test řekne „st
 řádek se nepřidává; přidat ho smí jen Bára.
 
 - Měření a A/B na malých vzorcích: `docs/measuring.md` (oddíl Malé vzorky).
+- Úrovně ověření a komplexní ověření jednou na konci série: `docs/measuring.md` (oddíl Úrovně ověření).

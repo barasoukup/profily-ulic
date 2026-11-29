@@ -41,6 +41,19 @@ Univerzální měření přesnosti, A/B test zdroje a výsledky po státech.
   posouvají jen kliknutí. Odkaz nese i cestu OSM (`#rez=lat,lon,azimut,vlevo,vpravo,way`, azimut na 0,1° od 25. 11. 2026; `share.js`, `derive.js savedStreet`);
   starý odkaz nebo zaniklá cesta: nejbližší ulice jako dřív.
 
+## Úrovně ověření (Bára 29. 11. 2026)
+Ověření podle velikosti změny; víc ne, než změna potřebuje.
+1. **Drobnost** (text, překlad, kredit, jedna malá oprava): `node --test tests/*.test.js` a `node evaluation/lib/control.mjs`
+   (asi 10 s). Bez agenta, dělá hlavní relace.
+2. **Oprava odhadu nebo dat:** k tomu cíle offline, přehrávka v Node (`evaluation/replay/node.mjs --jobs=8`) a malé A/B
+   na cílech (20–30). A/B jen tam, kde se mění výsledek odhadu, ne u přesunů a textů.
+3. **Nová funkce nebo kresba:** k tomu přehrávka v prohlížeči a slepé A/B s fotkami z ulice.
+
+**Komplexní ověření jednou na konci série** (Bára 29. 11. 2026): když je v plánu víc změn za sebou, každá dostane jen svou
+rychlou kontrolu (úroveň 1, u odhadu cíle v Node); přehrávka v prohlížeči, regrese Prahy a Brna, plné vzorky a měření
+přesnosti až jednou po poslední změně série, před nasazením. Horší výsledek se pak hledá vypínači (`flags.js`) po jednom.
+Drobnosti se sbírají do jedné dávky.
+
 ## Malé vzorky (Bára 27. 11. 2026, krok 18 plánu úklidu)
 Nikdy neměřit celý vzorek v prohlížeči jen proto, aby se našlo, co se změnilo. **Od 28. 11. 2026 (krok 13b) se A/B
 a kontroly dělají v Node**: `node evaluation/replay/node.mjs <vzorek> <běh> [--switches='off=mapfill']` přehraje řezy
