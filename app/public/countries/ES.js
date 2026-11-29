@@ -54,10 +54,12 @@ const num = (v) => { const m = /^(\d+)/.exec(String(v ?? "")); return m ? Number
 // A living street (OSM living_street) is S-47 Zona de coexistencia (20 km/h) unless OSM says 10 km/h: then S-28 Zona de
 // estancia y juego, which stands with R-301 10 (NORMS.md B4); with another speed no zone sign, only the speed (the
 // review of 23. 11. 2026: S-28 is no longer the residential street of 20 km/h).
+// The zone a living street is (zones.js): a shared one, a home zone (estancia y juego) only at 10 km/h (Bára 29. 11. 2026).
+const esLivingStreet = (tags) => (num(tags.maxspeed) === 10 ? "home" : "shared");
 const esZones = (z, tags) => z.flatMap((x) => {
-  if (x.k !== "ip26a") return [x];
+  if (tags.highway !== "living_street" || (x.k !== "ip26a" && x.k !== "sdilena")) return [x];
   const v = num(tags.maxspeed);
-  return v === 10 ? [x] : !v || v === 20 ? [{ k: "sdilena" }] : [];
+  return v === 10 ? [{ k: "ip26a" }] : !v || v === 20 ? [{ k: "sdilena" }] : [];
 });
 // RGC art. 50.1 (NORMS.md B4): in a town 20 km/h on a single platform, 30 with one lane a direction, 50 with two or more
 // (lanes reserved for buses not counted). The town's speed is drawn only where it differs from these. OSM does not tell
@@ -97,6 +99,7 @@ export default {
   // direction (evaluation/spain/NORMS.md B1; the literal reading, for Bára). Parking is estimated as in Luxembourg: the
   // lanes OSM counts keep MIN_LANE each beside it (the review of 23. 11. 2026: 3 m alone left two lanes of 1.5 m).
   freeLane: 3,
+  livingStreet: esLivingStreet,
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
   halfKerbNote: (free, need) => t("country.es.parkingHalfSidewalkOsm", { free, need }),
   parkGuess: true,

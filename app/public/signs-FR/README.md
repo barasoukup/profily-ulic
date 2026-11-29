@@ -17,7 +17,7 @@ B1.svg a C107.svg dostaly `viewBox`.
 | ip11a | C1a parkoviště | C1a.svg |
 | ip14a, ip15a | C207 dálnice, C107 silnice s omezeným přístupem | C207.svg, C107.svg |
 | ip20a | B27a vyhrazený pruh pro autobusy | B27a.svg |
-| ip26a, ip27a | B52 setkávací zóna (zone de rencontre), B54 pěší zóna (aire piétonne) | B52.svg, B54.svg |
+| sdilena, ip27a | B52 setkávací zóna (zone de rencontre; `living_street` je ve Francii sdílená zóna, Bára 29. 11. 2026), B54 pěší zóna (aire piétonne) | B52.svg, B54.svg |
 | c8a, c9a, c7a | B22a povinná stezka nebo pruh pro cyklisty, C115 zelená cesta (voie verte), B22b povinná cesta pro chodce | B22a.svg, C115.svg, B22b.svg |
 
 Bez kresby: rychlosti 40 a 60; vyhrazené stání pro ZTP (M6h na Commons jen se „SAUF“); placená zóna, cyklistická ulice

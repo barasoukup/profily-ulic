@@ -56,6 +56,8 @@ function segment(s, i, segs, total) {
       if (s.turn && TURN[s.turn]) return ["turn-lane", `${dir}|${TURN[s.turn]}`];
       return ["drive-lane", s.bikeDir ? `${dir}|car-with-bike` : `${dir}|car`];
     case "pruh_piktokoridor": return ["drive-lane", `${dir}|sharrow`];
+    // Streetmix has no shared space: a lane (Bára 29. 11. 2026), at the roadway's level.
+    case "shared_space": return ["drive-lane", `${dir}|car`];
     case "obsluzna": return ["drive-lane", "inbound|car"];
     case "krajnice": return ["divider", "striped-buffer"];
     case "bus": return ["bus-lane", `${dir}|regular|typical`];
@@ -102,7 +104,7 @@ export function toStreetmix(profile, name, src = {}) {
       variantString: m[1],
       width: +s.width.toFixed(2),
       // Streetmix has no parking on the sidewalk: a parking lane, raised when the cars stand fully on it.
-      elevation: TYPES[s.type]?.raised || (s.type === "parkovani" && s.position === "on_kerb") ? CURB : 0,
+      elevation: (TYPES[s.type]?.raised && s.type !== "shared_space") || (s.type === "parkovani" && s.position === "on_kerb") ? CURB : 0,
       slope: { on: false, values: [] },
     });
   });

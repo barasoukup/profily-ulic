@@ -21,4 +21,6 @@ export default {
   // The buildings of the estimate from the orthophoto and OSM where no surface map covers the cut: RÚIAN's first
   // (gis.js ruianOutlines, app.js).
   estimateBuildings: "ruian",
+  // A shared zone only by its sign IZ 10a in traffic_sign (Bára 29. 11. 2026: OSM has no other tag for it here).
+  sharedZone: (tags) => /\bIZ ?10a\b/i.test(String(tags.traffic_sign || "")),
 };

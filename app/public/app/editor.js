@@ -5,6 +5,7 @@ import { SIGNS, SIGN_CHOICES, signLabel, signFits, drawable, MAX_PER_PART } from
 import { isHole, buildingStyle, edgeInfo, ROADWAY, nearestRoadway, BUILDING_STYLES, GABLE_LOOKS, turnLabel } from "../profile.js";
 import { retype } from "../validate.js";
 import { country } from "../city.js";
+import { ZONES, ZONE_LANES } from "../zones.js";
 import { t as tr, numField, readNum } from "../i18n.js";
 import { edited } from "./history.js";
 import { HOLE, keepsPlace, mergeHoles, setWidth } from "./holes.js";
@@ -208,15 +209,13 @@ export function renderEditor(p) {
     r2.append(lab(tr("app.cyclistsLane"), bike));
     if (s.bikeDir) set.push(tr("app.cyclistsDir", { dir: opt(bike) }));
   }
+  if (ZONE_LANES.has(s.type)) {
+    const zone = zoneSelect(s, done);
+    (s.type === "shared_space" ? r1 : r2).append(lab(tr("app.zone"), zone));
+    if (s.zone && s.type !== "shared_space") set.push(opt(zone));
+  }
   if (["pruh", "pruh_piktokoridor", "bus", "bus_cyklo"].includes(s.type)) {
-    // Trolley wires over the lane (OSM trolley_wire): drawn above it; a bus lane under them carries the trolleybus.
-    const wires = Object.assign(document.createElement("input"), { type: "checkbox", checked: !!s.wires });
-    wires.onchange = () => {
-      if (wires.checked) { s.wires = true; if (s.type.startsWith("bus")) s.trolley = true; } else { delete s.wires; delete s.trolley; }
-      s.source = "user";
-      done();
-    };
-    r2.append(lab(tr("app.trolleyWires") + " ", wires));
+    r2.append(lab(tr("app.trolleyWires") + " ", wiresBox(s, done)));
     if (s.wires) set.push(tr("app.trolleyWires2"));
   }
   if (s.type === "parkovani") {
@@ -360,6 +359,25 @@ const codeLast = (label) => label.replace(/^((?:[A-Z]{1,2} \d+[a-z]?)(?: [/+] (?
 // not fit, closer together.
 const KERB_SET = 0.6, ITEM_W = { stojan_kola: 1.9, lavicka: 2.2, kvetinac: 1.2, sloupek: 1.0 };
 const itemWidth = (it) => (it.kind === "stojan_kola" && it.along ? 0.8 : ITEM_W[it.kind]);
+// The zone of a lane or a shared space (zones.js): who is drawn in it (Bára 29. 11. 2026).
+function zoneSelect(s, done) {
+  const zone = document.createElement("select");
+  const names = { home: tr("app.zoneHome"), shared: tr("app.zoneShared"), cycle: tr("app.zoneCycle"), cycleCars: tr("app.zoneCycleCars") };
+  for (const [v, label] of [["", tr("app.zoneNone")], ...ZONES.map((k) => [k, names[k]])]) zone.add(new Option(label, v, false, (s.zone || "") === v));
+  zone.onchange = () => { if (zone.value) s.zone = zone.value; else delete s.zone; s.source = "user"; done(); };
+  return zone;
+}
+// Trolley wires over the lane (OSM trolley_wire): drawn above it; a bus lane under them carries the trolleybus.
+function wiresBox(s, done) {
+  const wires = Object.assign(document.createElement("input"), { type: "checkbox", checked: !!s.wires });
+  wires.onchange = () => {
+    if (wires.checked) { s.wires = true; if (s.type.startsWith("bus")) s.trolley = true; } else { delete s.wires; delete s.trolley; }
+    s.source = "user";
+    done();
+  };
+  return wires;
+}
+
 function spreadItems(s, kind) {
   const row = (s.items || []).filter((it) => it.kind === kind).sort((a, b) => a.f - b.f);
   if (row.length < 2 || !ITEM_W[kind]) return;

@@ -7,6 +7,7 @@ import { knownSources } from "./credits.js";
 import { COUNTRIES } from "./countries/index.js";
 import { LATE_BOUNDS } from "./late.js";
 import { t } from "./i18n.js";
+import { ZONES, ZONE_LANES } from "./zones.js";
 
 const EDGE_KINDS = new Set(["budova", "stavba", "zahrada", "zelen", "voda", "parkoviste", "plot", "volno"]);
 // The looks of profile.js BUILDING_STYLES (tests/buildings.test.js checks they match) and the old names of saved files.
@@ -36,6 +37,7 @@ export function cleanProfile(p, what = "profil") {
     // The surface colour of a cycle lane (OSM, derive.js COLOURS) goes into the SVG as it is: a hex colour only.
     if ("color" in s && !/^#[0-9a-f]{6}$/i.test(String(s.color))) delete s.color;
     for (const k of ["trolley", "wires"]) if (k in s && s[k] !== true) delete s[k];
+    if ("zone" in s && !ZONES.includes(s.zone)) delete s.zone;
     // A profile saved before the three kinds of tram (11/2026) has no bed on its tram belt: panels.
     if ("bed" in s && !(s.bed in TRAM_BEDS)) delete s.bed;
     if ("narrow" in s && !(s.narrow === true && s.type === "railway")) delete s.narrow;
@@ -90,6 +92,7 @@ const FIELD_TYPES = {
   orient: ["parkovani"], use: ["parkovani"], position: ["parkovani"], color: ["cyklopruh", "ochranny_pruh"],
   bed: Object.keys(TYPES).filter((k) => TYPES[k].bed), bedGuess: Object.keys(TYPES).filter((k) => TYPES[k].bed),
   narrow: ["railway"],
+  zone: [...ZONE_LANES],
   withBus: Object.keys(TYPES).filter((k) => TYPES[k].tracks), trolley: LANES, wires: LANES, roadClass: LANES,
   under: UNDER_TYPES, underSize: UNDER_TYPES, permeable: PERMEABLE_TYPES,
 };

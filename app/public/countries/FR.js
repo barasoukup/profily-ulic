@@ -50,7 +50,7 @@ function limitsFR(s, segs) {
 // CC BY-SA of a redrawing on Commons is not credited. France has no sign of a cycle street, a paid zone or a path
 // split between walkers and cyclists; no plate for the disabled's parking without "SAUF" (left out).
 const FR_FILE = { b1: "B0", b11: "B7b", b8: "B9b", b30: "B9a", b28: "B6d", b29: "B6a1", ip11a: "C1a", ip14a: "C207", ip15a: "C107", ip20a: "B27a",
-  zona30: "B30-30", ip26a: "B52", ip27a: "B54", c8a: "B22a", c9a: "C115", c7a: "B22b" };
+  zona30: "B30-30", sdilena: "B52", ip27a: "B54", c8a: "B22a", c9a: "C115", c7a: "B22b" };
 const FR_CODE = { ...FR_FILE, zona30: "B30" };
 const FR_SPEEDS = [20, 30, 50, 70, 80, 90, 110, 130];
 function signFile(s, seg) {
@@ -80,6 +80,8 @@ export default {
   // gênant" (R417-11 I 8°). As Luxembourg and Poland (Bára 21. 11. 2026: with no general free width parking is
   // allowed almost everywhere): the lanes beside the cars stay drivable, 3 m at least.
   freeLane: 3,
+  // A living street is a zone de rencontre (R110-2 of the Code de la route, sign B52): a shared zone (Bára 29. 11. 2026).
+  livingStreet: "shared",
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
   halfKerbNote: (free, need) => t("country.fr.parkingHalfSidewalkOsm", { free, need }),
   parkGuess: true,

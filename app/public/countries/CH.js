@@ -49,9 +49,9 @@ function limitsCH(s, segs, i) {
 // a symbol inside 4.17, not a number of their own.
 const CH_CODE = { b1: "2.01", b11: "2.14", b8: "2.05", b30: "2.15", b20a: "2.30", b28: "2.49", b29: "2.50", oneway: "4.08",
   c8a: "2.60", c9a: "2.63.1", c10a: "2.63", c7a: "2.61", ip11a: "4.17", ztp: "4.17 + 5.34.4", ip14a: "4.01", ip15a: "4.03",
-  ip20a: "2.64", zona30: "2.59.1", ip26a: "2.59.5", ip27a: "2.59.3" };
+  ip20a: "2.64", zona30: "2.59.1", sdilena: "2.59.5", ip27a: "2.59.3" };
 const CH_FILE = { b1: "2.01", b11: "2.14", b8: "2.05", b30: "2.15", b28: "2.49", b29: "2.50", c8a: "2.60", c9a: "2.63.1", c10a: "2.63",
-  c7a: "2.61", ip11a: "4.17", ztp: "4.17", ip14a: "4.01", ip15a: "4.03", ip20a: "2.64", zona30: "2.59.1", ip26a: "2.59.5", ip27a: "2.59.3" };
+  c7a: "2.61", ip11a: "4.17", ztp: "4.17", ip14a: "4.01", ip15a: "4.03", ip20a: "2.64", zona30: "2.59.1", sdilena: "2.59.5", ip27a: "2.59.3" };
 const CH_SPEEDS = [20, 30, 40, 50, 60, 70, 80, 100, 120];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
@@ -82,6 +82,9 @@ export default {
   // Arbeitshilfe Parkierung 2026; Kanton Luzern, Richtlinie 653.115) take 3 m to pass on a minor road and 6 m on a main
   // one (a vehicle up to 2.6 m wide). As in Germany the lanes the profile keeps beside the cars stay drivable.
   freeLane: 3,
+  // A living street is a Begegnungszone (SSV 2.59.5, VRV Art. 22b; the Wohnstrasse was replaced by it in 2002): a shared
+  // zone, its sign 2.59.5 (Bára 29. 11. 2026).
+  livingStreet: "shared",
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
   // VRV Art. 19 Abs. 2: no parking on a cycle lane nor on the roadway beside it.
   parkByCycleLane: false,

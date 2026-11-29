@@ -13,7 +13,8 @@ import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
 import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
 import { aiCut, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, onAiProgress } from "../ai-kerbs.js";
-import { deriveSigns, keepDrawable } from "../signs.js";
+import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
+import { markZones } from "../zones.js";
 import * as sources from "../sources.js";
 import { ruianBuilding, ruianOutlines, withBuildings } from "../gis.js";
 import { city, country, setCity, cityAt, closedAt, countryOfCity } from "../city.js";
@@ -388,6 +389,8 @@ function signsOf(cx) {
   // as any item); ?off=zabradli: none.
   bridgeWalks(result, near.way);
   bridgeRailings(result, near.way, cx.decks, cx.lastEnds);
+  // The zone of the street's lanes and the shared space where the data have one surface (zones.js; Bára 29. 11. 2026).
+  markZones(result, signTags, { code: country.code, tagsOf: roadTagsOf(result, signTags), measured: !cx.orthoOsm && !result.estimate });
   deriveSigns(result, signTags, { inZps: cx.inZps, alongWay, country: country.code });
   keepDrawable(result, country.code);
   Object.assign(cx, { atSigns, signTags });

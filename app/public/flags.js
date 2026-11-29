@@ -57,6 +57,7 @@ export const FLAGS = [
   fix("ulickysve", "Ústí uliček podle obrysů ploch uliček podél ulice (ALLEY_REACH, ALLEY_MOUTH).", "2026-11-25"),
   fix("vsedomy", "Vzhled domu čte všechny budovy OSM, i bez podlaží a výšky.", "2026-11-25", "evaluation/archive/all-buildings/REPORT.md"),
   fix("zabradli", "Zábradlí mostu na okraji ulice na mostě.", "2026-11-27", "evaluation/archive/bridge-water/edge/REPORT.md"),
+  fix("zones", "Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru.", "2026-11-29", "evaluation/zones/REPORT.md"),
   // fixes with a switch of their own
   fix("ai", "Obruby vozovky odhadu čte natrénovaný model (ai-kerbs.js).", "2026-11-19", null, "?ai=0"),
   fix("aiplochy", "Model rozhoduje i chodník, zeleň a ostatní mezi obrubou a domem.", "2026-11-19", "evaluation/holdout", "?aiplochy=0"),

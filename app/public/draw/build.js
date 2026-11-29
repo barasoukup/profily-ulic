@@ -10,6 +10,7 @@ import { drawNetworks, NET_TOP, undergroundDrop } from "./networks.js";
 import { drawPermeable, drawRailway, drawTramBed, SOIL_PARTS, TOPSOIL } from "./ground.js";
 import { drawSigns, layoutSigns, signsShown } from "./signs.js";
 import { drawUnder, drawWaterPart, underDepth } from "./water.js";
+import { drawZone } from "./zones.js";
 import { edgeHeight, facades } from "./buildings/form.js";
 import { edgeInfo } from "./buildings/info.js";
 import { spanPlan, spanWire, tramSprite, WIRE_H, wiredLanes } from "./overhead.js";
@@ -267,6 +268,8 @@ function drawSegmentSprites(hs) {
   const { cx, forward, g, half, i, kerbLeft, s, segs, t, top, total, w, x } = hs;
   // Trees between the stalls (a tree item of a parking part, Bára): the tree stands behind the car, along the street.
   if (s.type === "parkovani") for (const it of s.items || []) if (it.kind === "strom") sprite(g, "tree", x + it.f * w, GROUND);
+  // A lane of a zone and a shared space: the zone's people and vehicles (draw/zones.js).
+  if (drawZone(g, segs, i, { x, w, top, forward })) return;
   if (t.sprite === "people" && t.withBike && w >= 140) {
     // Shared with cyclists: a walker and a cyclist side by side (only the cyclist when narrow).
     const bike = forward ? "biker-01-outbound" : "biker-01-inbound";
