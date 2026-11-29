@@ -118,7 +118,7 @@ Jazyk, město, odkud číst OSM, sítě pod zemí a srovnávací přepínače.
 
 | Vypínač | Výchozí | Co dělá | Od | Měření nebo zpráva |
 |---|---|---|---|---|
-| `?aimodel=<soubor>` | `street` | Jiný soubor modelu obrub v ai/ (srovnání menšího modelu na týchž řezech). | 2026-11-19 | – |
+| `?aimodel=<soubor>` | `street` | Jiný soubor modelu obrub v ai/ (srovnání menšího modelu na týchž řezech); ?aimodel=street-hatch: parkovací větev přeučená se šrafami a zastávkami jako vlastními třídami (Bára 29. 11. 2026, čeká na rozhodnutí). | 2026-11-19 | `evaluation/orthophoto/REPORT.md` |
 | `?lang=<jazyk>` | `podle prohlížeče` | Jazyk rozhraní (cs, sk, en, de a další); zapamatuje se a z adresy zmizí. | 2026-11-12 | – |
 | `?mapa=0` | `zapnuto` | Odhad z ortofota a OSM i tam, kde odpovídá technická mapa (porovnání obou). | 2026-11-18 | – |
 | `?mesto=<id>` | `podle místa řezu` | Stará adresa města (/brno/ …) otevře mapu nad ním. | 2026-11-10 | – |
