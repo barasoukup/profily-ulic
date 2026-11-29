@@ -4,7 +4,9 @@
 // the cut records in evaluation/<city>/data/ab-city-*), nothing from live services.
 //   node evaluation/orthophoto/hatch-labels/make.mjs select     → data/selection.json (the cuts to label)
 //   node evaluation/orthophoto/hatch-labels/make.mjs images     → data/img/<id>.png, data/index.json
-//   node evaluation/orthophoto/hatch-labels/make.mjs masks      → data/mask/<id>.png, data/overlay/<id>.jpg, data/review.json
+//   node evaluation/orthophoto/hatch-labels/make.mjs masks      → data/mask/<id>.png, data/overlay/<id>.jpg, data/labelled.json
+//   node evaluation/orthophoto/hatch-labels/make.mjs review     → review.html (20 for Bára's check)
+//   SITE=http://localhost:5173/ node …/make.mjs patches        → data/patches/ (the model's format, OSM from the app's tiles)
 // The label image: the street runs top to bottom (±15 m along), across it left (A) to right (B), 20 px = 1 m, a white
 // tick every metre at the top and the bottom (a long one every 5 m) and on the left (along). Labels (LABELLING.md here)
 // are rectangles in its pixels; masks are drawn in the same frame, so the training can warp them like the photo.
@@ -132,9 +134,10 @@ async function images() {
   console.log(index.length, "images in", path.join(OUT, "img"));
 }
 
-// Mask values: 0 nothing, 1 parking (the strip cars park in, with its cars), 2 hatching, 3 a parked car (inside parking);
-// 255 where the photo is missing (black). Overlays for the review: parking blue, hatching yellow, cars red outline.
-const CLASS = { stalls: 1, hatch: 2, cars: 3 };
+// Mask values: 0 nothing, 1 parking (the strip cars park in, with its cars), 2 hatching, 3 a parked car (inside parking),
+// 4 a bus stop's zigzag (V 12c; Bára 29. 11. 2026: a stop, not the usual hatching; nobody parks there either);
+// 255 where the photo is missing (black). Overlays for the review: parking blue, hatching yellow, stops magenta, cars red outline.
+const CLASS = { stalls: 1, hatch: 2, stops: 4, cars: 3 };
 async function readLabels() {
   const dir = path.join(HERE, "data", "labels"), all = {};
   for (const f of (await fs.readdir(dir)).filter((x) => x.endsWith(".json"))) Object.assign(all, JSON.parse(await fs.readFile(path.join(dir, f), "utf8")));
@@ -143,7 +146,7 @@ async function readLabels() {
 
 function drawMask(lab, W, H, photo) {
   const mask = new Uint8Array(W * H);
-  for (const kind of ["stalls", "hatch", "cars"]) for (const [a, b, c, d] of lab[kind] || []) {
+  for (const kind of ["stalls", "hatch", "stops", "cars"]) for (const [a, b, c, d] of lab[kind] || []) {
     const xs = Math.max(0, Math.round(Math.min(a, b))), xe = Math.min(W, Math.round(Math.max(a, b))), ys = Math.max(0, Math.round(Math.min(c, d))), ye = Math.min(H, Math.round(Math.max(c, d)));
     for (let y = ys; y < ye; y++) for (let x = xs; x < xe; x++) mask[y * W + x] = CLASS[kind];
   }
@@ -152,7 +155,7 @@ function drawMask(lab, W, H, photo) {
 }
 
 function overlay(photo, mask, W, H) {
-  const out = new Uint8Array(photo), COL = { 1: [60, 120, 255], 2: [255, 230, 0], 3: [255, 40, 40] };
+  const out = new Uint8Array(photo), COL = { 1: [60, 120, 255], 2: [255, 230, 0], 3: [255, 40, 40], 4: [230, 40, 230] };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, v = mask[i], c = COL[v];
     if (!c) continue;
@@ -176,7 +179,7 @@ async function masks() {
     await fs.writeFile(path.join(OUT, "mask", `${x.id}.png`), encodePng(gray, x.width, x.height));
     await fs.writeFile(tmp, encodePng(overlay(photo, mask, x.width, x.height), x.width, x.height));
     await promisify(execFile)("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "70", tmp, "--out", path.join(OUT, "overlay", `${x.id}.jpg`)]);
-    done.push({ ...x, quality: lab.quality, note: lab.note, counts: { hatch: (lab.hatch || []).length, stalls: (lab.stalls || []).length, cars: (lab.cars || []).length } });
+    done.push({ ...x, quality: lab.quality, note: lab.note, counts: { hatch: (lab.hatch || []).length, stalls: (lab.stalls || []).length, cars: (lab.cars || []).length, stops: (lab.stops || []).length } });
   }
   await fs.rm(tmp, { force: true });
   await fs.writeFile(path.join(OUT, "labelled.json"), JSON.stringify(done, null, 1));
@@ -197,9 +200,69 @@ async function review() {
   console.log(rows.length, "cuts on review.html");
 }
 
+// The labelled crops in the model's own format (evaluation/ai-segmentation: a north-up square at 20 cm, jpg + json + OSM
+// hints), for training its parking branch: data/patches/<id>.jpg, .json, .osm.json and .mask.png (the mask of masks()
+// warped onto the square; 255 outside the labelled frame). PX 256 = 51.2 m: the cached photos are no wider.
+const PPX = 256, PRES = 0.2;
+const CITY_OF = { praha: "praha", brno: "brno", plzen: "plzen" };
+async function patches() {
+  globalThis.location ??= new URL(`${process.env.SITE || "http://localhost:5173/"}?osm=balik`); // the local server's packs (app/data/osm-pack)
+  const { setCity, sources } = await import("../../ai-segmentation/labels-lib.mjs");
+  const { hintsOf } = await import("../../ai-segmentation/osm.mjs");
+  const index = JSON.parse(await fs.readFile(path.join(OUT, "labelled.json"), "utf8")), dir = path.join(OUT, "patches");
+  await fs.mkdir(dir, { recursive: true });
+  for (const x of index) {
+    const set = SETS.find((s) => s[0] === x.set), c = await readCut(set, x.n);
+    const mask = await decodePng(await fs.readFile(path.join(OUT, "mask", `${x.id}.png`)));
+    const p = squareOf(x, c, mask);
+    await fs.writeFile(path.join(dir, `${x.id}.mask.png`), encodePng(p.mask, PPX, PPX));
+    await fs.writeFile(path.join(OUT, "tmp.png"), encodePng(p.rgb, PPX, PPX));
+    await promisify(execFile)("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "92", path.join(OUT, "tmp.png"), "--out", path.join(dir, `${x.id}.jpg`)]);
+    const meta = { id: x.set, n: x.id, lat: p.lat, lon: p.lon, box: p.box, half: (PPX * PRES) / 2, px: PPX, source: c.key };
+    await fs.writeFile(path.join(dir, `${x.id}.json`), JSON.stringify(meta));
+    setCity(CITY_OF[x.set] || "cesko");
+    const j = await sources.osm(p.lat, p.lon, 60);
+    await fs.writeFile(path.join(dir, `${x.id}.osm.json`), JSON.stringify(hintsOf(j.elements, p.box)));
+  }
+  await fs.rm(path.join(OUT, "tmp.png"), { force: true });
+  console.log(index.length, "patches in", dir);
+}
+
+// The square around the middle of the labelled frame: each pixel's ground point → the photo (2 × 2 samples, as the
+// browser's resampled WMS) and → the label frame (the mask, nearest).
+function squareOf(x, c, labelMask) {
+  const cut = c.r.cut, b = (cut.bearing * Math.PI) / 180, dir = [Math.sin(b), Math.cos(b)], normal = [-dir[1], dir[0]], R = 6378137;
+  const kx = (R * Math.cos((cut.lat * Math.PI) / 180) * Math.PI) / 180, ky = (R * Math.PI) / 180;
+  const tc = x.from + x.width / x.pxPerM / 2, E0 = normal[0] * tc, N0 = normal[1] * tc;
+  const lon = cut.lon + E0 / kx, lat = cut.lat + N0 / ky, half = (PPX * PRES) / 2;
+  const [bx0, by0, bx1, by1] = c.bbox, { width: iw, height: ih } = c.img;
+  const rgb = new Uint8Array(PPX * PPX * 4), mask = new Uint8Array(PPX * PPX * 4);
+  const photoAt = (E, N, ch) => {
+    const lo = cut.lon + E / kx, la = cut.lat + N / ky, mx = (R * lo * Math.PI) / 180, my = R * Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360));
+    const px = Math.floor(((mx - bx0) / (bx1 - bx0)) * iw), py = Math.floor(((by1 - my) / (by1 - by0)) * ih);
+    return px < 0 || py < 0 || px >= iw || py >= ih ? -1 : c.img.rgba[(py * iw + px) * 4 + ch];
+  };
+  for (let r = 0; r < PPX; r++) for (let col = 0; col < PPX; col++) {
+    const o = (r * PPX + col) * 4, E = E0 + (col + 0.5) * PRES - half, N = N0 + half - (r + 0.5) * PRES;
+    rgb[o + 3] = mask[o + 3] = 255;
+    for (let ch = 0; ch < 3; ch++) {
+      let s = 0, n = 0;
+      for (const [dx, dy] of [[-0.05, -0.05], [0.05, -0.05], [-0.05, 0.05], [0.05, 0.05]]) { const v = photoAt(E + dx, N + dy, ch); if (v >= 0) { s += v; n++; } }
+      rgb[o + ch] = n ? Math.round(s / n) : 0;
+    }
+    const t = E * normal[0] + N * normal[1], u = E * dir[0] + N * dir[1];
+    const lx = Math.floor((t - x.from) * x.pxPerM), ly = Math.floor((x.along - u) * x.pxPerM);
+    const v = lx < 0 || ly < 0 || lx >= x.width || ly >= x.height ? 255 : labelMask.rgba[(ly * x.width + lx) * 4];
+    mask[o] = mask[o + 1] = mask[o + 2] = v;
+  }
+  const box = [lon - half / kx, lat - half / ky, lon + half / kx, lat + half / ky];
+  return { rgb, mask, lat, lon, box };
+}
+
 const cmd = process.argv[2];
 if (cmd === "select") await select();
 else if (cmd === "images") await images();
 else if (cmd === "masks") await masks();
 else if (cmd === "review") await review();
-else console.log("make.mjs select | images | masks | review");
+else if (cmd === "patches") await patches();
+else console.log("make.mjs select | images | masks | review | patches");
