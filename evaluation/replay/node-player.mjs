@@ -81,8 +81,9 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     }
     return out;
   }
-  // One cut of a sample (p: { id, lat, lon, town }), clicked as the page's replay clicks it; name: the cut in the recording.
-  async function play(p, name) {
+  // One cut of a sample (p: { id, lat, lon, town }), clicked as the page's replay clicks it; name: the cut in the recording;
+  // input, deps: given to computeCut over the page's (tests/cut-core.test.js: the design edited while the cut loads).
+  async function play(p, name, { input = {}, deps = {} } = {}) {
     cutId = name;
     const drawn = canvasStats.drawn;
     misses.length = 0; notes.length = 0;
@@ -90,7 +91,7 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     try {
       let done;
       try {
-        done = await computeCut({ lat: p.lat, lon: p.lon, shown: shown?.cut ?? null, navrhEdited: false }, { wait });
+        done = await computeCut({ lat: p.lat, lon: p.lon, shown: () => shown?.cut ?? null, navrhEdited: () => false, ...input }, { wait, ...deps });
       } catch (err) {
         // The page's cutAt: the error on the status line, the cut shown before stays.
         notes.push(`error: ${err?.message}`);

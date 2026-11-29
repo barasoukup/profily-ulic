@@ -19,7 +19,7 @@ import { loadUnderground } from "./underground.js";
 export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = null, wantName = null, wantWay = null) {
   logEdits(); // what was done with the previous cut, before it is replaced
   try {
-    const out = await computeCut({ lat, lon, keepWay, bearing, reach, wantName, wantWay, shown: state.cut, navrhEdited: state.navrhEdited },
+    const out = await computeCut({ lat, lon, keepWay, bearing, reach, wantName, wantWay, shown: () => state.cut, navrhEdited: () => state.navrhEdited },
       { onStatus: (text) => status(text), onCityChange: loadSprites });
     if (!out.cut) {
       // A click with no street found is logged too (Bára: how many try outside the Czech Republic).

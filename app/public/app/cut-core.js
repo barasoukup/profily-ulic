@@ -36,15 +36,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /**
  * One cut, without the page.
  * @param {{ lat: number, lon: number, keepWay?: boolean, bearing?: number|null, reach?: {left: number, right: number}|null,
- *   wantName?: string|null, wantWay?: number|null, shown?: object|null, navrhEdited?: boolean }} input  shown: the cut on
- *   the page now (state.cut), navrhEdited: whether its design was edited.
+ *   wantName?: string|null, wantWay?: number|null, shown?: () => object|null, navrhEdited?: () => boolean }} input  shown: the
+ *   cut on the page now (state.cut), navrhEdited: whether its design was edited; both asked when the core needs them, after
+ *   the data have come (review 29. 11. 2026: read at the start, an edit of the design while the cut loaded was dropped unsaid).
  * @param {{ onStatus?: (text: string) => void, onCityChange?: () => Promise<void>|void, wait?: (ms: number) => Promise<void> }} deps
  * @returns {Promise<{ status: { text: string, kind?: string }, noStreet?: object, cut?: object, stav?: object, eval?: object,
  *   view?: object, logCut?: object, dropped?: boolean }>} status: the status line the cut ends with; without `cut` the cut
  *   failed (closed, no street: noStreet is what the log gets).
  */
 export async function computeCut(input, deps = {}) {
-  const cx = { input, say: deps.onStatus || (() => {}), wait: deps.wait || sleep, keepWay: !!input.keepWay, bearing: input.bearing ?? null, shown: input.shown || null };
+  const cx = { input, say: deps.onStatus || (() => {}), wait: deps.wait || sleep, keepWay: !!input.keepWay, bearing: input.bearing ?? null };
   // Another continent's borders, sources and drawings first (late.js; nothing for Europe).
   await ensurePlace(input.lat, input.lon);
   // The north of Cyprus, Italy beyond the open orthophotos: no profile (city.js closedAt).
@@ -61,6 +62,10 @@ export async function computeCut(input, deps = {}) {
   signsOf(cx);
   const cut = cutRecord(cx);
   await houseFacts(cx.result, cut);
+  // A design belongs to its cut: dragging the cut (its middle or an end) keeps it, a new cut (a click, even on the same
+  // street, or a link) starts the design from the new Stav, as its widths would not add up (Bára). Asked last, after every
+  // wait of the core: the page takes the cut in the same task (cut.js showCut), no edit can come between.
+  cx.dropped = !cx.keepWay && !!input.navrhEdited?.();
   const { result, orthoOsm } = cx;
   return {
     cut, stav: { segments: result.segments, edges: result.edges }, status: statusLine(cx, cut), dropped: cx.dropped, logCut: cx.logCut,
@@ -82,7 +87,7 @@ async function useCity(lat, lon, onCityChange) {
 
 // The street at the point, the cut placed on it and turned (A west, B east), its reach and the box of the data to read.
 async function findStreet(cx) {
-  const { lat, lon, wantName = null, wantWay = null } = cx.input, { keepWay, bearing, shown } = cx;
+  const { lat, lon, wantName = null, wantWay = null } = cx.input, { keepWay, bearing } = cx;
   let reach = cx.input.reach || null;
   let frame = localFrame(lat, lon);
   const radius = Math.max(OSM_RADIUS, (reach ? Math.max(reach.left, reach.right) + HALF_PAD : 0) + 10);
@@ -92,6 +97,8 @@ async function findStreet(cx) {
     osmCache = { osm: more, way: more.elements?.find((e) => e.id === osmCache.way.id) || osmCache.way, radius };
   }
   const osm = keepWay && osmCache ? osmCache.osm : await sources.osm(lat, lon, radius);
+  // The cut on the page now, after the wait (another cut may have come meanwhile).
+  const shown = cx.input.shown?.() ?? null;
   let near;
   if (keepWay && osmCache) {
     // Along the street, onto the ways that continue it (a bridge is a way of its own; derive.js dragAlong).
@@ -392,9 +399,6 @@ function cutRecord(cx) {
   const { near, dir, reach, result, keepWay, bearing, clat, clon } = cx;
   const name = near.way.tags.name || near.way.tags.ref || "";
   const span = result.extent && { left: +result.extent[1].toFixed(2), right: +(-result.extent[0]).toFixed(2) };
-  // A design belongs to its cut: dragging the cut (its middle or an end) keeps it, a new cut (a click, even on
-  // the same street, or a link) starts the design from the new Stav, as its widths would not add up (Bára).
-  cx.dropped = !keepWay && !!cx.input.navrhEdited;
   const cut = { lat: clat, lon: clon, bearing: (Math.atan2(dir[0], dir[1]) * 180) / Math.PI, wayId: near.way.id, name, city: city.id, reach, span, ...(streetKind(near.way.tags) && { kind: streetKind(near.way.tags) }) };
   cut.sources = creditedSources(cx);
   // No orthophoto of the state at the cut (Madeira, the Azores, most of Italy): the short data line says OSM alone (cutData).

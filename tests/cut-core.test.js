@@ -18,3 +18,20 @@ for (const { point, name, out } of expected) {
     assert.deepEqual(fields(JSON.parse(JSON.stringify(got))), fields(out));
   });
 }
+
+// Review 29. 11. 2026: the core read whether the design was edited at the start of the cut, so an edit of the Návrh while the
+// cut loaded was dropped without the note. It is asked at the end now: an edit made while the data come is told.
+test("úprava Návrhu během načítání řezu se nezahodí bez hlášky", async () => {
+  const { point, name } = expected[1];
+  let edited = false, askedEarly = null;
+  const input = {
+    navrhEdited: () => edited,
+    shown: () => { askedEarly ??= edited; return null; },
+  };
+  // The design is edited as soon as the page says it is loading (the first status line).
+  const got = await play(point, name, { input, deps: { onStatus: () => { edited = true; } } });
+  assert.equal(askedEarly, true, "the cut shown is asked after the data have come");
+  assert.match(got.status, /Nový řez: návrh začíná znovu/);
+  const none = await play(point, name, { input: { navrhEdited: () => false } });
+  assert.doesNotMatch(none.status, /Nový řez: návrh začíná znovu/);
+});
