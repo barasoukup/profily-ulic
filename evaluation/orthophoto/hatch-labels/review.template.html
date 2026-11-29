@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontrola šraf a stání</title>
+<style>
+:root { --bg: #f4f2ec; --fg: #222; --muted: #666; --card: #fff; --line: #ddd; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1c1c1e; --fg: #eee; --muted: #aaa; --card: #2a2a2c; --line: #444; } }
+body { font: 14px/1.45 system-ui, sans-serif; margin: 0; padding: 16px; background: var(--bg); color: var(--fg); }
+h1 { font-size: 20px; margin: 0 0 8px; }
+.legend span { display: inline-block; width: 14px; height: 10px; margin: 0 4px 0 12px; vertical-align: middle; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 16px 0; }
+h2 { font-size: 15px; margin: 0 0 4px; } small { color: var(--muted); font-weight: 400; }
+.pics { display: flex; gap: 10px; overflow-x: auto; } .pics figure { margin: 0; flex: none; } .pics img { display: block; max-height: 600px; }
+figcaption { color: var(--muted); font-size: 12px; }
+.verdict { margin-top: 8px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.verdict input[type=text] { flex: 1; min-width: 200px; padding: 4px 6px; }
+#out { width: 100%; height: 120px; font: 12px monospace; }
+</style>
+</head>
+<body>
+<h1>Kontrola vzorku: šrafy, stání, auta</h1>
+<p>Vzorek 20 z 130 výřezů, které označili agenti (Bára zkontroluje, teprve pak se model přeučí). Ulice vede shora dolů,
+20 px = 1 m, bílé čárky po metru. Vlevo snímek, vpravo totéž s maskou:
+<span class="legend"><span style="background:#ffe600"></span>šrafy <span style="background:#3c78ff"></span>stání
+<span style="border:2px solid #ff2828"></span>auto ve stání</span>. Co není obarvené, model bere jako „nic“.
+U každého výřezu stačí „ok“ nebo „špatně“ a krátce co. Volby se pamatují v tomto prohlížeči; na konci tlačítko vypíše výsledek ke zkopírování.</p>
+<div id="list"></div>
+<p><button id="dump">Vypsat výsledek</button></p>
+<textarea id="out" readonly></textarea>
+<p><small>Ortofoto: © IPR Praha (CC BY 4.0), © Statutární město Brno (CC BY 4.0), © Statutární město Plzeň, © ČÚZK (Ortofoto ČR, CC BY 4.0). Značky: agenti Profilů ulic, `LABELLING.md`.</small></p>
+<script>
+const ROWS = /*ROWS*/[];
+const KEY = "hatch-labels-review";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private window: kept only on the page */ } };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const list = document.getElementById("list");
+ROWS.forEach((r, i) => {
+  const s = state[r.id] || {};
+  const el = document.createElement("section");
+  el.innerHTML = `<h2>${i + 1}. ${esc(r.id)} – ${esc(r.street || "bez názvu")} <small>${esc(r.highway)} · šrafy ${r.counts.hatch}, stání ${r.counts.stalls}, auta ${r.counts.cars}${r.quality !== "ok" ? " · " + esc(r.quality) : ""}${r.note ? " · agent: " + esc(r.note) : ""}</small></h2>
+  <div class="pics"><figure><img src="data/img/${esc(r.id)}.png" alt="snímek"><figcaption>${esc(r.credit)}</figcaption></figure>
+  <figure><img src="data/overlay/${esc(r.id)}.jpg" alt="maska"><figcaption>maska</figcaption></figure></div>
+  <div class="verdict"><label><input type="radio" name="v${i}" value="ok" ${s.v === "ok" ? "checked" : ""}> ok</label>
+  <label><input type="radio" name="v${i}" value="špatně" ${s.v === "špatně" ? "checked" : ""}> špatně</label>
+  <input type="text" placeholder="co je špatně" value="${esc(s.note)}"></div>`;
+  el.querySelectorAll("input[type=radio]").forEach((x) => x.addEventListener("change", () => { state[r.id] = { ...state[r.id], v: x.value }; save(); }));
+  el.querySelector("input[type=text]").addEventListener("input", (e) => { state[r.id] = { ...state[r.id], note: e.target.value }; save(); });
+  list.append(el);
+});
+document.getElementById("dump").addEventListener("click", () => {
+  document.getElementById("out").value = JSON.stringify(ROWS.map((r) => ({ id: r.id, ...(state[r.id] || {}) })), null, 1);
+});
+</script>
+</body>
+</html>

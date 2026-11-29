@@ -50,3 +50,6 @@ evaluation/**/esri/
 evaluation/*/ab/data/
 
 node_modules/
+
+# Hand labels of hatching, parking and cars (orthophoto crops and masks; only review.html is committed)
+evaluation/orthophoto/hatch-labels/data/
