@@ -5,8 +5,8 @@ Stránka posílá po každém řezu a u několika akcí krátkou zprávu (`app/p
 kliknutí na nic nečeká, a když Worker neodpoví, nic se nestane.
 
 **Co se ukládá:**
-- **řez** přesně, tedy střed, azimut a dosah jako v odkazu `#rez=`, dále město, ulice, typ ulice, OSM cesta,
-  čas a způsob vzniku (klik, posun, odkaz),
+- **řez** přesně, tedy střed, azimut a dosah jako v odkazu `#cut=` (dřív `#rez=`), dále město, ulice, typ ulice, OSM cesta,
+  čas a způsob vzniku (`click`, `move`, `link`),
 - **akce:** export PNG a SVG, uložení souboru, sdílení odkazu, přepnutí do Návrhu a do Porovnání, oprava dat, použití hledání adres (jen druh nalezeného místa: adresa, ulice, jiné místo; nikdy hledaný text).
 - **úpravy** (od 11. 11. 2026): jak návštěvník opravil data (vypočtený Stav → opravený Stav) a jak ulici navrhl
   (Stav → Návrh). Uloží se jen zkrácený profil: druh a šířka každé části, směr, cyklisté, způsob stání, těleso
@@ -14,7 +14,7 @@ kliknutí na nic nečeká, a když Worker neodpoví, nic se nestane.
   řezu a při zavření stránky, a jen když se něco změnilo.
 - **kliknutí bez ulice** (od 14. 11. 2026, Bára: kolik lidí zkouší klikat mimo Česko): když aplikace u kliknutí žádnou
   ulici nenajde, uloží se jen místo zaokrouhlené na setiny stupně (asi 1 km), město a jestli tam vůbec byla data OSM
-  (`bez_dat`: mimo Česko žádná nejsou, `bez_ulice`: data jsou, ulice ne), bez ulice a bez profilu.
+  (`no_data`: mimo Česko žádná nejsou, `no_street`: data jsou, ulice ne; do 29. 11. 2026 `bez_dat`, `bez_ulice`), bez ulice a bez profilu.
 - **hlášení chyb** (od 11. 11. 2026): co návštěvník u řezu označil za špatné (kategorie a vlastní text, nejvýš
   1 000 znaků) spolu s řezem a profilem, jak je na stránce, a profilem, jak ho aplikace při té návštěvě sestavila
   (chybí u profilu obnoveného nebo načteného ze souboru). V okně je
@@ -22,7 +22,7 @@ kliknutí na nic nečeká, a když Worker neodpoví, nic se nestane.
   výpis `reports.mjs` se nikam nesdílí.
 
 - **zprávy z okna „O aplikaci“** (od 24. 11. 2026, `POST /contact`, tabulka `contacts`): text (nejvýš 3 000 znaků),
-  nepovinný e-mail pro odpověď a, když ho návštěvník přiloží, odkaz na řez (`#rez=…`, jen z našich adres), k tomu jazyk
+  nepovinný e-mail pro odpověď a, když ho návštěvník přiloží, odkaz na řez (`#cut=…`, dřív `#rez=…`, jen z našich adres), k tomu jazyk
   stránky a stát řezu (posílají se vždy, formulář to u tlačítka říká). Skryté pole pro roboty: co ho vyplní, se neuloží.
   E-mail návštěvníka se drží, dokud zprávu Bára nesmaže (`DELETE FROM contacts WHERE id = …`).
   **Limit:** z jedné adresy nejvýš 5 zpráv za hodinu (IPv6 se počítá po sítích /64, jedna síť má 2^64 adres); limit pro
@@ -88,21 +88,21 @@ Potřebuješ účet na cloudflare.com (stačí bezplatný) a Node. Všechny př�
   S `?since=2026-11-01` jen od data.
 - **Rychlé dotazy přímo v databázi**, např. řezy podle měst:
   ```bash
-  npx wrangler d1 execute profily-ulic-log --remote --command "SELECT city, count(*) FROM events WHERE kind='rez' GROUP BY city ORDER BY 2 DESC"
+  npx wrangler d1 execute profily-ulic-log --remote --command "SELECT city, count(*) FROM events WHERE kind IN ('cut', 'rez') GROUP BY city ORDER BY 2 DESC"
   ```
 - **Kliknutí mimo data** po dnech:
   ```bash
-  npx wrangler d1 execute profily-ulic-log --remote --command "SELECT date(ts,'+1 hour') den, detail, count(*), count(DISTINCT session) FROM events WHERE kind='bez_ulice' GROUP BY 1, 2 ORDER BY 1"
+  npx wrangler d1 execute profily-ulic-log --remote --command "SELECT date(ts,'+1 hour') den, detail, count(*), count(DISTINCT session) FROM events WHERE kind IN ('no_street', 'bez_ulice') GROUP BY 1, 2 ORDER BY 1"
   ```
 - **Hlášení chyb** (tlačítko „Nahlásit chybu“ pod profilem): `node reports.mjs` vypíše posledních 50 hlášení
   (nebo `node reports.mjs 200`) s textem, odkazem na řez a profilem, jak ho aplikace sestavila.
-- **Co lidé opravují a navrhují:** `node edits.mjs` (nebo `node edits.mjs oprava`, `node edits.mjs navrh`) vypíše
-  každý záznam úprav jako seznam změn (i s odkazem `#rez=`) a nakonec nejčastější změny.
+- **Co lidé opravují a navrhují:** `node edits.mjs` (nebo `node edits.mjs correction`, `node edits.mjs proposal`) vypíše
+  každý záznam úprav jako seznam změn (i s odkazem `#cut=`) a nakonec nejčastější změny.
 - Přehled dotazů a spotřeby je i v nástěnce Cloudflare (Workers & Pages, D1).
 
 Stát řezu (`country`, ISO: CZ, SK, AT) vedle města (od 16. 11. 2026 má i Bratislava, Vídeň a další města své id, zbytek
-státu `slovensko`, `austria`): ve stávající databázi jednou sloupec, pak nový Worker (bez sloupce Worker zapisuje
-dál, jen bez státu). Statistiky po státech: `SELECT country, count(*) FROM events WHERE kind='rez' GROUP BY 1`.
+státu `slovakia`, `austria`; do 29. 11. 2026 `slovensko`): ve stávající databázi jednou sloupec, pak nový Worker (bez sloupce Worker zapisuje
+dál, jen bez státu). Statistiky po státech: `SELECT country, count(*) FROM events WHERE kind IN ('cut', 'rez') GROUP BY 1`.
 ```bash
 npx wrangler d1 execute profily-ulic-log --remote --command "ALTER TABLE events ADD COLUMN country TEXT"
 ```
@@ -116,6 +116,41 @@ npx wrangler deploy
 ```
 
 Lokálně (`node app/server.mjs`) se nic nezaznamenává, `LOG_URL` je tam prázdné.
+
+## Anglické názvy v záznamu (Bára 28. 11. 2026, větev english-ids)
+
+Od nasazení větve `english-ids` stránka posílá druhy, podrobnosti, města a pole profilu anglicky (převodní tabulka
+`app/public/legacy-ids.js`, seznam `docs/english-ids.md`):
+
+| bylo | je |
+|---|---|
+| druh `rez`, `ulozeni`, `sdileni`, `navrh`, `porovnat`, `oprava`, `hledani`, `upravy`, `hlaseni`, `bez_ulice` | `cut`, `save`, `share`, `proposal`, `compare`, `correction`, `search`, `edits`, `report`, `no_street` (`export` zůstává) |
+| podrobnost `klik`, `posun`, `odkaz`; `oprava`, `navrh`; `bez_ulice`, `bez_dat`; `adresa`, `ulice`, `misto` | `click`, `move`, `link`; `correction`, `proposal`; `no_street`, `no_data`; `address`, `street`, `place` |
+| město `cesko`, `slovensko`, `cizina`, `praha` | `czechia`, `slovakia`, `abroad`, `prague` (ostatní id měst zůstávají) |
+| úpravy `{pred, po}`, v nich typy `chodnik`, `pruh`… | `{before, after}`, typy `sidewalk`, `lane`… |
+| hlášení `{co, text, vypocet, stav, opraveno}`, kategorie `pruhy`… | `{topics, text, computed, existing, corrected}`, `lanes`… |
+| odkaz na řez ve zprávě `#rez=…` | `#cut=…` (Worker bere obojí) |
+
+**Databáze:** nic. Sloupce jsou stejné, žádný `ALTER TABLE`. Staré řádky zůstanou, jak jsou (česky), nové se zapisují
+anglicky. Nový Worker převádí i zprávy, které pošle stará stránka (otevřená v prohlížeči nebo z mezipaměti), takže
+od jeho nasazení jsou v tabulce jen nové názvy. `edits.mjs` a `reports.mjs` čtou staré i nové řádky stejně (`events.js`).
+Ve vlastních dotazech na celé období se ptej na obojí, např. `WHERE kind IN ('cut', 'rez')`.
+
+**Pořadí (aby se nic neztratilo):**
+1. **Nejdřív Worker** z této větve (ve složce `logging/`; na Macu s Node 26 přímo přes node, `npx` tam tiše končí):
+   ```bash
+   cd logging
+   node <cesta k wrangleru>/bin/wrangler.js deploy
+   ```
+   Nový Worker bere staré i nové názvy, takže dosavadní stránka zapisuje dál (pod novými názvy).
+2. **Pak web** (push větve do `main`, až Bára řekne „nasaď“). Stará verze Workera by nové druhy (`cut`, `edits`…)
+   odmítla s chybou 400 a ty zprávy by se ztratily; proto ne obráceně.
+
+Kdo chce mít v tabulce jednotné názvy i u starých řádků, může je (nepovinně, kdykoli po kroku 1) přejmenovat. Pole
+uvnitř `profile` tím zůstanou česká, `edits.mjs` a `reports.mjs` je převedou samy:
+```bash
+node <cesta k wrangleru>/bin/wrangler.js d1 execute profily-ulic-log --remote --command "UPDATE events SET kind = CASE kind WHEN 'rez' THEN 'cut' WHEN 'ulozeni' THEN 'save' WHEN 'sdileni' THEN 'share' WHEN 'navrh' THEN 'proposal' WHEN 'porovnat' THEN 'compare' WHEN 'oprava' THEN 'correction' WHEN 'hledani' THEN 'search' WHEN 'upravy' THEN 'edits' WHEN 'hlaseni' THEN 'report' WHEN 'bez_ulice' THEN 'no_street' ELSE kind END"
+```
 
 ## Kontaktní formulář (okno „O aplikaci“, 24. 11. 2026)
 

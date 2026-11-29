@@ -1,22 +1,23 @@
 -- Profily ulic: what visitors do, one row per event (the Worker of logging/worker.js writes it).
 -- A cut is stored exactly (Bára: there is nothing personal in a cut): its position, bearing and reach as in
--- the link #rez=…, the city, street and street type. No IP address, no cookie: "session" is a random id
+-- the link #cut=… (#rez=… before 29. 11. 2026), the city, street and street type. No IP address, no cookie: "session" is a random id
 -- of one page load, so the cuts of one visit can be counted together.
 CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   ts TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-  kind TEXT NOT NULL,        -- rez | export | ulozeni | sdileni | navrh | porovnat | oprava | hledani | upravy | hlaseni | bez_ulice
-  detail TEXT,               -- rez: klik | posun | odkaz; export: png | svg; upravy: oprava | navrh; bez_ulice: bez_ulice | bez_dat
-  city TEXT,                 -- city.js id: praha, brno, bratislava, wien … or the rest of a state: cesko, slovensko, austria, cizina
+  kind TEXT NOT NULL,        -- cut | export | save | share | proposal | compare | correction | search | edits | report | no_street
+                             -- (the rows of before 29. 11. 2026: rez | ulozeni | sdileni | navrh | porovnat | oprava | hledani | upravy | hlaseni | bez_ulice; app/public/legacy-ids.js)
+  detail TEXT,               -- cut: click | move | link; export: png | svg; edits: correction | proposal; no_street: no_street | no_data
+  city TEXT,                 -- city.js id: prague, brno, bratislava, wien … or the rest of a state: czechia, slovakia, austria, abroad
   country TEXT,              -- the state of the cut, ISO 3166-1 (CZ, SK, AT; empty abroad)
   street TEXT,
   highway TEXT,              -- OSM highway of the street
   way_id INTEGER,            -- OSM way
   lat REAL, lon REAL,        -- the cut's centre (WGS 84)
-  bearing REAL,              -- degrees, as in #rez=
+  bearing REAL,              -- degrees, as in #cut=
   reach_left REAL, reach_right REAL,
   session TEXT,
-  profile TEXT               -- upravy: {pred, po} short profiles (log.js shortProfile); hlaseni: {co, text, vypocet, stav}
+  profile TEXT               -- edits: {before, after} short profiles (log.js shortProfile); report: {topics, text, computed, existing, corrected}
 );
 -- Added 11. 11. 2026 to the existing database: ALTER TABLE events ADD COLUMN profile TEXT;
 -- Added 16. 11. 2026 (cities of every state, the state apart): ALTER TABLE events ADD COLUMN country TEXT;
@@ -30,7 +31,7 @@ CREATE TABLE IF NOT EXISTS contacts (
   ts TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   message TEXT NOT NULL,     -- at most 3 000 characters
   email TEXT,                -- for a reply, only when the visitor gave one
-  cut TEXT,                  -- the link of the cut (#rez=…), only when attached
+  cut TEXT,                  -- the link of the cut (#cut=…), only when attached
   lang TEXT,                 -- the page's language (cs, en …)
   country TEXT               -- the state of the cut, ISO 3166-1
 );
