@@ -324,3 +324,54 @@ jich 12 značení nemá a ponechat je správně).
 7. **Způsob stání z ortofota** (`parking-eval.mjs`: opakování čar a aut po 2,3–4 m napříč nebo šikmo proti 5–7 m
    podélně): z 27 kolmých/šikmých stání (TSK, data měst, OSM) se pozná asi 11, u 2 ze 43 podélných se splete,
    kolmé od šikmého nerozliší. Orientaci data skoro vždy znají nebo plyne ze šířky pásu. Nevyplatí se, odloženo.
+
+## Šrafy a auta z modelu (27.–29. 11. 2026, větve hatch-park a hatch-model)
+
+Model aut (`ai-kerbs.js parkFromAi`, parkovací větev `street.onnx`) bral natřené plochy u obruby za auta (Ostrava,
+Výškovická: stání 2,4 m). Veto rozpoznávačem šraf (větev `hatch-park`) nepomohlo: přísné nic nezměnilo, volné
+(`?srafyvolne=1`) smazalo i skutečná auta v Hradci. Proto přeučení parkovací větve se šrafami jako vlastní třídou.
+
+**Značky** (`hatch-labels/`, postup `LABELLING.md`, skript `make.mjs`; výřezy a masky v ignorované `hatch-labels/data/`):
+130 výřezů z cache pokusů s ortofotem (Hradec 72, Brno 18, Praha 20, Plzeň 17, Ostrava 13; ČÚZK 12,5 cm, IPR, Brno a Plzeň
+10 cm), žádný dotaz na živé služby. Značili agenti Sonnet obdélníky ve výřezu podél ulice: šrafy 55 výřezů, stání 55,
+auta 53, zastávka 3, nic 34. Bára zkontrolovala vzorek 20 (`review.html`): 17 ok, 3 špatně. Opravy podle ní: klikatá čára
+zastávky (V 12c) není šrafa, má vlastní třídu (Výškovická byla právě zastávka, ne šrafy); šrafy u domu ve stínu
+(hradec3-12); auto těsně u obruby stojí (hradec2-2). Druhým průchodem všech 130 změněno 10 výřezů (zastávka 3, šrafy 2,
+stojící auto 5). Agenti při něm zvětšovátko většinou nepoužili; šrafy ve stínu mohly zůstat neoznačené i jinde.
+
+**Model** (`evaluation/ai-segmentation/hatch_branch.py`, `export_hatch.py`): parkovací větev park-b1 dál na zmraženém
+kodéru map5-3, hlava se 4 třídami (nic, stání, šrafy, zastávka; zastávka se nesloučila). Výstup `parking` je
+log p(stání) − log p(zbytek), aplikace ho čte beze změny; nový výstup `hatch` (šrafy nebo zastávka) aplikace zatím nečte.
+Učeno na 101 výřezech a dál na mapách Vídně, Berlína a Hamburku (ať větev nezapomene), 29 výřezů (22 %, Výškovická vždy)
+odloženo. Dvě varianty: hatch-1 (váha map 1) a hatch-2 (váha map 3), vybrána hatch-2. `app/public/ai/street-hatch.onnx`
+5,47 MB (starý 5,47 MB), zapíná `?aimodel=street-hatch` (záznam v `flags.js`), výchozí model se nemění.
+
+| odložené výřezy (29), práh 0,4 | starý | hatch-1 | hatch-2 |
+|---|---|---|---|
+| pixely šraf jako stání | 8,9 % | 1,8 % | 1,7 % |
+| pixely zastávky jako stání | 39 % | 4,9 % | 9,4 % |
+| výřezy se šrafami jako stání (nad 20 % plochy) | 1 z 13 | 0 z 13 | 0 z 13 |
+| výřezy se zastávkou jako stání (Výškovická, brno-10) | 1 z 2 | 0 z 2 | 0 z 2 |
+| pixely stání nalezené | 59 % | 65 % | 67 % |
+| výřezy se stáním nalezené (nad polovinu) | 7 z 13 | 10 z 13 | 10 z 13 |
+| pixely „nic“ jako stání | 2,1 % | 2,0 % | 2,3 % |
+| IoU stání na mapách Vídně, Berlína, Hamburku | 0,423 | 0,400 | 0,412 |
+| strany obrub Brna (35 s auty / 79 bez): nalezeno / falešně | 19 / 1 | 17 / 1 | 25 / 3 |
+| strany obrub Prahy (21 / 81): nalezeno / falešně | 13 / 3 | 10 / 1 | 12 / 6 |
+
+Strany obrub jsou ruční značky `ortho-osm/cars/krajnice.json` bez řezů, na kterých se učilo. Šrafy jako stání byly
+v odložených výřezech vzácné (1 z 13); hlavní zisk je u zastávek a u stání samotného. hatch-2 nachází v Brně víc aut, v Praze
+má víc falešných (3 → 6 ze 81).
+
+**Přehrávka v Node** (`node.mjs`, `?aimodel=street-hatch` proti výchozímu, `hatch-diff.mjs`): `sample` 53 z 369 řezů jinak
+(skoro všechny Slovensko a Rakousko, kde se stání odhaduje z modelu), `sample-cz` 5 z 56. Kontrolní sada 47 řezů: 0 změn
+i se zapnutým novým modelem.
+
+**Slepé A/B** (`hatch-ab.mjs`: snímek, který model sám viděl, z nahrávky, dva profily pod ním; 30 změněných řezů, 25 ze
+`sample`, 5 ze `sample-cz`; dva posuzovatelé Sonnet): starý : nový 5 : 8 a 6 : 7 (shoda 24 z 30), dohromady 6 : 8,
+obě 13, žádná 3, p 0,79. **Neprůkazné.** Nový vyhrál v Košicích (3), Prešově, Linci, na slovenském venkově, v Č. Budějovicích
+a jednom řezu v Česku; starý v Salcburku, Innsbrucku, Prešově, Žilině, Jihlavě a jednom řezu v Česku.
+
+**Co zůstává:** model je za vypínačem, výchozí zůstává starý (rozhodne Bára). Regrese Prahy a Brna a přehrávka v prohlížeči
+až v komplexním ověření na konci série. Víc značek (šrafy ve stínu, zastávky: jen 3 výřezy) a výřezy ze zahraničí (cache
+je jen česká) by mohly přidat. Aplikace by mohla číst i výstup `hatch` (krajnice „Šrafy“ místo stání), zatím ne.

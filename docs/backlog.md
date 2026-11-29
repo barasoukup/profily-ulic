@@ -57,7 +57,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   přísné nic nezmění, volné `?srafyvolne=1` smaže i skutečná auta v Hradci). Postup: doznačit 100–150 výřezů (Ostrava,
   Hradec, Praha, Brno; masky šraf a stání, agent + Bářina kontrola vzorku), douučit parkovací větev (`park_branch.py`,
   `export_park.py` ve větvi `ai-segmentation`, `street.onnx` 5,5 MB beze změny velikosti), A/B a regrese. Odhad 3–5 h.
-  Zpráva `evaluation/orthophoto/REPORT.md`, oddíl „Šrafy a auta z modelu“.
+  Zpráva `evaluation/orthophoto/REPORT.md`, oddíl „Šrafy a auta z modelu“. 29. 11. 2026 (větev `hatch-model`): 130 výřezů
+  označeno, model přeučený (`?aimodel=street-hatch`), odložené výřezy lépe, slepé A/B 6 : 8 neprůkazné; zbývá Bářino
+  rozhodnutí, regrese Prahy a Brna a prohlížeč v komplexním ověření.
 - Zeď nebo plot za ulicí: profil v Lipsku končil 1,3 m před zdí (opraveno `?off=murkonec`); pravidlo „nový řez až
   ke zdi do 40 m“ (~~`?nastenu=1`~~) na 70 řezech nic nezměnilo, vypnuto (smazáno 28. 11. 2026, `docs/decisions.md`).
 - Bulváry se zelení uprostřed: německé mapy povrchů (`towns/germany.js` STREET) mohou řez vystředěný v zeleném pásu
