@@ -403,6 +403,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
     nebo OSM `living_street` bez `sidewalk` a bez obruby v datech; jinak zůstane dělení s obrubami.
   - Při exportu do Streetmixu pruh. A/B asi 30 ulic ve více státech, vypínač, regrese.
   - Začít až po opravách z recenze přestavby (sahá na `draw/`, `derive/`, značky a překlady).
+- ~~Zadání výše~~ Hotovo 29. 11. 2026 ve větvi `zones` (`evaluation/zones/REPORT.md`, `?off=zones`): slepé A/B 20 : 7 a 18 : 7.
+  Zbývá: sdílený prostor (8 míst ve vzorcích: CZ 3, CH 3, FR 2) ověřit na fotkách, žádný fotkou potvrzený není; odhad ho dělá jen
+  s OSM `sidewalk=no` (Rue Maletache v Toulouse má i tak chodníky za obrubou). Prázdné ulice: lidé v pruhu zóny se kreslí vždy,
+  posuzovatelé u prázdných ulic na fotce dávali přednost kresbě bez nich. Komplexní ověření (přehrávka `sample` proti kódu před
+  změnou, `sample-states`, `sample-cz`) na konci série.
 
 ## Přehrávka v prohlížeči: pole `compare` není stálé (28. 11. 2026)
 - ~~viz níže~~ Opraveno 28. 11. 2026: `fit.js fitPhone` dopasuje popisky v dalším snímku (`requestAnimationFrame`), přehrávka na
