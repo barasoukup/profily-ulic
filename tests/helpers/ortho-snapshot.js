@@ -66,8 +66,10 @@ async function askAll(L, source, lon, lat, how) {
 
 // `full`: every source at every place in every way of asking; else only where the source has an orthophoto (orthoHereAt) in the ways that
 // ask nothing more (404 everywhere, a PNG, a timeout), the first answering (the slow one: an image is read) at the first place of a source,
-// elsewhere in the one way that asks all it would (404 everywhere).
-export async function snapshotImages(pub, { full = false } = {}) {
+// elsewhere in the one way that asks all it would (404 everywhere). `quick` (the usual run of the tests, FULL=1 for the whole): a PNG and
+// a timeout too only at the first place of a source (each reads a whole image, 9 of the 12 s; they change the URL by the format and
+// nothing by the place, which the 404 asks at every place).
+export async function snapshotImages(pub, { full = false, quick = false } = {}) {
   globalThis.OffscreenCanvas = Canvas;
   globalThis.createImageBitmap = async (blob) => ({ width: 256, height: 256, rgb: (await blob.text()).split(",").map(Number) });
   const L = await import(`${pub}/lanes-ortho.js`);
@@ -84,7 +86,7 @@ export async function snapshotImages(pub, { full = false } = {}) {
       const row = {};
       // (A PNG and a timeout change nothing in the URL of a tile: only the services asked by a box are asked in those ways.)
       const more = TILED.includes(key) ? [] : ["png", "timeout"];
-      const ways = !(full || out.here[name][key]) ? ["none"] : full || (answered[key] = (answered[key] ?? 0) + 1) <= 1 ? ["none", "grey", "png", "timeout"] : ["none", ...more];
+      const ways = !(full || out.here[name][key]) ? ["none"] : full || (answered[key] = (answered[key] ?? 0) + 1) <= 1 ? ["none", "grey", "png", "timeout"] : quick ? ["none"] : ["none", ...more];
       for (const how of ways) {
         const a = await askAll(L, source, lon, lat, how);
         row[how] = { out: a.out, patch: a.patch, asked: a.asked };
@@ -198,4 +200,19 @@ export async function snapshotMap(pub) {
   const out = [];
   for (const layer of group.layers) out.push({ ...summary(layer), tiles: await tilesOf(layer, 16) });
   return out;
+}
+
+// ---------- how each source's image is worked on ----------
+// The named oddities of every source and chain of the registry (ortho/registry.js): the URLs do not show them (a tinted mosaic
+// balanced, ČÚZK's coarser photo, a blank image refused, Brno's shift, the sources sharing one timeout, the fallback, the server that
+// hangs, the key). A function is said by what it is, its value is the state's (the Danish token).
+export const FLAGS = ["balance", "fine", "share", "blank", "shift", "fallback", "hangs", "key"];
+export async function registryFlags(pub) {
+  const { SOURCES, CHAINS, MAP_LAYERS } = await import(`${pub}/ortho/registry.js`);
+  const of = (s) => Object.fromEntries(FLAGS.filter((f) => s[f] !== undefined).map((f) => [f, typeof s[f] === "function" ? "function" : s[f]]));
+  const all = [...Object.values(SOURCES), ...MAP_LAYERS.flatMap((l) => (l.members ? l.members : [l]))];
+  return {
+    sources: Object.fromEntries([...new Map(all.map((s) => [s.id, s])).values()].sort((a, b) => a.id.localeCompare(b.id)).map((s) => [s.id, of(s)])),
+    chains: Object.fromEntries(Object.values(CHAINS).sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id, of(c)])),
+  };
 }

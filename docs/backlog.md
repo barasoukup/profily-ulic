@@ -413,8 +413,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   od kterého kroku (13a, 13b?) a proč (časování, pořadí načtení) a vrátit determinismus.
 
 ## Testy běží dvakrát déle (28. 11. 2026)
-- `tests/ortho-registry.test.js` (registr ortofot, 72 míst) trvá asi 13 s, celé testy 15,7 s místo asi 7 s (krok 9 chtěl čas
-  nezhoršit). Zrychlit: v běžném běhu menší výběr míst, plný průchod jen na požádání (`FULL=1`).
+- ~~`tests/ortho-registry.test.js` (registr ortofot, 72 míst) trvá asi 13 s, celé testy 15,7 s místo asi 7 s (krok 9 chtěl čas
+  nezhoršit). Zrychlit: v běžném běhu menší výběr míst, plný průchod jen na požádání (`FULL=1`).~~ Hotovo 29. 11. 2026: v běžném
+  běhu PNG a časový limit (každý čte celý snímek) jen na prvním místě zdroje, 404 dál na všech 72 místech; `FULL=1` celé. Test 4 s,
+  celé testy asi 8,5 s.
 
 ## Angličtina v datech řezů a parametrech (Bára 28. 11. 2026)
 - Nové řezy a uložené soubory (JSON: `cut`, `stav`, `navrh`, typy dílů `chodnik`, `pruh`, `parkovani`…, klíče značek,

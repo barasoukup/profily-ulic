@@ -1,0 +1,155 @@
+{
+ "sources": {
+  "at": {
+   "fallback": "at19"
+  },
+  "at19": {},
+  "be-vl": {
+   "blank": true
+  },
+  "be-wal": {
+   "blank": true
+  },
+  "brno": {
+   "shift": [
+    1.06,
+    3.09
+   ]
+  },
+  "ca-tor": {},
+  "ch": {},
+  "cuzk": {
+   "fine": false
+  },
+  "cy": {
+   "blank": true
+  },
+  "de-BB": {
+   "blank": true
+  },
+  "de-BE": {
+   "blank": true
+  },
+  "de-BW": {
+   "blank": true
+  },
+  "de-BY": {
+   "blank": true
+  },
+  "de-HB": {
+   "blank": true
+  },
+  "de-HE": {
+   "blank": true
+  },
+  "de-HH": {
+   "blank": true
+  },
+  "de-MV": {
+   "blank": true
+  },
+  "de-NI": {
+   "blank": true
+  },
+  "de-NW": {
+   "blank": true
+  },
+  "de-RP": {
+   "blank": true
+  },
+  "de-SH": {
+   "blank": true
+  },
+  "de-SL": {
+   "blank": true
+  },
+  "de-SN": {
+   "blank": true
+  },
+  "de-ST": {
+   "blank": true
+  },
+  "de-TH": {
+   "blank": true
+  },
+  "dk": {
+   "blank": true,
+   "key": "function"
+  },
+  "ee": {
+   "blank": true
+  },
+  "es": {},
+  "fi-esp": {
+   "blank": true
+  },
+  "fi-hki": {
+   "blank": true
+  },
+  "fi-tku": {
+   "blank": true
+  },
+  "fr": {},
+  "ipr": {},
+  "it-bo": {
+   "blank": true
+  },
+  "it-bz": {
+   "blank": true
+  },
+  "it-mo": {
+   "blank": true
+  },
+  "it-to": {
+   "blank": true
+  },
+  "lu": {},
+  "mc": {},
+  "mt": {
+   "blank": true
+  },
+  "nl": {},
+  "pl": {},
+  "plzen": {},
+  "pt-18": {
+   "blank": true
+  },
+  "pt-21": {
+   "blank": true
+  },
+  "pt-25": {
+   "blank": true
+  },
+  "pt-sat": {
+   "blank": true
+  },
+  "si": {
+   "hangs": true
+  },
+  "sk": {
+   "balance": true
+  },
+  "us-dc": {},
+  "us-ma": {},
+  "us-nyc": {}
+ },
+ "chains": {
+  "be": {
+   "share": true,
+   "fallback": [
+    "be-vl",
+    "be-wal"
+   ]
+  },
+  "ca": {},
+  "de": {
+   "share": true
+  },
+  "fi": {},
+  "it": {},
+  "pt": {
+   "share": true
+  },
+  "us": {}
+ }
+}
