@@ -16,7 +16,7 @@ ASTRA, šablona `{{PD-Switzerland-official}}`: úřední díla nejsou chráněn�
 | 2.30 | Höchstgeschwindigkeit (šablona: kruh z 2.01, číslo v textu s id v) |
 | 2.49, 2.50 | Halten verboten, Parkieren verboten |
 | 2.59.1 | Zonensignal Tempo-30-Zone |
-| 2.59.3, 2.59.5 | Fussgängerzone, Begegnungszone |
+| 2.59.3, 2.59.5 | Fussgängerzone (ip27a), Begegnungszone (sdilena: sdílená zóna, `living_street` ve Švýcarsku; Bára 29. 11. 2026) |
 | 2.60, 2.61 | Radweg, Fussweg |
 | 2.63, 2.63.1 | Rad- und Fussweg mit getrennten Verkehrsflächen, Gemeinsamer Rad- und Fussweg |
 | 2.64 | Busfahrbahn |

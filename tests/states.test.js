@@ -194,7 +194,7 @@ for (const dir of DIRS) {
 // The keys a state has a picture for (each of them is a file, above); a key a state does not draw is null in its own test.
 const BASE = ["b1", "b11", "b8", "b30", "b28", "b29", "c8a", "c9a", "c10a", "c7a", "ip11a", "ip14a", "ip15a", "ip20a", "zona30", "ip26a", "ip27a"];
 const DRAWN = {
-  CH: BASE, LI: BASE,
+  CH: [...BASE.filter((k) => k !== "ip26a"), "sdilena"], LI: [...BASE.filter((k) => k !== "ip26a"), "sdilena"],
   EE: ["b1", "b11", "b8", "b30", "b28", "b29", "ip11a", "ztp", "ip12", "ip14a", "ip20a", "zona30", "ip26a", "ip27a", "c8a", "c9a", "c10a", "c7a"],
   FI: [...BASE, "cyklozona"],
   IT: ["b1", "b11", "b8", "b30", "b28", "b29", "ip11a", "ztp", "ip14a", "ip15a", "zona30", "ip26a", "ip27a", "c8a", "c9a", "c10a", "c7a"],

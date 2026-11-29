@@ -53,9 +53,10 @@ test("Švýcarsko: značky SSV (2.49 zákaz zastavení, 2.50 zákaz stání, 4.0
   assert.equal(signFile({ k: "b20a", v: 30 }, null, "CH"), "2.30");
   assert.equal(signFile({ k: "ztp" }, null, "CH"), "4.17");
   assert.equal(plateFile({ k: "ztp" }, null, "CH"), "5.34.4");
-  assert.equal(signFile({ k: "sdilena" }, null, "CH"), null);
-  // The zones exactly (the review: Wohn- and Fussgängerzone were swapped).
-  assert.equal(signFile({ k: "ip26a" }, null, "CH"), "2.59.5", "obytná zóna = Begegnungszone");
+  // The zones exactly (the review: Wohn- and Fussgängerzone were swapped). A living street is a Begegnungszone, a shared
+  // zone (Bára 29. 11. 2026); Switzerland has no home zone of its own since 2002.
+  assert.equal(signFile({ k: "sdilena" }, null, "CH"), "2.59.5", "sdílená zóna = Begegnungszone");
+  assert.equal(signFile({ k: "ip26a" }, null, "CH"), null);
   assert.equal(signFile({ k: "ip27a" }, null, "CH"), "2.59.3", "pěší zóna = Fussgängerzone");
   assert.equal(signFile({ k: "zona30" }, null, "CH"), "2.59.1");
   assert.equal(signFile({ k: "c9a" }, null, "CH"), "2.63.1");

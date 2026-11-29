@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (44)
+## Opravy (výchozí zapnuto) (45)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -53,6 +53,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=ulickysve` | zapnuto | Ústí uliček podle obrysů ploch uliček podél ulice (ALLEY_REACH, ALLEY_MOUTH). | 2026-11-25 | – |
 | `?off=vsedomy` | zapnuto | Vzhled domu čte všechny budovy OSM, i bez podlaží a výšky. | 2026-11-25 | `evaluation/archive/all-buildings/REPORT.md` |
 | `?off=zabradli` | zapnuto | Zábradlí mostu na okraji ulice na mostě. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
+| `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
 ## Zdroje dat (50)
 

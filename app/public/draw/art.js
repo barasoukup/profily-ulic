@@ -7,6 +7,7 @@ import { el } from "./svg.js";
 const SPRITE_FILES = [
   "car-inbound", "car-outbound", "streetcar-inbound", "streetcar-outbound", "bus-inbound", "bus-outbound",
   "biker-01-inbound", "biker-01-outbound", "people-01", "people-05", "people-12", "people-20", "people-27",
+  "people-child-ball", "people-bags", "people-stroller",
   "tree", "bush",
   "car-sideways-left", "car-sideways-right", "car-angled-front-left", "car-angled-front-right",
   "bench-center", "cafe-seating-occupied", "bike-rack-perpendicular-left", "bikeshare-left",

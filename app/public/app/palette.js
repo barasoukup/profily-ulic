@@ -21,13 +21,14 @@ export const TYPE_HINTS = {
   obsluzna: tr("app.narrowRoadHousesParking"),
   delici: tr("app.stripBetweenDirectionsTraffic"),
   nastupiste: tr("app.wherePeopleWaitBoard"),
+  shared_space: tr("app.sharedSpaceHint"),
 };
 // Parts to add, grouped as people look for them.
 const PALETTE_GROUPS = [
   [tr("app.walking"), ["chodnik", "chodnik_kola", "nastupiste"]],
   // The shared path is first a cycling path in the lists (Bára).
   [tr("app.cycling"), ["cyklopruh", "ochranny_pruh", "pruh_piktokoridor", "cyklostezka", "stezka_sdilena"]],
-  [tr("app.carsBuses"), ["pruh", "parkovani", "bus", "bus_cyklo", "obsluzna", "krajnice"]],
+  [tr("app.carsBuses"), ["pruh", "parkovani", "bus", "bus_cyklo", "obsluzna", "krajnice", "shared_space"]],
   [tr("app.tram"), ["tramvaj_v_pruhu", "tramvaj_pruh", "tramvaj"]],
   [tr("common.railway"), ["railway"]],
   [tr("app.greeneryOther"), ["zelen", "stromorad", "predzahradka", "delici", "plocha", "zahradka", "zed"]],

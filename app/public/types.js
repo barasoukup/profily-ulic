@@ -35,6 +35,9 @@ export const TYPES = {
   railway: { label: t("common.railway"), color: "#9a948a", raised: true, rails: true },
   delici: { label: t("types.centralReserve"), color: "#b4b2a9", raised: true },
   plocha: { label: t("types.pavedArea"), color: "#cfccc2", raised: true },
+  // One surface for all, level with the paving and without kerbs (Bára 29. 11. 2026, zones.js): only where the data have
+  // one. Drawn with the people and vehicles of its zone (segment.zone).
+  shared_space: { label: t("types.sharedSpace"), color: "#d2c7b2", raised: true, sprite: "zone" },
   zahradka: { label: t("types.outdoorSeating"), color: "#d9c7a8", raised: true, sprite: "cafe" },
   // Rainwater management (Bára 12. 11. 2026, after Magdalena; Standardy hospodaření se srážkovými vodami na území
   // hl. m. Prahy, MHMP, ČVUT FSv, chap. 5.1): the surface objects as parts of their own, hdv: the standard's chapter.
@@ -66,13 +69,13 @@ export function underSize(s) {
   return { w: +Math.min(room, own.w ?? d.w ?? Math.max(0.3, s.width - 0.6)).toFixed(2), top: own.top ?? d.top, h: own.h ?? d.h };
 }
 // The parts that may have one; with a průleh above, a rýha under it is the standard's "průleh s podzemní rýhou" (5.1.8).
-export const UNDER_TYPES = ["zelen", "stromorad", "predzahradka", "delici", "pruleh", "chodnik", "chodnik_kola", "stezka_sdilena", "plocha", "parkovani", "nastupiste", "zahradka"];
+export const UNDER_TYPES = ["shared_space", "zelen", "stromorad", "predzahradka", "delici", "pruleh", "chodnik", "chodnik_kola", "stezka_sdilena", "plocha", "parkovani", "nastupiste", "zahradka"];
 // The paved parts that may be permeable (segment.permeable): true for permeable paving (joints, porous paving;
 // 5.1.2), "nezpevneny" for an unpaved surface (fine gravel, compacted earth, woodchips…: no paving at all, but the
 // rain soaks in too; Bára 12. 11. 2026).
 export const SURFACES = { "": t("types.ordinary"), true: t("types.permeablePaving"), nezpevneny: t("types.unpavedFineGravelCompacted") };
 // (Fable: an unpaved shoulder, access road or dividing strip could not be marked.)
-export const PERMEABLE_TYPES = ["chodnik", "chodnik_kola", "stezka_sdilena", "plocha", "parkovani", "zahradka", "cyklostezka", "krajnice", "obsluzna", "delici"];
+export const PERMEABLE_TYPES = ["shared_space", "chodnik", "chodnik_kola", "stezka_sdilena", "plocha", "parkovani", "zahradka", "cyklostezka", "krajnice", "obsluzna", "delici"];
 
 export const SOURCES = {
   dtm: { label: t("common.measuredSurfaceMap"), color: "#3b6d11" },
@@ -118,7 +121,7 @@ export const PARKING_POSITION = { on_kerb: t("types.onSidewalk"), half_on_kerb: 
 
 export const DEFAULT_WIDTH = {
   chodnik: 2.5, chodnik_kola: 2.5, stezka_sdilena: 3, predzahradka: 2, zelen: 2, stromorad: 2, nastupiste: 3, cyklostezka: 2.5, cyklopruh: 1.5, ochranny_pruh: 1.5, pruh_piktokoridor: 3.25, parkovani: 2,
-  pruleh: 2, ryha: 1, nadrz: 4, pruh: 3, obsluzna: 3, bus: 3.5, bus_cyklo: 4.25, tramvaj_v_pruhu: 3.25, tramvaj_pruh: 3.5, tramvaj: 3.5, railway: 4.5, delici: 1.5, plocha: 2, zahradka: 3, voda: 5, zed: 0.5, nezname: 2, krajnice: 1,
+  shared_space: 6, pruleh: 2, ryha: 1, nadrz: 4, pruh: 3, obsluzna: 3, bus: 3.5, bus_cyklo: 4.25, tramvaj_v_pruhu: 3.25, tramvaj_pruh: 3.5, tramvaj: 3.5, railway: 4.5, delici: 1.5, plocha: 2, zahradka: 3, voda: 5, zed: 0.5, nezname: 2, krajnice: 1,
 };
 
 // MTVU code (CTVUK_KOD) to segment type.
@@ -168,6 +171,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {boolean} [withBus] a tram track the buses use too
  * @property {boolean} [hatched] a hatched strip of the roadway (krajnice drawn so)
  * @property {boolean|string} [permeable] permeable surface (SURFACES)
+ * @property {string} [zone] a lane or a shared space in a zone: "home", "shared", "cycle", "cycleCars" (zones.js)
  */
 
 /**

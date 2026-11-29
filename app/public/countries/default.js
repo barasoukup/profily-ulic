@@ -7,6 +7,8 @@ import { t, mark } from "../i18n.js";
 import { norm } from "../norm-text.js";
 import { GROUP, fmt } from "../norms.js";
 
+const IZ10A = /\bIZ ?10a\b/i;
+
 const LANE_BY_GROUP = {
   // The standard is not public: no red warning, only the basic width (Fable).
   A: { min: 0, zaklad: 3.5, why: t("country.default.motorwayLaneCsn73") },
@@ -163,6 +165,12 @@ export default {
   houseLook: null,
   // What the state changes in drawing a look (profile.js): (look, info, city) → { terrace, blinds, boards, palette }.
   houseDetails: null,
+  // What OSM's living_street is (Bára 29. 11. 2026, zones.js): "home" an obytná zóna (Wohnstraße, woonerf; its lanes
+  // drawn with children at play, a pram, a cyclist and a slow car), "shared" a sdílená zóna (Begegnungszone, zone de
+  // rencontre: people with shopping, a cyclist, a car). A function (tags) → kind where the state decides by more.
+  livingStreet: "home",
+  // A shared zone besides living_street: OSM's shared_space=yes, or the sign IZ 10a in traffic_sign.
+  sharedZone: (tags) => tags.shared_space === "yes" || IZ10A.test(String(tags.traffic_sign || "")),
   // The search services asked where the map shows the state (ids of services in search/registry.js), besides RÚIAN.
   search: [],
   // What the state decides by the place of the cut, set on the city (app.js): async (lon, lat) → { … }, or null.

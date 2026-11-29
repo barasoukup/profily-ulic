@@ -25,7 +25,7 @@ export const LONG_FILES = {
 
 export const LONG_FUNCTIONS = {
   "app/public/ai-kerbs.js:parkFromAi": 121,
-  "app/public/app/editor.js:renderEditor": 250,
+  "app/public/app/editor.js:renderEditor": 248,
   "app/public/app/fit.js:fitLabels": 109,
   "app/public/derive/lanes.js:splitRoadway": 228,
   "app/public/dmvs.js:dtmAreas": 128,
@@ -33,6 +33,6 @@ export const LONG_FUNCTIONS = {
   "app/public/houses-america.js:drawAmerican": 566,
   "app/public/maplayers.js:createDataLayers": 199,
   "app/public/maplayers.js:draw": 167,
-  "app/public/signs.js:deriveSigns": 117,
+  "app/public/signs.js:deriveSigns": 105,
   "app/public/towns/plzen.js:parking": 110
 };

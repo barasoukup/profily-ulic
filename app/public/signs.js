@@ -6,6 +6,7 @@
 // MAX_PER_PART per part; rules of the whole street (speed, one-way, zones) under its driving lanes (Bára).
 import { t } from "./i18n.js";
 import { countryOf } from "./countries/index.js";
+import { zoneOf } from "./zones.js";
 
 export const MAX_PER_PART = 2;
 
@@ -41,7 +42,7 @@ export const SIGNS = {
 };
 // The parts each sign can stand under in Návrh (Bára: no motorway under a sidewalk). Signs drawn from the data stay
 // whatever part they are on.
-const LANE = ["pruh", "pruh_piktokoridor", "obsluzna", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh"];
+const LANE = ["pruh", "pruh_piktokoridor", "obsluzna", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "shared_space"];
 const WALK = ["chodnik", "chodnik_kola", "stezka_sdilena", "nastupiste"];
 const PARKING = ["parkovani"];
 const SIGN_PARTS = {
@@ -88,7 +89,7 @@ export const signDir = (country = "CZ") => countryOf(country).signs.dir;
 // C55: Denmark's C 55 (signs-DK/, the red ring of C 21 with the number); 329: Lithuania's (signs-LT/, the ring of 302).
 export const SPEED_TEMPLATES = new Set(["B20a", "253", "10a", "274", "2.30", "C55", "329"]);
 
-const ROAD = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "obsluzna"]);
+const ROAD = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "obsluzna", "shared_space"]);
 const CARRIAGEWAY = new Set([...ROAD, "parkovani", "cyklopruh", "ochranny_pruh", "krajnice", "tramvaj"]);
 const WALK_TYPES = new Set(["chodnik", "chodnik_kola", "stezka_sdilena"]);
 const yes = (v) => ["yes", "designated", "permissive"].includes(v);
@@ -101,6 +102,22 @@ const zoneSpeedOf = (country) => countryOf(country).signs.zoneSpeed || ZONE_SPEE
 // The town's speed without a sign (50 unless the state says otherwise: countries/<ISO>.js signs.townSpeed).
 const townSpeedOf = (tags, country) => countryOf(country).signs.townSpeed?.(tags) ?? 50;
 
+// The tags of each part's roadway (derive.js roads, by position: the segments run from extent[1] down to extent[0], the
+// roadways along the cut), the clicked way's where it is not known: (index of the part) → tags.
+export function roadTagsOf(profile, tags = {}) {
+  const own = new Map();
+  if (profile.roads?.length && profile.extent) {
+    let t = profile.extent[1];
+    profile.segments.forEach((s, i) => {
+      const mid = t - s.width / 2;
+      t -= s.width;
+      const r = profile.roads.find((x) => mid >= x.s && mid <= x.e);
+      if (r && ROAD.has(s.type)) own.set(i, r.tags);
+    });
+  }
+  return (i) => own.get(i) || tags;
+}
+
 // The rules of the street that belong to its driving lanes (Bára: no signs for the whole profile; speed and
 // one-way under the lanes they concern), in order of importance: the kind of road or zone, an entry ban.
 export function streetSigns(tags = {}, country = "CZ") {
@@ -110,11 +127,13 @@ export function streetSigns(tags = {}, country = "CZ") {
   // The ref goes with it: Spain tells an autopista (AP-…) from an autovía (countries/ES.js).
   if (hw === "motorway" || hw === "motorway_link") z.push({ k: "ip14a", ...(tags.ref && { ref: String(tags.ref) }) });
   else if (tags.motorroad === "yes") z.push({ k: "ip15a" });
-  if (hw === "living_street") z.push({ k: "ip26a" });
+  // The zone (zones.js): what a living street is, the state says (Bára 29. 11. 2026: CH, FR a shared zone); the shared
+  // zone (IZ 10a, vyhl. 386/2023) by the sign in traffic_sign, elsewhere also by shared_space=yes (countries/<ISO>.js sharedZone).
+  const kind = zoneOf(tags, country);
+  if (hw === "living_street") z.push({ k: kind === "shared" ? "sdilena" : "ip26a" });
   else if (hw === "pedestrian") z.push(yes(tags.bicycle) ? { k: "ip27a", plate: "kola" } : { k: "ip27a" });
-  else if (tags.cyclestreet === "yes" || tags.bicycle_road === "yes") z.push({ k: "cyklozona" });
-  // The shared zone (IZ 10a, vyhl. 386/2023): OSM has no tag of its own, only the sign itself (Bára: when the data say it).
-  else if (/\bIZ ?10a\b/i.test(String(tags.traffic_sign || ""))) z.push({ k: "sdilena" });
+  else if (kind === "cycle" || kind === "cycleCars") z.push({ k: "cyklozona" });
+  else if (kind === "shared") z.push({ k: "sdilena" });
   else if (/zone:?30$|:30$/.test(zone) && !/rural|urban$/.test(zone)) z.push({ k: "zona30" });
   // Entry bans of the whole street, with the exception of local traffic (destination).
   const ban = (v) => v === "no" || v === "destination" || v === "private";
@@ -138,19 +157,7 @@ export function deriveSigns(profile, tags = {}, ctx = {}) {
   const segs = profile.segments;
   const road = segs.map((s, i) => (ROAD.has(s.type) ? i : -1)).filter((i) => i >= 0);
   const lanes = road.filter((i) => segs[i].type !== "obsluzna");
-  // The tags of each lane's roadway (derive.js roads, by position: the segments run from extent[1] down to
-  // extent[0], the roadways along the cut), the clicked way's where it is not known.
-  const own = new Map();
-  if (profile.roads?.length && profile.extent) {
-    let t = profile.extent[1];
-    segs.forEach((s, i) => {
-      const mid = t - s.width / 2;
-      t -= s.width;
-      const r = profile.roads.find((x) => mid >= x.s && mid <= x.e);
-      if (r && lanes.includes(i)) own.set(i, r.tags);
-    });
-  }
-  const tagsOf = (i) => own.get(i) || tags;
+  const tagsOf = roadTagsOf(profile, tags);
   // The rules of each roadway, for all its lanes together (one-way, speed per lane).
   const groups = new Map();
   for (const i of lanes) {
