@@ -178,6 +178,11 @@ const CASES = [
   { name: "DK: token odmítnut (401), Photon DK", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: true, text: "Nørrebrogade", replies: [["api.dataforsyningen.dk", { status: 401 }], ...photonDK] },
   { name: "DK: bez tokenu, jen Photon DK", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: false, text: "Nørrebrogade", replies: photonDK },
   { name: "SK mapa: německý dotaz, Photon", services: ["zbgis"], center: BRATISLAVA, inCzechia: false, text: "Hauptstraße 5", replies: photonDE },
+  // Review 29. 11. 2026: the order of merging two services' items (PDOK merge 12 before Vienna 13) was not held by any case.
+  { name: "NL mapa: dotaz s Wien, položky PDOK i Vídně naráz", services: ["pdok"], center: AMSTERDAM, inCzechia: false, text: "Prinsengracht Wien",
+    replies: [...nlDoc, ["ADRESSENOGD", { features: [wienPoint("Prinsengasse 1", "Prinsengasse", "1", "1010", 16.37, 48.21)] }]] },
+  // …nor Denmark without the token when Photon finds nothing: Photon is asked once (gsearch-photon only with the token, gsearchReady).
+  { name: "DK: bez tokenu, Photon DK prázdný, podruhé se neptá", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: false, text: "Nørrebrogade", replies: [["photon.komoot.io", { features: [] }]] },
 ];
 
 async function runCase(c) {
