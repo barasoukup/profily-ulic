@@ -13,8 +13,10 @@ const bike = (forward) => (forward ? "biker-01-outbound" : "biker-01-inbound");
 export function zoneCast(zone, { w, forward, odd, car }) {
   const auto = forward ? "car-outbound" : "car-inbound";
   if (zone === "cycle" || zone === "cycleCars") {
-    const out = zone === "cycleCars" && car && !odd && w >= 300 ? [[auto, 0.5]] : [];
-    return [...out, ...(w >= 220 ? [[bike(true), 0.38], [bike(false), 0.62]] : [[bike(forward), 0.5]])];
+    // Where cars may come, one in the first lane with a cyclist beside it (both judges of 29. 11. 2026: a cyclist drawn
+    // over the car was unclear).
+    if (zone === "cycleCars" && car && !odd && w >= 180) return [[auto, 0.42], [bike(forward), 0.86]];
+    return w >= 220 ? [[bike(true), 0.38], [bike(false), 0.62]] : [[bike(forward), 0.5]];
   }
   const [kid, other] = zone === "home" ? ["people-child-ball", "people-stroller"] : ["people-bags", "people-12"];
   if (odd) return w >= 300 ? [[bike(forward), 0.5], [other, 0.2], [kid, 0.82]] : [[other, 0.5]];

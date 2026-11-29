@@ -145,6 +145,8 @@ function drawSegment(hs) {
   if (s.under) undersLater.push([s, x, w]);
   if (t.water) drawWaterPart(g, s, x, w, top, segs[i - 1], segs[i + 1]);
   if (s.permeable) drawPermeable(g, x, w, top, s.permeable === "nezpevneny");
+  // A shared space: the joints of its paving, one surface from edge to edge (no kerb, no lane marking).
+  else if (s.type === "shared_space") for (let jx = x + 25; jx < x + w - 10; jx += 50) el("rect", { x: jx, y: top, width: 2, height: 10, fill: "#b9ad96" }, g);
   if (t.marked) {
     // A reserved tram lane: a wide solid line (25 cm) on the roadway where a part that is no tram lies beside.
     if (!TYPES[segs[i - 1]?.type]?.tracks) el("rect", { x: x + 4, y: top - 3, width: 25, height: 4, fill: "#f2f0ea" }, g);

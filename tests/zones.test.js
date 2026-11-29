@@ -74,14 +74,16 @@ test("jednolitá plocha jen bez obrub: jedna vozovka mapy od fasády k fasádě"
   assert.deepEqual(q.segments.map((s) => [s.type, s.zone]), [["shared_space", "shared"]]);
 });
 
-test("jednolitá plocha v odhadu jen bez chodníku v OSM; s plochou nebo chodníkem v datech zůstává pruh", () => {
+test("jednolitá plocha v odhadu jen tam, kde OSM říká sidewalk=no; s plochou nebo chodníkem v datech zůstává pruh", () => {
   const est = () => ({ segments: [seg("pruh", 4.5, "odhad")] });
   const a = est();
-  markZones(a, living, { code: "DE" });
+  markZones(a, { ...living, sidewalk: "no" }, { code: "DE" });
   assert.equal(a.segments[0].type, "shared_space");
-  const b = est();
-  markZones(b, { ...living, sidewalk: "both" }, { code: "DE" });
-  assert.equal(b.segments[0].type, "pruh");
+  for (const tags of [living, { ...living, sidewalk: "both" }]) {
+    const b = est();
+    markZones(b, tags, { code: "DE" });
+    assert.equal(b.segments[0].type, "pruh", "chybějící značka chodníku v OSM není důkaz");
+  }
   const c = { segments: [seg("plocha", 1), seg("pruh", 3)] };
   markZones(c, living, { code: "CZ", measured: true });
   assert.deepEqual(c.segments.map((s) => s.type), ["plocha", "pruh"]);
