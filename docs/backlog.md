@@ -431,6 +431,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
   dál načtou: převodní tabulka starý → nový název při čtení (jako `legacy-cs-keys.json` u textů), zapisuje se jen nová podoba.
   Test, že každý starý název má převod a starý soubor/odkaz dá stejný profil.
 - Před tím: seznam všech českých id v datech a adresách; Worker logu a D1 nasazuje Bára.
+- ~~Hotovo ve větvi `english-ids` (29. 11. 2026): `app/public/legacy-ids.js`, seznam `docs/english-ids.md`, test `tests/legacy-ids.test.js`.~~ Zbývá: nasadit Worker před webem (`logging/README.md`), jednorázové skripty `evaluation/` mimo `lib/`, `replay/`, `ortho-osm/` převést, až se použijí.
 
 ## Na příště: nepřátelská recenze přestavby (Bára 28. 11. 2026, první krok 29. 11.)
 - Fable zkritizuje všechno nové z přestavby 27.–28. 11. (commity `b62f8174..95de6008`): kroky 5–20 plánu úklidu
