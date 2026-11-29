@@ -19,8 +19,8 @@ export const TWO_WAY_SPLIT_COUNTED = 4.0;
 export function splitTwoWayLane(segments, tags = {}) {
   // OSM lanes=1 on a two-way road is a single-lane road (passing places): kept.
   if (isOnewayTags(tags) || tags.junction === "roundabout" || tags.lanes === "1" || ["living_street", "pedestrian", "service", "track"].includes(tags.highway)) return 0;
-  const lanes = segments.filter((s) => s.type === "pruh");
-  if (lanes.length !== 1 || segments.some((s) => /^tramvaj|^bus/.test(s.type))) return 0;
+  const lanes = segments.filter((s) => s.type === "lane");
+  if (lanes.length !== 1 || segments.some((s) => /^tram|^bus/.test(s.type))) return 0;
   const lane = lanes[0];
   let i = segments.indexOf(lane), n = 1;
   // Where OSM counts two lanes or more, a shoulder of 1.5 m or more beside the single lane is the other lane: the
@@ -28,14 +28,14 @@ export function splitTwoWayLane(segments, tags = {}) {
   // with trolley wires and no parked cars). Narrower shoulders from edge lines stay (Bára).
   // One shoulder only, the narrower one where both are that wide (Práznovská cesta: 2.27 | 3.9 | 3.43 m).
   if ((+tags.lanes || 0) >= 2) {
-    const r = segments[i + 1]?.type === "krajnice" && segments[i + 1].width >= 1.5 ? segments[i + 1].width : Infinity;
-    const l = segments[i - 1]?.type === "krajnice" && segments[i - 1].width >= 1.5 ? segments[i - 1].width : Infinity;
+    const r = segments[i + 1]?.type === "shoulder" && segments[i + 1].width >= 1.5 ? segments[i + 1].width : Infinity;
+    const l = segments[i - 1]?.type === "shoulder" && segments[i - 1].width >= 1.5 ? segments[i - 1].width : Infinity;
     if (r < Infinity && r <= l) n++;
     else if (l < Infinity) { i--; n++; }
   }
   const width = round(segments.slice(i, i + n).reduce((a, x) => a + x.width, 0));
-  const beside = [segments[i - 1], segments[i + n]].some((x) => x?.type === "parkovani");
-  const split = (+tags.lanes || 0) >= 2 && beside && !ORTHO_P.off?.has("pocetpruhu") ? TWO_WAY_SPLIT_COUNTED : TWO_WAY_SPLIT;
+  const beside = [segments[i - 1], segments[i + n]].some((x) => x?.type === "parking");
+  const split = (+tags.lanes || 0) >= 2 && beside && !ORTHO_P.off?.has("lanecount") ? TWO_WAY_SPLIT_COUNTED : TWO_WAY_SPLIT;
   if (!(width >= split - 1e-6)) return 0;
   const half = round(width / 2);
   const { turn, ...rest } = lane;
@@ -48,25 +48,25 @@ export function splitTwoWayLane(segments, tags = {}) {
 // of 5.6–6.1 m as one lane; 1000 Slovak cuts): the cap's rule after them too (Bára: lane 4 m, local 4.5 m, the rest a
 // shoulder, drawn from 1 m, an estimate). The shoulder goes to the lane's kerb side (both halves where both sides
 // are kerbs and the rest is two shoulders); a lane between lanes stays. Not in a zone.
-const DRIVE = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "obsluzna", "krajnice", "cyklopruh", "ochranny_pruh", "tramvaj"]);
+const DRIVE = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "access_road", "shoulder", "cycle_lane", "advisory_cycle_lane", "tramway"]);
 
 // A pedestrian zone is a sidewalk (Bára 17. 11. 2026: "pěší zóna je vlastně chodník, měla by se kreslit s lidmi, ne
 // s auty"; a living street or a shared zone keeps its lane): the lanes and shoulders of a highway=pedestrian become
 // sidewalk, joined with the sidewalks beside them. Trams, bicycles and parking stay. A roadway the technical map
 // really draws there stays a lane (measured; Bára: "pokud je v datech fakt pruh, tak nakreslit, ale spíš se tomu
 // vyhýbat"): only the estimate's lanes go. Returns the parts changed (?off=pesizona).
-const ZONE_ROAD = new Set(["pruh", "pruh_piktokoridor", "krajnice", "obsluzna"]);
+const ZONE_ROAD = new Set(["lane", "sharrow_lane", "shoulder", "access_road"]);
 export function pedestrianZone(segments, tags = {}, { measured = false } = {}) {
-  if (tags.highway !== "pedestrian" || measured || ORTHO_P.off?.has("pesizona")) return 0;
+  if (tags.highway !== "pedestrian" || measured || ORTHO_P.off?.has("pedzone")) return 0;
   let n = 0;
-  for (const s of segments) if (ZONE_ROAD.has(s.type)) { s.type = "chodnik"; delete s.dir; delete s.lanes; n++; }
+  for (const s of segments) if (ZONE_ROAD.has(s.type)) { s.type = "sidewalk"; delete s.dir; delete s.lanes; n++; }
   // What the estimate left unknown in a pedestrian zone (wider paving than it dares to call anything) is the zone's
   // own walking surface too.
-  for (const s of segments) if (s.type === "nezname" && s.source !== "user") { s.type = "chodnik"; n++; }
+  for (const s of segments) if (s.type === "unknown" && s.source !== "user") { s.type = "sidewalk"; n++; }
   if (!n) return 0;
   for (let i = segments.length - 1; i > 0; i--) {
     const [a, b] = [segments[i - 1], segments[i]];
-    if (a.type === "chodnik" && b.type === "chodnik" && !a.items?.length && !b.items?.length) { a.width = +(a.width + b.width).toFixed(2); if (a.e !== undefined && b.e !== undefined) a.e = Math.max(a.e, b.e); segments.splice(i, 1); }
+    if (a.type === "sidewalk" && b.type === "sidewalk" && !a.items?.length && !b.items?.length) { a.width = +(a.width + b.width).toFixed(2); if (a.e !== undefined && b.e !== undefined) a.e = Math.max(a.e, b.e); segments.splice(i, 1); }
   }
   return n;
 }
@@ -77,19 +77,19 @@ export function capWideLanes(segments, tags = {}) {
   let n = 0;
   for (let i = segments.length - 1; i >= 0; i--) {
     const lane = segments[i];
-    if (lane.type !== "pruh" || !(lane.width - cap >= KRAJNICE_MIN - 1e-6)) continue;
-    const nL = segments[i - 1], nR = segments[i + 1], isK = (x) => x?.type === "krajnice";
+    if (lane.type !== "lane" || !(lane.width - cap >= KRAJNICE_MIN - 1e-6)) continue;
+    const nL = segments[i - 1], nR = segments[i + 1], isK = (x) => x?.type === "shoulder";
     const kerbL = !DRIVE.has(nL?.type) || isK(nL), kerbR = !DRIVE.has(nR?.type) || isK(nR);
     if (!kerbL && !kerbR) continue;
     const excess = round(lane.width - cap);
     // A shoulder already beside the lane takes the rest (no two shoulders side by side: Chorvátska, Viedenská).
     const into = isK(nR) ? nR : isK(nL) ? nL : null;
     if (into) {
-      into.width = round(into.width + excess); into.source = "odhad";
+      into.width = round(into.width + excess); into.source = "estimate";
       lane.width = cap; n++; continue;
     }
     const both = kerbL && kerbR && excess >= 2 * KRAJNICE_MIN - 1e-6;
-    const sh = (w) => ({ type: "krajnice", width: round(w), source: "odhad" });
+    const sh = (w) => ({ type: "shoulder", width: round(w), source: "estimate" });
     const parts = both ? [sh(excess / 2), { ...lane, width: cap }, sh(excess - round(excess / 2))]
       : kerbR ? [{ ...lane, width: cap }, sh(excess)] : [sh(excess), { ...lane, width: cap }];
     segments.splice(i, 1, ...parts);
@@ -102,8 +102,8 @@ export function capWideLanes(segments, tags = {}) {
 // a town's passport filler; 11 of 35 missing cycle tracks on 995 Slovak streets after fix 5: Pod Párovcami's 4.15 m
 // shoulder, Wolkerova's paved area): a strip of its width (OSM width, else 2 m one-way, 2.5 m) cut out of the part about
 // its line; scraps under 0.3 m go to it. Not where a bicycle part lies within 2 m. cross: [{ at (m from A), tags }].
-const CARVE_BIKE = new Set(["plocha", "krajnice", "nezname", "zelen"]);
-const BIKE_PARTS = new Set(["cyklostezka", "cyklopruh", "ochranny_pruh", "chodnik_kola", "stezka_sdilena", "bus_cyklo"]);
+const CARVE_BIKE = new Set(["paved_area", "shoulder", "unknown", "green"]);
+const BIKE_PARTS = new Set(["cycle_track", "cycle_lane", "advisory_cycle_lane", "sidewalk_bikes", "shared_path", "bus_bike"]);
 const isCycleWay = (t) => t.highway === "cycleway" || (["path", "footway"].includes(t.highway) && t.bicycle === "designated");
 export function carveCycleways(segments, cross = []) {
   let n = 0;
@@ -114,7 +114,7 @@ export function carveCycleways(segments, cross = []) {
     const part = segments[i];
     // Green a map measured stays green (Ostrava, Na Jízdárně: the technical map's 2.15 m strip); a measured paved area
     // may hold the cycle track (Wolkerova: the passport's "other" area).
-    if (!CARVE_BIKE.has(part.type) || (part.type === "zelen" && ["dtm", "pasport"].includes(part.source))) continue;
+    if (!CARVE_BIKE.has(part.type) || (part.type === "green" && ["dtm", "passport"].includes(part.source))) continue;
     let y = 0;
     const near = segments.some((s) => { const s0 = y; y += s.width; return BIKE_PARTS.has(s.type) && s0 - 2 < c.at && c.at < y + 2; });
     if (near) continue;
@@ -124,7 +124,7 @@ export function carveCycleways(segments, cross = []) {
     if (x + part.width - b < 0.3) b = x + part.width;
     const pieces = [];
     if (a - x > 0) pieces.push({ ...part, width: round(a - x) });
-    pieces.push({ type: "cyklostezka", width: round(b - a), source: "osm" });
+    pieces.push({ type: "cycle_track", width: round(b - a), source: "osm" });
     if (x + part.width - b > 0) pieces.push({ ...part, width: round(x + part.width - b) });
     segments.splice(i, 1, ...pieces);
     n++;
@@ -138,8 +138,8 @@ export function carveCycleways(segments, cross = []) {
 // never out of a map's own surfaces (source dtm, pasport), not where a bicycle part lies already at that edge. Its
 // direction: the side's traffic, against it for opposite_track or cycleway:<side>:oneway=-1, none for oneway=no.
 // along: the profile looks along the way's geometry (the way's left is the profile's left).
-const TRACK_FROM = new Set(["krajnice", "chodnik", "plocha", "nezname", "zelen"]);
-const OUTER_ROAD = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "obsluzna", "parkovani"]);
+const TRACK_FROM = new Set(["shoulder", "sidewalk", "paved_area", "unknown", "green"]);
+const OUTER_ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "access_road", "parking"]);
 export function trackAlongRoad(segments, tags = {}, along = true) {
   const first = segments.findIndex((s) => OUTER_ROAD.has(s.type)), last = segments.findLastIndex((s) => OUTER_ROAD.has(s.type));
   if (first < 0) return 0;
@@ -155,19 +155,19 @@ export function trackAlongRoad(segments, tags = {}, along = true) {
     // The run of estimated parts beyond the edge that may give way.
     let q = edge + step, got = 0;
     const taken = [];
-    while (got < want && segments[q] && TRACK_FROM.has(segments[q].type) && !["dtm", "pasport"].includes(segments[q].source)) {
+    while (got < want && segments[q] && TRACK_FROM.has(segments[q].type) && !["dtm", "passport"].includes(segments[q].source)) {
       taken.push(q); got += segments[q].width; q += step;
     }
     if (!taken.length || got < 0.5) continue;
     // The estimate's sidewalk there often holds the track too (the orthophoto shows no kerb between them: Børsgade,
     // Nordre Fasanvej): where no other sidewalk lies beyond, it keeps 1 m when the track still gets 0.8 m.
-    const walkBeyond = segments.some((x, r) => (step > 0 ? r > taken.at(-1) : r < taken.at(-1)) && x.type === "chodnik");
-    const reserve = taken.some((r) => segments[r].type === "chodnik") && !walkBeyond && got - 1 >= 0.8 ? 1 : 0;
+    const walkBeyond = segments.some((x, r) => (step > 0 ? r > taken.at(-1) : r < taken.at(-1)) && x.type === "sidewalk");
+    const reserve = taken.some((r) => segments[r].type === "sidewalk") && !walkBeyond && got - 1 >= 0.8 ? 1 : 0;
     const width = round(Math.min(want, got - reserve));
     const rightTraffic = (pSide === "R") !== !!country.leftHand;
     const contra = tags[`cycleway:${pSide === "L" ? (along ? "left" : "right") : along ? "right" : "left"}`] === "opposite_track" || st.trackOneway === "-1";
     const dir = st.trackOneway === "no" ? undefined : (rightTraffic !== contra ? "forward" : "backward");
-    const track = { type: "cyklostezka", width, source: st.trackWidth ? "osm" : "odhad", ...(dir && { dir }) };
+    const track = { type: "cycle_track", width, source: st.trackWidth ? "osm" : "estimate", ...(dir && { dir }) };
     // What stays of the last part taken (scraps under 0.3 m go to the track).
     const lastQ = taken.at(-1), rest = round(got - width);
     const keep = rest >= 0.3 ? [{ ...segments[lastQ], width: rest }] : [];
@@ -183,18 +183,18 @@ export function trackAlongRoad(segments, tags = {}, along = true) {
 // Pluhová 1.67 + 2.43 m, Topoľčianska 3.67 + 4.63 m): the shoulders side by side are the roadway, one lane under 5 m,
 // a two-way street's two from 5 m, a one-way street's OSM lanes while each keeps 2.5 m.
 export function lanesFromShoulders(segments, tags = {}) {
-  if (segments.some((s) => DRIVE.has(s.type) && s.type !== "krajnice")) return 0;
-  let i = segments.findIndex((s) => s.type === "krajnice");
+  if (segments.some((s) => DRIVE.has(s.type) && s.type !== "shoulder")) return 0;
+  let i = segments.findIndex((s) => s.type === "shoulder");
   if (i < 0) return 0;
   let j = i;
-  while (segments[j + 1]?.type === "krajnice") j++;
+  while (segments[j + 1]?.type === "shoulder") j++;
   const width = round(segments.slice(i, j + 1).reduce((a, s) => a + s.width, 0));
   if (width < 2.5) return 0;
   const oneway = isOnewayTags(tags);
   // One-way: OSM's lanes, else lanes of about 3.5 m; each at least 2.5 m.
   const n = oneway ? Math.max(1, Math.min(+tags.lanes || Math.round(width / 3.5), Math.floor(width / 2.5))) : width >= TWO_WAY_SPLIT ? 2 : 1;
   const src = segments[i].source;
-  const lanes = Array.from({ length: n }, (_, q) => ({ type: "pruh", width: round(q === n - 1 ? width - round(width / n) * (n - 1) : width / n), source: src,
+  const lanes = Array.from({ length: n }, (_, q) => ({ type: "lane", width: round(q === n - 1 ? width - round(width / n) * (n - 1) : width / n), source: src,
     dir: oneway ? undefined : n === 2 ? ((q === 0) !== !!country.leftHand ? "backward" : "forward") : undefined }));
   segments.splice(i, j - i + 1, ...lanes);
   return 1;

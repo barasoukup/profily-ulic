@@ -1,5 +1,5 @@
 // Draws the link preview image (Open Graph, 1200 × 630) from the app's own drawing code: a sample
-// street profile beside the app's name, for the whole Czech Republic (the default, "cesko", drawn with Prague's
+// street profile beside the app's name, for the whole Czech Republic (the default, "czechia", drawn with Prague's
 // illustrations) or for one city. Writes an SVG; the PNG the
 // page links (app/public/og.png) is made from it with any SVG renderer. On a Mac, Quick Look
 // renders squares only, so: set the SVG to viewBox="0 -285 1200 1200" and height="1200", then
@@ -12,14 +12,14 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "app", "public");
 const out = process.argv[2] || "og.svg";
 const { NAMES, SITES } = await import("./cities.mjs");
-const cityId = SITES[process.argv[3]] || process.argv[3] === "praha" ? process.argv[3] : "cesko";
+const cityId = SITES[process.argv[3]] || process.argv[3] === "prague" ? process.argv[3] : "czechia";
 // The country's card is drawn with Prague's illustrations (T3, Prague's furniture; Bára: not Streetmix's green trams).
-const artCity = cityId === "cesko" ? "praha" : cityId;
-if (artCity !== "praha") globalThis.PROFILY_CITY = artCity;
+const artCity = cityId === "czechia" ? "prague" : cityId;
+if (artCity !== "prague") globalThis.PROFILY_CITY = artCity;
 // Words of the card per city: name suffix, "…ulic", data line, credit.
-const T = cityId === "cesko"
+const T = cityId === "czechia"
   ? { name: "", adj: "českých", data: "z technických map a OSM.", credit: "kraje a města, ČÚZK, IPR Praha, OSM" }
-  : cityId === "praha"
+  : cityId === "prague"
   ? { name: "", adj: "pražských", data: "z dat IPR a OSM.", credit: "IPR Praha, OSM" }
   : { name: ` · ${NAMES[cityId]}`, adj: SITES[cityId].adjPl, data: SITES[cityId].ogData || "z dat města a OSM.", credit: SITES[cityId].ogCredit || `Statutární město ${NAMES[cityId]}, OSM` };
 
@@ -50,18 +50,18 @@ const { city } = await import("../app/public/city.js");
 const trolleyOnly = city.artMap?.["trolleybus-inbound"] && !city.artMap["streetcar-inbound"];
 const profile = trolleyOnly ? {
   segments: [
-    { type: "chodnik", width: 3.5 }, { type: "stromorad", width: 2 }, { type: "pruh", width: 3.25, dir: "backward" },
-    { type: "bus", width: 3.5, dir: "forward", trolley: true }, { type: "parkovani", width: 2, orient: "podelne" },
-    { type: "chodnik", width: 3.5, items: [{ kind: "lampa", f: 0.15 }] },
+    { type: "sidewalk", width: 3.5 }, { type: "tree_row", width: 2 }, { type: "lane", width: 3.25, dir: "backward" },
+    { type: "bus", width: 3.5, dir: "forward", trolley: true }, { type: "parking", width: 2, orient: "parallel" },
+    { type: "sidewalk", width: 3.5, items: [{ kind: "lamp", f: 0.15 }] },
   ],
-  edges: { left: "budova", leftInfo: { levels: 4, cornice: 4, roofType: 1, km: 0.5 }, right: "budova", rightInfo: { levels: 3, cornice: 3, roofType: 1, km: 0.6 } },
+  edges: { left: "building", leftInfo: { levels: 4, cornice: 4, roofType: 1, km: 0.5 }, right: "building", rightInfo: { levels: 3, cornice: 3, roofType: 1, km: 0.6 } },
 } : {
   segments: [
-    { type: "chodnik", width: 3.5, items: [{ kind: "lavicka", f: 0.5 }] }, { type: "zelen", width: 2 }, { type: "cyklopruh", width: 1.75, dir: "backward" },
-    { type: "tramvaj_v_pruhu", width: 3.25, dir: "backward" }, { type: "tramvaj_v_pruhu", width: 3.25, dir: "forward" },
-    { type: "parkovani", width: 2, orient: "podelne" }, { type: "chodnik", width: 3.5, items: [{ kind: "lampa", f: 0.15 }] },
+    { type: "sidewalk", width: 3.5, items: [{ kind: "bench", f: 0.5 }] }, { type: "green", width: 2 }, { type: "cycle_lane", width: 1.75, dir: "backward" },
+    { type: "tram_mixed", width: 3.25, dir: "backward" }, { type: "tram_mixed", width: 3.25, dir: "forward" },
+    { type: "parking", width: 2, orient: "parallel" }, { type: "sidewalk", width: 3.5, items: [{ kind: "lamp", f: 0.15 }] },
   ],
-  edges: { left: "budova", leftInfo: { levels: 5, cornice: 5, roofType: 1, km: 2 }, right: "budova", rightInfo: { levels: 6, cornice: 5, roof: 1, roofType: 3, km: 3, period: 1950, block: { length: 120, width: 80, fill: 0.45, parts: 12 } } },
+  edges: { left: "building", leftInfo: { levels: 5, cornice: 5, roofType: 1, km: 2 }, right: "building", rightInfo: { levels: 6, cornice: 5, roof: 1, roofType: 3, km: 3, period: 1950, block: { length: 120, width: 80, fill: 0.45, parts: 12 } } },
 };
 const svg = buildSvg(profile, { signs: false });
 const [vx, vy, vw, vh] = svg.attrs.viewBox.split(" ").map(Number);

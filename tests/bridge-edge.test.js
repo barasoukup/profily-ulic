@@ -23,7 +23,7 @@ test("mostovka: úsek řezu na mostovce, jen u ulice na mostě a jen když mosto
   assert.equal(deckSpans([way, deck(10, -8, 9, { layer: "2" })], frame, dir, way), null);
   assert.equal(deckSpans([way, deck(10, 3, 9)], frame, dir, way), null);
   // ?off=mostdeska: as before.
-  P.off = new Set(["mostdeska"]);
+  P.off = new Set(["bridgedeck"]);
   assert.equal(deckSpans([way, deck(10, -8, 9)], frame, dir, way), null);
   P.off = undefined;
 });
@@ -45,35 +45,35 @@ test("mostovka rozřezaná dlaždicemi se zase spojí, dvě mostovky zůstanou z
 });
 
 test("zábradlí na okraji mostu: u konce na hraně mostovky, ne u budovy ani mimo most", () => {
-  const prof = () => ({ extent: [-8, 9], edges: { left: "volno", right: "volno" }, segments: [{ type: "chodnik", width: 3 }, { type: "pruh", width: 11 }, { type: "chodnik", width: 3 }] });
+  const prof = () => ({ extent: [-8, 9], edges: { left: "open", right: "open" }, segments: [{ type: "sidewalk", width: 3 }, { type: "lane", width: 11 }, { type: "sidewalk", width: 3 }] });
   const decks = { spans: [{ s: -8.3, e: 9.2 }], axis: 0 };
   const p = prof();
   assert.deepEqual(bridgeRailings(p, way, decks, null), ["B", "A"]);
-  assert.deepEqual(p.segments[0].items, [{ kind: "zabradli", f: 0, bridge: true }]);
-  assert.deepEqual(p.segments[2].items, [{ kind: "zabradli", f: 1, bridge: true }]);
+  assert.deepEqual(p.segments[0].items, [{ kind: "railing", f: 0, bridge: true }]);
+  assert.deepEqual(p.segments[2].items, [{ kind: "railing", f: 1, bridge: true }]);
   // Again: no second railing.
   assert.deepEqual(bridgeRailings(p, way, decks, null), []);
   // A building at the left, the deck far beyond the right end: none there.
-  const q = { ...prof(), edges: { left: "budova", right: "volno" } };
+  const q = { ...prof(), edges: { left: "building", right: "open" } };
   assert.deepEqual(bridgeRailings(q, way, { spans: [{ s: -20, e: 9.2 }], axis: 0 }, null), []);
   // No deck mapped: at an end in open space after a sidewalk (derive.js ends a bridge so).
   assert.deepEqual(bridgeRailings(prof(), way, null, null), ["B", "A"]);
   // Not on a bridge; ?off=zabradli.
   assert.deepEqual(bridgeRailings(prof(), { ...way, tags: { highway: "primary" } }, null, null), []);
-  P.off = new Set(["zabradli"]);
+  P.off = new Set(["railing"]);
   assert.deepEqual(bridgeRailings(prof(), way, decks, null), []);
   P.off = undefined;
 });
 
 test("měkký konec odhadu nepřesáhne hranu mostovky", () => {
-  const r = { extent: [-12, 12], edges: { left: "volno", right: "volno" }, segments: [{ type: "chodnik", width: 6 }, { type: "pruh", width: 12 }, { type: "chodnik", width: 6 }] };
+  const r = { extent: [-12, 12], edges: { left: "open", right: "open" }, segments: [{ type: "sidewalk", width: 6 }, { type: "lane", width: 12 }, { type: "sidewalk", width: 6 }] };
   const out = trimToEnds(r, { A: -8, B: 8, soft: { A: true, B: true }, cap: { B: 9 } });
   assert.deepEqual(out.extent, [-12, 9]);
   assert.equal(out.segments[0].width, 3);
 });
 
 test("zábradlí na okraji jde do Streetmixu jako plot", () => {
-  const { data } = toStreetmix({ segments: [{ type: "chodnik", width: 3, items: [{ kind: "zabradli", f: 0 }] }, { type: "pruh", width: 3 }], edges: { left: "volno", right: "volno" } }, "Most");
+  const { data } = toStreetmix({ segments: [{ type: "sidewalk", width: 3, items: [{ kind: "railing", f: 0 }] }, { type: "lane", width: 3 }], edges: { left: "open", right: "open" } }, "Most");
   assert.equal(data.street.boundary.left.variant, "fence");
   assert.equal(data.street.boundary.right.variant, "parking-lot");
 });

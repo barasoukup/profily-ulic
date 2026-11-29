@@ -19,37 +19,37 @@ const AT_LANE_BY_GROUP = {
   D: { min: 2.5, zaklad: 2.5, why: t("country.at.laneLocalStreetTwo") },
 };
 function limitsAT(s, segs, i) {
-  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parkovani");
+  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking");
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 1.5, zaklad: 2, why: norm("sidewalk", [[null, 2], ["exc", 1.5]], ["Wiener Projektierungshandbuch", "STEP 2025"]) };
-    case "stezka_sdilena":
+    case "shared_path":
       return parking ? { min: 3.05, zaklad: 3.75, why: t("country.at.sharedPathPedestriansCyclists") }
         : { min: 2.8, zaklad: 3.5, why: t("country.at.sharedPathPedestriansCyclistsLeast") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return { min: 0, zaklad: 2.75, why: t("country.at.turningLaneAbout2") };
       return AT_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || AT_LANE;
     case "bus":
       return { min: 0, zaklad: 3.5, why: norm("busLane", [[null, 3.5]], ["Wiener Projektierungshandbuch", ["chapter", "2"]]) };
-    case "bus_cyklo":
+    case "bus_bike":
       return { min: 0, zaklad: 4, why: t("country.at.busLaneCyclists4") };
-    case "cyklopruh": case "ochranny_pruh": {
+    case "cycle_lane": case "advisory_cycle_lane": {
       // Radfahrstreifen and Mehrzweckstreifen have the same widths (RVS 03.02.13, tables 7 and 8).
       if (parking) {
-        const perp = parking.orient === "kolme" || parking.orient === "sikme";
+        const perp = parking.orient === "perpendicular" || parking.orient === "angled";
         return perp
           ? { min: 2.5, zaklad: 2.5, why: t("country.at.cycleLaneBesidePerpendicular") }
           : { min: 2, zaklad: 2, why: t("country.at.cycleLaneBesideParallel") };
       }
       return { min: 1.5, zaklad: 1.5, why: t("country.at.cycleLane15") };
     }
-    case "cyklostezka":
+    case "cycle_track":
       return parking ? { min: 1.75, zaklad: 2.05, why: t("country.at.cycleTrackBesideParallel") }
         : { min: 1.5, zaklad: 1.8, why: t("country.at.oneWayCycleTrack") };
-    case "nastupiste":
+    case "platform":
       return { min: 2.5, zaklad: 3.3, why: t("country.at.stopPlatformShelterLeast") };
-    case "parkovani":
-      return s.orient === "kolme" || s.orient === "sikme" ? null : { min: 2, zaklad: 2, why: norm("parallelParking", [[null, 2]], ["Wiener Projektierungshandbuch"]) };
+    case "parking":
+      return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 2, zaklad: 2, why: norm("parallelParking", [[null, 2]], ["Wiener Projektierungshandbuch"]) };
     default:
       return null;
   }
@@ -61,10 +61,10 @@ function limitsAT(s, segs, i) {
 // space or a cycle lane (markings), nor a one-way sign facing the driver (Einbahnstraße is a plate along the street), so those are not drawn.
 const AT_CODE = { b1: "§ 52 Z 1", b11: "§ 52 Z 6c", b8: "§ 52 Z 8c", b30: "§ 52 Z 14b", b20a: "§ 52 Z 10a", b28: "§ 52 Z 13b",
   b29: "§ 52 Z 13a", c8a: "§ 52 Z 16", c9a: "§ 52 Z 17a", c10a: "§ 52 Z 17a", c7a: "§ 52 Z 17",
-  ip11a: "§ 53 Z 1a", ip14a: "§ 53 Z 8a", ip15a: "§ 53 Z 8c", ip20a: "§ 53 Z 25", zona30: "§ 52 Z 11a", ip26a: "§ 53 Z 9c",
-  ip27a: "§ 53 Z 9a", cyklozona: "§ 53 Z 26", sdilena: "§ 53 Z 9e" };
+  ip11a: "§ 53 Z 1a", ip14a: "§ 53 Z 8a", ip15a: "§ 53 Z 8c", ip20a: "§ 53 Z 25", zone30: "§ 52 Z 11a", ip26a: "§ 53 Z 9c",
+  ip27a: "§ 53 Z 9a", cycle_zone: "§ 53 Z 26", shared_zone: "§ 53 Z 9e" };
 const AT_FILE = { b1: "1", b11: "6c", b8: "8c", b30: "14b", b28: "13b", b29: "13a", c8a: "16", c9a: "17a-a", c10a: "17a-b", c7a: "17",
-  ip11a: "HZ1a", ip14a: "HZ8a", ip15a: "HZ8c", ip20a: "HZ25", zona30: "11a", ip26a: "HZ9c", ip27a: "HZ9a", cyklozona: "HZ26", sdilena: "HZ9e" };
+  ip11a: "HZ1a", ip14a: "HZ8a", ip15a: "HZ8c", ip20a: "HZ25", zone30: "11a", ip26a: "HZ9c", ip27a: "HZ9a", cycle_zone: "HZ26", shared_zone: "HZ9e" };
 const AT_SPEEDS = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130];
 function signFile(s) {
   // No one-way sign under a lane (Bára 16. 11. 2026): Austria's Einbahnstraße (Hinweiszeichen 10) is the plate along
@@ -97,7 +97,7 @@ export default {
   freeLane: 2.6,
   halfKerbNote: (free, need) => t("country.at.parkingHalfPavementOsm", { free, need }),
   // The law's estimate on local streets as in Czechia (the universal judging, 17. 11. 2026: parking was missing in 14 of
-  // 33 Austrian cuts; ?odhadstani=0 leaves it out).
+  // 33 Austrian cuts; ?lawparking=0 leaves it out).
   parkGuess: true,
   // Austria has no street classes of its own here: the OSM highway gives the group (limitsAT).
   roadClassFromOsm: true,

@@ -13,7 +13,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PUBLIC = path.join(HERE, "..", "..", "app", "public");
 const ORIGIN = "http://localhost:5190"; // the recording keys the app's own server by its path (SELF), any port will do
 // The fields this player writes (compare.mjs compares only these against a run in the page).
-export const FIELDS = ["status", "statusClass", "title", "city", "cut", "stav", "credits", "misses", "failed", "errors"];
+export const FIELDS = ["status", "statusClass", "title", "city", "cut", "existing", "credits", "misses", "failed", "errors"];
 
 // data: the folder of index.jsonl and bodies/; search: the page's address after its "?" (switches, language).
 // onServe(entry): told of every recorded answer given (fixture.mjs keeps those of a few cuts for a test); canvases: false
@@ -68,15 +68,15 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     const out = { id: p.id, town: p.town, misses: [], notes: [] };
     out.status = done.status.text || "";
     out.statusClass = done.status.kind ? `muted ${done.status.kind}` : "muted";
-    const now = done.cut ? JSON.parse(JSON.stringify({ cut: done.cut, stav: done.stav })) : shown;
+    const now = done.cut ? JSON.parse(JSON.stringify({ cut: done.cut, existing: done.existing })) : shown;
     out.title = now ? streetName(now.cut) : null;
     out.city = JSON.parse(JSON.stringify(city));
     out.cut = now?.cut ?? null;
-    out.stav = now?.stav ?? null;
+    out.existing = now?.existing ?? null;
     if (now) out.credits = exportCredits(now.cut?.sources);
     if (done.cut) {
       shown = JSON.parse(JSON.stringify(now));
-      cleanProfile(shown.stav, tr("app.existing"));
+      cleanProfile(shown.existing, tr("app.existing"));
       shown.cut = cleanCut(shown.cut);
     }
     return out;
@@ -91,7 +91,7 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     try {
       let done;
       try {
-        done = await computeCut({ lat: p.lat, lon: p.lon, shown: () => shown?.cut ?? null, navrhEdited: () => false, ...input }, { wait, ...deps });
+        done = await computeCut({ lat: p.lat, lon: p.lon, shown: () => shown?.cut ?? null, proposalEdited: () => false, ...input }, { wait, ...deps });
       } catch (err) {
         // The page's cutAt: the error on the status line, the cut shown before stays.
         notes.push(`error: ${err?.message}`);

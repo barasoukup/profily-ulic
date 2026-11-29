@@ -190,7 +190,7 @@ export function aiKerbs(cut, axis) {
 
 // The model's kind at t across the cut (the five of the model → the profile's: sidewalk, green, building, other,
 // carriageway), or null outside the patch (ortho-osm.js aiSurf, a trial: ?aiplochy=1).
-const FIVE = ["vozovka", "chodník", "zeleň", "budova", "jiné"];
+const FIVE = ["vozovka", "chodník", "zeleň", "building", "jiné"];
 export function aiSurface(cut) {
   if (!cut) return null;
   const { ts, cls } = cut, t0 = ts[0], step = ts[1] - ts[0];
@@ -214,14 +214,14 @@ export function aiParking(cut) {
 // skip.old (?off=parkshare): the strip back to the lane beside it only, and the law's strip kept where the model sees
 // other cars (before 25. 11. 2026).
 export const PARK = { on: 0.4, off: 0.2, minW: 1.6, laneLeft: 2.75, road: 3 };
-const ROADISH = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "krajnice", "cyklopruh", "ochranny_pruh", "obsluzna", "parkovani"]);
-const KERBSIDE = new Set(["chodnik", "plocha", "zelen"]);
-const MEDIAN_GREEN = new Set(["zelen", "stromorad", "delici"]);
+const ROADISH = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "shoulder", "cycle_lane", "advisory_cycle_lane", "access_road", "parking"]);
+const KERBSIDE = new Set(["sidewalk", "paved_area", "green"]);
+const MEDIAN_GREEN = new Set(["green", "tree_row", "median"]);
 const r2 = (x) => Math.round(x * 100) / 100;
 function stallOf(w) {
-  if (w < 3.2) return { orient: "podelne", width: Math.min(Math.max(w, 2), 2.5) };
-  if (w < 4.4) return { orient: "sikme", width: r2(w) };
-  return { orient: "kolme", width: r2(Math.min(w, 5.5)) };
+  if (w < 3.2) return { orient: "parallel", width: Math.min(Math.max(w, 2), 2.5) };
+  if (w < 4.4) return { orient: "angled", width: r2(w) };
+  return { orient: "perpendicular", width: r2(Math.min(w, 5.5)) };
 }
 // Where parking data exist, they decide, not the model (Bára 20. 11. 2026): a cut in a paid parking zone or with the
 // city's parking sections near it is left alone (`all`), and so is a side whose OSM way tags its parking, a no too
@@ -257,12 +257,12 @@ export function parkFromAi(result, pAt, skip = {}) {
   // or lane beside it. Whether it went.
   const back = (k, sg) => {
     const X = segs[k], Y = segs[sg < 0 ? k + 1 : k - 1];
-    if (!Y || (Y.type !== "pruh" && Y.type !== "krajnice")) return false;
+    if (!Y || (Y.type !== "lane" && Y.type !== "shoulder")) return false;
     let i0 = k, i1 = k;
     while (ROADISH.has(segs[i0 - 1]?.type)) i0--;
     while (ROADISH.has(segs[i1 + 1]?.type)) i1++;
-    const lanes = segs.slice(i0, i1 + 1).filter((x) => x.type === "pruh");
-    if (Y.type === "pruh" && lanes.length > 1 && !skip.old) {
+    const lanes = segs.slice(i0, i1 + 1).filter((x) => x.type === "lane");
+    if (Y.type === "lane" && lanes.length > 1 && !skip.old) {
       const each = r2(X.width / lanes.length);
       lanes.forEach((x, q) => { x.width = r2(x.width + (q === lanes.length - 1 ? X.width - each * (lanes.length - 1) : each)); });
     } else Y.width = r2(Y.width + X.width);
@@ -298,7 +298,7 @@ export function parkFromAi(result, pAt, skip = {}) {
       // No cars at this kerb: a strip the law estimated goes back to the lane. In a surface map's roadway (inside) none
       // within 2.5 m past the strip either: the map's kerb need not sit on the orthophoto's (evaluation/archive/mapfill-cz:
       // Šatrova in Prague, MTVU's kerb 2.3 m beyond the one on the photo, the cars there read as none at the kerb).
-      if (X.type === "parkovani" && X.source === "odhad" && !X.ai && maxIn(kerb, dirIn, skip.inside ? X.width + 2.5 : 2.5) < PARK.off && back(k, sg)) changed++;
+      if (X.type === "parking" && X.source === "estimate" && !X.ai && maxIn(kerb, dirIn, skip.inside ? X.width + 2.5 : 2.5) < PARK.off && back(k, sg)) changed++;
       continue;
     }
     if (a + b < PARK.minW) continue;
@@ -306,8 +306,8 @@ export function parkFromAi(result, pAt, skip = {}) {
     // the strip goes back to the roadway and the model's stall takes its place (evaluation/archive/unification, Slovakia: Trenčín
     // K výstavisku, Martin J. Mazúra, 5.4 m perpendicular rows drawn as 2 m parallel ones). Parallel cars in the roadway
     // keep the law's strip.
-    if (X.type === "parkovani") {
-      if (skip.old || X.source !== "odhad" || X.ai || (stallOf(a + b).orient === "podelne" && (b < 0.6 || skip.inside))) continue;
+    if (X.type === "parking") {
+      if (skip.old || X.source !== "estimate" || X.ai || (stallOf(a + b).orient === "parallel" && (b < 0.6 || skip.inside))) continue;
       const Y = segs[sg < 0 ? k + 1 : k - 1];
       if (!back(k, sg)) continue;
       X = Y;
@@ -322,12 +322,12 @@ export function parkFromAi(result, pAt, skip = {}) {
     // PARK.road; as many lanes as keep PARK.laneLeft, at least one).
     let lanes = [];
     if (a) {
-      if (X.type !== "krajnice" && X.type !== "pruh") continue;
+      if (X.type !== "shoulder" && X.type !== "lane") continue;
       let i0 = k, i1 = k;
       while (ROADISH.has(segs[i0 - 1]?.type)) i0--;
       while (ROADISH.has(segs[i1 + 1]?.type)) i1++;
-      lanes = segs.slice(i0, i1 + 1).filter((x) => x.type === "pruh");
-      const fromX = X.type === "krajnice" ? Math.min(X.width, a) : 0, need = r2(a - fromX), total = lanes.reduce((q, x) => q + x.width, 0);
+      lanes = segs.slice(i0, i1 + 1).filter((x) => x.type === "lane");
+      const fromX = X.type === "shoulder" ? Math.min(X.width, a) : 0, need = r2(a - fromX), total = lanes.reduce((q, x) => q + x.width, 0);
       if (need > 0 && (!lanes.length || total - need < PARK.road - 1e-6)) continue;
       X.width = r2(X.width - fromX);
       if (need > 0) {
@@ -340,12 +340,12 @@ export function parkFromAi(result, pAt, skip = {}) {
         for (const x of lanes.slice(n)) segs.splice(segs.indexOf(x), 1);
       }
     }
-    const stall = { type: "parkovani", width: r2(a + b), orient: st.orient, source: "odhad", ai: true, ...(b && { position: a ? "half_on_kerb" : "on_kerb" }) };
+    const stall = { type: "parking", width: r2(a + b), orient: st.orient, source: "estimate", ai: true, ...(b && { position: a ? "half_on_kerb" : "on_kerb" }) };
     if (b) {
       if (N.width - b < 0.8) { stall.width = r2(a + N.width); segs.splice(segs.indexOf(N), 1); }
       else N.width = r2(N.width - b);
     }
-    if (X.type === "krajnice" && X.width < 0.3) { stall.width = r2(stall.width + X.width); segs.splice(segs.indexOf(X), 1); }
+    if (X.type === "shoulder" && X.width < 0.3) { stall.width = r2(stall.width + X.width); segs.splice(segs.indexOf(X), 1); }
     // At the kerb: at the run's high end before its first part, at the low end after its last.
     const run = [X, ...lanes].map((x) => segs.indexOf(x)).filter((q) => q >= 0);
     if (sg < 0) segs.splice(Math.min(...run), 0, stall); else segs.splice(Math.max(...run) + 1, 0, stall);
@@ -375,7 +375,7 @@ export function lawKerbs(result) {
   });
   return out;
 }
-const isLaw = (s) => s.type === "parkovani" && s.source === "odhad" && !s.ai;
+const isLaw = (s) => s.type === "parking" && s.source === "estimate" && !s.ai;
 const LAW_W = 2; // the law's parallel strip (derive.js GUESS_PARK_W)
 // The run of roadway parts around segment k: [first, last].
 function roadRun(segs, k) {
@@ -391,8 +391,8 @@ function shareLanes(lanes, dw) {
 }
 // A lane with a shared-lane marking is a driving lane like any other (Naglergasse in Graz, Rua António Cândido in Lisbon:
 // the only lane of the street; evaluation/archive/unification/measure2).
-const LAW_LANE = new Set(["pruh", "pruh_piktokoridor"]);
-const free = (run) => run.filter((x) => LAW_LANE.has(x.type) || x.type === "krajnice").reduce((q, x) => q + x.width, 0);
+const LAW_LANE = new Set(["lane", "sharrow_lane"]);
+const free = (run) => run.filter((x) => LAW_LANE.has(x.type) || x.type === "shoulder").reduce((q, x) => q + x.width, 0);
 const LAW_LANE_MIN = 2.5; // the narrowest lane beside the strip (derive.js MIN_LANE)
 // Lays a law's strip back at the kerbs where the model is sure a row of parallel cars stands (sure), else where it is in
 // doubt (neither sure of cars nor of none, PARK.off; a side OSM tags, skip, is not the model's to decide), while
@@ -409,14 +409,14 @@ export function layLaw(result, kerbs, pAt, need, { sure = false, inside = false,
       if (ROADISH.has(s.type) && !ROADISH.has(segs[sg < 0 ? i - 1 : i + 1]?.type) && Math.abs((sg < 0 ? hi : lo) - t) < 1) k = i;
     });
     const X = segs[k], d = sg < 0 ? -1 : 1;
-    if (!X || !(LAW_LANE.has(X.type) || ["krajnice", "cyklopruh", "ochranny_pruh"].includes(X.type))) continue;
+    if (!X || !(LAW_LANE.has(X.type) || ["shoulder", "cycle_lane", "advisory_cycle_lane"].includes(X.type))) continue;
     const most = (from, to) => { let m = 0; for (let q = from; q < to; q += STEP) { const p = pAt(t + d * q); if (p !== null) m = Math.max(m, p); } return m; };
     const cars = most(0.1, inside ? LAW_W + 2.5 : 2.5), tagged = sg < 0 ? skip.hi : skip.lo;
     // Parallel cars in the roadway: the model sees them in the strip, not beyond it nor on the kerb.
     if (sure ? tagged || most(0.1, 2.5) < PARK.on || most(3.2, 4) >= PARK.on || most(-1, -0.6) >= PARK.on : cars < PARK.off && !tagged) continue;
     const run = roadRun(segs, k), lanes = run.filter((x) => LAW_LANE.has(x.type));
     if (!lanes.length || free(run) - LAW_W < need(lanes.length) - 1e-6) continue;
-    const give = [X, ...run.filter((x) => x !== X && x.source === "odhad")].filter((x) => x.type === "krajnice");
+    const give = [X, ...run.filter((x) => x !== X && x.source === "estimate")].filter((x) => x.type === "shoulder");
     let left = LAW_W;
     const takes = give.map((x) => { const w = Math.min(x.width, left); left = r2(left - w); return w; });
     if ((lanes.reduce((q, x) => q + x.width, 0) - left) / lanes.length < LAW_LANE_MIN - 1e-6) continue;
@@ -426,7 +426,7 @@ export function layLaw(result, kerbs, pAt, need, { sure = false, inside = false,
     let row = 0;
     if (sure) for (let q = 0.1; q < 3.2; q += STEP) if ((pAt(t + d * q) ?? 0) >= PARK.on) row = q + STEP / 2;
     // At the kerb, outside X (or in its place); a shoulder eaten up goes, its rest to the strip or the lane beside it.
-    const strip = { type: "parkovani", width: LAW_W, orient: "podelne", source: "odhad" };
+    const strip = { type: "parking", width: LAW_W, orient: "parallel", source: "estimate" };
     segs.splice(sg < 0 ? k : k + 1, 0, strip);
     if (row) rows.push({ strip, row: Math.min(row, 2.5) });
     for (const x of give) if (x.width < 0.3) { const to = x === X ? strip : lanes[0]; to.width = r2(to.width + x.width); segs.splice(segs.indexOf(x), 1); }
@@ -458,7 +458,7 @@ export function widenLaw(result, rows) {
     const run = roadRun(segs, k), lanes = run.filter((x) => LAW_LANE.has(x.type));
     let more = r2(row - strip.width);
     for (const x of [segs[k - 1], segs[k + 1]]) {
-      if (x?.type !== "krajnice" || more <= 1e-6) continue;
+      if (x?.type !== "shoulder" || more <= 1e-6) continue;
       const w = Math.min(x.width, more);
       x.width = r2(x.width - w); strip.width = r2(strip.width + w); more = r2(more - w);
     }
@@ -466,6 +466,6 @@ export function widenLaw(result, rows) {
       const w = r2(Math.min(more, lanes.reduce((q, x) => q + x.width, 0) - PARK.laneLeft * lanes.length));
       if (w > 0.05) { shareLanes(lanes, -w); strip.width = r2(strip.width + w); }
     }
-    for (const x of [segs[k - 1], segs[k + 1]]) if (x?.type === "krajnice" && x.width < 0.3) { strip.width = r2(strip.width + x.width); segs.splice(segs.indexOf(x), 1); }
+    for (const x of [segs[k - 1], segs[k + 1]]) if (x?.type === "shoulder" && x.width < 0.3) { strip.width = r2(strip.width + x.width); segs.splice(segs.indexOf(x), 1); }
   }
 }

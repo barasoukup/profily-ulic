@@ -16,13 +16,13 @@ export function facadeStrip(out, before, to, sg, at) {
   if (P.dbg) P.dbg.facade = (P.dbg.facade || 0) + 1;
 }
 // The profile cut to the ends orthoOsmPolys found (polys.ends; t from the cut's centre, A below it, B above): parts
-// beyond them dropped, the part across an end shortened; that end then "volno". result: deriveProfile's.
+// beyond them dropped, the part across an end shortened; that end then "open". result: deriveProfile's.
 export function trimToEnds(result, ends) {
   if (!ends || !result?.extent || !result.segments?.length) return result;
   let lo = ends.A ?? -Infinity, hi = ends.B ?? Infinity;
   // A soft end (nothing of OSM there) goes out to the outer edge of the last part that is the street's own (not green,
   // unknown, paving or water beyond it).
-  const OPEN = new Set(["zelen", "nezname", "plocha", "voda", "predzahradka"]);
+  const OPEN = new Set(["green", "unknown", "paved_area", "water", "front_garden"]);
   if (ends.soft) {
     let t = result.extent[1];
     for (const s of result.segments) {
@@ -49,7 +49,7 @@ export function trimToEnds(result, ends) {
   }
   const ext = [Math.max(result.extent[0], lo), Math.min(result.extent[1], hi)];
   const edges = { ...(result.edges || {}) };
-  if (hi < result.extent[1] - 0.05) edges.left = "volno";
-  if (lo > result.extent[0] + 0.05) edges.right = "volno";
+  if (hi < result.extent[1] - 0.05) edges.left = "open";
+  if (lo > result.extent[0] + 0.05) edges.right = "open";
   return { ...result, segments: kept, extent: ext, edges };
 }

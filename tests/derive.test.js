@@ -14,14 +14,14 @@ function street(tags) {
 
 test("odhad z OSM: dva pruhy a chodníky po obou stranách", () => {
   const { segments } = street({ highway: "residential", lanes: "2", sidewalk: "both" });
-  assert.deepEqual(segments.map((s) => s.type), ["chodnik", "pruh", "pruh", "chodnik"]);
+  assert.deepEqual(segments.map((s) => s.type), ["sidewalk", "lane", "lane", "sidewalk"]);
   assert.ok(segments.every((s) => s.width > 0));
-  assert.ok(segments.some((s) => s.source === "odhad"), "odhad je označený");
+  assert.ok(segments.some((s) => s.source === "estimate"), "odhad je označený");
 });
 
 test("odhad z OSM: jednosměrka bez chodníků má jeden pruh", () => {
   const { segments } = street({ highway: "residential", oneway: "yes", lanes: "1", sidewalk: "no" });
-  assert.deepEqual(segments.map((s) => s.type), ["pruh"]);
+  assert.deepEqual(segments.map((s) => s.type), ["lane"]);
 });
 
 // Keeping left (Cyprus, Malta; review of 23. 11. 2026): a synthetic street with a measured roadway, the whole profile.
@@ -46,16 +46,16 @@ test("jízda vlevo (Kypr, Malta): směry podle pravidel otočené, data na svém
   const ow = { highway: "trunk", oneway: "yes", lanes: "2" };
   try {
     country.leftHand = false;
-    assert.equal(measured([[0, turn]], 13), "chodnik | pruh↓ | pruh↓ | pruh↑:left | pruh↑:through | chodnik");
-    assert.equal(measured([[0, bus]], 13), "chodnik | pruh↓ | pruh↓ | bus↑ | pruh↑ | chodnik");
-    assert.equal(measured([[0, { highway: "residential" }]], 7), "chodnik | pruh↓ | pruh↑ | chodnik");
+    assert.equal(measured([[0, turn]], 13), "sidewalk | lane↓ | lane↓ | lane↑:left | lane↑:through | sidewalk");
+    assert.equal(measured([[0, bus]], 13), "sidewalk | lane↓ | lane↓ | bus↑ | lane↑ | sidewalk");
+    assert.equal(measured([[0, { highway: "residential" }]], 7), "sidewalk | lane↓ | lane↑ | sidewalk");
     country.leftHand = true;
-    assert.equal(measured([[0, turn]], 13), "chodnik | pruh↑:left | pruh↑:through | pruh↓ | pruh↓ | chodnik", "odbočení vlevo u levé obruby");
-    assert.equal(measured([[0, bus]], 13), "chodnik | bus↑ | pruh↑ | pruh↓ | pruh↓ | chodnik", "BUS u levé obruby po směru");
-    assert.equal(measured([[0, { highway: "residential" }]], 7), "chodnik | pruh↑ | pruh↓ | chodnik");
+    assert.equal(measured([[0, turn]], 13), "sidewalk | lane↑:left | lane↑:through | lane↓ | lane↓ | sidewalk", "odbočení vlevo u levé obruby");
+    assert.equal(measured([[0, bus]], 13), "sidewalk | bus↑ | lane↑ | lane↓ | lane↓ | sidewalk", "BUS u levé obruby po směru");
+    assert.equal(measured([[0, { highway: "residential" }]], 7), "sidewalk | lane↑ | lane↓ | sidewalk");
     // Two one-way axes in one roadway: the directions of their geometry (north on the west), shoulders at the kerbs.
-    assert.equal(measured([[-5, ow], [5, ow, true]], 20), "chodnik | krajnice | pruh↑ | pruh↑ | pruh↓ | pruh↓ | krajnice | chodnik", "jednosměrné osy podle dat");
-    const seg = [{ type: "chodnik", width: 2 }, { type: "pruh", width: 6 }, { type: "chodnik", width: 2 }];
+    assert.equal(measured([[-5, ow], [5, ow, true]], 20), "sidewalk | shoulder | lane↑ | lane↑ | lane↓ | lane↓ | shoulder | sidewalk", "jednosměrné osy podle dat");
+    const seg = [{ type: "sidewalk", width: 2 }, { type: "lane", width: 6 }, { type: "sidewalk", width: 2 }];
     assert.equal(D.splitTwoWayLane(seg, { highway: "residential" }), 1);
     assert.deepEqual(seg.map((x) => x.dir), [undefined, "forward", "backward", undefined], "rozdělení pruhu z ortofota");
   } finally { country.leftHand = was; }
@@ -72,9 +72,9 @@ test("osa ulice ve stání u obruby: výchozí (?axisroad=0 vypne) je vozovka ve
   const types = () => deriveOn({ polys, elements: els, frame, way: els[0], noParkGuess: true }).segments.map((s) => s.type);
   try {
     P.axisroad = false;
-    assert.ok(!types().includes("pruh"));
+    assert.ok(!types().includes("lane"));
     P.axisroad = true;
-    assert.ok(types().includes("pruh"), types().join());
+    assert.ok(types().includes("lane"), types().join());
   } finally { P.axisroad = true; }
 });
 

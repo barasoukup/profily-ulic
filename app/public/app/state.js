@@ -3,10 +3,10 @@
 import { t as tr, num } from "../i18n.js";
 
 export const state = {
-  mode: "stav",
-  stav: null,
-  navrh: null,
-  navrhEdited: false,
+  mode: "existing",
+  existing: null,
+  proposal: null,
+  proposalEdited: false,
   selected: null,
   cut: null, // {lat, lon, bearing (deg, way direction), wayId, name}
 };
@@ -20,7 +20,7 @@ export const status = (msg, kind = "") => {
   document.body.classList.toggle("loading", /…$/.test(msg || ""));
 };
 export function current() {
-  return state.mode === "navrh" ? state.navrh : state.stav;
+  return state.mode === "proposal" ? state.proposal : state.existing;
 }
 // The cut's street as shown: its name, or "ulice 123" in the page's language. The cut keeps the name of the data
 // only (empty for a street without one) and its note as a key (i18n.js), so a saved cut reads in any language
@@ -28,7 +28,7 @@ export function current() {
 export const streetName = (c) => c?.name || (c?.wayId ? tr("app.streetId", { id: c.wayId }) : tr("common.street"));
 // Stav is for looking at the street as it is; its data can be corrected only after "Opravit data"
 // (state.fixing), so nothing changes by accident. Návrh is always editable.
-export const canEdit = () => state.mode === "navrh" || (state.mode === "stav" && state.fixing);
+export const canEdit = () => state.mode === "proposal" || (state.mode === "existing" && state.fixing);
 export const fmtM = (v) => `${num(v)} m`;
 
 // render() lives in view.js, which imports the parts that call it (the editor, the history, the cut…): they call it from

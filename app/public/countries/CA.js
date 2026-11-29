@@ -16,20 +16,20 @@ import { cycleTrackLimits } from "./cycletrack.js";
 // width was found.
 function limitsCA(s, segs = [], i = -1) {
   switch (s.type) {
-    case "chodnik":
+    case "sidewalk":
       return { min: 0, zaklad: 2.1, why: t("country.ca.sidewalkClearWidthLeast") };
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return { min: 0, zaklad: 1.5, why: norm("cycleLane", [[null, 1.6], ["min", 1.5]], ["Toronto On-Street Bikeway Design Guidelines 2023", ["table", "3.4"]]) };
-    case "cyklostezka":
+    case "cycle_track":
       return cycleTrackLimits(s, segs, i, { min: 0, zaklad: 1.5, why: norm("oneWayCycleTrack", [[null, 2.1], ["min", 1.5]], ["Toronto On-Street Bikeway Design Guidelines 2023", ["table", "3.1"]]) },
         { min: 0, zaklad: 2.4, why: norm("twoWayCycleTrack", [[null, 3.5], ["min", 2.4]], ["Toronto On-Street Bikeway Design Guidelines 2023", ["table", "3.2"]]) });
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 0, zaklad: 3.3, why: norm("busLane", [[null, [3.3, 3.5]]], ["Toronto Lane Widths Guideline 2025", ["table", "11"]]) };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return { min: 0, zaklad: 3, why: norm("turnLane", [["min", 3]], ["Toronto Lane Widths Guideline 2025", ["table", "6 a 7"]]) };
       return { min: 0, zaklad: 3, why: t("country.ca.trafficLane30") };
-    case "parkovani":
-      return s.orient === "kolme" || s.orient === "sikme" ? null : { min: 0, zaklad: 2, why: norm("parallelParking", [[null, [2, 2.4]]], ["Toronto Lane Widths Guideline 2025", ["table", "12"]]) };
+    case "parking":
+      return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 0, zaklad: 2, why: norm("parallelParking", [[null, [2, 2.4]]], ["Toronto Lane Widths Guideline 2025", ["table", "12"]]) };
     default:
       return null;
   }

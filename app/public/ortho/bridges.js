@@ -9,7 +9,7 @@ import { P } from "./settings.js";
 // do not agree and nothing is decided by it). Returns { spans, axis } or null. ?off=mostdeska: none (as before).
 const DECK_GAP = 0.1; // m: pieces of one deck (cut by tiles) closer than this join
 export function deckSpans(elements, frame, dir, way) {
-  if (P.off?.has("mostdeska") || !onBridge(way?.tags)) return null;
+  if (P.off?.has("bridgedeck") || !onBridge(way?.tags)) return null;
   const normal = [-dir[1], dir[0]];
   const tu = (lon, lat) => { const [x, y] = frame.toXY(lon, lat); return [x * normal[0] + y * normal[1], x * dir[0] + y * dir[1]]; };
   const level = levelOf(way.tags);
@@ -44,19 +44,19 @@ export const offDecks = (a, b, decks) => {
   return out;
 };
 // A railing at the outer edge of a street on a bridge (Bára 26. 11. 2026: "ideálně dokreslila do profilu zábradlí"):
-// an item "zabradli" at the outer side of the outermost part, where the profile ends at the deck's edge (ends.deck,
+// an item "railing" at the outer side of the outermost part, where the profile ends at the deck's edge (ends.deck,
 // or within RAIL_NEAR of it), or, with no deck mapped, where it ends in open space after a sidewalk or cycle track
 // (derive.js ends a street on a bridge behind its outer sidewalk). Not where a building, a fence or water ends it, nor
 // where a railing is already drawn there. result: deriveProfile's (segments left to right from extent[1] down to
 // extent[0]); way: the clicked street; decks: deckSpans; ends: orthoOsmPolys' ends. Returns the sides given one.
 // ?off=zabradli: none.
-// The strip an estimate leaves unnamed ("nezname", "plocha") at the outer side of a street on a bridge, between its
+// The strip an estimate leaves unnamed ("unknown", "paved_area") at the outer side of a street on a bridge, between its
 // roadway and the end of the profile (the deck's edge or open space), is the bridge's sidewalk (Bára 27. 11. 2026:
 // Augustusbrücke in Dresden, two metres of "Ostatní" at both edges, in fact sidewalks). Only the estimate's own strip
-// (source "odhad", so still marked as an estimate), only beside a roadway part, up to BRIDGE_WALK_MAX m wide. Returns the
+// (source "estimate", so still marked as an estimate), only beside a roadway part, up to BRIDGE_WALK_MAX m wide. Returns the
 // number of strips changed (not on a motorway, motorroad or a way tagged without a sidewalk).
-const BRIDGE_WALK_MAX = 4.5, BRIDGE_WALK_FROM = new Set(["nezname", "plocha"]);
-const BRIDGE_ROADWAY = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "tramvaj", "krajnice", "parkovani", "cyklopruh", "ochranny_pruh", "obsluzna"]);
+const BRIDGE_WALK_MAX = 4.5, BRIDGE_WALK_FROM = new Set(["unknown", "paved_area"]);
+const BRIDGE_ROADWAY = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "tramway", "shoulder", "parking", "cycle_lane", "advisory_cycle_lane", "access_road"]);
 export function bridgeWalks(result, way) {
   const t = way?.tags;
   if (!onBridge(t) || !result?.segments?.length) return 0;
@@ -66,26 +66,26 @@ export function bridgeWalks(result, way) {
   let n = 0;
   for (const [i, inner] of [[0, 1], [segs.length - 1, segs.length - 2]]) {
     const s = segs[i], r = segs[inner];
-    if (!s || !r || i === inner || s.source !== "odhad" || !BRIDGE_WALK_FROM.has(s.type) || !BRIDGE_ROADWAY.has(r.type) || s.width > BRIDGE_WALK_MAX) continue;
-    s.type = "chodnik"; n++;
+    if (!s || !r || i === inner || s.source !== "estimate" || !BRIDGE_WALK_FROM.has(s.type) || !BRIDGE_ROADWAY.has(r.type) || s.width > BRIDGE_WALK_MAX) continue;
+    s.type = "sidewalk"; n++;
   }
   return n;
 }
-const RAIL_NEAR = 1.0, RAIL_PARTS = new Set(["chodnik", "chodnik_kola", "stezka_sdilena", "cyklostezka", "zelen", "plocha", "nastupiste"]);
+const RAIL_NEAR = 1.0, RAIL_PARTS = new Set(["sidewalk", "sidewalk_bikes", "shared_path", "cycle_track", "green", "paved_area", "platform"]);
 export function bridgeRailings(result, way, decks, ends) {
   const out = [];
-  if (P.off?.has("zabradli") || !onBridge(way?.tags) || !result?.extent || !result.segments?.length) return out;
+  if (P.off?.has("railing") || !onBridge(way?.tags) || !result?.extent || !result.segments?.length) return out;
   const segs = result.segments;
   for (const [side, edgeKey, seg, f, t] of [["B", "left", segs[0], 0, result.extent[1]], ["A", "right", segs.at(-1), 1, result.extent[0]]]) {
     const edge = result.edges?.[edgeKey];
-    if (edge && edge !== "volno") continue;
-    if ((seg.items || []).some((it) => it.kind === "zabradli" && Math.abs(it.f - f) < 0.25)) continue;
+    if (edge && edge !== "open") continue;
+    if ((seg.items || []).some((it) => it.kind === "railing" && Math.abs(it.f - f) < 0.25)) continue;
     const sg = side === "A" ? -1 : 1;
     const d = decks && deckAt(decks, t - sg * 0.5), edgeT = ends?.deck?.[side] ?? (d ? (sg > 0 ? d.e : d.s) : null);
     const atDeck = edgeT !== null && Math.abs(edgeT - t) <= RAIL_NEAR;
     const noDeck = !decks && RAIL_PARTS.has(seg.type);
     if (!atDeck && !noDeck) continue;
-    (seg.items ||= []).push({ kind: "zabradli", f, bridge: true });
+    (seg.items ||= []).push({ kind: "railing", f, bridge: true });
     out.push(side);
   }
   return out;

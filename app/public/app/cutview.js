@@ -8,13 +8,14 @@ import { map } from "./map.js";
 import { mapyKey } from "./panorama.js";
 import { defaultReach, cutSpan } from "./reach.js";
 import { state, $, current } from "./state.js";
+import { storedItem } from "./storage.js";
 
 const MTVU_COLORS = { 701: "#5c5c59", 700: "#5c5c59", 702: "#c9a227", 703: "#b5574a", 704: "#7b7b78", 705: "#8c6d3f", 601: "#9b8cc4" };
 export const cutLine = L.polyline([], { color: "#e24b4a", weight: 4 }).addTo(map);
 // The part selected in the profile, shown on the cut line (Bára): its stretch between the profile's ends A and B.
 export const selLine = L.polyline([], { color: "#185fa5", weight: 9, opacity: 0.85, interactive: false }).addTo(map);
 export function drawSelection() {
-  const p = state.mode === "porovnat" ? null : current(), seg = p?.segments?.[state.selected];
+  const p = state.mode === "compare" ? null : current(), seg = p?.segments?.[state.selected];
   if (!seg || !state.cut) { selLine.setLatLngs([]); return; }
   // The parts lie from A (+normal, span.left) to B (-normal, span.right), stretched to the cut's length (a design
   // may be wider or narrower than the street).
@@ -59,8 +60,8 @@ export function drawMtvu(polys) {
   }
 }
 // The hint on dragging the cut shows until the cut is first dragged (Fable: not for good under the map).
-const HELP_KEY = "profily-napoveda";
-export const helpSeen = () => { try { return localStorage.getItem(HELP_KEY) === "1"; } catch { return false; } };
+const HELP_KEY = "profily-help";
+export const helpSeen = () => { try { return storedItem(localStorage, HELP_KEY) === "1"; } catch { return false; } };
 export function markHelp() {
   if (helpSeen()) return;
   try { localStorage.setItem(HELP_KEY, "1"); } catch {}

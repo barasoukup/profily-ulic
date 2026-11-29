@@ -42,7 +42,7 @@ export function formatCheck({ total, changed }) {
   const lines = [`kontrolní sada: ${total} řezů, ${changed.length} se změnilo`];
   for (const c of changed) {
     lines.push(`— ${c.name} (${c.country}, ${c.town}): ${c.fields.join(", ")}`);
-    if (c.fields.includes("stav") || c.fields.includes("title")) lines.push(`    bylo: ${c.before.title} · ${c.before.parts}`, `    je:   ${c.after.title} · ${c.after.parts}`);
+    if (c.fields.includes("existing") || c.fields.includes("title")) lines.push(`    bylo: ${c.before.title} · ${c.before.parts}`, `    je:   ${c.after.title} · ${c.after.parts}`);
   }
   return lines.join("\n");
 }
@@ -70,7 +70,7 @@ export async function pickControl({ seed = 20261128, per = 2, data = DATA, lang 
   const { cuts } = await collect({ cuts: cand, lang, data, canvases, onCut: (c, o, i) => log(`kandidát ${i + 1}/${cand.length} ${c.name}`) });
   const ok = new Map();
   for (const { cut, out } of cuts) {
-    if (!out.stav?.segments?.length || out.failed || out.misses?.length) continue;
+    if (!out.existing?.segments?.length || out.failed || out.misses?.length) continue;
     if ((ok.get(cut.country)?.length || 0) < want(cut.country)) ok.set(cut.country, [...(ok.get(cut.country) || []), cut.name]);
   }
   return [...ok.values()].flat();

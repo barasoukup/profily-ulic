@@ -21,9 +21,9 @@ export const TOWN_ART = {
 export const TRAM = { "streetcar-inbound": "tram-inbound", "streetcar-outbound": "tram-outbound" };
 export const TROLLEY = { "trolleybus-inbound": "trolleybus-inbound", "trolleybus-outbound": "trolleybus-outbound" };
 
-// Prague's furniture as the Czech set has it (the files of cesko/, "../cesko/…" from another folder): the furniture of
+// Prague's furniture as the Czech set has it (the files of czechia/, "../czechia/…" from another folder): the furniture of
 // a state without its own.
-export const czechFurniture = Object.fromEntries(Object.entries(TOWN_ART).filter(([k]) => !k.startsWith("bus-")).map(([k, v]) => [k, `../cesko/${v}`]));
+export const czechFurniture = Object.fromEntries(Object.entries(TOWN_ART).filter(([k]) => !k.startsWith("bus-")).map(([k, v]) => [k, `../czechia/${v}`]));
 
 // The furniture of North America (northamerica/, Bára 25. 11. 2026; the plants of the swale and the reeds the Czech
 // ones), and the pieces a city has of its own in its folder (ownArt). New York, Boston and San Francisco have theirs drawn

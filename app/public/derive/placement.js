@@ -175,7 +175,7 @@ function alleyMouths(el, pts, frame) {
     }
   });
   if (!at.length) return [];
-  if (!ORTHO_P.off?.has("ulickysve")) {
+  if (!ORTHO_P.off?.has("alleyshapes")) {
     let ins = 0, n = 0;
     for (let d = 0.5; d < total; d++, n++) if (inside([ring], ...along(d))) ins++;
     if (ins > n / 2) return [];
@@ -186,7 +186,7 @@ function alleyMouths(el, pts, frame) {
     const last = stretches.at(-1);
     if (last && d - last[1] <= ALLEY_REACH) last[1] = d; else stretches.push([d, d]);
   }
-  return stretches.filter(([s, e]) => e - s <= ALLEY_MOUTH || ORTHO_P.off?.has("ulickysve"))
+  return stretches.filter(([s, e]) => e - s <= ALLEY_MOUTH || ORTHO_P.off?.has("alleyshapes"))
     .map(([s, e]) => ({ p: along((s + e) / 2), clear: CROSSING_CLEARANCE + (e - s) / 2 }));
 }
 
@@ -198,7 +198,7 @@ export function junctionHits(osm, frame, near) {
   const idx = new Map(geom.map((g, i) => [key(g), i]));
   const lastI = geom.length - 1;
   const hits = [];
-  const alleys = !ORTHO_P.off?.has("ulicky"), services = !ORTHO_P.off?.has("obsluzne");
+  const alleys = !ORTHO_P.off?.has("alleys"), services = !ORTHO_P.off?.has("serviceroads");
   for (const el of osm.elements || []) {
     if (alleys && isAlleyArea(el)) {
       for (const hit of alleyMouths(el, pts, frame)) hits.push({ ...hit, service: true, kind: "alley" });
@@ -257,7 +257,7 @@ export function awayFromJunctions(osm, frame, near) {
     const score = sl >= 0 ? Math.abs(d - start) : 1e6 - sl; // closest free spot, else the freest
     if (!best || score < best.score) best = { ...c, score };
   }
-  if (best && !ORTHO_P.off?.has("protejsi") && hits.some((h) => h.service) && slack(start, near.point, hits.filter((h) => !h.service)) >= 0
+  if (best && !ORTHO_P.off?.has("opposite") && hits.some((h) => h.service) && slack(start, near.point, hits.filter((h) => !h.service)) >= 0
     && partnerJunctions(osm, frame, near).some((h) => Math.hypot(best.point[0] - h[0], best.point[1] - h[1]) < JUNCTION_CLEARANCE)) return near;
   // A service way with no free spot at all (short, all junctions and drives): the click stays where it is, not moved to the
   // least bad spot (Bára 27. 11. 2026; evaluation/clicks: maps 32 : 13, service ways 9 : 2 and 7 : 2).

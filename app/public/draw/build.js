@@ -28,7 +28,7 @@ const TALL_SHARE = 0.45; // the most of the view's width a building may rise abo
 // with water, a surface trench gravel to the top; under a part, a trench of gravel, a tank or a shaft in the earth
 // below it (schematic depths, not to scale); permeable paving shows its open joints. Blue arrows show where the
 // rain runs in from the paved parts beside a swale, a trench or a pond.
-const MEDIAN_LAMP = new Set(["delici", "zelen", "stromorad", "tramvaj"]); // parts where a lamp lights both roadways
+const MEDIAN_LAMP = new Set(["median", "green", "tree_row", "tramway"]); // parts where a lamp lights both roadways
 
 export function buildSvg(profile, opts = {}) {
   const hs = {};
@@ -47,7 +47,7 @@ export function buildSvg(profile, opts = {}) {
   // Tall lamps and traction poles too (Fable: a 10 m lamp was cut off above a street without houses).
   const tallest = Math.max(0, ...["left", "right"].map((k) =>
     edgeHeight(profile.edges?.[k], profile.edges?.[`${k}Info`], profile.edges?.[`${k}Style`])),
-    ...segs.flatMap((s) => (s.items || []).map((it) => (it.kind === "lampa" ? (it.h || lampLight()) * 100 + 80 : it.kind === "sloup_trakce" ? 960 : 0))));
+    ...segs.flatMap((s) => (s.items || []).map((it) => (it.kind === "lamp" ? (it.h || lampLight()) * 100 + 80 : it.kind === "overhead_pole" ? 960 : 0))));
   // A tower beside a narrow street would squash the street into a strip: the view shows at most
   // TALL_SHARE of its width above the ground, and taller buildings are cut with a break line.
   // opts.whole: the buildings whole (the sheets of evaluation/archive/regional-buildings).
@@ -116,12 +116,12 @@ export function buildSvg(profile, opts = {}) {
 
 function drawSegment(hs) {
   const { i, opts, s, segs, spans, svg, total, undersLater, x } = hs;
-  const t = TYPES[s.type] || TYPES.nezname;
+  const t = TYPES[s.type] || TYPES.unknown;
   const w = s.width * 100;
   const top = isRaised(s) ? GROUND - CURB : GROUND;
   // Cars across the kerb (half_on_kerb): the half on the sidewalk side is raised (kerbLeft: the sidewalk is
   // on the left of the part).
-  const half = s.type === "parkovani" && s.position === "half_on_kerb";
+  const half = s.type === "parking" && s.position === "half_on_kerb";
   const kerbLeft = half && (isRaised(segs[i - 1]) !== isRaised(segs[i + 1]) ? isRaised(segs[i - 1]) : x + w / 2 < total / 2);
   const g = el("g", { class: "seg" + (opts.selected === i ? " selected" : "") + (opts.changed?.has(i) ? " changed" : ""), "data-i": i }, svg);
   // Name and width on hover, also for parts too narrow for a label.
@@ -144,7 +144,7 @@ function drawSegment(hs) {
   // Under the part: drawn after the networks' earth (below), which would cover it.
   if (s.under) undersLater.push([s, x, w]);
   if (t.water) drawWaterPart(g, s, x, w, top, segs[i - 1], segs[i + 1]);
-  if (s.permeable) drawPermeable(g, x, w, top, s.permeable === "nezpevneny");
+  if (s.permeable) drawPermeable(g, x, w, top, s.permeable === "unpaved");
   // A shared space: the joints of its paving, one surface from edge to edge (no kerb, no lane marking).
   else if (s.type === "shared_space") for (let jx = x + 25; jx < x + w - 10; jx += 50) el("rect", { x: jx, y: top, width: 2, height: 10, fill: "#b9ad96" }, g);
   if (t.marked) {
@@ -181,12 +181,12 @@ function drawEdges(hs) {
   // The edges (a building, a fence, a garden…): selected by a click like the parts (Bára: a panel house that is a
   // two-storey town house, or a garden).
   for (const [side, x, raised] of [["left", -EDGE, firstRaised], ["right", total, lastRaised]]) {
-    const kind = profile.edges?.[side] || "volno";
+    const kind = profile.edges?.[side] || "open";
     const g = drawEdge(svg, x, kind, side, raised ? GROUND - CURB : GROUND, edgeInfo(profile.edges, side), profile.edges?.[`${side}Style`]);
     if (!opts.onEdge) continue;
     g.classList.add("edge");
     if (opts.selectedEdge === side) g.classList.add("selected");
-    // Its whole column is the target, the open ground of "volno" too.
+    // Its whole column is the target, the open ground of "open" too.
     g.prepend(el("rect", { x, y: yv, width: EDGE, height: GROUND + DROP + 260 - yv, fill: "transparent" }));
     g.setAttribute("tabindex", "0");
     g.setAttribute("role", "button");
@@ -269,7 +269,7 @@ function drawTitleAndHandles(hs) {
 function drawSegmentSprites(hs) {
   const { cx, forward, g, half, i, kerbLeft, s, segs, t, top, total, w, x } = hs;
   // Trees between the stalls (a tree item of a parking part, Bára): the tree stands behind the car, along the street.
-  if (s.type === "parkovani") for (const it of s.items || []) if (it.kind === "strom") sprite(g, "tree", x + it.f * w, GROUND);
+  if (s.type === "parking") for (const it of s.items || []) if (it.kind === "tree") sprite(g, "tree", x + it.f * w, GROUND);
   // A lane of a zone and a shared space: the zone's people and vehicles (draw/zones.js).
   if (drawZone(g, segs, i, { x, w, top, forward })) return;
   if (t.sprite === "people" && t.withBike && w >= 140) {
@@ -282,11 +282,11 @@ function drawSegmentSprites(hs) {
   } else if (t.sprite === "people") {
     const n = w >= 300 ? 2 : w >= 140 ? 1 : 0;
     for (let k = 0; k < n; k++) sprite(g, PEOPLE[(i * 2 + k) % PEOPLE.length], x + (w * (k + 1)) / (n + 1), top, k % 2 === 1);
-  } else if (s.type === "parkovani" && w >= (s.position ? 150 : 180)) {
+  } else if (s.type === "parking" && w >= (s.position ? 150 : 180)) {
     // Parked car drawn by orientation: front view (parallel), side view (perpendicular), angled.
     const right = cx > total / 2;
-    const name = s.orient === "kolme" ? `car-sideways-${right ? "right" : "left"}`
-      : s.orient === "sikme" ? `car-angled-front-${right ? "right" : "left"}`
+    const name = s.orient === "perpendicular" ? `car-sideways-${right ? "right" : "left"}`
+      : s.orient === "angled" ? `car-angled-front-${right ? "right" : "left"}`
       : laneDir(segs, i, right) === "backward" ? "car-inbound" : "car-outbound";
     if (half) {
       // Across the kerb: the car stands half a kerb up, tilted towards the roadway.
@@ -321,12 +321,12 @@ function drawSegmentSprites(hs) {
 function drawSegmentItems(hs) {
   const { g, i, s, segs, spans, top, total, w, x } = hs;
   for (const it of s.items || []) {
-    if (it.kind === "strom" && s.type === "parkovani") continue; // drawn behind the car
+    if (it.kind === "tree" && s.type === "parking") continue; // drawn behind the car
     let ix = x + it.f * w, onRight = ix > total / 2;
-    if (it.kind === "pristresek" || it.kind === "pristresek_zeleny") {
+    if (it.kind === "shelter" || it.kind === "shelter_green") {
       // A shelter opens towards the tram or bus beside its platform, its back wall at the platform's other edge,
       // by the cars (Bára, Jana Želivského).
-      const transit = (n) => n && (TYPES[n.type]?.tracks || n.type === "bus" || n.type === "bus_cyklo");
+      const transit = (n) => n && (TYPES[n.type]?.tracks || n.type === "bus" || n.type === "bus_bike");
       const toR = transit(segs[i + 1]), toL = transit(segs[i - 1]);
       if (toR !== toL) {
         onRight = toL;
@@ -335,12 +335,12 @@ function drawSegmentItems(hs) {
       }
     }
     // A stop post at the platform's edge stays on the platform (it is 50 cm wide).
-    if (it.kind === "oznacnik") ix = Math.min(Math.max(ix, x + 30), x + w - 30);
+    if (it.kind === "stop_post") ix = Math.min(Math.max(ix, x + 30), x + w - 30);
     // A railing at a part's edge (a bridge's, ortho-osm.js bridgeRailings) stands just inside it.
-    if (it.kind === "zabradli") ix = Math.min(Math.max(ix, x + 10), x + w - 10);
+    if (it.kind === "railing") ix = Math.min(Math.max(ix, x + 10), x + w - 10);
     // A lamp reaches over the nearest roadway, not over the grass (Bára, VMO Dobrovského); in a median between
     // two roadways it lights both (Wilsonova): its arms reach over both sides.
-    if (it.kind === "lampa") {
+    if (it.kind === "lamp") {
       const near = nearestRoadway(segs, i, it.f);
       if (near) onRight = near === "left";
       // Only on a true median (a dividing strip, green or a tram bed between two roadways of a big road), not on a
@@ -350,7 +350,7 @@ function drawSegmentItems(hs) {
     }
     const key = `${i}:${s.items.indexOf(it)}`;
     if (spans.free.has(key)) { drawItem(g, { ...it, span: true }, ix, top, spans.free.get(key)); continue; }
-    drawItem(g, it.kind === "sloup_trakce" && it.center ? { ...it, reach: w / 2 } : it, ix, top, onRight);
+    drawItem(g, it.kind === "overhead_pole" && it.center ? { ...it, reach: w / 2 } : it, ix, top, onRight);
   }
 }
 
@@ -361,21 +361,21 @@ function drawSegmentLabels(hs) {
   if (w >= 80) {
     const contra = s.bikeDir && s.bikeDir !== (s.dir || "forward");
     let label = TYPES[s.type]?.tracks && s.withBus ? `${t.label} + BUS` + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : "")
-      : s.type === "parkovani" && s.use ? tr("profile.parkingWhat", { what: PARKING_USE[s.use] })
+      : s.type === "parking" && s.use ? tr("profile.parkingWhat", { what: PARKING_USE[s.use] })
       // Under a narrow part "Napůl na chodníku" alone (the long name would not fit on two lines).
-      : s.type === "parkovani" && s.position ? (s.position === "half_on_kerb" && w < 300 ? tr("profile.halfPavement") : tr("profile.parkingWhat", { what: PARKING_POSITION[s.position] }))
-      : s.type === "parkovani" && s.orient ? tr("profile.parkingWhat", { what: ORIENT_LABEL[s.orient] })
+      : s.type === "parking" && s.position ? (s.position === "half_on_kerb" && w < 300 ? tr("profile.halfPavement") : tr("profile.parkingWhat", { what: PARKING_POSITION[s.position] }))
+      : s.type === "parking" && s.orient ? tr("profile.parkingWhat", { what: ORIENT_LABEL[s.orient] })
       // A lane with a piktokoridor is first a lane (Bára): "Jízdní pruh ↑, piktokoridor ↓" with the cyclists' direction
       // when it differs; cyclists in contraflow in a plain lane likewise.
-      : s.type === "pruh_piktokoridor" ? `${TYPES.pruh.label}${s.dir ? (forward ? " ↑" : " ↓") : ""}, ${tr("profile.cycleSymbols")}${contra ? (s.bikeDir === "backward" ? " ↓" : " ↑") : ""}`
-      : partLabel(s) + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : s.type === "pruh" ? " ↑↓" : "") +
+      : s.type === "sharrow_lane" ? `${TYPES.lane.label}${s.dir ? (forward ? " ↑" : " ↓") : ""}, ${tr("profile.cycleSymbols")}${contra ? (s.bikeDir === "backward" ? " ↓" : " ↑") : ""}`
+      : partLabel(s) + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : s.type === "lane" ? " ↑↓" : "") +
         (contra ? `, ${tr("common.cyclists")} ${s.bikeDir === "backward" ? "↓" : "↑"}` : "");
     // Trees between the stalls are named with the parking (Bára).
-    if (s.type === "parkovani" && s.items?.some((it) => it.kind === "strom")) label += tr("profile.trees");
+    if (s.type === "parking" && s.items?.some((it) => it.kind === "tree")) label += tr("profile.trees");
     // What lies under it (rainwater, types.js HDV_UNDER) and permeable paving, in the name.
     if (s.under && HDV_UNDER[s.under]) label += ` + ${HDV_UNDER[s.under].short}`;
     // "propustná dlažba": the surface graph counts it as partly permeable (Fable: two meanings of "propustný").
-    if (s.permeable) label += s.permeable === "nezpevneny" ? tr("profile.unpaved") : tr("profile.permeablePaving");
+    if (s.permeable) label += s.permeable === "unpaved" ? tr("profile.unpaved") : tr("profile.permeablePaving");
     const name = el("text", { class: "lbl-t", "data-row": 1, "data-w": w, "data-full": label, x: cx, y: GROUND + DROP + 215, "text-anchor": "middle", "font-size": 28, fill: "#4f4e49" }, g);
     const lines = twoLines(label);
     if (label.length * 0.56 * 28 > w && lines) {

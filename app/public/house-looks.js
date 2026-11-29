@@ -8,13 +8,13 @@
 // No import of city.js (the states import this module).
 
 // The gabled looks (the North Sea step, neck and bell gable, the Hanseatic house of Tallinn) draw the gable's outline
-// above the side view (Bára 23. 11. 2026: approved, drawn by default for the old houses the rules pick); ?stit=0 turns
+// above the side view (Bára 23. 11. 2026: approved, drawn by default for the old houses the rules pick); ?gable=0 turns
 // them off (the cornice brick house, the look left as it was).
 import { flag } from "./flags.js";
-const STIT = flag("stit");
+const STIT = flag("gable");
 // The gable cut by the frame (two thirds of a wider house: the house runs on past the cut like the others; Bára
-// 23. 11. 2026 chose it over the whole symmetric gable, which ?stit=cely still draws).
-export const LOOKS = { gables: STIT !== "0", gableCut: STIT !== "cely" };
+// 23. 11. 2026 chose it over the whole symmetric gable, which ?gable=full still draws).
+export const LOOKS = { gables: STIT !== "0", gableCut: STIT !== "full" };
 
 // A small house standing alone, of which OSM knows nothing else (no floors, no height): a family house, not a block of
 // flats (Bára 27. 11. 2026: Girbigsdorfer Straße, a village, two small houses drawn as five-floor tenements). Its own
@@ -46,7 +46,7 @@ export function panelScore(info) {
 }
 export const strictSlab = (b) => !!b && ((b.fill >= 0.8 && b.width <= 16 && b.length >= 25) || (b.parts >= 2 && b.fill >= 0.5 && b.width <= 20 && (b.length + b.width) / b.parts >= 30));
 
-const OLD = new Set(["sikma", "mestan", "nizky"]);
+const OLD = new Set(["pitched", "burgher_house", "town_house"]);
 export const yearOf = (info) => info?.built ?? info?.start;
 // The house's place: derive.js point while the cut is made, app.js at (rounded) in the profile kept and saved.
 export const placeOf = (info) => info?.point || info?.at;
@@ -83,37 +83,37 @@ export const CY_OLD_TOWNS = [
 // The rule of the Mediterranean house, the same for every state; what only one state has comes from its module
 // (countries/<ISO>.js) as options: `first(y, info, n, p)` before the general year limit and `after(y, info, n, p)`
 // after it return a look, undefined (no regional look) or null (the general rule goes on); `flatOld`: a flat house of
-// no known year is old too (Malta, Cyprus build flat roofs). Up to 1930 or of no known year; the default is "stredomori".
+// no known year is old too (Malta, Cyprus build flat roofs). Up to 1930 or of no known year; the default is "mediterranean".
 export function mediterraneanLook({ flatOld = false, first = null, after = null } = {}) {
   return (style, info, n) => {
     const y = yearOf(info), p = placeOf(info);
-    const flatHouse = flatOld && style === "funkce" && !y && !(n > 4);
+    const flatHouse = flatOld && style === "functionalist" && !y && !(n > 4);
     if (!OLD.has(style) && !flatHouse) return undefined;
     if (first) { const r = first(y, info, n, p); if (r !== null) return r; }
     if (y > 1930) return undefined;
-    if (style === "nizky" && !(n >= 2)) return undefined; // a one-storey house stays
+    if (style === "town_house" && !(n >= 2)) return undefined; // a one-storey house stays
     if (after) { const r = after(y, info, n, p); if (r !== null) return r; }
-    return "stredomori";
+    return "mediterranean";
   };
 }
 // Malta: the Maltese house up to 1940, nothing of a later or a tall one.
 export const maltaFirst = (y, info, n) => (y > 1940 || info?.start > 1960 || n >= 8 ? undefined : "malta");
 // Cyprus: the Cypriot house of a known year up to 1940, of no known year only in the old towns.
 export const cyprusFirst = (y, info, n, p) => {
-  if (y) return y <= 1940 ? "kypr" : undefined;
-  return !(n > 3) && inOldTown(CY_OLD_TOWNS, p) ? "kypr" : undefined;
+  if (y) return y <= 1940 ? "cypriot" : undefined;
+  return !(n > 3) && inOldTown(CY_OLD_TOWNS, p) ? "cypriot" : undefined;
 };
 // Italy: the province of Bolzano keeps its houses.
 export const italyAfter = (y, info, n, p) => (inBox(p, BOLZANO) ? undefined : null);
 // Spain: the glazed galleries of the north, except a one-floor house.
 export const spainAfter = (y, info, n, p) => (inBoxes(p, ES_NORTH) && n !== 1 ? "galeria" : null);
 // Portugal: not every house is tiled.
-export const portugalAfter = (y, info) => (houseHash(info) % 2 ? "azulejo" : "stredomori");
+export const portugalAfter = (y, info) => (houseHash(info) % 2 ? "azulejo" : "mediterranean");
 // The roof of a Mediterranean house: a flat terrace where OSM says flat (`roof(look, info, known, p)` of a state may
 // say more: Spain's terrace in Catalonia and the south, roller blinds and awnings).
 export function mediterraneanDetails(roof = null) {
   return (look, info) => {
-    if (!["stredomori", "azulejo", "galeria", "kypr"].includes(look)) return {};
+    if (!["mediterranean", "azulejo", "galeria", "cypriot"].includes(look)) return {};
     const rs = info?.roofShape;
     const known = rs ? rs === "flat" : null;
     if (roof) return roof(look, info, known, placeOf(info));
@@ -140,7 +140,7 @@ export const FR_BIG_TOWNS = [
 // big town (not with needYear: Luxembourg has much postwar building). 2–4 floors without a mansard are not one.
 export function haussmannLook({ bigTowns = [], needYear = false, low = false } = {}) {
   return (style, info, n) => {
-    if (style !== "sikma" && style !== "mestan") return undefined;
+    if (style !== "pitched" && style !== "burgher_house") return undefined;
     const y = yearOf(info);
     if (y > 1930) return undefined;
     if (info?.roofShape === "mansard") return "haussmann";
@@ -176,11 +176,11 @@ export function brickLook(gableTowns = []) {
   return (style, info, n) => {
     if (!OLD.has(style)) return undefined;
     // A house of a row of no known floors is a town house too (Flanders: 3 floors; evaluation/archive/all-buildings).
-    if (style === "nizky" && !(n >= 2) && !(!n && HOUSE_TYPES.has(info?.type) && info?.block?.parts >= 3)) return undefined;
+    if (style === "town_house" && !(n >= 2) && !(!n && HOUSE_TYPES.has(info?.type) && info?.block?.parts >= 3)) return undefined;
     const y = yearOf(info);
     if (y > 1920) return undefined; // the Amsterdam School stays functionalist
-    if (LOOKS.gables && info?.across && (y ? y < 1800 : inOldTown(gableTowns, placeOf(info)))) return "stit";
-    return "cihlovy";
+    if (LOOKS.gables && info?.across && (y ? y < 1800 : inOldTown(gableTowns, placeOf(info)))) return "gable";
+    return "brick";
   };
 }
 export const netherlandsLook = brickLook(NL_GABLE_TOWNS);
@@ -211,17 +211,17 @@ export const EE_WOOD_DISTRICTS = [
 export function estoniaLook(style, info, n) {
   const y = yearOf(info), wood = wooden(info), p = placeOf(info);
   // The Hanseatic house of the old towns: its ridge across the street; along it a tenement (half of them, Pikk).
-  if (LOOKS.gables && OLD.has(style) && !(y > 1919) && info?.across && inOldTown(EE_OLD_TOWNS, p)) return "hanza";
+  if (LOOKS.gables && OLD.has(style) && !(y > 1919) && info?.across && inOldTown(EE_OLD_TOWNS, p)) return "hanseatic";
   if (inOldTown(EE_OLD_TOWNS, p)) return undefined;
   // The Tallinn house: 2–3 floors, of 1900–40, wooden, or of no known year in the wooden districts. A flat-roof guess
   // (funkce) of a wooden house is no functionalist one.
-  const town = style === "sikma" || (style === "nizky" && !HOUSE_TYPES.has(info?.type)) || (style === "funkce" && wood);
+  const town = style === "pitched" || (style === "town_house" && !HOUSE_TYPES.has(info?.type)) || (style === "functionalist" && wood);
   if (town && n >= 2 && n <= 3 && ((y >= 1900 && y <= 1940) || wood || (!y && inOldTown(EE_WOOD_DISTRICTS, p)))) return "tallinnamaja";
   // A wooden family house (Nõmme, Tartu, Pärnu, Haapsalu).
-  if ((style === "vila" || style === "statek" || (style === "nizky" && HOUSE_TYPES.has(info?.type))) && (wood || y <= 1940)) return "drevak";
+  if ((style === "villa_house" || style === "village_house" || (style === "town_house" && HOUSE_TYPES.has(info?.type))) && (wood || y <= 1940)) return "wooden";
   return undefined;
 }
-export const estoniaDetails = (look) => (look === "drevak" ? { boards: "horizontal", palette: ["#d9b36a", "#a9bf98", "#8ea4b3", "#e9d79a", "#8a6a4a", "#9aa596"] } : {});
+export const estoniaDetails = (look) => (look === "wooden" ? { boards: "horizontal", palette: ["#d9b36a", "#a9bf98", "#8ea4b3", "#e9d79a", "#8a6a4a", "#9aa596"] } : {});
 
 // --- 5. Scandinavia and Finland -----------------------------------------------------------------------------------
 export const NORDIC_WOOD_TOWNS = [
@@ -244,19 +244,19 @@ export function nordicLook(iso) {
   const rule = NORDIC_RULES[iso] || NORDIC_DEFAULT;
   return (style, info, n) => {
     const y = yearOf(info), wood = wooden(info), p = placeOf(info);
-    if (rule.woodTown && (style === "nizky" || style === "mestan") && !HOUSE_TYPES.has(info?.type) && !(n > 2)
+    if (rule.woodTown && (style === "town_house" || style === "burgher_house") && !HOUSE_TYPES.has(info?.type) && !(n > 2)
       && (wood || (!(y > 1940) && inOldTown(NORDIC_WOOD_TOWNS, p)))) return "puukaupunki";
-    if (style === "vila" || style === "statek" || (style === "nizky" && HOUSE_TYPES.has(info?.type) && !(n > 2))) {
+    if (style === "villa_house" || style === "village_house" || (style === "town_house" && HOUSE_TYPES.has(info?.type) && !(n > 2))) {
       if (rule.woodBox && !inBox(p, rule.woodBox)) return undefined;
-      return wood || !(y > 1950) ? "drevak" : undefined;
+      return wood || !(y > 1950) ? "wooden" : undefined;
     }
-    if (style === "sikma" || style === "mestan") {
+    if (style === "pitched" || style === "burgher_house") {
       if (y > 1930) return undefined;
-      if (rule.renderedBrick) return /^(plaster|render|stucco)$/.test(info?.material || "") ? "stenstad" : "dansky";
+      if (rule.renderedBrick) return /^(plaster|render|stucco)$/.test(info?.material || "") ? "stenstad" : "danish";
       return "stenstad";
     }
     // A Danish row of houses (Nyboder, the Kartoffelrækkerne): brick.
-    if (rule.brickRow && style === "nizky" && (info?.type === "terrace" || info?.block?.parts >= 3) && !(n > 2) && !(y > 1930)) return "dansky";
+    if (rule.brickRow && style === "town_house" && (info?.type === "terrace" || info?.block?.parts >= 3) && !(n > 2) && !(y > 1930)) return "danish";
     return undefined;
   };
 }
@@ -268,5 +268,5 @@ const NORDIC_WOOD = {
 // Board-and-batten upright in Sweden, horizontal boards in Finland and Norway.
 const NORDIC_BOARDS = { SE: "vertical" };
 export function nordicDetails(iso) {
-  return (look) => (look === "drevak" ? { boards: NORDIC_BOARDS[iso] || "horizontal", palette: NORDIC_WOOD[iso] } : {});
+  return (look) => (look === "wooden" ? { boards: NORDIC_BOARDS[iso] || "horizontal", palette: NORDIC_WOOD[iso] } : {});
 }

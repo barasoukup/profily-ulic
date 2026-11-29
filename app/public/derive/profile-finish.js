@@ -14,7 +14,7 @@ const PAVERS = new Set(["grass_paver"]); // OSM surfaces of permeable paving
 // OSM surfaces of no paving (Bára: unpaved cycle paths and footways soak the rain in too).
 const UNPAVED = new Set(["unpaved", "compacted", "fine_gravel", "gravel", "pebblestone", "ground", "dirt", "earth", "mud", "sand", "woodchips", "grass"]);
 const APRON = 1; // a paved strip narrower than this at a building's wall is its apron, not a sidewalk (m)
-const APRON_BEYOND = new Set(["zelen", "predzahradka", "stromorad"]);
+const APRON_BEYOND = new Set(["green", "front_garden", "tree_row"]);
 
 // Phase 7: the parts with cars on the kerb, islands, platforms, trees and the items attached; sets ctx.withItems and ctx.kerbNotes.
 export function addFurniture(ctx) {
@@ -26,7 +26,7 @@ export function addFurniture(ctx) {
   const parkedTrees = [];
   // In a pedestrian zone the estimate's unknown is the zone's walking surface (pedestrianZone below makes it a
   // sidewalk): its trees stand there too, so it takes them as a sidewalk would.
-  const zoneWalk = way.tags?.highway === "pedestrian" && !ORTHO_P.off?.has("pesizona");
+  const zoneWalk = way.tags?.highway === "pedestrian" && !ORTHO_P.off?.has("pedzone");
   const withTrees = insertTrees(withPlatforms, treePositions(osm, frame, center, normal, half, lines, reachItems), parkedTrees, zoneWalk);
   const withItems = attachItems(perpDepth(mergeParking(withTrees)), [...itemPositions(osm, frame, center, normal, half, lines, reachItems), ...parkedTrees]);
   Object.assign(ctx, { withItems, kerbNotes });
@@ -38,7 +38,7 @@ export function describeEdges(ctx) {
   // Points 4 m inside the buildings at both ends, for their height and number of floors.
   const probe = { left: at(kept.at(-1).e + 4), right: at(kept[0].s - 4) };
   for (const side of ["left", "right"]) {
-    if (edges[side] !== "budova") continue;
+    if (edges[side] !== "building") continue;
     const b = buildingAt(osm, frame, probe[side]);
     const point = frame.toLonLat(...probe[side]);
     edges[`${side}Info`] = { levels: b?.levels, height: b?.height, point, km: +centreKm(point).toFixed(1), block: b?.block, tint: side === "left" ? 0 : 3 };
@@ -72,8 +72,8 @@ export function markSurfaces(ctx) {
   // Permeable paving from OSM (Bára 12. 11. 2026, rainwater 5.1.2): grass pavers (surface=grass_paver) of an area the
   // part's middle lies on (parking: about 300 in Czechia), or of a way crossing the part (service roads, footways,
   // paths: about 900). The only rainwater object the data show along streets.
-  // Unpaved surfaces of the same (fine gravel, compacted earth…) are "nezpevneny".
-  const kindOf = (t) => (PAVERS.has(t?.surface) ? true : UNPAVED.has(t?.surface) ? "nezpevneny" : null);
+  // Unpaved surfaces of the same (fine gravel, compacted earth…) are "unpaved".
+  const kindOf = (t) => (PAVERS.has(t?.surface) ? true : UNPAVED.has(t?.surface) ? "unpaved" : null);
   const surfAreas = (osm.elements || []).filter((el) => el.type === "area" && kindOf(el.tags) && el.geometry)
     .map((el) => ({ kind: kindOf(el.tags), rings: [el.geometry, ...(el.holes || [])].map((r) => r.map((g) => frame.toXY(g.lon, g.lat))) }));
   const surfWays = cross.filter((c) => kindOf(c.way.tags)).map((c) => ({ kind: kindOf(c.way.tags), t: c.t }));
@@ -88,7 +88,7 @@ export function markSurfaces(ctx) {
   // sidewalk below the minimum). withItems runs from the right end (edges.right) to the left one.
   for (const [k, side, step] of [[0, "right", 1], [withItems.length - 1, "left", -1]]) {
     const x = withItems[k], beyond = withItems[k + step];
-    if (edges[side] === "budova" && x?.type === "chodnik" && x.e - x.s < APRON && APRON_BEYOND.has(beyond?.type)) x.type = "plocha";
+    if (edges[side] === "building" && x?.type === "sidewalk" && x.e - x.s < APRON && APRON_BEYOND.has(beyond?.type)) x.type = "paved_area";
   }
   // A part lying mostly on an area the technical map leaves open (completed along OSM), or on parking
   // stalls of a paid zone (Plzeň), is an estimate.
@@ -96,7 +96,7 @@ export function markSurfaces(ctx) {
   if (guessed.length) {
     for (const x of withItems) {
       const over = guessed.reduce((a, r) => a + Math.max(0, Math.min(r.e, x.e) - Math.max(r.s, x.s)), 0);
-      if ((x.source === "dtm" || x.source === "tsk") && over > (x.e - x.s) / 2) x.source = "odhad";
+      if ((x.source === "dtm" || x.source === "parking_data") && over > (x.e - x.s) / 2) x.source = "estimate";
     }
   }
   // A part measured on a town's passport says so (Bára 16. 11. 2026), not "from the technical map".
@@ -104,7 +104,7 @@ export function markSurfaces(ctx) {
   if (passports.length) for (const x of withItems) {
     if (x.source !== "dtm") continue;
     const [px, py] = at((x.s + x.e) / 2);
-    if (passports.some((p) => inside(p.rings, px, py))) x.source = "pasport";
+    if (passports.some((p) => inside(p.rings, px, py))) x.source = "passport";
   }
 }
 

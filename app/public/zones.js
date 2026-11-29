@@ -32,10 +32,10 @@ export function zoneOf(tags = {}, code = null) {
 export const ZONES = ["home", "shared", "cycle", "cycleCars"];
 
 // The parts a zone's people and vehicles are drawn in.
-export const ZONE_LANES = new Set(["pruh", "pruh_piktokoridor", "obsluzna", "shared_space"]);
+export const ZONE_LANES = new Set(["lane", "sharrow_lane", "access_road", "shared_space"]);
 // What may lie at the street's ends besides its one surface (not a sidewalk: that is a kerb).
-const OUTER = new Set(["zelen", "predzahradka", "stromorad", "zed", "voda", "nezname", "zahradka"]);
-const BODY = new Set(["pruh", "pruh_piktokoridor", "obsluzna", "krajnice"]);
+const OUTER = new Set(["green", "front_garden", "tree_row", "wall", "water", "unknown", "outdoor_seating"]);
+const BODY = new Set(["lane", "sharrow_lane", "access_road", "shoulder"]);
 
 // The street's lanes get its zone: each lane by its own roadway's tags (tagsOf(i)), the clicked way's elsewhere.
 // Then a living street or a shared zone with one surface becomes a shared_space. measured: the profile is the
@@ -65,7 +65,7 @@ function sharedSurface(segs, zone, { estimate }) {
   while (b >= a && OUTER.has(segs[b].type)) b--;
   if (a > b) return false;
   const body = segs.slice(a, b + 1);
-  if (!body.every((s) => BODY.has(s.type)) || !body.some((s) => s.type !== "krajnice")) return false;
+  if (!body.every((s) => BODY.has(s.type)) || !body.some((s) => s.type !== "shoulder")) return false;
   const width = body.reduce((w, s) => w + s.width, 0);
   let at = 0;
   const items = body.flatMap((s) => { const out = (s.items || []).map((it) => ({ ...it, f: +((at + it.f * s.width) / width).toFixed(3) })); at += s.width; return out; });

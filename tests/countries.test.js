@@ -12,7 +12,7 @@ const FILES = moduleFiles({ dirs: ["towns"], noLangs: true });
 
 test("mimo countries/ žádná podmínka na stát", () => {
   const bad = [];
-  const RX = /country\s*[!=]==\s*"[A-Z]{2}"|\[\s*"[A-Z]{2}"\s*,\s*"[A-Z]{2}"[^\]]*\]\.includes|city\.country\s*\|\|\s*"CZ"|\.id\s*[!=]==\s*"(slovensko|austria|cizina)"|\["slovensko",\s*"austria"\]/;
+  const RX = /country\s*[!=]==\s*"[A-Z]{2}"|\[\s*"[A-Z]{2}"\s*,\s*"[A-Z]{2}"[^\]]*\]\.includes|city\.country\s*\|\|\s*"CZ"|\.id\s*[!=]==\s*"(slovensko|austria|cizina)"|\["slovakia",\s*"austria"\]/;
   for (const f of FILES) fs.readFileSync(new URL(f, DIR), "utf8").split("\n").forEach((line, i) => { if (!/^\s*\/\//.test(line) && RX.test(line)) bad.push(`${f}:${i + 1}`); });
   assert.deepEqual(bad, []);
 });

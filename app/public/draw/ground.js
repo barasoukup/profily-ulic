@@ -8,7 +8,7 @@ import { CURB, el, GROUND } from "./svg.js";
 const GRAVEL_BED = "#cdbf9f";
 const GRAVEL_DOT = "#8e8170";
 export const TOPSOIL = "#7a5f43";
-export const SOIL_PARTS = new Set(["zelen", "stromorad", "predzahradka", "pruleh"]);
+export const SOIL_PARTS = new Set(["green", "tree_row", "front_garden", "swale"]);
 export function drawPermeable(g, x, w, top, unpaved) {
   el("rect", { x, y: top, width: w, height: GROUND + 60 - top, fill: GRAVEL_BED }, g);
   for (let v = top + (unpaved ? 5 : 32); v < GROUND + 56; v += 8) {
@@ -26,11 +26,11 @@ export function drawPermeable(g, x, w, top, unpaved) {
 // The surface of a separate tram bed, raised behind curbs (Bára): concrete panels with their joints, gravel
 // with the sleepers showing, grass, or asphalt like the roadway (beds used by buses). A curb stone at each end where the bed meets another part.
 export function drawTramBed(g, s, x, w, top, bedBefore, bedAfter) {
-  const kind = TRAM_BEDS[s.bed] ? s.bed : "panely";
+  const kind = TRAM_BEDS[s.bed] ? s.bed : "panels";
   el("rect", { x, y: top, width: w, height: 14, fill: TRAM_BEDS[kind].color }, g);
-  if (kind === "panely") {
+  if (kind === "panels") {
     for (let u = x + 60; u < x + w - 20; u += 120) el("rect", { x: u, y: top, width: 2, height: 14, fill: "#8d887c" }, g);
-  } else if (kind === "strk") {
+  } else if (kind === "gravel") {
     // A gravel bed all the way down (Bára: no concrete under it).
     el("rect", { x, y: top + 14, width: w, height: GROUND + 60 - top - 14, fill: GRAVEL_BED }, g);
     for (let v = top + 20; v < GROUND + 56; v += 8) {
@@ -38,7 +38,7 @@ export function drawTramBed(g, s, x, w, top, bedBefore, bedAfter) {
     }
     for (let u = x + 8; u < x + w - 4; u += 14) el("circle", { cx: u, cy: top + 4 + ((u / 14) % 2) * 5, r: 2.5, fill: "#6f6a61" }, g);
     for (let u = x + 30; u < x + w - 30; u += 60) el("rect", { x: u, y: top - 2, width: 26, height: 5, fill: "#5d5247" }, g);
-  } else if (kind === "trava") {
+  } else if (kind === "grass") {
     // A green track: no concrete under the grass (Bára, as under permeable paving): topsoil, then a gravel bed with
     // the sleepers in it, down to the earth.
     el("rect", { x, y: top + 14, width: w, height: 22, fill: TOPSOIL }, g);

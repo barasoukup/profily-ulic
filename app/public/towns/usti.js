@@ -21,7 +21,7 @@ async function parking(bbox) {
   for (const f of json.features || []) {
     if (!f.geometry?.rings) continue;
     const z = String(f.attributes?.DOPRAVNI_ZNACENI ?? "");
-    const kind = z === "5" ? "ztp" : z === "4" ? "specialni" : "useky";
+    const kind = z === "5" ? "disabled" : z === "4" ? "reserved" : "useky";
     features.push({ attributes: { KIND: kind, PS_ZPS: 1 }, geometry: f.geometry });
   }
   return { features };

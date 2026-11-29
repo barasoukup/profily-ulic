@@ -2,7 +2,7 @@
 import { buildSvg } from "./build.js";
 
 // Narrowest width a segment can be dragged to: perpendicular parking keeps 4.5 m (ČSN 73 6056).
-const minWidth = (seg) => (seg.type === "parkovani" && seg.orient === "kolme" ? 4.5 : 0.2);
+const minWidth = (seg) => (seg.type === "parking" && seg.orient === "perpendicular" ? 4.5 : 0.2);
 
 // Mount an editable profile with draggable boundaries.
 // onRedraw runs after each drawing (also while a handle is dragged), for the page to fit the labels.

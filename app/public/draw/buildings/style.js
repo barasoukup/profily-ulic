@@ -3,6 +3,7 @@ import { AMERICA } from "../../houses-america-spec.js";
 import { city, country } from "../../city.js";
 import { PANEL_SCORE, panelScore, smallHouse, strictSlab } from "../../house-looks.js";
 import { t as tr } from "../../i18n.js";
+import { newId } from "../../legacy-ids.js";
 import { buildingHeight, heightFloors } from "./info.js";
 
 // Prague buildings are drawn from the side (we look along the street): the outline tells the type.
@@ -13,18 +14,18 @@ import { buildingHeight, heightFloors } from "./info.js";
 // the 1950s, the office building. The socialist looks (sorela, typovy, the panel house) only where they were built
 // (socialistLooks below); elsewhere the postwar block of flats (povalecny, Bára 23. 11. 2026). Each is drawn on the base of an older look (BASE_STYLE) with its own details.
 export const BUILDING_STYLES = {
-  sikma: tr("profile.tenementPitchedRoof"), sorela: tr("profile.n1950sHouseSocialist"), funkce: tr("profile.functionalistApartmentBlock"),
-  plocha: tr("profile.prefabPanelBlock"), moderni: tr("profile.modernApartmentBuilding"), kancelar: tr("profile.officeBuilding"), nizky: tr("profile.townHouse"),
-  typovy: tr("profile.brickBlockFlats1950s"), povalecny: tr("profile.postwarBlockFlats"), vila: tr("profile.villaOlderFamilyHouse"), kostka: tr("profile.familyHouse1960s80s"), novyrd: tr("profile.newFamilyHouse"),
-  statek: tr("profile.villageHouseGableStreet"), mestan: tr("profile.burgherHouseTownSquare"), skola: tr("profile.school"),
-  kostel: tr("profile.church"), garaz: tr("profile.garage"), hala: tr("profile.hall"),
+  pitched: tr("profile.tenementPitchedRoof"), socialist_realist: tr("profile.n1950sHouseSocialist"), functionalist: tr("profile.functionalistApartmentBlock"),
+  panel: tr("profile.prefabPanelBlock"), modern: tr("profile.modernApartmentBuilding"), office_block: tr("profile.officeBuilding"), town_house: tr("profile.townHouse"),
+  brick_block: tr("profile.brickBlockFlats1950s"), postwar: tr("profile.postwarBlockFlats"), villa_house: tr("profile.villaOlderFamilyHouse"), cube_house: tr("profile.familyHouse1960s80s"), new_house: tr("profile.newFamilyHouse"),
+  village_house: tr("profile.villageHouseGableStreet"), burgher_house: tr("profile.burgherHouseTownSquare"), school_house: tr("profile.school"),
+  church_house: tr("profile.church"), garage_house: tr("profile.garage"), hall: tr("profile.hall"),
   // The regional looks of Europe's old houses (house-looks.js, docs/house-types-europe.md; Bára 23. 11. 2026), given by
-  // the states' houseLook; by hand anywhere. The gabled ones (stit, hanza) only with ?stit=1 (LOOKS.gables).
-  haussmann: tr("profile.haussmannBuilding"), stredomori: tr("profile.mediterraneanTownHouse"), azulejo: tr("profile.portugueseHouseAzulejoTiles"),
-  galeria: tr("profile.houseGlazedGallery"), malta: tr("profile.malteseHouseTimberBalcony"), kypr: tr("profile.cypriotStoneHouse"),
-  cihlovy: tr("profile.brickHouseCornice"), stit: tr("profile.brickHouseGableStreet"), dansky: tr("profile.danishBrickApartmentBuilding"),
-  stenstad: tr("profile.nordicRenderedApartmentBuilding"), drevak: tr("profile.paintedWoodenHouse"), puukaupunki: tr("profile.woodenTownHouse"),
-  tallinnamaja: tr("profile.tallinnHouse"), hanza: tr("profile.hanseaticGabledHouse"),
+  // the states' houseLook; by hand anywhere. The gabled ones (stit, hanza) only with ?gable=1 (LOOKS.gables).
+  haussmann: tr("profile.haussmannBuilding"), mediterranean: tr("profile.mediterraneanTownHouse"), azulejo: tr("profile.portugueseHouseAzulejoTiles"),
+  galeria: tr("profile.houseGlazedGallery"), malta: tr("profile.malteseHouseTimberBalcony"), cypriot: tr("profile.cypriotStoneHouse"),
+  brick: tr("profile.brickHouseCornice"), gable: tr("profile.brickHouseGableStreet"), danish: tr("profile.danishBrickApartmentBuilding"),
+  stenstad: tr("profile.nordicRenderedApartmentBuilding"), wooden: tr("profile.paintedWoodenHouse"), puukaupunki: tr("profile.woodenTownHouse"),
+  tallinnamaja: tr("profile.tallinnHouse"), hanseatic: tr("profile.hanseaticGabledHouse"),
   // North America (houses-america.js, docs/house-types-north-america.md; Bára 25. 11. 2026), given by the states' houseLook.
   bayrow: tr("profile.americanBrickRowHouse"), porchrow: tr("profile.rowHousePorch"), framehouse: tr("profile.americanHousePorch"),
   brickblock: tr("profile.americanBrickApartmentHouse"), slab: tr("profile.americanSlabApartmentBlock"), podium: tr("profile.apartmentsOverShops"),
@@ -32,16 +33,15 @@ export const BUILDING_STYLES = {
   brownstone: tr("profile.newYorkBrownstone"), tenement: tr("profile.newYorkTenementFire"), tripledecker: tr("profile.bostonTripleDecker"),
   baygable: tr("profile.torontoBayGableHouse"), victorian: tr("profile.sanFranciscoVictorian"),
 };
-// The gabled looks draw a licence Bára has yet to approve: offered by hand only with ?stit=1.
-export const GABLE_LOOKS = new Set(["stit", "hanza"]);
-export const BASE_STYLE = { sorela: "sikma", typovy: "sikma", mestan: "sikma", kancelar: "plocha", vila: "nizky", kostka: "nizky", novyrd: "nizky", statek: "nizky",
+// The gabled looks draw a licence Bára has yet to approve: offered by hand only with ?gable=1.
+export const GABLE_LOOKS = new Set(["gable", "hanseatic"]);
+export const BASE_STYLE = { socialist_realist: "pitched", brick_block: "pitched", burgher_house: "pitched", office_block: "panel", villa_house: "town_house", cube_house: "town_house", new_house: "town_house", village_house: "town_house",
   // The regional looks: four drawings of their own (stredomori, cihla, drevo) and the tenement's (sikma).
-  haussmann: "sikma", stenstad: "sikma", stredomori: "stredomori", azulejo: "stredomori", galeria: "stredomori", malta: "stredomori", kypr: "stredomori",
-  cihlovy: "cihla", stit: "cihla", dansky: "cihla", hanza: "cihla", drevak: "drevo", puukaupunki: "drevo", tallinnamaja: "drevo",
+  haussmann: "pitched", stenstad: "pitched", mediterranean: "mediterranean", azulejo: "mediterranean", galeria: "mediterranean", malta: "mediterranean", cypriot: "mediterranean",
+  brick: "cihla", gable: "cihla", danish: "cihla", hanseatic: "cihla", wooden: "drevo", puukaupunki: "drevo", tallinnamaja: "drevo",
   ...Object.fromEntries(Object.keys(AMERICA).map((k) => [k, "america"])) };
-export const MED_LOOKS = new Set(["stredomori", "azulejo", "galeria", "malta", "kypr"]);
-export const REGIONAL = new Set(Object.keys(BASE_STYLE).filter((k) => ["stredomori", "cihla", "drevo"].includes(BASE_STYLE[k]) || k === "haussmann" || k === "stenstad"));
-const OLD_STYLES = { centrum: "sikma", "centrum-obchod": "sikma", sidliste: "plocha", "sidliste-lodzie": "plocha", rd: "vila" };
+export const MED_LOOKS = new Set(["mediterranean", "azulejo", "galeria", "malta", "cypriot"]);
+export const REGIONAL = new Set(Object.keys(BASE_STYLE).filter((k) => ["mediterranean", "cihla", "drevo"].includes(BASE_STYLE[k]) || k === "haussmann" || k === "stenstad"));
 const HOUSE_TYPES = new Set(["house", "detached", "semidetached_house", "terrace", "bungalow", "villa", "farm", "garage", "garages", "shed"]);
 const FAMILY_TYPES = new Set(["house", "detached", "semidetached_house", "terrace", "bungalow", "villa"]);
 const FARM_TYPES = new Set(["farm", "farmhouse"]);
@@ -52,7 +52,7 @@ const HALL_TYPES = new Set(["retail", "supermarket", "industrial", "manufacture"
 const HALL_AREA = 1200; // m²: a footprint this big on up to 3 floors reads as a hall
 const FLAT_RESIDENTIAL = new Set(["apartments", "residential", "dormitory"]); // flat-roofed homes get balconies
 // IPR "Podlažnosti" roof shape (domain URK_STRECHA): 1 pitched, 3 flat, 4 atypical (mix), 5 dome, 99 unknown.
-export const IPR_ROOF = { 1: "sikma", 3: "plocha", 5: "sikma" };
+export const IPR_ROOF = { 1: "pitched", 3: "panel", 5: "pitched" };
 // Within innerKm of the centre an unknown building is taken for a pitched-roof tenement, from estateKm
 // for a panel house; a town has its own (city.js innerKm, estateKm; Most has no old inner town).
 const innerKm = () => city.innerKm ?? 3;
@@ -62,7 +62,7 @@ export const OFFICE_TYPES = new Set(["office", "commercial", "civic", "governmen
 // Building style: set by hand, else from IPR (roof shape, kind of object, footprint) and the OSM building type.
 // Checked on the 100 sample cuts (evaluation/data/budovy3-hodnoceni-*.md).
 export function buildingStyle(info, chosen) {
-  const set = OLD_STYLES[chosen] || chosen;
+  const set = newId("style", chosen); // a look chosen before 29. 11. 2026 (legacy-ids.js)
   if (BUILDING_STYLES[set]) return set;
   const style = derivedStyle(info);
   const look = socialistLooks() ? style : westernLook(style, info, OFFICE_TYPES.has(info?.type) || !!info?.office);
@@ -85,10 +85,10 @@ export const socialistLooks = () => (typeof country.socialistLooks === "function
 // is a functionalist house, after 1990 a modern one; offices stay offices.
 const POSTWAR_FROM = 1946, POSTWAR_TO = 1990;
 export function westernLook(style, info, office) {
-  if (style === "sorela" || style === "typovy") return "povalecny";
+  if (style === "socialist_realist" || style === "brick_block") return "postwar";
   const y = info?.start || info?.built;
-  if (style === "plocha") return office ? "kancelar" : y > POSTWAR_TO ? "moderni" : y < POSTWAR_FROM ? "funkce" : "povalecny";
-  if (style === "funkce" && y >= POSTWAR_FROM && y <= POSTWAR_TO) return "povalecny";
+  if (style === "panel") return office ? "office_block" : y > POSTWAR_TO ? "modern" : y < POSTWAR_FROM ? "functionalist" : "postwar";
+  if (style === "functionalist" && y >= POSTWAR_FROM && y <= POSTWAR_TO) return "postwar";
   return style;
 }
 function derivedStyle(info) {
@@ -98,32 +98,32 @@ function derivedStyle(info) {
   const cornice = info?.cornice || info?.levels; // a height alone says nothing about floors in a hall
   // Halls: an OSM shop or works building, or a big low footprint, unless IPR says pitched roof on 3+ floors.
   const big = info?.area >= HALL_AREA && !HOUSE_TYPES.has(info?.type);
-  if (CHURCH_TYPES.has(info?.type)) return "kostel"; // OSM: a church, chapel, synagogue
-  if ((HALL_TYPES.has(info?.type) || big || (info?.iprKind === 3 && info?.area >= HALL_AREA / 4)) && !(cornice > 2) && roof !== "sikma") return "hala";
-  if (GARAGE_TYPES.has(info?.type) || info?.garage) return "garaz"; // OSM garages, RÚIAN garáž
-  if (SCHOOL_TYPES.has(info?.type)) return "skola";
-  if ((info?.farm || FARM_TYPES.has(info?.type)) && !(n > 2)) return "statek"; // RÚIAN zemědělská usedlost, OSM farm
+  if (CHURCH_TYPES.has(info?.type)) return "church_house"; // OSM: a church, chapel, synagogue
+  if ((HALL_TYPES.has(info?.type) || big || (info?.iprKind === 3 && info?.area >= HALL_AREA / 4)) && !(cornice > 2) && roof !== "pitched") return "hall";
+  if (GARAGE_TYPES.has(info?.type) || info?.garage) return "garage_house"; // OSM garages, RÚIAN garáž
+  if (SCHOOL_TYPES.has(info?.type)) return "school_house";
+  if ((info?.farm || FARM_TYPES.has(info?.type)) && !(n > 2)) return "village_house"; // RÚIAN zemědělská usedlost, OSM farm
   // An IPR family house (typ 6) in Prague's inner city is a small town house, not a villa (review 16. 11. 2026).
   const family = info?.house || FAMILY_TYPES.has(info?.type) || (city.iprHouseKind && info?.iprKind === 6 && info?.km > innerKm());
   if (family && !(n > 3)) return familyKind(info);
   // An old house on the square, also of 1–2 floors (the small towns), unless its roof is known to be flat.
-  if (oldCore(info, n) && roof !== "plocha") return "mestan";
-  if (info?.iprKind === 6 || HOUSE_TYPES.has(info?.type) || (n && n <= 2)) return "nizky";
+  if (oldCore(info, n) && roof !== "panel") return "burgher_house";
+  if (info?.iprKind === 6 || HOUSE_TYPES.has(info?.type) || (n && n <= 2)) return "town_house";
   // RÚIAN: walls of concrete panels. Panel houses of the panel era; a newer one (prefabricated walls are
   // common again) looks like any new block of flats (evaluation/archive/panel-buildings: 16 houses after 2000).
-  if (info?.panel) return info.built > MODERN_FROM ? "moderni" : "plocha";
-  if (roof) return roof === "plocha" ? flatKind(info, n) : yearLook(info, n) || roof; // a pitched roof (IPR, Plzeň's 3D buildings)
+  if (info?.panel) return info.built > MODERN_FROM ? "modern" : "panel";
+  if (roof) return roof === "panel" ? flatKind(info, n) : yearLook(info, n) || roof; // a pitched roof (IPR, Plzeň's 3D buildings)
   // RÚIAN's year the house was completed, where the roof is not known (the towns): houses up to 1919
   // and of the early 1950s (socialist realism) have pitched roofs, the rest is told by flatKind.
   const built = info?.built;
   // 1948–57: socialist realism (sorela).
-  if (built) return yearLook(info, n) || (built < 1920 || built < SORELA_FROM && built >= 1946 ? "sikma" : flatKind(info, n));
+  if (built) return yearLook(info, n) || (built < 1920 || built < SORELA_FROM && built >= 1946 ? "pitched" : flatKind(info, n));
   // Abroad no city centre is known, so the distance says nothing (Bára 16. 11. 2026: panel houses even in the centre
   // of Bratislava): what OSM knows of the house decides.
   if (city.abroad && !city.centre) return abroadStyle(info, n);
   // Nothing known about the building: a tenement in the inner city, a small house elsewhere (least misleading).
-  if (!n) return info?.km > innerKm() ? "nizky" : smallHouse(info) ? smallKind(info) : "sikma";
-  return info?.km > innerKm() ? flatKind(info, n) : "sikma";
+  if (!n) return info?.km > innerKm() ? "town_house" : smallHouse(info) ? smallKind(info) : "pitched";
+  return info?.km > innerKm() ? flatKind(info, n) : "pitched";
 }
 
 // A family house by its age: the year of the house (RÚIAN), else the age of the area (IPR, Prague: the first year
@@ -145,25 +145,25 @@ const TYPOVY_TO = 1970;
 function yearLook(info, n) {
   const b = info?.built;
   if (!b || OFFICE_TYPES.has(info?.type) || info?.office) return undefined;
-  if (b >= SORELA_FROM && b < 1958) return "sorela";
-  if (b >= 1958 && b < TYPOVY_TO && !(n > 5)) return "typovy";
+  if (b >= SORELA_FROM && b < 1958) return "socialist_realist";
+  if (b >= 1958 && b < TYPOVY_TO && !(n > 5)) return "brick_block";
   return undefined;
 }
 function familyKind(info) {
   const y = info?.built ?? info?.period;
   // The cube is a house of the 1960s–80s; one of 1946–59 still looks like an older house.
   const old = !y || (info?.built ? y < 1960 : y <= 1950);
-  if (y && (info?.built ? y >= 1990 : y > 1990)) return "novyrd";
+  if (y && (info?.built ? y >= 1990 : y > 1990)) return "new_house";
   // A row (an old garden-city terrace: Spořilov, Ořechovka) before the village house: their plots are narrow too.
-  if (info?.type === "terrace" || info?.block?.parts >= 3) return old ? "nizky" : "kostka";
-  if (info?.across && old && info?.km > innerKm()) return "statek";
-  return old ? "vila" : "kostka";
+  if (info?.type === "terrace" || info?.block?.parts >= 3) return old ? "town_house" : "cube_house";
+  if (info?.across && old && info?.km > innerKm()) return "village_house";
+  return old ? "villa_house" : "cube_house";
 }
 
 // The look of a small house alone (smallHouse): the year OSM gives (start_date) as RÚIAN's; its garage and shed joined to
 // it are no row (familyKind reads 3 joined parts as one); a footprint under 30 m² is a shed or a hut.
 const SHED_AREA = 30;
-const smallKind = (info) => (info.footprint < SHED_AREA ? "garaz" : familyKind({ ...info, built: info.start, block: undefined }));
+const smallKind = (info) => (info.footprint < SHED_AREA ? "garage_house" : familyKind({ ...info, built: info.start, block: undefined }));
 
 // A flat-roofed house: a panel house, or a functionalist tenement in a city block. Told apart by
 // the block the OSM building belongs to (blockShape in derive.js): a panel house is a slab at most
@@ -195,8 +195,8 @@ const slabOf = (b, info) => {
   return sc === null ? strictSlab(b) : sc >= PANEL_SCORE;
 };
 function flatKind(info, n) {
-  if (OFFICE_TYPES.has(info?.type) || (info?.office && !FLAT_RESIDENTIAL.has(info?.type))) return "kancelar";
-  if (info?.newBuild) return "moderni"; // IPR "nová budova"
+  if (OFFICE_TYPES.has(info?.type) || (info?.office && !FLAT_RESIDENTIAL.has(info?.type))) return "office_block";
+  if (info?.newBuild) return "modern"; // IPR "nová budova"
   const b = info?.block;
   const slab = slabOf(b, info);
   const setback = !slab && n < PANEL_FLOORS && info?.roof >= 1;
@@ -204,20 +204,20 @@ function flatKind(info, n) {
   const p = info?.built ?? info?.period;
   const panelAge = !info?.solid && !(info?.built < PANEL_FROM);
   if (p) {
-    if (p > (info?.built ? MODERN_FROM : 2009)) return "moderni";
-    if (p >= 1970) return setback && info?.km > innerKm() ? "moderni" : panelAge ? "plocha" : "funkce";
-    if (panelAge && (slab || (n >= PANEL_FLOORS && p >= PANEL_FROM))) return "plocha"; // a tall block of the panel era too
-    if (p <= 1920) return "sikma";
-    return setback && info?.km > OLD_SETBACK_KM ? "moderni" : "funkce";
+    if (p > (info?.built ? MODERN_FROM : 2009)) return "modern";
+    if (p >= 1970) return setback && info?.km > innerKm() ? "modern" : panelAge ? "panel" : "functionalist";
+    if (panelAge && (slab || (n >= PANEL_FLOORS && p >= PANEL_FROM))) return "panel"; // a tall block of the panel era too
+    if (p <= 1920) return "pitched";
+    return setback && info?.km > OLD_SETBACK_KM ? "modern" : "functionalist";
   }
-  if (setback && info?.km > innerKm()) return "moderni";
-  if (!panelAge) return "funkce";
+  if (setback && info?.km > innerKm()) return "modern";
+  if (!panelAge) return "functionalist";
   // No centre known (the rest of the country, Slovakia, abroad: km 99): only the block's shape or 8+ floors tell a
   // panel house, not the distance (it made every unknown house of 3 floors or more a panel house).
-  if (!city.centre) return slab || n >= PANEL_FLOORS ? "plocha" : "funkce";
-  if (n >= PANEL_FLOORS || info?.km >= estateKm()) return "plocha";
-  if (b) return slab ? "plocha" : "funkce";
-  return info?.km > innerKm() ? "plocha" : "funkce";
+  if (!city.centre) return slab || n >= PANEL_FLOORS ? "panel" : "functionalist";
+  if (n >= PANEL_FLOORS || info?.km >= estateKm()) return "panel";
+  if (b) return slab ? "panel" : "functionalist";
+  return info?.km > innerKm() ? "panel" : "functionalist";
 }
 
 // The look of a house abroad: the year OSM gives (start_date) as RÚIAN's; else a pitched roof where OSM says so, an
@@ -227,13 +227,13 @@ function abroadStyle(info, n) {
   // A small house alone, nothing else known of it: a family house (house-looks.js smallHouse), whatever its roof or year.
   if (!n && !OFFICE_TYPES.has(info?.type) && smallHouse(info)) return smallKind(info);
   const y = info?.start;
-  if (y) return y < 1920 || (y >= 1946 && y < 1958) ? "sikma" : flatKind({ ...info, built: y }, n);
+  if (y) return y < 1920 || (y >= 1946 && y < 1958) ? "pitched" : flatKind({ ...info, built: y }, n);
   const rs = info?.roofShape;
-  if (rs && rs !== "flat") return "sikma";
-  if (OFFICE_TYPES.has(info?.type)) return "plocha";
+  if (rs && rs !== "flat") return "pitched";
+  if (OFFICE_TYPES.has(info?.type)) return "panel";
   // Where panel houses were built, the shape of a block alone (no floors, no kind) tells none (evaluation/archive/all-buildings).
-  if ((slabOf(info?.block, info) && (n || info?.type || !socialistLooks())) || (n >= PANEL_FLOORS && !info?.block)) return "plocha";
-  return rs === "flat" ? "funkce" : "sikma";
+  if ((slabOf(info?.block, info) && (n || info?.type || !socialistLooks())) || (n >= PANEL_FLOORS && !info?.block)) return "panel";
+  return rs === "flat" ? "functionalist" : "pitched";
 }
 
 // A low building has a pitched roof where it is known to (IPR's roof shape), or where it is a house:
@@ -241,6 +241,6 @@ function abroadStyle(info, n) {
 // Otherwise (a shop, a school, a garage, nothing known) a plain flat roof (Bára: Most, tř. Budovatelů).
 export function pitchedLow(info) {
   const roof = IPR_ROOF[info?.roofType];
-  if (roof) return roof !== "plocha";
+  if (roof) return roof !== "panel";
   return !!(info?.house || HOUSE_TYPES.has(info?.type) || (city.iprHouseKind && info?.iprKind === 6));
 }

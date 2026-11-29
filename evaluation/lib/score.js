@@ -3,12 +3,16 @@
 // street): both as the judge's classes (BRIEF.md), A→B. Composition: the sequence of classes with neighbours of the same
 // class merged, within the street space (core()) and without the shoulders ("krajnice"); compared by edit distance
 // (a part missing, added or of another class is one edit). Lanes: their count. Width: the street space (core()).
+import { newId } from "../../app/public/legacy-ids.js";
+
+// The app's types (English since 29. 11. 2026; a profile stored before is read through legacy-ids.js) → the judge's
+// classes, which keep their Czech codes of BRIEF.md (the judges' answers are written in them).
 export const CLASS = {
-  chodnik: "chodnik", chodnik_kola: "chodnik", stezka_sdilena: "chodnik", nastupiste: "nastupiste",
-  cyklostezka: "cyklostezka", cyklopruh: "cyklopruh", ochranny_pruh: "cyklopruh",
-  parkovani: "stani", pruh: "pruh", pruh_piktokoridor: "pruh", obsluzna: "pruh", bus: "bus", bus_cyklo: "bus",
-  tramvaj: "tramvaj", tramvaj_pruh: "tramvaj", tramvaj_v_pruhu: "tramvaj",
-  zelen: "zelen", stromorad: "stromy", delici: "delici", krajnice: "krajnice",
+  sidewalk: "chodnik", sidewalk_bikes: "chodnik", shared_path: "chodnik", platform: "nastupiste",
+  cycle_track: "cyklostezka", cycle_lane: "cyklopruh", advisory_cycle_lane: "cyklopruh",
+  parking: "stani", lane: "pruh", sharrow_lane: "pruh", access_road: "pruh", bus: "bus", bus_bike: "bus",
+  tramway: "tramvaj", tram_lane: "tramvaj", tram_mixed: "tramvaj",
+  green: "zelen", tree_row: "stromy", median: "delici", shoulder: "krajnice",
   railway: "zeleznice", // a railway beside the street (27. 11. 2026; the judge's code in evaluation/archive/railway/BRIEF.md)
 };
 const KNOWN = new Set(["chodnik", "stani", "pruh", "bus", "cyklopruh", "cyklostezka", "tramvaj", "zelen", "stromy", "delici", "nastupiste", "krajnice", "zeleznice", "jine"]);
@@ -16,7 +20,7 @@ const KNOWN = new Set(["chodnik", "stani", "pruh", "bus", "cyklopruh", "cykloste
 export function asClasses(parts, judge = false) {
   return parts.map((p) => {
     const [t, w] = Array.isArray(p) ? p : [p.type, p.width];
-    const c = judge ? String(t).replace("?", "") : CLASS[t] || "jine";
+    const c = judge ? String(t).replace("?", "") : CLASS[newId("type", t)] || "jine";
     return [KNOWN.has(c) ? c : "jine", +w || 0];
   });
 }

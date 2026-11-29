@@ -4,10 +4,10 @@ import { toStreetmix } from "../app/public/streetmix.js";
 
 const profile = {
   segments: [
-    { type: "chodnik", width: 2.5 }, { type: "parkovani", width: 2 }, { type: "pruh", width: 3, dir: "forward" },
-    { type: "pruh", width: 3, dir: "backward" }, { type: "chodnik", width: 2.5 },
+    { type: "sidewalk", width: 2.5 }, { type: "parking", width: 2 }, { type: "lane", width: 3, dir: "forward" },
+    { type: "lane", width: 3, dir: "backward" }, { type: "sidewalk", width: 2.5 },
   ],
-  edges: { left: "budova", right: "budova" },
+  edges: { left: "building", right: "building" },
 };
 
 test("export do Streetmixu zachová šířku ulice", () => {
@@ -28,23 +28,23 @@ test("veřejná ulice ve Streetmixu nese uvedení zdrojů", async () => {
   const brno = toStreetmix(profile, "Testovací").name;
   assert.match(brno, /Statutární město Brno/);
   assert.doesNotMatch(brno, /IPR/);
-  setCity("cesko");
+  setCity("czechia");
   assert.match(toStreetmix(profile, "Testovací", { region: "Středočeský kraj" }).name, /technická mapa © Středočeský kraj, IS DMVS ČÚZK/);
-  setCity("praha");
+  setCity("prague");
 });
 
 test("tramvajové těleso v trávě jde do Streetmixu jako tramvaj na trávě, ostatní na barevném pásu", () => {
-  const segs = (bed) => toStreetmix({ segments: [{ type: "tramvaj", width: 3.5, dir: "forward", bed }, { type: "tramvaj", width: 3.5, dir: "backward", bed }] }, "T").data.street.segments;
-  assert.deepEqual(segs("trava").map((s) => s.variantString), ["outbound|grass", "inbound|grass"]);
-  assert.deepEqual(segs("panely").map((s) => s.variantString), ["outbound|colored", "inbound|colored"]);
+  const segs = (bed) => toStreetmix({ segments: [{ type: "tramway", width: 3.5, dir: "forward", bed }, { type: "tramway", width: 3.5, dir: "backward", bed }] }, "T").data.street.segments;
+  assert.deepEqual(segs("grass").map((s) => s.variantString), ["outbound|grass", "inbound|grass"]);
+  assert.deepEqual(segs("panels").map((s) => s.variantString), ["outbound|colored", "inbound|colored"]);
 });
 
 test("Kypr a Malta jezdí vlevo: export do Streetmixu to řekne (leftHandTraffic)", async () => {
   const { setCity } = await import("../app/public/city.js");
   try {
-    for (const [id, left] of [["cyprus", true], ["malta", true], ["praha", false], ["brno", false]]) {
+    for (const [id, left] of [["cyprus", true], ["malta", true], ["prague", false], ["brno", false]]) {
       setCity(id);
       assert.equal(toStreetmix(profile, "T").data.street.leftHandTraffic, left, id);
     }
-  } finally { setCity("praha"); }
+  } finally { setCity("prague"); }
 });

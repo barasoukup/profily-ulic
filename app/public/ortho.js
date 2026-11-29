@@ -139,5 +139,5 @@ const GRASS = 0.35, MIN_PIXELS = 40;
 export function classifyBed(rows) {
   const f = bedFeatures(rows);
   if (f.n < MIN_PIXELS || f.n < f.shade) return null;
-  return { kind: f.green >= GRASS ? "trava" : null, ...f };
+  return { kind: f.green >= GRASS ? "grass" : null, ...f };
 }

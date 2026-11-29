@@ -117,10 +117,10 @@ const dmvs = (region) => `${cr(W("technicalMap"), region)}, IS DMVS ČÚZK`;
 // "data © {holder} ({items})": the items are words, the line goes on with what follows.
 const dataOf = (holder, ...groups) => `${W("data")} © ${holder} (${groups.join("; ")})`;
 export const CITY_CREDIT = {
-  praha: () => `${W("data")} © ${list([`IPR Praha (${list([W("technicalMap"), W("storeys"), W("builtUpAge")])})`, `TSK hl. m. Prahy (${W("parking")})`,
+  prague: () => `${W("data")} © ${list([`IPR Praha (${list([W("technicalMap"), W("storeys"), W("builtUpAge")])})`, `TSK hl. m. Prahy (${W("parking")})`,
     `MHMP, Geoportál Praha (${list([W("trees"), W("streetSections")])})`])}, CC BY 4.0, ${modified()}`,
   brno: () => `${W("data")} © Statutární město Brno (${list([W("technicalMap"), "MTVU"])}; ${list([W("buildings"), W("cycleMeasures")])}, data.brno.cz, CC BY 4.0, ${modified()}), ${cr(W("parking"), "parkovanivbrne.cz")}`,
-  cesko: () => `${dmvs("{kraj}")}, ${ruian()}`,
+  czechia: () => `${dmvs("{kraj}")}, ${ruian()}`,
   "frydek-mistek": () => `${dataOf("Statutární město Frýdek-Místek", list([W("roadInventory"), W("greenInventory"), W("furniture"), W("lighting")]))}, ${dmvs("Moravskoslezský kraj")}, ${ruian()}`,
   jihlava: () => `${dataOf("Statutární město Jihlava", [W("roadInventory"), `${W("parking")} CC BY-SA`, W("furniture")].join(", "))}, ${cr(list(["RÚIAN", W("cadastre")]), "ČÚZK", { year: 2026, note: ["CC BY 4.0", modified()] })}`,
   karvina: () => `${dataOf("Statutární město Karviná", [list([W("roadInventory"), W("greenInventory")]), W("technicalMap"), W("furniture"), W("lighting")].join(", "))}, ${dmvs("Moravskoslezský kraj")}, ${ruian()}`,
@@ -131,7 +131,7 @@ export const CITY_CREDIT = {
   pardubice: () => `${dmvs("Pardubický kraj")}, ${ruian()}`,
   plzen: () => `${dataOf("Statutární město Plzeň", [W("technicalMap"), W("buildings3d"), list([W("greenInventory"), W("furniture")]), W("parkingZones")].join(", "))}, ${ruian()}`,
   prerov: () => `${dataOf("Statutární město Přerov", [W("technicalMap"), W("vectorTiles")].join(", "))}, ${ruian()}`,
-  slovensko: () => cr(W("buildings"), "GKÚ Bratislava", { note: ["ZBGIS", "CC BY 4.0"] }),
+  slovakia: () => cr(W("buildings"), "GKÚ Bratislava", { note: ["ZBGIS", "CC BY 4.0"] }),
   trebic: () => `${dataOf("Město Třebíč", [W("roadInventory"), W("publicLighting"), W("benches")].join(", "))}, ${dmvs("Kraj Vysočina")}, ${ruian()}`,
   usti: () => `${dmvs("Ústecký kraj")}, ${cr(W("parkingSpaces"), "Statutární město Ústí nad Labem")}, ${ruian()}`,
 };

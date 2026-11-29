@@ -32,7 +32,7 @@ test("řez v moravských městech dostane své město (body v states.test.js), j
     assert.ok(TOWNS[id]?.sources?.surfaces, id);
     assert.equal(C.setCity(id).id, id);
   }
-  C.setCity("praha");
+  C.setCity("prague");
 });
 
 test("kredity: Šlapanice a Kuřim vyřazené i z kreditu; New York z NYCmaps; Krakov v patičce jen s ?krakow=1", async () => {

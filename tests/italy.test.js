@@ -26,11 +26,11 @@ test("Itálie: značky a normy", async () => {
   const { COUNTRIES } = await import("../app/public/countries/index.js");
   const IT = COUNTRIES.IT, f = IT.signs.file;
   assert.equal(f({ k: "oneway", dir: "forward" }), "II-349");
-  assert.equal(f({ k: "oneway", dir: "backward", plate: "protismer" }), "II-47-plus-II-4b");
+  assert.equal(f({ k: "oneway", dir: "backward", plate: "contraflow" }), "II-47-plus-II-4b");
   assert.equal(IT.signs.label({ k: "b29" }, null, "B 29 Zákaz stání"), "II.74 Zákaz stání");
-  assert.equal(IT.signs.label({ k: "zona30" }, null, "IZ 8a Zóna s dopravním omezením"), "II.323/a Zóna s dopravním omezením");
+  assert.equal(IT.signs.label({ k: "zone30" }, null, "IZ 8a Zóna s dopravním omezením"), "II.323/a Zóna s dopravním omezením");
   assert.equal(f({ k: "ip20a" }), null, "vyhrazený pruh je panel Uso corsie, kresba chybí");
-  assert.equal(IT.limits({ type: "chodnik" }).min, 0.9);
+  assert.equal(IT.limits({ type: "sidewalk" }).min, 0.9);
 });
 
 test("Itálie: ortofoto Turína a Modeny i v severních exklávách Modeny", async () => {
@@ -54,7 +54,7 @@ test("Itálie: hranice obcí ISTAT, ortofoto pokrývá celé území, kredit Tur
     [44.54965, 11.37703], [44.4755, 11.40534], [44.47656, 11.29045]];
   for (const [lat, lon] of inside) assert.equal(C.cityAt(lat, lon), "italy", `uvnitř ${lat},${lon}`);
   for (const [lat, lon] of outside) {
-    assert.equal(C.cityAt(lat, lon), "cizina", `venku ${lat},${lon}`);
+    assert.equal(C.cityAt(lat, lon), "abroad", `venku ${lat},${lon}`);
     assert.match(C.closedAt(lat, lon) || "", /Itálie/, `bez profilu ${lat},${lon}`);
   }
   const L = await import("../app/public/lanes-ortho.js");
@@ -132,10 +132,10 @@ test("Itálie: budovy Bologni pod podloubím a nejvyšší z více", async () =>
 test("Itálie: značky s tabulkami a popisky", async () => {
   const { COUNTRIES } = await import("../app/public/countries/index.js");
   const IT = COUNTRIES.IT, f = IT.signs.file, label = IT.signs.label;
-  assert.equal(f({ k: "ip27a", plate: "kola" }), "II-320", "pěší zóna kola pouští sama");
+  assert.equal(f({ k: "ip27a", plate: "cyclists" }), "II-320", "pěší zóna kola pouští sama");
   assert.equal(f({ k: "oneway" }, { dir: "backward" }), "II-47");
   assert.match(label({ k: "oneway" }, null, "IP 4b / B 2 Jednosměrný provoz"), /^II\.349 \/ II\.47 /, "bez směru obě čísla");
-  assert.match(label({ k: "oneway", dir: "backward", plate: "protismer" }, null, "IP 4b / B 2 Jednosměrný provoz"), /^II\.47 \+ II\.4\/b /);
+  assert.match(label({ k: "oneway", dir: "backward", plate: "contraflow" }, null, "IP 4b / B 2 Jednosměrný provoz"), /^II\.47 \+ II\.4\/b /);
   assert.match(label({ k: "b11" }, null, "B 11 Zákaz vjezdu všech motorových vozidel"), /^II\.58 /);
   assert.doesNotMatch(label({ k: "b11" }, null, "B 11 Zákaz vjezdu všech motorových vozidel"), /všech motorových/);
 });
@@ -143,17 +143,17 @@ test("Itálie: značky s tabulkami a popisky", async () => {
 test("Itálie: normy podle třídy ulice, cyklostezky, společná stezka, BUS", async () => {
   const { COUNTRIES } = await import("../app/public/countries/index.js");
   const lim = COUNTRIES.IT.limits;
-  assert.equal(lim({ type: "pruh", roadClass: "mk2" }, [], 0).zaklad, 3, "primary/secondary = E");
-  assert.equal(lim({ type: "pruh", roadClass: "dalnice" }, [], 0).zaklad, 3.25, "trunk ve městě = D");
-  assert.equal(lim({ type: "pruh", roadClass: "mk4" }, [], 0).zaklad, 2.75, "místní = F");
-  assert.equal(lim({ type: "pruh" }, [], 0).zaklad, 2.75);
-  const zone = [{ type: "pruh", signs: [{ k: "ip26a" }] }];
+  assert.equal(lim({ type: "lane", roadClass: "local2" }, [], 0).zaklad, 3, "primary/secondary = E");
+  assert.equal(lim({ type: "lane", roadClass: "motorway" }, [], 0).zaklad, 3.25, "trunk ve městě = D");
+  assert.equal(lim({ type: "lane", roadClass: "local4" }, [], 0).zaklad, 2.75, "místní = F");
+  assert.equal(lim({ type: "lane" }, [], 0).zaklad, 2.75);
+  const zone = [{ type: "lane", signs: [{ k: "ip26a" }] }];
   assert.equal(lim(zone[0], zone, 0), null, "obytná zóna mimo tabulku");
-  assert.equal(lim({ type: "cyklostezka", dir: "forward" }, [], 0).zaklad, 1.5);
-  assert.equal(lim({ type: "cyklostezka" }, [], 0).zaklad, 2.5, "obousměrná");
-  const two = [{ type: "cyklostezka", dir: "forward" }, { type: "cyklostezka", dir: "backward" }];
+  assert.equal(lim({ type: "cycle_track", dir: "forward" }, [], 0).zaklad, 1.5);
+  assert.equal(lim({ type: "cycle_track" }, [], 0).zaklad, 2.5, "obousměrná");
+  const two = [{ type: "cycle_track", dir: "forward" }, { type: "cycle_track", dir: "backward" }];
   assert.equal(lim(two[0], two, 0).zaklad, 1.25, "polovina obousměrné");
-  for (const type of ["chodnik_kola", "stezka_sdilena"]) assert.deepEqual([lim({ type }, [], 0).min, lim({ type }, [], 0).zaklad], [0, 2.5], type);
+  for (const type of ["sidewalk_bikes", "shared_path"]) assert.deepEqual([lim({ type }, [], 0).min, lim({ type }, [], 0).zaklad], [0, 2.5], type);
   assert.equal(lim({ type: "bus" }, [], 0).min, 0, "BUS 3,5 m jen pro nové silnice: oranžově");
 });
 

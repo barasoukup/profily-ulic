@@ -9,10 +9,13 @@ import { reportSkeleton, table } from "../evaluation/lib/report.js";
 
 // The judge's profile (codes) and the app's (types) of one street: the app has a lane too many and no parking strip.
 const judge = [["chodnik", 2], ["stani", 2], ["pruh", 3], ["pruh", 3], ["chodnik", 2]];
-const app = [["chodnik", 2], ["pruh", 3], ["pruh", 3], ["pruh", 3], ["chodnik", 2]];
+const app = [["sidewalk", 2], ["lane", 3], ["lane", 3], ["lane", 3], ["sidewalk", 2]];
+// The judge's codes as the app's types (the same street drawn by the app).
+const AS_APP = { chodnik: "sidewalk", stani: "parking", pruh: "lane" };
+const asApp = (parts) => parts.map(([c, w]) => [AS_APP[c] || c, w]);
 
 test("score: composition, lanes and width of a known pair", () => {
-  const r = compare(judge, app.map(([t, w]) => [t === "stani" ? "parkovani" : t, w]), true, false);
+  const r = compare(judge, app, true, false);
   // The composition chodnik·stani·pruh·chodnik against chodnik·pruh·chodnik: one edit of four classes, 3 lanes against 2.
   assert.equal(r.same, false);
   assert.deepEqual(r.edits, ["chybí stani"]);
@@ -21,7 +24,7 @@ test("score: composition, lanes and width of a known pair", () => {
   assert.equal(r.lanesB, 3);
   assert.equal(r.widthA, 12);
   assert.equal(r.widthB, 13);
-  const same = compare(judge, judge.map(([t, w]) => [t === "stani" ? "parkovani" : t, w]), true, false);
+  const same = compare(judge, asApp(judge), true, false);
   assert.equal(same.same, true);
   assert.equal(same.score, 1);
 });
@@ -35,7 +38,7 @@ test("score: a side without a facade ends at the street's own edge", () => {
 });
 
 test("score: a table row has the columns of the report", () => {
-  const rows = [compare(judge, judge, true, true), compare(judge, app, true, true)];
+  const rows = [compare(judge, judge, true, true), compare(judge, app, true, false)];
   const line = tableRow("XX", rows);
   assert.match(line, /^\| XX \| 2 \| 50 % \| \d+ % \| \d+ % \| \d+ % \/ \d+ % \| .* \|$/);
 });
@@ -64,7 +67,7 @@ test("sign test: 11 : 4 of 15 is p 0.118, ties do not count, 0 : 0 is 1", () => 
 });
 
 test("review: the verdicts are read and kept when the file is written again", () => {
-  const profile = (w) => ({ segments: [{ type: "pruh", width: w }, { type: "chodnik", width: 2 }], edges: { left: "dum", right: "dum" } });
+  const profile = (w) => ({ segments: [{ type: "lane", width: w }, { type: "sidewalk", width: 2 }], edges: { left: "dum", right: "dum" } });
   const pair = (n, wa, wb, v) => ({ sample: { n }, cut: { highway: "residential", name: `U${n}` }, a: { measures: measures(profile(wa)) }, b: { measures: measures(profile(wb)) }, v });
   const pairs = [pair(1, 6, 7), pair(2, 6, 6), pair(3, 6, 8)];
   assert.deepEqual(differs(pairs[0].a.measures, pairs[0].b.measures), ["vozovka 6/7"]);

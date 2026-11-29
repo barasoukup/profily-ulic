@@ -3,7 +3,7 @@
 // orthophoto around the cut (±25 m, snapped to the source's pixels: Prague IPR 10 cm, Brno 2025 with its shift,
 // Plzeň 2024, else ČÚZK 12.5 cm) is asked in parallel with the other sources; once the profile is derived, the
 // lines running along each carriageway of the surface map are found and the profile's lanes and shoulders between
-// them are redrawn (source "ortofoto"), and parking paved apart from the asphalt is split off. The map and these
+// them are redrawn (source "orthophoto"), and parking paved apart from the asphalt is split off. The map and these
 // orthophotos agree within about 0.2 m, so the image is used as it is, without fitting.
 // The detector (evaluation/orthophoto/lines.mjs m4, m5): per pixel "brighter than its row's surroundings", per column
 // the share of such pixels along ±20 m in pieces of 5 m (a line repeats, an arrow does not), searched turned and

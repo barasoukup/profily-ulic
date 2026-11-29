@@ -51,10 +51,10 @@ test("San Francisco: domy podle výšky obrysu, vlastní normy chodníku", async
   const C = await import("../app/public/city.js");
   const US = (await import("../app/public/countries/US.js")).default;
   C.setCity("sanfrancisco");
-  assert.match(US.limits({ type: "chodnik", width: 2 }).why, /SFMTA/);
-  assert.equal(US.limits({ type: "pruh", width: 3 }), null);
+  assert.match(US.limits({ type: "sidewalk", width: 2 }).why, /SFMTA/);
+  assert.equal(US.limits({ type: "lane", width: 3 }), null);
   C.setCity("washington");
-  assert.match(US.limits({ type: "chodnik", width: 2 }).why, /DDOT/);
+  assert.match(US.limits({ type: "sidewalk", width: 2 }).why, /DDOT/);
 });
 
 test("San Francisco: stání z obruby je podélné, i když OSM u strany píše šikmé nebo kolmé (?sfosmpark smazán)", async () => {
@@ -85,7 +85,7 @@ test("San Francisco: výpadek pravidel obrub (SFMTA 56) se hlásí, oříznutá 
 test("San Francisco: chodník podle typu ulice (ulička 6 ft, jiná obslužná bez varování), citace Better Streets Plan v datech SFMTA", async () => {
   const C = await (await import("./helpers/cities.js")).loadCities({ america: true, towns: ["towns-us.json"] });
   const US = (await import("../app/public/countries/US.js")).default;
-  const sf = C.cityById("sanfrancisco"), walk = { type: "chodnik", width: 2 };
+  const sf = C.cityById("sanfrancisco"), walk = { type: "sidewalk", width: 2 };
   const street = US.limits(walk, [walk], 0, sf);
   assert.equal(street.zaklad, 3.05);
   assert.match(street.why, /Better Streets Plan.*Sidewalk Widths 2014.*AECOM.*SFMTA/);
@@ -95,8 +95,8 @@ test("San Francisco: chodník podle typu ulice (ulička 6 ft, jiná obslužná b
   // Through the rules of the Design: an alley's 2 m sidewalk is not narrower than its basic width.
   C.setCity("sanfrancisco");
   const { checkRules } = await import("../app/public/rules.js");
-  const p = { segments: [{ type: "chodnik", width: 2 }, { type: "pruh", width: 3 }, { type: "chodnik", width: 2 }] };
+  const p = { segments: [{ type: "sidewalk", width: 2 }, { type: "lane", width: 3 }, { type: "sidewalk", width: 2 }] };
   assert.equal(checkRules(p).filter((w) => w.why.includes("Better Streets")).length, 2);
   assert.equal(checkRules(p, { kind: "alley" }).filter((w) => w.why.includes("Better Streets")).length, 0);
-  C.setCity("praha");
+  C.setCity("prague");
 });

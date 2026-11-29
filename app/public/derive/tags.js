@@ -35,20 +35,20 @@ export const isPlatformTags = (t) => (t?.public_transport === "platform" || t?.r
 // the review of 25. 11. 2026); a passage through a building is on the ground. ?off=tunneltracks: as before.
 export const inTunnel = (t) => !!t?.tunnel && t.tunnel !== "no" && t.tunnel !== "building_passage";
 
-// The class of a TSK street section (Prague) as one word: "dalnice", "mk1"–"mk4" (místní komunikace I.–IV.
-// třídy), "sil1"–"sil3" (a road of class I–III without an MK class); null without one. rules.js turns it into
+// The class of a TSK street section (Prague) as one word: "motorway", "local1"–"local4" (místní komunikace I.–IV.
+// třídy), "road1"–"road3" (a road of class I–III without an MK class); null without one. rules.js turns it into
 // the functional group of ČSN 73 6110.
 export function classGroup(cls) {
   if (!cls) return null;
-  if (cls.motorway) return "dalnice";
-  if (cls.mk >= 1 && cls.mk <= 4) return `mk${cls.mk}`;
-  if (cls.road >= 1 && cls.road <= 3) return `sil${cls.road}`;
+  if (cls.motorway) return "motorway";
+  if (cls.mk >= 1 && cls.mk <= 4) return `local${cls.mk}`;
+  if (cls.road >= 1 && cls.road <= 3) return `road${cls.road}`;
   return null;
 }
 // The OSM class of a road as one of classGroup's words (Austria): motorways, main roads, collectors, local streets.
 export function osmGroup(hw = "") {
   const h = String(hw).replace(/_link$/, "");
-  return h === "motorway" || h === "trunk" ? "dalnice" : h === "primary" || h === "secondary" ? "mk2" : h === "tertiary" ? "mk3" : h ? "mk4" : null;
+  return h === "motorway" || h === "trunk" ? "motorway" : h === "primary" || h === "secondary" ? "local2" : h === "tertiary" ? "local3" : h ? "local4" : null;
 }
 
 export const isOnewayTags = (t) => ["yes", "1", "true", "-1"].includes(t?.oneway);

@@ -16,25 +16,25 @@ const CH_LANE_BY_GROUP = {
   B: { min: 0, zaklad: 3, why: t("country.ch.laneMainStreetTown") },
 };
 function limitsCH(s, segs, i) {
-  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parkovani");
+  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking");
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 1.8, zaklad: 2, why: t("country.ch.sidewalkOtherLocalRoutes") };
-    case "stezka_sdilena":
+    case "shared_path":
       return { min: 0, zaklad: 3, why: t("country.ch.sharedFootCyclePath") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return null;
       return CH_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || null;
-    case "bus_cyklo":
+    case "bus_bike":
       return { min: 3, zaklad: 3, why: t("country.ch.busLaneCyclists3") };
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return parking ? { min: 2, zaklad: 2.25, why: t("country.ch.cycleLaneBesideParallel") }
         : { min: 1.5, zaklad: 1.5, why: t("country.ch.cycleLaneRadstreifen1") };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 1.8, zaklad: 2.6, why: t("country.ch.oneWayCyclePath") };
-    case "parkovani":
-      if (s.orient === "sikme") return null;
-      return s.orient === "kolme" ? { min: 5, zaklad: 5, why: t("country.ch.perpendicularParking5M") }
+    case "parking":
+      if (s.orient === "angled") return null;
+      return s.orient === "perpendicular" ? { min: 5, zaklad: 5, why: t("country.ch.perpendicularParking5M") }
         : { min: 1.9, zaklad: 1.9, why: t("country.ch.parallelParking19") };
     default:
       return null;
@@ -48,27 +48,27 @@ function limitsCH(s, segs, i) {
 // out (alone it would forbid what the plate allows). A cycle lane is a marking (6.09), no sign. The forms of parking are
 // a symbol inside 4.17, not a number of their own.
 const CH_CODE = { b1: "2.01", b11: "2.14", b8: "2.05", b30: "2.15", b20a: "2.30", b28: "2.49", b29: "2.50", oneway: "4.08",
-  c8a: "2.60", c9a: "2.63.1", c10a: "2.63", c7a: "2.61", ip11a: "4.17", ztp: "4.17 + 5.34.4", ip14a: "4.01", ip15a: "4.03",
-  ip20a: "2.64", zona30: "2.59.1", sdilena: "2.59.5", ip27a: "2.59.3" };
+  c8a: "2.60", c9a: "2.63.1", c10a: "2.63", c7a: "2.61", ip11a: "4.17", disabled: "4.17 + 5.34.4", ip14a: "4.01", ip15a: "4.03",
+  ip20a: "2.64", zone30: "2.59.1", shared_zone: "2.59.5", ip27a: "2.59.3" };
 const CH_FILE = { b1: "2.01", b11: "2.14", b8: "2.05", b30: "2.15", b28: "2.49", b29: "2.50", c8a: "2.60", c9a: "2.63.1", c10a: "2.63",
-  c7a: "2.61", ip11a: "4.17", ztp: "4.17", ip14a: "4.01", ip15a: "4.03", ip20a: "2.64", zona30: "2.59.1", sdilena: "2.59.5", ip27a: "2.59.3" };
+  c7a: "2.61", ip11a: "4.17", disabled: "4.17", ip14a: "4.01", ip15a: "4.03", ip20a: "2.64", zone30: "2.59.1", shared_zone: "2.59.5", ip27a: "2.59.3" };
 const CH_SPEEDS = [20, 30, 40, 50, 60, 70, 80, 100, 120];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // 4.08 where the lane goes away (as IP 4b), 2.02 Einfahrt verboten where it comes towards the viewer; with cyclists
   // in contraflow 4.08.1 (its plate drawn in), 2.02 would need the plate "ausgenommen Velos" (not drawn: left out).
   if (s.k === "oneway") {
-    if (dir === "backward") return s.plate === "protismer" ? null : "2.02";
-    return s.plate === "protismer" ? "4.08.1" : "4.08";
+    if (dir === "backward") return s.plate === "contraflow" ? null : "2.02";
+    return s.plate === "contraflow" ? "4.08.1" : "4.08";
   }
   if (s.k === "b20a") return CH_SPEEDS.includes(s.v) ? "2.30" : null;
   // Only the plates the set has: the disabled (5.34.4); the forms of parking are inside 4.17.
-  if (s.plate && !["podelne", "kolme", "sikme"].includes(s.plate) && s.k !== "ztp") return null;
+  if (s.plate && !["parallel", "perpendicular", "angled"].includes(s.plate) && s.k !== "disabled") return null;
   return CH_FILE[s.k] || null;
 }
-const plateFile = (s) => (s.k === "ztp" ? "5.34.4" : null);
+const plateFile = (s) => (s.k === "disabled" ? "5.34.4" : null);
 const signLabel = (x, own, label) => {
-  const code = x.k === "oneway" && x.plate === "protismer" ? "4.08.1" : x.k === "oneway" && (x.dir === "backward") ? "2.02" : CH_CODE[x.k];
+  const code = x.k === "oneway" && x.plate === "contraflow" ? "4.08.1" : x.k === "oneway" && (x.dir === "backward") ? "2.02" : CH_CODE[x.k];
   return code ? `SSV ${code} ${label.replace(CZ_CODE, "")}` : label;
 };
 

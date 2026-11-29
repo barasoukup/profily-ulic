@@ -115,7 +115,7 @@ for (const id of CITY_IDS) {
 
 // The signs of each state: file, plate, label, whether it can be drawn, for every sign and choice, on a few parts.
 const COUNTRIES = ["CZ", "SK", "AT", null];
-const segs = [null, { type: "pruh" }, { type: "pruh", dir: "backward" }, { type: "chodnik" }, { type: "cyklopruh" }, { type: "parkovani", orient: "kolme" }, { type: "parkovani", orient: "podelne", position: "half" }, { type: "stezka_sdilena" }, { type: "bus" }, { type: "tramvaj_pruh" }];
+const segs = [null, { type: "lane" }, { type: "lane", dir: "backward" }, { type: "sidewalk" }, { type: "cycle_lane" }, { type: "parking", orient: "perpendicular" }, { type: "parking", orient: "parallel", position: "half" }, { type: "shared_path" }, { type: "bus" }, { type: "tram_lane" }];
 const xs = [...Object.keys(S.SIGNS).flatMap((k) => [{ k }, { k, v: 30 }, { k, dir: "backward" }, { k, walk: "left" }]), ...Object.values(S.SIGN_CHOICES).map(({ label, ...x }) => x)];
 out.signs = { dir: Object.fromEntries(COUNTRIES.map((c) => [String(c), safe(() => S.signDir(c ?? undefined))])) };
 for (const c of COUNTRIES) for (const x of xs) for (const [si, seg] of segs.entries()) {
@@ -127,7 +127,7 @@ const TAGS = [{ highway: "residential", maxspeed: "30" }, { highway: "residentia
   { highway: "primary", maxspeed: "50", "parking:both": "lane", "parking:both:orientation": "parallel" }, { highway: "residential", "zone:traffic": "CZ:urban", "zone:maxspeed": "CZ:30" },
   { highway: "residential", motor_vehicle: "no", "motor_vehicle:conditional": "destination" }, { highway: "trunk", motorroad: "yes" }, { highway: "motorway" }, { highway: "cycleway" },
   { highway: "secondary", "turn:lanes": "left|through|right", lanes: "3" }, { highway: "residential", "parking:left:restriction": "no_stopping", "parking:right:restriction": "no_parking" }];
-const PROF = () => ({ segments: [{ type: "chodnik", width: 2 }, { type: "parkovani", width: 2, orient: "podelne" }, { type: "cyklopruh", width: 1.5 }, { type: "pruh", width: 3, dir: "backward" }, { type: "pruh", width: 3, dir: "forward" }, { type: "bus", width: 3.25 }, { type: "stezka_sdilena", width: 3 }, { type: "chodnik", width: 2 }], edges: {} });
+const PROF = () => ({ segments: [{ type: "sidewalk", width: 2 }, { type: "parking", width: 2, orient: "parallel" }, { type: "cycle_lane", width: 1.5 }, { type: "lane", width: 3, dir: "backward" }, { type: "lane", width: 3, dir: "forward" }, { type: "bus", width: 3.25 }, { type: "shared_path", width: 3 }, { type: "sidewalk", width: 2 }], edges: {} });
 out.deriveSigns = {};
 for (const c of COUNTRIES) for (const [ti, tags] of TAGS.entries()) for (const inZps of [false, true]) for (const alongWay of [true, false]) {
   const p = PROF();
@@ -137,22 +137,22 @@ for (const c of COUNTRIES) for (const [ti, tags] of TAGS.entries()) for (const i
 // The width rules of each state (rules.js), through the city of a cut in it: every type at a range of widths, beside
 // parking and trams, a tram belt and a one-way street with contraflow cyclists.
 const WIDTHS = [0.5, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.5, 4.75, 5, 6, 6.5, 6.6, 7, 8];
-const NEXT = [null, { type: "parkovani", width: 2, orient: "podelne" }, { type: "parkovani", width: 5, orient: "kolme" }, { type: "parkovani", width: 2, position: "half" }, { type: "tramvaj", width: 3.25 }];
+const NEXT = [null, { type: "parking", width: 2, orient: "parallel" }, { type: "parking", width: 5, orient: "perpendicular" }, { type: "parking", width: 2, position: "half" }, { type: "tramway", width: 3.25 }];
 out.rules = {};
-for (const id of ["cesko", "praha", "brno", "slovensko", "austria", "cizina"]) {
+for (const id of ["czechia", "prague", "brno", "slovakia", "austria", "abroad"]) {
   setCity(id);
-  for (const type of Object.keys(TYPES)) for (const w of WIDTHS) for (const [ni, n] of NEXT.entries()) for (const extra of [{}, { turn: "left" }, { roadClass: "mk1" }, { roadClass: "dalnice" }, { roadClass: "mk4" }]) {
+  for (const type of Object.keys(TYPES)) for (const w of WIDTHS) for (const [ni, n] of NEXT.entries()) for (const extra of [{}, { turn: "left" }, { roadClass: "local1" }, { roadClass: "motorway" }, { roadClass: "local4" }]) {
     if ((extra.turn || extra.roadClass) && !/^pruh/.test(type)) continue;
     const segments = [{ type, width: w, ...extra }];
     if (n) segments.push({ ...n });
     out.rules[`${id}|${type}|${w}|${ni}|${JSON.stringify(extra)}`] = safe(() => R.checkRules({ segments }));
   }
   for (const w of [2, 3, 3.3, 3.6, 3.8, 4.2, 5]) for (const park of [false, true]) for (const lane of [false, true]) {
-    const segments = [{ type: "chodnik", width: 2 }, ...(park ? [{ type: "parkovani", width: 2 }] : []), ...(lane ? [{ type: "cyklopruh", width: 1.5 }] : []), { type: "pruh", width: w, signs: [{ k: "oneway", plate: "protismer" }] }, { type: "chodnik", width: 2 }];
+    const segments = [{ type: "sidewalk", width: 2 }, ...(park ? [{ type: "parking", width: 2 }] : []), ...(lane ? [{ type: "cycle_lane", width: 1.5 }] : []), { type: "lane", width: w, signs: [{ k: "oneway", plate: "contraflow" }] }, { type: "sidewalk", width: 2 }];
     out.rules[`${id}|contra|${w}|${park}|${lane}`] = safe(() => R.checkRules({ segments }));
   }
-  for (const w of [3, 3.2, 3.3, 3.5, 3.6, 4]) for (const types of [["tramvaj", "tramvaj"], ["tramvaj_pruh", "tramvaj_pruh"], ["tramvaj_v_pruhu", "tramvaj_v_pruhu"], ["tramvaj", "tramvaj_pruh"]]) for (const poles of [false, true]) {
-    const segments = types.map((type) => ({ type, width: w, ...(poles ? { items: [{ kind: "sloup_trakce", f: 0.5 }] } : {}) }));
+  for (const w of [3, 3.2, 3.3, 3.5, 3.6, 4]) for (const types of [["tramway", "tramway"], ["tram_lane", "tram_lane"], ["tram_mixed", "tram_mixed"], ["tramway", "tram_lane"]]) for (const poles of [false, true]) {
+    const segments = types.map((type) => ({ type, width: w, ...(poles ? { items: [{ kind: "overhead_pole", f: 0.5 }] } : {}) }));
     out.rules[`${id}|belt|${w}|${types}|${poles}`] = safe(() => R.checkRules({ segments }));
   }
 }
@@ -191,7 +191,7 @@ const CUTS = [[50.08, 14.42], [49.19, 16.6], [48.144, 17.11], [48.719, 21.258], 
 const SRCS = [{}, ...SOURCES, { region: 5 }, { passport: "nic" }, { orthoCity: "ipr", ortho: 1 }];
 out.validate = {};
 for (const [lat, lon] of CUTS) for (const [i, sources] of SRCS.entries())
-  out.validate[`${lat},${lon}|${i}`] = safe(() => V.cleanCut({ lat, lon, bearing: 12.5, name: "X", city: "praha", reach: { left: 20, right: 22 }, span: { left: 10, right: 11 }, note: " · x", sources }));
+  out.validate[`${lat},${lon}|${i}`] = safe(() => V.cleanCut({ lat, lon, bearing: 12.5, name: "X", city: "prague", reach: { left: 20, right: 22 }, span: { left: 10, right: 11 }, note: " · x", sources }));
 for (const bad of [null, {}, { lat: "50", lon: 14, bearing: 0 }, { lat: 50, lon: 14, bearing: 400 }, { lat: 50, lon: 14, bearing: 0, reach: { left: 0, right: 80 } }])
   out.validate[`bad|${JSON.stringify(bad)}`] = safe(() => V.cleanCut(bad));
 

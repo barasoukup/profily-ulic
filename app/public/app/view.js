@@ -26,7 +26,7 @@ addEventListener("change", (e) => { changed = e.target; }, true);
 addEventListener("keydown", (e) => { tabbed = e.key === "Tab" ? (e.shiftKey ? -1 : 1) : 0; }, true);
 function render() {
   // Sign icons load on first use; the drawing is redone once they are there.
-  loadSigns(state.stav, state.navrh).then((fresh) => fresh && render(), () => {});
+  loadSigns(state.existing, state.proposal).then((fresh) => fresh && render(), () => {});
   const left = document.activeElement === document.body && changed?.isConnected;
   const a = left ? changed : document.activeElement;
   changed = null;
@@ -56,18 +56,18 @@ function cutData() {
   return parts ? dataText(parts) : city.dataShort;
 }
 function draw() {
-  document.title = state.stav && state.cut ? `${streetName(state.cut)} – ${tr("common.streetProfile")}` : tr("common.streetProfile");
+  document.title = state.existing && state.cut ? `${streetName(state.cut)} – ${tr("common.streetProfile")}` : tr("common.streetProfile");
   document.querySelectorAll(".seg-toggle button").forEach((b) => {
     b.classList.toggle("active", b.dataset.mode === state.mode);
     b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode));
   });
   const box = $("#profile");
-  document.body.dataset.mode = state.stav ? state.mode : "";
+  document.body.dataset.mode = state.existing ? state.mode : "";
   // Where the parts come from matters while looking at the data, not while designing (Fable's look at the interface).
-  $("#legend").hidden = !state.stav || state.mode !== "stav";
-  $("#profile-head").hidden = !state.stav;
-  $("#map-help").hidden = !state.stav || helpSeen();
-  $("#stav-cta").hidden = !state.stav || state.mode !== "stav";
+  $("#legend").hidden = !state.existing || state.mode !== "existing";
+  $("#profile-head").hidden = !state.existing;
+  $("#map-help").hidden = !state.existing || helpSeen();
+  $("#stav-cta").hidden = !state.existing || state.mode !== "existing";
   $("#stav-cta").classList.toggle("fixing", !!state.fixing);
   $("#stav-text").textContent = state.fixing
     ? tr("app.youCorrectingExistingData")
@@ -75,13 +75,13 @@ function draw() {
   $("#btn-fix").textContent = state.fixing ? tr("app.done") : tr("common.correctData");
   // The footer's short line names the data of the cut's place (Bára: IPR only in Prague), the general services
   // without a cut; the opened footer keeps all the sources.
-  $("#footer-data").textContent = state.stav && state.cut ? tr("app.data", { data: cutData() }) : tr("common.dataNationalCityMap");
-  if (state.stav) {
+  $("#footer-data").textContent = state.existing && state.cut ? tr("app.data", { data: cutData() }) : tr("common.dataNationalCityMap");
+  if (state.existing) {
     // Under the street's name: the width, and in every mode what the data of the street are (an estimate, a map that
     // failed…; Bára 16. 11. 2026 after Fable: an estimate is not forgotten while designing).
-    $("#profile-sub").textContent = tr("common.totalW", { w: fmtM(totalWidth(state.mode === "navrh" ? state.navrh : state.stav)) }) + tr(state.cut?.note || "");
+    $("#profile-sub").textContent = tr("common.totalW", { w: fmtM(totalWidth(state.mode === "proposal" ? state.proposal : state.existing)) }) + tr(state.cut?.note || "");
   }
-  if (!state.stav) {
+  if (!state.existing) {
     box.innerHTML = `<div class="empty">
       <img src="${city.emptyImg}" alt="" width="96" height="126">
       <div><h1 class="empty-title">${tr("app.streetCrossSection")}</h1>
@@ -92,17 +92,17 @@ function draw() {
     renderShares();
     return;
   }
-  if (state.mode === "porovnat") {
+  if (state.mode === "compare") {
     box.replaceChildren();
-    const changed = changedParts(state.stav, state.navrh);
+    const changed = changedParts(state.existing, state.proposal);
     // One depth of earth for both, so they keep one scale (a rainwater object in the design only, Fable).
-    const deep = Math.max(underDepth(state.stav), underDepth(state.navrh));
-    for (const [title, p, opts] of [[tr("common.existing"), state.stav, { deep }], [tr("common.proposal"), state.navrh, { changed, deep }]]) {
+    const deep = Math.max(underDepth(state.existing), underDepth(state.proposal));
+    for (const [title, p, opts] of [[tr("common.existing"), state.existing, { deep }], [tr("common.proposal"), state.proposal, { changed, deep }]]) {
       const h = Object.assign(document.createElement("h3"), { className: "compare-title", textContent: title });
       if (opts.changed?.size) h.append(Object.assign(document.createElement("span"), { className: "muted", textContent: tr("note.changedPartsOutlined") }));
       box.append(h, buildSvg(p, opts));
     }
-    box.appendChild(diffList(state.stav, state.navrh));
+    box.appendChild(diffList(state.existing, state.proposal));
     renderShares();
     $("#editor").replaceChildren();
     $("#palette").replaceChildren();
@@ -123,7 +123,7 @@ function draw() {
     underground: undergroundFor(),
   });
   renderEditor(p);
-  if (state.mode === "navrh") renderPalette(p);
+  if (state.mode === "proposal") renderPalette(p);
   else $("#palette").replaceChildren();
   renderWidthCheck();
   renderRuleCheck(p, box);
@@ -134,21 +134,21 @@ function draw() {
 // Porovnat), with the groups' metres and per cent.
 function renderShares() {
   const box = $("#shares");
-  if (!state.stav) { box.hidden = true; return; }
+  if (!state.existing) { box.hidden = true; return; }
   box.hidden = false;
   box.replaceChildren();
-  shareBars(box, tr("app.shareStreetSpace"), shares, ["auta", "mhd", "kola"], tr("app.sharedLanesPathsCount"));
+  shareBars(box, tr("app.shareStreetSpace"), shares, ["auta", "mhd", "cyclists"], tr("app.sharedLanesPathsCount"));
   // How much of it lets the rain in (Magdalena, 13. 11. 2026), by the parts' surfaces.
   shareBars(box, tr("app.streetSurface"), surfaces, ["nepropustne"]);
 }
 // One bar per profile (Stav and Návrh in Porovnat) of the groups of fn (shares.js), with the groups' metres and per
 // cent, in Porovnat with the share before; dark: groups with white figures.
 function shareBars(box, heading, fn, dark, note) {
-  const rows = state.mode === "porovnat" ? [[tr("common.existing"), state.stav], [tr("common.proposal"), state.navrh]] : [[null, current()]];
+  const rows = state.mode === "compare" ? [[tr("common.existing"), state.existing], [tr("common.proposal"), state.proposal]] : [[null, current()]];
 
   const sec = box.appendChild(Object.assign(document.createElement("section"), { className: "share-sec" }));
   sec.append(Object.assign(document.createElement("h3"), { textContent: heading }));
-  const before = state.mode === "porovnat" ? Object.fromEntries(fn(state.stav).map((g) => [g.key, g.pct])) : null;
+  const before = state.mode === "compare" ? Object.fromEntries(fn(state.existing).map((g) => [g.key, g.pct])) : null;
   for (const [title, p] of rows) {
     const row = Object.assign(document.createElement("div"), { className: "share-row" });
     if (title) row.append(Object.assign(document.createElement("span"), { className: "share-title", textContent: title }));
@@ -168,7 +168,7 @@ function shareBars(box, heading, fn, dark, note) {
   }
   // The legend: every group with its share (and in Porovnat the share before, Fable: "p. b." is for experts).
   const legend = Object.assign(document.createElement("div"), { className: "share-legend" });
-  for (const g of fn(state.mode === "porovnat" ? state.navrh : current())) {
+  for (const g of fn(state.mode === "compare" ? state.proposal : current())) {
     if (!g.m && !(before && before[g.key])) continue;
     const d = before ? Math.round(g.pct - before[g.key]) : 0;
     const item = Object.assign(document.createElement("span"), { textContent: `${g.label} ${fmtM(g.m)} · ${pct(g.pct)}${d ? ` (${tr("app.wasP", { p: pct(before[g.key] || 0) })})` : ""}` });
@@ -200,7 +200,7 @@ function diffList(a, b) {
     a.segments.forEach((s, i) => {
       const d = +(b.segments[i].width - s.width).toFixed(2);
       if (d) items.push({ i, text: `${name(s)}: ${fmtM(s.width)} → ${fmtM(b.segments[i].width)} (${d > 0 ? "+" : "−"}${fmtM(Math.abs(d))})` });
-      else if (TYPES[s.type]?.bed && (s.bed || "panely") !== (b.segments[i].bed || "panely")) items.push({ i, text: tr("app.typeTrackBedSurface", { type: name(s), from: TRAM_BEDS[s.bed || "panely"]?.label, to: TRAM_BEDS[b.segments[i].bed || "panely"]?.label }) });
+      else if (TYPES[s.type]?.bed && (s.bed || "panels") !== (b.segments[i].bed || "panels")) items.push({ i, text: tr("app.typeTrackBedSurface", { type: name(s), from: TRAM_BEDS[s.bed || "panels"]?.label, to: TRAM_BEDS[b.segments[i].bed || "panels"]?.label }) });
       else if ((s.under || "") !== (b.segments[i].under || "")) items.push({ i, text: tr("app.typeBelowSurfaceWhat", { type: name(s), what: HDV_UNDER[b.segments[i].under]?.label || tr("app.nothing") }) });
       else if (hidden(s) !== hidden(b.segments[i])) items.push({ i, text: tr("app.typeOtherItemsPaving", { type: name(s) }) });
     });
@@ -232,10 +232,10 @@ function diffList(a, b) {
 // line selects that part.
 function renderRuleCheck(p, box) {
   const el = $("#rule-check");
-  if (state.mode !== "navrh") { el.hidden = true; return; }
+  if (state.mode !== "proposal") { el.hidden = true; return; }
   // The widths by the manual, and (with the networks on) rainwater objects and new trees near a network: each under
   // its own head.
-  const nets = undergroundFor(), widths = checkRules(p, state.cut), clashes = [...checkUnder(p, nets), ...checkTrees(p, state.stav, nets)];
+  const nets = undergroundFor(), widths = checkRules(p, state.cut), clashes = [...checkUnder(p, nets), ...checkTrees(p, state.existing, nets)];
   const found = [...widths, ...clashes];
   for (const f of found) box.querySelector(`g.seg[data-i="${f.i}"]`)?.classList.add(`warn-${f.level}`);
   if (!found.length) { el.hidden = true; el.replaceChildren(); return; }
@@ -263,10 +263,10 @@ function warnList(found) {
 function renderWidthCheck() {
   const box = $("#width-check");
   // In Návrh against the street; while correcting the data (Stav), against the width measured before.
-  const fixing = state.mode === "stav" && state.fixing && state.fixBase;
-  if (!state.stav || !state.navrh || (state.mode === "stav" && !fixing)) { box.hidden = true; return; }
-  const edit = fixing ? state.stav : state.navrh;
-  const target = fixing ? state.fixBase : totalWidth(state.stav), now = totalWidth(edit);
+  const fixing = state.mode === "existing" && state.fixing && state.fixBase;
+  if (!state.existing || !state.proposal || (state.mode === "existing" && !fixing)) { box.hidden = true; return; }
+  const edit = fixing ? state.existing : state.proposal;
+  const target = fixing ? state.fixBase : totalWidth(state.existing), now = totalWidth(edit);
   const diff = +(now - target).toFixed(2);
   box.hidden = false;
   box.className = Math.abs(diff) < 0.01 ? "ok" : "off";
@@ -276,7 +276,7 @@ function renderWidthCheck() {
   box.textContent = fixing
     ? (diff > 0 ? tr("app.afterCorrectionsProfileD", v) : tr("app.afterCorrectionsProfileDNarrower", v))
     : (diff > 0 ? tr("app.proposalDWiderStreet", v) : tr("app.proposalDNarrowerStreet", v));
-  if (state.mode !== "navrh" && !fixing) return;
+  if (state.mode !== "proposal" && !fixing) return;
   const segs = edit.segments;
   // The selected part when it can take the difference, else the widest part that can.
   const fits = (x) => x && x.width - diff >= 0.5;

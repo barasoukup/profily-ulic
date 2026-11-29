@@ -15,7 +15,7 @@ const PARAM = { surfaceMap: "place", surfaceMapLines: "place", roadInventory: "p
 
 // A kind of data (a text to tell later) and the name in its brackets: a place (place("boston")) or a proper name ("GRB").
 export const part = (kind, who) => (kind in PARAM && who !== undefined ? ref(`data.${kind}`, { [PARAM[kind]]: who }) : ref(`data.${kind}`));
-// The kinds that carry no name: "ortofoto", "úřední vyměřování".
+// The kinds that carry no name: "orthophoto", "úřední vyměřování".
 const ANY = { orthophoto: "orthophotoAny" };
 const bare = (kind) => ref(`data.${ANY[kind] ?? kind}`);
 // The parts of a line of data as one text: "mapa povrchů (Boston), ortofoto (MassGIS) a OSM".
@@ -83,7 +83,7 @@ const CZ_SERVER = ["brno", "jihlava", "most", "opava", "ostrava", "plzen", "prer
 const SHORT = {
   austria: ["basemap.at", OSM], belgium: [ref("data.orthophotosRegions"), OSM], boston: [part("orthophoto", "MassGIS"), OSM],
   brno: [part("surfaceMap", place("brno")), OSM], canada: [part("surfaceMap", place("toronto")), OSM],
-  cesko: [part("technicalMap", CUZK), "RÚIAN", OSM], cizina: [OSM], cyprus: [part("orthophoto", "DLS"), OSM],
+  czechia: [part("technicalMap", CUZK), "RÚIAN", OSM], abroad: [OSM], cyprus: [part("orthophoto", "DLS"), OSM],
   denmark: [part("orthophoto", "GeoDanmark"), OSM], estonia: [part("orthophoto", "Maa- ja Ruumiamet"), OSM],
   finland: [OSM, ref("data.orthophotosCities")], france: [part("orthophoto", "IGN"), OSM],
   "frydek-mistek": [part("surfaceMap", place("frydek-mistek")), part("technicalMap", CUZK), OSM],
@@ -93,32 +93,32 @@ const SHORT = {
   monaco: [part("orthophoto", "IGN"), OSM], most: [part("surfaceMap", place("most")), OSM], netherlands: [part("orthophoto", "PDOK"), OSM],
   opava: [part("surfaceMap", place("opava")), OSM], ostrava: [part("surfaceMap", place("ostrava")), OSM],
   pardubice: [part("technicalMap", CUZK), OSM], plzen: [part("surfaceMap", place("plzen")), OSM], poland: [part("orthophoto", "GUGiK"), OSM],
-  portugal: [part("orthophoto", "DGT"), OSM], praha: ["IPR", OSM], prerov: [part("surfaceMap", place("prerov")), OSM],
-  sanfrancisco: [part("surfaceMap", place("sanfrancisco")), OSM], slovenia: [part("orthophoto", "GURS"), OSM], slovensko: ["ZBGIS", OSM],
+  portugal: [part("orthophoto", "DGT"), OSM], prague: ["IPR", OSM], prerov: [part("surfaceMap", place("prerov")), OSM],
+  sanfrancisco: [part("surfaceMap", place("sanfrancisco")), OSM], slovenia: [part("orthophoto", "GURS"), OSM], slovakia: ["ZBGIS", OSM],
   spain: [part("orthophoto", "PNOA"), OSM], switzerland: [part("orthophoto", "SWISSIMAGE"), OSM],
   trebic: [part("surfaceMap", place("trebic")), part("technicalMap", CUZK), OSM], usa: [ref("data.surfaceMapAny"), OSM],
   usti: [part("technicalMap", CUZK), part("surfaceMap", place("usti")), OSM],
 };
 // The name of the map a city's data come from (a layer's name, "Načítám data: …"); none abroad.
 const MAP = {
-  brno: part("technicalMap", place("brno")), cesko: part("technicalMap", CUZK), "frydek-mistek": part("roadInventory", place("frydek-mistek")),
+  brno: part("technicalMap", place("brno")), czechia: part("technicalMap", CUZK), "frydek-mistek": part("roadInventory", place("frydek-mistek")),
   jihlava: part("roadInventory", place("jihlava")), karvina: part("roadInventory", place("karvina")), most: part("technicalMap", place("most")),
   opava: part("thematicMap", place("opava")), ostrava: part("technicalMap", place("ostrava")), pardubice: part("technicalMap", CUZK),
-  plzen: part("technicalMap", place("plzen")), praha: part("technicalMap", "IPR"), prerov: part("technicalMap", place("prerov")),
+  plzen: part("technicalMap", place("plzen")), prague: part("technicalMap", "IPR"), prerov: part("technicalMap", place("prerov")),
   trebic: part("roadInventory", place("trebic")), usti: part("technicalMap", CUZK),
 };
 // Whose server answers (the outage's "Server (Brno) neodpovídá"): the city, the office, or OSM's files.
-const SERVER = { praha: "IPR", cesko: CUZK, pardubice: CUZK, usti: CUZK, ...Object.fromEntries(CZ_SERVER.map((id) => [id, place(id)])) };
+const SERVER = { prague: "IPR", czechia: CUZK, pardubice: CUZK, usti: CUZK, ...Object.fromEntries(CZ_SERVER.map((id) => [id, place(id)])) };
 // Where the parking comes from: its kind (parking.source.<kind>) and whose.
 const PARKING = {
-  praha: ["tskSections"], brno: ["paidSections", "parkovanivbrne.cz"], ostrava: ["paidSections", place("ostrava")],
+  prague: ["tskSections"], brno: ["paidSections", "parkovanivbrne.cz"], ostrava: ["paidSections", place("ostrava")],
   jihlava: ["spaces", place("jihlava")], opava: ["spaces", place("opava")], usti: ["spaces", place("usti")],
-  cesko: ["technicalMap"], "frydek-mistek": ["technicalMap"], karvina: ["technicalMap"], most: ["technicalMap"], pardubice: ["technicalMap"],
+  czechia: ["technicalMap"], "frydek-mistek": ["technicalMap"], karvina: ["technicalMap"], most: ["technicalMap"], pardubice: ["technicalMap"],
   prerov: ["technicalMap"], plzen: ["technicalMapZones", place("plzen")], trebic: ["passportTechnicalMap"],
 };
 // The head of the list of widths: its template (rules.head.<kind>), the place it is for and the documents it goes by.
 const HEAD = {
-  praha: ["prague"], cesko: ["pragueManual", countryName("CZ")], cizina: ["pragueManualAbroad"], monaco: ["monaco"],
+  prague: ["prague"], czechia: ["pragueManual", countryName("CZ")], abroad: ["pragueManualAbroad"], monaco: ["monaco"],
   austria: ["regulations", "AT", "RVS 03.02.13, Wiener Projektierungshandbuch"], belgium: ["regulationsOnly", "BE"],
   boston: ["indicative", place("boston"), "Boston Complete Streets Guidelines (2013)"], canada: ["indicativeOnly", place("toronto")],
   cyprus: ["guidelinesOnly", "CY"], denmark: ["guidelines", "DK", "vejregler"], estonia: ["regulationsOnly", "EE"],
@@ -127,7 +127,7 @@ const HEAD = {
   lithuania: ["guidelines", "LT", "Vilnius, Kaunas"], luxembourg: ["regulationsOnly", "LU"], malta: ["regulationsOnly", "MT"],
   netherlands: ["guidelines", "NL", "CROW"], poland: ["regulations", "PL", "RMI 2022"], portugal: ["regulationsOnly", "PT"],
   sanfrancisco: ["indicative", place("sanfrancisco"), "SFMTA (Sidewalk Widths), NACTO"], slovenia: ["regulationsOnly", "SI"],
-  slovensko: ["regulations", "SK", "TP 117, TP 73 6110, TP 085, vyhl. 532/2002 Z. z."], spain: ["regulationsOnly", "ES"],
+  slovakia: ["regulations", "SK", "TP 117, TP 73 6110, TP 085, vyhl. 532/2002 Z. z."], spain: ["regulationsOnly", "ES"],
   switzerland: ["regulations", "CH", ref("rules.docs.swiss")], usa: ["indicative", "US", "DDOT (Design and Engineering Manual 2023), NYC Street Design Manual, NACTO"],
   ...Object.fromEntries(CZ_SERVER.map((id) => [id, ["pragueManual", place(id)]])), pardubice: ["pragueManual", place("pardubice")], usti: ["pragueManual", place("usti")],
 };

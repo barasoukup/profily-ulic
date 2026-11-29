@@ -15,7 +15,7 @@ const SPRITE_FILES = [
   "lamp-modern-left", "lamp-modern-right",
 ];
 
-// Prague illustrations (praha/) standing in for Streetmix ones; the rest stays Streetmix.
+// Prague illustrations (prague/) standing in for Streetmix ones; the rest stays Streetmix.
 const PRAHA = {
   "streetcar-inbound": "t3-inbound", "streetcar-outbound": "t3-outbound", "bus-inbound": "bus-inbound", "bus-outbound": "bus-outbound",
   "lamp-modern-left": "lamp-left", "lamp-modern-right": "lamp-right", "bench-center": "bench-center",
@@ -48,7 +48,7 @@ const BRNO = {
   "swale-plants": "swale-plants", "reeds-left": "reeds-left", "reeds-right": "reeds-right",
 };
 // Every other city brings its own map of illustrations (city.js artMap, files in app/public/<art>/).
-export const CITY_ART = { praha: PRAHA, brno: BRNO };
+export const CITY_ART = { prague: PRAHA, brno: BRNO };
 for (const id of CITY_IDS) { const c = cityById(id); if (c.artMap) CITY_ART[c.art] = c.artMap; }
 // The states' sets of their cities (countries/<ISO>.js art: the Slovak and Austrian cities' vehicles, city.js art).
 for (const c of Object.values(COUNTRIES)) Object.assign(CITY_ART, c.art);

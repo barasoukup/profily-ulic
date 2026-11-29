@@ -3,10 +3,10 @@ import { EDGE, tint } from "../svg.js";
 import { FRAME, GLASS, PV_METAL, STONE } from "./tables.js";
 
 // What sticks out of the house towards the street, by the look.
-const SIDES = { sorela: drawSorelaSide, typovy: drawBrickBlockSide, sikma: drawTenementSide, moderni: drawModernSide, povalecny: drawPostwarSide,
-  funkce: drawFunctionalistSide, hala: drawHallSide };
+const SIDES = { socialist_realist: drawSorelaSide, brick_block: drawBrickBlockSide, pitched: drawTenementSide, modern: drawModernSide, postwar: drawPostwarSide,
+  functionalist: drawFunctionalistSide, hall: drawHallSide };
 function sideLook({ kind, style }) {
-  return kind === "sorela" || kind === "typovy" ? kind : style;
+  return kind === "socialist_realist" || kind === "brick_block" ? kind : style;
 }
 export function drawSideFeatures(hs) {
   SIDES[sideLook(hs)]?.(hs);
@@ -36,7 +36,7 @@ function drawTenementSide(hs) {
   box(-18, EDGE, f.ground - 30, f.ground - 18, shade);
   // Main cornice in three steps, the wall's colour lightened, with its shadow on the wall.
   const corn = tint(wall, 1.15);
-  if (kind === "sikma" || kind === "mestan") {
+  if (kind === "pitched" || kind === "burgher_house") {
     // Under the cornice the frieze, a shade lighter, over an architrave line; consoles carry the cornice.
     const zf = top - 58 - Math.min(60, f.storey * 0.17);
     box(0, EDGE, zf, top - 58, tint(wall, 1.07));

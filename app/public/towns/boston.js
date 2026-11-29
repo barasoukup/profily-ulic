@@ -104,7 +104,7 @@ export const BOSTON_MAP = {
     { id: "s", code: () => [702, 2] },
     { id: "r", code: (a) => roadCode(a.type) },
   ],
-  alleys: { layer: "r", test: (a) => /ALLEY/.test(a.type || ""), source: "Boston Street Edges", off: () => off("ulicky") },
+  alleys: { layer: "r", test: (a) => /ALLEY/.test(a.type || ""), source: "Boston Street Edges", off: () => off("alleys") },
   prepare,
 };
 export const CAMBRIDGE_MAP = {
@@ -116,7 +116,7 @@ export const CAMBRIDGE_MAP = {
     { id: "d", code: () => [1003, 5] },
     { id: "p", code: () => [1003, 6, true] },
   ],
-  alleys: { layer: "r", test: (a) => /ALLEY/.test(a.TYPE || ""), source: "Cambridge Roads", off: () => off("ulicky") },
+  alleys: { layer: "r", test: (a) => /ALLEY/.test(a.TYPE || ""), source: "Cambridge Roads", off: () => off("alleys") },
   prepare,
 };
 export const bostonMap = planimetricMap(BOSTON_MAP);

@@ -38,7 +38,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * One cut, without the page.
  * @param {{ lat: number, lon: number, keepWay?: boolean, bearing?: number|null, reach?: {left: number, right: number}|null,
  *   wantName?: string|null, wantWay?: number|null, shown?: () => object|null, navrhEdited?: () => boolean }} input  shown: the
- *   cut on the page now (state.cut), navrhEdited: whether its design was edited; both asked when the core needs them, after
+ *   cut on the page now (state.cut), proposalEdited: whether its design was edited; both asked when the core needs them, after
  *   the data have come (review 29. 11. 2026: read at the start, an edit of the design while the cut loaded was dropped unsaid).
  * @param {{ onStatus?: (text: string) => void, onCityChange?: () => Promise<void>|void, wait?: (ms: number) => Promise<void> }} deps
  * @returns {Promise<{ status: { text: string, kind?: string }, noStreet?: object, cut?: object, stav?: object, eval?: object,
@@ -66,10 +66,10 @@ export async function computeCut(input, deps = {}) {
   // A design belongs to its cut: dragging the cut (its middle or an end) keeps it, a new cut (a click, even on the same
   // street, or a link) starts the design from the new Stav, as its widths would not add up (Bára). Asked last, after every
   // wait of the core: the page takes the cut in the same task (cut.js showCut), no edit can come between.
-  cx.dropped = !cx.keepWay && !!input.navrhEdited?.();
+  cx.dropped = !cx.keepWay && !!input.proposalEdited?.();
   const { result, orthoOsm } = cx;
   return {
-    cut, stav: { segments: result.segments, edges: result.edges }, status: statusLine(cx, cut), dropped: cx.dropped, logCut: cx.logCut,
+    cut, existing: { segments: result.segments, edges: result.edges }, status: statusLine(cx, cut), dropped: cx.dropped, logCut: cx.logCut,
     // For the evaluation (evaluation/holdout, the replay's light capture): the surfaces along the cut and how the profile came.
     eval: { runs: result.runs || null, extent: result.extent || null, estimate: !!(orthoOsm || result.estimate), kerbs: orthoOsm?.kerbs || null },
     view: { frame: cx.frame, normal: cx.normal, dir: cx.dir, osm: cx.osm, way: cx.near.way, polys: cx.polys, tracks: cx.tracks, lines: cx.lines, parking: cx.parking, facades: cx.facades, at: [cx.clat, cx.clon] },
@@ -117,7 +117,7 @@ async function findStreet(cx) {
   if (!near) {
     // A click with no street found is logged too (Bára: how many try outside the Czech Republic): only where, to
     // about a kilometre, and whether there were any OSM data there at all (outside the country there are none).
-    if (!keepWay) cx.noStreet = { detail: osm?.elements?.length ? "bez_ulice" : "bez_dat", city: city.id, country: city.country, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 };
+    if (!keepWay) cx.noStreet = { detail: osm?.elements?.length ? "no_street" : "no_data", city: city.id, country: city.country, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 };
     return false;
   }
   // A street of two one-way carriageways is cut from its middle (e.g. the tram belt).
@@ -195,14 +195,14 @@ async function readSources(cx) {
   else console.warn("koleje", k.reason);
   let parking = pk.status === "fulfilled" ? esriPolygons(pk.value, frame) : [];
   if (NO_MAP) { polys = []; tracks = []; lines = []; parking = []; }
-  if (pk.status !== "fulfilled") console.warn("parkovani", pk.reason);
+  if (pk.status !== "fulfilled") console.warn("parking", pk.reason);
   // Unknown (no zone file): the profile decides from the TSK parking sections around the cut.
   const inZps = z.status === "fulfilled" ? z.value : undefined;
   const laneImg = li.status === "fulfilled" ? li.value : null;
   // A map's gaps between two roadways, a median or a lawn by the orthophoto (towns/planimetrics.js gapsBetweenRoads; Toronto).
   const medianGreen = medianGapsByImage(polys, dir, laneImg?.st);
   // The same image tells grass from paving beside a roadway read from the DTM's lines (derive.js linePieces).
-  const args = { center: [0, 0], dir, half, polys, osm, frame, way: near.way, tracks, parking, lines, reach: cx.reach, inZps, ortho, lanesImage: laneImg?.st, roadOnPath: !!city.roadOnPath, noParkGuess: !country.parkGuess || flag("odhadstani") === "0" || (m.status === "fulfilled" && !!m.value?.noParkGuess && !NO_MAP),
+  const args = { center: [0, 0], dir, half, polys, osm, frame, way: near.way, tracks, parking, lines, reach: cx.reach, inZps, ortho, lanesImage: laneImg?.st, roadOnPath: !!city.roadOnPath, noParkGuess: !country.parkGuess || flag("lawparking") === "0" || (m.status === "fulfilled" && !!m.value?.noParkGuess && !NO_MAP),
     osmParkGive: !ORTHO_P.off?.has("mapfill"),
     kerbParking: pk.status === "fulfilled" && pk.value?.kerbParking && !NO_MAP ? pk.value.kerbParking.map((p) => ({ ...p, xy: frame.toXY(p.lon, p.lat) })) : null };
   // The map's own lines and areas (Slovakia's town maps, ZBGIS) for the estimate and beside a passport.
@@ -265,12 +265,12 @@ async function estimate(cx) {
   // estimateBuildings; Bára 23. 11. 2026: "RÚIAN by měl mít nejlepší data"). Regression against MTVU: more metres of
   // the composition right in all four (Prague +13 and +12 m, Brno +2 and +18 m), the sidewalk metre by metre −1 pp
   // (sidewalks drawn up to the found house over green, a parking lane or a wrong kerb: the estimate's, not RÚIAN's).
-  const houses = country.estimateBuildings === "ruian" && !ORTHO_P.off?.has("ruiandomy") ? await ruianOutlines(cx.bbox).catch((err) => { console.warn("RÚIAN", err.message); return []; }) : [];
+  const houses = country.estimateBuildings === "ruian" && !ORTHO_P.off?.has("ruianhouses") ? await ruianOutlines(cx.bbox).catch((err) => { console.warn("RÚIAN", err.message); return []; }) : [];
   const fb = orthoOsmPolys({ ai, aiSurf, decks: cx.decks, osm: withBuildings(osm, houses, "first"), frame, dir, way: near.way, st: cx.laneImg?.st, mapRuns: cx.result.runs || [], ...cx.mapLines, stretch: cx.freshReach ? null : { A: reach.right > MAX_REACH + 0.5, B: reach.left > MAX_REACH + 0.5 } });
   if (!fb) return;
   // A field or a forest of the map (100, 200) where the estimate finds houses and sidewalks is a map not yet
   // redrawn (a new estate: Devětsilová in Prague, MTVU's farmland): it goes behind the estimate (?off=staramapa).
-  const stale = (p) => (p.code === 100 || p.code === 200) && !ORTHO_P.off?.has("staramapa");
+  const stale = (p) => (p.code === 100 || p.code === 200) && !ORTHO_P.off?.has("oldmap");
   const again = deriveProfile({ ...args, polys: [fb[0], ...polys.filter((p) => !stale(p)), ...fb.slice(1), ...polys.filter(stale)] });
   // A side without a house ends where orthoOsmPolys found (steps, a fence, the last thing of the street).
   if (!again.estimate) { cx.result = trimToEnds(again, fb.ends); cx.orthoOsm = fb; cx.lastPolys = [fb[0], ...polys, ...fb.slice(1)]; cx.lastEnds = fb.ends; }
@@ -408,7 +408,7 @@ function cutRecord(cx) {
   if (!cx.orthoHere) cut.sources.noOrtho = true;
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
   cx.logCut = {
-    detail: keepWay ? "posun" : bearing !== null ? "odkaz" : "klik", city: city.id, country: city.country, street: name, highway: near.way.tags.highway,
+    detail: keepWay ? "move" : bearing !== null ? "link" : "click", city: city.id, country: city.country, street: name, highway: near.way.tags.highway,
     wayId: near.way.id, lat: +clat.toFixed(7), lon: +clon.toFixed(7), bearing: +cut.bearing.toFixed(1), reachLeft: reach.left, reachRight: reach.right,
   };
   cx.facades = ["left", "right"].map((side) => result.edges[`${side}Info`]?.point).filter(Boolean); // for the map (maplayers.js)
@@ -487,7 +487,7 @@ function houseCredits(s, info, p) {
 function statusLine(cx, cut) {
   const { m, k, pk, li, orthoOsm, result, orthoHere } = cx, mv = m.status === "fulfilled" ? m.value : null;
   // The profile made without the map (ortho-osm.js): where its kerbs come from. A blank or missing orthophoto (outside
-  // its coverage, no answer): OSM's; ?orto=0 asks for none.
+  // its coverage, no answer): OSM's; ?ortho=0 asks for none.
   // The orthophoto did not answer (Bára 16. 11. 2026: a failed service made a rougher profile without a word; 39 of
   // 1000 Slovak cuts in one run): said, with a hint to click again.
   const orthoDown = LANES_ORTHO && li.status === "rejected";

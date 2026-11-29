@@ -17,26 +17,26 @@ function east(pathTags, pathReversed = false, code = 702, widths = false) {
 
 test("sdílená cesta: jeden díl, směr kol podle oneway:bicycle", () => {
   const shared = { highway: "path", bicycle: "designated", foot: "designated", segregated: "no", path: "sidewalk" };
-  assert.deepEqual(east({ ...shared, "oneway:bicycle": "yes" }).at(-1), "stezka_sdilena>");
-  assert.deepEqual(east({ ...shared, "oneway:bicycle": "yes" }, true).at(-1), "stezka_sdilena<");
-  assert.deepEqual(east({ ...shared, "oneway:bicycle": "-1" }).at(-1), "stezka_sdilena<");
-  assert.deepEqual(east({ ...shared, oneway: "no" }).at(-1), "stezka_sdilena");
+  assert.deepEqual(east({ ...shared, "oneway:bicycle": "yes" }).at(-1), "shared_path>");
+  assert.deepEqual(east({ ...shared, "oneway:bicycle": "yes" }, true).at(-1), "shared_path<");
+  assert.deepEqual(east({ ...shared, "oneway:bicycle": "-1" }).at(-1), "shared_path<");
+  assert.deepEqual(east({ ...shared, oneway: "no" }).at(-1), "shared_path");
 });
 
 test("segregated=yes: stezka a chodník vedle sebe; obousměrná cycleway beze změny", () => {
   const seg = east({ highway: "path", bicycle: "designated", foot: "designated", segregated: "yes" }).slice(-2);
-  assert.deepEqual(seg.sort(), ["chodnik", "cyklostezka"]);
+  assert.deepEqual(seg.sort(), ["cycle_track", "sidewalk"]);
   const two = east({ highway: "cycleway", oneway: "no" }, false, 703).slice(-2);
-  assert.deepEqual(two, ["cyklostezka<", "cyklostezka>"]);
+  assert.deepEqual(two, ["cycle_track<", "cycle_track>"]);
 });
 
 test("segregated=yes: šířka cyklostezky z cycleway:width (nebo footway:width), jinak napůl (27. 11. 2026)", () => {
   const seg = { highway: "path", bicycle: "designated", foot: "designated", segregated: "yes" };
   const w = (tags) => east({ ...seg, ...tags }, false, 702, true).sort();
-  assert.deepEqual(w({}), ["chodnik 1.5", "cyklostezka 1.5"]);
-  assert.deepEqual(w({ "cycleway:width": "1.8" }), ["chodnik 1.3", "cyklostezka 1.8"]);
-  assert.deepEqual(w({ "footway:width": "2" }), ["chodnik 2", "cyklostezka 1.1"]);
-  assert.deepEqual(w({ "cycleway:width": "2,9" }), ["chodnik 1.5", "cyklostezka 1.5"], "druhá půlka by byla pod 0,9 m: napůl");
+  assert.deepEqual(w({}), ["cycle_track 1.5", "sidewalk 1.5"]);
+  assert.deepEqual(w({ "cycleway:width": "1.8" }), ["cycle_track 1.8", "sidewalk 1.3"]);
+  assert.deepEqual(w({ "footway:width": "2" }), ["cycle_track 1.1", "sidewalk 2"]);
+  assert.deepEqual(w({ "cycleway:width": "2,9" }), ["cycle_track 1.5", "sidewalk 1.5"], "druhá půlka by byla pod 0,9 m: napůl");
 });
 
 // The estimate from the orthophoto and OSM (ortho-osm.js): a path beside the street, shared by walkers and cyclists, is a part like a sidewalk (702;

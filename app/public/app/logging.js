@@ -9,15 +9,15 @@ export const cutLog = () => (state.cut ? { city: city.id, street: state.cut.name
 // the page is left. The log shows where the detection fails and what people want of their streets (Bára).
 const sentEdits = {};
 export function logEdits() {
-  if (!state.cut || !state.stav) return;
-  const send = (detail, pred, po) => {
-    const key = `${state.cut.wayId}|${state.cut.lat}|${detail}`, text = JSON.stringify(po);
-    if (JSON.stringify(pred) === text || sentEdits[key] === text) return;
+  if (!state.cut || !state.existing) return;
+  const send = (detail, before, after) => {
+    const key = `${state.cut.wayId}|${state.cut.lat}|${detail}`, text = JSON.stringify(after);
+    if (JSON.stringify(before) === text || sentEdits[key] === text) return;
     sentEdits[key] = text;
-    log("upravy", { detail, ...cutLog(), bearing: +state.cut.bearing.toFixed(1), profile: { pred, po } });
+    log("edits", { detail, ...cutLog(), bearing: +state.cut.bearing.toFixed(1), profile: { before, after } });
   };
-  const stav = shortProfile(state.stav);
-  if (state.stavEdited && state.computed) send("oprava", shortProfile(state.computed), stav);
-  if (state.navrhEdited) send("navrh", stav, shortProfile(state.navrh));
+  const stav = shortProfile(state.existing);
+  if (state.existingEdited && state.computed) send("correction", shortProfile(state.computed), stav);
+  if (state.proposalEdited) send("proposal", stav, shortProfile(state.proposal));
 }
 addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") logEdits(); });

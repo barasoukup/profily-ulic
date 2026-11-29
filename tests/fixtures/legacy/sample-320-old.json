@@ -1,0 +1,330 @@
+{
+  "app": "streetdesign-pilot",
+  "version": 1,
+  "cut": {
+    "lat": 50.11927097980957,
+    "lon": 14.3926054272242,
+    "bearing": 15.27852128362222,
+    "wayId": 163822327,
+    "name": "Podbabská",
+    "city": "praha",
+    "reach": {
+      "left": 22,
+      "right": 22
+    },
+    "span": {
+      "left": 22,
+      "right": 16.08
+    },
+    "sources": {
+      "orthoCity": "ipr"
+    },
+    "note": ""
+  },
+  "stav": {
+    "segments": [
+      {
+        "type": "plocha",
+        "width": 4.92,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 7.45,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "oporna_zed",
+            "f": 0.123
+          }
+        ]
+      },
+      {
+        "type": "chodnik",
+        "width": 2.2,
+        "source": "dtm"
+      },
+      {
+        "type": "bus_cyklo",
+        "width": 3.68,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "ip20a",
+            "plate": "kolo"
+          },
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.8,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "stezka_sdilena",
+        "width": 2.8,
+        "source": "dtm",
+        "signs": [
+          {
+            "k": "c9a"
+          }
+        ]
+      },
+      {
+        "type": "zelen",
+        "width": 5.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "plot",
+            "f": 0.998
+          }
+        ]
+      }
+    ],
+    "edges": {
+      "right": "parkoviste",
+      "left": "volno"
+    }
+  },
+  "navrh": {
+    "segments": [
+      {
+        "type": "plocha",
+        "width": 4.92,
+        "source": "dtm"
+      },
+      {
+        "type": "zelen",
+        "width": 7.45,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "oporna_zed",
+            "f": 0.123
+          }
+        ]
+      },
+      {
+        "type": "chodnik",
+        "width": 2.2,
+        "source": "dtm"
+      },
+      {
+        "type": "bus_cyklo",
+        "width": 3.68,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "ip20a",
+            "plate": "kolo"
+          },
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.8,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "mk1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "stezka_sdilena",
+        "width": 2.8,
+        "source": "dtm",
+        "signs": [
+          {
+            "k": "c9a"
+          }
+        ]
+      },
+      {
+        "type": "zelen",
+        "width": 5.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "plot",
+            "f": 0.998
+          }
+        ]
+      },
+      {
+        "type": "chodnik",
+        "width": 3,
+        "items": [
+          {
+            "kind": "lampa",
+            "f": 0.2,
+            "h": 6
+          },
+          {
+            "kind": "stojan_kola",
+            "f": 0.5,
+            "along": true
+          },
+          {
+            "kind": "lavicka",
+            "f": 0.8
+          }
+        ],
+        "permeable": "nezpevneny",
+        "under": "ryha"
+      },
+      {
+        "type": "parkovani",
+        "width": 5,
+        "orient": "kolme",
+        "use": "ztp",
+        "signs": [
+          {
+            "k": "ip11a",
+            "plate": "kolme"
+          },
+          {
+            "k": "ztp"
+          }
+        ]
+      },
+      {
+        "type": "pruh",
+        "width": 3.25,
+        "dir": "forward",
+        "roadClass": "mk3",
+        "signs": [
+          {
+            "k": "zona30"
+          },
+          {
+            "k": "oneway",
+            "plate": "protismer",
+            "dir": "forward"
+          }
+        ]
+      },
+      {
+        "type": "tramvaj",
+        "width": 7,
+        "dir": "forward",
+        "bed": "trava",
+        "items": [
+          {
+            "kind": "sloup_trakce",
+            "f": 0.5
+          }
+        ]
+      },
+      {
+        "type": "pruleh",
+        "width": 2,
+        "under": "nadrz"
+      },
+      {
+        "type": "cyklopruh",
+        "width": 1.75,
+        "dir": "backward",
+        "source": "user"
+      },
+      {
+        "type": "stezka_sdilena",
+        "width": 3,
+        "signs": [
+          {
+            "k": "c10a",
+            "walk": "left"
+          },
+          {
+            "k": "cyklozona"
+          }
+        ]
+      }
+    ],
+    "edges": {
+      "right": "parkoviste",
+      "left": "volno",
+      "leftStyle": "sikma",
+      "rightStyle": "vila"
+    }
+  },
+  "navrhEdited": true,
+  "zdroje": "Data: © IPR Praha (technická mapa, podlažnosti a vývoj zástavby), TSK hl. m. Prahy (parkování) a MHMP, Geoportál Praha (stromy a uliční úseky), CC BY 4.0, upraveno · ortofoto © IPR Praha, 2024 · © přispěvatelé OpenStreetMap (ODbL)\nIlustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0",
+  "licence": "Data podléhají licencím svých zdrojů."
+}

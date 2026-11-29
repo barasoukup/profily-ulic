@@ -10,8 +10,8 @@ export function drawWall(hs) {
   const cellar = GROUND + 60 - surface;
   el("rect", { x, y: surface, width: EDGE, height: cellar, fill: SKLEP }, g);
   box(0, EDGE, -8, 0, tint(SKLEP, 0.85));
-  const dCellar = style === "hala" || office ? 32 : 230; // under the ground-floor window, not under the door
-  if (!["plocha", "statek", "garaz", "kostel", "malta", "kypr", "drevak", "puukaupunki"].includes(kind)) { // a panel house has it in the plinth, a village house has no cellar window
+  const dCellar = style === "hall" || office ? 32 : 230; // under the ground-floor window, not under the door
+  if (!["panel", "village_house", "garage_house", "church_house", "malta", "cypriot", "wooden", "puukaupunki"].includes(kind)) { // a panel house has it in the plinth, a village house has no cellar window
     box(dCellar, dCellar + 66, -cellar * 0.55 - 6, -cellar * 0.55 + 31, FRAME); // a cellar window
     box(dCellar + 6, dCellar + 60, -cellar * 0.55, -cellar * 0.55 + 25, GLASS);
   }
@@ -32,7 +32,7 @@ export function drawWall(hs) {
     for (let z = 57, i = 0; z < top; z += 15, i++) for (let d = i % 2 ? 7 : 22; d < EDGE; d += 30) dot(d, z, 2.2, tint(wall, 0.62)); // the pattern, as a dot
     box(0, 22, 0, top, "#f0ece2"); // the white stone of the corner
   }
-  if (kind === "malta" || (kind === "kypr" && wall !== PALETTES.kypr[2])) {
+  if (kind === "malta" || (kind === "cypriot" && wall !== PALETTES.cypriot[2])) {
     for (let z = 34, i = 0; z < top; z += 34, i++) {
       box(0, EDGE, z - 1, z + 1, tint(wall, 0.88));
       for (let d = i % 2 ? 35 : 70; d < EDGE; d += 70) box(d - 1, d + 1, z, Math.min(z + 34, top), tint(wall, 0.9));
@@ -51,10 +51,10 @@ export function drawWall(hs) {
     for (let z = 80; z < f.ground - 24; z += 40) box(0, EDGE, z - 2.5, z + 2.5, tint(wall, 0.84));
   }
   const plinth = office ? [20, "#8a867d"] : {
-    haussmann: [40, "#9a958c"], stredomori: [90, tint(wall, 0.78)], azulejo: [40, "#9c968c"], galeria: [60, "#8f8a80"], malta: [30, tint(wall, 0.85)],
-    kypr: [30, tint(wall, 0.8)], cihlovy: [50, "#5b5f62"], stit: [50, "#5b5f62"], dansky: [50, "#5b5f62"], stenstad: [60, "#8f8b86"],
-    drevak: [40, "#6e6b66"], puukaupunki: [40, "#6e6b66"], tallinnamaja: [40, "#8f8a80"], hanza: [50, "#bdb6a4"], kostel: [120, STONE], garaz: [15, "#8a867d"], skola: [90, "#a59c88"], mestan: [70, STONE], sorela: [100, "#a89a7f"], vila: [70, "#a59c88"], kostka: [110, "#8f8a80"], novyrd: [30, "#56585b"], statek: [55, "#8a8173"] }[kind]
-    || { sikma: [90, STONE], funkce: [60, "#8f887c"], povalecny: [45, "#8c8a85"], moderni: [30, "#56585b"], plocha: [100, "#8a867d"], nizky: [60, "#a59c88"] }[style];
+    haussmann: [40, "#9a958c"], mediterranean: [90, tint(wall, 0.78)], azulejo: [40, "#9c968c"], galeria: [60, "#8f8a80"], malta: [30, tint(wall, 0.85)],
+    cypriot: [30, tint(wall, 0.8)], brick: [50, "#5b5f62"], gable: [50, "#5b5f62"], danish: [50, "#5b5f62"], stenstad: [60, "#8f8b86"],
+    wooden: [40, "#6e6b66"], puukaupunki: [40, "#6e6b66"], tallinnamaja: [40, "#8f8a80"], hanseatic: [50, "#bdb6a4"], church_house: [120, STONE], garage_house: [15, "#8a867d"], school_house: [90, "#a59c88"], burgher_house: [70, STONE], socialist_realist: [100, "#a89a7f"], villa_house: [70, "#a59c88"], cube_house: [110, "#8f8a80"], new_house: [30, "#56585b"], village_house: [55, "#8a8173"] }[kind]
+    || { pitched: [90, STONE], functionalist: [60, "#8f887c"], postwar: [45, "#8c8a85"], modern: [30, "#56585b"], panel: [100, "#8a867d"], town_house: [60, "#a59c88"] }[style];
   if (plinth) box(-8, EDGE, 0, plinth[0], plinth[1]);
   Object.assign(hs, { plinth });
 }
@@ -63,7 +63,7 @@ export function drawArcade(hs) {
   const { X, box, f, g, info, outline, style, surface, wall } = hs;
   // --- An arcade (podloubí) where OSM has one by the facade (derive.js, info.arcade): the vaulted opening under the
   // front of the house seen from the side, a pillar at the street; doors and windows behind it are not seen.
-  if (info?.arcade && style !== "hala") {
+  if (info?.arcade && style !== "hall") {
     // The vault stays under the ground floor's ceiling: a flatter (elliptic) arch where the floor is low.
     const a1 = ARCADE_D - 10, ah = Math.min(Math.max(200, f.ground - 150), f.ground - 70), rx = (a1 - 10) / 2;
     const ry = Math.max(20, Math.min(rx, f.ground - 40 - ah));

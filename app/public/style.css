@@ -171,7 +171,7 @@ button.pano-link { width: 100%; text-align: left; background: var(--panel); bord
 #profile-head[hidden] { display: none; }
 #profile-head h1 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
 #profile-sub { font-size: 14px; }
-body[data-mode="navrh"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accent), var(--shadow); }
+body[data-mode="proposal"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accent), var(--shadow); }
 #stav-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px dashed var(--line-strong); color: var(--muted); }
 #stav-cta[hidden] { display: none; }
 #shares { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; display: grid; gap: 6px; }
@@ -214,8 +214,8 @@ body[data-mode="navrh"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accent),
 #profile svg + svg { margin-top: 14px; }
 /* A tall profile leaves room for the editor below it (the drawing keeps its proportions); in Stav the same, so the
    profile keeps its size and place when Návrh is switched on (Bára). */
-body:is([data-mode="navrh"], [data-mode="stav"]) #profile svg { max-height: max(260px, calc(100dvh - 400px)); }
-body[data-mode="porovnat"] #profile svg { max-height: max(200px, calc((100dvh - 330px) / 2)); }
+body:is([data-mode="proposal"], [data-mode="existing"]) #profile svg { max-height: max(260px, calc(100dvh - 400px)); }
+body[data-mode="compare"] #profile svg { max-height: max(200px, calc((100dvh - 330px) / 2)); }
 #profile .seg { cursor: pointer; }
 #profile .seg.selected rect.ground { stroke: var(--accent); stroke-width: 3px; vector-effect: non-scaling-stroke; }
 /* An edge of the street (a building, a fence, a garden), selected like a part. */

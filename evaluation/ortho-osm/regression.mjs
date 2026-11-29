@@ -26,12 +26,12 @@ P.off = new Set(OFF);
 if (process.env.PSET) Object.assign(KERB_SCORE, JSON.parse(process.env.PSET));
 if (process.env.DBG) P.dbg = {};
 const SRC = process.env.SRC ? process.env.SRC.split(",") : null;
-const ROAD = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "krajnice", "parkovani", "cyklopruh", "ochranny_pruh", "obsluzna"]);
-const SIDEWALK = new Set(["chodnik", "chodnik_kola", "stezka_sdilena"]);
+const ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "shoulder", "parking", "cycle_lane", "advisory_cycle_lane", "access_road"]);
+const SIDEWALK = new Set(["sidewalk", "sidewalk_bikes", "shared_path"]);
 // Coarse kinds for the composition, the same for the estimate's parts and MTVU's runs (as errors.mjs).
-const ROADWAY_K = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu", "tramvaj_pruh", "krajnice", "cyklopruh", "ochranny_pruh", "obsluzna"]);
-const estKind = (type) => (ROADWAY_K.has(type) ? "vozovka" : type === "parkovani" ? "stání" : ["chodnik", "chodnik_kola", "stezka_sdilena", "cyklostezka", "nastupiste"].includes(type) ? "chodník"
-  : ["zelen", "stromorad"].includes(type) ? "zeleň" : type === "tramvaj" ? "vozovka" : type === "nezname" ? "neurčeno" : "jiné");
+const ROADWAY_K = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "shoulder", "cycle_lane", "advisory_cycle_lane", "access_road"]);
+const estKind = (type) => (ROADWAY_K.has(type) ? "vozovka" : type === "parking" ? "stání" : ["sidewalk", "sidewalk_bikes", "shared_path", "cycle_track", "platform"].includes(type) ? "chodník"
+  : ["green", "tree_row"].includes(type) ? "zeleň" : type === "tramway" ? "vozovka" : type === "unknown" ? "neurčeno" : "jiné");
 const runKind = (c) => (c === 700 || c === 701 || (c >= 9700 && c < 9800 && !(c >= 9704 && c <= 9708)) ? "vozovka" : c === 704 || (c >= 9704 && c <= 9708) ? "stání"
   : c === 702 || c === 703 ? "chodník" : c >= 400 && c < 500 ? "zeleň" : c === 705 ? "vozovka" : "jiné"); // a tram bed is roadway (Bára 20. 11. 2026: it does not matter)
 const pct = (a, b) => (b ? `${Math.round((100 * a) / b)} %` : "–");
@@ -130,7 +130,7 @@ for (const city of CITIES.length ? CITIES : ["praha", "brno"]) {
         if (!t) continue;
         const mine = parts.filter((x) => SIDEWALK.has(x.type) && (sg < 0 ? x.e <= inner + 0.01 : x.s >= inner - 0.01)).reduce((a, x) => a + (x.e - x.s), 0);
         if (truth.facade[side] !== null) { sw.push(mine - t.sidewalk); if (process.env.DUMP) dump.push({ city, key, n: c.n, side, sw: mine - t.sidewalk, kerb: side === "A" ? lo - tLo : hi - tHi }); }
-        const pk = road.some((x) => x.type === "parkovani" && (sg < 0 ? x.s - lo < 3 : hi - x.e < 3));
+        const pk = road.some((x) => x.type === "parking" && (sg < 0 ? x.s - lo < 3 : hi - x.e < 3));
         if (t.parking && pk) park.tp++; else if (t.parking) park.fn++; else if (pk) park.fp++;
       }
     }

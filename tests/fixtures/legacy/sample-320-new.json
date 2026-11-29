@@ -1,0 +1,330 @@
+{
+  "app": "streetdesign-pilot",
+  "version": 2,
+  "cut": {
+    "lat": 50.11927097980957,
+    "lon": 14.3926054272242,
+    "bearing": 15.27852128362222,
+    "wayId": 163822327,
+    "name": "Podbabská",
+    "city": "prague",
+    "reach": {
+      "left": 22,
+      "right": 22
+    },
+    "span": {
+      "left": 22,
+      "right": 16.08
+    },
+    "sources": {
+      "orthoCity": "ipr"
+    },
+    "note": ""
+  },
+  "existing": {
+    "segments": [
+      {
+        "type": "paved_area",
+        "width": 4.92,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 7.45,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "retaining_wall",
+            "f": 0.123
+          }
+        ]
+      },
+      {
+        "type": "sidewalk",
+        "width": 2.2,
+        "source": "dtm"
+      },
+      {
+        "type": "bus_bike",
+        "width": 3.68,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "ip20a",
+            "plate": "cycles_allowed"
+          },
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.8,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "shared_path",
+        "width": 2.8,
+        "source": "dtm",
+        "signs": [
+          {
+            "k": "c9a"
+          }
+        ]
+      },
+      {
+        "type": "green",
+        "width": 5.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "fence",
+            "f": 0.998
+          }
+        ]
+      }
+    ],
+    "edges": {
+      "right": "car_park",
+      "left": "open"
+    }
+  },
+  "proposal": {
+    "segments": [
+      {
+        "type": "paved_area",
+        "width": 4.92,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 7.45,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "retaining_wall",
+            "f": 0.123
+          }
+        ]
+      },
+      {
+        "type": "sidewalk",
+        "width": 2.2,
+        "source": "dtm"
+      },
+      {
+        "type": "bus_bike",
+        "width": 3.68,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "ip20a",
+            "plate": "cycles_allowed"
+          },
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.8,
+        "source": "osm",
+        "dir": "backward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.74,
+        "source": "osm",
+        "dir": "forward",
+        "roadClass": "local1",
+        "signs": [
+          {
+            "k": "b20a",
+            "v": 70
+          }
+        ]
+      },
+      {
+        "type": "shared_path",
+        "width": 2.8,
+        "source": "dtm",
+        "signs": [
+          {
+            "k": "c9a"
+          }
+        ]
+      },
+      {
+        "type": "green",
+        "width": 5.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "fence",
+            "f": 0.998
+          }
+        ]
+      },
+      {
+        "type": "sidewalk",
+        "width": 3,
+        "items": [
+          {
+            "kind": "lamp",
+            "f": 0.2,
+            "h": 6
+          },
+          {
+            "kind": "bike_rack",
+            "f": 0.5,
+            "along": true
+          },
+          {
+            "kind": "bench",
+            "f": 0.8
+          }
+        ],
+        "permeable": "unpaved",
+        "under": "trench"
+      },
+      {
+        "type": "parking",
+        "width": 5,
+        "orient": "perpendicular",
+        "use": "disabled",
+        "signs": [
+          {
+            "k": "ip11a",
+            "plate": "perpendicular"
+          },
+          {
+            "k": "disabled"
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.25,
+        "dir": "forward",
+        "roadClass": "local3",
+        "signs": [
+          {
+            "k": "zone30"
+          },
+          {
+            "k": "oneway",
+            "plate": "contraflow",
+            "dir": "forward"
+          }
+        ]
+      },
+      {
+        "type": "tramway",
+        "width": 7,
+        "dir": "forward",
+        "bed": "grass",
+        "items": [
+          {
+            "kind": "overhead_pole",
+            "f": 0.5
+          }
+        ]
+      },
+      {
+        "type": "swale",
+        "width": 2,
+        "under": "tank"
+      },
+      {
+        "type": "cycle_lane",
+        "width": 1.75,
+        "dir": "backward",
+        "source": "user"
+      },
+      {
+        "type": "shared_path",
+        "width": 3,
+        "signs": [
+          {
+            "k": "c10a",
+            "walk": "left"
+          },
+          {
+            "k": "cycle_zone"
+          }
+        ]
+      }
+    ],
+    "edges": {
+      "right": "car_park",
+      "left": "open",
+      "leftStyle": "pitched",
+      "rightStyle": "villa_house"
+    }
+  },
+  "proposalEdited": true,
+  "credits": "Data: © IPR Praha (technická mapa, podlažnosti a vývoj zástavby), TSK hl. m. Prahy (parkování) a MHMP, Geoportál Praha (stromy a uliční úseky), CC BY 4.0, upraveno · ortofoto © IPR Praha, 2024 · © přispěvatelé OpenStreetMap (ODbL)\nIlustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0",
+  "licence": "Data podléhají licencím svých zdrojů."
+}

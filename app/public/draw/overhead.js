@@ -45,10 +45,10 @@ export const WIRE_H = 550;
 const PANTO_CUT = 92;
 // Trams with the older diamond pantograph (art folder/file, checked on photos): Prague's T3R.P. Brno's T3R.PV and
 // T3R.EV carry a single-arm one today (photos of 1560, 1603, 1658), as the low-floor trams do.
-const DIAMOND = new Set(["praha/t3-inbound", "praha/t3-outbound"]);
+const DIAMOND = new Set(["prague/t3-inbound", "prague/t3-outbound"]);
 // The frame's paint by city: yellow on the trams of Prague, Brno, Plzeň, Ostrava, Olomouc and Liberec; the Most EVO2
 // and Streetmix's streetcar have a dark one.
-const PANTO_YELLOW = new Set(["praha", "brno", "plzen", "ostrava", "olomouc", "liberec"]);
+const PANTO_YELLOW = new Set(["prague", "brno", "plzen", "ostrava", "olomouc", "liberec"]);
 
 export function tramSprite(g, name, cx, bottom) {
   const s = (cityArt() && sprites[`${artKey()}/${CITY_ART[artKey()]?.[name]}`]) || sprites[name];
@@ -108,12 +108,12 @@ export function spanPlan(segs, edges, total, walls = {}) {
   for (const s of segs) { at.push(a); a += s.width * 100; }
   const poles = [], runs = [];
   segs.forEach((s, i) => (s.items || []).forEach((it, k) => {
-    if (it.kind === "sloup_trakce" && !it.center && !TYPES[s.type]?.tracks) poles.push({ key: `${i}:${k}`, x: at[i] + it.f * s.width * 100 });
+    if (it.kind === "overhead_pole" && !it.center && !TYPES[s.type]?.tracks) poles.push({ key: `${i}:${k}`, x: at[i] + it.f * s.width * 100 });
   }));
   segs.forEach((s, j) => {
     if (!TYPES[s.type]?.tracks) return;
     const mid = at[j] + s.width * 50, last = runs.at(-1);
-    const held = (s.items || []).some((it) => it.kind === "sloup_trakce" && it.center);
+    const held = (s.items || []).some((it) => it.kind === "overhead_pole" && it.center);
     if (last && last.j === j - 1) { Object.assign(last, { j, x1: at[j] + s.width * 100 }).xs.push(mid); last.held ||= held; }
     else runs.push({ j, x0: at[j], x1: at[j] + s.width * 100, xs: [mid], held });
   });
@@ -139,7 +139,7 @@ export function spanPlan(segs, edges, total, walls = {}) {
       used.add(across.key);
       sides.add(`${n}:${!right}`);
       free.set(across.key, !right); // its bracket gives way to the wire (Fable: both over one track)
-    } else if (edges?.[wallSide] === "budova" && (walls[wallSide] || 0) >= GROUND - SPAN_Y + 40) end = { x: right ? 0 : total, y: SPAN_Y, kind: "wall" };
+    } else if (edges?.[wallSide] === "building" && (walls[wallSide] || 0) >= GROUND - SPAN_Y + 40) end = { x: right ? 0 : total, y: SPAN_Y, kind: "wall" };
     else end = { x: edge, y: SPAN_Y, kind: "free" };
     // A contact wire over every track the span crosses (two runs under one wire, Fable).
     const lo = Math.min(p.x, end.x), hi = Math.max(p.x, end.x);

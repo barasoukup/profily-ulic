@@ -14,25 +14,25 @@ import { cycleTrackLimits } from "./cycletrack.js";
 const SI_LANE_A = { min: 0, zaklad: 3.25, why: t("country.si.laneLongDistanceRoad") };
 const SI_LANE = { min: 0, zaklad: 2.5, why: t("country.si.laneLocalCollectorStreet") };
 function limitsSI(s, segs = [], i = -1) {
-  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parkovani");
+  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking");
   switch (s.type) {
-    case "chodnik":
+    case "sidewalk":
       // ZPrCP čl. 65: a car on the sidewalk (only where signs allow it) leaves the pedestrians 1.6 m away from the roadway.
       return parking?.position ? { min: 1.6, zaklad: 1.6, why: t("country.si.restSidewalkBesideParking") } : null;
-    case "chodnik_kola": case "stezka_sdilena":
+    case "sidewalk_bikes": case "shared_path":
       return { min: 1.6, zaklad: 2, why: t("country.si.sharedPathPedestriansCyclists") };
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return { min: 1, zaklad: 1.75, why: t("country.si.cycleLane175") };
-    case "cyklostezka":
+    case "cycle_track":
       // A half of a two-way track by the whole track; one-way, or without a direction (derive.js gives OSM's one-way
       // tracks none), by the one-way figure (countries/cycletrack.js; the review of 24. 11. 2026).
       return cycleTrackLimits(s, segs, i, { min: 1, zaklad: 2, why: t("country.si.oneWayCycleTrack") },
         { min: 2, zaklad: 3, why: t("country.si.twoWayCycleTrack") });
     case "bus":
       return { min: 0, zaklad: 3, why: t("country.si.publicTransportLaneLeast") };
-    case "parkovani":
-      return s.orient === "kolme" || s.orient === "sikme" ? null : { min: 0, zaklad: 2.5, why: t("country.si.parallelParking25") };
-    case "pruh": case "pruh_piktokoridor":
+    case "parking":
+      return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 0, zaklad: 2.5, why: t("country.si.parallelParking25") };
+    case "lane": case "sharrow_lane":
       if (s.turn) return { min: 0, zaklad: 3, why: t("country.si.leftTurnLaneTown") };
       // The OSM class as the regulation's kind of road is the app's reading (NORMS.md A): a motorway or trunk road as a
       // "daljinska cesta", a primary or secondary one (GROUP B) none: it may be a collector street of 50 km/h (2.5 m) or a
@@ -63,18 +63,18 @@ export const contraflowSI = (parked, run) => (Array.isArray(run) && run.some((x)
 // not protected (ZASP čl. 9/1/2; that it covers the drawings is Commons' reading, Bára to confirm). Slovenia has no
 // cycle street or zone, and no drawing of the reserved parking space 2441 nor of the road for motor vehicles 2405.
 const SI_FILE = { b1: "2202", b11: "2215", b8: "2206", b30: "2214", b28: "2236", b29: "2237", ip11a: "2436", ip14a: "2401", ip20a: "2411",
-  zona30: "2421", ip26a: "2427", ip27a: "2423", sdilena: "2445", c8a: "2309", c9a: "2315", c10a: "2313", c7a: "2311" };
+  zone30: "2421", ip26a: "2427", ip27a: "2423", shared_zone: "2445", c8a: "2309", c9a: "2315", c10a: "2313", c7a: "2311" };
 export const SI_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // 2407 where the lane goes away (a one-way street), 2201 where it comes towards the viewer; the plate of cyclists in
   // contraflow has no drawing, so then only the one-way sign (it holds for the cars) and no "no entry".
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? null : "2201") : "2407";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? null : "2201") : "2407";
   if (s.k === "b20a") return SI_SPEEDS.includes(s.v) ? `2232-${s.v}` : null;
   // 2313: the pedestrians on the left of the drawing (Commons II-42), on the right II-42.1 (2313-1); without data the
   // pedestrians on the right, as the Czech C 10a.
   if (s.k === "c10a") return s.walk === "left" ? "2313" : "2313-1";
-  if (s.plate && !["podelne", "kolme", "sikme"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled"].includes(s.plate)) return null;
   return SI_FILE[s.k] || null;
 }
 const signLabel = (x, own, label) => {

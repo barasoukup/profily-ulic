@@ -14,16 +14,16 @@ import { mediterraneanLook, maltaFirst } from "../house-looks.js";
 // tracks and bus lanes by the UK's guidance Malta follows (LTN 1/20, LTN 1/97), orange only (Bára 27. 11. 2026).
 function limitsMT(s) {
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 0, zaklad: 1.2, why: t("country.mt.sidewalk12M") };
-    case "parkovani":
-      return s.orient === "kolme" ? { min: 4.8, zaklad: 4.8, why: t("country.mt.perpendicularParking48") } : null;
+    case "parking":
+      return s.orient === "perpendicular" ? { min: 4.8, zaklad: 4.8, why: t("country.mt.perpendicularParking48") } : null;
     // No Maltese figure: the UK's guidance Malta follows in practice, orange only (Bára 27. 11. 2026).
-    case "cyklopruh":
+    case "cycle_lane":
       return { min: 0, zaklad: 2, why: t("country.mt.cycleLane2M") };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 0, zaklad: s.dir ? 2 : 3, why: t("country.mt.cycleTrackOneWay") };
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 0, zaklad: 4, why: t("country.mt.busLane4M") };
     default:
       return null;
@@ -38,14 +38,14 @@ function limitsMT(s) {
 // review of 23. 11. 2026). No motorway, residential or shared zone in Malta. The own drawings after the Schedule
 // (II.E11 without its time plate, II.B6, II.D12) are labelled by name only, not as the official sign.
 const MT_FILE = { b1: "II.A5", b11: "II.A6", b8: "II.B1", b30: "II.B5", b28: "II.D7", b29: "II.D6", ip11a: "III.B1", ip20a: "II.E11",
-  zona30: "II.D12-30", ip27a: "II.B6" };
-const MT_CODE = { ...MT_FILE, ip20a: null, zona30: null, ip27a: null };
+  zone30: "II.D12-30", ip27a: "II.B6" };
+const MT_CODE = { ...MT_FILE, ip20a: null, zone30: null, ip27a: null };
 const MT_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
-  if (s.k === "oneway") return dir === "backward" && s.plate !== "protismer" ? "II.A4" : null;
+  if (s.k === "oneway") return dir === "backward" && s.plate !== "contraflow" ? "II.A4" : null;
   if (s.k === "b20a") return MT_SPEEDS.includes(s.v) ? `II.D1-${s.v}` : null;
-  if (s.plate && !["podelne", "kolme", "sikme", "protismer"].includes(s.plate)) return null;
+  if (s.plate && !["parallel", "perpendicular", "angled", "contraflow"].includes(s.plate)) return null;
   return MT_FILE[s.k] || null;
 }
 const signLabel = (x, own, label) => {

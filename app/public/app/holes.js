@@ -5,9 +5,9 @@ import { state } from "./state.js";
 // Holes in a design (Bára): a deleted part, a narrowed one or what a new part did not fill stays an empty part of
 // its width (Neurčeno drawn by the user, at road level), so the parts beyond keep their places (and the networks
 // under them their places under them). The design keeps the street's width.
-export const HOLE = "nezname";
+export const HOLE = "unknown";
 // Where edits keep the street's places: Návrh and correcting the data in Stav (Bára).
-export const keepsPlace = () => state.mode === "navrh" || (state.mode === "stav" && state.fixing);
+export const keepsPlace = () => state.mode === "proposal" || (state.mode === "existing" && state.fixing);
 export function mergeHoles(segs) {
   for (let k = segs.length - 1; k > 0; k--) if (isHole(segs[k]) && isHole(segs[k - 1])) {
     segs[k - 1].width = +(segs[k - 1].width + segs[k].width).toFixed(2);
@@ -64,4 +64,4 @@ export function placeNew(segs, sel, seg) {
   if (isHole(segs[at]) && segs[at].width < 0.01) segs.splice(at, 1);
   return at;
 }
-const minWidth = (seg) => (seg.type === "parkovani" && seg.orient === "kolme" ? 4.5 : 0.2);
+const minWidth = (seg) => (seg.type === "parking" && seg.orient === "perpendicular" ? 4.5 : 0.2);

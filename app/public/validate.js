@@ -8,14 +8,15 @@ import { COUNTRIES } from "./countries/index.js";
 import { LATE_BOUNDS } from "./late.js";
 import { t } from "./i18n.js";
 import { ZONES, ZONE_LANES } from "./zones.js";
+import { profileNow, cutNow } from "./legacy-ids.js";
 
-const EDGE_KINDS = new Set(["budova", "stavba", "zahrada", "zelen", "voda", "parkoviste", "plot", "volno"]);
-// The looks of profile.js BUILDING_STYLES (tests/buildings.test.js checks they match) and the old names of saved files.
-export const EDGE_STYLES = new Set(["sikma", "sorela", "typovy", "povalecny", "funkce", "plocha", "moderni", "kancelar", "nizky", "vila", "kostka", "novyrd",
-  "statek", "mestan", "skola", "kostel", "garaz", "hala",
-  "haussmann", "stredomori", "azulejo", "galeria", "malta", "kypr", "cihlovy", "stit", "dansky", "stenstad", "drevak", "puukaupunki", "tallinnamaja", "hanza",
-  "bayrow", "porchrow", "framehouse", "brickblock", "slab", "podium", "glasstower", "mainstreet", "stripmall", "brownstone", "tenement", "tripledecker", "baygable", "victorian",
-  "centrum", "centrum-obchod", "sidliste", "sidliste-lodzie", "rd"]);
+const EDGE_KINDS = new Set(["building", "structure", "garden", "green", "water", "car_park", "fence", "open"]);
+// The looks of profile.js BUILDING_STYLES (tests/buildings.test.js checks they match); the old names of saved files are
+// turned into these first (legacy-ids.js).
+export const EDGE_STYLES = new Set(["pitched", "socialist_realist", "brick_block", "postwar", "functionalist", "panel", "modern", "office_block", "town_house", "villa_house", "cube_house", "new_house",
+  "village_house", "burgher_house", "school_house", "church_house", "garage_house", "hall",
+  "haussmann", "mediterranean", "azulejo", "galeria", "malta", "cypriot", "brick", "gable", "danish", "stenstad", "wooden", "puukaupunki", "tallinnamaja", "hanseatic",
+  "bayrow", "porchrow", "framehouse", "brickblock", "slab", "podium", "glasstower", "mainstreet", "stripmall", "brownstone", "tenement", "tripledecker", "baygable", "victorian"]);
 
 const num = (v, lo, hi) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
 // Building facts at the edges that end up in SVG attributes (heights, floors, area).
@@ -23,16 +24,17 @@ const INFO_NUMBERS = ["height", "levels", "cornice", "roof", "roofType", "iprKin
 
 export function cleanProfile(p, what = "profil") {
   if (!Array.isArray(p?.segments) || !p.segments.length) throw new Error(`${what}: ${t("validate.profileHasNoParts")}`);
+  profileNow(p); // a file, a link or the browser's storage from before 29. 11. 2026: the Czech ids (legacy-ids.js)
   for (const s of p.segments) {
     if (typeof s !== "object" || !s) throw new Error(`${what}: ${t("validate.invalidPart")}`);
-    if (!(s.type in TYPES)) s.type = "nezname";
+    if (!(s.type in TYPES)) s.type = "unknown";
     if (!num(s.width, 0.01, 200)) throw new Error(`${what}: ${t("validate.invalidPartWidth")}`);
     if (s.source && !(s.source in SOURCES)) s.source = "user";
     // Values the drawing reads as words: anything else is dropped.
     for (const k of ["dir", "bikeDir"]) if (k in s && !["forward", "backward"].includes(s[k])) delete s[k];
-    if ("orient" in s && !["podelne", "sikme", "kolme"].includes(s.orient)) delete s.orient;
+    if ("orient" in s && !["parallel", "angled", "perpendicular"].includes(s.orient)) delete s.orient;
     if ("use" in s && !(s.use in PARKING_USE)) delete s.use;
-    if ("position" in s && !(s.type === "parkovani" && Object.hasOwn(PARKING_POSITION, s.position))) delete s.position;
+    if ("position" in s && !(s.type === "parking" && Object.hasOwn(PARKING_POSITION, s.position))) delete s.position;
     if ("turn" in s && !isTurn(s.turn)) delete s.turn; // only words the drawing can name (TURNS)
     // The surface colour of a cycle lane (OSM, derive.js COLOURS) goes into the SVG as it is: a hex colour only.
     if ("color" in s && !/^#[0-9a-f]{6}$/i.test(String(s.color))) delete s.color;
@@ -42,7 +44,7 @@ export function cleanProfile(p, what = "profil") {
     if ("bed" in s && !(s.bed in TRAM_BEDS)) delete s.bed;
     if ("narrow" in s && !(s.narrow === true && s.type === "railway")) delete s.narrow;
     for (const k of ["withBus", "bedGuess"]) if (k in s && s[k] !== true) delete s[k];
-    if ("permeable" in s && s.permeable !== true && s.permeable !== "nezpevneny") delete s.permeable;
+    if ("permeable" in s && s.permeable !== true && s.permeable !== "unpaved") delete s.permeable;
     // A rainwater object under the part (types.js HDV_UNDER), a known one on a part that may have it.
     if ("under" in s && !(Object.hasOwn(HDV_UNDER, s.under) && UNDER_TYPES.includes(s.type))) delete s.under;
     // Its size set by hand (types.js underSize): numbers in metres, only with an object.
@@ -53,20 +55,20 @@ export function cleanProfile(p, what = "profil") {
       if (!ok) delete s.underSize;
     }
     if (s.permeable && !PERMEABLE_TYPES.includes(s.type)) delete s.permeable;
-    if ("roadClass" in s && !/^(dalnice|mk[1-4]|sil[1-3])$/.test(s.roadClass)) delete s.roadClass;
+    if ("roadClass" in s && !/^(motorway|local[1-4]|road[1-3])$/.test(s.roadClass)) delete s.roadClass;
     if ("signs" in s) s.signs = cleanSigns(s.signs).slice(0, MAX_PER_PART);
     if (s.signs && !s.signs.length) delete s.signs;
     s.items = Array.isArray(s.items) ? s.items.filter((it) => it && it.kind in ITEMS && num(it.f, 0, 1)) : [];
     // A lamp's height (types.js LAMP_HEIGHTS) and a bike rack along the street (Magdalena, 13. 11. 2026).
     for (const it of s.items) {
-      if ("h" in it && !(it.kind === "lampa" && LAMP_HEIGHTS.includes(it.h))) delete it.h;
-      if ("along" in it && !(it.kind === "stojan_kola" && it.along === true)) delete it.along;
+      if ("h" in it && !(it.kind === "lamp" && LAMP_HEIGHTS.includes(it.h))) delete it.h;
+      if ("along" in it && !(it.kind === "bike_rack" && it.along === true)) delete it.along;
     }
   }
   delete p.zones; // signs for the whole profile were dropped (Bára 10. 11. 2026)
   p.edges = typeof p.edges === "object" && p.edges ? p.edges : {};
   for (const side of ["left", "right"]) {
-    if (side in p.edges && !EDGE_KINDS.has(p.edges[side])) p.edges[side] = "volno";
+    if (side in p.edges && !EDGE_KINDS.has(p.edges[side])) p.edges[side] = "open";
     if (`${side}Style` in p.edges && !EDGE_STYLES.has(p.edges[`${side}Style`])) delete p.edges[`${side}Style`];
     // Floors of the building set by hand (app.js renderEdge).
     const lv = p.edges[`${side}Levels`];
@@ -86,10 +88,10 @@ export function cleanProfile(p, what = "profil") {
 // The parts a setting belongs to (derive.js sets it there, profile.js and streetmix.js read it there). On a part
 // of another type it is a leftover of a type change in Návrh, and the drawing would still follow it (the sidewalk
 // paving of position under a lane, the arrows and the cyclist of a lane under a sidewalk).
-const LANES = ["pruh", "pruh_piktokoridor", "bus", "bus_cyklo"];
+const LANES = ["lane", "sharrow_lane", "bus", "bus_bike"];
 const FIELD_TYPES = {
-  dir: Object.keys(TYPES).filter((k) => TYPES[k].directional), bikeDir: ["pruh", "pruh_piktokoridor"], turn: [...LANES, "tramvaj_v_pruhu"],
-  orient: ["parkovani"], use: ["parkovani"], position: ["parkovani"], color: ["cyklopruh", "ochranny_pruh"],
+  dir: Object.keys(TYPES).filter((k) => TYPES[k].directional), bikeDir: ["lane", "sharrow_lane"], turn: [...LANES, "tram_mixed"],
+  orient: ["parking"], use: ["parking"], position: ["parking"], color: ["cycle_lane", "advisory_cycle_lane"],
   bed: Object.keys(TYPES).filter((k) => TYPES[k].bed), bedGuess: Object.keys(TYPES).filter((k) => TYPES[k].bed),
   narrow: ["railway"],
   zone: [...ZONE_LANES],
@@ -122,6 +124,7 @@ const inStates = (lat, lon) => [...Object.values(COUNTRIES).map((c) => c.bounds)
 
 // Position of the cut: numbers in and around the states of the app, reach of each side 1–100 m (dragging reaches 100 m, Bára 27. 11. 2026); else no cut.
 export function cleanCut(c) {
+  cutNow(c);
   if (!c || !num(c.lat, -90, 90) || !num(c.lon, -180, 180) || !inStates(c.lat, c.lon) || !num(c.bearing, -360, 360)) return null;
   const reach = c.reach && num(c.reach.left, 1, 100) && num(c.reach.right, 1, 100) ? { left: c.reach.left, right: c.reach.right } : undefined;
   const span = c.span && num(c.span.left, 0, 70) && num(c.span.right, 0, 70) ? { left: c.span.left, right: c.span.right } : undefined;

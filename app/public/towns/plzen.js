@@ -238,7 +238,7 @@ async function parking(bbox) {
           const inner = run.map(({ p, n, dist }) => [p[0] + n[0] * s * (dist[s] - STALL), p[1] + n[1] * s * (dist[s] - STALL)]);
           const ring = [...outer, ...inner.reverse()];
           ring.push(ring[0]);
-          features.push({ attributes: { KIND: special ? "specialni" : "useky", PS_ZPS: 0, ODHAD: 1, ZONA: name }, geometry: { rings: [ring.map(ll)] } });
+          features.push({ attributes: { KIND: special ? "reserved" : "useky", PS_ZPS: 0, ODHAD: 1, ZONA: name }, geometry: { rings: [ring.map(ll)] } });
         }
         run = [];
       };

@@ -19,24 +19,24 @@ const PL_LANE_BY_GROUP = {
 };
 function limitsPL(s, segs, i) {
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 1, zaklad: 1.8, why: t("country.pl.sidewalk18M") };
-    case "stezka_sdilena":
+    case "shared_path":
       return { min: 2.5, zaklad: 3, why: norm("sharedPath", [[null, 3], ["min", 2.5]], ["RMI 2022 § 42 ust. 4"]) };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 1.2, zaklad: 1.5, why: norm("cyclePathOneWay", [[null, 1.5], ["min", 1.2], ["twoWay", 2.5], ["min", 2]], ["RMI 2022 § 42 ust. 2 i 3"]) };
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return { min: 1.25, zaklad: 1.5, why: t("country.pl.cycleLaneContraflowLane") };
-    case "bus": case "bus_cyklo":
+    case "bus": case "bus_bike":
       return { min: 3, zaklad: 3.25, why: t("country.pl.busLane325") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return null;
       // A roadway of one lane: at least 3.5 m (RMI 2022 § 17 odst. 3; the hostile review).
-      if (segs.filter((x) => x.type === "pruh" || x.type === "pruh_piktokoridor").length === 1) return { min: 3.5, zaklad: 3.5, why: norm("singleLaneCarriageway", [["min", 3.5]], ["RMI 2022 § 17 ust. 3"]) };
+      if (segs.filter((x) => x.type === "lane" || x.type === "sharrow_lane").length === 1) return { min: 3.5, zaklad: 3.5, why: norm("singleLaneCarriageway", [["min", 3.5]], ["RMI 2022 § 17 ust. 3"]) };
       return PL_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || null;
-    case "parkovani":
-      if (s.orient === "sikme") return null;
-      return s.orient === "kolme" ? { min: 0, zaklad: 5, why: t("country.pl.perpendicularParking25") }
+    case "parking":
+      if (s.orient === "angled") return null;
+      return s.orient === "perpendicular" ? { min: 0, zaklad: 5, why: t("country.pl.perpendicularParking25") }
         : { min: 0, zaklad: 2.5, why: t("country.pl.parallelParking25") };
     default:
       return null;
@@ -46,24 +46,24 @@ function limitsPL(s, segs, i) {
 // The signs of the state PL (app/public/signs-PL/, README there; Rozporządzenie w sprawie znaków i sygnałów
 // drogowych, Dz.U. 2019 poz. 2310; Wikimedia Commons, public domain: road signs are no subject of copyright, art. 4
 // of the Polish copyright act). Poland has no sign of a pedestrian zone or a cycle street.
-const PL_FILE = { ip25a: "D-44", b1: "B-1", b11: "B-3", b8: "B-9", b30: "B-41", b28: "B-36", b29: "B-35", ip11a: "D-18", ztp: "D-18", ip12: "D-18a", ip14a: "D-9",
-  ip15a: "D-7", ip20a: "D-12", zona30: "B-43-30", ip26a: "D-40", c8a: "C-13", c9a: "C-13-16", c10a: "C-13-16a", c7a: "C-16" };
-const PL_CODE = { ...PL_FILE, zona30: "B-43", ztp: "D-18 + T-29", c9a: "C-13/16", c10a: "C-13/16" };
+const PL_FILE = { ip25a: "D-44", b1: "B-1", b11: "B-3", b8: "B-9", b30: "B-41", b28: "B-36", b29: "B-35", ip11a: "D-18", disabled: "D-18", ip12: "D-18a", ip14a: "D-9",
+  ip15a: "D-7", ip20a: "D-12", zone30: "B-43-30", ip26a: "D-40", c8a: "C-13", c9a: "C-13-16", c10a: "C-13-16a", c7a: "C-16" };
+const PL_CODE = { ...PL_FILE, zone30: "B-43", disabled: "D-18 + T-29", c9a: "C-13/16", c10a: "C-13/16" };
 const PL_SPEEDS = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // D-3 where the lane goes away, B-2 (no entry) where it comes towards the viewer; with cyclists in contraflow both
   // with the plate T-22 (drawn in the files).
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? "B-2_T-22" : "B-2") : s.plate === "protismer" ? "D-3_T-22" : "D-3";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? "B-2_T-22" : "B-2") : s.plate === "contraflow" ? "D-3_T-22" : "D-3";
   if (s.k === "b20a") return PL_SPEEDS.includes(s.v) ? `B-33-${s.v}` : null;
   // C-13/16 segregated: the cyclists on the left and the pedestrians on the right, or the other way (as C 10a).
   if (s.k === "c10a") return s.walk === "left" ? "C-13-16b" : "C-13-16a";
-  if (s.plate && !["podelne", "kolme", "sikme", "protismer"].includes(s.plate) && s.k !== "ztp") return null;
+  if (s.plate && !["parallel", "perpendicular", "angled", "contraflow"].includes(s.plate) && s.k !== "disabled") return null;
   return PL_FILE[s.k] || null;
 }
-const plateFile = (s) => (s.k === "ztp" ? "T-29" : null);
+const plateFile = (s) => (s.k === "disabled" ? "T-29" : null);
 const signLabel = (x, own, label) => {
-  const code = x.k === "oneway" ? (x.dir === "backward" ? "B-2" : "D-3") + (x.plate === "protismer" ? " + T-22" : "") : x.k === "b20a" ? "B-33" : PL_CODE[x.k];
+  const code = x.k === "oneway" ? (x.dir === "backward" ? "B-2" : "D-3") + (x.plate === "contraflow" ? " + T-22" : "") : x.k === "b20a" ? "B-33" : PL_CODE[x.k];
   return code ? `${code} ${label.replace(CZ_CODE, "")}` : label;
 };
 
@@ -92,12 +92,12 @@ export default {
   // poles between the tracks 7.8 m.
   tramBelt(belt, w) {
     // Tracks in the roadway shared with cars (type TC/TD of WR-D-43-3): 6 m at least, 7 m as the base (the hostile review).
-    if (belt.length && belt.every((x) => x.type === "tramvaj_pruh" || x.type === "tramvaj_v_pruhu")) {
+    if (belt.length && belt.every((x) => x.type === "tram_lane" || x.type === "tram_mixed")) {
       if (w < 6 - 0.005) return [{ level: "min", text: t("country.pl.tramTracksCarriagewayW", { w: fmt(w) }) }];
       if (w < 7 - 0.005) return [{ level: "zaklad", text: t("country.pl.tramTracksCarriagewayWNarrower", { w: fmt(w) }) }];
       return [];
     }
-    const poles = belt.some((x) => x.items?.some((it) => it.kind === "sloup_trakce"));
+    const poles = belt.some((x) => x.items?.some((it) => it.kind === "overhead_pole"));
     if (w < 6.3 - 0.005) return [{ level: "min", text: t("country.pl.tramBeltWNarrower", { w: fmt(w) }) }];
     if (poles && w < 7.8 - 0.005) return [{ level: "zaklad", text: t("country.pl.tramBeltPolesW", { w: fmt(w) }) }];
     if (!poles && w < 6.8 - 0.005) return [{ level: "zaklad", text: t("country.pl.tramBeltWNarrower6", { w: fmt(w) }) }];

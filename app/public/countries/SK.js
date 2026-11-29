@@ -19,40 +19,40 @@ const SK_LANE_BY_GROUP = {
   D: { min: 2.5, zaklad: 2.75, why: t("country.sk.laneTrafficCalmedStreet") },
 };
 function limitsSK(s, segs, i) {
-  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parkovani");
+  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking");
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       if (parking?.position) return { min: 1.5, zaklad: 2, why: t("country.sk.restSidewalkBesideParking") };
       return { min: 1.3, zaklad: 1.5, why: t("country.sk.sidewalkLeast13") };
-    case "stezka_sdilena":
+    case "shared_path":
       return { min: 2.5, zaklad: 3, why: t("country.sk.sharedPathPedestriansCyclistsTown") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return { min: 0, zaklad: 2.75, why: t("country.sk.turningLaneMarkedLane") };
       return SK_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || SK_LANE;
     case "bus":
       return { min: 3, zaklad: 3.5, why: t("country.sk.busLane35") };
-    case "bus_cyklo":
+    case "bus_bike":
       // Bicycles in a bus lane: 3.5 m at most, or 4.75 m and more; not between (TP 117, 2.12.4.1).
       return s.width > 3.5 + 0.005
         ? { min: 4.75, zaklad: 4.75, why: t("country.sk.busLaneCyclistsMost") }
         : { min: 3, zaklad: 3, why: t("country.sk.busLaneCyclists3") };
-    case "cyklopruh": {
+    case "cycle_lane": {
       if (parking) {
-        const perp = parking.orient === "kolme" || parking.orient === "sikme";
+        const perp = parking.orient === "perpendicular" || parking.orient === "angled";
         return perp
           ? { min: 2.5, zaklad: 2.75, why: t("country.sk.cycleLaneBesidePerpendicular") }
           : { min: 2.25, zaklad: 2.5, why: t("country.sk.cycleLaneBesideParallel") };
       }
       return { min: 1.75, zaklad: 2, why: norm("cycleLane", [["min", 1.75], ["rec", 2]], ["TP 117", "2.12.4.2"]) };
     }
-    case "ochranny_pruh":
+    case "advisory_cycle_lane":
       return { min: 1.25, zaklad: 1.5, why: norm("cyclistAdvisoryLane", [[null, 1.5], ["min", 1.25]], ["TP 117", "2.12.4.3"]) };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 2, zaklad: 2.5, why: t("country.sk.cycleTrackOneWay") };
-    case "nastupiste":
+    case "platform":
       return { min: 0, zaklad: [segs[i - 1], segs[i + 1]].some((x) => /^tramvaj/.test(x?.type || "")) ? 2.5 : 2, why: t("country.sk.stopPlatformRuleLeast") };
-    case "parkovani":
-      return s.orient === "kolme" || s.orient === "sikme"
+    case "parking":
+      return s.orient === "perpendicular" || s.orient === "angled"
         ? { min: 4.5, zaklad: 5, why: norm("perpendicularAngledParking", [[null, 5]], ["4,5 m s přesahem nad obrubník", "STN 73 6056", "TP 117 tab. 13"]) }
         : { min: 2, zaklad: 2, why: norm("parallelParking", [[null, 2]], ["TP 117", "2.13.8.2"]) };
     default:
@@ -67,12 +67,12 @@ function limitsSK(s, segs, i) {
 // space under Zákaz zastavenia (270 + plate 531).
 const SK_CODE = { b1: "231", b11: "232", b8: "233", b30: "233", b20a: "253", b28: "270", b29: "271", oneway: "321 / 230",
   c8a: "221", c9a: "222", c10a: "223", ip11a: "272", ip11d: "273", ip11e: "273", ip11f: "273", ip11g: "273",
-  ip12: "270 + 531", ztp: "272", ip14a: "309", ip15a: "311", ip20a: "224", zona30: "268", ip26a: "315", ip27a: "317", cyklozona: "323", c7a: "220" };
-const SK_CHOICE_CODE = { "oneway+protismer": "321 + 514 / 230 + 507", "ip20a+kolo": "224 + 515", "ip27a+kola": "317 + 515",
-  "b1+obsluha": "231 + 507", "b11+obsluha": "232 + 507" };
+  ip12: "270 + 531", disabled: "272", ip14a: "309", ip15a: "311", ip20a: "224", zone30: "268", ip26a: "315", ip27a: "317", cycle_zone: "323", c7a: "220" };
+const SK_CHOICE_CODE = { "oneway+contraflow": "321 + 514 / 230 + 507", "ip20a+cycles_allowed": "224 + 515", "ip27a+cyclists": "317 + 515",
+  "b1+access_only": "231 + 507", "b11+access_only": "232 + 507" };
 const SK_FILE = { b1: "231", b11: "232", b8: "233-58", b30: "233-60", b28: "270", b29: "271", c8a: "221", c9a: "222", c10a: "223-51",
-  ip11a: "272", ip11d: "273-85", ip11e: "273-65", ip11f: "273-75", ip11g: "273-55", ip12: "270", ztp: "272",
-  ip14a: "309", ip15a: "311", ip20a: "224", zona30: "268-30", ip26a: "315", ip27a: "317", cyklozona: "323", c7a: "220" };
+  ip11a: "272", ip11d: "273-85", ip11e: "273-65", ip11f: "273-75", ip11g: "273-55", ip12: "270", disabled: "272",
+  ip14a: "309", ip15a: "311", ip20a: "224", zone30: "268-30", ip26a: "315", ip27a: "317", cycle_zone: "323", c7a: "220" };
 // The names of the Slovak signs by their own meaning (vyhláška 30/2020 Z. z.; the review of Slovakia: "323 Zóna pre
 // cyklistov" is "Bicyklová cesta"), in the page's language: in Slovak the official names (sk.js).
 const SK_TITLE = {
@@ -96,10 +96,10 @@ const SK_TITLE = {
   ip14a: t("country.sk.motorway"),
   ip15a: t("country.sk.roadMotorVehicles"),
   ip20a: t("country.sk.reservedLanePublicTransport"),
-  zona30: t("country.sk.speedLimitZone"),
+  zone30: t("country.sk.speedLimitZone"),
   ip26a: t("country.sk.residentialZone"),
   ip27a: t("country.sk.pedestrianZone"),
-  cyklozona: t("country.sk.cycleStreet"),
+  cycle_zone: t("country.sk.cycleStreet"),
 };
 const SK_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130];
 function signFile(s, seg) {
@@ -110,10 +110,10 @@ function signFile(s, seg) {
   return SK_FILE[s.k] || null; // a sign SK has not (the shared zone): none
 }
 function plateFile(s, seg) {
-  if (s.plate === "protismer") return (s.dir ?? seg?.dir) === "backward" ? "507-bicycle" : "514";
-  if (s.plate === "obsluha") return "except-access";
-  if (s.plate === "kolo" || s.plate === "kola") return "515-bicycle";
-  return { ip12: "531", ztp: "disabled" }[s.k] || null;
+  if (s.plate === "contraflow") return (s.dir ?? seg?.dir) === "backward" ? "507-bicycle" : "514";
+  if (s.plate === "access_only") return "except-access";
+  if (s.plate === "cycles_allowed" || s.plate === "cyclists") return "515-bicycle";
+  return { ip12: "531", disabled: "disabled" }[s.k] || null;
 }
 // The label keeps the sign's name in the language of the page and takes the Slovak number; own: the sign as a
 // choice with its plate (signs.js SIGN_CHOICES), label: the Czech label, plates: the plates' names.
@@ -126,16 +126,16 @@ function signLabel(x, own, label, plates) {
 
 // The Slovak towns' vehicles (Bára 16. 11. 2026; app/public/<town>/, drawn after photos of Wikimedia Commons): a cut in
 // Slovakia draws the trams, trolleybuses and buses of its town (by a box around it), elsewhere the neutral ones (generic/); the
-// furniture is the Czech set's ("../cesko/…": the files of cesko/).
+// furniture is the Czech set's ("../czechia/…": the files of czechia/).
 // The stop posts carry the Slovak sign 331 Zastávka (Bára 16. 11. 2026; slovakia/, for every Slovak town).
 const skPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-post-tram-left", "stop-post-tram-right", "transit-shelter-01-left", "transit-shelter-01-right",
-  "transit-shelter-green-left", "transit-shelter-green-right"].map((k) => [k, `../slovensko/${TOWN_ART[k]}`]));
+  "transit-shelter-green-left", "transit-shelter-green-right"].map((k) => [k, `../slovakia/${TOWN_ART[k]}`]));
 const skArt = (tram, trolley, bus = true) => ({ ...czechFurniture, ...skPosts, ...(bus ? { "bus-inbound": "bus-inbound", "bus-outbound": "bus-outbound" } : {}), ...(tram ? TRAM : {}), ...(trolley ? TROLLEY : {}) });
 // slovensko: the rest of Slovakia (the neutral vehicles of generic/, the Czech furniture, the Slovak stop posts).
 // Bratislava and Košice have their own stop posts (drawn after photos of their stops, 16. 11. 2026); the rest of
-// Slovakia a generic Slovak city bus (slovensko/bus-*), Nitra, Trnava, Trenčín, Martin and Poprad their own.
+// Slovakia a generic Slovak city bus (slovakia/bus-*), Nitra, Trnava, Trenčín, Martin and Poprad their own.
 const ownPosts = { "stop-post-left": "stop-post-left", "stop-post-right": "stop-post-right", "stop-post-tram-left": "stop-post-tram-left", "stop-post-tram-right": "stop-post-tram-right" };
-const SK_ART = { slovensko: { ...skArt(false, false, false), "bus-inbound": "bus-inbound", "bus-outbound": "bus-outbound" },
+const SK_ART = { slovakia: { ...skArt(false, false, false), "bus-inbound": "bus-inbound", "bus-outbound": "bus-outbound" },
   bratislava: { ...skArt(true, true), ...ownPosts }, kosice: { ...skArt(true, false), ...ownPosts }, zilina: skArt(false, true), bystrica: skArt(false, true), presov: skArt(false, true),
   nitra: skArt(false, false), trnava: skArt(false, false), trencin: skArt(false, false), martin: skArt(false, false), poprad: skArt(false, false) };
 

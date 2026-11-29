@@ -30,12 +30,12 @@ const GROUPS = [
   ["buildings", tr("layers.buildingsCut"), false],
   ["reach", tr("layers.searchRadiusPoints"), false],
 ];
-const ORIENT_LABEL = { podelne: tr("common.parallel"), sikme: tr("common.angled"), kolme: tr("common.perpendicular") };
+const ORIENT_LABEL = { parallel: tr("common.parallel"), angled: tr("common.angled"), perpendicular: tr("common.perpendicular") };
 const ORIENT_OSM = { parallel: tr("common.parallel"), diagonal: tr("common.angled"), perpendicular: tr("common.perpendicular") };
-const PARKING_KIND = { useky: tr("layers.paidParkingSection"), ztp: tr("layers.disabledParking"), zasobovani: tr("common.loading"), specialni: tr("layers.reservedParking") };
+const PARKING_KIND = { useky: tr("layers.paidParkingSection"), disabled: tr("layers.disabledParking"), loading: tr("common.loading"), reserved: tr("layers.reservedParking") };
 const STREET_PARKING = new Set(["street_side", "lane", "on_kerb", "half_on_kerb", "shoulder"]); // as derive.js
-const LINE_COLOR = { plot: "#6d6a62", oporna_zed: "#6d6a62", zabradli: "#4a6f8a", svodidlo: "#8a8780", zivy_plot: "#5f8f3a", svah: "#a08a5a" };
-const TREE = TYPES.stromorad.color, FURNITURE = "#3d3d3a";
+const LINE_COLOR = { fence: "#6d6a62", retaining_wall: "#6d6a62", railing: "#4a6f8a", crash_barrier: "#8a8780", hedge: "#5f8f3a", slope: "#a08a5a" };
+const TREE = TYPES.tree_row.color, FURNITURE = "#3d3d3a";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 function insideRing(ring, x, y) {
@@ -100,7 +100,7 @@ export function createDataLayers(map, control) {
       const orient = p.kind === "useky" ? orientFromStalls(p, dir) : undefined;
       const what = [PARKING_KIND[p.kind] || tr("common.parkingLowercase"), orient && tr("layers.orientParkingInferredNumber", { orient: ORIENT_LABEL[orient] }), p.count > 1 && tr("layers.nSpaces", { n: p.count }), p.guess && tr("layers.positionEstimated")].filter(Boolean).join(" · ");
       tip(L.polygon(rings, shape({
-        ...P, color: p.guess ? SOURCES.odhad.color : SOURCES.tsk.color, fillColor: TYPES.parkovani.color,
+        ...P, color: p.guess ? SOURCES.estimate.color : SOURCES.parking_data.color, fillColor: TYPES.parking.color,
         fillOpacity: p.guess ? 0.15 : 0.4, ...(p.kind !== "useky" || p.guess ? { dashArray: "4 3" } : {}),
       })).addTo(groups.parking), `<b>${tr("common.parking")}</b><br>${esc(what)}<br>${esc(city.parkingSource)}`);
     }
@@ -111,7 +111,7 @@ export function createDataLayers(map, control) {
       const street = STREET_PARKING.has(el.tags.parking);
       const rings = [el.geometry, ...(el.holes || [])].map((r) => r.map((g) => [g.lat, g.lon]));
       const what = [street ? tr("layers.streetParking") : tr("layers.carPark"), ORIENT_OSM[el.tags.orientation], el.tags.capacity && tr("layers.nSpaces", { n: el.tags.capacity })].filter(Boolean).join(" · ");
-      tip(L.polygon(rings, shape({ ...P, color: SOURCES.osm.color, fillColor: TYPES.parkovani.color, fillOpacity: street ? 0.35 : 0.12, dashArray: street ? null : "2 3" })).addTo(groups.parkingOsm),
+      tip(L.polygon(rings, shape({ ...P, color: SOURCES.osm.color, fillColor: TYPES.parking.color, fillOpacity: street ? 0.35 : 0.12, dashArray: street ? null : "2 3" })).addTo(groups.parkingOsm),
         `<b>${tr("layers.parkingOsm")}</b><br>${esc(what)}`);
     }
     // Prague's paid zones near the cut, as a faint tint: the boxes of their parts that the zone file keeps (sources.js
@@ -122,7 +122,7 @@ export function createDataLayers(map, control) {
         const [lon0, lat0] = frame.toLonLat(-ZPS_NEAR - WINDOW, -ZPS_NEAR - WINDOW), [lon1, lat1] = frame.toLonLat(ZPS_NEAR + WINDOW, ZPS_NEAR + WINDOW);
         for (const [x0, y0, x1, y1] of boxes) {
           if (x1 < lon0 || x0 > lon1 || y1 < lat0 || y0 > lat1) continue;
-          L.rectangle([[y0, x0], [y1, x1]], { pane: "rezZps", stroke: false, fillColor: SOURCES.tsk.color, fillOpacity: 1, interactive: false }).addTo(groups.parking);
+          L.rectangle([[y0, x0], [y1, x1]], { pane: "rezZps", stroke: false, fillColor: SOURCES.parking_data.color, fillOpacity: 1, interactive: false }).addTo(groups.parking);
         }
       }, () => {});
     }
@@ -132,7 +132,7 @@ export function createDataLayers(map, control) {
     for (const el of elements) {
       if (el.type !== "node" || !el.geometry?.[0]) continue;
       const t = el.tags || {};
-      const kind = t.natural === "tree" ? "strom" : nodeItem(t)
+      const kind = t.natural === "tree" ? "tree" : nodeItem(t)
         || (t.highway === "bus_stop" || t.railway === "tram_stop" || (t.public_transport === "platform" && !t.amenity) ? "zastavka" : null);
       if (!kind) continue;
       const city_ = el.id < 0 && t.source; // a point of the city's own data (towns, Brno: gis.js addPoints)
@@ -140,7 +140,7 @@ export function createDataLayers(map, control) {
     }
     for (const l of lines) {
       if (!l.point) continue;
-      const kind = l.code === TM_TREE || l.code === OD_TREE ? "strom" : POINT_ITEM[l.code];
+      const kind = l.code === TM_TREE || l.code === OD_TREE ? "tree" : POINT_ITEM[l.code];
       if (!kind) continue;
       points.push({ kind, xy: l.point, src: l.code === OD_TREE ? "data" : "dtm", srcLabel: l.code === OD_TREE ? tr("layers.pragueOpenDataTrees") : tr("common.surfaceMap") });
     }
@@ -150,7 +150,7 @@ export function createDataLayers(map, control) {
       // A stop node only tells a shelter whether it is a tram stop; it is never drawn itself.
       const lim = p.kind === "zastavka" ? -1 : reachOf(p.kind);
       const inReach = along <= lim && inSpan(t);
-      const tree = p.kind === "strom";
+      const tree = p.kind === "tree";
       const label = tree ? tr("common.tree") : p.kind === "zastavka" ? tr("layers.stop") : ITEMS[p.kind] || p.kind;
       const note = p.kind === "zastavka" ? tr("layers.onlyTellsKindShelter") : inReach ? tr("layers.withinLimMCut", { lim })
         : tr("layers.beyondLimMCut", { lim, d: Math.round(along) });
@@ -178,15 +178,15 @@ export function createDataLayers(map, control) {
     for (const b of barriers) {
       if (!nearAny(b.pts)) continue;
       tip(L.polyline(b.pts.map(ll), shape({
-        pane: "rezLinie", color: LINE_COLOR[b.kind] || "#6d6a62", weight: b.kind === "svah" ? 1.5 : 2, opacity: 0.9,
-        dashArray: b.kind === "svah" ? "5 3" : b.src === "osm" ? "4 2" : null,
+        pane: "rezLinie", color: LINE_COLOR[b.kind] || "#6d6a62", weight: b.kind === "slope" ? 1.5 : 2, opacity: 0.9,
+        dashArray: b.kind === "slope" ? "5 3" : b.src === "osm" ? "4 2" : null,
       })).addTo(groups.lines), `<b>${esc(ITEMS[b.kind] || b.kind)}</b><br>${esc(b.label)}`);
     }
 
     // ---------- tram tracks ----------
     for (const pts of tracks) {
       if (!nearAny(pts)) continue;
-      tip(L.polyline(pts.map(ll), shape({ pane: "rezLinie", color: TYPES.tramvaj_v_pruhu.color, weight: 2, opacity: 0.95 })).addTo(groups.tracks),
+      tip(L.polyline(pts.map(ll), shape({ pane: "rezLinie", color: TYPES.tram_mixed.color, weight: 2, opacity: 0.95 })).addTo(groups.tracks),
         `<b>${tr("layers.trackCentreline")}</b><br>${esc(city.dataName || tr("common.surfaceMap"))}`);
     }
     for (const el of elements) {
@@ -213,7 +213,7 @@ export function createDataLayers(map, control) {
       if (l.code !== OD_SECTION || !l.pts || !nearAny(l.pts)) continue;
       const g = classGroup(l.cls);
       tip(L.polyline(l.pts.map(ll), shape({ pane: "rezLinie", color: SOURCES.data.color, weight: 1.5, opacity: 0.7, dashArray: "2 4" })).addTo(groups.axes),
-        `<b>${tr("layers.tskStreetSection")}</b><br>${g ? esc(g.replace(/^mk(\d)/, (m, n) => tr("layers.localRoadClassN", { n })).replace(/^sil(\d)/, (m, n) => tr("layers.roadClassN", { n })).replace("dalnice", tr("layers.motorway"))) : tr("layers.noClass")} · ${tr("layers.pragueOpenData")}`);
+        `<b>${tr("layers.tskStreetSection")}</b><br>${g ? esc(g.replace(/^local(\d)/, (m, n) => tr("layers.localRoadClassN", { n })).replace(/^road(\d)/, (m, n) => tr("layers.roadClassN", { n })).replace("motorway", tr("layers.motorway"))) : tr("layers.noClass")} · ${tr("layers.pragueOpenData")}`);
     }
 
     // ---------- buildings ----------
@@ -236,7 +236,7 @@ export function createDataLayers(map, control) {
     }
 
     // ---------- the reach of points from the cut ----------
-    for (const [lim, color] of [[REACH.strom, TREE], [REACH.lampa, FURNITURE]]) {
+    for (const [lim, color] of [[REACH.tree, TREE], [REACH.lamp, FURNITURE]]) {
       const c = (s, t) => ll([dir[0] * s + normal[0] * t, dir[1] * s + normal[1] * t]);
       // Not interactive: a band this big would show its tooltip wherever the viewer clicks.
       L.polygon([c(-lim, -span.right), c(lim, -span.right), c(lim, span.left), c(-lim, span.left)], {

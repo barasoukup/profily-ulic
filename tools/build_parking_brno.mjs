@@ -29,7 +29,7 @@ const data = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)
 const round = (v) => +v.toFixed(7);
 const polys = (g) => (g?.type === "Polygon" ? [g.coordinates] : g?.type === "MultiPolygon" ? g.coordinates : []);
 // Layers of the map → kinds of derive.js (TSK_CODES): sections, deliveries, other special stalls.
-const LAYERS = { ops: "useky", zasobovani: "zasobovani", obratkovestani: "specialni" };
+const LAYERS = { ops: "useky", loading: "loading", obratkovestani: "reserved" };
 const features = [];
 for (const [layer, kind] of Object.entries(LAYERS)) {
   for (const f of data[layer]?.features || []) {

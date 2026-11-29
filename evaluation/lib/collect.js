@@ -19,7 +19,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 // the language, as the browser has it ("off=mapfill&wien=0"). canvases: false draws every canvas in Node.
 // Returns [{ cut, out }] with `out` as the player writes it (status, title, city, cut, stav, credits, misses, notes …).
 export async function collect({ cuts, switches = "", lang = "cs", data = DATA, canvases = true, onCut = () => {} }) {
-  const { play, canvasStats } = await startPlayer({ data, search: `lang=${lang}&osm=balik${switches ? "&" + switches : ""}`, canvases });
+  const { play, canvasStats } = await startPlayer({ data, search: `lang=${lang}&osm=pack${switches ? "&" + switches : ""}`, canvases });
   const out = [];
   for (const [i, cut] of cuts.entries()) {
     const o = JSON.parse(JSON.stringify(await play(cut, cut.name || cut.rec || `${cut.sample}:${cut.id}`)));
@@ -36,7 +36,7 @@ export const canonical = (v) => (Array.isArray(v) ? v.map(canonical) : v && type
 export const hash = (v) => crypto.createHash("sha1").update(JSON.stringify(canonical(v))).digest("hex").slice(0, 10);
 
 // The parts of the profile A→B as one line ("pruh 3.5 · chodnik 2.1"), for a person to see what changed.
-export const partsLine = (out) => (out?.stav?.segments || []).map((s) => `${s.type} ${+s.width.toFixed(2)}`).join(" · ");
+export const partsLine = (out) => (out?.existing?.segments || []).map((s) => `${s.type} ${+s.width.toFixed(2)}`).join(" · ");
 
 // A whole sample in several processes and the files compare.mjs reads (replay/node.mjs): the run's folder in OUT.
 // Returns when it is done. For the cuts of a sample that is already recorded; a few cuts: collect().

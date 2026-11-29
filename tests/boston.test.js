@@ -14,7 +14,7 @@ test("Boston: texty a pravidla Bostonu platí i v jeho metru, Washington má sv�
   assert.match(C.city.rulesHead, /Boston Complete Streets/);
   C.setCity("washington");
   assert.match(C.city.rulesHead, /DDOT/);
-  C.setCity("praha");
+  C.setCity("prague");
 });
 
 test("Boston: dlaždice map povrchů (oříznutí obdélníkem, zápis a čtení) a pole vrstev stejná v nástroji i v aplikaci", async () => {
@@ -79,12 +79,12 @@ test("Boston: pravidla šířek z Boston Complete Streets Guidelines jen v metru
   const C = await import("../app/public/city.js");
   const US = (await import("../app/public/countries/US.js")).default;
   C.setCity("boston");
-  assert.match(US.limits({ type: "pruh", width: 2.9 }).why, /Boston Complete Streets/);
-  assert.equal(US.limits({ type: "cyklostezka", width: 2 }), null);
-  assert.equal(US.limits({ type: "parkovani", orient: "kolme", width: 4 }), null);
+  assert.match(US.limits({ type: "lane", width: 2.9 }).why, /Boston Complete Streets/);
+  assert.equal(US.limits({ type: "cycle_track", width: 2 }), null);
+  assert.equal(US.limits({ type: "parking", orient: "perpendicular", width: 4 }), null);
   C.setCity("washington");
-  assert.match(US.limits({ type: "pruh", width: 2.9 }).why, /DDOT/);
-  C.setCity("praha");
+  assert.match(US.limits({ type: "lane", width: 2.9 }).why, /DDOT/);
+  C.setCity("prague");
   assert.equal(US.art.boston["lamp-post-top"], "lamp-acorn-left");
   assert.equal(US.art.bostonmetro["lamp-post-top"], undefined);
   for (const set of [US.art.boston, US.art.bostonmetro]) {

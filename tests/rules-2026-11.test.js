@@ -29,8 +29,8 @@ function street(middle, tags, { extra = [], lines = [], axis = 0, ortho, walk = 
   return deriveOn({ polys, elements: [way, ...extra], frame, way, inZps: false, lines, ortho });
 }
 const road = (w, tags, opts) => street([[701, w]], tags, opts);
-const guessed = (p) => p.segments.filter((s) => s.type === "parkovani" && s.source === "odhad").length;
-const lanes = (p) => p.segments.filter((s) => s.type === "pruh");
+const guessed = (p) => p.segments.filter((s) => s.type === "parking" && s.source === "estimate").length;
+const lanes = (p) => p.segments.filter((s) => s.type === "lane");
 
 test("odhad stání podle zákona: obousměrka od 8 m na jedné straně, od 10 m na obou", () => {
   assert.equal(guessed(road(4.85, {})), 0, "Smetanova v České Třebové, 4,85 m");
@@ -87,7 +87,7 @@ test("odhad stání: mimo zástavbu jen u obruby s chodníkem, v obytné zóně 
   // Residential zone (§ 39): parking only in marked places, so no estimate; OSM's tagged parking stays.
   assert.equal(guessed(road(10, { highway: "living_street" })), 0);
   const tagged = road(10, { highway: "living_street", "parking:both": "lane" });
-  assert.equal(tagged.segments.filter((x) => x.type === "parkovani" && x.source !== "odhad").length, 2);
+  assert.equal(tagged.segments.filter((x) => x.type === "parking" && x.source !== "estimate").length, 2);
 });
 
 test("odhad stání u tramvaje: od kolejnice 3,5 m", () => {
@@ -107,123 +107,123 @@ test("tři druhy tramvaje: vyhrazený pruh, tramvaj v pruhu, samostatné těleso
   const types = (p) => p.segments.map((s) => s.type);
   // Spálená: embedded_rails, lanes:forward=1 + lanes:backward=1 fit beside the tracks.
   const spalena = road(13, { embedded_rails: "tram", "lanes:forward": "1", "lanes:backward": "1", highway: "tertiary" }, { extra: tracks });
-  assert.deepEqual(types(spalena).filter((t) => t.startsWith("tramvaj")), ["tramvaj_pruh", "tramvaj_pruh"]);
-  assert.equal(types(spalena).filter((t) => t === "pruh").length, 2);
+  assert.deepEqual(types(spalena).filter((t) => t.startsWith("tram")), ["tram_lane", "tram_lane"]);
+  assert.equal(types(spalena).filter((t) => t === "lane").length, 2);
   // OSM counts no lanes: the tram shares the lane with the cars.
   const shared = road(9, { embedded_rails: "tram", highway: "tertiary" }, { extra: tracks });
-  assert.ok(types(shared).every((t) => t !== "tramvaj_pruh" && t !== "tramvaj"));
-  assert.ok(types(shared).includes("tramvaj_v_pruhu"));
+  assert.ok(types(shared).every((t) => t !== "tram_lane" && t !== "tramway"));
+  assert.ok(types(shared).includes("tram_mixed"));
   // MTVU 705 between two roadways: a raised bed; 7 m wide without a surface in OSM: gravel, as an estimate.
   const bed = street([[701, 6.5], [705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: tracks });
-  const beds = bed.segments.filter((s) => s.type === "tramvaj");
+  const beds = bed.segments.filter((s) => s.type === "tramway");
   assert.equal(beds.length, 2);
-  assert.ok(beds.every((s) => s.bed === "strk" && s.bedGuess));
+  assert.ok(beds.every((s) => s.bed === "gravel" && s.bedGuess));
   // Tracks through a green area: a bed of grass. Buses on the track (psv=yes): a part for trams and buses.
   const grass = street([[701, 6.5], [400, 7], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5, { psv: "yes" }), tram(1.5)], axis: 6.75 });
-  const g = grass.segments.filter((s) => s.type === "tramvaj");
-  assert.deepEqual(g.map((s) => s.bed), ["trava", "trava"]);
+  const g = grass.segments.filter((s) => s.type === "tramway");
+  assert.deepEqual(g.map((s) => s.bed), ["grass", "grass"]);
   assert.equal(g.filter((s) => s.withBus).length, 1);
 });
 
 test("druh tramvaje projde kontrolou uloženého profilu", () => {
-  const p = cleanProfile({ segments: [{ type: "tramvaj", width: 3.5, bed: "strk", withBus: true }, { type: "tramvaj", width: 3.5, bed: "beton" }, { type: "tramvaj_pruh", width: 3, withBus: "ano" }] });
-  assert.equal(p.segments[0].bed, "strk");
+  const p = cleanProfile({ segments: [{ type: "tramway", width: 3.5, bed: "gravel", withBus: true }, { type: "tramway", width: 3.5, bed: "beton" }, { type: "tram_lane", width: 3, withBus: "ano" }] });
+  assert.equal(p.segments[0].bed, "gravel");
   assert.equal(p.segments[0].withBus, true);
   assert.equal(p.segments[1].bed, undefined);
   assert.equal(p.segments[2].withBus, undefined);
 });
 
 test("třída TSK: skupina ČSN 73 6110 pro varování o šířce pruhu", () => {
-  assert.equal(classGroup({ mk: 1 }), "mk1");
-  assert.equal(classGroup({ mk: 0, road: 2 }), "sil2");
-  assert.equal(classGroup({ motorway: 1, mk: 1 }), "dalnice");
+  assert.equal(classGroup({ mk: 1 }), "local1");
+  assert.equal(classGroup({ mk: 0, road: 2 }), "road2");
+  assert.equal(classGroup({ motorway: 1, mk: 1 }), "motorway");
   assert.equal(classGroup({ mk: 0, road: 0 }), null);
-  const lvl = (width, roadClass) => checkRules({ segments: [{ type: "pruh", width, roadClass }] }).map((f) => f.level).join();
-  assert.equal(lvl(2.9, "mk1"), "min", "sběrná: pod 3 m");
-  assert.equal(lvl(3, "mk2"), "");
-  assert.equal(lvl(2.9, "mk3"), "zaklad", "obslužná: 2,75–3 m");
-  assert.equal(lvl(2.7, "mk3"), "min");
-  assert.equal(lvl(2.6, "mk4"), "zaklad", "zklidněná: 2,5–2,75 m");
-  assert.equal(lvl(3.25, "dalnice"), "zaklad", "dálnice: 3,5 m");
+  const lvl = (width, roadClass) => checkRules({ segments: [{ type: "lane", width, roadClass }] }).map((f) => f.level).join();
+  assert.equal(lvl(2.9, "local1"), "min", "sběrná: pod 3 m");
+  assert.equal(lvl(3, "local2"), "");
+  assert.equal(lvl(2.9, "local3"), "zaklad", "obslužná: 2,75–3 m");
+  assert.equal(lvl(2.7, "local3"), "min");
+  assert.equal(lvl(2.6, "local4"), "zaklad", "zklidněná: 2,5–2,75 m");
+  assert.equal(lvl(3.25, "motorway"), "zaklad", "dálnice: 3,5 m");
   assert.equal(lvl(2.9, undefined), "zaklad", "bez třídy jako dřív");
   assert.equal(lvl(2.4, undefined), "min");
   // A lane added in the design takes the class of the street's other lanes.
-  const added = checkRules({ segments: [{ type: "pruh", width: 3.2, roadClass: "mk1" }, { type: "pruh", width: 2.9 }] });
+  const added = checkRules({ segments: [{ type: "lane", width: 3.2, roadClass: "local1" }, { type: "lane", width: 2.9 }] });
   assert.deepEqual(added.map((f) => `${f.i}:${f.level}`), ["1:min"]);
 });
 
 test("jednosměrka s cyklisty v protisměru: vozovka 4 m, nejméně 3 m (Manuál C.2)", () => {
-  const ip4c = [{ k: "oneway", plate: "protismer" }];
+  const ip4c = [{ k: "oneway", plate: "contraflow" }];
   const lvl = (segs) => checkRules({ segments: segs }).map((f) => `${f.i}:${f.level}`).join();
-  const park = { type: "parkovani", width: 2, orient: "podelne" };
-  assert.equal(lvl([park, { type: "pruh", width: 3.5, signs: ip4c }, park]), "1:zaklad");
-  assert.equal(lvl([{ type: "pruh", width: 2.9, signs: ip4c }]), "0:min");
+  const park = { type: "parking", width: 2, orient: "parallel" };
+  assert.equal(lvl([park, { type: "lane", width: 3.5, signs: ip4c }, park]), "1:zaklad");
+  assert.equal(lvl([{ type: "lane", width: 2.9, signs: ip4c }]), "0:min");
   // Lane and hard shoulder count together (Orlická 4,5 + 1,1 m); no lane warning of its own.
-  assert.equal(lvl([park, { type: "pruh_piktokoridor", width: 3, signs: ip4c }, { type: "krajnice", width: 1.1 }, park]), "");
+  assert.equal(lvl([park, { type: "sharrow_lane", width: 3, signs: ip4c }, { type: "shoulder", width: 1.1 }, park]), "");
   // A contraflow cycle lane: the lane is checked as a lane.
-  assert.equal(lvl([{ type: "cyklopruh", width: 1.5 }, { type: "pruh", width: 3.5, signs: ip4c }]), "");
-  assert.equal(lvl([{ type: "pruh", width: 3.5, signs: [{ k: "oneway" }] }]), "");
+  assert.equal(lvl([{ type: "cycle_lane", width: 1.5 }, { type: "lane", width: 3.5, signs: ip4c }]), "");
+  assert.equal(lvl([{ type: "lane", width: 3.5, signs: [{ k: "oneway" }] }]), "");
 });
 
 test("menší než cyklostezka 2,5 m, nástupiště 2 m a řadicí pruh 2,5 m: oranžově", () => {
   const lvl = (seg) => checkRules({ segments: [seg] }).map((f) => f.level).join();
-  assert.equal(lvl({ type: "cyklostezka", width: 1.2 }), "zaklad");
-  assert.equal(lvl({ type: "cyklostezka", width: 2.5 }), "");
-  assert.equal(lvl({ type: "nastupiste", width: 1.5 }), "zaklad");
-  assert.equal(lvl({ type: "nastupiste", width: 2 }), "");
-  assert.equal(lvl({ type: "pruh", width: 2.6, turn: "left", roadClass: "mk1" }), "", "řadicí pruh od 2,5 m");
-  assert.equal(lvl({ type: "pruh", width: 2.2, turn: "left" }), "zaklad");
+  assert.equal(lvl({ type: "cycle_track", width: 1.2 }), "zaklad");
+  assert.equal(lvl({ type: "cycle_track", width: 2.5 }), "");
+  assert.equal(lvl({ type: "platform", width: 1.5 }), "zaklad");
+  assert.equal(lvl({ type: "platform", width: 2 }), "");
+  assert.equal(lvl({ type: "lane", width: 2.6, turn: "left", roadClass: "local1" }), "", "řadicí lane od 2,5 m");
+  assert.equal(lvl({ type: "lane", width: 2.2, turn: "left" }), "zaklad");
 });
 
 test("strop pruhu v MK I je 3,75 m, zbytek je krajnice", () => {
   const section = techLines({ features: [{ attributes: { CTMTP_KOD: "od_usek", MK: 1, SIL: 0, DALNICE: 0, TYP: 3 }, geometry: { paths: [[[ll(0.5, -50).lon, ll(0.5, -50).lat], [ll(0.5, 50).lon, ll(0.5, 50).lat]]] } }] }, frame);
   const p = road(10.5, { highway: "secondary" }, { lines: section });
   assert.deepEqual(lanes(p).map((s) => s.width), [3.75, 3.75]);
-  assert.ok(lanes(p).every((s) => s.roadClass === "mk1"));
-  assert.equal(p.segments.filter((s) => s.type === "krajnice").length, 2);
+  assert.ok(lanes(p).every((s) => s.roadClass === "local1"));
+  assert.equal(p.segments.filter((s) => s.type === "shoulder").length, 2);
   assert.deepEqual(lanes(road(10.5, { highway: "secondary" })).map((s) => s.width), [4, 4]);
 });
 
 test("povrch tělesa bez údajů: autobusy asfalt, široké mezi vozovkami a těleso u kraje štěrk, jinak panely", () => {
   const tram = (x, tags = {}) => ({ type: "way", id: 40 + x, tags: { railway: "tram", ...tags }, geometry: line(x) });
-  const beds = (p) => p.segments.filter((s) => s.type === "tramvaj");
+  const beds = (p) => p.segments.filter((s) => s.type === "tramway");
   const kinds = (p) => beds(p).map((s) => s.bed).join();
   // Between two carriageways: 7 m gravel, 5.5 m panels.
-  assert.equal(kinds(street([[701, 6.5], [705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5), tram(1.5)] })), "strk,strk");
-  assert.equal(kinds(street([[701, 6.5], [705, 5.5], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5), tram(1.5)] })), "panely,panely");
+  assert.equal(kinds(street([[701, 6.5], [705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5), tram(1.5)] })), "gravel,gravel");
+  assert.equal(kinds(street([[701, 6.5], [705, 5.5], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5), tram(1.5)] })), "panels,panels");
   // Buses on a track (psv=yes): asphalt, both tracks of the bed.
-  assert.equal(kinds(street([[701, 6.5], [705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5, { psv: "yes" }), tram(1.5)] })), "asfalt,asfalt");
+  assert.equal(kinds(street([[701, 6.5], [705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5, { psv: "yes" }), tram(1.5)] })), "asphalt,asphalt");
   // Beside the street (a roadway on one side only): gravel.
   const side = street([[705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-4.75), tram(-1.75)], axis: 3.5 });
-  assert.equal(kinds(side), "strk,strk");
+  assert.equal(kinds(side), "gravel,gravel");
   // OSM's surface wins and is no estimate; asphalt is a surface of its own.
   const osm = street([[701, 6.5], [705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: [tram(-1.5, { surface: "asphalt" }), tram(1.5)] });
-  assert.equal(kinds(osm), "asfalt,asfalt");
+  assert.equal(kinds(osm), "asphalt,asphalt");
   assert.ok(beds(osm).every((s) => !s.bedGuess));
   // Every estimate stays marked; a bed of asphalt passes the check of a saved profile.
   assert.ok(beds(side).every((s) => s.bedGuess));
-  assert.equal(cleanProfile({ segments: [{ type: "tramvaj", width: 3.5, bed: "asfalt" }] }).segments[0].bed, "asfalt");
+  assert.equal(cleanProfile({ segments: [{ type: "tramway", width: 3.5, bed: "asphalt" }] }).segments[0].bed, "asphalt");
 });
 
 test("povrch tělesa z ortofota: zelená je tráva, jinak rozhodne pravidlo", () => {
   const tracks = [-1.5, 1.5].map((x) => ({ type: "way", id: 50 + x, tags: { railway: "tram" }, geometry: line(x) }));
   const run = (look) => street([[701, 6.5], [705, 7], [701, 6.5]], { highway: "tertiary" }, { extra: tracks, ortho: { look } });
   const got = [];
-  const grass = run((s, e, rails) => { got.push([s, e, rails.length]); return { kind: "trava" }; });
-  assert.deepEqual(grass.segments.filter((s) => s.type === "tramvaj").map((s) => [s.bed, s.bedGuess]), [["trava", true], ["trava", true]]);
+  const grass = run((s, e, rails) => { got.push([s, e, rails.length]); return { kind: "grass" }; });
+  assert.deepEqual(grass.segments.filter((s) => s.type === "tramway").map((s) => [s.bed, s.bedGuess]), [["grass", true], ["grass", true]]);
   assert.equal(got.length, 1, "jedno těleso, jeden pohled");
   assert.equal(got[0][2], 2, "obě koleje tělesa");
   assert.ok(Math.abs(got[0][1] - got[0][0] - 7) < 0.01);
   // Nothing seen (shade, no answer): the rule.
-  assert.deepEqual(run(() => null).segments.filter((s) => s.type === "tramvaj").map((s) => s.bed), ["strk", "strk"]);
+  assert.deepEqual(run(() => null).segments.filter((s) => s.type === "tramway").map((s) => s.bed), ["gravel", "gravel"]);
 });
 
 // Synthetic orthophoto rows (bedPixels: rows across the cut, pixels along the street).
 const rows = (n, len, f, res = 0.25) => { const r = Array.from({ length: n }, (_, i) => Array.from({ length: len }, (_, j) => f(i, j))); r.res = res; return r; };
 test("třídění pixelů tělesa: tráva podle zelené, stín a chybějící pixely nic", () => {
-  assert.equal(classifyBed(rows(20, 24, () => [105, 118, 88])).kind, "trava", "matná tráva ortofota");
-  assert.equal(classifyBed(rows(20, 24, () => [120, 112, 105])).kind, null, "štěrk, panely");
-  assert.equal(classifyBed(rows(20, 24, (i, j) => (j % 2 ? [105, 118, 88] : [128, 128, 128]))).kind, "trava", "půl na půl");
+  assert.equal(classifyBed(rows(20, 24, () => [105, 118, 88])).kind, "grass", "matná tráva ortofota");
+  assert.equal(classifyBed(rows(20, 24, () => [120, 112, 105])).kind, null, "štěrk, panels");
+  assert.equal(classifyBed(rows(20, 24, (i, j) => (j % 2 ? [105, 118, 88] : [128, 128, 128]))).kind, "grass", "půl na půl");
   assert.equal(classifyBed(rows(20, 24, (i, j) => (j % 4 ? [128, 128, 128] : [105, 118, 88]))).kind, null, "čtvrtina zelená");
   assert.equal(classifyBed(rows(20, 24, () => [20, 25, 20])), null, "stín");
   assert.equal(classifyBed(rows(1, 24, () => [105, 118, 88])), null, "málo pixelů");
@@ -266,7 +266,7 @@ test("ortofoto tělesa: jeden obrázek jen u řezu přes koleje, chyba nechá pr
   assert.equal(urls.length, 1);
   assert.match(urls[0], /ORTOFOTO\/MapServer\/WMSServer.*format=image%2Fpng/);
   const at = (t) => [-t, 0]; // t = −x, as street() lays the cut
-  assert.equal(o.look(-3.5, 3.5, [-1.5, 1.5], at, [0, 1]).kind, "trava");
+  assert.equal(o.look(-3.5, 3.5, [-1.5, 1.5], at, [0, 1]).kind, "grass");
   // No tracks: no request. A failed answer or a broken image: null, the rules decide.
   assert.equal(await bedOrtho({ osm: { elements: [] }, frame, dir: [0, 1], fetchImpl: green }), null);
   assert.equal(urls.length, 1);
@@ -281,29 +281,29 @@ const parts = (p) => p.segments.map((s) => `${s.type}${s.position ? "/" + s.posi
 
 test("stání na chodníku: auto z chodníku u obruby, zbytek chodníku zůstává, vozovka beze změny", () => {
   assert.deepEqual(parts(road(6, { "parking:both": "on_kerb" })),
-    ["chodnik 1", "parkovani/on_kerb 2", "pruh 3", "pruh 3", "parkovani/on_kerb 2", "chodnik 1"]);
+    ["sidewalk 1", "parking/on_kerb 2", "lane 3", "lane 3", "parking/on_kerb 2", "sidewalk 1"]);
   // One side only; the old scheme parking:lane:<side>:parallel=on_kerb alike.
-  assert.deepEqual(parts(road(6, { "parking:right": "on_kerb" })).filter((x) => x.startsWith("parkovani")), ["parkovani/on_kerb 2"]);
-  assert.deepEqual(parts(road(6, { "parking:lane:right": "parallel", "parking:lane:right:parallel": "on_kerb" })).filter((x) => x.startsWith("parkovani")), ["parkovani/on_kerb 2"]);
+  assert.deepEqual(parts(road(6, { "parking:right": "on_kerb" })).filter((x) => x.startsWith("parking")), ["parking/on_kerb 2"]);
+  assert.deepEqual(parts(road(6, { "parking:lane:right": "parallel", "parking:lane:right:parallel": "on_kerb" })).filter((x) => x.startsWith("parking")), ["parking/on_kerb 2"]);
   // No estimate in the roadway beside cars on the sidewalk.
   assert.equal(guessed(road(10, { "parking:both": "on_kerb" })), 0);
 });
 
 test("stání napůl na chodníku: jedna část přes obrubu, 1 m z chodníku a 1 m z vozovky", () => {
   const p = road(8, { "parking:both": "half_on_kerb" });
-  assert.deepEqual(parts(p), ["chodnik 2", "parkovani/half_on_kerb 2", "pruh 3", "pruh 3", "parkovani/half_on_kerb 2", "chodnik 2"]);
+  assert.deepEqual(parts(p), ["sidewalk 2", "parking/half_on_kerb 2", "lane 3", "lane 3", "parking/half_on_kerb 2", "sidewalk 2"]);
   assert.equal(p.notice, undefined);
   assert.deepEqual(parts(road(8, { "parking:lane:both": "parallel", "parking:lane:both:parallel": "half_on_kerb" })), parts(p));
   // § 25(3) holds here too: a two-way street of 6 m keeps 4 m; the cars stay (the data say so), the notice says it.
   const narrow = road(6, { "parking:both": "half_on_kerb" });
-  assert.deepEqual(parts(narrow), ["chodnik 2", "parkovani/half_on_kerb 2", "pruh 4", "parkovani/half_on_kerb 2", "chodnik 2"]);
+  assert.deepEqual(parts(narrow), ["sidewalk 2", "parking/half_on_kerb 2", "lane 4", "parking/half_on_kerb 2", "sidewalk 2"]);
   assert.match(narrow.notice, /zůstává 4,00 m, § 25 odst\. 3 .* žádá 6,00 m/);
 });
 
 test("stání na úzkém chodníku: auto užší, chodníku zůstane 0,5 m; na příliš úzkém žádné", () => {
   // Perpendicular on a sidewalk of 3 m: 2.5 m of the 5 m, the notice says so, the rules warn.
   const p = road(6, { "parking:right": "on_kerb", "parking:right:orientation": "perpendicular" });
-  assert.deepEqual(parts(p).filter((x) => /parkovani|chodnik/.test(x)), ["chodnik 3", "parkovani/on_kerb 2.5", "chodnik 0.5"]);
+  assert.deepEqual(parts(p).filter((x) => /parking|sidewalk/.test(x)), ["sidewalk 3", "parking/on_kerb 2.5", "sidewalk 0.5"]);
   assert.match(p.notice, /užší a chodníku zbývá 0,50 m/);
   const warn = checkRules(p).map((f) => f.text).join(" ");
   assert.match(warn, /zbytek chodníku vedle stání na chodníku/);
@@ -311,12 +311,12 @@ test("stání na úzkém chodníku: auto užší, chodníku zůstane 0,5 m; na p
   const polys = [rect(601, -15, -4.2), rect(702, -4.2, -3), rect(701, -3, 3), rect(702, 3, 4.2), rect(601, 4.2, 15)];
   const way = { type: "way", id: 1, tags: { highway: "residential", "parking:both": "on_kerb" }, geometry: line(0) };
   const tight = deriveOn({ polys, elements: [way], frame, way, inZps: false });
-  assert.equal(tight.segments.filter((s) => s.type === "parkovani").length, 0);
+  assert.equal(tight.segments.filter((s) => s.type === "parking").length, 0);
   assert.match(tight.notice, /chodník má jen 1,20 m, auta nejsou nakreslena/);
 });
 
 test("poloha stání projde kontrolou, odkazem a do Streetmixu", async () => {
-  const p = cleanProfile({ segments: [{ type: "parkovani", width: 2, position: "half_on_kerb" }, { type: "parkovani", width: 2, position: "vedle" }, { type: "chodnik", width: 2, position: "on_kerb" }, { type: "parkovani", width: 2, position: "on_kerb" }] });
+  const p = cleanProfile({ segments: [{ type: "parking", width: 2, position: "half_on_kerb" }, { type: "parking", width: 2, position: "vedle" }, { type: "sidewalk", width: 2, position: "on_kerb" }, { type: "parking", width: 2, position: "on_kerb" }] });
   assert.deepEqual(p.segments.map((s) => s.position), ["half_on_kerb", undefined, undefined, "on_kerb"]);
   const back = await unpackProfile(await packProfile(p));
   assert.equal(back.segments[0].position, "half_on_kerb");
@@ -327,21 +327,21 @@ test("poloha stání projde kontrolou, odkazem a do Streetmixu", async () => {
 test("pruh BUS z bus:lanes=yes se zavřeným pruhem (access:lanes=no), s cyklisty (share_busway)", () => {
   // Českobrodská (way 112501241).
   const tags = { highway: "primary", lanes: "3", "lanes:forward": "2", "lanes:backward": "1", "bus:lanes:forward": "|yes", "access:lanes:forward": "|no", "cycleway:right": "share_busway" };
-  const types = (t) => road(13.5, t).segments.map((s) => s.type).filter((x) => x !== "krajnice");
-  assert.equal(types(tags).filter((x) => x === "bus_cyklo").length, 1);
+  const types = (t) => road(13.5, t).segments.map((s) => s.type).filter((x) => x !== "shoulder");
+  assert.equal(types(tags).filter((x) => x === "bus_bike").length, 1);
   // Without the closed lane buses only may use an ordinary lane.
   const open = { ...tags }; delete open["access:lanes:forward"];
   assert.equal(types(open).filter((x) => x.startsWith("bus")).length, 0);
 });
 
 test("nabídka značek podle části: dálnice ne pod chodníkem, parkoviště jen u stání", () => {
-  assert.equal(signFits("ip14a", "chodnik"), false);
-  assert.equal(signFits("ip14a", "pruh"), true);
-  assert.equal(signFits("ip11a", "parkovani"), true);
-  assert.equal(signFits("ip11a", "pruh"), false);
-  assert.equal(signFits("b30", "chodnik"), true);
-  assert.equal(signFits("ip20a", "bus_cyklo"), true);
-  assert.equal(signFits("b29", "zelen"), false);
+  assert.equal(signFits("ip14a", "sidewalk"), false);
+  assert.equal(signFits("ip14a", "lane"), true);
+  assert.equal(signFits("ip11a", "parking"), true);
+  assert.equal(signFits("ip11a", "lane"), false);
+  assert.equal(signFits("b30", "sidewalk"), true);
+  assert.equal(signFits("ip20a", "bus_bike"), true);
+  assert.equal(signFits("b29", "green"), false);
 });
 
 // The widths of CLAUDE.md, each tried on both sides of its limit.
@@ -350,24 +350,24 @@ const widthsOf = (p, type) => p.segments.filter((s) => s.type === type).map((s) 
 
 test("cyklopruh z OSM: 1,50 u obruby, 1,75 vedle podélného stání, 2,00 vedle kolmého", () => {
   const bike = { highway: "tertiary", "cycleway:right": "lane" };
-  assert.deepEqual(widthsOf(road(12, bike), "cyklopruh"), [1.5]);
-  assert.deepEqual(widthsOf(road(14, { ...bike, "parking:right": "lane" }), "cyklopruh"), [1.75]);
-  assert.deepEqual(widthsOf(road(16, { ...bike, "parking:right": "lane", "parking:right:orientation": "perpendicular" }), "cyklopruh"), [2]);
+  assert.deepEqual(widthsOf(road(12, bike), "cycle_lane"), [1.5]);
+  assert.deepEqual(widthsOf(road(14, { ...bike, "parking:right": "lane" }), "cycle_lane"), [1.75]);
+  assert.deepEqual(widthsOf(road(16, { ...bike, "parking:right": "lane", "parking:right:orientation": "perpendicular" }), "cycle_lane"), [2]);
 });
 
 test("krajnice se kreslí až od 1 m, menší zbytek zůstane v pruzích (strop pruhu 4 m)", () => {
   // Secondary: lanes of 4 m at most. 8.8 m leaves 0.8 m, kept in the lanes; 9.6 m leaves 1.6 m, one shoulder.
-  assert.deepEqual(widthsOf(road(8.8, { highway: "secondary" }), "pruh"), [4.4, 4.4]);
-  assert.ok(!kinds(road(8.8, { highway: "secondary" })).includes("krajnice"));
-  assert.deepEqual(widthsOf(road(9.6, { highway: "secondary" }), "krajnice"), [1.6]);
+  assert.deepEqual(widthsOf(road(8.8, { highway: "secondary" }), "lane"), [4.4, 4.4]);
+  assert.ok(!kinds(road(8.8, { highway: "secondary" })).includes("shoulder"));
+  assert.deepEqual(widthsOf(road(9.6, { highway: "secondary" }), "shoulder"), [1.6]);
   // From 2 m on, one at each curb.
-  assert.deepEqual(widthsOf(road(10.2, { highway: "secondary" }), "krajnice"), [1.1, 1.1]);
+  assert.deepEqual(widthsOf(road(10.2, { highway: "secondary" }), "shoulder"), [1.1, 1.1]);
 });
 
 test("v místní ulici je strop pruhu 4,5 m", () => {
   const p = road(9.5, { "parking:both": "no" });
-  assert.deepEqual(widthsOf(p, "pruh"), [4.75, 4.75], "0,5 m navíc zůstane v pruzích");
-  assert.deepEqual(widthsOf(road(10.6, { "parking:both": "no" }), "krajnice"), [1.6]);
+  assert.deepEqual(widthsOf(p, "lane"), [4.75, 4.75], "0,5 m navíc zůstane v pruzích");
+  assert.deepEqual(widthsOf(road(10.6, { "parking:both": "no" }), "shoulder"), [1.6]);
 });
 
 test("dvousměrná ulice s jednou osou má polovinu pruhů každým směrem, jeden pruh bez šipky", () => {
@@ -383,10 +383,10 @@ test("dvousměrná ulice s jednou osou má polovinu pruhů každým směrem, jed
 test("úzký pruh dlažby u domu se zelení za ním je okapový chodník (zpevněná plocha), ne chodník pod minimem", () => {
   // Bára, Vysoké Mýto, Komenského: house · 0,70 m · green 6,30 m · sidewalk · roadway.
   const p = street([[400, 6.3], [702, 2.25], [701, 7]], {}, { walk: 0.7 });
-  assert.deepEqual(parts(p).slice(0, 3), ["plocha 0.7", "zelen 6.3", "chodnik 2.25"]);
+  assert.deepEqual(parts(p).slice(0, 3), ["paved_area 0.7", "green 6.3", "sidewalk 2.25"]);
   assert.ok(!checkRules(p).some((x) => x.i === 0), "u domu žádné varování (to na druhé straně u vozovky zůstává)");
   // A sidewalk of 0.7 m beside the roadway stays a sidewalk (too narrow, and the rules say so).
-  assert.equal(parts(street([[701, 7]], {}, { walk: 0.7 }))[0], "chodnik 0.7");
+  assert.equal(parts(street([[701, 7]], {}, { walk: 0.7 }))[0], "sidewalk 0.7");
 });
 
 test("zatravňovací dlažba z OSM (surface=grass_paver) je propustný povrch", () => {
@@ -394,9 +394,9 @@ test("zatravňovací dlažba z OSM (surface=grass_paver) je propustný povrch", 
   const area = { type: "area", id: 9, tags: { amenity: "parking", surface: "grass_paver" }, geometry: [ll(-6.5, -10), ll(-3.5, -10), ll(-3.5, 10), ll(-6.5, 10), ll(-6.5, -10)] };
   const path = { type: "way", id: 8, tags: { highway: "footway", surface: "grass_paver" }, geometry: line(5) };
   const p = street([[701, 7]], {}, { extra: [area, path] });
-  const walks = p.segments.filter((s) => s.type === "chodnik");
+  const walks = p.segments.filter((s) => s.type === "sidewalk");
   assert.deepEqual(walks.map((s) => !!s.permeable), [true, true], parts(p).join(" | "));
-  assert.ok(!p.segments.some((s) => s.type === "pruh" && s.permeable), "vozovka zůstává");
+  assert.ok(!p.segments.some((s) => s.type === "lane" && s.permeable), "vozovka zůstává");
   assert.ok(!street([[701, 7]], {}).segments.some((s) => s.permeable));
 });
 
@@ -405,7 +405,7 @@ test("nezpevněný povrch z OSM (mlat, štěrk, hlína) je zvlášť od propustn
   const path = (x, surface) => ({ type: "way", id: 10 + x, tags: { highway: "cycleway", surface }, geometry: line(x) });
   const p = street([[701, 7]], {}, { extra: [path(5, "compacted"), path(-5, "grass_paver")] });
   // The cycleways make the sidewalks paths for cyclists (derive.js); their surfaces follow the ways.
-  assert.deepEqual(p.segments.filter((s) => s.permeable).map((s) => s.permeable), [true, "nezpevneny"], p.segments.map((s) => `${s.type} ${s.permeable}`).join(" | "));
+  assert.deepEqual(p.segments.filter((s) => s.permeable).map((s) => s.permeable), [true, "unpaved"], p.segments.map((s) => `${s.type} ${s.permeable}`).join(" | "));
   assert.ok(!street([[701, 7]], {}, { extra: [path(5, "asphalt")] }).segments.some((s) => s.permeable));
 });
 
@@ -415,16 +415,16 @@ test("průchod nad ulicí (pás „ostatní stavby“ po celém řezu, ulice jí
     return deriveOn({ polys: [piece], elements: [way], frame, way, inZps: false }).segments.map((s) => s.type);
   };
   const through = cut(rect(602, -25, 25));
-  assert.ok(!through.includes("zed"), "žádná zeď");
-  assert.equal(through.filter((t) => t === "pruh").length, 2, "dva pruhy z OSM");
+  assert.ok(!through.includes("wall"), "žádná zeď");
+  assert.equal(through.filter((t) => t === "lane").length, 2, "dva pruhy z OSM");
   // A piece under 10 m is a structure of its own (a wall, a gate): it stays what the map says.
-  assert.deepEqual(cut(rect(602, -4, 4)), ["zed"]);
+  assert.deepEqual(cut(rect(602, -4, 4)), ["wall"]);
 });
 
 test("osy kolejí blíž než 2,5 m jsou jedna kolej (výhybka v křižovatce), souběžná dvoukolejka zůstává (Smetanovo nábřeží, 17. 11. 2026)", () => {
   const trams = (xs) => {
     const extra = xs.map((x, i) => ({ type: "way", id: 100 + i, tags: { railway: "tram" }, geometry: line(x) }));
-    return road(36, { embedded_rails: "tram", lanes: "2" }, { extra }).segments.filter((s) => s.type === "tramvaj_pruh").length;
+    return road(36, { embedded_rails: "tram", lanes: "2" }, { extra }).segments.filter((s) => s.type === "tram_lane").length;
   };
   assert.equal(trams([-1.6, 0, 1.6, 4.7]), 2, "čtyři osy 1,6, 1,6 a 3,1 m od sebe jsou dvě koleje");
   assert.equal(trams([-1.5, 1.5]), 2, "dvoukolejka s osovou vzdáleností 3 m");
@@ -438,10 +438,10 @@ test("chodník mezi dvěma vozovkami zůstane chodníkem, když se zákonné st�
   const derive = (extra) => deriveOn({ polys: poly, elements: ways, frame, way: ways[0], inZps: false, ...extra });
   const types = (p) => p.segments.map((s) => s.type).join(" ");
   const withLaw = derive({}), at = lawKerbs(withLaw);
-  assert.ok(at.length >= 2 && !types(withLaw).includes("delici"), types(withLaw));
-  assert.ok(types(derive({ noParkGuess: true })).includes("delici"), "bez znalosti zákonného stání ostrůvek");
+  assert.ok(at.length >= 2 && !types(withLaw).includes("median"), types(withLaw));
+  assert.ok(types(derive({ noParkGuess: true })).includes("median"), "bez znalosti zákonného stání ostrůvek");
   const again = derive({ noParkGuess: true, lawAt: at });
-  assert.ok(!types(again).includes("delici") && !types(again).includes("parkovani"), types(again));
+  assert.ok(!types(again).includes("median") && !types(again).includes("parking"), types(again));
 });
 
 test("koleje mezi dvěma jednosměrnými vozovkami (OSM bez embedded_rails) jsou samostatné těleso, i když mapa kreslí jednu vozovku (Střelničná, 23. 11. 2026)", () => {
@@ -449,24 +449,24 @@ test("koleje mezi dvěma jednosměrnými vozovkami (OSM bez embedded_rails) jsou
   const types = (tags) => {
     const back = { type: "way", id: 2, tags: { highway: "secondary", oneway: "yes", lanes: "2", ...tags }, geometry: rev(7) };
     const extra = [back, ...[-1.5, 1.5].map((x, i) => ({ type: "way", id: 100 + i, tags: { railway: "tram" }, geometry: line(x) }))];
-    return road(24, { highway: "secondary", oneway: "yes", lanes: "2", ...tags }, { axis: -7, extra }).segments.map((s) => s.type).filter((t) => t !== "chodnik" && t !== "budova");
+    return road(24, { highway: "secondary", oneway: "yes", lanes: "2", ...tags }, { axis: -7, extra }).segments.map((s) => s.type).filter((t) => t !== "sidewalk" && t !== "building");
   };
-  assert.deepEqual(types({}), ["pruh", "pruh", "tramvaj", "tramvaj", "pruh", "pruh"]);
+  assert.deepEqual(types({}), ["lane", "lane", "tramway", "tramway", "lane", "lane"]);
   // Rails in the roadway (embedded_rails): the tracks stay in it.
-  assert.ok(!types({ embedded_rails: "tram" }).includes("tramvaj"));
+  assert.ok(!types({ embedded_rails: "tram" }).includes("tramway"));
 });
 
 test("OSM parking=lane bez orientace je podélné stání, ne šikmé podle hloubky plochy (Klánovická, 23. 11. 2026)", () => {
   const area = (tags) => ({ type: "area", id: 9, tags: { amenity: "parking", parking: "lane", ...tags }, geometry: [ll(-3.25, -10), ll(0.25, -10), ll(0.25, 10), ll(-3.25, 10), ll(-3.25, -10)] });
   // The axis beside the area (an area under the axis covers the carriageway and is left out).
-  const orient = (tags) => road(6.5, { lanes: "2" }, { axis: 2, extra: [area(tags)] }).segments.find((s) => s.type === "parkovani")?.orient;
-  assert.equal(orient({}), "podelne");
-  assert.equal(orient({ orientation: "diagonal" }), "sikme");
+  const orient = (tags) => road(6.5, { lanes: "2" }, { axis: 2, extra: [area(tags)] }).segments.find((s) => s.type === "parking")?.orient;
+  assert.equal(orient({}), "parallel");
+  assert.equal(orient({ orientation: "diagonal" }), "angled");
 });
 
 test("podélné stání z OSM (parking=lane) je nejvýš 2,5 m široké, zbytek hrubého polygonu je vozovka (Klánovická, 27. 11. 2026)", () => {
   const area = { type: "area", id: 9, tags: { amenity: "parking", parking: "lane" }, geometry: [ll(-4.4, -10), ll(-0.5, -10), ll(-0.5, 10), ll(-4.4, 10), ll(-4.4, -10)] };
-  const width = () => road(6.5, { lanes: "2" }, { axis: 2, extra: [area] }).segments.filter((s) => s.type === "parkovani").map((s) => s.width);
+  const width = () => road(6.5, { lanes: "2" }, { axis: 2, extra: [area] }).segments.filter((s) => s.type === "parking").map((s) => s.width);
   const w = width();
   assert.ok(w.length && w.every((x) => x <= 2.55), w);
 });

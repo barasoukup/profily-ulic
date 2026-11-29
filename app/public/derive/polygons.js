@@ -14,7 +14,7 @@ export const OSM_PLATFORM = 9800;
 
 // Parking sections of the paid parking zones (TSK): surveyed, so they win over OSM parking areas.
 export const TSK_PARKING = 9705;
-export const TSK_CODES = { useky: 9705, ztp: 9706, zasobovani: 9707, specialni: 9708 };
+export const TSK_CODES = { useky: 9705, disabled: 9706, loading: 9707, reserved: 9708 };
 export const isTskParking = (c) => c >= 9705 && c <= 9708;
 // Restaurant terraces (OSM leisure=outdoor_seating areas) take part of a sidewalk.
 export const OSM_OUTDOOR = 9900;
@@ -81,7 +81,7 @@ export function osmParkingPolygons(osm, frame, way) {
       const rings = [el.geometry, ...(el.holes || [])].map((r) => r.map((g) => frame.toXY(g.lon, g.lat)));
       // parking=lane is parking in the roadway, parallel unless OSM says otherwise: its area drawn roughly deep does not
       // make it angled (Klánovická: a lane area 3.5 m deep read as angled parking; the orthophoto shows a parallel lane).
-      const orient = ORIENT[el.tags.orientation] || (el.tags.parking === "lane" ? "podelne" : undefined);
+      const orient = ORIENT[el.tags.orientation] || (el.tags.parking === "lane" ? "parallel" : undefined);
       return { code: OSM_PARKING, orient, rings, bbox: bboxOf(rings[0]) };
     });
 }
@@ -127,7 +127,7 @@ export function mtvuPolygons(json, frame) {
 const OSM_BUILDING_MIN = 12; // m²
 const OSM_NO_BUILDING = new Set(["roof", "no", "ruins", "collapsed", "proposed", "construction", "carport", "canopy"]);
 export function withOsmBuildings(polys, osm, frame, center, normal, half) {
-  if (ORTHO_P.off?.has("osmdomy") || !polys.some((p) => isBuilding(p.code))) return polys;
+  if (ORTHO_P.off?.has("osmhouses") || !polys.some((p) => isBuilding(p.code))) return polys;
   const mapBuildings = polys.filter((p) => isBuilding(p.code));
   const onCut = [];
   for (let t = -half; t <= half; t += 0.5) onCut.push([center[0] + normal[0] * t, center[1] + normal[1] * t]);

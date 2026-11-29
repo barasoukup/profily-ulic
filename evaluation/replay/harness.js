@@ -171,8 +171,8 @@ async function capture(p, mods) {
   out.footer = text("#footer-data");
   out.city = JSON.parse(JSON.stringify(city));
   out.cut = st.cut;
-  out.stav = st.stav;
-  if (!st.stav) return out;
+  out.existing = st.existing;
+  if (!st.existing) return out;
   // &light=1 (evaluation/holdout): only the profile and the surfaces along the cut, no drawings.
   if (P.get("light")) { out.eval = globalThis.__profilyEval || null; out.credits = exportCredits(st.cut?.sources); return out; }
   out.credits = exportCredits(st.cut?.sources);
@@ -186,21 +186,21 @@ async function capture(p, mods) {
   out.legend = html("#legend");
   out.cutInfo = html("#cut-info");
   // Návrh: the warnings, the palette, and the editor of every part (its signs to add among them).
-  await mode("navrh");
+  await mode("proposal");
   out.ruleCheck = html("#rule-check");
   out.palette = html("#palette");
   out.editors = [];
-  for (let i = 0; i < st.navrh.segments.length; i++) {
+  for (let i = 0; i < st.proposal.segments.length; i++) {
     st.selected = i; A.render();
     out.editors.push(html("#editor"));
   }
   st.selected = null;
   out.svgNavrh = svgString(A.exportSvgs());
-  await mode("porovnat");
+  await mode("compare");
   out.compare = html("#profile");
-  await mode("stav");
+  await mode("existing");
   // The saved file, loaded again (validate.js): what comes back.
-  const file = JSON.parse(JSON.stringify({ app: "streetdesign-pilot", version: 1, cut: st.cut, stav: st.stav, navrh: st.navrh, navrhEdited: st.navrhEdited, zdroje: exportCredits(st.cut?.sources).join("\n") }));
+  const file = JSON.parse(JSON.stringify({ app: "streetdesign-pilot", version: 2, cut: st.cut, existing: st.existing, proposal: st.proposal, proposalEdited: st.proposalEdited, credits: exportCredits(st.cut?.sources).join("\n") }));
   A.restore(file);
   await settle();
   out.restored = { cut: st.cut, city: city.id, art: city.art, credits: exportCredits(st.cut?.sources), svg: svgString(A.exportSvgs()) };

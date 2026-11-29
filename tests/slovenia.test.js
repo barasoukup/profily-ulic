@@ -109,7 +109,7 @@ test("Slovinsko: podkroví podle výšky katastru GURS", async () => {
   assert.deepEqual(floors("lj12-left").slice(0, 3), [2, 1, 3]);
   assert.equal(S.gursBuilding({ ...fx["lj12-left"].properties, VISINA_H3: null, VISINA_H1: null }).roof, 0);
   // ?off=podkrovi: the cadastre's floors as they are (the A/B of the rule alone).
-  globalThis.PROFILY_SI = { off: "podkrovi" };
+  globalThis.PROFILY_SI = { off: "attic" };
   try { assert.deepEqual(floors("lj12-left"), [3, 0, 3, 9.9, undefined]); } finally { delete globalThis.PROFILY_SI; }
 });
 
@@ -143,18 +143,18 @@ test("Slovinsko: značky, normy, zákon o stání", async () => {
   assert.equal(f({ k: "c10a" }), "2313-1");
   assert.equal(f({ k: "c10a", walk: "left" }), "2313");
   assert.equal(f({ k: "ip15a" }), null);
-  assert.equal(f({ k: "ztp" }), null);
+  assert.equal(f({ k: "disabled" }), null);
   assert.equal(SI.signs.label({ k: "b29" }, null, "B 29 Zákaz stání"), "2237 Zákaz stání");
-  assert.equal(SI.limits({ type: "chodnik" }, [], 0), null, "minimum chodníku nenalezeno");
-  assert.equal(SI.limits({ type: "cyklopruh" }, [], 0).zaklad, 1.75);
-  assert.equal(SI.limits({ type: "cyklostezka" }, [], 0).min, 1, "bez směru jako jednosměrná");
-  assert.equal(SI.limits({ type: "parkovani", orient: "kolme" }, [], 0), null);
-  assert.equal(SI.limits({ type: "pruh", roadClass: "residential" }, [], 0).zaklad, 2.5);
-  assert.equal(SI.limits({ type: "pruh", roadClass: "mk4" }, [], 0).zaklad, 2.5);
-  assert.equal(SI.limits({ type: "pruh", roadClass: "dalnice" }, [], 0).zaklad, 3.25);
-  assert.equal(SI.limits({ type: "pruh", roadClass: "mk2" }, [], 0), null, "spojovací silnice: šířka podle rychlosti, kterou neznáme");
-  assert.equal(SI.limits({ type: "pruh", turn: "left" }, [], 0).zaklad, 3, "řadicí pruh: základ 3 m, 2,75 m je výjimka");
-  assert.equal(SI.limits({ type: "chodnik" }, [{ type: "parkovani", position: "half_on_kerb" }, { type: "chodnik" }], 1).min, 1.6);
+  assert.equal(SI.limits({ type: "sidewalk" }, [], 0), null, "minimum chodníku nenalezeno");
+  assert.equal(SI.limits({ type: "cycle_lane" }, [], 0).zaklad, 1.75);
+  assert.equal(SI.limits({ type: "cycle_track" }, [], 0).min, 1, "bez směru jako jednosměrná");
+  assert.equal(SI.limits({ type: "parking", orient: "perpendicular" }, [], 0), null);
+  assert.equal(SI.limits({ type: "lane", roadClass: "residential" }, [], 0).zaklad, 2.5);
+  assert.equal(SI.limits({ type: "lane", roadClass: "local4" }, [], 0).zaklad, 2.5);
+  assert.equal(SI.limits({ type: "lane", roadClass: "motorway" }, [], 0).zaklad, 3.25);
+  assert.equal(SI.limits({ type: "lane", roadClass: "local2" }, [], 0), null, "spojovací silnice: šířka podle rychlosti, kterou neznáme");
+  assert.equal(SI.limits({ type: "lane", turn: "left" }, [], 0).zaklad, 3, "řadicí pruh: základ 3 m, 2,75 m je výjimka");
+  assert.equal(SI.limits({ type: "sidewalk" }, [{ type: "parking", position: "half_on_kerb" }, { type: "sidewalk" }], 1).min, 1.6);
   // ZPrCP čl. 65/4: none on a two-way street without a centre line, none on a one-way carriageway of two lanes.
   assert.equal(SI.parkOnRoadway({ highway: "residential" }, false, 2), false);
   assert.equal(SI.parkOnRoadway({ highway: "residential", lanes: "2" }, false, 2), true);
@@ -162,10 +162,10 @@ test("Slovinsko: značky, normy, zákon o stání", async () => {
   assert.equal(SI.parkOnRoadway({ oneway: "yes" }, true, 1), true);
   assert.equal(SI.parkOnRoadway({ oneway: "yes" }, true, 2), false);
   // Pravilnik o kolesarskih površinah čl. 38: a width only on a collector road and above, not on an access road (odst. 2).
-  assert.equal(SI.contraflow(false, [{ type: "pruh", roadClass: "mk3" }]).base, 3.2);
-  assert.equal(SI.contraflow(false, [{ type: "pruh", roadClass: "mk2" }]).lo, 3);
-  assert.equal(SI.contraflow(false, [{ type: "pruh", roadClass: "mk4" }]), null, "obslužná ulice: čl. 38 odst. 2 šířku nedává");
-  assert.equal(SI.contraflow(false, [{ type: "pruh" }]), null);
+  assert.equal(SI.contraflow(false, [{ type: "lane", roadClass: "local3" }]).base, 3.2);
+  assert.equal(SI.contraflow(false, [{ type: "lane", roadClass: "local2" }]).lo, 3);
+  assert.equal(SI.contraflow(false, [{ type: "lane", roadClass: "local4" }]), null, "obslužná ulice: čl. 38 odst. 2 šířku nedává");
+  assert.equal(SI.contraflow(false, [{ type: "lane" }]), null);
   assert.equal(SI.contraflow(false), null);
   assert.equal(SI.laneOrtho, "si");
   assert.equal(SI.socialistLooks, false);
@@ -177,9 +177,9 @@ import { checkRules } from "../app/public/rules.js";
 import { setCity } from "../app/public/city.js";
 test("SI: cyklisté v protisměru jen na silnici třetí třídy a výš", () => {
   setCity("slovenia");
-  const ip4c = [{ k: "oneway", plate: "protismer" }];
-  const lvl = (roadClass) => checkRules({ segments: [{ type: "pruh", width: 2.8, roadClass, signs: ip4c }] }).map((f) => `${f.i}:${f.level}`).join();
-  assert.equal(lvl("mk3"), "0:min");
-  assert.equal(lvl("mk4"), "");
-  setCity("praha");
+  const ip4c = [{ k: "oneway", plate: "contraflow" }];
+  const lvl = (roadClass) => checkRules({ segments: [{ type: "lane", width: 2.8, roadClass, signs: ip4c }] }).map((f) => `${f.i}:${f.level}`).join();
+  assert.equal(lvl("local3"), "0:min");
+  assert.equal(lvl("local4"), "");
+  setCity("prague");
 });

@@ -71,7 +71,7 @@ function edgesAt(bbox) {
 }
 
 async function lines(bbox) {
-  if (!bbox || flag("hrany") === "0") return { features: [], edges: [], widths: [], areas: [] };
+  if (!bbox || flag("edges") === "0") return { features: [], edges: [], widths: [], areas: [] };
   const e = await edgesAt(bbox);
   return { features: [], edges: e.paths, edgesFrom: e.paths.length ? e.id : null, symbols: [], widths: [], areas: [] };
 }

@@ -20,7 +20,7 @@ const TURN = {
 function laneDir(segs, i) {
   for (let d = 1; d < segs.length; d++) {
     for (const j of [i - d, i + d]) {
-      if (["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu"].includes(segs[j]?.type)) return segs[j].dir;
+      if (["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed"].includes(segs[j]?.type)) return segs[j].dir;
     }
   }
   return "forward";
@@ -30,60 +30,60 @@ function segment(s, i, segs, total) {
   const dir = way(s.dir);
   const side = segs.slice(0, i).reduce((a, x) => a + x.width, 0) + s.width / 2 < total / 2 ? "left" : "right";
   switch (s.type) {
-    case "chodnik": return ["sidewalk", "normal"];
-    case "chodnik_kola": return ["sidewalk", "normal"];
+    case "sidewalk": return ["sidewalk", "normal"];
+    case "sidewalk_bikes": return ["sidewalk", "normal"];
     // Streetmix has no shared foot-and-cycle path: a cycle lane on sidewalk level.
-    case "stezka_sdilena": return ["bike-lane", `${dir}|regular|sidewalk`];
-    case "nastupiste": return ["sidewalk", "dense"];
-    case "plocha": case "nezname": case "zed": return ["sidewalk", "empty"];
-    case "zahradka": return ["outdoor-dining", "occupied|sidewalk"];
-    case "stromorad": return ["sidewalk-tree", "big"];
-    case "zelen": return ["divider", "planting-strip"];
+    case "shared_path": return ["bike-lane", `${dir}|regular|sidewalk`];
+    case "platform": return ["sidewalk", "dense"];
+    case "paved_area": case "unknown": case "wall": return ["sidewalk", "empty"];
+    case "outdoor_seating": return ["outdoor-dining", "occupied|sidewalk"];
+    case "tree_row": return ["sidewalk-tree", "big"];
+    case "green": return ["divider", "planting-strip"];
     // Streetmix has no rainwater objects: green as green, the gravel trench as a median.
-    case "pruleh": case "nadrz": return ["divider", "planting-strip"];
-    case "ryha": return ["divider", "median"];
-    case "predzahradka": return ["divider", "bush"];
-    case "delici": return ["divider", "median"];
-    case "cyklostezka": return ["bike-lane", `${dir}|regular|sidewalk`];
-    case "cyklopruh": return ["bike-lane", `${dir}|${s.color ? "red" : "regular"}|road`];
-    case "ochranny_pruh": return ["bike-lane", `${dir}|regular|road`];
-    case "parkovani": {
+    case "swale": case "retention_basin": return ["divider", "planting-strip"];
+    case "infiltration_trench": return ["divider", "median"];
+    case "front_garden": return ["divider", "bush"];
+    case "median": return ["divider", "median"];
+    case "cycle_track": return ["bike-lane", `${dir}|regular|sidewalk`];
+    case "cycle_lane": return ["bike-lane", `${dir}|${s.color ? "red" : "regular"}|road`];
+    case "advisory_cycle_lane": return ["bike-lane", `${dir}|regular|road`];
+    case "parking": {
       const pd = way(laneDir(segs, i));
-      const o = s.orient === "kolme" ? "sideways" : s.orient === "sikme" ? `angled-front-${side}` : pd;
+      const o = s.orient === "perpendicular" ? "sideways" : s.orient === "angled" ? `angled-front-${side}` : pd;
       return ["parking-lane", `${o}|${side}`];
     }
-    case "pruh":
+    case "lane":
       if (s.turn && TURN[s.turn]) return ["turn-lane", `${dir}|${TURN[s.turn]}`];
       return ["drive-lane", s.bikeDir ? `${dir}|car-with-bike` : `${dir}|car`];
-    case "pruh_piktokoridor": return ["drive-lane", `${dir}|sharrow`];
+    case "sharrow_lane": return ["drive-lane", `${dir}|sharrow`];
     // Streetmix has no shared space: a lane (Bára 29. 11. 2026), at the roadway's level.
     case "shared_space": return ["drive-lane", `${dir}|car`];
-    case "obsluzna": return ["drive-lane", "inbound|car"];
-    case "krajnice": return ["divider", "striped-buffer"];
+    case "access_road": return ["drive-lane", "inbound|car"];
+    case "shoulder": return ["divider", "striped-buffer"];
     case "bus": return ["bus-lane", `${dir}|regular|typical`];
-    case "bus_cyklo": return ["bus-lane", `${dir}|shared|typical`];
-    case "tramvaj_v_pruhu": return ["streetcar", `${dir}|regular`];
+    case "bus_bike": return ["bus-lane", `${dir}|shared|typical`];
+    case "tram_mixed": return ["streetcar", `${dir}|regular`];
     // The reserved lane and the separate bed both go as Streetmix's streetcar on a coloured lane; a grass bed on grass.
-    case "tramvaj_pruh": case "tramvaj": return ["streetcar", `${dir}|${s.bed === "trava" ? "grass" : "colored"}`];
+    case "tram_lane": case "tramway": return ["streetcar", `${dir}|${s.bed === "grass" ? "grass" : "colored"}`];
     // Streetmix has no railway beside a street: a gravel median (the beds of rails are gravel).
     case "railway": return ["divider", "median"];
-    case "voda": return null;
+    case "water": return null;
     default: return ["sidewalk", "empty"];
   }
 }
 
 // A railing item at a part's outer side (f 0: its left, 1: its right; within a quarter of the part).
-const railed = (s, f) => !!s?.items?.some((it) => it.kind === "zabradli" && Math.abs((it.f ?? 0.5) - f) < 0.25);
+const railed = (s, f) => !!s?.items?.some((it) => it.kind === "railing" && Math.abs((it.f ?? 0.5) - f) < 0.25);
 
 function boundary(kind, info) {
   const floors = Math.max(1, Math.min(20, info?.levels || 4));
   switch (kind) {
-    case "budova": return { variant: floors > 4 ? "narrow" : "residential", floors, elevation: CURB };
+    case "building": return { variant: floors > 4 ? "narrow" : "residential", floors, elevation: CURB };
     // A railing at the street's outer edge (a bridge's, ortho-osm.js bridgeRailings): Streetmix has no railing item, its
     // fence boundary is the nearest.
-    case "stavba": case "plot": case "zabradli": return { variant: "fence", floors: 1, elevation: CURB };
-    case "voda": return { variant: "waterfront", floors: 1, elevation: CURB };
-    case "zahrada": case "zelen": return { variant: "grass", floors: 1, elevation: CURB };
+    case "structure": case "fence": case "railing": return { variant: "fence", floors: 1, elevation: CURB };
+    case "water": return { variant: "waterfront", floors: 1, elevation: CURB };
+    case "garden": case "green": return { variant: "grass", floors: 1, elevation: CURB };
     default: return { variant: "parking-lot", floors: 1, elevation: CURB };
   }
 }
@@ -104,7 +104,7 @@ export function toStreetmix(profile, name, src = {}) {
       variantString: m[1],
       width: +s.width.toFixed(2),
       // Streetmix has no parking on the sidewalk: a parking lane, raised when the cars stand fully on it.
-      elevation: (TYPES[s.type]?.raised && s.type !== "shared_space") || (s.type === "parkovani" && s.position === "on_kerb") ? CURB : 0,
+      elevation: (TYPES[s.type]?.raised && s.type !== "shared_space") || (s.type === "parking" && s.position === "on_kerb") ? CURB : 0,
       slope: { on: false, values: [] },
     });
   });
@@ -121,8 +121,8 @@ export function toStreetmix(profile, name, src = {}) {
     skybox: "day",
     weather: null,
     boundary: {
-      left: { id: rid(), ...boundary(railed(segs[0], 0) ? "zabradli" : profile.edges?.left, profile.edges?.leftInfo) },
-      right: { id: rid(), ...boundary(railed(segs.at(-1), 1) ? "zabradli" : profile.edges?.right, profile.edges?.rightInfo) },
+      left: { id: rid(), ...boundary(railed(segs[0], 0) ? "railing" : profile.edges?.left, profile.edges?.leftInfo) },
+      right: { id: rid(), ...boundary(railed(segs.at(-1), 1) ? "railing" : profile.edges?.right, profile.edges?.rightInfo) },
     },
     segments,
     editCount: 0,

@@ -81,7 +81,7 @@ const isPortico = (x) => /portico|tettoia/i.test(x?.descrizion || "");
 const tallest = (rows) => rows.filter((x) => !isPortico(x)).sort((a, b) => (b.altezza_gr || 0) - (a.altezza_gr || 0))[0];
 const buildingsWhere = async (where) => (await getJSON(`${BOLOGNA_API}/c_a944ctc_edifici_pl/records?${new URLSearchParams({ where, select: "altezza_gr,descrizion", limit: "10" })}`)).results || [];
 async function podlaznost(lat, lon) {
-  if (flag("bolognadomy") === "0" || !inArea(AREAS.bologna, lon, lat)) return {};
+  if (flag("bolognahouses") === "0" || !inArea(AREAS.bologna, lon, lat)) return {};
   const point = `geom'POINT(${lon} ${lat})'`;
   const hit = await buildingsWhere(`intersects(geo_shape, ${point})`);
   const r = tallest(hit) || (hit.some(isPortico) ? tallest(await buildingsWhere(`within_distance(geo_shape, ${point}, ${PORTICO_REACH})`)) : null);

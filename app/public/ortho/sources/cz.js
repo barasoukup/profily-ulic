@@ -4,7 +4,7 @@
 // shift: where the image shows a point, east and north (m). Prague's and Plzeň's maps are their towns' own (towns/<id>.js maps).
 export const sources = [
   { id: "cuzk", res: 0.125, fine: false, service: { type: "wms", base: "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer", layers: "0" },
-    map: { kind: "wms", state: "cesko", limit: "kept", always: true, format: "image/jpeg", attribution: "ortofoto © ČÚZK" } },
+    map: { kind: "wms", state: "czechia", limit: "kept", always: true, format: "image/jpeg", attribution: "ortofoto © ČÚZK" } },
   { id: "brno", res: 0.1, shift: [1.06, 3.09], credit: "credits.orthophotoStatutarniMestoBrno",
     service: { type: "xyz", base: "https://gis.brno.cz/ags1/rest/services/OMI/OMI_basemaps_ortofoto_2025_wgs/MapServer/tile", z: 20 },
     map: { kind: "tiles", town: "brno", limit: "none", always: true, maxNativeZoom: 21, attribution: "ortofoto 2025 © Statutární město Brno" } },

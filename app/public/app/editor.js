@@ -23,15 +23,15 @@ function renderInfo(ed, s) {
   head.append(close);
   ed.append(head);
 }
-// What stands at an edge of the street, and the look of a building ("budova" alone lets the app guess it).
-const EDGE_KINDS = () => [["stavba", tr("common.smallStructure")], ["zahrada", tr("app.gardenMeadow")], ["zelen", tr("app.parkGreenery")], ["voda", tr("common.water")],
-  ["parkoviste", tr("app.carPark")], ["plot", tr("app.fence")], ["volno", tr("app.openSpace")]];
+// What stands at an edge of the street, and the look of a building ("building" alone lets the app guess it).
+const EDGE_KINDS = () => [["structure", tr("common.smallStructure")], ["garden", tr("app.gardenMeadow")], ["green", tr("app.parkGreenery")], ["water", tr("common.water")],
+  ["car_park", tr("app.carPark")], ["fence", tr("app.fence")], ["open", tr("app.openSpace")]];
 // What stands there first, the look of a building in a select of its own (Fable: one list of 13, most of them
 // "Budova – …").
 function edgeKindSelect(p, side) {
   const sel = document.createElement("select");
-  const current = p.edges?.[side] || "volno";
-  for (const [k, t] of [["budova", tr("common.building")], ...EDGE_KINDS()]) sel.add(new Option(t, k, false, current === k));
+  const current = p.edges?.[side] || "open";
+  for (const [k, t] of [["building", tr("common.building")], ...EDGE_KINDS()]) sel.add(new Option(t, k, false, current === k));
   sel.onchange = () => {
     if (sel.value === current) return;
     p.edges = { ...p.edges, [side]: sel.value };
@@ -47,7 +47,7 @@ function edgeLookSelect(p, side) {
   const style = buildingStyle(info);
   // A flat-roofed office is drawn as an office, not as a panel house.
   const guess = BUILDING_STYLES[style];
-  // The gabled looks only with ?stit=1 (or where the file has one).
+  // The gabled looks only with ?gable=1 (or where the file has one).
   const offered = Object.entries(BUILDING_STYLES).filter(([k]) => HOUSE_LOOKS.gables || !GABLE_LOOKS.has(k) || p.edges?.[`${side}Style`] === k);
   for (const [k, t] of [["", tr("app.estimateGuess", { guess })], ...offered]) sel.add(new Option(t, k, false, (p.edges?.[`${side}Style`] || "") === k));
   sel.onchange = () => {
@@ -81,10 +81,10 @@ function floorsInput(p, side) {
 // A selected edge (Bára 12. 11. 2026: a "panel house" that is a two-storey town house, or a garden): what stands
 // there and the building's floors; in Stav without "Opravit data" only what it is.
 function renderEdge(ed, p, side) {
-  const kind = p.edges?.[side] || "volno";
+  const kind = p.edges?.[side] || "open";
   const info = edgeInfo(p.edges, side);
-  const style = kind === "budova" && buildingStyle(info, p.edges?.[`${side}Style`]);
-  const name = kind === "budova" ? BUILDING_STYLES[style] + (info?.arcade ? tr("app.arcadeOsm") : "")
+  const style = kind === "building" && buildingStyle(info, p.edges?.[`${side}Style`]);
+  const name = kind === "building" ? BUILDING_STYLES[style] + (info?.arcade ? tr("app.arcadeOsm") : "")
     : Object.fromEntries(EDGE_KINDS())[kind] || kind;
   const head = Object.assign(document.createElement("div"), { className: "ed-head" });
   head.append(Object.assign(document.createElement("h3"), { textContent: `${side === "left" ? tr("common.leftEdge") : tr("common.rightEdge")}: ${name}` }));
@@ -100,7 +100,7 @@ function renderEdge(ed, p, side) {
   const lab = (text, input) => { const l = document.createElement("label"); l.append(text, input); return l; };
   const row = ed.appendChild(Object.assign(document.createElement("div"), { className: "ed-row" }));
   row.append(lab(tr("app.whatStands"), edgeKindSelect(p, side)));
-  if (kind === "budova") row.append(lab(tr("app.buildingStyle"), edgeLookSelect(p, side)), lab(tr("app.floors"), floorsInput(p, side)));
+  if (kind === "building") row.append(lab(tr("app.buildingStyle"), edgeLookSelect(p, side)), lab(tr("app.floors"), floorsInput(p, side)));
 }
 // Whether the card's "Další volby" is open, for the visit: once opened it stays open from part to part.
 let moreOpen = false;
@@ -130,7 +130,7 @@ export function renderEditor(p) {
   const width = Object.assign(document.createElement("input"), { type: "text", inputMode: "decimal", value: numField(s.width), className: "num" });
   width.onchange = () => {
     // Perpendicular parking keeps at least 4.5 m (ČSN 73 6056).
-    const min = s.type === "parkovani" && s.orient === "kolme" ? 4.5 : 0.2;
+    const min = s.type === "parking" && s.orient === "perpendicular" ? 4.5 : 0.2;
     const v = readNum(width.value);
     if (!Number.isFinite(v)) return render(); // not a number: the width stays
     setWidth(segs, segs.indexOf(s), Math.max(min, +v.toFixed(2)));
@@ -172,7 +172,7 @@ export function renderEditor(p) {
   head.append(acts);
   const row = (into = ed) => into.appendChild(Object.assign(document.createElement("div"), { className: "ed-row" }));
   const step = (d) => btn(d > 0 ? "+" : "−", () => { setWidth(segs, i, Math.max(minW(), +(s.width + d).toFixed(2))); spreadAll(s); s.source = "user"; done(); }, "step");
-  const minW = () => (s.type === "parkovani" && s.orient === "kolme" ? 4.5 : 0.2);
+  const minW = () => (s.type === "parking" && s.orient === "perpendicular" ? 4.5 : 0.2);
   ed.append(head);
   // What the part is, in plain words, where its name is a term (Fable: průleh, piktokoridor… for lay people).
   if (TYPE_HINTS[s.type]) ed.append(Object.assign(document.createElement("p"), { className: "ed-hint muted", textContent: TYPE_HINTS[s.type] }));
@@ -190,7 +190,7 @@ export function renderEditor(p) {
     // Away from or towards the viewer; a lane of a two-way street with one axis has no direction and is drawn
     // "↑↓" (derive.js), so it can be made and kept here too. Another part without a direction says so.
     const dir = document.createElement("select");
-    const both = s.type === "pruh" ? [["", tr("app.twoWay")]] : s.dir ? [] : [["", tr("app.noDirection")]];
+    const both = s.type === "lane" ? [["", tr("app.twoWay")]] : s.dir ? [] : [["", tr("app.noDirection")]];
     for (const [v, t] of [["forward", tr("app.awayViewer")], ["backward", tr("app.towardsViewer")], ...both]) dir.add(new Option(t, v, false, (s.dir || "") === v));
     dir.onchange = () => {
       const was = s.dir;
@@ -201,10 +201,10 @@ export function renderEditor(p) {
     };
     r1.append(lab(tr("app.direction"), dir));
   }
-  if (s.type === "pruh" || s.type === "pruh_piktokoridor") {
+  if (s.type === "lane" || s.type === "sharrow_lane") {
     // Cyclists sharing the lane (drawn with the cars, "cyklisté ↓" in contraflow; a piktokoridor has them anyway).
     const bike = document.createElement("select");
-    for (const [v, t] of [["", s.type === "pruh" ? tr("app.no") : tr("app.sameDirectionLane")], ["forward", tr("app.awayViewer")], ["backward", tr("app.towardsViewer")]]) bike.add(new Option(t, v, false, (s.bikeDir || "") === v));
+    for (const [v, t] of [["", s.type === "lane" ? tr("app.no") : tr("app.sameDirectionLane")], ["forward", tr("app.awayViewer")], ["backward", tr("app.towardsViewer")]]) bike.add(new Option(t, v, false, (s.bikeDir || "") === v));
     bike.onchange = () => { if (bike.value) s.bikeDir = bike.value; else delete s.bikeDir; s.source = "user"; done(); };
     r2.append(lab(tr("app.cyclistsLane"), bike));
     if (s.bikeDir) set.push(tr("app.cyclistsDir", { dir: opt(bike) }));
@@ -214,20 +214,20 @@ export function renderEditor(p) {
     (s.type === "shared_space" ? r1 : r2).append(lab(tr("app.zone"), zone));
     if (s.zone && s.type !== "shared_space") set.push(opt(zone));
   }
-  if (["pruh", "pruh_piktokoridor", "bus", "bus_cyklo"].includes(s.type)) {
+  if (["lane", "sharrow_lane", "bus", "bus_bike"].includes(s.type)) {
     r2.append(lab(tr("app.trolleyWires") + " ", wiresBox(s, done)));
     if (s.wires) set.push(tr("app.trolleyWires2"));
   }
-  if (s.type === "parkovani") {
+  if (s.type === "parking") {
     const orient = document.createElement("select");
-    for (const [v, t] of [["podelne", tr("common.parallel")], ["sikme", tr("common.angled")], ["kolme", tr("common.perpendicular")]]) {
-      orient.add(new Option(t, v, false, (s.orient || "podelne") === v));
+    for (const [v, t] of [["parallel", tr("common.parallel")], ["angled", tr("common.angled")], ["perpendicular", tr("common.perpendicular")]]) {
+      orient.add(new Option(t, v, false, (s.orient || "parallel") === v));
     }
     orient.onchange = () => {
       s.orient = orient.value;
       // ČSN 73 6056 and Manuál C.2: perpendicular stalls 5.0 m deep (4.5 m with overhang); angled ones keep the rules
       // of perpendicular stalls (rules.js), so they start at 5.0 m too.
-      if ((s.orient === "kolme" || s.orient === "sikme") && s.width < 4.5) setWidth(segs, segs.indexOf(s), 5);
+      if ((s.orient === "perpendicular" || s.orient === "angled") && s.width < 4.5) setWidth(segs, segs.indexOf(s), 5);
       s.source = "user";
       done();
     };
@@ -247,7 +247,7 @@ export function renderEditor(p) {
   if (TYPES[s.type]?.bed) {
     // The surface of a separate tram bed: panels, gravel or grass.
     const bed = document.createElement("select");
-    for (const [v, t] of Object.entries(TRAM_BEDS)) bed.add(new Option(t.label, v, false, (s.bed || "panely") === v));
+    for (const [v, t] of Object.entries(TRAM_BEDS)) bed.add(new Option(t.label, v, false, (s.bed || "panels") === v));
     bed.onchange = () => { s.bed = bed.value; delete s.bedGuess; s.source = "user"; done(); };
     r1.append(lab(tr("app.tramwaySurface"), bed));
   }
@@ -297,7 +297,7 @@ export function renderEditor(p) {
     r2.append(lab(tr("app.alsoBuses") + " ", bus));
     if (s.withBus) set.push(tr("app.busesToo"));
   }
-  if (["pruh", "pruh_piktokoridor", "bus", "bus_cyklo", "tramvaj_v_pruhu"].includes(s.type)) {
+  if (["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed"].includes(s.type)) {
     // The usual arrows, and the lane's own from OSM when it is another combination (named as drawn).
     const turn = document.createElement("select");
     const turns = s.turn && !TURN_CHOICES.includes(s.turn) ? [...TURN_CHOICES, s.turn] : TURN_CHOICES;
@@ -329,14 +329,14 @@ export function renderEditor(p) {
     const pair = items.appendChild(Object.assign(document.createElement("span"), { className: "item-pair" }));
     pair.append(btn(`${ITEMS[it.kind] || it.kind} ×`, () => { s.items.splice(k, 1); spreadItems(s, it.kind); s.source = "user"; done(); }, "tag"));
     // A lamp's height and a bike rack's direction (Magdalena): a small select by its tag.
-    const opts = it.kind === "lampa" ? [["", tr("app.heightUsual")], ...LAMP_HEIGHTS.map((h) => [String(h), tr("app.heightHM", { h })])]
-      : it.kind === "stojan_kola" ? [["", tr("app.acrossStreet")], ["along", tr("app.alongStreet")]] : null;
+    const opts = it.kind === "lamp" ? [["", tr("app.heightUsual")], ...LAMP_HEIGHTS.map((h) => [String(h), tr("app.heightHM", { h })])]
+      : it.kind === "bike_rack" ? [["", tr("app.acrossStreet")], ["along", tr("app.alongStreet")]] : null;
     if (!opts) return;
     const sel = Object.assign(document.createElement("select"), { className: "item-opt" });
-    sel.setAttribute("aria-label", it.kind === "lampa" ? tr("app.streetLightHeight") : tr("app.cycleStandOrientation"));
-    for (const [v, t] of opts) sel.add(new Option(t, v, false, v === (it.kind === "lampa" ? String(it.h || "") : it.along ? "along" : "")));
+    sel.setAttribute("aria-label", it.kind === "lamp" ? tr("app.streetLightHeight") : tr("app.cycleStandOrientation"));
+    for (const [v, t] of opts) sel.add(new Option(t, v, false, v === (it.kind === "lamp" ? String(it.h || "") : it.along ? "along" : "")));
     sel.onchange = () => {
-      if (it.kind === "lampa") { if (sel.value) it.h = Number(sel.value); else delete it.h; }
+      if (it.kind === "lamp") { if (sel.value) it.h = Number(sel.value); else delete it.h; }
       else { if (sel.value) it.along = true; else delete it.along; spreadItems(s, it.kind); }
       s.source = "user";
       done();
@@ -357,8 +357,8 @@ const codeLast = (label) => label.replace(/^((?:[A-Z]{1,2} \d+[a-z]?)(?: [/+] (?
 // Items of a kind that stand in a row (racks, benches, planters, bollards) are set side by side across their part,
 // each as wide as it is (Bára: two or three bike racks on top of each other), around where they stood; when they do
 // not fit, closer together.
-const KERB_SET = 0.6, ITEM_W = { stojan_kola: 1.9, lavicka: 2.2, kvetinac: 1.2, sloupek: 1.0 };
-const itemWidth = (it) => (it.kind === "stojan_kola" && it.along ? 0.8 : ITEM_W[it.kind]);
+const KERB_SET = 0.6, ITEM_W = { bike_rack: 1.9, bench: 2.2, planter: 1.2, bollard: 1.0 };
+const itemWidth = (it) => (it.kind === "bike_rack" && it.along ? 0.8 : ITEM_W[it.kind]);
 // The zone of a lane or a shared space (zones.js): who is drawn in it (Bára 29. 11. 2026).
 function zoneSelect(s, done) {
   const zone = document.createElement("select");
@@ -395,7 +395,7 @@ const spreadAll = (s) => Object.keys(ITEM_W).forEach((kind) => spreadItems(s, ki
 // lamp or pole in the part stands at the other edge, a third and more in the middle (Fable: they stood on each other).
 function itemPlace(segs, i, kind) {
   const s = segs[i];
-  if (!["lampa", "sloup_trakce"].includes(kind) || s.width < 2 * KERB_SET) return 0.5;
+  if (!["lamp", "overhead_pole"].includes(kind) || s.width < 2 * KERB_SET) return 0.5;
   const kerb = KERB_SET / s.width, n = (s.items || []).filter((it) => it.kind === kind).length;
   const side = nearestRoadway(segs, i, 0.5);
   const both = ROADWAY.has(segs[i - 1]?.type) && ROADWAY.has(segs[i + 1]?.type);

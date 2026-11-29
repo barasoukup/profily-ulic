@@ -25,7 +25,7 @@ test("Malta: jízda vlevo, značky, normy, zákon o stání", async () => {
   assert.equal(f({ k: "oneway" }, { dir: "backward" }), "II.A4", "směr podle pruhu");
   assert.equal(f({ k: "ip14a" }), null, "Malta dálnici nemá");
   for (const k of ["c8a", "c9a", "c10a"]) assert.equal(f({ k }), null, `${k}: předpis nemá`);
-  const expected = { b1: "II.A5", b11: "II.A6", b8: "II.B1", b30: "II.B5", b28: "II.D7", b29: "II.D6", ip11a: "III.B1", ip20a: "II.E11", zona30: "II.D12-30", ip27a: "II.B6" };
+  const expected = { b1: "II.A5", b11: "II.A6", b8: "II.B1", b30: "II.B5", b28: "II.D7", b29: "II.D6", ip11a: "III.B1", ip20a: "II.E11", zone30: "II.D12-30", ip27a: "II.B6" };
   for (const [k, file] of Object.entries(expected)) assert.equal(f({ k }), file, k);
   const licence = JSON.parse(fs.readFileSync(new URL("../evaluation/malta/signs-licence.json", import.meta.url), "utf8"));
   for (const file of [...Object.values(expected), "II.A4", ...[10, 20, 30, 40, 50, 60, 70, 80].map((v) => `II.D1-${v}`)]) {
@@ -40,16 +40,16 @@ test("Malta: jízda vlevo, značky, normy, zákon o stání", async () => {
   const label = (x, l) => MT.signs.label(x, null, l);
   assert.equal(label({ k: "oneway" }, "IP 4b Jednosměrný provoz"), "II.A4 Jednosměrný provoz", "číslo i bez x.dir");
   assert.equal(label({ k: "b29" }, "B 29 Zákaz stání"), "II.D6 Zákaz stání");
-  assert.equal(label({ k: "ip20a" }, "IP 20a Vyhrazený jízdní pruh BUS"), "Vyhrazený jízdní pruh BUS", "II.E11 je přibližná kresba");
-  assert.equal(label({ k: "zona30" }, "IZ 8a Zóna 30"), "Zóna 30");
+  assert.equal(label({ k: "ip20a" }, "IP 20a Vyhrazený jízdní lane BUS"), "Vyhrazený jízdní lane BUS", "II.E11 je přibližná kresba");
+  assert.equal(label({ k: "zone30" }, "IZ 8a Zóna 30"), "Zóna 30");
   // The law of parking: DC15's 4.1 m to pass, at least MIN_LANE (2.5 m) a lane OSM counts.
   assert.equal(MT.lawNeed(false, 2, 2.5), 5);
   assert.equal(MT.lawNeed(false, 4, 2.5), 10, "čtyři pruhy po 2,5 m");
   assert.equal(MT.lawNeed(true, 1, 2.5), 3);
   assert.equal(MT.lawNeed(false, 1, 1.5), 4.1, "DC15: dvě auta se minou na 4,1 m");
   // Norms: Access for All's 1.2 m only orange (guidance for an accessible route).
-  assert.deepEqual([MT.limits({ type: "chodnik" }).min, MT.limits({ type: "chodnik" }).zaklad], [0, 1.2]);
-  assert.equal(MT.limits({ type: "pruh" }), null);
+  assert.deepEqual([MT.limits({ type: "sidewalk" }).min, MT.limits({ type: "sidewalk" }).zaklad], [0, 1.2]);
+  assert.equal(MT.limits({ type: "lane" }), null);
 });
 
 // The whole profile with the state malta (review of 23. 11. 2026, finding 4): a measured roadway, the parking estimate.
@@ -70,8 +70,8 @@ test("Malta: odhad stání podle zákona nechává pruhy aspoň 2,5 m a stání 
   try {
     assert.equal(C.country.code, "MT");
     const four = cut({ highway: "residential", lanes: "4" }, 12);
-    assert.ok(four.filter((x) => x.type === "pruh").every((x) => x.width >= 2.5 - 1e-6), "žádné pruhy po 2 m");
-    assert.equal(kinds(cut({ highway: "residential" }, 6.1)), "chodnik | pruh↑ | pruh↓ | chodnik", "6,1 m: na stání nezbývá");
-    assert.equal(kinds(cut({ highway: "residential", oneway: "yes" }, 5.5)), "chodnik | parkovani | pruh↑ | chodnik", "jednosměrka: stání u levé obruby");
+    assert.ok(four.filter((x) => x.type === "lane").every((x) => x.width >= 2.5 - 1e-6), "žádné pruhy po 2 m");
+    assert.equal(kinds(cut({ highway: "residential" }, 6.1)), "sidewalk | lane↑ | lane↓ | sidewalk", "6,1 m: na stání nezbývá");
+    assert.equal(kinds(cut({ highway: "residential", oneway: "yes" }, 5.5)), "sidewalk | parking | lane↑ | sidewalk", "jednosměrka: stání u levé obruby");
   } finally { C.setCity(was); }
 });

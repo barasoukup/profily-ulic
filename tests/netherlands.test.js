@@ -88,9 +88,9 @@ test("Nizozemsko: značky RVV, normy, zákon o stání", async () => {
   assert.equal(f({ k: "b20a", v: 40 }), null);
   assert.equal(f({ k: "ip26a" }), "G5");
   assert.equal(f({ k: "c9a" }), null, "Nizozemsko nemá stezku pro chodce a cyklisty");
-  assert.equal(NL.limits({ type: "chodnik" }, [], 0).min, 1.8);
-  assert.equal(NL.limits({ type: "cyklopruh" }, [{ type: "parkovani" }, { type: "cyklopruh" }], 1).min, 1.7);
-  assert.equal(NL.limits({ type: "parkovani", orient: "sikme" }, [], 0), null);
+  assert.equal(NL.limits({ type: "sidewalk" }, [], 0).min, 1.8);
+  assert.equal(NL.limits({ type: "cycle_lane" }, [{ type: "parking" }, { type: "cycle_lane" }], 1).min, 1.7);
+  assert.equal(NL.limits({ type: "parking", orient: "angled" }, [], 0), null);
   assert.equal(NL.lawNeed(true, 1, 2.5), 3.5);
   assert.equal(NL.lawNeed(false, 2, 2), 4.5);
   assert.equal(NL.parkByCycleLane, false);

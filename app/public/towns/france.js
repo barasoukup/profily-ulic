@@ -128,7 +128,7 @@ async function podlaznost(lat, lon) {
 // (derive.js kerbParking). Paris's wide roadways have no lines on IGN's image (shade, few markings): without it the
 // rules left their parking strips as shoulders (Bd Saint-Germain, Rue de Castiglione). ?parisstani=0 leaves it out.
 export const PARIS_PARKING_SET = "stationnement-voie-publique-emplacements";
-const PARIS_ORIENT = { Longitudinal: "podelne", Bataille: "kolme", Epi: "sikme" };
+const PARIS_ORIENT = { Longitudinal: "parallel", Bataille: "perpendicular", Epi: "angled" };
 const ON_ROAD = new Set(["Chaussée", "Faux lincoln", "Contre terre plein"]);
 export function parisParking(records) {
   return records.filter((r) => ON_ROAD.has(r.locsta) && PARIS_ORIENT[r.typsta] && r.lon > 0 && r.lar > 0 && r.geo_point_2d)
@@ -137,7 +137,7 @@ export function parisParking(records) {
 async function parking(bbox) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  if (flag("parisstani") === "0" || flag("paris") === "0" || !inArea(AREAS.paris, cx, cy)) return { features: [] };
+  if (flag("parisparking") === "0" || flag("paris") === "0" || !inArea(AREAS.paris, cx, cy)) return { features: [] };
   const out = await opendataRecords(`${PARIS_API}/${PARIS_PARKING_SET}`, { where: `in_bbox(geo_point_2d,${y0},${x0},${y1},${x1})`, select: "typsta,locsta,lon,lar,nomvoie,geo_point_2d" });
   return { features: [], kerbParking: parisParking(out), parisParking: true };
 }

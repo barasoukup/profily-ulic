@@ -34,17 +34,17 @@ test("Polsko: hledání GUGiK UUG", async () => {
 test("Polsko: značky, normy, zákon o stání", async () => {
   const { default: PL } = await import("../app/public/countries/PL.js");
   assert.equal(PL.signs.file({ k: "oneway" }, { dir: "forward" }), "D-3");
-  assert.equal(PL.signs.file({ k: "oneway", plate: "protismer" }, { dir: "backward" }), "B-2_T-22");
+  assert.equal(PL.signs.file({ k: "oneway", plate: "contraflow" }, { dir: "backward" }), "B-2_T-22");
   assert.equal(PL.signs.file({ k: "b20a", v: 50 }), "B-33-50");
   assert.equal(PL.signs.file({ k: "ip27a" }), null, "Polsko nemá značku pěší zóny");
-  assert.equal(PL.signs.plate({ k: "ztp" }), "T-29");
-  assert.equal(PL.limits({ type: "chodnik" }, [], 0).zaklad, 1.8);
-  assert.equal(PL.limits({ type: "pruh" }, [{ type: "pruh", roadClass: "mk3" }, { type: "pruh" }], 0).min, 2.5);
+  assert.equal(PL.signs.plate({ k: "disabled" }), "T-29");
+  assert.equal(PL.limits({ type: "sidewalk" }, [], 0).zaklad, 1.8);
+  assert.equal(PL.limits({ type: "lane" }, [{ type: "lane", roadClass: "local3" }, { type: "lane" }], 0).min, 2.5);
   assert.equal(PL.tramBelt([], 6.5).length, 1);
   assert.equal(PL.lawNeed(true, 1, 2.5), 3);
   assert.equal(PL.parkByCycleLane, true, "RMI 2022 § 44: podélné stání vedle cyklopruhu s odstupem");
   assert.equal(PL.signs.file({ k: "c10a", walk: "left" }), "C-13-16b");
   assert.equal(PL.signs.file({ k: "c10a" }), "C-13-16a");
-  assert.equal(PL.limits({ type: "pruh" }, [{ type: "pruh", roadClass: "mk3" }], 0).min, 3.5, "jednopruhová vozovka");
-  assert.equal(PL.tramBelt([{ type: "tramvaj_pruh" }, { type: "tramvaj_pruh" }], 6.5)[0].level, "zaklad", "kolejiště ve vozovce TC/TD: 6 a 7 m");
+  assert.equal(PL.limits({ type: "lane" }, [{ type: "lane", roadClass: "local3" }], 0).min, 3.5, "jednopruhová vozovka");
+  assert.equal(PL.tramBelt([{ type: "tram_lane" }, { type: "tram_lane" }], 6.5)[0].level, "zaklad", "kolejiště ve vozovce TC/TD: 6 a 7 m");
 });

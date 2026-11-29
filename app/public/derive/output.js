@@ -3,7 +3,7 @@ import { round } from "./geometry.js";
 import { PERP_MIN, orientFromDepth } from "./parking.js";
 
 // The three kinds of tram (Bára): in a lane with cars, a reserved tram lane in the roadway, a separate tram bed.
-const LANE_TYPES = new Set(["pruh", "pruh_piktokoridor", "bus", "bus_cyklo"]); // parts that carry the street's class
+const LANE_TYPES = new Set(["lane", "sharrow_lane", "bus", "bus_bike"]); // parts that carry the street's class
 
 export function toSegment(x) {
   const seg = { type: x.type, width: round(x.e - x.s), source: x.source };
@@ -15,19 +15,19 @@ export function toSegment(x) {
   if (x.trolley) seg.trolley = true;
   if (x.noCar) seg.noCar = true;
   if (x.wires) seg.wires = true;
-  if (x.type === "tramvaj") { seg.bed = x.bed || "panely"; if (x.bedSource === "odhad") seg.bedGuess = true; }
+  if (x.type === "tramway") { seg.bed = x.bed || "panels"; if (x.bedSource === "estimate") seg.bedGuess = true; }
   if (x.withBus) seg.withBus = true;
   if (x.narrow) seg.narrow = true;
   if (x.permeable) seg.permeable = x.permeable;
   if (x.roadClass && LANE_TYPES.has(x.type)) seg.roadClass = x.roadClass;
   // Segments are reversed to screen order, so item positions flip too.
   if (x.items?.length) seg.items = x.items.map((it) => ({ ...it, f: +(1 - it.f).toFixed(3) }));
-  if (x.type === "parkovani") {
+  if (x.type === "parking") {
     // Cars on the sidewalk (on_kerb) or across the kerb (half_on_kerb), from OSM.
     if (x.position) seg.position = x.position;
     seg.orient = x.orient || orientFromDepth(seg.width);
     // Last guard (ČSN 73 6056): perpendicular parking is never shallower than PERP_MIN.
-    if (seg.orient === "kolme" && seg.width < PERP_MIN) seg.orient = "sikme";
+    if (seg.orient === "perpendicular" && seg.width < PERP_MIN) seg.orient = "angled";
   }
   return seg;
 }
@@ -36,14 +36,14 @@ export function toSegment(x) {
 // A "perpendicular" guess (from the depth, or from the stalls of a TSK section, which trees and driveways between
 // the stalls mislead) beside a carriageway narrower than PERP_AISLE is angled parking (Laubova: 4.3 m, Bára).
 const PERP_AISLE = 5;
-const AISLE = new Set(["pruh", "pruh_piktokoridor", "obsluzna", "krajnice", "bus", "bus_cyklo", "tramvaj_v_pruhu"]);
+const AISLE = new Set(["lane", "sharrow_lane", "access_road", "shoulder", "bus", "bus_bike", "tram_mixed"]);
 export function aisleOrient(segs) {
   segs.forEach((s, i) => {
-    if (s.type !== "parkovani" || s.orient !== "kolme") return;
+    if (s.type !== "parking" || s.orient !== "perpendicular") return;
     for (const step of [-1, 1]) {
       let w = 0, j = i + step;
       while (segs[j] && AISLE.has(segs[j].type)) w += segs[j].width, j += step;
-      if (w > 0 && w < PERP_AISLE) { s.orient = "sikme"; return; }
+      if (w > 0 && w < PERP_AISLE) { s.orient = "angled"; return; }
     }
   });
   return segs;

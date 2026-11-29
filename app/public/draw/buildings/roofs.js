@@ -9,11 +9,11 @@ import { REGIONAL } from "./style.js";
 // The roof, by the look: its drawing (a table, the look from roofLook).
 const ROOFS = { cornice: drawBrickCornice, gable: drawGableOutline, gabled: drawGabledRoof, village: drawVillageRoof, mansard: drawMansardRoof, pitched: drawPitchedRoof };
 function roofLook({ kind, style, f }) {
-  if (kind === "cihlovy") return "cornice";
+  if (kind === "brick") return "cornice";
   if (gableOn(kind)) return "gable";
   if (GABLE_RISE[kind]) return "gabled";
-  if (kind === "statek") return "village";
-  if (style === "sikma" && f.roofRows) return "mansard";
+  if (kind === "village_house") return "village";
+  if (style === "pitched" && f.roofRows) return "mansard";
   return !f.flat ? "pitched" : null;
 }
 // --- Roof and gable, behind the wall ---
@@ -39,9 +39,9 @@ function drawGabledRoof(hs) {
   const { box, brick, info, kind, outline, poly, tile, top, wall, window } = hs;
   // A house with its gable to the street (the North Sea's step, neck or bell gable; the Hanseatic house of Tallinn): the
   // band of its roof up to the ridge running away from the street, as a village house's. The gable stands edge-on at
-  // the street; with ?stit=1 (LOOKS.gables, Bára to approve) its outline is drawn over the band as if turned towards us.
+  // the street; with ?gable=1 (LOOKS.gables, Bára to approve) its outline is drawn over the band as if turned towards us.
   const H = GABLE_RISE[kind], zr = top + H;
-  box(EDGE - 120, EDGE - 76, zr - 40, zr + 70, kind === "hanza" ? "#c46a4b" : tint(wall, 0.95));
+  box(EDGE - 120, EDGE - 76, zr - 40, zr + 70, kind === "hanseatic" ? "#c46a4b" : tint(wall, 0.95));
   box(EDGE - 126, EDGE - 70, zr + 62, zr + 72, "#8d4a34");
   box(0, EDGE, top - 10, zr, tile[0]);
   for (let z = top + 24, i = 0; z < zr - 10; z += 32, i++) {
@@ -53,7 +53,7 @@ function drawGabledRoof(hs) {
   if (LOOKS.gables) {
     // The gable's outline: rising from the cornice to its top over the middle of the strip (d = 200).
     const h = houseHash(info), a = 6, b = EDGE - 6, c = EDGE / 2, gTop = zr + 40;
-    const form = kind === "hanza" ? (h % 4 === 0 ? "trap" : "plain") : ["trap", "hals", "klok"][h % 3];
+    const form = kind === "hanseatic" ? (h % 4 === 0 ? "trap" : "plain") : ["trap", "hals", "klok"][h % 3];
     let pts;
     if (form === "trap") { // a stepped gable: four steps each side and a top block
       const steps = 4, sh = (gTop - top) / (steps + 1), sw = (c - 45 - a) / steps;
@@ -75,7 +75,7 @@ function drawGabledRoof(hs) {
       pts = [[a, top], ...left, ...left.slice(0, -1).reverse().map(([d, z]) => [2 * c - d, z]), [b, top]];
     } else pts = [[a, top], [c, gTop], [b, top]]; // a plain steep gable
     poly(pts, wall, outline);
-    if (brick || kind === "stit") for (let z = top + 30; z < gTop; z += 30) { // brick courses inside the outline (clipped by eye: short of its edge)
+    if (brick || kind === "gable") for (let z = top + 30; z < gTop; z += 30) { // brick courses inside the outline (clipped by eye: short of its edge)
       const inside = pts.filter(([, pz]) => pz >= z);
       if (inside.length) { const d0 = Math.min(...inside.map(([pd]) => pd)) + 6, d1 = Math.max(...inside.map(([pd]) => pd)) - 6; if (d1 > d0) box(d0, d1, z - 1.5, z + 1.5, tint(wall, 0.88)); }
     }
@@ -88,7 +88,7 @@ function drawGabledRoof(hs) {
   } else {
     // Without the licence: the gable's plate, edge-on, rising past the ridge.
     box(-12, 12, top, zr + 80, tint(wall, 0.95), outline);
-    if (brick || kind === "stit") for (let z = top + 30; z < zr + 80; z += 30) box(-12, 12, z - 1.5, z + 1.5, tint(wall, 0.85));
+    if (brick || kind === "gable") for (let z = top + 30; z < zr + 80; z += 30) box(-12, 12, z - 1.5, z + 1.5, tint(wall, 0.85));
   }
   // The hoist beam over the street, its hook.
   box(-80, 12, beamZ, beamZ + 22, "#5b4632", outline);
@@ -163,24 +163,24 @@ function drawMansardRoof(hs) {
 
 function drawPitchedRoof(hs) {
   const { box, dot, f, kind, med, outline, poly, shade, style, tile, top, wall, window, wood } = hs;
-  const eave = { stredomori: 45, azulejo: 30, galeria: 40, kypr: 40, stenstad: 20, dansky: 30, drevak: 45, puukaupunki: 40, tallinnamaja: 45 }[kind]
-    ?? (style === "nizky" ? (kind === "kostka" ? 30 : 55) : 35);
-  const small = style === "nizky" || SMALL_RIDGE.has(kind);
+  const eave = { mediterranean: 45, azulejo: 30, galeria: 40, cypriot: 40, stenstad: 20, danish: 30, wooden: 45, puukaupunki: 40, tallinnamaja: 45 }[kind]
+    ?? (style === "town_house" ? (kind === "cube_house" ? 30 : 55) : 35);
+  const small = style === "town_house" || SMALL_RIDGE.has(kind);
   const ridge = small ? RIDGE : tenementGable(kind, f.roofRows, f.flat) ? TENEMENT_RIDGE : EDGE + 200, P = f.pitch;
   // The underside of the roof meets the wall top at the facade; the eaves reach lower, over the street.
   const z = (d) => top + 12 + Math.min(d, ridge) * P - Math.max(0, d - ridge) * P;
   // Chimney first (the roof hides its foot), then the gable up to the roof, then a thick tiled slab.
   const dc = small ? RIDGE + 50 : EDGE - 80;
-  if (kind === "typovy") { // a second chimney, well inside the slope (its foot under the tiles, clear of the roof's edge)
+  if (kind === "brick_block") { // a second chimney, well inside the slope (its foot under the tiles, clear of the roof's edge)
     const d2 = EDGE - 230;
     box(d2 - 22, d2 + 22, top, z(d2) + 90, "#c46a4b");
     box(d2 - 30, d2 + 30, z(d2) + 80, z(d2) + 92, "#8d4a34");
   }
-  if (kind !== "kostel") { // a church has no chimney
+  if (kind !== "church_house") { // a church has no chimney
     box(dc - 24, dc + 24, top, z(dc) + 100, "#c46a4b");
     box(dc - 32, dc + 32, z(dc) + 90, z(dc) + 102, "#8d4a34");
   }
-  poly([[0, top], [Math.min(ridge, EDGE), z(Math.min(ridge, EDGE)) - 12], [EDGE, z(EDGE) - 12], [EDGE, top]], ["kostka", "vila", "sorela", "typovy", "mestan", "skola", "kostel", "dansky"].includes(kind) ? tint(tile[0], 1.08)
+  poly([[0, top], [Math.min(ridge, EDGE), z(Math.min(ridge, EDGE)) - 12], [EDGE, z(EDGE) - 12], [EDGE, top]], ["cube_house", "villa_house", "socialist_realist", "brick_block", "burgher_house", "school_house", "church_house", "danish"].includes(kind) ? tint(tile[0], 1.08)
     : tenementGable(kind, f.roofRows, f.flat) ? tint(wall, 1.04) : shade, outline); // a hipped roof shows its slope; a tenement's gable is its plastered wall
   const slab = (d0, d1) => {
     poly([[d0, z(d0)], [d1, z(d1)], [d1, z(d1) + 30], [d0, z(d0) + 30]], tile[0]);
@@ -189,14 +189,14 @@ function drawPitchedRoof(hs) {
   slab(-eave, Math.min(ridge, EDGE));
   if (ridge < EDGE) slab(ridge, EDGE);
   box(0, EDGE, top - 26, top, shade); // shadow under the eaves
-  if (style === "sikma" && kind !== "typovy" && kind !== "stenstad") for (const d of [-eave + 10, -eave / 2 + 2]) box(d - 5, d + 5, top - 16, z(d) - 12, ROOF.tileDark); // brackets
+  if (style === "pitched" && kind !== "brick_block" && kind !== "stenstad") for (const d of [-eave + 10, -eave / 2 + 2]) box(d - 5, d + 5, top - 16, z(d) - 12, ROOF.tileDark); // brackets
   else if (wood && kind !== "tallinnamaja") box(-eave, -eave + 8, z(-eave) - 40, z(-eave) + 4, "#f6f4ee"); // the white fascia board
   else dot(-eave + 2, z(-eave) - 16, 10, tint(tile[1], 0.9)); // gutter
   if (tenementGable(kind, f.roofRows, f.flat)) dot(-eave + 2, z(-eave) - 16, 10, tint(tile[1], 0.9)); // and a tenement's gutter at its eaves
   if (kind === "stenstad") {
     Object.assign(hs, { eave, ridge, z });
     drawStenstadRoof(hs);
-  } else if (kind === "dansky") { // a white dormer (kvist) in the slope, rows of tiles or slates
+  } else if (kind === "danish") { // a white dormer (kvist) in the slope, rows of tiles or slates
     Object.assign(hs, { P, z });
     drawDanishRoof(hs);
   } else if (med && !small) { // rows of Roman tiles (coppi, teja árabe), the eaves' double row
@@ -207,17 +207,17 @@ function drawPitchedRoof(hs) {
     const da = (125 + EDGE - 30) / 2; // in the axis of the back column below
     dot(da, top + 80, 24, "#f6f4ee");
     dot(da, top + 80, 17, GLASS);
-  } else if (kind === "kostka") {} // the low hipped roof of the cube has no gable
-  else if (kind === "skola" || kind === "kostel") { // rows of tiles (slates on a church), no gable
+  } else if (kind === "cube_house") {} // the low hipped roof of the cube has no gable
+  else if (kind === "school_house" || kind === "church_house") { // rows of tiles (slates on a church), no gable
     for (let zr = top + 40; zr < z(Math.min(ridge, EDGE)) - 30; zr += 34) box((zr - top - 12) / P + 8, EDGE, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });
-  } else if (kind === "typovy") { // rows of tiles and a second chimney
+  } else if (kind === "brick_block") { // rows of tiles and a second chimney
     for (let zr = top + 40; zr < z(Math.min(ridge, EDGE)) - 30; zr += 34) box((zr - top - 12) / P + 8, EDGE, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });
   }
-  else if (kind === "vila" || kind === "sorela" || kind === "mestan") { // a hipped roof: rows of tiles on the slope, a dormer with its little gable
+  else if (kind === "villa_house" || kind === "socialist_realist" || kind === "burgher_house") { // a hipped roof: rows of tiles on the slope, a dormer with its little gable
     Object.assign(hs, { P, ridge, z });
     drawVillaRoof(hs);
   }
-  else if (kind === "novyrd") { // a new house: a larch-clad gable with a square window
+  else if (kind === "new_house") { // a new house: a larch-clad gable with a square window
     Object.assign(hs, { ridge, z });
     drawNewHouseRoof(hs);
   } else if (wood) { // the wooden houses: the gable's window in the back column of the floors below, clear of the roof
@@ -253,7 +253,7 @@ function drawDanishRoof(hs) {
   const { P, box, outline, poly, tile, top, window, z } = hs;
   for (let zr = top + 40; zr < z(EDGE) - 30; zr += 34) box((zr - top - 12) / P + 8, EDGE, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });
   // in the back column of the floors below (its window as wide as theirs), sitting on the slope
-  const ww = WINDOWS.dansky.w, dd0 = (125 + EDGE - 30 - ww) / 2, dc = dd0 + ww / 2, hw = ww / 2 + 36;
+  const ww = WINDOWS.danish.w, dd0 = (125 + EDGE - 30 - ww) / 2, dc = dd0 + ww / 2, hw = ww / 2 + 36;
   const zf = top + (dc - hw) * P - 36, hf = Math.min(120, zf - top - 14), zb = zf - hf; // centred, a true gable of the roof's pitch under its ridge
   box(dc - hw + 12, dc + hw - 12, zb, zf, "#f4f2ec", outline);
   poly([[dc - hw, zf - 4], [dc, zf - 4 + hw * P], [dc + hw, zf - 4]], tile[1], outline);
@@ -284,7 +284,7 @@ function drawNewHouseRoof(hs) {
     const zt = Math.min(z(d), z(d + 8)) - 18;
     if (zt > top + 6) box(d, d + 8, top, zt, tint("#b98a5a", d % 32 ? 1 : 0.88));
   }
-  const ww = WINDOWS.novyrd.w, dc = (125 + EDGE - 30) / 2; // in the back column of the floors below, as wide
+  const ww = WINDOWS.new_house.w, dc = (125 + EDGE - 30) / 2; // in the back column of the floors below, as wide
   box(dc - ww / 2, dc + ww / 2, top + 30, top + 30 + ww, "#3c3f43");
   box(dc - ww / 2 + 6, dc + ww / 2 - 6, top + 36, top + 24 + ww, GLASS);
 }

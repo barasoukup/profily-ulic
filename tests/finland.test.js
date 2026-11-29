@@ -158,18 +158,18 @@ test("Finsko: značky, normy, zákon o stání", async () => {
   assert.equal(f({ k: "c10a", walk: "left" }), "D7.2");
   assert.equal(f({ k: "b20a", v: 50 }), "C32-50");
   assert.equal(f({ k: "b20a", v: 90 }), null);
-  assert.equal(f({ k: "sdilena" }), null, "sdílenou zónu Finsko nemá");
-  assert.equal(f({ k: "ztp" }), null);
+  assert.equal(f({ k: "shared_zone" }), null, "sdílenou zónu Finsko nemá");
+  assert.equal(f({ k: "disabled" }), null);
   assert.equal(FI.signs.label({ k: "b29" }, null, "B 29 Zákaz stání"), "C38 Zákaz stání");
   // Guides only: nothing red.
-  for (const s of [{ type: "chodnik" }, { type: "cyklopruh" }, { type: "cyklostezka" }, { type: "bus" }, { type: "parkovani" }]) assert.equal(FI.limits(s, [], 0).min, 0, s.type);
-  assert.equal(FI.limits({ type: "cyklopruh" }, [], 0).zaklad, 1.5);
-  assert.equal(FI.limits({ type: "cyklostezka" }, [], 0).zaklad, 1.5, "bez směru jako jednosměrná");
-  assert.equal(FI.limits({ type: "cyklostezka", dir: "forward" }, [], 0).zaklad, 1.5);
-  assert.equal(FI.limits({ type: "parkovani", orient: "kolme" }, [], 0).zaklad, 5);
-  assert.equal(FI.limits({ type: "parkovani", orient: "sikme" }, [], 0), null);
-  assert.equal(FI.limits({ type: "pruh" }, [{ type: "pruh" }], 0), null, "šířka pruhu jen vedle cyklopruhu");
-  assert.equal(FI.limits({ type: "pruh" }, [{ type: "pruh" }, { type: "cyklopruh" }], 0).zaklad, 3);
+  for (const s of [{ type: "sidewalk" }, { type: "cycle_lane" }, { type: "cycle_track" }, { type: "bus" }, { type: "parking" }]) assert.equal(FI.limits(s, [], 0).min, 0, s.type);
+  assert.equal(FI.limits({ type: "cycle_lane" }, [], 0).zaklad, 1.5);
+  assert.equal(FI.limits({ type: "cycle_track" }, [], 0).zaklad, 1.5, "bez směru jako jednosměrná");
+  assert.equal(FI.limits({ type: "cycle_track", dir: "forward" }, [], 0).zaklad, 1.5);
+  assert.equal(FI.limits({ type: "parking", orient: "perpendicular" }, [], 0).zaklad, 5);
+  assert.equal(FI.limits({ type: "parking", orient: "angled" }, [], 0), null);
+  assert.equal(FI.limits({ type: "lane" }, [{ type: "lane" }], 0), null, "šířka pruhu jen vedle cyklopruhu");
+  assert.equal(FI.limits({ type: "lane" }, [{ type: "lane" }, { type: "cycle_lane" }], 0).zaklad, 3);
   assert.equal(FI.contraflow(true), null);
   assert.equal(FI.contraflow(false).base, 4.25);
   assert.equal(FI.tramBelt([], 6.2)[0].level, "zaklad");
@@ -180,5 +180,5 @@ test("Finsko: značky, normy, zákon o stání", async () => {
   assert.equal(FI.socialistLooks, false);
   assert.deepEqual(FI.search, ["photon-fi", "ryhti"]);
   // The wooden house of the Nordic looks (house-looks.js) from the walls Ryhti or Helsinki give.
-  assert.equal(FI.houseLook("vila", { material: "wood", built: 1925 }, 2), "drevak");
+  assert.equal(FI.houseLook("villa_house", { material: "wood", built: 1925 }, 2), "wooden");
 });

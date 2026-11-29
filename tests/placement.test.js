@@ -42,6 +42,6 @@ test("plocha uličky je ústí pro ulici, do které se otevírá, každým ramen
   assert.ok(Math.abs(y([street, area(two)])) < 0.01, "mezi ústími");
   const shifted = two.map(([a, b]) => [a, b + 30]);
   assert.ok(Math.abs(y([street, area(shifted)])) >= 7.5, "u ústí");
-  P.off = new Set(["ulicky"]);
+  P.off = new Set(["alleys"]);
   try { assert.ok(Math.abs(y([street, area(shifted)])) < 0.01); } finally { P.off = new Set(); }
 });

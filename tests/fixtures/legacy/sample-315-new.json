@@ -1,0 +1,360 @@
+{
+  "app": "streetdesign-pilot",
+  "version": 2,
+  "cut": {
+    "lat": 50.12731191807935,
+    "lon": 14.414574704036944,
+    "bearing": -85.31911113074295,
+    "wayId": 48164334,
+    "name": "Mazurská",
+    "city": "prague",
+    "reach": {
+      "left": 22,
+      "right": 22
+    },
+    "span": {
+      "left": 14.32,
+      "right": 29.88
+    },
+    "sources": {
+      "orthoCity": "ipr"
+    },
+    "note": ""
+  },
+  "existing": {
+    "segments": [
+      {
+        "type": "sidewalk",
+        "width": 5.6,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 4.7,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "slope",
+            "f": 0.988
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.66,
+        "source": "orthophoto",
+        "dir": "backward",
+        "roadClass": "local2"
+      },
+      {
+        "type": "lane",
+        "width": 3.88,
+        "source": "orthophoto",
+        "dir": "forward",
+        "roadClass": "local2"
+      },
+      {
+        "type": "sidewalk",
+        "width": 6.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "slope",
+            "f": 0.001
+          }
+        ]
+      },
+      {
+        "type": "green",
+        "width": 4.56,
+        "source": "dtm"
+      },
+      {
+        "type": "tree_row",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 1.45,
+        "source": "dtm"
+      },
+      {
+        "type": "tree_row",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 2.83,
+        "source": "dtm"
+      },
+      {
+        "type": "sidewalk",
+        "width": 4.05,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 0.7,
+        "source": "dtm"
+      }
+    ],
+    "edges": {
+      "right": "building",
+      "left": "green",
+      "rightInfo": {
+        "levels": 13,
+        "km": 4.5,
+        "block": {
+          "length": 216.4,
+          "width": 19.4,
+          "fill": 0.67,
+          "parts": 1,
+          "area": 2835
+        },
+        "tint": 3,
+        "type": "residential",
+        "footprint": 2835,
+        "own": {
+          "rect": 0.67,
+          "length": 216.4,
+          "width": 19.4
+        },
+        "around": {
+          "built": 0.17,
+          "green": 0.41
+        },
+        "cornice": 13,
+        "roof": 0,
+        "roofType": 3,
+        "iprKind": 1,
+        "newBuild": false,
+        "area": 268,
+        "src": "ipr",
+        "built": 1978,
+        "panel": 1,
+        "period": 1990,
+        "at": [
+          14.41461,
+          50.12762
+        ]
+      }
+    }
+  },
+  "proposal": {
+    "segments": [
+      {
+        "type": "sidewalk",
+        "width": 5.6,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 4.7,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "slope",
+            "f": 0.988
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.66,
+        "source": "orthophoto",
+        "dir": "backward",
+        "roadClass": "local2"
+      },
+      {
+        "type": "lane",
+        "width": 3.88,
+        "source": "orthophoto",
+        "dir": "forward",
+        "roadClass": "local2"
+      },
+      {
+        "type": "sidewalk",
+        "width": 6.75,
+        "source": "dtm",
+        "items": [
+          {
+            "kind": "slope",
+            "f": 0.001
+          }
+        ]
+      },
+      {
+        "type": "green",
+        "width": 4.56,
+        "source": "dtm"
+      },
+      {
+        "type": "tree_row",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 1.45,
+        "source": "dtm"
+      },
+      {
+        "type": "tree_row",
+        "width": 3,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 2.83,
+        "source": "dtm"
+      },
+      {
+        "type": "sidewalk",
+        "width": 4.05,
+        "source": "dtm"
+      },
+      {
+        "type": "green",
+        "width": 0.7,
+        "source": "dtm"
+      },
+      {
+        "type": "sidewalk",
+        "width": 3,
+        "items": [
+          {
+            "kind": "lamp",
+            "f": 0.2,
+            "h": 6
+          },
+          {
+            "kind": "bike_rack",
+            "f": 0.5,
+            "along": true
+          },
+          {
+            "kind": "bench",
+            "f": 0.8
+          }
+        ],
+        "permeable": "unpaved",
+        "under": "trench"
+      },
+      {
+        "type": "parking",
+        "width": 5,
+        "orient": "perpendicular",
+        "use": "disabled",
+        "signs": [
+          {
+            "k": "ip11a",
+            "plate": "perpendicular"
+          },
+          {
+            "k": "disabled"
+          }
+        ]
+      },
+      {
+        "type": "lane",
+        "width": 3.25,
+        "dir": "forward",
+        "roadClass": "local3",
+        "signs": [
+          {
+            "k": "zone30"
+          },
+          {
+            "k": "oneway",
+            "plate": "contraflow",
+            "dir": "forward"
+          }
+        ]
+      },
+      {
+        "type": "tramway",
+        "width": 7,
+        "dir": "forward",
+        "bed": "grass",
+        "items": [
+          {
+            "kind": "overhead_pole",
+            "f": 0.5
+          }
+        ]
+      },
+      {
+        "type": "swale",
+        "width": 2,
+        "under": "tank"
+      },
+      {
+        "type": "cycle_lane",
+        "width": 1.75,
+        "dir": "backward",
+        "source": "user"
+      },
+      {
+        "type": "shared_path",
+        "width": 3,
+        "signs": [
+          {
+            "k": "c10a",
+            "walk": "left"
+          },
+          {
+            "k": "cycle_zone"
+          }
+        ]
+      }
+    ],
+    "edges": {
+      "right": "building",
+      "left": "green",
+      "rightInfo": {
+        "levels": 13,
+        "km": 4.5,
+        "block": {
+          "length": 216.4,
+          "width": 19.4,
+          "fill": 0.67,
+          "parts": 1,
+          "area": 2835
+        },
+        "tint": 3,
+        "type": "residential",
+        "footprint": 2835,
+        "own": {
+          "rect": 0.67,
+          "length": 216.4,
+          "width": 19.4
+        },
+        "around": {
+          "built": 0.17,
+          "green": 0.41
+        },
+        "cornice": 13,
+        "roof": 0,
+        "roofType": 3,
+        "iprKind": 1,
+        "newBuild": false,
+        "area": 268,
+        "src": "ipr",
+        "built": 1978,
+        "panel": 1,
+        "period": 1990,
+        "at": [
+          14.41461,
+          50.12762
+        ]
+      },
+      "leftStyle": "pitched",
+      "rightStyle": "villa_house"
+    }
+  },
+  "proposalEdited": true,
+  "credits": "Data: © IPR Praha (technická mapa, podlažnosti a vývoj zástavby), TSK hl. m. Prahy (parkování) a MHMP, Geoportál Praha (stromy a uliční úseky), CC BY 4.0, upraveno · ortofoto © IPR Praha, 2024 · © přispěvatelé OpenStreetMap (ODbL)\nIlustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0",
+  "licence": "Data podléhají licencím svých zdrojů."
+}

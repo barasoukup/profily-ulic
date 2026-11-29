@@ -60,7 +60,7 @@ globalThis.fetch = async (url, opts) => {
   if (/gs-pub\.praha\.eu|overpass/i.test(u)) throw new Error("IPR and Overpass are not asked by this script");
   if (PRAHA && u.startsWith("/api/")) {
     const q = new URL(u, "http://x");
-    const kind = { "/api/mtvu": "mtvu", "/api/linie": "linie", "/api/parkovani": "parkovani2", "/api/body": "body" }[q.pathname];
+    const kind = { "/api/mtvu": "mtvu", "/api/lines": "linie", "/api/parking": "parkovani2", "/api/points": "body" }[q.pathname]; // the server's cache files
     if (!kind) return missing();
     try { return reply(await fs.readFile(iprCache(kind, q.searchParams.get("bbox")))); } catch { return missing(599); }
   }

@@ -21,7 +21,7 @@ test("obslužná cesta je křižovatka (ne vjezd), ?off=obsluzne vypne", () => {
   const near = nearOf(way);
   assert.ok(Math.abs(awayFromJunctions({ elements: [way, svc] }, frame, near).point[1]) >= 15 - 1e-6);
   assert.ok(Math.abs(awayFromJunctions({ elements: [way, drive] }, frame, near).point[1]) < 0.01);
-  assert.ok(Math.abs(off("obsluzne", () => awayFromJunctions({ elements: [way, svc] }, frame, near)).point[1]) < 0.01);
+  assert.ok(Math.abs(off("serviceroads", () => awayFromJunctions({ elements: [way, svc] }, frame, near)).point[1]) < 0.01);
 });
 
 test("ústí uličky je křižovatka (OSM service=alley i plocha uličky)", () => {
@@ -30,11 +30,11 @@ test("ústí uličky je křižovatka (OSM service=alley i plocha uličky)", () =
   // An alley's area 4 m wide from the kerb (x 5 m) eastwards at the cut.
   const alley = { type: "area", id: -1, tags: { service: "alley" }, geometry: [[5, -2], [40, -2], [40, 2], [5, 2], [5, -2]].map(([x, y]) => ll(x, y)) };
   assert.ok(Math.abs(awayFromJunctions({ elements: [way, alley] }, frame, near).point[1]) >= 6 + 2 - 0.5);
-  assert.ok(Math.abs(off("ulicky", () => awayFromJunctions({ elements: [way, alley] }, frame, near)).point[1]) < 0.01);
+  assert.ok(Math.abs(off("alleys", () => awayFromJunctions({ elements: [way, alley] }, frame, near)).point[1]) < 0.01);
   // An alley way joins even with the service ways off.
   const way2 = line(1, { highway: "residential", name: "A" }, [[0, -100], [0, 0], [0, 100]]);
   const aw = line(2, { highway: "service", service: "alley" }, [[0, 0], [60, 0]]);
-  assert.ok(Math.abs(off("obsluzne", () => awayFromJunctions({ elements: [way2, aw] }, frame, nearOf(way2))).point[1]) >= 15 - 1e-6);
+  assert.ok(Math.abs(off("serviceroads", () => awayFromJunctions({ elements: [way2, aw] }, frame, nearOf(way2))).point[1]) >= 15 - 1e-6);
 });
 
 test("obslužná cesta neodsune řez na křižovatku protější vozovky (Poděbradská č. 20)", () => {
@@ -43,7 +43,7 @@ test("obslužná cesta neodsune řez na křižovatku protější vozovky (Poděb
   const svc = line(3, { highway: "service" }, [[-6, -8], [-60, -8]]), car = line(4, { highway: "service" }, [[6, 12], [60, 12]]);
   const near = nearOf(west), y = (els) => awayFromJunctions({ elements: els }, frame, near).point[1];
   assert.ok(Math.abs(y([west, east, svc, car])) < 0.01, "zůstane");
-  assert.ok(off("protejsi", () => y([west, east, svc, car])) >= 7 - 1e-6);
+  assert.ok(off("opposite", () => y([west, east, svc, car])) >= 7 - 1e-6);
   assert.ok(y([west, east, svc]) >= 7 - 1e-6, "bez křižovatky naproti se odsune");
   // A street joining pushes the cut as before.
   const street = line(3, { highway: "residential", name: "C" }, [[-6, -8], [-60, -8]]);
@@ -60,22 +60,22 @@ function divided() {
 
 test("zpevněný dělicí pás mezi dvěma vozovkami pod osou zůstane pásem", () => {
   const segs = divided();
-  const roads = segs.filter((s) => s.type === "pruh").map((s) => s.width);
-  assert.ok(!segs.some((s) => s.type === "pruh" && s.width < 2.5), segs.map((s) => `${s.type} ${s.width}`).join(" | "));
+  const roads = segs.filter((s) => s.type === "lane").map((s) => s.width);
+  assert.ok(!segs.some((s) => s.type === "lane" && s.width < 2.5), segs.map((s) => `${s.type} ${s.width}`).join(" | "));
   assert.ok(Math.abs(roads.reduce((a, b) => a + b, 0) - 15) < 0.1, "vozovky 7,5 + 7,5 m bez pásu");
   // Without the test (?off=osaroad): the old rule makes the divider a roadway.
-  const old = off("osaroad", divided).filter((s) => s.type === "pruh").reduce((a, s) => a + s.width, 0);
+  const old = off("axismedian", divided).filter((s) => s.type === "lane").reduce((a, s) => a + s.width, 0);
   assert.ok(old > 16, `stará pravidla ${old}`);
 });
 
 test("spočítané pruhy: obousměrka se stáním se dělí od 4 m, bez počtu od 5 m", () => {
-  const segs = () => [{ type: "chodnik", width: 2 }, { type: "parkovani", width: 2.4 }, { type: "pruh", width: 4.3 }, { type: "chodnik", width: 2 }];
+  const segs = () => [{ type: "sidewalk", width: 2 }, { type: "parking", width: 2.4 }, { type: "lane", width: 4.3 }, { type: "sidewalk", width: 2 }];
   const a = segs(); splitTwoWayLane(a, { highway: "residential", lanes: "2" });
-  assert.equal(a.filter((s) => s.type === "pruh").length, 2);
+  assert.equal(a.filter((s) => s.type === "lane").length, 2);
   const b = segs(); splitTwoWayLane(b, { highway: "residential" });
-  assert.equal(b.filter((s) => s.type === "pruh").length, 1);
-  const d = segs().filter((s) => s.type !== "parkovani"); splitTwoWayLane(d, { highway: "residential", lanes: "2" });
-  assert.equal(d.filter((s) => s.type === "pruh").length, 1, "bez stání zůstane jeden pruh");
-  const c = segs(); off("pocetpruhu", () => splitTwoWayLane(c, { highway: "residential", lanes: "2" }));
-  assert.equal(c.filter((s) => s.type === "pruh").length, 1);
+  assert.equal(b.filter((s) => s.type === "lane").length, 1);
+  const d = segs().filter((s) => s.type !== "parking"); splitTwoWayLane(d, { highway: "residential", lanes: "2" });
+  assert.equal(d.filter((s) => s.type === "lane").length, 1, "bez stání zůstane jeden pruh");
+  const c = segs(); off("lanecount", () => splitTwoWayLane(c, { highway: "residential", lanes: "2" }));
+  assert.equal(c.filter((s) => s.type === "lane").length, 1);
 });

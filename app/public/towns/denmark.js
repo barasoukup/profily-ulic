@@ -72,7 +72,7 @@ const RESERVED = /handicap|delebil|ambassade|motorcykel|taxi|turistbus/i;
 export function parkingOrient(type) {
   const m = /skråparkering,\s*(\d+)/i.exec(String(type || ""));
   if (!m) return undefined;
-  return Number(m[1]) >= 85 ? "kolme" : "sikme";
+  return Number(m[1]) >= 85 ? "perpendicular" : "angled";
 }
 // A polygon without a record (no kind, no count, no street) stays parking: in the A/B of 24. 11. 2026 cars stood on
 // one (Nordbanegade), leaving them out made it worse.
@@ -81,7 +81,7 @@ export function kbhParking(json) {
     features: (json?.features || []).flatMap((f) => {
       const p = f.properties || {};
       const orient = parkingOrient(p.p_type);
-      return polygonsOf(f.geometry).map((rings) => ({ attributes: { KIND: RESERVED.test(p.p_ordning || "") ? "specialni" : "useky",
+      return polygonsOf(f.geometry).map((rings) => ({ attributes: { KIND: RESERVED.test(p.p_ordning || "") ? "reserved" : "useky",
         PS_ZPS: Number(p.antal_p_pladser) > 0 ? Number(p.antal_p_pladser) : 1, ...(orient && { ORIENT: orient }) }, geometry: { rings } }));
     }),
   };

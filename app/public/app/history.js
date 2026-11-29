@@ -8,10 +8,10 @@ import { save } from "./storage.js";
 const UNDO_MAX = 50;
 export const undoStack = [], redoStack = [];
 let baseline = null; // the profile as it was after the last change
-const snapshot = () => JSON.stringify({ stav: state.stav, navrh: state.navrh, navrhEdited: state.navrhEdited });
+const snapshot = () => JSON.stringify({ existing: state.existing, proposal: state.proposal, proposalEdited: state.proposalEdited });
 export function resetHistory() {
   undoStack.length = redoStack.length = 0;
-  baseline = state.stav ? snapshot() : null;
+  baseline = state.existing ? snapshot() : null;
   showUndo();
 }
 function showUndo() {
@@ -46,8 +46,8 @@ addEventListener("keydown", (e) => {
   if (e.shiftKey) redo(); else undo();
 });
 export function edited() {
-  if (state.mode === "navrh") state.navrhEdited = true;
-  else if (state.fixing) state.stavEdited = true;
+  if (state.mode === "proposal") state.proposalEdited = true;
+  else if (state.fixing) state.existingEdited = true;
   // Once the design is changed here, the address no longer holds it: a reload keeps the saved work.
   if (location.hash.includes("&")) history.replaceState(null, "", location.hash.split("&")[0]);
   const now = snapshot();

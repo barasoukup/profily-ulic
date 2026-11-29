@@ -16,7 +16,7 @@ export const POINT_CODES = [26015, 75240, 75241, 74110, 83130, 76010];
 export const POINT_WHERE = `CTMTP_KOD IN (${POINT_CODES.join(",")})`;
 export const PARKOVANI =`${IPR}/dop/zony_placeneho_stani/MapServer`;
 // Parking sections (layer 3) and special stalls: ZTP (5, 6), deliveries (7), special (8).
-export const PARKING_LAYERS = { 3: "useky", 5: "ztp", 6: "ztp", 7: "zasobovani", 8: "specialni" };
+export const PARKING_LAYERS = { 3: "useky", 5: "disabled", 6: "disabled", 7: "loading", 8: "reserved" };
 export const parkingFields = (layer) => (String(layer) === "3" ? "ZPS_ID,TYPZONY,PS_ZPS" : "ZPS_ID");
 export const PODLAZNOST = "https://mp.iprpraha.cz/arcgis/rest/services/Hosted/URK_CUR_URK_SS_PODLAZNOST_P/FeatureServer/0/query";
 export const PODLAZNOST_FIELDS = "pocet_podlazi,ustup_stres,podlaz_celk,strecha,typ,nova_budova,SHAPE__Area";

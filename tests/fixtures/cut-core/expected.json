@@ -30,7 +30,7 @@
     "art": "hradec",
     "artLabel": "Ilustrace",
     "artTitle": "Kreslit domy a mobiliář (vypnuto: ilustrace Streetmixu)",
-    "emptyImg": "praha/t3-inbound.svg",
+    "emptyImg": "prague/t3-inbound.svg",
     "innerKm": 0,
     "estateKm": 0.5,
     "example": "49.907481, 16.442219",
@@ -60,7 +60,7 @@
      "reeds-left": "reeds-left",
      "reeds-right": "reeds-right"
     },
-    "like": "cesko",
+    "like": "czechia",
     "credit": "technická mapa © {kraj}, IS DMVS ČÚZK, RÚIAN © ČÚZK, 2026 (CC BY 4.0, upraveno)",
     "server": "ČÚZK",
     "dataShort": "technická mapa (ČÚZK), RÚIAN a OSM",
@@ -91,31 +91,32 @@
     },
     "note": ""
    },
-   "stav": {
+   "existing": {
     "segments": [
      {
-      "type": "pruh",
+      "type": "lane",
       "width": 3.3,
       "source": "osm",
       "dir": "backward"
      },
      {
-      "type": "pruh",
+      "type": "lane",
       "width": 3.3,
       "source": "osm",
       "dir": "forward"
      }
     ],
     "edges": {
-     "right": "zelen",
-     "left": "zelen"
+     "right": "green",
+     "left": "green"
     }
    },
    "credits": [
     "Data: technická mapa © Královéhradecký kraj, IS DMVS ČÚZK, RÚIAN © ČÚZK, 2026 (CC BY 4.0, upraveno) · ortofoto © ČÚZK, 2025 (CC BY 4.0) · obruby vozovky: model AI učený na mapách povrchů © IPR Praha, Stadt Wien – data.wien.gv.at (CC BY 4.0), Geoportal Berlin (dl-de/zero-2-0), Freie und Hansestadt Hamburg (dl-de/by-2-0) · © přispěvatelé OpenStreetMap (ODbL)",
     "Ilustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0"
    ],
-   "errors": []
+   "errors": [],
+   "canvasDrawn": 10
   }
  },
  {
@@ -208,21 +209,21 @@
     "sources": {},
     "note": ""
    },
-   "stav": {
+   "existing": {
     "segments": [
      {
-      "type": "chodnik",
+      "type": "sidewalk",
       "width": 1.95,
-      "source": "pasport",
+      "source": "passport",
       "items": [
        {
-        "kind": "lampa",
+        "kind": "lamp",
         "f": 0.123
        }
       ]
      },
      {
-      "type": "pruh",
+      "type": "lane",
       "width": 3.5,
       "source": "osm",
       "dir": "forward",
@@ -233,24 +234,24 @@
       ]
      },
      {
-      "type": "zelen",
+      "type": "green",
       "width": 3.5,
-      "source": "odhad"
+      "source": "estimate"
      },
      {
-      "type": "stromorad",
+      "type": "tree_row",
       "width": 3,
-      "source": "odhad"
+      "source": "estimate"
      },
      {
-      "type": "plocha",
+      "type": "paved_area",
       "width": 13.75,
       "source": "dtm"
      }
     ],
     "edges": {
-     "right": "volno",
-     "left": "budova",
+     "right": "open",
+     "left": "building",
      "leftInfo": {
       "levels": 2,
       "km": 0.9,
@@ -292,7 +293,8 @@
     "Data: © Statutární město Jihlava (pasport komunikací, parkování CC BY-SA, mobiliář), RÚIAN a katastr © ČÚZK, 2026 (CC BY 4.0, upraveno) · © přispěvatelé OpenStreetMap (ODbL)",
     "Ilustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0"
    ],
-   "errors": []
+   "errors": [],
+   "canvasDrawn": 10
   }
  }
 ]

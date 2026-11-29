@@ -15,21 +15,21 @@ const NL_LANE_BY_GROUP = {
 };
 function limitsNL(s, segs, i) {
   // Parallel parking beside (the figures of CROW-Fietsberaad 2014 are for it, not for perpendicular or angled bays).
-  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parkovani" && !["kolme", "sikme"].includes(x.orient));
+  const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking" && !["perpendicular", "angled"].includes(x.orient));
   switch (s.type) {
-    case "chodnik": case "chodnik_kola":
+    case "sidewalk": case "sidewalk_bikes":
       return { min: 1.8, zaklad: 2, why: t("country.nl.sidewalkClearWalkingWidth") };
-    case "pruh": case "pruh_piktokoridor":
+    case "lane": case "sharrow_lane":
       if (s.turn) return null;
       return NL_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || null;
-    case "cyklopruh": case "ochranny_pruh":
+    case "cycle_lane": case "advisory_cycle_lane":
       return parking ? { min: 1.7, zaklad: 2, why: t("country.nl.cycleLaneBesideParallel") }
         : { min: 1.5, zaklad: 2, why: t("country.nl.cycleLaneFietsstrookBase") };
-    case "cyklostezka":
+    case "cycle_track":
       return { min: 2, zaklad: 2.2, why: t("country.nl.oneWayCycleTrack") };
-    case "parkovani":
-      if (s.orient === "sikme") return null;
-      return s.orient === "kolme" ? { min: 5, zaklad: 5, why: t("country.nl.perpendicularParking25") }
+    case "parking":
+      if (s.orient === "angled") return null;
+      return s.orient === "perpendicular" ? { min: 5, zaklad: 5, why: t("country.nl.perpendicularParking25") }
         : { min: 2, zaklad: 2, why: t("country.nl.parallelParking26") };
     default:
       return null;
@@ -40,19 +40,19 @@ function limitsNL(s, segs, i) {
 // official works in the public domain, art. 11 Auteurswet). The plates (onderborden) are not drawn: a sign with one is
 // left out (alone it would forbid what the plate allows). The Netherlands has no sign for a footway shared with
 // cyclists (C 9a, C 10a), a cycle street or a shared zone; a cycle lane is a marking.
-const NL_CODE = { b1: "C1", b11: "C12", b8: "C14", b30: "C16", b20a: "A1", b28: "E2", b29: "E1", c8a: "G11", c7a: "G7", ip11a: "E4", ztp: "E6",
-  ip12: "E9", ip14a: "G1", ip15a: "G3", ip20a: "F13", zona30: "A1 zone", ip26a: "G5", ip27a: "G7 zone" };
-const NL_FILE = { b1: "C1", b11: "C12", b8: "C14", b30: "C16", b28: "E2", b29: "E1", c8a: "G11", c7a: "G7", ip11a: "E4", ztp: "E6", ip12: "E9",
-  ip14a: "G1", ip15a: "G3", ip20a: "F13", zona30: "A1_30_Zone", ip26a: "G5", ip27a: "G7_Zone" };
+const NL_CODE = { b1: "C1", b11: "C12", b8: "C14", b30: "C16", b20a: "A1", b28: "E2", b29: "E1", c8a: "G11", c7a: "G7", ip11a: "E4", disabled: "E6",
+  ip12: "E9", ip14a: "G1", ip15a: "G3", ip20a: "F13", zone30: "A1 zone", ip26a: "G5", ip27a: "G7 zone" };
+const NL_FILE = { b1: "C1", b11: "C12", b8: "C14", b30: "C16", b28: "E2", b29: "E1", c8a: "G11", c7a: "G7", ip11a: "E4", disabled: "E6", ip12: "E9",
+  ip14a: "G1", ip15a: "G3", ip20a: "F13", zone30: "A1_30_Zone", ip26a: "G5", ip27a: "G7_Zone" };
 const NL_SPEEDS = [20, 30, 50, 60, 70, 80, 100, 120, 130];
 function signFile(s, seg) {
   const dir = s.dir ?? seg?.dir;
   // C3 where the lane goes away (a one-way road), C2 where it comes towards the viewer; C2 with cyclists in
   // contraflow would need the plate "uitgezonderd fietsers" (not drawn: left out), C3 holds for them too.
-  if (s.k === "oneway") return dir === "backward" ? (s.plate === "protismer" ? null : "C2") : "C3";
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? null : "C2") : "C3";
   if (s.k === "b20a") return NL_SPEEDS.includes(s.v) ? `A1-${s.v}` : null;
   // Only the forms of parking are no plate of their own (the E4 alone); the disabled are inside E6.
-  if (s.plate && !["podelne", "kolme", "sikme"].includes(s.plate) && s.k !== "ztp") return null;
+  if (s.plate && !["parallel", "perpendicular", "angled"].includes(s.plate) && s.k !== "disabled") return null;
   return NL_FILE[s.k] || null;
 }
 const plateFile = () => null;

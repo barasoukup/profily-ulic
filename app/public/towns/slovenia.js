@@ -55,7 +55,7 @@ export function gursBuilding(p) {
   const top = num(p.VISINA_H2), base = num(p.VISINA_H3) > 0 ? num(p.VISINA_H3) : num(p.VISINA_H1);
   const h = top - base;
   const height = h > 1 && h < 300 ? Math.round(h * 10) / 10 : undefined;
-  const attic = !off("podkrovi") && floors >= ATTIC.min && floors <= ATTIC.max && height && height < ATTIC.perFloor * floors + ATTIC.roof ? 1 : 0;
+  const attic = !off("attic") && floors >= ATTIC.min && floors <= ATTIC.max && height && height < ATTIC.perFloor * floors + ATTIC.roof ? 1 : 0;
   const walls = String(p.NOSILNE_KONSTRUKCIJE_NAZIV_SL || "");
   const solid = /opeka|kamen|les|zidan/i.test(walls) || undefined;
   const flats = num(p.STEVILO_STANOVANJ), shops = num(p.STEVILO_POSLOVNIH_PROSTOROV);
