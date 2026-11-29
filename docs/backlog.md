@@ -393,6 +393,16 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - Bára 29. 11. 2026: rozlišovat podle značek obytnou zónu (OSM `living_street`, značka `ip26a`) a sdílenou zónu (jen podle
   `traffic_sign` IZ 10a, OSM jiný tag nemá); cyklistická ulice/zóna už značku má (`cyklozona` z `cyclestreet`/`bicycle_road`,
   `signs.js zoneSigns`), kreslí se jako vozovka s pruhem.
+- Zadání (Bára 29. 11. 2026, schváleno):
+  - Co `living_street` znamená, určí stát (`countries/<ISO>.js`): CZ, DE, AT, NL, BE obytná zóna; CH, FR sdílená
+    (Begegnungszone, zone de rencontre). V Česku sdílená zóna jen podle `traffic_sign` IZ 10a; obecně i `shared_space=yes`.
+  - Obytná zóna: v pruhu chodci (i hrající si děti, kočárek), kola a pomalé auto, **i když má obruby a chodníky**.
+  - Sdílená zóna: chodci (s taškami), kola a auto; bez hrajících si dětí.
+  - Cyklistická ulice: kola uprostřed pruhu, auto jen když ho OSM pouští (`motor_vehicle=yes|destination`), chodci na chodníku.
+  - Jednolitá plocha (sdílený prostor bez obrub) jen kde opravdu je: mapa povrchů s jednou plochou od fasády k fasádě,
+    nebo OSM `living_street` bez `sidewalk` a bez obruby v datech; jinak zůstane dělení s obrubami.
+  - Při exportu do Streetmixu pruh. A/B asi 30 ulic ve více státech, vypínač, regrese.
+  - Začít až po opravách z recenze přestavby (sahá na `draw/`, `derive/`, značky a překlady).
 
 ## Přehrávka v prohlížeči: pole `compare` není stálé (28. 11. 2026)
 - ~~viz níže~~ Opraveno 28. 11. 2026: `fit.js fitPhone` dopasuje popisky v dalším snímku (`requestAnimationFrame`), přehrávka na
