@@ -344,7 +344,7 @@ kodéru map5-3, hlava se 4 třídami (nic, stání, šrafy, zastávka; zastávka
 log p(stání) − log p(zbytek), aplikace ho čte beze změny; nový výstup `hatch` (šrafy nebo zastávka) aplikace zatím nečte.
 Učeno na 101 výřezech a dál na mapách Vídně, Berlína a Hamburku (ať větev nezapomene), 29 výřezů (22 %, Výškovická vždy)
 odloženo. Dvě varianty: hatch-1 (váha map 1) a hatch-2 (váha map 3), vybrána hatch-2. `app/public/ai/street-hatch.onnx`
-5,47 MB (starý 5,47 MB), zapíná `?aimodel=street-hatch` (záznam v `flags.js`), výchozí model se nemění.
+5,47 MB (starý 5,47 MB), zapínal `?aimodel=street-hatch`; Bára 29. 11. 2026 nezapínat, soubor z webu vyndaný (mimo git v `data/ai-seg/runs/hatch-2/both-int8.onnx`).
 
 | odložené výřezy (29), práh 0,4 | starý | hatch-1 | hatch-2 |
 |---|---|---|---|

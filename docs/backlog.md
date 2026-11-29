@@ -60,6 +60,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
   Zpráva `evaluation/orthophoto/REPORT.md`, oddíl „Šrafy a auta z modelu“. 29. 11. 2026 (větev `hatch-model`): 130 výřezů
   označeno, model přeučený (`?aimodel=street-hatch`), odložené výřezy lépe, slepé A/B 6 : 8 neprůkazné; zbývá Bářino
   rozhodnutí, regrese Prahy a Brna a prohlížeč v komplexním ověření.
+  Bára 29. 11. 2026: nezapínat; soubor z webu vyndaný (model leží mimo git v `data/ai-seg/runs/hatch-2/both-int8.onnx`,
+  k pokusu zkopírovat do `app/public/ai/street-hatch.onnx` a `?aimodel=street-hatch`).
 - Zeď nebo plot za ulicí: profil v Lipsku končil 1,3 m před zdí (opraveno `?off=murkonec`); pravidlo „nový řez až
   ke zdi do 40 m“ (~~`?nastenu=1`~~) na 70 řezech nic nezměnilo, vypnuto (smazáno 28. 11. 2026, `docs/decisions.md`).
 - Bulváry se zelení uprostřed: německé mapy povrchů (`towns/germany.js` STREET) mohou řez vystředěný v zeleném pásu
