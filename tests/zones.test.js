@@ -74,15 +74,12 @@ test("jednolitá plocha jen bez obrub: jedna vozovka mapy od fasády k fasádě"
   assert.deepEqual(q.segments.map((s) => [s.type, s.zone]), [["shared_space", "shared"]]);
 });
 
-test("jednolitá plocha v odhadu jen tam, kde OSM říká sidewalk=no; s plochou nebo chodníkem v datech zůstává pruh", () => {
+test("jednolitá plocha jen z mapy povrchů, v odhadu nikdy (ani při sidewalk=no); s plochou v datech zůstává pruh", () => {
   const est = () => ({ segments: [seg("pruh", 4.5, "odhad")] });
-  const a = est();
-  markZones(a, { ...living, sidewalk: "no" }, { code: "DE" });
-  assert.equal(a.segments[0].type, "shared_space");
-  for (const tags of [living, { ...living, sidewalk: "both" }]) {
+  for (const tags of [living, { ...living, sidewalk: "no" }, { ...living, sidewalk: "both" }]) {
     const b = est();
     markZones(b, tags, { code: "DE" });
-    assert.equal(b.segments[0].type, "pruh", "chybějící značka chodníku v OSM není důkaz");
+    assert.equal(b.segments[0].type, "pruh", "odhad z OSM a ortofota sdílený prostor nedělá (Bára 29. 11. 2026)");
   }
   const c = { segments: [seg("plocha", 1), seg("pruh", 3)] };
   markZones(c, living, { code: "CZ", measured: true });
