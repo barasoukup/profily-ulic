@@ -451,3 +451,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - hr „Zona susreta“?
   - hu „Megosztott övezet“ bez ustáleného termínu.
   - et sdílená zóna a sdílený prostor stejně („Jagatud ruum“).
+
+- Jazyky po revizi Fable 30. 11. 2026 (b355302d), k rodilým mluvčím:
+  - mt: nejslabší jazyk;
+  - doporučený cyklopruh nejednotný (it třikrát, pl, fi);
+  - pruh pro autobusy (pt, ro);
+  - „mapa povrchů“ jako novotvar (nl oppervlakkenkaart, da fladekort);
+  - de „Planung“ vs „Entwurf“ pro Návrh;
+  - fr patička ponechala „Flächen-Mehrzweckkarte“, it ji přeložila;
+  - sl Vilna → Vilnius;
+  - es `shares.movingCars` „Coches en circulación“ ověřit šířku v legendě grafu.
