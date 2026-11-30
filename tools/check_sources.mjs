@@ -50,7 +50,7 @@ const json = (f) => { const u = new URL(`../app/public/${f}`, import.meta.url); 
 cityModule.loadBounds(json("towns.json"));
 cityModule.loadStates({ ...json("states.json"), ...json("states-america.json") });
 if (json("towns-sk.json")) cityModule.loadSkTowns(json("towns-sk.json"));
-for (const f of fs.readdirSync(new URL("../app/public/", import.meta.url)).filter((f) => /^mesta-[a-z]{2}\.json$/.test(f))) cityModule.loadTowns(json(f));
+for (const f of fs.readdirSync(new URL("../app/public/", import.meta.url)).filter((f) => /^towns-[a-z]{2}\.json$/.test(f))) cityModule.loadTowns(json(f));
 
 const only = process.argv.slice(2);
 const pause = process.env.CHECK_PAUSE ? Number(process.env.CHECK_PAUSE) : 15000; // ms before a failed check is asked again
