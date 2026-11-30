@@ -362,7 +362,7 @@ const itemWidth = (it) => (it.kind === "bike_rack" && it.along ? 0.8 : ITEM_W[it
 // The zone of a lane or a shared space (zones.js): who is drawn in it (Bára 29. 11. 2026).
 function zoneSelect(s, done) {
   const zone = document.createElement("select");
-  const names = { home: tr("app.zoneHome"), shared: tr("app.zoneShared"), cycle: tr("app.zoneCycle"), cycleCars: tr("app.zoneCycleCars") };
+  const names = { home: tr("app.zoneHome"), shared: tr("app.zoneShared"), ...country.cycleNames() };
   for (const [v, label] of [["", tr("app.zoneNone")], ...ZONES.map((k) => [k, names[k]])]) zone.add(new Option(label, v, false, (s.zone || "") === v));
   zone.onchange = () => { if (zone.value) s.zone = zone.value; else delete s.zone; s.source = "user"; done(); };
   return zone;

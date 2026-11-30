@@ -1,6 +1,7 @@
 // Czechia (CZ): the Czech rules of countries/default.js, with what a place in no state the app knows lacks. Its cities'
 // data are city.js and towns/.
 import base, { CZ_SIGNS, lawNote } from "./default.js";
+import { t } from "../i18n.js";
 
 /** @type {import("../types.js").Country} */
 export default {
@@ -23,4 +24,7 @@ export default {
   estimateBuildings: "ruian",
   // A shared zone only by its sign IZ 10a in traffic_sign (Bára 29. 11. 2026: OSM has no other tag for it here).
   sharedZone: (tags) => /\bIZ ?10a\b/i.test(String(tags.traffic_sign || "")),
+  // The zóna pro cyklisty (IZ 9a), not a cycle street (Bára 30. 11. 2026: a zone is signed on every entry and holds on
+  // the next streets until it ends; for the profile the same).
+  cycleNames: () => ({ cycle: t("app.zoneCycle"), cycleCars: t("app.zoneCycleCars") }),
 };

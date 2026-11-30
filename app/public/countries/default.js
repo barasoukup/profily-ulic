@@ -171,6 +171,10 @@ export default {
   livingStreet: "home",
   // A shared zone besides living_street: OSM's shared_space=yes, or the sign IZ 10a in traffic_sign.
   sharedZone: (tags) => tags.shared_space === "yes" || IZ10A.test(String(tags.traffic_sign || "")),
+  // The names of the cycle zone kinds in the Zone menu (zones.js "cycle", "cycleCars"; Bára 30. 11. 2026): a cycle
+  // street (Fahrradstraße, fietsstraat, vélorue) where the state has no other; Czechia names its own zóna pro cyklisty
+  // (IZ 9a, signed as a zone on every entry, CZ.js), drawn the same.
+  cycleNames: () => ({ cycle: t("app.cycleStreet"), cycleCars: t("app.cycleStreetCars") }),
   // The search services asked where the map shows the state (ids of services in search/registry.js), besides RÚIAN.
   search: [],
   // What the state decides by the place of the cut, set on the city (app.js): async (lon, lat) → { … }, or null.

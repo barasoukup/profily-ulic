@@ -145,6 +145,8 @@ const SK_ART = { slovakia: { ...skArt(false, false, false), "bus-inbound": "bus-
 export default {
   ...base,
   code: "SK",
+  // The Slovak name of the cycle street (sign 323, the review of Slovakia).
+  cycleNames: () => ({ cycle: t("country.sk.cycleStreet"), cycleCars: t("country.sk.cycleStreetCars") }),
   bounds: [16.8, 47.7, 22.6, 49.7],
   halfKerbNote: lawNote("§ 23 ods. 1 zák. 8/2009 Z. z."),
   // The law's parking as everywhere (§ 23 ods. 1 zák. 8/2009 Z. z., 3 m per direction as Czechia's § 25 odst. 3). Off until
