@@ -81,7 +81,8 @@ Struktura je všude stejná: stát → město → zdroje (`docs/architecture-cou
 - **Stát** je modul `countries/<ISO>.js` (`CZ.js`, `SK.js`, `AT.js`; `default.js` pro místo mimo známé státy a výchozí
   hodnoty všech vlastností): normy (`limits`, `contraflow`, `tramBelt`), zákon o stání (`freeLane`, `halfKerbNote`,
   `parkGuess`), značky (`signs`), ortofoto (`bedOrtho`, `laneOrtho`), ilustrace měst státu (`art`, `artAt`), vzhled domů
-  (`socialistLooks`), služby hledání (`search`), panorama, hlášky. `setCity` nastaví vedle `city` i `country` (modul státu);
+  (`socialistLooks`), služby hledání (`search`), zóny (`livingStreet`, `sharedZone`, `cycleNames`: obecně cyklistická ulice,
+  v Česku zóna pro cyklisty, Bára 30. 11. 2026), panorama, hlášky. `setCity` nastaví vedle `city` i `country` (modul státu);
   `city.country` zůstává kód ISO. Mimo `countries/` není žádná podmínka na stát.
 - **České jen v Česku** (Bára 26. 11. 2026: „ČÚZK jen Česko“): `default.js` (cizina) nemá žádné české zdroje ani
   vlastnosti: ortofoto `laneOrtho: "none"`, bez panoramat Mapy.com, bez značek (jako USA a Kanada), poznámka o stání

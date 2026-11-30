@@ -249,4 +249,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {object} art the state's illustrations by city id
  * @property {boolean|((city: any) => boolean)} socialistLooks
  * @property {string[]} search the search services besides RÚIAN
+ * @property {string|((tags: object) => string|null)} livingStreet what OSM's living_street is (zones.js)
+ * @property {(tags: object) => boolean} sharedZone a shared zone besides living_street (zones.js)
+ * @property {() => ({ cycle: string, cycleCars: string })} cycleNames the names of the cycle zone kinds (the Zone menu, the sign)
  */

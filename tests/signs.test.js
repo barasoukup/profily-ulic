@@ -249,3 +249,16 @@ test("jednosměrka ne tam, kde je ulice rozdělená na dvě jednosměrné vozovk
   const same = deriveSigns({ segments: [{ type: "lane", dir: "forward" }, { type: "shoulder" }], extent: [0, 10], roads: [{ s: 6, e: 10, tags: a, fwd: true }, { s: 0, e: 4, tags: b, fwd: true }] }, a);
   assert.deepEqual(keys(same.segments[0].signs), ["oneway"]);
 });
+
+// The cycle zone kinds named by the state (Bára 30. 11. 2026): every state has both names, the sign says the same as
+// the Zone menu (a cycle street; in Czechia the zóna pro cyklisty).
+test("cycle zone names: every state, the sign as the menu", async () => {
+  const { countryOf, COUNTRIES } = await import("../app/public/countries/index.js");
+  const { signLabel } = await import("../app/public/signs.js");
+  for (const code of [...Object.keys(COUNTRIES), null]) {
+    const n = countryOf(code).cycleNames();
+    assert.ok(n.cycle && n.cycleCars, `${code}: ${JSON.stringify(n)}`);
+    if (code !== "SK") assert.ok(signLabel({ k: "cycle_zone" }, code).includes(n.cycle), `${code}: ${signLabel({ k: "cycle_zone" }, code)}`);
+  }
+  assert.equal(signLabel({ k: "cycle_zone" }, "CZ"), "IZ 9a Zóna pro cyklisty");
+});

@@ -78,7 +78,10 @@ export const signChoice = (x) => SIGN_CHOICES[`${x.k}+${x.plate}`];
 // label keeps its name in the language of the page and takes that state's number (SK: vyhláška 30/2020 Z. z.).
 export function signLabel(x, country = "CZ") {
   const own = signChoice(x);
-  const label = own ? own.label : SIGNS[x.k] + (typeof x.v === "number" ? ` ${x.v} km/h` : "") + (x.plate ? ` (${PLATE_LABEL[x.plate]})` : "");
+  // The cycle zone's sign takes the state's name of it (countries/<ISO>.js cycleNames: a cycle street, in Czechia the
+  // zóna pro cyklisty; Bára 30. 11. 2026), the Czech code first as every label, for the state to swap.
+  const name = x.k === "cycle_zone" ? `IZ 9a ${countryOf(country).cycleNames().cycle}` : SIGNS[x.k];
+  const label = own ? own.label : name + (typeof x.v === "number" ? ` ${x.v} km/h` : "") + (x.plate ? ` (${PLATE_LABEL[x.plate]})` : "");
   const of = countryOf(country).signs.label;
   return of ? of(x, own, label, PLATE_LABEL) : label;
 }
