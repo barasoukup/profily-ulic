@@ -10,8 +10,9 @@
 // The gabled looks (the North Sea step, neck and bell gable, the Hanseatic house of Tallinn) draw the gable's outline
 // above the side view (Bára 23. 11. 2026: approved, drawn by default for the old houses the rules pick); ?gable=0 turns
 // them off (the cornice brick house, the look left as it was).
-import { flag } from "./flags.js";
+import { flag, offOf } from "./flags.js";
 const STIT = flag("gable");
+const off = offOf("PROFILY_CA");
 // The gable cut by the frame (two thirds of a wider house: the house runs on past the cut like the others; Bára
 // 23. 11. 2026 chose it over the whole symmetric gable, which ?gable=full still draws).
 export const LOOKS = { gables: STIT !== "0", gableCut: STIT !== "full" };
@@ -23,6 +24,20 @@ export const LOOKS = { gables: STIT !== "0", gableCut: STIT !== "full" };
 export const SMALL_HOUSE_AREA = 250, SMALL_BLOCK_AREA = 450, SMALL_BLOCK_PARTS = 3;
 export const smallHouse = (info) => info?.footprint > 0 && info.footprint <= SMALL_HOUSE_AREA
   && !!info.block && info.block.parts <= SMALL_BLOCK_PARTS && info.block.area <= SMALL_BLOCK_AREA;
+
+// The floors of a house abroad of which OSM knows nothing (no floors, height, year, roof, type) and that is no small house
+// alone (Bára 30. 11. 2026: Goethestraße 22, Doberlug-Kirchhain, a row of low houses drawn as five-floor tenements). Five was
+// the default of the tenement; 73 such houses with a Mapillary photo (AT, BE, DE, DK, PL, two judges) have 3.4 floors on
+// average (roof floor counted): 3 where the ground round is little built over (a town or a village: built share within
+// 80 m up to ROW_LOW_BUILT), else 4. Mean error 1.75 floors with 5, 1.26 with 4, 1.11 with this rule, in the dense cities too
+// (0.98 against 1.13); evaluation/row-houses/REPORT.md. Without the surroundings (a saved cut) or with ?off=rowfloors: the
+// look's own default. The caller says that the place is abroad (no register, no city centre).
+export const ROW_LOW_BUILT = 0.25, ROW_FLOORS_LOW = 3, ROW_FLOORS = 4;
+export const unknownFloors = (info) => {
+  if (off("rowfloors") || !info?.around || !info.block) return undefined;
+  if (info.levels || info.height || info.start || info.built || info.roofShape || info.type || info.panel || smallHouse(info)) return undefined;
+  return info.around.built <= ROW_LOW_BUILT ? ROW_FLOORS_LOW : ROW_FLOORS;
+};
 
 // A panel house abroad (Bára 27. 11. 2026: Leipzig, two town houses of 6 floors drawn as panel houses): the shape alone makes
 // one only as a long compact slab, filling its box (a street row of town houses in a bent line does not: its 4 parts

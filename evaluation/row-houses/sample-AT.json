@@ -1,0 +1,491 @@
+{
+ "stat": {
+  "draws": 243,
+  "houses": 234,
+  "unknown": 94,
+  "small": 45,
+  "noPhoto": 33
+ },
+ "rows": [
+  {
+   "id": "AT01",
+   "iso": "AT",
+   "town": "dornbirn",
+   "far": false,
+   "kmBig": 1.8,
+   "point": [
+    9.7437587,
+    47.3960347
+   ],
+   "pano": true,
+   "off": 107.3,
+   "footprint": 301,
+   "block": {
+    "length": 31,
+    "width": 11.9,
+    "fill": 0.81,
+    "parts": 1,
+    "area": 301
+   },
+   "own": {
+    "rect": 0.81,
+    "length": 31,
+    "width": 11.9
+   },
+   "around": {
+    "built": 0.24,
+    "green": 0
+   }
+  },
+  {
+   "id": "AT02",
+   "iso": "AT",
+   "town": "innsbruck",
+   "far": false,
+   "kmBig": 2,
+   "point": [
+    11.4128531,
+    47.2564852
+   ],
+   "pano": true,
+   "off": 77.4,
+   "footprint": 582,
+   "block": {
+    "length": 170.7,
+    "width": 23.5,
+    "fill": 0.58,
+    "parts": 4,
+    "area": 2338
+   },
+   "own": {
+    "rect": 0.75,
+    "length": 48.8,
+    "width": 16
+   },
+   "around": {
+    "built": 0.34,
+    "green": 0.06
+   }
+  },
+  {
+   "id": "AT03",
+   "iso": "AT",
+   "town": "wien",
+   "far": true,
+   "kmBig": 12,
+   "point": [
+    16.4880368,
+    48.2854333
+   ],
+   "pano": false,
+   "off": -19.2,
+   "footprint": 425,
+   "block": {
+    "length": 34.1,
+    "width": 28.3,
+    "fill": 0.44,
+    "parts": 1,
+    "area": 425
+   },
+   "own": {
+    "rect": 0.44,
+    "length": 34.1,
+    "width": 28.3
+   },
+   "around": {
+    "built": 0.17,
+    "green": 0
+   }
+  },
+  {
+   "id": "AT04",
+   "iso": "AT",
+   "town": "linz",
+   "far": true,
+   "kmBig": 13.8,
+   "point": [
+    14.1011705,
+    48.2913791
+   ],
+   "pano": false,
+   "off": 11.3,
+   "footprint": 698,
+   "block": {
+    "length": 35.7,
+    "width": 35.5,
+    "fill": 0.55,
+    "parts": 1,
+    "area": 698
+   },
+   "own": {
+    "rect": 0.55,
+    "length": 35.7,
+    "width": 35.5
+   },
+   "around": {
+    "built": 0.07,
+    "green": 0
+   }
+  },
+  {
+   "id": "AT05",
+   "iso": "AT",
+   "town": "stpoelten",
+   "far": false,
+   "kmBig": 0.6,
+   "point": [
+    15.625471,
+    48.2103267
+   ],
+   "pano": false,
+   "off": 32.5,
+   "footprint": 457,
+   "block": {
+    "length": 184.2,
+    "width": 172.2,
+    "fill": 0.27,
+    "parts": 9,
+    "area": 8636
+   },
+   "own": {
+    "rect": 0.9,
+    "length": 35,
+    "width": 14.5
+   },
+   "around": {
+    "built": 0.42,
+    "green": 0
+   }
+  },
+  {
+   "id": "AT06",
+   "iso": "AT",
+   "town": "stpoelten",
+   "far": false,
+   "kmBig": 1.8,
+   "point": [
+    15.6500718,
+    48.2020696
+   ],
+   "pano": false,
+   "off": -21.5,
+   "footprint": 895,
+   "block": {
+    "length": 95.1,
+    "width": 81.4,
+    "fill": 0.46,
+    "parts": 5,
+    "area": 3524
+   },
+   "own": {
+    "rect": 0.64,
+    "length": 42.9,
+    "width": 32.6
+   },
+   "around": {
+    "built": 0.24,
+    "green": 0
+   }
+  },
+  {
+   "id": "AT07",
+   "iso": "AT",
+   "town": "graz",
+   "far": true,
+   "kmBig": 13.9,
+   "point": [
+    15.5443487,
+    47.1742345
+   ],
+   "pano": false,
+   "off": -25,
+   "footprint": 268,
+   "block": {
+    "length": 32.1,
+    "width": 19.7,
+    "fill": 0.42,
+    "parts": 1,
+    "area": 268
+   },
+   "own": {
+    "rect": 0.42,
+    "length": 32.1,
+    "width": 19.7
+   },
+   "around": {
+    "built": 0.08,
+    "green": 0.38
+   }
+  },
+  {
+   "id": "AT08",
+   "iso": "AT",
+   "town": "innsbruck",
+   "far": false,
+   "kmBig": 1.3,
+   "point": [
+    11.4063213,
+    47.2765564
+   ],
+   "pano": false,
+   "off": 12.9,
+   "footprint": 365,
+   "block": {
+    "length": 183.1,
+    "width": 90.2,
+    "fill": 0.38,
+    "parts": 19,
+    "area": 6337
+   },
+   "own": {
+    "rect": 0.51,
+    "length": 28.5,
+    "width": 25.4
+   },
+   "around": {
+    "built": 0.32,
+    "green": 0.11
+   }
+  },
+  {
+   "id": "AT09",
+   "iso": "AT",
+   "town": "graz",
+   "far": true,
+   "kmBig": 13.4,
+   "point": [
+    15.2649801,
+    47.0898217
+   ],
+   "pano": false,
+   "off": 5.2,
+   "footprint": 288,
+   "block": {
+    "length": 27.1,
+    "width": 20.8,
+    "fill": 0.51,
+    "parts": 1,
+    "area": 288
+   },
+   "own": {
+    "rect": 0.51,
+    "length": 27.1,
+    "width": 20.8
+   },
+   "around": {
+    "built": 0.07,
+    "green": 0.22
+   }
+  },
+  {
+   "id": "AT10",
+   "iso": "AT",
+   "town": "salzburg",
+   "far": false,
+   "kmBig": 1.2,
+   "point": [
+    13.0348136,
+    47.7913833
+   ],
+   "pano": false,
+   "off": -9.7,
+   "footprint": 255,
+   "block": {
+    "length": 25.3,
+    "width": 13.1,
+    "fill": 0.77,
+    "parts": 1,
+    "area": 255
+   },
+   "own": {
+    "rect": 0.77,
+    "length": 25.3,
+    "width": 13.1
+   },
+   "around": {
+    "built": 0.2,
+    "green": 0.07
+   }
+  },
+  {
+   "id": "AT11",
+   "iso": "AT",
+   "town": "wien",
+   "far": false,
+   "kmBig": 2.8,
+   "point": [
+    16.3381809,
+    48.1994872
+   ],
+   "pano": false,
+   "off": 9.9,
+   "footprint": 271,
+   "block": {
+    "length": 20.6,
+    "width": 14.8,
+    "fill": 0.89,
+    "parts": 1,
+    "area": 271
+   },
+   "own": {
+    "rect": 0.89,
+    "length": 20.6,
+    "width": 14.8
+   },
+   "around": {
+    "built": 0.28,
+    "green": 0.2
+   }
+  },
+  {
+   "id": "AT12",
+   "iso": "AT",
+   "town": "innsbruck",
+   "far": false,
+   "kmBig": 2,
+   "point": [
+    11.396805,
+    47.2860199
+   ],
+   "pano": true,
+   "off": 93.7,
+   "footprint": 545,
+   "block": {
+    "length": 43,
+    "width": 18.1,
+    "fill": 0.7,
+    "parts": 1,
+    "area": 545
+   },
+   "own": {
+    "rect": 0.7,
+    "length": 43,
+    "width": 18.1
+   },
+   "around": {
+    "built": 0.13,
+    "green": 0
+   }
+  },
+  {
+   "id": "AT13",
+   "iso": "AT",
+   "town": "klagenfurt",
+   "far": false,
+   "kmBig": 2.3,
+   "point": [
+    14.3217223,
+    46.6070657
+   ],
+   "pano": false,
+   "off": 6.4,
+   "footprint": 364,
+   "block": {
+    "length": 23.6,
+    "width": 21.6,
+    "fill": 0.71,
+    "parts": 1,
+    "area": 364
+   },
+   "own": {
+    "rect": 0.71,
+    "length": 23.6,
+    "width": 21.6
+   },
+   "around": {
+    "built": 0.15,
+    "green": 0
+   }
+  },
+  {
+   "id": "AT14",
+   "iso": "AT",
+   "town": "wels",
+   "far": true,
+   "kmBig": 13.7,
+   "point": [
+    14.1295019,
+    48.0531979
+   ],
+   "pano": false,
+   "off": -21.4,
+   "footprint": 219,
+   "block": {
+    "length": 97,
+    "width": 39.6,
+    "fill": 0.55,
+    "parts": 7,
+    "area": 2106
+   },
+   "own": {
+    "rect": 0.57,
+    "length": 21,
+    "width": 18.3
+   },
+   "around": {
+    "built": 0.27,
+    "green": 0.13
+   }
+  },
+  {
+   "id": "AT15",
+   "iso": "AT",
+   "town": "wien",
+   "far": true,
+   "kmBig": 10.6,
+   "point": [
+    16.4825019,
+    48.2706422
+   ],
+   "pano": false,
+   "off": -17.4,
+   "footprint": 73,
+   "block": {
+    "length": 126.7,
+    "width": 40.7,
+    "fill": 0.23,
+    "parts": 13,
+    "area": 1183
+   },
+   "own": {
+    "rect": 0.81,
+    "length": 12.5,
+    "width": 7.2
+   },
+   "around": {
+    "built": 0.11,
+    "green": 0.21
+   }
+  },
+  {
+   "id": "AT16",
+   "iso": "AT",
+   "town": "innsbruck",
+   "far": false,
+   "kmBig": 2.4,
+   "point": [
+    11.4246871,
+    47.266719
+   ],
+   "pano": true,
+   "off": 22.3,
+   "footprint": 3061,
+   "block": {
+    "length": 126.4,
+    "width": 37.3,
+    "fill": 0.73,
+    "parts": 2,
+    "area": 3435
+   },
+   "own": {
+    "rect": 0.75,
+    "length": 105.7,
+    "width": 38.4
+   },
+   "around": {
+    "built": 0.16,
+    "green": 0.01
+   }
+  }
+ ]
+}

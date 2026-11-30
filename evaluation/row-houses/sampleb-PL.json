@@ -1,0 +1,311 @@
+{
+ "stat": {
+  "draws": 285,
+  "houses": 271,
+  "unknown": 62,
+  "small": 30,
+  "noPhoto": 22
+ },
+ "rows": [
+  {
+   "id": "PLb01",
+   "iso": "PL",
+   "town": "wroclaw",
+   "far": false,
+   "kmBig": 2.2,
+   "point": [
+    17.036738,
+    51.1299325
+   ],
+   "pano": false,
+   "off": -5.7,
+   "footprint": 1762,
+   "block": {
+    "length": 260,
+    "width": 128.4,
+    "fill": 0.14,
+    "parts": 19,
+    "area": 4777
+   },
+   "own": {
+    "rect": 0.31,
+    "length": 113.1,
+    "width": 51
+   },
+   "around": {
+    "built": 0.08,
+    "green": 0.03
+   }
+  },
+  {
+   "id": "PLb02",
+   "iso": "PL",
+   "town": "lodz",
+   "far": true,
+   "kmBig": 3.8,
+   "point": [
+    19.4300412,
+    51.7899041
+   ],
+   "pano": false,
+   "off": 15.2,
+   "footprint": 324,
+   "block": {
+    "length": 100.2,
+    "width": 81.9,
+    "fill": 0.32,
+    "parts": 11,
+    "area": 2637
+   },
+   "own": {
+    "rect": 0.75,
+    "length": 25.5,
+    "width": 16.9
+   },
+   "around": {
+    "built": 0.23,
+    "green": 0.17
+   }
+  },
+  {
+   "id": "PLb03",
+   "iso": "PL",
+   "town": "gdansk",
+   "far": false,
+   "kmBig": 0.9,
+   "point": [
+    18.655071,
+    54.3586711
+   ],
+   "pano": false,
+   "off": 21.4,
+   "footprint": 129,
+   "block": {
+    "length": 36.9,
+    "width": 18,
+    "fill": 0.7,
+    "parts": 2,
+    "area": 464
+   },
+   "own": {
+    "rect": 0.5,
+    "length": 15.9,
+    "width": 16.1
+   },
+   "around": {
+    "built": 0.02,
+    "green": 0
+   }
+  },
+  {
+   "id": "PLb04",
+   "iso": "PL",
+   "town": "katowice",
+   "far": false,
+   "kmBig": 0.8,
+   "point": [
+    19.0142513,
+    50.2609778
+   ],
+   "pano": false,
+   "off": 20.8,
+   "footprint": 206,
+   "block": {
+    "length": 114.7,
+    "width": 116.5,
+    "fill": 0.49,
+    "parts": 45,
+    "area": 6543
+   },
+   "own": {
+    "rect": 0.52,
+    "length": 19.6,
+    "width": 20.2
+   },
+   "around": {
+    "built": 0.48,
+    "green": 0
+   }
+  },
+  {
+   "id": "PLb05",
+   "iso": "PL",
+   "town": "wroclaw",
+   "far": false,
+   "kmBig": 1.5,
+   "point": [
+    17.0357111,
+    51.123428
+   ],
+   "pano": false,
+   "off": -14.3,
+   "footprint": 290,
+   "block": {
+    "length": 145.8,
+    "width": 94.2,
+    "fill": 0.41,
+    "parts": 25,
+    "area": 5571
+   },
+   "own": {
+    "rect": 0.6,
+    "length": 22.6,
+    "width": 21.4
+   },
+   "around": {
+    "built": 0.25,
+    "green": 0.11
+   }
+  },
+  {
+   "id": "PLb06",
+   "iso": "PL",
+   "town": "katowice",
+   "far": true,
+   "kmBig": 2.2,
+   "point": [
+    18.9982327,
+    50.2756803
+   ],
+   "pano": false,
+   "off": 22.7,
+   "footprint": 423,
+   "block": {
+    "length": 37.8,
+    "width": 22.5,
+    "fill": 0.5,
+    "parts": 1,
+    "area": 423
+   },
+   "own": {
+    "rect": 0.5,
+    "length": 37.8,
+    "width": 22.5
+   },
+   "around": {
+    "built": 0.15,
+    "green": 0.34
+   }
+  },
+  {
+   "id": "PLb07",
+   "iso": "PL",
+   "town": "lodz",
+   "far": false,
+   "kmBig": 2.7,
+   "point": [
+    19.4924196,
+    51.7498751
+   ],
+   "pano": false,
+   "off": -21.6,
+   "footprint": 634,
+   "block": {
+    "length": 77.9,
+    "width": 57.8,
+    "fill": 0.5,
+    "parts": 7,
+    "area": 2249
+   },
+   "own": {
+    "rect": 0.8,
+    "length": 54.2,
+    "width": 14.6
+   },
+   "around": {
+    "built": 0.19,
+    "green": 0.01
+   }
+  },
+  {
+   "id": "PLb08",
+   "iso": "PL",
+   "town": "bydgoszcz",
+   "far": false,
+   "kmBig": 2.6,
+   "point": [
+    18.0302421,
+    53.1428282
+   ],
+   "pano": false,
+   "off": -14.1,
+   "footprint": 553,
+   "block": {
+    "length": 45,
+    "width": 16.6,
+    "fill": 0.74,
+    "parts": 1,
+    "area": 553
+   },
+   "own": {
+    "rect": 0.74,
+    "length": 45,
+    "width": 16.6
+   },
+   "around": {
+    "built": 0.06,
+    "green": 0.01
+   }
+  },
+  {
+   "id": "PLb09",
+   "iso": "PL",
+   "town": "warszawa",
+   "far": false,
+   "kmBig": 1.8,
+   "point": [
+    21.012791,
+    52.2455244
+   ],
+   "pano": false,
+   "off": -0.7,
+   "footprint": 2964,
+   "block": {
+    "length": 299.6,
+    "width": 188,
+    "fill": 0.3,
+    "parts": 40,
+    "area": 16946
+   },
+   "own": {
+    "rect": 0.35,
+    "length": 124.1,
+    "width": 68
+   },
+   "around": {
+    "built": 0.19,
+    "green": 0.12
+   }
+  },
+  {
+   "id": "PLb10",
+   "iso": "PL",
+   "town": "bydgoszcz",
+   "far": false,
+   "kmBig": 0.7,
+   "point": [
+    17.9998119,
+    53.1266355
+   ],
+   "pano": false,
+   "off": 13.7,
+   "footprint": 154,
+   "block": {
+    "length": 46,
+    "width": 16.5,
+    "fill": 0.67,
+    "parts": 2,
+    "area": 507
+   },
+   "own": {
+    "rect": 0.84,
+    "length": 20.6,
+    "width": 8.9
+   },
+   "around": {
+    "built": 0.06,
+    "green": 0
+   }
+  }
+ ]
+}

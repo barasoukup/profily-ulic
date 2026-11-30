@@ -1,0 +1,311 @@
+{
+ "stat": {
+  "draws": 230,
+  "houses": 222,
+  "unknown": 44,
+  "small": 21,
+  "noPhoto": 13
+ },
+ "rows": [
+  {
+   "id": "DEb01",
+   "iso": "DE",
+   "town": "nuernberg",
+   "far": false,
+   "kmBig": 1.9,
+   "point": [
+    11.0831193,
+    49.4352672
+   ],
+   "pano": false,
+   "off": 22.8,
+   "footprint": 582,
+   "block": {
+    "length": 158.5,
+    "width": 68.9,
+    "fill": 0.45,
+    "parts": 16,
+    "area": 4891
+   },
+   "own": {
+    "rect": 0.9,
+    "length": 47.7,
+    "width": 13.5
+   },
+   "around": {
+    "built": 0.38,
+    "green": 0
+   }
+  },
+  {
+   "id": "DEb02",
+   "iso": "DE",
+   "town": "nuernberg",
+   "far": false,
+   "kmBig": 2.8,
+   "point": [
+    11.0648274,
+    49.4276849
+   ],
+   "pano": false,
+   "off": 12.1,
+   "footprint": 359,
+   "block": {
+    "length": 61.3,
+    "width": 16.2,
+    "fill": 0.72,
+    "parts": 2,
+    "area": 710
+   },
+   "own": {
+    "rect": 0.96,
+    "length": 29.8,
+    "width": 12.6
+   },
+   "around": {
+    "built": 0.19,
+    "green": 0.04
+   }
+  },
+  {
+   "id": "DEb03",
+   "iso": "DE",
+   "town": "aachen",
+   "far": true,
+   "kmBig": 8.2,
+   "point": [
+    6.1750248,
+    50.7302985
+   ],
+   "pano": false,
+   "off": 11.2,
+   "footprint": 358,
+   "block": {
+    "length": 31,
+    "width": 22,
+    "fill": 0.52,
+    "parts": 1,
+    "area": 358
+   },
+   "own": {
+    "rect": 0.52,
+    "length": 31,
+    "width": 22
+   },
+   "around": {
+    "built": 0.04,
+    "green": 0
+   }
+  },
+  {
+   "id": "DEb04",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": false,
+   "kmBig": 0.8,
+   "point": [
+    8.6799391,
+    50.1036377
+   ],
+   "pano": false,
+   "off": 32,
+   "footprint": 199,
+   "block": {
+    "length": 115.1,
+    "width": 63.8,
+    "fill": 0.34,
+    "parts": 15,
+    "area": 2508
+   },
+   "own": {
+    "rect": 0.57,
+    "length": 19.4,
+    "width": 17.9
+   },
+   "around": {
+    "built": 0.4,
+    "green": 0
+   }
+  },
+  {
+   "id": "DEb05",
+   "iso": "DE",
+   "town": "leipzig",
+   "far": false,
+   "kmBig": 1.2,
+   "point": [
+    12.3603547,
+    51.3465461
+   ],
+   "pano": true,
+   "off": -128.3,
+   "footprint": 320,
+   "block": {
+    "length": 42.7,
+    "width": 26.5,
+    "fill": 0.62,
+    "parts": 2,
+    "area": 705
+   },
+   "own": {
+    "rect": 0.58,
+    "length": 25.6,
+    "width": 21.5
+   },
+   "around": {
+    "built": 0.22,
+    "green": 0
+   }
+  },
+  {
+   "id": "DEb06",
+   "iso": "DE",
+   "town": "muenchen",
+   "far": false,
+   "kmBig": 1.7,
+   "point": [
+    11.5654525,
+    48.1233936
+   ],
+   "pano": true,
+   "off": -15.6,
+   "footprint": 307,
+   "block": {
+    "length": 65.7,
+    "width": 53.2,
+    "fill": 0.53,
+    "parts": 5,
+    "area": 1849
+   },
+   "own": {
+    "rect": 0.94,
+    "length": 21.5,
+    "width": 15.2
+   },
+   "around": {
+    "built": 0.39,
+    "green": 0
+   }
+  },
+  {
+   "id": "DEb07",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": true,
+   "kmBig": 4.9,
+   "point": [
+    8.7260773,
+    50.1451423
+   ],
+   "pano": false,
+   "off": 14.5,
+   "footprint": 72,
+   "block": {
+    "length": 41.1,
+    "width": 34.4,
+    "fill": 0.35,
+    "parts": 7,
+    "area": 501
+   },
+   "own": {
+    "rect": 0.87,
+    "length": 12.5,
+    "width": 6.6
+   },
+   "around": {
+    "built": 0.35,
+    "green": 0
+   }
+  },
+  {
+   "id": "DEb08",
+   "iso": "DE",
+   "town": "nuernberg",
+   "far": true,
+   "kmBig": 11,
+   "point": [
+    10.9791761,
+    49.5286164
+   ],
+   "pano": false,
+   "off": 30.9,
+   "footprint": 137,
+   "block": {
+    "length": 56,
+    "width": 17.3,
+    "fill": 0.67,
+    "parts": 5,
+    "area": 643
+   },
+   "own": {
+    "rect": 0.53,
+    "length": 16,
+    "width": 16.3
+   },
+   "around": {
+    "built": 0.14,
+    "green": 0.28
+   }
+  },
+  {
+   "id": "DEb09",
+   "iso": "DE",
+   "town": "muenchen",
+   "far": true,
+   "kmBig": 5.2,
+   "point": [
+    11.5106397,
+    48.1201758
+   ],
+   "pano": false,
+   "off": -32.1,
+   "footprint": 246,
+   "block": {
+    "length": 49.8,
+    "width": 13.3,
+    "fill": 0.83,
+    "parts": 5,
+    "area": 551
+   },
+   "own": {
+    "rect": 0.68,
+    "length": 25.1,
+    "width": 14.4
+   },
+   "around": {
+    "built": 0.09,
+    "green": 0.16
+   }
+  },
+  {
+   "id": "DEb10",
+   "iso": "DE",
+   "town": "hamburg",
+   "far": false,
+   "kmBig": 2.4,
+   "point": [
+    9.9567676,
+    53.5481198
+   ],
+   "pano": false,
+   "off": -30.3,
+   "footprint": 463,
+   "block": {
+    "length": 131.9,
+    "width": 80.1,
+    "fill": 0.35,
+    "parts": 14,
+    "area": 3713
+   },
+   "own": {
+    "rect": 0.62,
+    "length": 37.4,
+    "width": 20.1
+   },
+   "around": {
+    "built": 0.3,
+    "green": 0.02
+   }
+  }
+ ]
+}

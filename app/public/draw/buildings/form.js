@@ -1,6 +1,7 @@
 // The shape of a house: floors, storey heights, roof, gable; the height of an edge. Side outline in cm.
 import { AMERICA } from "../../houses-america-spec.js";
-import { houseHash, LOOKS } from "../../house-looks.js";
+import { city } from "../../city.js";
+import { houseHash, LOOKS, unknownFloors } from "../../house-looks.js";
 import { BASE_STYLE, buildingStyle, houseDetails, IPR_ROOF, MED_LOOKS, pitchedLow } from "./style.js";
 import { buildingHeight, buildingLevels, edgeInfo, heightFloors } from "./info.js";
 import { cityArt } from "../art.js";
@@ -67,12 +68,15 @@ function americaForm(info, kind) {
   const ground = A.base + storey * k;
   return { n, roofRows: 0, storey, base: A.base, ground, body: ground + (n - 1) * storey + A.attic, roofH: A.roof, flat: true, pitch: PITCH, chimney: 0 };
 }
+// A house abroad of which nothing is known has the floors house-looks.js unknownFloors says, not its look's default (a panel
+// house and Haussmann's seven floors stay: not measured).
+const abroadFloors = (info, kind) => (city.abroad && !city.centre && kind !== "panel" && kind !== "haussmann" ? unknownFloors(info) : undefined);
 export function buildingForm(info, kind) {
   if (AMERICA[kind]) return americaForm(info, kind);
   const style = BASE_STYLE[kind] || kind;
   const lv = buildingLevels(info);
   const h = buildingHeight(info);
-  const n = style === "hall" || kind === "church_house" || kind === "garage_house" ? 1 : Math.max(1, lv?.n || heightFloors(h) || DEFAULT_FLOORS[kind]);
+  const n = style === "hall" || kind === "church_house" || kind === "garage_house" ? 1 : Math.max(1, lv?.n || heightFloors(h) || abroadFloors(info, kind) || DEFAULT_FLOORS[kind]);
   let roofRows = style !== "hall" && kind !== "church_house" && kind !== "garage_house" && lv?.roof && lv.cornice ? Math.min(lv.roof, n - 1) : 0;
   // A Haussmann house always has its zinc mansard: one floor of its seven, two from seven floors.
   if (kind === "haussmann" && !roofRows && n >= 3) roofRows = n >= 7 ? 2 : 1;

@@ -1,0 +1,491 @@
+{
+ "stat": {
+  "draws": 169,
+  "houses": 156,
+  "unknown": 64,
+  "small": 27,
+  "noPhoto": 21
+ },
+ "rows": [
+  {
+   "id": "DK01",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 1.3,
+   "point": [
+    10.3930806,
+    55.4074804
+   ],
+   "pano": false,
+   "off": 27.7,
+   "footprint": 289,
+   "block": {
+    "length": 21.9,
+    "width": 30.5,
+    "fill": 0.43,
+    "parts": 1,
+    "area": 289
+   },
+   "own": {
+    "rect": 0.43,
+    "length": 21.9,
+    "width": 30.5
+   },
+   "around": {
+    "built": 0.37,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK02",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 2.6,
+   "point": [
+    10.3698457,
+    55.3748376
+   ],
+   "pano": false,
+   "off": 32.4,
+   "footprint": 1408,
+   "block": {
+    "length": 76.4,
+    "width": 42.4,
+    "fill": 0.44,
+    "parts": 2,
+    "area": 1424
+   },
+   "own": {
+    "rect": 0.45,
+    "length": 76.8,
+    "width": 40.9
+   },
+   "around": {
+    "built": 0.17,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK03",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 0.7,
+   "point": [
+    10.3763026,
+    55.3961899
+   ],
+   "pano": false,
+   "off": 26.2,
+   "footprint": 1232,
+   "block": {
+    "length": 102.9,
+    "width": 27.3,
+    "fill": 0.45,
+    "parts": 2,
+    "area": 1253
+   },
+   "own": {
+    "rect": 0.5,
+    "length": 102.9,
+    "width": 24.4
+   },
+   "around": {
+    "built": 0.36,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK04",
+   "iso": "DK",
+   "town": "kobenhavn",
+   "far": true,
+   "kmBig": 2.7,
+   "point": [
+    12.5333873,
+    55.6672843
+   ],
+   "pano": true,
+   "off": 28.4,
+   "footprint": 2293,
+   "block": {
+    "length": 154.8,
+    "width": 100.7,
+    "fill": 0.37,
+    "parts": 5,
+    "area": 5715
+   },
+   "own": {
+    "rect": 0.84,
+    "length": 100.7,
+    "width": 27.1
+   },
+   "around": {
+    "built": 0.34,
+    "green": 0.05
+   }
+  },
+  {
+   "id": "DK05",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 0.6,
+   "point": [
+    10.3881945,
+    55.3907986
+   ],
+   "pano": false,
+   "off": -9.6,
+   "footprint": 3118,
+   "block": {
+    "length": 183.2,
+    "width": 72.4,
+    "fill": 0.24,
+    "parts": 2,
+    "area": 3145
+   },
+   "own": {
+    "rect": 0.24,
+    "length": 183.3,
+    "width": 72.4
+   },
+   "around": {
+    "built": 0.22,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK06",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 1.1,
+   "point": [
+    10.3701133,
+    55.3954492
+   ],
+   "pano": true,
+   "off": -138.7,
+   "footprint": 457,
+   "block": {
+    "length": 38.9,
+    "width": 26,
+    "fill": 0.45,
+    "parts": 1,
+    "area": 457
+   },
+   "own": {
+    "rect": 0.45,
+    "length": 38.9,
+    "width": 26
+   },
+   "around": {
+    "built": 0.29,
+    "green": 0.02
+   }
+  },
+  {
+   "id": "DK07",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 0.8,
+   "point": [
+    10.3752907,
+    55.3950287
+   ],
+   "pano": false,
+   "off": 24.9,
+   "footprint": 1102,
+   "block": {
+    "length": 89.8,
+    "width": 25.7,
+    "fill": 0.49,
+    "parts": 3,
+    "area": 1139
+   },
+   "own": {
+    "rect": 0.48,
+    "length": 89.8,
+    "width": 25.7
+   },
+   "around": {
+    "built": 0.42,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK08",
+   "iso": "DK",
+   "town": "kobenhavn",
+   "far": false,
+   "kmBig": 2.2,
+   "point": [
+    12.5356492,
+    55.6855428
+   ],
+   "pano": true,
+   "off": 6.2,
+   "footprint": 304,
+   "block": {
+    "length": 90.8,
+    "width": 82.8,
+    "fill": 0.29,
+    "parts": 9,
+    "area": 2185
+   },
+   "own": {
+    "rect": 0.63,
+    "length": 29.7,
+    "width": 16.3
+   },
+   "around": {
+    "built": 0.34,
+    "green": 0.06
+   }
+  },
+  {
+   "id": "DK09",
+   "iso": "DK",
+   "town": "aarhus",
+   "far": true,
+   "kmBig": 5.9,
+   "point": [
+    10.2566926,
+    56.2002037
+   ],
+   "pano": true,
+   "off": 130.5,
+   "footprint": 569,
+   "block": {
+    "length": 45.9,
+    "width": 23.9,
+    "fill": 0.52,
+    "parts": 1,
+    "area": 569
+   },
+   "own": {
+    "rect": 0.52,
+    "length": 45.9,
+    "width": 23.9
+   },
+   "around": {
+    "built": 0.18,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK10",
+   "iso": "DK",
+   "town": "kobenhavn",
+   "far": true,
+   "kmBig": 11.4,
+   "point": [
+    12.4224528,
+    55.7402383
+   ],
+   "pano": false,
+   "off": -22.2,
+   "footprint": 941,
+   "block": {
+    "length": 65.6,
+    "width": 55.3,
+    "fill": 0.26,
+    "parts": 1,
+    "area": 941
+   },
+   "own": {
+    "rect": 0.26,
+    "length": 65.6,
+    "width": 55.3
+   },
+   "around": {
+    "built": 0.18,
+    "green": 0.06
+   }
+  },
+  {
+   "id": "DK11",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 1.4,
+   "point": [
+    10.4048728,
+    55.3880351
+   ],
+   "pano": false,
+   "off": 1.4,
+   "footprint": 818,
+   "block": {
+    "length": 63.3,
+    "width": 21.6,
+    "fill": 0.6,
+    "parts": 1,
+    "area": 818
+   },
+   "own": {
+    "rect": 0.6,
+    "length": 63.3,
+    "width": 21.6
+   },
+   "around": {
+    "built": 0.13,
+    "green": 0.13
+   }
+  },
+  {
+   "id": "DK12",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 0.9,
+   "point": [
+    10.3750529,
+    55.3918321
+   ],
+   "pano": false,
+   "off": 11.1,
+   "footprint": 459,
+   "block": {
+    "length": 33.5,
+    "width": 32,
+    "fill": 0.43,
+    "parts": 1,
+    "area": 459
+   },
+   "own": {
+    "rect": 0.43,
+    "length": 33.5,
+    "width": 32
+   },
+   "around": {
+    "built": 0.18,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK13",
+   "iso": "DK",
+   "town": "kobenhavn",
+   "far": false,
+   "kmBig": 0.6,
+   "point": [
+    12.575323,
+    55.6752412
+   ],
+   "pano": false,
+   "off": -2.7,
+   "footprint": 10057,
+   "block": {
+    "length": 176.4,
+    "width": 108.1,
+    "fill": 0.67,
+    "parts": 1,
+    "area": 12768
+   },
+   "own": {
+    "rect": 0.67,
+    "length": 176.4,
+    "width": 108.1
+   },
+   "around": {
+    "built": 0.17,
+    "green": 0.02
+   }
+  },
+  {
+   "id": "DK14",
+   "iso": "DK",
+   "town": "aalborg",
+   "far": true,
+   "kmBig": 13.8,
+   "point": [
+    9.8090026,
+    56.9386053
+   ],
+   "pano": true,
+   "off": 105.6,
+   "footprint": 366,
+   "block": {
+    "length": 36.1,
+    "width": 24.8,
+    "fill": 0.41,
+    "parts": 1,
+    "area": 366
+   },
+   "own": {
+    "rect": 0.41,
+    "length": 36.1,
+    "width": 24.8
+   },
+   "around": {
+    "built": 0.04,
+    "green": 0
+   }
+  },
+  {
+   "id": "DK15",
+   "iso": "DK",
+   "town": "aarhus",
+   "far": true,
+   "kmBig": 6.5,
+   "point": [
+    10.2393408,
+    56.2100799
+   ],
+   "pano": false,
+   "off": -13.6,
+   "footprint": 2426,
+   "block": {
+    "length": 69.4,
+    "width": 66.1,
+    "fill": 0.53,
+    "parts": 1,
+    "area": 2426
+   },
+   "own": {
+    "rect": 0.53,
+    "length": 69.4,
+    "width": 66.1
+   },
+   "around": {
+    "built": 0.09,
+    "green": 0.01
+   }
+  },
+  {
+   "id": "DK16",
+   "iso": "DK",
+   "town": "odense",
+   "far": false,
+   "kmBig": 1.5,
+   "point": [
+    10.4064509,
+    55.4049297
+   ],
+   "pano": false,
+   "off": 13.5,
+   "footprint": 1379,
+   "block": {
+    "length": 88.5,
+    "width": 56,
+    "fill": 0.28,
+    "parts": 1,
+    "area": 1379
+   },
+   "own": {
+    "rect": 0.28,
+    "length": 88.5,
+    "width": 56
+   },
+   "around": {
+    "built": 0.23,
+    "green": 0.03
+   }
+  }
+ ]
+}

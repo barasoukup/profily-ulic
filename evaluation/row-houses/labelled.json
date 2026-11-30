@@ -1,0 +1,2630 @@
+[
+ {
+  "id": "AT01",
+  "iso": "AT",
+  "town": "dornbirn",
+  "far": false,
+  "kmBig": 1.8,
+  "point": [
+   9.7437587,
+   47.3960347
+  ],
+  "pano": true,
+  "off": 107.3,
+  "footprint": 301,
+  "block": {
+   "length": 31,
+   "width": 11.9,
+   "fill": 0.81,
+   "parts": 1,
+   "area": 301
+  },
+  "own": {
+   "rect": 0.81,
+   "length": 31,
+   "width": 11.9
+  },
+  "around": {
+   "built": 0.24,
+   "green": 0
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": false,
+  "kind": "other",
+  "agree": true
+ },
+ {
+  "id": "AT02",
+  "iso": "AT",
+  "town": "innsbruck",
+  "far": false,
+  "kmBig": 2,
+  "point": [
+   11.4128531,
+   47.2564852
+  ],
+  "pano": true,
+  "off": 77.4,
+  "footprint": 582,
+  "block": {
+   "length": 170.7,
+   "width": 23.5,
+   "fill": 0.58,
+   "parts": 4,
+   "area": 2338
+  },
+  "own": {
+   "rect": 0.75,
+   "length": 48.8,
+   "width": 16
+  },
+  "around": {
+   "built": 0.34,
+   "green": 0.06
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "other",
+  "agree": true
+ },
+ {
+  "id": "AT03",
+  "iso": "AT",
+  "town": "wien",
+  "far": true,
+  "kmBig": 12,
+  "point": [
+   16.4880368,
+   48.2854333
+  ],
+  "pano": false,
+  "off": -19.2,
+  "footprint": 425,
+  "block": {
+   "length": 34.1,
+   "width": 28.3,
+   "fill": 0.44,
+   "parts": 1,
+   "area": 425
+  },
+  "own": {
+   "rect": 0.44,
+   "length": 34.1,
+   "width": 28.3
+  },
+  "around": {
+   "built": 0.17,
+   "green": 0
+  },
+  "f1": 1,
+  "f2": 2,
+  "truth": 1.5,
+  "attic": true,
+  "kind": "detached",
+  "agree": true
+ },
+ {
+  "id": "AT05",
+  "iso": "AT",
+  "town": "stpoelten",
+  "far": false,
+  "kmBig": 0.6,
+  "point": [
+   15.625471,
+   48.2103267
+  ],
+  "pano": false,
+  "off": 32.5,
+  "footprint": 457,
+  "block": {
+   "length": 184.2,
+   "width": 172.2,
+   "fill": 0.27,
+   "parts": 9,
+   "area": 8636
+  },
+  "own": {
+   "rect": 0.9,
+   "length": 35,
+   "width": 14.5
+  },
+  "around": {
+   "built": 0.42,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 5,
+  "truth": 4.5,
+  "attic": false,
+  "kind": "block",
+  "agree": true
+ },
+ {
+  "id": "AT06",
+  "iso": "AT",
+  "town": "stpoelten",
+  "far": false,
+  "kmBig": 1.8,
+  "point": [
+   15.6500718,
+   48.2020696
+  ],
+  "pano": false,
+  "off": -21.5,
+  "footprint": 895,
+  "block": {
+   "length": 95.1,
+   "width": 81.4,
+   "fill": 0.46,
+   "parts": 5,
+   "area": 3524
+  },
+  "own": {
+   "rect": 0.64,
+   "length": 42.9,
+   "width": 32.6
+  },
+  "around": {
+   "built": 0.24,
+   "green": 0
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "AT07",
+  "iso": "AT",
+  "town": "graz",
+  "far": true,
+  "kmBig": 13.9,
+  "point": [
+   15.5443487,
+   47.1742345
+  ],
+  "pano": false,
+  "off": -25,
+  "footprint": 268,
+  "block": {
+   "length": 32.1,
+   "width": 19.7,
+   "fill": 0.42,
+   "parts": 1,
+   "area": 268
+  },
+  "own": {
+   "rect": 0.42,
+   "length": 32.1,
+   "width": 19.7
+  },
+  "around": {
+   "built": 0.08,
+   "green": 0.38
+  },
+  "f1": 1,
+  "f2": 2,
+  "truth": 1.5,
+  "attic": true,
+  "kind": "other/detached",
+  "agree": true
+ },
+ {
+  "id": "AT08",
+  "iso": "AT",
+  "town": "innsbruck",
+  "far": false,
+  "kmBig": 1.3,
+  "point": [
+   11.4063213,
+   47.2765564
+  ],
+  "pano": false,
+  "off": 12.9,
+  "footprint": 365,
+  "block": {
+   "length": 183.1,
+   "width": 90.2,
+   "fill": 0.38,
+   "parts": 19,
+   "area": 6337
+  },
+  "own": {
+   "rect": 0.51,
+   "length": 28.5,
+   "width": 25.4
+  },
+  "around": {
+   "built": 0.32,
+   "green": 0.11
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": true,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "AT09",
+  "iso": "AT",
+  "town": "graz",
+  "far": true,
+  "kmBig": 13.4,
+  "point": [
+   15.2649801,
+   47.0898217
+  ],
+  "pano": false,
+  "off": 5.2,
+  "footprint": 288,
+  "block": {
+   "length": 27.1,
+   "width": 20.8,
+   "fill": 0.51,
+   "parts": 1,
+   "area": 288
+  },
+  "own": {
+   "rect": 0.51,
+   "length": 27.1,
+   "width": 20.8
+  },
+  "around": {
+   "built": 0.07,
+   "green": 0.22
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "detached",
+  "agree": true
+ },
+ {
+  "id": "AT10",
+  "iso": "AT",
+  "town": "salzburg",
+  "far": false,
+  "kmBig": 1.2,
+  "point": [
+   13.0348136,
+   47.7913833
+  ],
+  "pano": false,
+  "off": -9.7,
+  "footprint": 255,
+  "block": {
+   "length": 25.3,
+   "width": 13.1,
+   "fill": 0.77,
+   "parts": 1,
+   "area": 255
+  },
+  "own": {
+   "rect": 0.77,
+   "length": 25.3,
+   "width": 13.1
+  },
+  "around": {
+   "built": 0.2,
+   "green": 0.07
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "detached",
+  "agree": true
+ },
+ {
+  "id": "AT11",
+  "iso": "AT",
+  "town": "wien",
+  "far": false,
+  "kmBig": 2.8,
+  "point": [
+   16.3381809,
+   48.1994872
+  ],
+  "pano": false,
+  "off": 9.9,
+  "footprint": 271,
+  "block": {
+   "length": 20.6,
+   "width": 14.8,
+   "fill": 0.89,
+   "parts": 1,
+   "area": 271
+  },
+  "own": {
+   "rect": 0.89,
+   "length": 20.6,
+   "width": 14.8
+  },
+  "around": {
+   "built": 0.28,
+   "green": 0.2
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": true,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "AT12",
+  "iso": "AT",
+  "town": "innsbruck",
+  "far": false,
+  "kmBig": 2,
+  "point": [
+   11.396805,
+   47.2860199
+  ],
+  "pano": true,
+  "off": 93.7,
+  "footprint": 545,
+  "block": {
+   "length": 43,
+   "width": 18.1,
+   "fill": 0.7,
+   "parts": 1,
+   "area": 545
+  },
+  "own": {
+   "rect": 0.7,
+   "length": 43,
+   "width": 18.1
+  },
+  "around": {
+   "built": 0.13,
+   "green": 0
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "detached",
+  "agree": true
+ },
+ {
+  "id": "AT13",
+  "iso": "AT",
+  "town": "klagenfurt",
+  "far": false,
+  "kmBig": 2.3,
+  "point": [
+   14.3217223,
+   46.6070657
+  ],
+  "pano": false,
+  "off": 6.4,
+  "footprint": 364,
+  "block": {
+   "length": 23.6,
+   "width": 21.6,
+   "fill": 0.71,
+   "parts": 1,
+   "area": 364
+  },
+  "own": {
+   "rect": 0.71,
+   "length": 23.6,
+   "width": 21.6
+  },
+  "around": {
+   "built": 0.15,
+   "green": 0
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "other",
+  "agree": true
+ },
+ {
+  "id": "AT14",
+  "iso": "AT",
+  "town": "wels",
+  "far": true,
+  "kmBig": 13.7,
+  "point": [
+   14.1295019,
+   48.0531979
+  ],
+  "pano": false,
+  "off": -21.4,
+  "footprint": 219,
+  "block": {
+   "length": 97,
+   "width": 39.6,
+   "fill": 0.55,
+   "parts": 7,
+   "area": 2106
+  },
+  "own": {
+   "rect": 0.57,
+   "length": 21,
+   "width": 18.3
+  },
+  "around": {
+   "built": 0.27,
+   "green": 0.13
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": false,
+  "kind": "row/other",
+  "agree": true
+ },
+ {
+  "id": "AT15",
+  "iso": "AT",
+  "town": "wien",
+  "far": true,
+  "kmBig": 10.6,
+  "point": [
+   16.4825019,
+   48.2706422
+  ],
+  "pano": false,
+  "off": -17.4,
+  "footprint": 73,
+  "block": {
+   "length": 126.7,
+   "width": 40.7,
+   "fill": 0.23,
+   "parts": 13,
+   "area": 1183
+  },
+  "own": {
+   "rect": 0.81,
+   "length": 12.5,
+   "width": 7.2
+  },
+  "around": {
+   "built": 0.11,
+   "green": 0.21
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "row/other",
+  "agree": true
+ },
+ {
+  "id": "AT16",
+  "iso": "AT",
+  "town": "innsbruck",
+  "far": false,
+  "kmBig": 2.4,
+  "point": [
+   11.4246871,
+   47.266719
+  ],
+  "pano": true,
+  "off": 22.3,
+  "footprint": 3061,
+  "block": {
+   "length": 126.4,
+   "width": 37.3,
+   "fill": 0.73,
+   "parts": 2,
+   "area": 3435
+  },
+  "own": {
+   "rect": 0.75,
+   "length": 105.7,
+   "width": 38.4
+  },
+  "around": {
+   "built": 0.16,
+   "green": 0.01
+  },
+  "f1": 4,
+  "f2": 5,
+  "truth": 4.5,
+  "attic": false,
+  "kind": "block/other",
+  "agree": true
+ },
+ {
+  "id": "BE01",
+  "iso": "BE",
+  "town": "bruxelles",
+  "far": false,
+  "kmBig": 3,
+  "point": [
+   4.3538073,
+   50.8200149
+  ],
+  "pano": true,
+  "off": 148.7,
+  "footprint": 84,
+  "block": {
+   "length": 127.4,
+   "width": 104.3,
+   "fill": 0.35,
+   "parts": 33,
+   "area": 4630
+  },
+  "own": {
+   "rect": 0.82,
+   "length": 18,
+   "width": 5.7
+  },
+  "around": {
+   "built": 0.29,
+   "green": 0.11
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "BE02",
+  "iso": "BE",
+  "town": "antwerpen",
+  "far": false,
+  "kmBig": 2.7,
+  "point": [
+   4.4366201,
+   51.2302835
+  ],
+  "pano": true,
+  "off": 21.2,
+  "footprint": 1652,
+  "block": {
+   "length": 59.5,
+   "width": 35.8,
+   "fill": 0.78,
+   "parts": 1,
+   "area": 1652
+  },
+  "own": {
+   "rect": 0.78,
+   "length": 59.5,
+   "width": 35.8
+  },
+  "around": {
+   "built": 0.18,
+   "green": 0
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "other",
+  "agree": true
+ },
+ {
+  "id": "BE03",
+  "iso": "BE",
+  "town": "gent",
+  "far": false,
+  "kmBig": 1.9,
+  "point": [
+   3.7115519,
+   51.0374886
+  ],
+  "pano": true,
+  "off": 158.3,
+  "footprint": 112,
+  "block": {
+   "length": 105.4,
+   "width": 65.8,
+   "fill": 0.61,
+   "parts": 40,
+   "area": 4216
+  },
+  "own": {
+   "rect": 0.83,
+   "length": 15.7,
+   "width": 8.6
+  },
+  "around": {
+   "built": 0.42,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 3,
+  "truth": 3.5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "BE04",
+  "iso": "BE",
+  "town": "bruxelles",
+  "far": false,
+  "kmBig": 2.2,
+  "point": [
+   4.3715572,
+   50.8305797
+  ],
+  "pano": true,
+  "off": 45.8,
+  "footprint": 46,
+  "block": {
+   "length": 102.4,
+   "width": 57.6,
+   "fill": 0.54,
+   "parts": 40,
+   "area": 3205
+  },
+  "own": {
+   "rect": 0.74,
+   "length": 10.5,
+   "width": 6
+  },
+  "around": {
+   "built": 0.55,
+   "green": 0.09
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": false,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "BE05",
+  "iso": "BE",
+  "town": "bruxelles",
+  "far": false,
+  "kmBig": 2.4,
+  "point": [
+   4.3299527,
+   50.8631041
+  ],
+  "pano": true,
+  "off": 86.8,
+  "footprint": 79,
+  "block": {
+   "length": 117,
+   "width": 80.4,
+   "fill": 0.43,
+   "parts": 40,
+   "area": 4075
+  },
+  "own": {
+   "rect": 0.75,
+   "length": 12.1,
+   "width": 8.7
+  },
+  "around": {
+   "built": 0.3,
+   "green": 0.03
+  },
+  "f1": 3,
+  "f2": 4,
+  "truth": 3.5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "BE06",
+  "iso": "BE",
+  "town": "liege",
+  "far": false,
+  "kmBig": 1.6,
+  "point": [
+   5.5586775,
+   50.6382608
+  ],
+  "pano": true,
+  "off": 110.4,
+  "footprint": 78,
+  "block": {
+   "length": 147.9,
+   "width": 105.5,
+   "fill": 0.23,
+   "parts": 40,
+   "area": 3522
+  },
+  "own": {
+   "rect": 0.69,
+   "length": 13.7,
+   "width": 8.2
+  },
+  "around": {
+   "built": 0.28,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "BE07",
+  "iso": "BE",
+  "town": "bruxelles",
+  "far": false,
+  "kmBig": 1.8,
+  "point": [
+   4.3776927,
+   50.8497325
+  ],
+  "pano": true,
+  "off": 55.5,
+  "footprint": 112,
+  "block": {
+   "length": 142.6,
+   "width": 85.2,
+   "fill": 0.56,
+   "parts": 42,
+   "area": 6783
+  },
+  "own": {
+   "rect": 0.78,
+   "length": 15.2,
+   "width": 9.5
+  },
+  "around": {
+   "built": 0.69,
+   "green": 0
+  },
+  "f1": 3,
+  "f2": 4,
+  "truth": 3.5,
+  "attic": true,
+  "kind": "row/tenement",
+  "agree": true
+ },
+ {
+  "id": "BE08",
+  "iso": "BE",
+  "town": "liege",
+  "far": false,
+  "kmBig": 2.5,
+  "point": [
+   5.5994876,
+   50.6513899
+  ],
+  "pano": true,
+  "off": 6.8,
+  "footprint": 81,
+  "block": {
+   "length": 64.5,
+   "width": 31.8,
+   "fill": 0.42,
+   "parts": 8,
+   "area": 859
+  },
+  "own": {
+   "rect": 0.54,
+   "length": 13.6,
+   "width": 11
+  },
+  "around": {
+   "built": 0.28,
+   "green": 0
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": true,
+  "kind": "row/tenement",
+  "agree": true
+ },
+ {
+  "id": "BE09",
+  "iso": "BE",
+  "town": "bruxelles",
+  "far": true,
+  "kmBig": 7.1,
+  "point": [
+   4.352426,
+   50.91115
+  ],
+  "pano": true,
+  "off": 19,
+  "footprint": 220,
+  "block": {
+   "length": 31.8,
+   "width": 27.8,
+   "fill": 0.58,
+   "parts": 4,
+   "area": 509
+  },
+  "own": {
+   "rect": 0.63,
+   "length": 31.6,
+   "width": 11.1
+  },
+  "around": {
+   "built": 0.29,
+   "green": 0.1
+  },
+  "f1": 3,
+  "f2": 2,
+  "truth": 2.5,
+  "attic": true,
+  "kind": "tenement/row",
+  "agree": true
+ },
+ {
+  "id": "BE10",
+  "iso": "BE",
+  "town": "brugge",
+  "far": false,
+  "kmBig": 0.5,
+  "point": [
+   3.2198569,
+   51.2055497
+  ],
+  "pano": false,
+  "off": 28.9,
+  "footprint": 136,
+  "block": {
+   "length": 194.8,
+   "width": 95.6,
+   "fill": 0.39,
+   "parts": 41,
+   "area": 7301
+  },
+  "own": {
+   "rect": 0.82,
+   "length": 22.7,
+   "width": 7.3
+  },
+  "around": {
+   "built": 0.64,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "BE11",
+  "iso": "BE",
+  "town": "liege",
+  "far": false,
+  "kmBig": 1.3,
+  "point": [
+   5.5872396,
+   50.6435516
+  ],
+  "pano": true,
+  "off": 26.4,
+  "footprint": 78,
+  "block": {
+   "length": 131,
+   "width": 90.5,
+   "fill": 0.32,
+   "parts": 40,
+   "area": 3773
+  },
+  "own": {
+   "rect": 0.6,
+   "length": 12.9,
+   "width": 10.2
+  },
+  "around": {
+   "built": 0.41,
+   "green": 0.01
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "BE12",
+  "iso": "BE",
+  "town": "gent",
+  "far": false,
+  "kmBig": 0.3,
+  "point": [
+   3.7191608,
+   51.0565008
+  ],
+  "pano": true,
+  "off": -3.5,
+  "footprint": 268,
+  "block": {
+   "length": 141.2,
+   "width": 128.7,
+   "fill": 0.59,
+   "parts": 40,
+   "area": 10659
+  },
+  "own": {
+   "rect": 0.44,
+   "length": 41.7,
+   "width": 14.8
+  },
+  "around": {
+   "built": 0.59,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": true,
+  "kind": "row/tenement",
+  "agree": true
+ },
+ {
+  "id": "BE13",
+  "iso": "BE",
+  "town": "antwerpen",
+  "far": false,
+  "kmBig": 1.8,
+  "point": [
+   4.4148036,
+   51.2049003
+  ],
+  "pano": true,
+  "off": 178,
+  "footprint": 237,
+  "block": {
+   "length": 182.1,
+   "width": 101.1,
+   "fill": 0.38,
+   "parts": 40,
+   "area": 6943
+  },
+  "own": {
+   "rect": 0.64,
+   "length": 21,
+   "width": 17.7
+  },
+  "around": {
+   "built": 0.5,
+   "green": 0.03
+  },
+  "f1": 2,
+  "f2": 3,
+  "truth": 2.5,
+  "attic": true,
+  "kind": "row/tenement",
+  "agree": true
+ },
+ {
+  "id": "BE14",
+  "iso": "BE",
+  "town": "liege",
+  "far": true,
+  "kmBig": 4.7,
+  "point": [
+   5.5430863,
+   50.5972926
+  ],
+  "pano": true,
+  "off": -29.4,
+  "footprint": 75,
+  "block": {
+   "length": 33.3,
+   "width": 16,
+   "fill": 0.47,
+   "parts": 5,
+   "area": 250
+  },
+  "own": {
+   "rect": 0.69,
+   "length": 11,
+   "width": 9.9
+  },
+  "around": {
+   "built": 0.14,
+   "green": 0.12
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "BE15",
+  "iso": "BE",
+  "town": "leuven",
+  "far": false,
+  "kmBig": 1.7,
+  "point": [
+   4.6980236,
+   50.8949791
+  ],
+  "pano": true,
+  "off": -22.5,
+  "footprint": 68,
+  "block": {
+   "length": 37.2,
+   "width": 21.1,
+   "fill": 0.67,
+   "parts": 6,
+   "area": 528
+  },
+  "own": {
+   "rect": 0.67,
+   "length": 14.5,
+   "width": 7
+  },
+  "around": {
+   "built": 0.17,
+   "green": 0.02
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "BE16",
+  "iso": "BE",
+  "town": "mechelen",
+  "far": false,
+  "kmBig": 1.2,
+  "point": [
+   4.4649452,
+   51.0329085
+  ],
+  "pano": false,
+  "off": -17.7,
+  "footprint": 1107,
+  "block": {
+   "length": 121.4,
+   "width": 27.8,
+   "fill": 0.33,
+   "parts": 1,
+   "area": 1107
+  },
+  "own": {
+   "rect": 0.33,
+   "length": 121.4,
+   "width": 27.8
+  },
+  "around": {
+   "built": 0.18,
+   "green": 0
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DE01",
+  "iso": "DE",
+  "town": "frankfurt",
+  "far": true,
+  "kmBig": 8.4,
+  "point": [
+   8.5658084,
+   50.1190438
+  ],
+  "pano": false,
+  "off": 8.4,
+  "footprint": 144,
+  "block": {
+   "length": 38.8,
+   "width": 23.9,
+   "fill": 0.48,
+   "parts": 4,
+   "area": 444
+  },
+  "own": {
+   "rect": 0.56,
+   "length": 16,
+   "width": 16
+  },
+  "around": {
+   "built": 0.31,
+   "green": 0.02
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "row/detached",
+  "agree": true
+ },
+ {
+  "id": "DE02",
+  "iso": "DE",
+  "town": "muenchen",
+  "far": false,
+  "kmBig": 1.8,
+  "point": [
+   11.5714542,
+   48.1209269
+  ],
+  "pano": true,
+  "off": 100.7,
+  "footprint": 3921,
+  "block": {
+   "length": 98.1,
+   "width": 105.3,
+   "fill": 0.41,
+   "parts": 4,
+   "area": 4246
+  },
+  "own": {
+   "rect": 0.4,
+   "length": 98.6,
+   "width": 100.6
+  },
+  "around": {
+   "built": 0.22,
+   "green": 0
+  },
+  "f1": 6,
+  "f2": 6,
+  "truth": 6,
+  "attic": false,
+  "kind": "tenement/block",
+  "agree": true
+ },
+ {
+  "id": "DE03",
+  "iso": "DE",
+  "town": "berlin",
+  "far": true,
+  "kmBig": 10.9,
+  "point": [
+   13.4394559,
+   52.4236526
+  ],
+  "pano": true,
+  "off": 110.2,
+  "footprint": 310,
+  "block": {
+   "length": 23.1,
+   "width": 19,
+   "fill": 0.71,
+   "parts": 1,
+   "area": 310
+  },
+  "own": {
+   "rect": 0.71,
+   "length": 23.1,
+   "width": 19
+  },
+  "around": {
+   "built": 0.14,
+   "green": 0.01
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": true,
+  "kind": "block",
+  "agree": true
+ },
+ {
+  "id": "DE05",
+  "iso": "DE",
+  "town": "nuernberg",
+  "far": true,
+  "kmBig": 4.9,
+  "point": [
+   11.0094814,
+   49.4544453
+  ],
+  "pano": false,
+  "off": 32.1,
+  "footprint": 287,
+  "block": {
+   "length": 25.3,
+   "width": 19.5,
+   "fill": 0.61,
+   "parts": 2,
+   "area": 302
+  },
+  "own": {
+   "rect": 0.78,
+   "length": 23.2,
+   "width": 15.8
+  },
+  "around": {
+   "built": 0.15,
+   "green": 0.02
+  },
+  "f1": 1,
+  "f2": 2,
+  "truth": 1.5,
+  "attic": true,
+  "kind": "detached",
+  "agree": true
+ },
+ {
+  "id": "DE06",
+  "iso": "DE",
+  "town": "berlin",
+  "far": true,
+  "kmBig": 14,
+  "point": [
+   13.2225777,
+   52.5787353
+  ],
+  "pano": true,
+  "off": -127.9,
+  "footprint": 68,
+  "block": {
+   "length": 36.5,
+   "width": 12.6,
+   "fill": 0.66,
+   "parts": 6,
+   "area": 302
+  },
+  "own": {
+   "rect": 0.65,
+   "length": 11.3,
+   "width": 9.3
+  },
+  "around": {
+   "built": 0.07,
+   "green": 0.31
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DE08",
+  "iso": "DE",
+  "town": "koeln",
+  "far": false,
+  "kmBig": 2.5,
+  "point": [
+   6.9549613,
+   50.9598434
+  ],
+  "pano": false,
+  "off": 12.6,
+  "footprint": 129,
+  "block": {
+   "length": 87.6,
+   "width": 47,
+   "fill": 0.35,
+   "parts": 5,
+   "area": 1425
+  },
+  "own": {
+   "rect": 0.83,
+   "length": 14.1,
+   "width": 11
+  },
+  "around": {
+   "built": 0.1,
+   "green": 0
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DE09",
+  "iso": "DE",
+  "town": "nuernberg",
+  "far": false,
+  "kmBig": 1.1,
+  "point": [
+   11.0913968,
+   49.4555483
+  ],
+  "pano": true,
+  "off": -113.3,
+  "footprint": 135,
+  "block": {
+   "length": 81.5,
+   "width": 33.9,
+   "fill": 0.44,
+   "parts": 6,
+   "area": 1221
+  },
+  "own": {
+   "rect": 0.65,
+   "length": 16,
+   "width": 13
+  },
+  "around": {
+   "built": 0.22,
+   "green": 0.01
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": true,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DE10",
+  "iso": "DE",
+  "town": "muenchen",
+  "far": false,
+  "kmBig": 1.6,
+  "point": [
+   11.5550817,
+   48.1324145
+  ],
+  "pano": true,
+  "off": 97.8,
+  "footprint": 386,
+  "block": {
+   "length": 29,
+   "width": 23,
+   "fill": 0.58,
+   "parts": 1,
+   "area": 386
+  },
+  "own": {
+   "rect": 0.58,
+   "length": 29,
+   "width": 23
+  },
+  "around": {
+   "built": 0.21,
+   "green": 0.04
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": true,
+  "kind": "detached/tenement",
+  "agree": true
+ },
+ {
+  "id": "DE11",
+  "iso": "DE",
+  "town": "berlin",
+  "far": true,
+  "kmBig": 6.5,
+  "point": [
+   13.3196236,
+   52.4927615
+  ],
+  "pano": true,
+  "off": 84.4,
+  "footprint": 490,
+  "block": {
+   "length": 294,
+   "width": 44.4,
+   "fill": 0.42,
+   "parts": 13,
+   "area": 5505
+  },
+  "own": {
+   "rect": 0.53,
+   "length": 36.1,
+   "width": 25.4
+  },
+  "around": {
+   "built": 0.19,
+   "green": 0.02
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DE13",
+  "iso": "DE",
+  "town": "berlin",
+  "far": true,
+  "kmBig": 10.8,
+  "point": [
+   13.3484427,
+   52.4283994
+  ],
+  "pano": true,
+  "off": -14.5,
+  "footprint": 1310,
+  "block": {
+   "length": 150.9,
+   "width": 29.3,
+   "fill": 0.47,
+   "parts": 2,
+   "area": 2063
+  },
+  "own": {
+   "rect": 0.6,
+   "length": 112.1,
+   "width": 19.4
+  },
+  "around": {
+   "built": 0.2,
+   "green": 0.03
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "other",
+  "agree": true
+ },
+ {
+  "id": "DE14",
+  "iso": "DE",
+  "town": "frankfurt",
+  "far": true,
+  "kmBig": 12.6,
+  "point": [
+   8.6440278,
+   50.2218255
+  ],
+  "pano": true,
+  "off": 92.3,
+  "footprint": 1536,
+  "block": {
+   "length": 79.9,
+   "width": 55.4,
+   "fill": 0.35,
+   "parts": 1,
+   "area": 1536
+  },
+  "own": {
+   "rect": 0.35,
+   "length": 79.9,
+   "width": 55.4
+  },
+  "around": {
+   "built": 0.07,
+   "green": 0.14
+  },
+  "f1": 6,
+  "f2": 5,
+  "truth": 5.5,
+  "attic": false,
+  "kind": "block",
+  "agree": true
+ },
+ {
+  "id": "DE15",
+  "iso": "DE",
+  "town": "berlin",
+  "far": false,
+  "kmBig": 1.1,
+  "point": [
+   13.405891,
+   52.5099647
+  ],
+  "pano": true,
+  "off": -31.4,
+  "footprint": 1066,
+  "block": {
+   "length": 442.6,
+   "width": 190.4,
+   "fill": 0.23,
+   "parts": 40,
+   "area": 19579
+  },
+  "own": {
+   "rect": 0.42,
+   "length": 79.4,
+   "width": 31.7
+  },
+  "around": {
+   "built": 0.38,
+   "green": 0.05
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DE16",
+  "iso": "DE",
+  "town": "frankfurt",
+  "far": true,
+  "kmBig": 2.9,
+  "point": [
+   8.6843367,
+   50.0844702
+  ],
+  "pano": false,
+  "off": 22.2,
+  "footprint": 31,
+  "block": {
+   "length": 30.1,
+   "width": 15.9,
+   "fill": 0.71,
+   "parts": 4,
+   "area": 340
+  },
+  "own": {
+   "rect": 0.53,
+   "length": 8.4,
+   "width": 6.9
+  },
+  "around": {
+   "built": 0.23,
+   "green": 0.11
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DK01",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 1.3,
+  "point": [
+   10.3930806,
+   55.4074804
+  ],
+  "pano": false,
+  "off": 27.7,
+  "footprint": 289,
+  "block": {
+   "length": 21.9,
+   "width": 30.5,
+   "fill": 0.43,
+   "parts": 1,
+   "area": 289
+  },
+  "own": {
+   "rect": 0.43,
+   "length": 21.9,
+   "width": 30.5
+  },
+  "around": {
+   "built": 0.37,
+   "green": 0
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DK02",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 2.6,
+  "point": [
+   10.3698457,
+   55.3748376
+  ],
+  "pano": false,
+  "off": 32.4,
+  "footprint": 1408,
+  "block": {
+   "length": 76.4,
+   "width": 42.4,
+   "fill": 0.44,
+   "parts": 2,
+   "area": 1424
+  },
+  "own": {
+   "rect": 0.45,
+   "length": 76.8,
+   "width": 40.9
+  },
+  "around": {
+   "built": 0.17,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 1,
+  "truth": 2.5,
+  "attic": true,
+  "kind": "tenement/row",
+  "agree": false
+ },
+ {
+  "id": "DK03",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 0.7,
+  "point": [
+   10.3763026,
+   55.3961899
+  ],
+  "pano": false,
+  "off": 26.2,
+  "footprint": 1232,
+  "block": {
+   "length": 102.9,
+   "width": 27.3,
+   "fill": 0.45,
+   "parts": 2,
+   "area": 1253
+  },
+  "own": {
+   "rect": 0.5,
+   "length": 102.9,
+   "width": 24.4
+  },
+  "around": {
+   "built": 0.36,
+   "green": 0
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DK05",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 0.6,
+  "point": [
+   10.3881945,
+   55.3907986
+  ],
+  "pano": false,
+  "off": -9.6,
+  "footprint": 3118,
+  "block": {
+   "length": 183.2,
+   "width": 72.4,
+   "fill": 0.24,
+   "parts": 2,
+   "area": 3145
+  },
+  "own": {
+   "rect": 0.24,
+   "length": 183.3,
+   "width": 72.4
+  },
+  "around": {
+   "built": 0.22,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 3,
+  "truth": 3.5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DK06",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 1.1,
+  "point": [
+   10.3701133,
+   55.3954492
+  ],
+  "pano": true,
+  "off": -138.7,
+  "footprint": 457,
+  "block": {
+   "length": 38.9,
+   "width": 26,
+   "fill": 0.45,
+   "parts": 1,
+   "area": 457
+  },
+  "own": {
+   "rect": 0.45,
+   "length": 38.9,
+   "width": 26
+  },
+  "around": {
+   "built": 0.29,
+   "green": 0.02
+  },
+  "f1": 2,
+  "f2": 3,
+  "truth": 2.5,
+  "attic": true,
+  "kind": "row/tenement",
+  "agree": true
+ },
+ {
+  "id": "DK07",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 0.8,
+  "point": [
+   10.3752907,
+   55.3950287
+  ],
+  "pano": false,
+  "off": 24.9,
+  "footprint": 1102,
+  "block": {
+   "length": 89.8,
+   "width": 25.7,
+   "fill": 0.49,
+   "parts": 3,
+   "area": 1139
+  },
+  "own": {
+   "rect": 0.48,
+   "length": 89.8,
+   "width": 25.7
+  },
+  "around": {
+   "built": 0.42,
+   "green": 0
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DK08",
+  "iso": "DK",
+  "town": "kobenhavn",
+  "far": false,
+  "kmBig": 2.2,
+  "point": [
+   12.5356492,
+   55.6855428
+  ],
+  "pano": true,
+  "off": 6.2,
+  "footprint": 304,
+  "block": {
+   "length": 90.8,
+   "width": 82.8,
+   "fill": 0.29,
+   "parts": 9,
+   "area": 2185
+  },
+  "own": {
+   "rect": 0.63,
+   "length": 29.7,
+   "width": 16.3
+  },
+  "around": {
+   "built": 0.34,
+   "green": 0.06
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DK09",
+  "iso": "DK",
+  "town": "aarhus",
+  "far": true,
+  "kmBig": 5.9,
+  "point": [
+   10.2566926,
+   56.2002037
+  ],
+  "pano": true,
+  "off": 130.5,
+  "footprint": 569,
+  "block": {
+   "length": 45.9,
+   "width": 23.9,
+   "fill": 0.52,
+   "parts": 1,
+   "area": 569
+  },
+  "own": {
+   "rect": 0.52,
+   "length": 45.9,
+   "width": 23.9
+  },
+  "around": {
+   "built": 0.18,
+   "green": 0
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "detached",
+  "agree": true
+ },
+ {
+  "id": "DK10",
+  "iso": "DK",
+  "town": "kobenhavn",
+  "far": true,
+  "kmBig": 11.4,
+  "point": [
+   12.4224528,
+   55.7402383
+  ],
+  "pano": false,
+  "off": -22.2,
+  "footprint": 941,
+  "block": {
+   "length": 65.6,
+   "width": 55.3,
+   "fill": 0.26,
+   "parts": 1,
+   "area": 941
+  },
+  "own": {
+   "rect": 0.26,
+   "length": 65.6,
+   "width": 55.3
+  },
+  "around": {
+   "built": 0.18,
+   "green": 0.06
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": false,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DK11",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 1.4,
+  "point": [
+   10.4048728,
+   55.3880351
+  ],
+  "pano": false,
+  "off": 1.4,
+  "footprint": 818,
+  "block": {
+   "length": 63.3,
+   "width": 21.6,
+   "fill": 0.6,
+   "parts": 1,
+   "area": 818
+  },
+  "own": {
+   "rect": 0.6,
+   "length": 63.3,
+   "width": 21.6
+  },
+  "around": {
+   "built": 0.13,
+   "green": 0.13
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "other/detached",
+  "agree": true
+ },
+ {
+  "id": "DK12",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 0.9,
+  "point": [
+   10.3750529,
+   55.3918321
+  ],
+  "pano": false,
+  "off": 11.1,
+  "footprint": 459,
+  "block": {
+   "length": 33.5,
+   "width": 32,
+   "fill": 0.43,
+   "parts": 1,
+   "area": 459
+  },
+  "own": {
+   "rect": 0.43,
+   "length": 33.5,
+   "width": 32
+  },
+  "around": {
+   "built": 0.18,
+   "green": 0
+  },
+  "f1": 3,
+  "f2": 2,
+  "truth": 2.5,
+  "attic": false,
+  "kind": "other",
+  "agree": true
+ },
+ {
+  "id": "DK14",
+  "iso": "DK",
+  "town": "aalborg",
+  "far": true,
+  "kmBig": 13.8,
+  "point": [
+   9.8090026,
+   56.9386053
+  ],
+  "pano": true,
+  "off": 105.6,
+  "footprint": 366,
+  "block": {
+   "length": 36.1,
+   "width": 24.8,
+   "fill": 0.41,
+   "parts": 1,
+   "area": 366
+  },
+  "own": {
+   "rect": 0.41,
+   "length": 36.1,
+   "width": 24.8
+  },
+  "around": {
+   "built": 0.04,
+   "green": 0
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "detached",
+  "agree": true
+ },
+ {
+  "id": "DK15",
+  "iso": "DK",
+  "town": "aarhus",
+  "far": true,
+  "kmBig": 6.5,
+  "point": [
+   10.2393408,
+   56.2100799
+  ],
+  "pano": false,
+  "off": -13.6,
+  "footprint": 2426,
+  "block": {
+   "length": 69.4,
+   "width": 66.1,
+   "fill": 0.53,
+   "parts": 1,
+   "area": 2426
+  },
+  "own": {
+   "rect": 0.53,
+   "length": 69.4,
+   "width": 66.1
+  },
+  "around": {
+   "built": 0.09,
+   "green": 0.01
+  },
+  "f1": 1,
+  "f2": 1,
+  "truth": 1,
+  "attic": false,
+  "kind": "other",
+  "agree": true
+ },
+ {
+  "id": "DK16",
+  "iso": "DK",
+  "town": "odense",
+  "far": false,
+  "kmBig": 1.5,
+  "point": [
+   10.4064509,
+   55.4049297
+  ],
+  "pano": false,
+  "off": 13.5,
+  "footprint": 1379,
+  "block": {
+   "length": 88.5,
+   "width": 56,
+   "fill": 0.28,
+   "parts": 1,
+   "area": 1379
+  },
+  "own": {
+   "rect": 0.28,
+   "length": 88.5,
+   "width": 56
+  },
+  "around": {
+   "built": 0.23,
+   "green": 0.03
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": true,
+  "kind": "tenement/block",
+  "agree": true
+ },
+ {
+  "id": "DEb01",
+  "iso": "DE",
+  "town": "nuernberg",
+  "far": false,
+  "kmBig": 1.9,
+  "point": [
+   11.0831193,
+   49.4352672
+  ],
+  "pano": false,
+  "off": 22.8,
+  "footprint": 582,
+  "block": {
+   "length": 158.5,
+   "width": 68.9,
+   "fill": 0.45,
+   "parts": 16,
+   "area": 4891
+  },
+  "own": {
+   "rect": 0.9,
+   "length": 47.7,
+   "width": 13.5
+  },
+  "around": {
+   "built": 0.38,
+   "green": 0
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": false,
+  "kind": "tenement/block",
+  "agree": true
+ },
+ {
+  "id": "DEb03",
+  "iso": "DE",
+  "town": "aachen",
+  "far": true,
+  "kmBig": 8.2,
+  "point": [
+   6.1750248,
+   50.7302985
+  ],
+  "pano": false,
+  "off": 11.2,
+  "footprint": 358,
+  "block": {
+   "length": 31,
+   "width": 22,
+   "fill": 0.52,
+   "parts": 1,
+   "area": 358
+  },
+  "own": {
+   "rect": 0.52,
+   "length": 31,
+   "width": 22
+  },
+  "around": {
+   "built": 0.04,
+   "green": 0
+  },
+  "f1": 2,
+  "f2": 3,
+  "truth": 2.5,
+  "attic": true,
+  "kind": "row",
+  "agree": true
+ },
+ {
+  "id": "DEb04",
+  "iso": "DE",
+  "town": "frankfurt",
+  "far": false,
+  "kmBig": 0.8,
+  "point": [
+   8.6799391,
+   50.1036377
+  ],
+  "pano": false,
+  "off": 32,
+  "footprint": 199,
+  "block": {
+   "length": 115.1,
+   "width": 63.8,
+   "fill": 0.34,
+   "parts": 15,
+   "area": 2508
+  },
+  "own": {
+   "rect": 0.57,
+   "length": 19.4,
+   "width": 17.9
+  },
+  "around": {
+   "built": 0.4,
+   "green": 0
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DEb05",
+  "iso": "DE",
+  "town": "leipzig",
+  "far": false,
+  "kmBig": 1.2,
+  "point": [
+   12.3603547,
+   51.3465461
+  ],
+  "pano": true,
+  "off": -128.3,
+  "footprint": 320,
+  "block": {
+   "length": 42.7,
+   "width": 26.5,
+   "fill": 0.62,
+   "parts": 2,
+   "area": 705
+  },
+  "own": {
+   "rect": 0.58,
+   "length": 25.6,
+   "width": 21.5
+  },
+  "around": {
+   "built": 0.22,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": true,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DEb06",
+  "iso": "DE",
+  "town": "muenchen",
+  "far": false,
+  "kmBig": 1.7,
+  "point": [
+   11.5654525,
+   48.1233936
+  ],
+  "pano": true,
+  "off": -15.6,
+  "footprint": 307,
+  "block": {
+   "length": 65.7,
+   "width": 53.2,
+   "fill": 0.53,
+   "parts": 5,
+   "area": 1849
+  },
+  "own": {
+   "rect": 0.94,
+   "length": 21.5,
+   "width": 15.2
+  },
+  "around": {
+   "built": 0.39,
+   "green": 0
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": true,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "DEb07",
+  "iso": "DE",
+  "town": "frankfurt",
+  "far": true,
+  "kmBig": 4.9,
+  "point": [
+   8.7260773,
+   50.1451423
+  ],
+  "pano": false,
+  "off": 14.5,
+  "footprint": 72,
+  "block": {
+   "length": 41.1,
+   "width": 34.4,
+   "fill": 0.35,
+   "parts": 7,
+   "area": 501
+  },
+  "own": {
+   "rect": 0.87,
+   "length": 12.5,
+   "width": 6.6
+  },
+  "around": {
+   "built": 0.35,
+   "green": 0
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "row/detached",
+  "agree": true
+ },
+ {
+  "id": "DEb08",
+  "iso": "DE",
+  "town": "nuernberg",
+  "far": true,
+  "kmBig": 11,
+  "point": [
+   10.9791761,
+   49.5286164
+  ],
+  "pano": false,
+  "off": 30.9,
+  "footprint": 137,
+  "block": {
+   "length": 56,
+   "width": 17.3,
+   "fill": 0.67,
+   "parts": 5,
+   "area": 643
+  },
+  "own": {
+   "rect": 0.53,
+   "length": 16,
+   "width": 16.3
+  },
+  "around": {
+   "built": 0.14,
+   "green": 0.28
+  },
+  "f1": 2,
+  "f2": 2,
+  "truth": 2,
+  "attic": true,
+  "kind": "detached/row",
+  "agree": true
+ },
+ {
+  "id": "DEb10",
+  "iso": "DE",
+  "town": "hamburg",
+  "far": false,
+  "kmBig": 2.4,
+  "point": [
+   9.9567676,
+   53.5481198
+  ],
+  "pano": false,
+  "off": -30.3,
+  "footprint": 463,
+  "block": {
+   "length": 131.9,
+   "width": 80.1,
+   "fill": 0.35,
+   "parts": 14,
+   "area": 3713
+  },
+  "own": {
+   "rect": 0.62,
+   "length": 37.4,
+   "width": 20.1
+  },
+  "around": {
+   "built": 0.3,
+   "green": 0.02
+  },
+  "f1": 4,
+  "f2": 5,
+  "truth": 4.5,
+  "attic": true,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "PLb01",
+  "iso": "PL",
+  "town": "wroclaw",
+  "far": false,
+  "kmBig": 2.2,
+  "point": [
+   17.036738,
+   51.1299325
+  ],
+  "pano": false,
+  "off": -5.7,
+  "footprint": 1762,
+  "block": {
+   "length": 260,
+   "width": 128.4,
+   "fill": 0.14,
+   "parts": 19,
+   "area": 4777
+  },
+  "own": {
+   "rect": 0.31,
+   "length": 113.1,
+   "width": 51
+  },
+  "around": {
+   "built": 0.08,
+   "green": 0.03
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "PLb02",
+  "iso": "PL",
+  "town": "lodz",
+  "far": true,
+  "kmBig": 3.8,
+  "point": [
+   19.4300412,
+   51.7899041
+  ],
+  "pano": false,
+  "off": 15.2,
+  "footprint": 324,
+  "block": {
+   "length": 100.2,
+   "width": 81.9,
+   "fill": 0.32,
+   "parts": 11,
+   "area": 2637
+  },
+  "own": {
+   "rect": 0.75,
+   "length": 25.5,
+   "width": 16.9
+  },
+  "around": {
+   "built": 0.23,
+   "green": 0.17
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": false,
+  "kind": "block/other",
+  "agree": true
+ },
+ {
+  "id": "PLb03",
+  "iso": "PL",
+  "town": "gdansk",
+  "far": false,
+  "kmBig": 0.9,
+  "point": [
+   18.655071,
+   54.3586711
+  ],
+  "pano": false,
+  "off": 21.4,
+  "footprint": 129,
+  "block": {
+   "length": 36.9,
+   "width": 18,
+   "fill": 0.7,
+   "parts": 2,
+   "area": 464
+  },
+  "own": {
+   "rect": 0.5,
+   "length": 15.9,
+   "width": 16.1
+  },
+  "around": {
+   "built": 0.02,
+   "green": 0
+  },
+  "f1": 4,
+  "f2": 4,
+  "truth": 4,
+  "attic": false,
+  "kind": "tenement",
+  "agree": true
+ },
+ {
+  "id": "PLb04",
+  "iso": "PL",
+  "town": "katowice",
+  "far": false,
+  "kmBig": 0.8,
+  "point": [
+   19.0142513,
+   50.2609778
+  ],
+  "pano": false,
+  "off": 20.8,
+  "footprint": 206,
+  "block": {
+   "length": 114.7,
+   "width": 116.5,
+   "fill": 0.49,
+   "parts": 45,
+   "area": 6543
+  },
+  "own": {
+   "rect": 0.52,
+   "length": 19.6,
+   "width": 20.2
+  },
+  "around": {
+   "built": 0.48,
+   "green": 0
+  },
+  "f1": 5,
+  "f2": 5,
+  "truth": 5,
+  "attic": false,
+  "kind": "block",
+  "agree": true
+ },
+ {
+  "id": "PLb05",
+  "iso": "PL",
+  "town": "wroclaw",
+  "far": false,
+  "kmBig": 1.5,
+  "point": [
+   17.0357111,
+   51.123428
+  ],
+  "pano": false,
+  "off": -14.3,
+  "footprint": 290,
+  "block": {
+   "length": 145.8,
+   "width": 94.2,
+   "fill": 0.41,
+   "parts": 25,
+   "area": 5571
+  },
+  "own": {
+   "rect": 0.6,
+   "length": 22.6,
+   "width": 21.4
+  },
+  "around": {
+   "built": 0.25,
+   "green": 0.11
+  },
+  "f1": 6,
+  "f2": 6,
+  "truth": 6,
+  "attic": false,
+  "kind": "block/tenement",
+  "agree": true
+ },
+ {
+  "id": "PLb06",
+  "iso": "PL",
+  "town": "katowice",
+  "far": true,
+  "kmBig": 2.2,
+  "point": [
+   18.9982327,
+   50.2756803
+  ],
+  "pano": false,
+  "off": 22.7,
+  "footprint": 423,
+  "block": {
+   "length": 37.8,
+   "width": 22.5,
+   "fill": 0.5,
+   "parts": 1,
+   "area": 423
+  },
+  "own": {
+   "rect": 0.5,
+   "length": 37.8,
+   "width": 22.5
+  },
+  "around": {
+   "built": 0.15,
+   "green": 0.34
+  },
+  "f1": 3,
+  "f2": 3,
+  "truth": 3,
+  "attic": true,
+  "kind": "tenement/row",
+  "agree": true
+ },
+ {
+  "id": "PLb08",
+  "iso": "PL",
+  "town": "bydgoszcz",
+  "far": false,
+  "kmBig": 2.6,
+  "point": [
+   18.0302421,
+   53.1428282
+  ],
+  "pano": false,
+  "off": -14.1,
+  "footprint": 553,
+  "block": {
+   "length": 45,
+   "width": 16.6,
+   "fill": 0.74,
+   "parts": 1,
+   "area": 553
+  },
+  "own": {
+   "rect": 0.74,
+   "length": 45,
+   "width": 16.6
+  },
+  "around": {
+   "built": 0.06,
+   "green": 0.01
+  },
+  "f1": 3,
+  "f2": 4,
+  "truth": 3.5,
+  "attic": false,
+  "kind": "block",
+  "agree": true
+ }
+]

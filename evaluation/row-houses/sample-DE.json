@@ -1,0 +1,491 @@
+{
+ "stat": {
+  "draws": 529,
+  "houses": 514,
+  "unknown": 83,
+  "small": 40,
+  "noPhoto": 27
+ },
+ "rows": [
+  {
+   "id": "DE01",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": true,
+   "kmBig": 8.4,
+   "point": [
+    8.5658084,
+    50.1190438
+   ],
+   "pano": false,
+   "off": 8.4,
+   "footprint": 144,
+   "block": {
+    "length": 38.8,
+    "width": 23.9,
+    "fill": 0.48,
+    "parts": 4,
+    "area": 444
+   },
+   "own": {
+    "rect": 0.56,
+    "length": 16,
+    "width": 16
+   },
+   "around": {
+    "built": 0.31,
+    "green": 0.02
+   }
+  },
+  {
+   "id": "DE02",
+   "iso": "DE",
+   "town": "muenchen",
+   "far": false,
+   "kmBig": 1.8,
+   "point": [
+    11.5714542,
+    48.1209269
+   ],
+   "pano": true,
+   "off": 100.7,
+   "footprint": 3921,
+   "block": {
+    "length": 98.1,
+    "width": 105.3,
+    "fill": 0.41,
+    "parts": 4,
+    "area": 4246
+   },
+   "own": {
+    "rect": 0.4,
+    "length": 98.6,
+    "width": 100.6
+   },
+   "around": {
+    "built": 0.22,
+    "green": 0
+   }
+  },
+  {
+   "id": "DE03",
+   "iso": "DE",
+   "town": "berlin",
+   "far": true,
+   "kmBig": 10.9,
+   "point": [
+    13.4394559,
+    52.4236526
+   ],
+   "pano": true,
+   "off": 110.2,
+   "footprint": 310,
+   "block": {
+    "length": 23.1,
+    "width": 19,
+    "fill": 0.71,
+    "parts": 1,
+    "area": 310
+   },
+   "own": {
+    "rect": 0.71,
+    "length": 23.1,
+    "width": 19
+   },
+   "around": {
+    "built": 0.14,
+    "green": 0.01
+   }
+  },
+  {
+   "id": "DE04",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": false,
+   "kmBig": 2.6,
+   "point": [
+    8.6906758,
+    50.0884073
+   ],
+   "pano": false,
+   "off": 25.3,
+   "footprint": 773,
+   "block": {
+    "length": 46.5,
+    "width": 31.1,
+    "fill": 0.53,
+    "parts": 1,
+    "area": 773
+   },
+   "own": {
+    "rect": 0.53,
+    "length": 46.5,
+    "width": 31.1
+   },
+   "around": {
+    "built": 0.11,
+    "green": 0
+   }
+  },
+  {
+   "id": "DE05",
+   "iso": "DE",
+   "town": "nuernberg",
+   "far": true,
+   "kmBig": 4.9,
+   "point": [
+    11.0094814,
+    49.4544453
+   ],
+   "pano": false,
+   "off": 32.1,
+   "footprint": 287,
+   "block": {
+    "length": 25.3,
+    "width": 19.5,
+    "fill": 0.61,
+    "parts": 2,
+    "area": 302
+   },
+   "own": {
+    "rect": 0.78,
+    "length": 23.2,
+    "width": 15.8
+   },
+   "around": {
+    "built": 0.15,
+    "green": 0.02
+   }
+  },
+  {
+   "id": "DE06",
+   "iso": "DE",
+   "town": "berlin",
+   "far": true,
+   "kmBig": 14,
+   "point": [
+    13.2225777,
+    52.5787353
+   ],
+   "pano": true,
+   "off": -127.9,
+   "footprint": 68,
+   "block": {
+    "length": 36.5,
+    "width": 12.6,
+    "fill": 0.66,
+    "parts": 6,
+    "area": 302
+   },
+   "own": {
+    "rect": 0.65,
+    "length": 11.3,
+    "width": 9.3
+   },
+   "around": {
+    "built": 0.07,
+    "green": 0.31
+   }
+  },
+  {
+   "id": "DE07",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": true,
+   "kmBig": 12.4,
+   "point": [
+    8.6912515,
+    50.2226881
+   ],
+   "pano": true,
+   "off": -81.9,
+   "footprint": 385,
+   "block": {
+    "length": 22.3,
+    "width": 22.2,
+    "fill": 0.78,
+    "parts": 1,
+    "area": 385
+   },
+   "own": {
+    "rect": 0.78,
+    "length": 22.3,
+    "width": 22.2
+   },
+   "around": {
+    "built": 0.16,
+    "green": 0
+   }
+  },
+  {
+   "id": "DE08",
+   "iso": "DE",
+   "town": "koeln",
+   "far": false,
+   "kmBig": 2.5,
+   "point": [
+    6.9549613,
+    50.9598434
+   ],
+   "pano": false,
+   "off": 12.6,
+   "footprint": 129,
+   "block": {
+    "length": 87.6,
+    "width": 47,
+    "fill": 0.35,
+    "parts": 5,
+    "area": 1425
+   },
+   "own": {
+    "rect": 0.83,
+    "length": 14.1,
+    "width": 11
+   },
+   "around": {
+    "built": 0.1,
+    "green": 0
+   }
+  },
+  {
+   "id": "DE09",
+   "iso": "DE",
+   "town": "nuernberg",
+   "far": false,
+   "kmBig": 1.1,
+   "point": [
+    11.0913968,
+    49.4555483
+   ],
+   "pano": true,
+   "off": -113.3,
+   "footprint": 135,
+   "block": {
+    "length": 81.5,
+    "width": 33.9,
+    "fill": 0.44,
+    "parts": 6,
+    "area": 1221
+   },
+   "own": {
+    "rect": 0.65,
+    "length": 16,
+    "width": 13
+   },
+   "around": {
+    "built": 0.22,
+    "green": 0.01
+   }
+  },
+  {
+   "id": "DE10",
+   "iso": "DE",
+   "town": "muenchen",
+   "far": false,
+   "kmBig": 1.6,
+   "point": [
+    11.5550817,
+    48.1324145
+   ],
+   "pano": true,
+   "off": 97.8,
+   "footprint": 386,
+   "block": {
+    "length": 29,
+    "width": 23,
+    "fill": 0.58,
+    "parts": 1,
+    "area": 386
+   },
+   "own": {
+    "rect": 0.58,
+    "length": 29,
+    "width": 23
+   },
+   "around": {
+    "built": 0.21,
+    "green": 0.04
+   }
+  },
+  {
+   "id": "DE11",
+   "iso": "DE",
+   "town": "berlin",
+   "far": true,
+   "kmBig": 6.5,
+   "point": [
+    13.3196236,
+    52.4927615
+   ],
+   "pano": true,
+   "off": 84.4,
+   "footprint": 490,
+   "block": {
+    "length": 294,
+    "width": 44.4,
+    "fill": 0.42,
+    "parts": 13,
+    "area": 5505
+   },
+   "own": {
+    "rect": 0.53,
+    "length": 36.1,
+    "width": 25.4
+   },
+   "around": {
+    "built": 0.19,
+    "green": 0.02
+   }
+  },
+  {
+   "id": "DE12",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": true,
+   "kmBig": 13.1,
+   "point": [
+    8.6001494,
+    50.2168423
+   ],
+   "pano": true,
+   "off": 158.3,
+   "footprint": 2529,
+   "block": {
+    "length": 82.1,
+    "width": 48.6,
+    "fill": 0.63,
+    "parts": 1,
+    "area": 2529
+   },
+   "own": {
+    "rect": 0.63,
+    "length": 82.1,
+    "width": 48.6
+   },
+   "around": {
+    "built": 0.15,
+    "green": 0
+   }
+  },
+  {
+   "id": "DE13",
+   "iso": "DE",
+   "town": "berlin",
+   "far": true,
+   "kmBig": 10.8,
+   "point": [
+    13.3484427,
+    52.4283994
+   ],
+   "pano": true,
+   "off": -14.5,
+   "footprint": 1310,
+   "block": {
+    "length": 150.9,
+    "width": 29.3,
+    "fill": 0.47,
+    "parts": 2,
+    "area": 2063
+   },
+   "own": {
+    "rect": 0.6,
+    "length": 112.1,
+    "width": 19.4
+   },
+   "around": {
+    "built": 0.2,
+    "green": 0.03
+   }
+  },
+  {
+   "id": "DE14",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": true,
+   "kmBig": 12.6,
+   "point": [
+    8.6440278,
+    50.2218255
+   ],
+   "pano": true,
+   "off": 92.3,
+   "footprint": 1536,
+   "block": {
+    "length": 79.9,
+    "width": 55.4,
+    "fill": 0.35,
+    "parts": 1,
+    "area": 1536
+   },
+   "own": {
+    "rect": 0.35,
+    "length": 79.9,
+    "width": 55.4
+   },
+   "around": {
+    "built": 0.07,
+    "green": 0.14
+   }
+  },
+  {
+   "id": "DE15",
+   "iso": "DE",
+   "town": "berlin",
+   "far": false,
+   "kmBig": 1.1,
+   "point": [
+    13.405891,
+    52.5099647
+   ],
+   "pano": true,
+   "off": -31.4,
+   "footprint": 1066,
+   "block": {
+    "length": 442.6,
+    "width": 190.4,
+    "fill": 0.23,
+    "parts": 40,
+    "area": 19579
+   },
+   "own": {
+    "rect": 0.42,
+    "length": 79.4,
+    "width": 31.7
+   },
+   "around": {
+    "built": 0.38,
+    "green": 0.05
+   }
+  },
+  {
+   "id": "DE16",
+   "iso": "DE",
+   "town": "frankfurt",
+   "far": true,
+   "kmBig": 2.9,
+   "point": [
+    8.6843367,
+    50.0844702
+   ],
+   "pano": false,
+   "off": 22.2,
+   "footprint": 31,
+   "block": {
+    "length": 30.1,
+    "width": 15.9,
+    "fill": 0.71,
+    "parts": 4,
+    "area": 340
+   },
+   "own": {
+    "rect": 0.53,
+    "length": 8.4,
+    "width": 6.9
+   },
+   "around": {
+    "built": 0.23,
+    "green": 0.11
+   }
+  }
+ ]
+}

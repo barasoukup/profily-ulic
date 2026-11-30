@@ -1,0 +1,491 @@
+{
+ "stat": {
+  "draws": 134,
+  "houses": 131,
+  "unknown": 57,
+  "small": 24,
+  "noPhoto": 17
+ },
+ "rows": [
+  {
+   "id": "BE01",
+   "iso": "BE",
+   "town": "bruxelles",
+   "far": false,
+   "kmBig": 3,
+   "point": [
+    4.3538073,
+    50.8200149
+   ],
+   "pano": true,
+   "off": 148.7,
+   "footprint": 84,
+   "block": {
+    "length": 127.4,
+    "width": 104.3,
+    "fill": 0.35,
+    "parts": 33,
+    "area": 4630
+   },
+   "own": {
+    "rect": 0.82,
+    "length": 18,
+    "width": 5.7
+   },
+   "around": {
+    "built": 0.29,
+    "green": 0.11
+   }
+  },
+  {
+   "id": "BE02",
+   "iso": "BE",
+   "town": "antwerpen",
+   "far": false,
+   "kmBig": 2.7,
+   "point": [
+    4.4366201,
+    51.2302835
+   ],
+   "pano": true,
+   "off": 21.2,
+   "footprint": 1652,
+   "block": {
+    "length": 59.5,
+    "width": 35.8,
+    "fill": 0.78,
+    "parts": 1,
+    "area": 1652
+   },
+   "own": {
+    "rect": 0.78,
+    "length": 59.5,
+    "width": 35.8
+   },
+   "around": {
+    "built": 0.18,
+    "green": 0
+   }
+  },
+  {
+   "id": "BE03",
+   "iso": "BE",
+   "town": "gent",
+   "far": false,
+   "kmBig": 1.9,
+   "point": [
+    3.7115519,
+    51.0374886
+   ],
+   "pano": true,
+   "off": 158.3,
+   "footprint": 112,
+   "block": {
+    "length": 105.4,
+    "width": 65.8,
+    "fill": 0.61,
+    "parts": 40,
+    "area": 4216
+   },
+   "own": {
+    "rect": 0.83,
+    "length": 15.7,
+    "width": 8.6
+   },
+   "around": {
+    "built": 0.42,
+    "green": 0
+   }
+  },
+  {
+   "id": "BE04",
+   "iso": "BE",
+   "town": "bruxelles",
+   "far": false,
+   "kmBig": 2.2,
+   "point": [
+    4.3715572,
+    50.8305797
+   ],
+   "pano": true,
+   "off": 45.8,
+   "footprint": 46,
+   "block": {
+    "length": 102.4,
+    "width": 57.6,
+    "fill": 0.54,
+    "parts": 40,
+    "area": 3205
+   },
+   "own": {
+    "rect": 0.74,
+    "length": 10.5,
+    "width": 6
+   },
+   "around": {
+    "built": 0.55,
+    "green": 0.09
+   }
+  },
+  {
+   "id": "BE05",
+   "iso": "BE",
+   "town": "bruxelles",
+   "far": false,
+   "kmBig": 2.4,
+   "point": [
+    4.3299527,
+    50.8631041
+   ],
+   "pano": true,
+   "off": 86.8,
+   "footprint": 79,
+   "block": {
+    "length": 117,
+    "width": 80.4,
+    "fill": 0.43,
+    "parts": 40,
+    "area": 4075
+   },
+   "own": {
+    "rect": 0.75,
+    "length": 12.1,
+    "width": 8.7
+   },
+   "around": {
+    "built": 0.3,
+    "green": 0.03
+   }
+  },
+  {
+   "id": "BE06",
+   "iso": "BE",
+   "town": "liege",
+   "far": false,
+   "kmBig": 1.6,
+   "point": [
+    5.5586775,
+    50.6382608
+   ],
+   "pano": true,
+   "off": 110.4,
+   "footprint": 78,
+   "block": {
+    "length": 147.9,
+    "width": 105.5,
+    "fill": 0.23,
+    "parts": 40,
+    "area": 3522
+   },
+   "own": {
+    "rect": 0.69,
+    "length": 13.7,
+    "width": 8.2
+   },
+   "around": {
+    "built": 0.28,
+    "green": 0
+   }
+  },
+  {
+   "id": "BE07",
+   "iso": "BE",
+   "town": "bruxelles",
+   "far": false,
+   "kmBig": 1.8,
+   "point": [
+    4.3776927,
+    50.8497325
+   ],
+   "pano": true,
+   "off": 55.5,
+   "footprint": 112,
+   "block": {
+    "length": 142.6,
+    "width": 85.2,
+    "fill": 0.56,
+    "parts": 42,
+    "area": 6783
+   },
+   "own": {
+    "rect": 0.78,
+    "length": 15.2,
+    "width": 9.5
+   },
+   "around": {
+    "built": 0.69,
+    "green": 0
+   }
+  },
+  {
+   "id": "BE08",
+   "iso": "BE",
+   "town": "liege",
+   "far": false,
+   "kmBig": 2.5,
+   "point": [
+    5.5994876,
+    50.6513899
+   ],
+   "pano": true,
+   "off": 6.8,
+   "footprint": 81,
+   "block": {
+    "length": 64.5,
+    "width": 31.8,
+    "fill": 0.42,
+    "parts": 8,
+    "area": 859
+   },
+   "own": {
+    "rect": 0.54,
+    "length": 13.6,
+    "width": 11
+   },
+   "around": {
+    "built": 0.28,
+    "green": 0
+   }
+  },
+  {
+   "id": "BE09",
+   "iso": "BE",
+   "town": "bruxelles",
+   "far": true,
+   "kmBig": 7.1,
+   "point": [
+    4.352426,
+    50.91115
+   ],
+   "pano": true,
+   "off": 19,
+   "footprint": 220,
+   "block": {
+    "length": 31.8,
+    "width": 27.8,
+    "fill": 0.58,
+    "parts": 4,
+    "area": 509
+   },
+   "own": {
+    "rect": 0.63,
+    "length": 31.6,
+    "width": 11.1
+   },
+   "around": {
+    "built": 0.29,
+    "green": 0.1
+   }
+  },
+  {
+   "id": "BE10",
+   "iso": "BE",
+   "town": "brugge",
+   "far": false,
+   "kmBig": 0.5,
+   "point": [
+    3.2198569,
+    51.2055497
+   ],
+   "pano": false,
+   "off": 28.9,
+   "footprint": 136,
+   "block": {
+    "length": 194.8,
+    "width": 95.6,
+    "fill": 0.39,
+    "parts": 41,
+    "area": 7301
+   },
+   "own": {
+    "rect": 0.82,
+    "length": 22.7,
+    "width": 7.3
+   },
+   "around": {
+    "built": 0.64,
+    "green": 0
+   }
+  },
+  {
+   "id": "BE11",
+   "iso": "BE",
+   "town": "liege",
+   "far": false,
+   "kmBig": 1.3,
+   "point": [
+    5.5872396,
+    50.6435516
+   ],
+   "pano": true,
+   "off": 26.4,
+   "footprint": 78,
+   "block": {
+    "length": 131,
+    "width": 90.5,
+    "fill": 0.32,
+    "parts": 40,
+    "area": 3773
+   },
+   "own": {
+    "rect": 0.6,
+    "length": 12.9,
+    "width": 10.2
+   },
+   "around": {
+    "built": 0.41,
+    "green": 0.01
+   }
+  },
+  {
+   "id": "BE12",
+   "iso": "BE",
+   "town": "gent",
+   "far": false,
+   "kmBig": 0.3,
+   "point": [
+    3.7191608,
+    51.0565008
+   ],
+   "pano": true,
+   "off": -3.5,
+   "footprint": 268,
+   "block": {
+    "length": 141.2,
+    "width": 128.7,
+    "fill": 0.59,
+    "parts": 40,
+    "area": 10659
+   },
+   "own": {
+    "rect": 0.44,
+    "length": 41.7,
+    "width": 14.8
+   },
+   "around": {
+    "built": 0.59,
+    "green": 0
+   }
+  },
+  {
+   "id": "BE13",
+   "iso": "BE",
+   "town": "antwerpen",
+   "far": false,
+   "kmBig": 1.8,
+   "point": [
+    4.4148036,
+    51.2049003
+   ],
+   "pano": true,
+   "off": 178,
+   "footprint": 237,
+   "block": {
+    "length": 182.1,
+    "width": 101.1,
+    "fill": 0.38,
+    "parts": 40,
+    "area": 6943
+   },
+   "own": {
+    "rect": 0.64,
+    "length": 21,
+    "width": 17.7
+   },
+   "around": {
+    "built": 0.5,
+    "green": 0.03
+   }
+  },
+  {
+   "id": "BE14",
+   "iso": "BE",
+   "town": "liege",
+   "far": true,
+   "kmBig": 4.7,
+   "point": [
+    5.5430863,
+    50.5972926
+   ],
+   "pano": true,
+   "off": -29.4,
+   "footprint": 75,
+   "block": {
+    "length": 33.3,
+    "width": 16,
+    "fill": 0.47,
+    "parts": 5,
+    "area": 250
+   },
+   "own": {
+    "rect": 0.69,
+    "length": 11,
+    "width": 9.9
+   },
+   "around": {
+    "built": 0.14,
+    "green": 0.12
+   }
+  },
+  {
+   "id": "BE15",
+   "iso": "BE",
+   "town": "leuven",
+   "far": false,
+   "kmBig": 1.7,
+   "point": [
+    4.6980236,
+    50.8949791
+   ],
+   "pano": true,
+   "off": -22.5,
+   "footprint": 68,
+   "block": {
+    "length": 37.2,
+    "width": 21.1,
+    "fill": 0.67,
+    "parts": 6,
+    "area": 528
+   },
+   "own": {
+    "rect": 0.67,
+    "length": 14.5,
+    "width": 7
+   },
+   "around": {
+    "built": 0.17,
+    "green": 0.02
+   }
+  },
+  {
+   "id": "BE16",
+   "iso": "BE",
+   "town": "mechelen",
+   "far": false,
+   "kmBig": 1.2,
+   "point": [
+    4.4649452,
+    51.0329085
+   ],
+   "pano": false,
+   "off": -17.7,
+   "footprint": 1107,
+   "block": {
+    "length": 121.4,
+    "width": 27.8,
+    "fill": 0.33,
+    "parts": 1,
+    "area": 1107
+   },
+   "own": {
+    "rect": 0.33,
+    "length": 121.4,
+    "width": 27.8
+   },
+   "around": {
+    "built": 0.18,
+    "green": 0
+   }
+  }
+ ]
+}

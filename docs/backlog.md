@@ -272,6 +272,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (27. 11. 2026: chata bez počtu podlaží = 1 NP a podkroví (Bára), `gis.js`, `?off=chata`)
 - ~~Podkroví z RÚIAN~~ Bára 27. 11. 2026: rodinný dům a chata se 2+ NP dál s posledním podlažím ve střeše (měření Prahy: 2 NP 37 %, 3 NP 70 %; `evaluation/archive/small-fixes/attic.mjs`).
 
+- Domy / Německo (Bára 30. 11. 2026): počet podlaží domu bez dat se teď odhaduje podle zastavěnosti okolí (3 nebo 4,
+  `?off=rowfloors`, `evaluation/row-houses/REPORT.md`; chyba stále asi 1,1 podlaží). Větší nápad: německá otevřená data
+  budov LoD2 (výšky budov, otevřená data všech spolkových zemí) dají skutečná podlaží; ověřit licence a velikost dat po zemích.
 ## Hledání
 
 - Belgie a Lucembursko jen přes Photon; národní služby (Flandry geolocation, geoportail.lu) nezapojené.
