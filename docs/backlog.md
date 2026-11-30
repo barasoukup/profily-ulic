@@ -443,3 +443,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   `cr-math.mjs`, nahraná plátna), registry (ortofota, hledání, vypínače), dělení `derive/`, `draw/`, `ortho/`, `app/`,
   stavbu webu (`tools/build_site.mjs`, `build_boundaries.mjs`, `pages.yml`), verze modulů a `towns/shared.js`.
 - Až po ní další práce z backlogu (sdílený prostor, Dánsko, šrafy, zrychlení testů, angličtina v datech).
+
+- Jazyky (Fable 30. 11. 2026, neopraveno, jde se značkami `signs.iz5aHomeZone`, `iz9aCycleZone`, `iz10aSharedZone`):
+  - pt: obytná a sdílená zóna se možná pletou („Zona de coexistência“ pro obytnou); ověřit v Código da Estrada.
+  - da, sv, fi, et: zákon zná jen cyklistickou ulici (cykelgade, cykelgata, pyöräkatu, jalgrattatänav), „zóna pro
+    cyklisty“ je novotvar.
+  - hr „Zona susreta“?
+  - hu „Megosztott övezet“ bez ustáleného termínu.
+  - et sdílená zóna a sdílený prostor stejně („Jagatud ruum“).
