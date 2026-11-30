@@ -108,9 +108,10 @@ Je jednodušší než varianta s dvěma adresami a doporučuji ji. Podmínky:
 - **Staré odkazy fungují dál.** `/profily/#cut=…`, `?city=…` i podcesty (`brno/…`) se přesměrují na
   `/profiles/` se vším za adresou. Stejně jako dnes `/profile/` a `barasoukup.github.io/profily-ulic/`
   (`tools/build_root_site.mjs`).
-- **`/profily/` musí být skutečná stránka (kód 200) s českým náhledem**, ne stránka 404. Jinak by české
-  příspěvky na LinkedIn a Facebook ztratily náhled. Starší příspěvky si náhled drží, nové sdílení
-  českým odkazem dostane český.
+- **`/profily/` stačí jako přesměrování přes 404** (jako dnes `/profile/`): návštěvníkům funguje. Skutečná
+  stránka by pomohla jen náhledu nově sdíleného odkazu `/profily/` a přechodu ve vyhledávačích. Česky se
+  bude sdílet `/profiles/cs/` s českým náhledem. Už sdílené příspěvky si náhled drží. (Bára 30. 11. 2026:
+  není to podmínka.)
 - **`/profiles/` bude mít anglický náhled.** Pod ním budou jazykové stránky (`/profiles/de/` a další) se svým
   náhledem.
 - **Uložené profily a nastavení se neztratí:** úložiště prohlížeče patří doméně, ne cestě.
