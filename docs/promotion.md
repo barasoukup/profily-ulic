@@ -178,3 +178,15 @@ Je jednodušší než varianta s dvěma adresami a doporučuji ji. Podmínky:
 4. Před zveřejněním ověřit, které státy na webu opravdu běží; slibovat jen ty.
 5. Obrázek náhledu: česká ulice zůstává i pro cizí jazyky; přeložit jen texty v obrázku (`tools/build_og.mjs`).
    Dnešní `og.png` má navíc „z technických map“, podle pravidla má být „mapa povrchů“.
+
+## Skromná verze (Bára 30. 11. 2026: „není to mega projekt“, velký dosah nečeká)
+
+Žádné vlny ani dvouměsíční plán. Jen to, bez čeho by sdílení vypadalo špatně, pak to Bára pošle ven:
+
+1. Přesun na `/profiles/`, staré adresy přesměrovat (malé skutečné stránky, je to pár souborů navíc),
+   náhled v jazyce (`og.png` přeložený, krátký popis), test řetězu z GitHubu.
+2. Ověřit, které státy na webu běží, a podle toho opravit anglický příspěvek.
+3. Pár ukázkových řezů do příspěvku.
+
+Potom LinkedIn anglicky a příspěvek na fóru OSM, ostatní (Mastodon, Reddit, spolky, video) jen když
+bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
