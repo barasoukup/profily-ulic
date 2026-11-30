@@ -12,7 +12,7 @@ languageSuite({
   rule: "Gehweg 1,40 m liegt unter dem Mindestmaß (Gehweg: an Engstellen mind. 1,5 m, Regelmaß 2–2,5 m).",
   brno: {
     dataName: "Technische Karte (Brünn)",
-    outage: "Technische Karte (Brünn) antwortet gerade nicht, der Querschnitt ist nur eine Schätzung aus OSM. Klicken Sie in Kürze erneut.",
+    outage: "Technische Karte (Brünn) antwortet gerade nicht, der Querschnitt ist nur eine Schätzung aus OSM. Klicken Sie gleich noch einmal.",
   },
   czechia: {
     data: "Daten: Technische Karte © Pardubický kraj, IS DMVS ČÚZK, RÚIAN © ČÚZK, 2026 (CC BY 4.0, bearbeitet) · Luftbild © ČÚZK, 2025 (CC BY 4.0) · © OpenStreetMap-Mitwirkende (ODbL)",
