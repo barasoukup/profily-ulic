@@ -29,8 +29,8 @@ export const smallHouse = (info) => info?.footprint > 0 && info.footprint <= SMA
 // alone (Bára 30. 11. 2026: Goethestraße 22, Doberlug-Kirchhain, a row of low houses drawn as five-floor tenements). Five was
 // the default of the tenement. The floors here are the walls' floors under the eaves: the look draws its pitched roof above
 // them, an attic in it is not one of them (Bára 30. 11. 2026: "2 + podkroví v sedlové střeše"). 73 such houses with a
-// Mapillary photo (AT, BE, DE, DK, PL, two judges) have 2.7 floors under the eaves where the ground round is little built
-// over (a town or a village: built share within 80 m up to ROW_LOW_BUILT), 3.5 elsewhere: 2 there, else 3. Mean error 2.05
+// Mapillary photo (AT, BE, DE, DK, PL, two judges) have a median of 2 floors under the eaves where the ground round is little
+// built over (a town or a village: built share within 80 m up to ROW_LOW_BUILT), 3.5 elsewhere: 2 there, else 3. Mean error 2.05
 // floors with 5, 1.18 with 3, 1.12 with this rule (71 % within one floor); evaluation/row-houses/REPORT.md. Without the
 // surroundings (a saved cut) or with ?off=rowfloors: the look's own default. The caller says that the place is abroad.
 export const ROW_LOW_BUILT = 0.25, ROW_FLOORS_LOW = 2, ROW_FLOORS = 3;

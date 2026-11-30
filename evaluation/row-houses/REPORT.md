@@ -53,7 +53,8 @@ Dál: výšky budov z německých dat LoD2 (`docs/backlog.md`).
 „Nemělo by to být 2 + podkroví v sedlové střeše?“ Ano: vzhled „pitched“ kreslí všech `n` podlaží jako stěnu s okny a
 šikmou střechu přidá nad ně (`roofRows` je 0, střešní podlaží se kreslí jen z dat Prahy, u mansard a štítových domů).
 „Pravda“ výše s +1 za podkroví proto počítala o patro víc, než se má nakreslit. Přepočet s pravdou = průměr obou
-posuzovatelů bez podkroví (podlaží pod okapem; řídká zástavba průměr 2,7, z 43 domů 15 s podkrovím; hustá 3,5):
+posuzovatelů bez podkroví (podlaží pod okapem; řídká zástavba medián 2, průměr 2,7, z 43 domů 15 s podkrovím; hustá medián 3,5, průměr 3,5). Medián
+je pro střední chybu správné měřítko (Bára 30. 11. 2026): v řídké zástavbě 2, v husté mezi 3 a 4 (chyba 1,07 a 1,03).
 
 | Střední chyba / do ±1 | všechny (73) | řídká ≤ 0,25 (43) | hustá (30) |
 |---|---|---|---|
