@@ -99,5 +99,8 @@ test("sestavení webu: náhledy odkazů podle jazyka, staré adresy jako skuteč
     assert.ok(!/noindex/.test(read(f)), f);
   }
   assert.equal(og(read("profile/index.html"), "locale"), "en_GB");
-  assert.equal(og(read("profiles/cs/index.html"), "image"), "https://streetspace.eu/profiles/og.png");
+  assert.equal(og(read("profiles/cs/index.html"), "image"), "https://streetspace.eu/profiles/og/cs.png");
+  assert.equal(og(html, "image"), "https://streetspace.eu/profiles/og/en.png");
+  // Every page's image is there.
+  for (const lang of ["cs", "en", "de", "el", "bg"]) assert.ok(fs.existsSync(path.join(out, `profiles/og/${lang}.png`)), lang);
 });

@@ -5,7 +5,8 @@
 // The root, /profily/ and /profile/ are real pages (HTTP 200, a link preview, the canonical address), not 404.html:
 // the networks make no preview of a 404 and search engines drop it (Fable's review of docs/promotion.md, Bára 30. 11. 2026).
 // Every language has a page of its own, /profiles/<lang>/, with the link preview in that language (the networks read no
-// script, so the app's own page can show only one): it opens the app with ?lang=<lang>, the cut kept.
+// script, so the app's own page can show only one): it opens the app with ?lang=<lang>, the cut kept. Its image is
+// og/<lang>.png, the card with that language's texts (tools/build_og.mjs --all).
 // On barasoukup.github.io (before the domain is set) the base is /profily-ulic/.
 //   node tools/build_root_site.mjs _site     (after the app was moved to _site/profiles)
 import fs from "node:fs";
@@ -53,7 +54,7 @@ export function previewTags(L, lang, url) {
     `<meta property="og:description" content="${esc(text)}">`,
     `<meta property="og:locale" content="${OG_LOCALE[lang]}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE}${APP}og.png">`,
+    `<meta property="og:image" content="${SITE}${APP}og/${lang}.png">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
     `<meta property="og:image:alt" content="${esc(L["page.crossSectionCzechStreet"])}">`,
@@ -80,6 +81,7 @@ export function appPreview(out) {
   html = set(html, "property", "og:description", L["page.streetProfileBuildsCross"]);
   html = set(html, "property", "og:locale", OG_LOCALE.en);
   html = set(html, "property", "og:image:alt", L["page.crossSectionCzechStreet"]);
+  html = set(html, "property", "og:image", `${SITE}${APP}og/en.png`);
   fs.writeFileSync(file, html);
 }
 

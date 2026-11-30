@@ -78,8 +78,9 @@ test("žádný klíč, který aplikace nepoužívá", () => {
   const used = new Set([...codeKeys().keys(), ...pageKeys()]);
   // Keys in the code as plain strings (lanes-ortho.js credits, which app/ hands to t()).
   for (const f of FILES) for (const m of src(f).matchAll(/"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9-]+)+)"/g)) if (m[1] in CS) used.add(m[1]);
-  // The cities' texts (i18n.js cityTexts), the map credits' words (i18n.js attribution).
-  for (const k of Object.keys(CS)) if (/^(city|attribution)\./.test(k)) used.add(k);
+  // The cities' texts (i18n.js cityTexts), the map credits' words (i18n.js attribution), the link preview card's texts
+  // (og., tools/build_og.mjs).
+  for (const k of Object.keys(CS)) if (/^(city|attribution|og)\./.test(k)) used.add(k);
   // Keys the code composes (data.<kind>, place.<id>, rules.head.<kind> …, as ref("data." + kind)): listed by their prefix,
   // not by switching this check off (Bára 27. 11. 2026).
   for (const k of Object.keys(CS)) if (COMPOSED.some((p) => k.startsWith(p))) used.add(k);
