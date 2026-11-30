@@ -137,3 +137,35 @@ Je jednodušší než varianta s dvěma adresami a doporučuji ji. Podmínky:
 - Anglické jméno aplikace v příspěvku: „Street Profiles“? Ve všech jazycích zůstává „Profily ulic“.
 - Jestli sledovat, odkud lidé přišli (třeba `?src=linkedin` v odkazu). Dnes log zdroj nezaznamenává.
   Šlo by to přidat jako vypínač v `flags.js`.
+
+## E. Posudek Fable (30. 11. 2026), k probrání
+
+- **Proti našemu rozhodnutí:** `/profily/`, kořen i `/profile/` mají být skutečné stránky (kód 200, český náhled,
+  canonical na novou adresu). Přes 404 jen podcesty. Důvod: `/profily/` nese dnešní návštěvnost a zpětné
+  odkazy, Google by ji vyřadil a nic nepřenesl.
+- **Jméno adresy:** `profiles` anglicky zní jako uživatelské účty. Obor říká „street section“
+  či „cross-section“. Rozhodnout před přesunem, adresa je natrvalo.
+- **Jazykové stránky jako plná aplikace,** ne přesměrovač: `index.html` pro každý jazyk s přeloženou
+  hlavičkou, `<base href>`, vlastní canonical a `og:url` a hreflang mezi nimi.
+- **Náhled konkrétního řezu nejde** (`#cut=` se k síti nedostane). Sítě náhledy ukládají, takže značky
+  musí být hotové před prvním příspěvkem. Ověřit v LinkedIn Post Inspectoru a Facebook Sharing Debuggeru.
+- **Opravit anglický příspěvek:** z Nordic jsou jen FI a DK, strojově je přeloženo 20 z 24 jazyků,
+  Itálie jen zčásti. Říct předem, že mimo města s mapou povrchů je profil odhad.
+- **Zátěž cizích služeb** (WMS a WFS úřadů, Photon, Mapy.com, Dataforsyningen) při vlně z Redditu nebo
+  Hacker News. Hacker News až nakonec.
+- **Měření:** `?src=` (po zalogování z adresy smazat), počet návštěv i bez řezu, cíl číslem, třeba
+  30 cizích řezů denně po měsíci.
+- **Streetmixu napsat předem** a ověřit uvedení CC BY-SA v exportu PNG a SVG.
+- **Další kanály:**
+  - příbuzné projekty: osm2streets a A/B Street (Dustin Carlino), SNMan a E-Bike City (ETH),
+    Straßenraumkarte Neukölln, StreetComplete;
+  - Robin Lovelace (Leeds), `CITATION.cff` a DOI na Zenodu;
+  - instituce: ECF, Eltis, POLIS, Dutch Cycling Embassy, GDCI/NACTO;
+  - OSM: deník na osm.org, stránka na wiki, národní kategorie fóra. Háček: zmapujte `width`, `sidewalk`
+    a `parking:*` a vaše ulice se zpřesní.
+- **Anglické README s GIFem**, ukázkové řezy hlídat testem (pondělní obnova OSM je může rozbít).
+- **Dvě vlny:**
+  - do 15. 12. potichu komunita OSM;
+  - 18. 12.–5. 1. nic;
+  - 12.–14. 1. hlavní vlna (LinkedIn EN, Reddit, spolky);
+  - spolkům psát jejich jazykem, až rodilý mluvčí projde aspoň de, nl, fr a pl.
