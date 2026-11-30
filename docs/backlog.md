@@ -464,3 +464,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - fr patička ponechala „Flächen-Mehrzweckkarte“, it ji přeložila;
   - sl Vilna → Vilnius;
   - es `shares.movingCars` „Coches en circulación“ ověřit šířku v legendě grafu.
+
+- Paříž, rue de Rivoli (Bára 30. 11. 2026, https://streetspace.eu/profiles/#cut=48.862526,2.336081,-64.5,22.0,22.0,192222122):
+  - vychází jedna jednosměrná „stezka pro cyklisty ↑“ 10,45 m vedle jediného jízdního pruhu 4,75 m;
+  - ve skutečnosti jsou tam cyklopruhy v obou směrech (po roce 2020) a nejspíš i pruh pro bus a taxi;
+  - plocha cyklistů z Plan de voirie se asi slila do jedné, směr podle OSM;
+  - řez má jen 22 m, chybí jižní strana s podloubím.
+  - Prověřit, jak se dělí plochy kol z mapy Paříže, a přidat do A/B Paříže.
