@@ -101,6 +101,23 @@ kód 404, takže sítě z ní náhled neudělají vůbec. Návrh:
 - Jiná jména, než je `profiles`: `streets`, `cross-sections`, `street-profiles`. Doporučuji `profiles`: je krátké,
   odpovídá názvu „Street Profiles“ a navazuje na dnešní `/profile/`, které by se přesměrovalo sem.
 
+### Varianta B (Bára 30. 11. 2026): aplikace jen na `/profiles/`, `/profily/` jako přesměrovač
+
+Je jednodušší než varianta s dvěma adresami a doporučuji ji. Podmínky:
+
+- **Staré odkazy fungují dál.** `/profily/#cut=…`, `?city=…` i podcesty (`brno/…`) se přesměrují na
+  `/profiles/` se vším za adresou. Stejně jako dnes `/profile/` a `barasoukup.github.io/profily-ulic/`
+  (`tools/build_root_site.mjs`).
+- **`/profily/` musí být skutečná stránka (kód 200) s českým náhledem**, ne stránka 404. Jinak by české
+  příspěvky na LinkedIn a Facebook ztratily náhled. Starší příspěvky si náhled drží, nové sdílení
+  českým odkazem dostane český.
+- **`/profiles/` bude mít anglický náhled.** Pod ním budou jazykové stránky (`/profiles/de/` a další) se svým
+  náhledem.
+- **Uložené profily a nastavení se neztratí:** úložiště prohlížeče patří doméně, ne cestě.
+- **Log a Worker beze změny.** Worker hlídá jen doménu a řez z jakékoli cesty na `streetspace.eu` bere.
+- Co se změní: `APP` v `build_root_site.mjs`, `build_site.mjs`, `pages.yml`, `og:url` v `index.html`,
+  `logging/reports.mjs` (odkaz na řez), testy (`root-site`, `errors`, `logging`), `CLAUDE.md`, `README.md`, docs.
+
 ## D. K rozhodnutí na schůzce
 
 - Které kanály a v jakém pořadí (doporučuji LinkedIn EN → OSM fórum a weeklyOSM → Mastodon).
