@@ -85,6 +85,22 @@ Kratší verze (Mastodon/Bluesky, do 300 znaků):
 > redesign, compare, export. Free & open source, 20+ countries. https://streetspace.eu/profily/
 > #urbanism #OpenStreetMap #streetdesign
 
+## Adresa pro zahraničí (Bára 30. 11. 2026: „potřebovaly bychom i jinou část za lomítkem než profily“)
+
+Dnes existuje `streetspace.eu/profile/`, ale jen jako přesměrování přes stránku 404. GitHub u ní vrací
+kód 404, takže sítě z ní náhled neudělají vůbec. Návrh:
+
+- **Skutečná vstupní stránka `streetspace.eu/profiles/`** (anglicky, s anglickým náhledem). Pod ní jazykové
+  stránky `/profiles/de/`, `/profiles/nl/`, `/profiles/pl/`… s náhledem v daném jazyce (spojuje se s bodem A1).
+- Návštěvníka pošle do aplikace (`/profily/?lang=…`) i s řezem v `#cut=`. Aplikace tak zůstává na jednom
+  místě a data i odkazy se nezdvojují.
+- **Druhá možnost:** aplikace by běžela pod oběma adresami. Řezy sdílené z ciziny by pak zůstaly
+  na `/profiles/`, ale web by byl dvakrát větší a každá změna cest by se musela hlídat na dvou místech.
+- Tlačítko Sdílet by v cizím jazyce mohlo dávat odkaz `/profiles/<jazyk>/#cut=…`. Náhled sdíleného
+  řezu by pak byl v jazyce toho, kdo sdílí.
+- Jiná jména, než je `profiles`: `streets`, `cross-sections`, `street-profiles`. Doporučuji `profiles`: je krátké,
+  odpovídá názvu „Street Profiles“ a navazuje na dnešní `/profile/`, které by se přesměrovalo sem.
+
 ## D. K rozhodnutí na schůzce
 
 - Které kanály a v jakém pořadí (doporučuji LinkedIn EN → OSM fórum a weeklyOSM → Mastodon).
