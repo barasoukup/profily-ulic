@@ -115,6 +115,14 @@ Je jednodušší než varianta s dvěma adresami a doporučuji ji. Podmínky:
   náhledem.
 - **Uložené profily a nastavení se neztratí:** úložiště prohlížeče patří doméně, ne cestě.
 - **Log a Worker beze změny.** Worker hlídá jen doménu a řez z jakékoli cesty na `streetspace.eu` bere.
+- **Adresa na GitHubu** (Bára ji sdílela nejvíc): `barasoukup.github.io/profily-ulic/<cesta>` vrací přes
+  GitHub 301 na `streetspace.eu/<cesta>` a odtud skript pošle návštěvníka do aplikace. Ověřeno
+  30. 11. 2026: `/profily-ulic/?mesto=brno#rez=…` i `/profily-ulic/profile/#cut=…` skončí správně
+  v `/profily/`. Ve variantě B povede stejný řetěz do `/profiles/`. Před nasazením ji otestovat stejnými
+  odkazy (kořen, `?mesto=`, `#rez=`, `#cut=`, `profile/`, `profily/`) a přidat je do `tests/root-site.test.js`.
+  Pozor na náhled: odkaz na GitHub sítě sledují až na kořen `streetspace.eu/`. Ten má dnes jen
+  `noindex` bez `og:` značek, takže nově sdílený odkaz na GitHub nemá obrázek. Kořen by měl dostat český
+  náhled jako `/profily/`.
 - Co se změní: `APP` v `build_root_site.mjs`, `build_site.mjs`, `pages.yml`, `og:url` v `index.html`,
   `logging/reports.mjs` (odkaz na řez), testy (`root-site`, `errors`, `logging`), `CLAUDE.md`, `README.md`, docs.
 
