@@ -26,7 +26,7 @@ export const FLAGS = [
   fix("busshoulder", "Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby.", "2026-11-23", "evaluation/france/ab/boulevards/REPORT.md"),
   fix("dcarterials", "Washington: tepny podle inventáře DDOT a ostrůvky vedle nich.", "2026-11-25", "evaluation/usa/arterials/REPORT.md"),
   fix("ddotfit", "Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky.", "2026-11-27", "evaluation/usa/ddot-fit/REPORT.md"),
-  fix("rowfloors", "Dům v zahraničí, o kterém OSM neví nic (bez podlaží, výšky, roku, střechy, druhu): 3 podlaží v řídké zástavbě, jinak 4, ne 5 (house-looks.js unknownFloors).", "2026-11-30", "evaluation/row-houses/REPORT.md"),
+  fix("rowfloors", "Dům v zahraničí, o kterém OSM neví nic (bez podlaží, výšky, roku, střechy, druhu): 2 podlaží pod okapem v řídké zástavbě, jinak 3, a střecha nad nimi, ne 5 (house-looks.js unknownFloors).", "2026-11-30", "evaluation/row-houses/REPORT.md"),
   fix("floorsh", "Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5.", "2026-11-27", "evaluation/archive/floors-height/REPORT.md"),
   fix("gapsortho", "Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené).", "2026-11-27", "evaluation/canada/losses/FIXES.md"),
   fix("gapswide", "Mezera nad 10 m mezi vozovkami s jiným jménem jsou dvě ulice.", "2026-11-27", "evaluation/canada/losses/FIXES.md"),

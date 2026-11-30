@@ -27,12 +27,13 @@ export const smallHouse = (info) => info?.footprint > 0 && info.footprint <= SMA
 
 // The floors of a house abroad of which OSM knows nothing (no floors, height, year, roof, type) and that is no small house
 // alone (Bára 30. 11. 2026: Goethestraße 22, Doberlug-Kirchhain, a row of low houses drawn as five-floor tenements). Five was
-// the default of the tenement; 73 such houses with a Mapillary photo (AT, BE, DE, DK, PL, two judges) have 3.4 floors on
-// average (roof floor counted): 3 where the ground round is little built over (a town or a village: built share within
-// 80 m up to ROW_LOW_BUILT), else 4. Mean error 1.75 floors with 5, 1.26 with 4, 1.11 with this rule, in the dense cities too
-// (0.98 against 1.13); evaluation/row-houses/REPORT.md. Without the surroundings (a saved cut) or with ?off=rowfloors: the
-// look's own default. The caller says that the place is abroad (no register, no city centre).
-export const ROW_LOW_BUILT = 0.25, ROW_FLOORS_LOW = 3, ROW_FLOORS = 4;
+// the default of the tenement. The floors here are the walls' floors under the eaves: the look draws its pitched roof above
+// them, an attic in it is not one of them (Bára 30. 11. 2026: "2 + podkroví v sedlové střeše"). 73 such houses with a
+// Mapillary photo (AT, BE, DE, DK, PL, two judges) have 2.7 floors under the eaves where the ground round is little built
+// over (a town or a village: built share within 80 m up to ROW_LOW_BUILT), 3.5 elsewhere: 2 there, else 3. Mean error 2.05
+// floors with 5, 1.18 with 3, 1.12 with this rule (71 % within one floor); evaluation/row-houses/REPORT.md. Without the
+// surroundings (a saved cut) or with ?off=rowfloors: the look's own default. The caller says that the place is abroad.
+export const ROW_LOW_BUILT = 0.25, ROW_FLOORS_LOW = 2, ROW_FLOORS = 3;
 export const unknownFloors = (info) => {
   if (off("rowfloors") || !info?.around || !info.block) return undefined;
   if (info.levels || info.height || info.start || info.built || info.roofShape || info.type || info.panel || smallHouse(info)) return undefined;

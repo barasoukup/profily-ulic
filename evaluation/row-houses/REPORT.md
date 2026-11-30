@@ -48,3 +48,20 @@ Uložený řez bez `around` se nemění. Vypínač **`?off=rowfloors`**. Test `t
 v Česku (kontrolní sada: 47 řezů, 0 změn). Mění se Slovensko a ostatní státy bez registru.
 Vzhled „town_house“ jsem nezaváděl: fotky neukázaly, že by vzhled bylo třeba měnit, ne jen počet podlaží.
 Dál: výšky budov z německých dat LoD2 (`docs/backlog.md`).
+
+## Oprava: podlaží pod okapem, ne s podkrovím (Bára 30. 11. 2026)
+„Nemělo by to být 2 + podkroví v sedlové střeše?“ Ano: vzhled „pitched“ kreslí všech `n` podlaží jako stěnu s okny a
+šikmou střechu přidá nad ně (`roofRows` je 0, střešní podlaží se kreslí jen z dat Prahy, u mansard a štítových domů).
+„Pravda“ výše s +1 za podkroví proto počítala o patro víc, než se má nakreslit. Přepočet s pravdou = průměr obou
+posuzovatelů bez podkroví (podlaží pod okapem; řídká zástavba průměr 2,7, z 43 domů 15 s podkrovím; hustá 3,5):
+
+| Střední chyba / do ±1 | všechny (73) | řídká ≤ 0,25 (43) | hustá (30) |
+|---|---|---|---|
+| stále 5 | 2,05 / 33 % | 2,44 | 1,50 |
+| stále 3 | 1,18 / 62 % | 1,26 | 1,07 |
+| pravidlo 3 / 4 (původní) | 1,16 / 60 % | 1,26 | 1,03 |
+| **pravidlo 2 / 3** | **1,12 / 71 %** | **1,16** | **1,07** |
+
+Nové pravidlo: **`around.built` ≤ 0,25 → 2 podlaží, jinak 3** (střecha nad nimi). Doberlug: 2 podlaží a sedlová střecha.
+Tři pásma (≤ 0,2 → 2, ≤ 0,3 → 3, jinak 4) by dala 1,01, ale prahy by byly vybrané na stejném vzorku a Doberlug (0,23) by
+dostal 3; nechávám dvě.

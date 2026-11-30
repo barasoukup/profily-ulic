@@ -10,15 +10,15 @@ const doberlug = { km: 99, footprint: 138, block: { length: 150, width: 24, fill
 const floors = (info) => { const kind = buildingStyle(info); return { kind, n: buildingForm(info, kind).n }; };
 const off = (v) => { globalThis.PROFILY_CA = v ? { off: v } : {}; };
 
-test("řada domů v městečku v Německu bez dat: 3 podlaží, ne 5", () => {
+test("řada domů v městečku v Německu bez dat: 2 podlaží pod okapem a střecha, ne 5", () => {
   setCity("germany"); off("");
-  assert.deepEqual(floors(doberlug), { kind: "pitched", n: 3 });
+  assert.deepEqual(floors(doberlug), { kind: "pitched", n: 2 });
 });
 
-test("hustá zástavba: 4 podlaží; vypínač rowfloors vrací 5", () => {
+test("hustá zástavba: 3 podlaží; vypínač rowfloors vrací 5", () => {
   setCity("germany"); off("");
   const dense = { ...doberlug, around: { built: 0.4, green: 0 } };
-  assert.equal(floors(dense).n, 4);
+  assert.equal(floors(dense).n, 3);
   off("rowfloors");
   assert.equal(floors(doberlug).n, 5);
   off("");
@@ -28,9 +28,9 @@ test("známá podlaží, výška, rok nebo druh vždy vyhrají; malý dům o sam
   setCity("germany"); off("");
   assert.equal(floors({ ...doberlug, levels: 5 }).n, 5);
   assert.equal(floors({ ...doberlug, levels: 2 }).n, 2);
-  assert.equal(floors({ ...doberlug, type: "apartments" }).n !== 3, true);
+  assert.equal(floors({ ...doberlug, type: "apartments" }).n !== 2, true);
   const alone = { km: 99, footprint: 120, block: { length: 12, width: 10, fill: 0.9, parts: 1, area: 120 }, around: { built: 0.1, green: 0.3 } };
-  assert.equal(floors(alone).n === 3 && floors(alone).kind === "pitched", false, "malý dům je rodinný dům, ne činžák");
+  assert.equal(floors(alone).n === 2 && floors(alone).kind === "pitched", false, "malý dům je rodinný dům, ne činžák");
 });
 
 test("uložený řez bez okolí a Česko s centrem nemění nic", () => {
@@ -38,6 +38,6 @@ test("uložený řez bez okolí a Česko s centrem nemění nic", () => {
   const { around: _a, ...saved } = doberlug;
   assert.equal(floors(saved).n, 5);
   setCity("prague");
-  assert.notEqual(floors({ ...doberlug, km: 20 }).n, 3);
+  assert.notEqual(floors({ ...doberlug, km: 20 }).n, 2);
   setCity("germany");
 });
