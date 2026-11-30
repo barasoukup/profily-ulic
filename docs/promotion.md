@@ -1,0 +1,97 @@
+# Propagace mimo Česko: návrhy k probrání (30. 11. 2026)
+
+Podklad na společnou schůzku s Bárou. Nic z toho zatím není rozhodnuté ani zveřejněné.
+
+## Výchozí stav (log 21.–29. 11. 2026)
+
+- Kolem 160–220 řezů denně (23.–27. 11.), skoro všechny z Česka: Brno, Praha, „cesko“.
+- Zahraničí: jednotky řezů a návštěv, většinou naše testování (jedna návštěva proskákala 11 států).
+  Opravdu cizí jsou nejspíš jen drobnosti z Německa, Dánska a Itálie.
+- Zatím propagováno jen česky: Bářin LinkedIn a Facebook.
+
+## A. Co připravit, než to pustíme ven (udělám já)
+
+1. **Náhled odkazu v jazyce čtenáře.** Prohlížeč jazyk pozná sám (`i18n.js`), ale síť (LinkedIn,
+   Facebook, Mastodon, Reddit) čte jen statické HTML. Každý sdílený odkaz proto ukáže český náhled
+   s dlouhým výčtem 27 států. Návrh:
+   - malé vstupní stránky podle jazyka, třeba `streetspace.eu/profily/en/`, `/de/`, `/nl/`, `/pl/`, `/fr/`,
+     `/es/`. Každá s vlastním `og:title`, krátkým `og:description` a `og:locale`. Postaví je skript při
+     nasazení (jako `tools/build_root_site.mjs`) a pustí aplikaci s `?lang=…`.
+   - krátký popis místo výčtu států, třeba „Street cross-sections from facade to facade, built from open
+     data. Edit, compare, export.“
+   - obrázek `og.png` s ulicí odjinud než z Prahy (třeba Amsterdam nebo Paříž) pro cizí jazyky.
+2. **Ukázkové odkazy:** jeden pěkný a ověřený řez za každý stát (`#cut=`), s tramvají, cyklopruhem
+   a stromy. Kandidáti k ověření v aplikaci:
+   - Amsterdam: Weesperstraat nebo Ferdinand Bolstraat;
+   - Gent nebo Antverpy: ulice s tramvají;
+   - Krakov: ulice Karmelicka;
+   - Paříž: rue de Rivoli (cyklistická proměna, světově známá);
+   - Barcelona: Passeig de Sant Joan, superilla;
+   - Kodaň: Nørrebrogade;
+   - Helsinky: Mannerheimintie;
+   - Vídeň: Mariahilfer Straße;
+   - Berlín: Karl-Marx-Allee nebo Oranienstraße;
+   - New York: Broadway nebo některá avenue s chráněným cyklopruhem.
+
+   Které z nich aplikace sestaví dobře, ověřím, ty slabé vyřadím.
+3. **Krátké video (20–30 s) nebo GIF:** klik na ulici → profil → přepnutí na Návrh → porovnání → export.
+   Funguje bez textu a v každém jazyce.
+4. **Anglický text příspěvku** (návrh níž) a k němu kratší verze pro Mastodon a Bluesky.
+5. **Výzva ke kontrole překladu:** 20 jazyků je strojově přeložených. Ve výzvě to otevřeně říct
+   a poprosit rodilé mluvčí o opravy (kontaktní formulář). Je to přirozený důvod se ozvat.
+
+## B. Kde to zveřejnit (uděláš ty, pořadí podle očekávaného dosahu)
+
+1. **LinkedIn anglicky:** tvoje síť (GIS, doprava, urbanismus) a hashtagy #urbanism #streetdesign
+   #opendata #GIS. Nejvíc lidí z oboru.
+2. **Komunita OpenStreetMap:**
+   - fórum community.openstreetmap.org, kategorie Showcase;
+   - tip do týdeníku weeklyOSM (posílá se formulářem);
+   - lidé z OSM budou rádi a pošlou chyby v datech.
+3. **Mastodon (en.osm.town, urbanists.social) a Bluesky:** #OpenStreetMap #urbanism #streetdesign
+   #cycling.
+4. **Reddit:** r/openstreetmap, r/urbanplanning, r/gis. Pravidla o vlastní propagaci se liší, projdu je
+   předem a napíšu, kde je to v pořádku.
+5. **Místní spolky a lidé v nových státech:** Fietsersbond (NL), ADFC (DE), Radlobby (AT), Kraków Miasto
+   Rowerowe (PL), Paris en Selle (FR). Jedna zpráva s ukázkou jejich ulice a prosbou o kontrolu
+   překladu.
+6. **Streetmix:** komunita kolem Streetmixu (jeho ilustrace používáme). Zmínka nebo poděkování na
+   jejich kanálech, slušně, jako na odvozenou práci.
+7. **Později:** konference a meetupy, třeba State of the Map, FOSS4G nebo místní OSM setkání. Krátký
+   lightning talk.
+
+## C. Návrh anglického příspěvku (LinkedIn)
+
+> I've been building **Profily ulic / Street Profiles**: click any street on the map and get its
+> cross-section from facade to facade — sidewalks, trees, parking, bike lanes, tram tracks, traffic
+> lanes — built automatically from open data (city surface maps, cadastre, OpenStreetMap).
+>
+> You can then sketch a redesign, compare it with today's street and export it as an image.
+>
+> It started in Prague and now covers Czechia, Slovakia, Austria, Germany, Switzerland, the Netherlands,
+> Belgium, Poland, France, Spain, Portugal, the Nordic and Baltic countries and a few North American
+> cities.
+>
+> It's free, open source (MIT) and needs no login. Try your own street: https://streetspace.eu/profily/
+>
+> The interface is machine-translated into 24 languages — if you spot a clumsy phrase in yours, I'd be
+> grateful for a note through the contact form.
+>
+> #urbanism #streetdesign #opendata #OpenStreetMap #GIS
+
+Kratší verze (Mastodon/Bluesky, do 300 znaků):
+
+> Click a street, get its cross-section from facade to facade — built from open data and OSM. Sketch a
+> redesign, compare, export. Free & open source, 20+ countries. https://streetspace.eu/profily/
+> #urbanism #OpenStreetMap #streetdesign
+
+## D. K rozhodnutí na schůzce
+
+- Které kanály a v jakém pořadí (doporučuji LinkedIn EN → OSM fórum a weeklyOSM → Mastodon).
+- Jestli dělat vstupní stránky podle jazyka (bod A1). Bez nich bude každý odkaz mimo Česko vypadat
+  česky. Doporučuji ano, je to malá úprava při nasazení.
+- Jestli se nasadí nenasazené státy z větví (podle `CLAUDE.md` je většina „nenasazené“, i když je web
+  už má). Ověřit, co přesně na webu běží, než to slíbíme v textu.
+- Anglické jméno aplikace v příspěvku: „Street Profiles“? Ve všech jazycích zůstává „Profily ulic“.
+- Jestli sledovat, odkud lidé přišli (třeba `?src=linkedin` v odkazu). Dnes log zdroj nezaznamenává.
+  Šlo by to přidat jako vypínač v `flags.js`.
