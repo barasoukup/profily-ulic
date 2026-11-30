@@ -63,6 +63,20 @@ export function setupAbout({ $, cut, country, lang }) {
     $("#contact-text").scrollIntoView({ block: "center" });
     $("#contact-text").focus({ preventScroll: true });
   });
+  // "Sources and licences" (the dialog's link, the exports' https://…/profiles/#sources) open the footer's credits, in the
+  // page's language, not the Czech document on GitHub (Bára 30. 11. 2026). The cut's hash (#cut=) is left as it is.
+  const openSources = () => {
+    const box = $("#sources");
+    dlg.close();
+    box.open = true;
+    box.scrollIntoView({ block: "end" });
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest?.(".open-sources")) return;
+    e.preventDefault();
+    openSources();
+  });
+  if (location.hash === "#sources") openSources();
   send.onclick = async () => {
     const message = $("#contact-text").value.trim().slice(0, CONTACT_MAX), email = $("#contact-email").value.trim();
     if (!message) { say(t("about.pleaseWriteMessage")); $("#contact-text").focus(); return; }

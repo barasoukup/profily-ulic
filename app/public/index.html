@@ -118,8 +118,9 @@
     </section>
   </main>
   <footer class="muted">
-    <!-- The credits in one line, in full when opened (Fable: three lines under the whole page). -->
-    <details>
+    <!-- The credits in one line, in full when opened (Fable: three lines under the whole page). #sources opens them: the
+         sources and licences of the About dialog and of exports lead here, in the page's language (Bára 30. 11. 2026). -->
+    <details id="sources">
       <summary><span id="footer-data" data-t="common.dataNationalCityMap">Data © státní a městské mapové služby a OpenStreetMap</span> <span data-t="page.illustrationsStreetmixCcSa">· ilustrace Streetmix (CC BY-SA 4.0) a © Bára Soukupová · zdroje, licence a soukromí ·</span> <a href="#kontakt" class="open-contact" data-t="page.contact">kontakt</a></summary>
       <div data-t-html="html.footer">
     Data: technické mapy © <a href="https://www.geoportalpraha.cz">IPR Praha</a> (a podlažnosti, vývoj zástavby, CC BY 4.0), statutárních měst Brna, Jihlavy, Mostu, Opavy a Plzně
@@ -154,7 +155,6 @@
     ilustrace © <a href="https://github.com/streetmix/streetmix/tree/main/packages/illustrations">Streetmix</a>, licence
     <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a> ·
     místní ilustrace a kód © Bára Soukupová (<a href="https://github.com/barasoukup/profily-ulic/blob/main/LICENSE">MIT</a>) ·
-    <a href="https://github.com/barasoukup/profily-ulic/blob/main/LICENCE-A-ZDROJE.md">zdroje a licence</a> ·
     <a href="#kontakt" class="open-contact">kontakt</a><br>
     Zaznamenáváme řezy (místo, směr, dosah, ulici, čas), úpravy profilu v opravě dat a v Návrhu (druhy a šířky částí), kliknutí, u kterých se ulice nenašla (místo zhruba na kilometr), použité funkce, hlášení chyb a zprávy, které sami napíšete (u zprávy i nepovinný e-mail pro odpověď, jazyk stránky a stát řezu; drží se, dokud je nesmažeme); záznamy jedné návštěvy spojuje náhodné číslo jednoho načtení stránky. IP adresy neukládáme a cookies nepoužíváme, nastavení a poslední profil zůstávají jen ve vašem prohlížeči. Stránku hostí GitHub Pages, záznam a dlaždice OSM Cloudflare. Mapy a data se načítají přímo ze serverů IPR, ČÚZK, ÚGKK SR (ZBGIS), měst (i přes ArcGIS Online), krajů, basemap.at, spolkových zemí Německa, Berlína, Hamburku, Cách, swisstopo, geodienste.ch, PDOK, 3D BAG, Digitaal Vlaanderen, SPW, ACT Luxembourg, GUGiK, města Krakova, IGN, města Paříže, španělského IGN a katastru, města Zaragozy, DGT, DLS Kypr, maltského stavebního úřadu, provincie Bolzano, měst Turína, Bologni a Modeny, regionu Emilia-Romagna, regionu Lombardie (Regione Lombardia), estonského Maa- ja Ruumiamet, města Tallinnu, slovinské geodetické správy (GURS), měst Helsinek, Espoo a Turku, finského SYKE (Ryhti), dánského Klimadatastyrelsen (Dataforsyningen), měst Kodaně (Københavns Kommune) a Aarhusu, města Vilniusu (Vilniaus planas), litevského geoportálu (geoportal.lt, GRPK), DC GIS (Washington), DataSF a SFMTA (San Francisco), města New Yorku (NYCmaps), státu New York (NYS ITS), města Toronta a OSM; ti vidí vaši IP adresu a místo, na které se díváte. Hledaný text dostane podle místa ČÚZK, ÚGKK SR, město Vídeň, komoot (Photon), PDOK, GUGiK, IGN France, CartoCiudad, Maa- ja Ruumiamet (In-ADS), GURS, SYKE nebo Klimadatastyrelsen (GSearch), komoot a IGN i střed mapy. Panorama z ulice po kliknutí načítá Mapy.com (Seznam.cz) (<a href="https://github.com/barasoukup/profily-ulic/blob/main/logging/README.md#soukromí">soukromí</a>).
       </div>
@@ -181,7 +181,7 @@
     <div class="about-body">
       <p data-t="page.streetProfileBuildsCross">Profily ulic skládají příčný řez ulicí od fasády k fasádě z otevřených dat: map povrchů, ortofot a OpenStreetMap.</p>
       <p data-t="page.existingShowsStreetToday">Stav ukazuje ulici, jak je dnes, v Návrhu ji upravíte a Porovnat ukáže změny. Profil uložíte jako PNG, SVG nebo JSON.</p>
-      <p><span id="about-author"></span> · <a href="https://github.com/barasoukup/profily-ulic" target="_blank" rel="noopener" data-t="page.codeGithub">kód na GitHubu</a> (<a href="https://github.com/barasoukup/profily-ulic/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>) · <a href="https://github.com/barasoukup/profily-ulic/blob/main/LICENCE-A-ZDROJE.md" target="_blank" rel="noopener" data-t="page.dataSourcesLicences">zdroje dat a licence</a></p>
+      <p><span id="about-author"></span> · <a href="https://github.com/barasoukup/profily-ulic" target="_blank" rel="noopener" data-t="page.codeGithub">kód na GitHubu</a> (<a href="https://github.com/barasoukup/profily-ulic/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>) · <a href="#sources" class="open-sources" data-t="page.dataSourcesLicences">zdroje dat a licence</a></p>
       <h2 data-t="page.whereWeHaveWhich">Kde máme jaká data</h2>
       <div id="about-map" role="img" aria-label="Kde máme jaká data" data-t-aria-label="page.whereWeHaveWhich"></div>
       <ul class="about-legend">
