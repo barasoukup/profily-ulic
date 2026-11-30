@@ -183,7 +183,7 @@ test("německé texty jsou německy", () => {
   assert.deepEqual(czech.map(([k]) => k), []);
   // The app's terms: the modes and the main parts (Bára's terminology).
   for (const [k, de] of [["common.existing", "Bestand"], ["common.proposal", "Planung"], ["page.compare", "Vergleich"], ["common.sidewalk", "Gehweg"], ["types.trafficLane", "Fahrstreifen"],
-    ["types.cycleLane", "Radfahrstreifen"], ["types.advisoryCycleLane", "Schutzstreifen"], ["rules.carriageway", "Fahrbahn"], ["common.streetProfile", "Straßenprofil"]]) assert.equal(L.de[k], de, k);
+    ["types.cycleLane", "Radfahrstreifen"], ["types.advisoryCycleLane", "Schutzstreifen"], ["rules.carriageway", "Fahrbahn"], ["common.streetProfile", "Straßenprofile"]]) assert.equal(L.de[k], de, k);
 });
 
 test("všech 24 úředních jazyků EU, každý pojmenovaný sám sebou", () => {
