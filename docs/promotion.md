@@ -190,3 +190,6 @@ Je jednodušší než varianta s dvěma adresami a doporučuji ji. Podmínky:
 
 Potom LinkedIn anglicky a příspěvek na fóru OSM, ostatní (Mastodon, Reddit, spolky, video) jen když
 bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
+6. Adresa: **`streetspace.eu/profiles/`** (Bára 30. 11. 2026; „street section“ je dvojznačné, může být i úsek ulice).
+   `/profily/`, kořen a `/profile/` jsou skutečné stránky s náhledem, které přesměrují.
+   K sjednocení: aplikace se anglicky jmenuje „Street Profile“ (jednotné číslo), v příspěvku „Street Profiles“.
