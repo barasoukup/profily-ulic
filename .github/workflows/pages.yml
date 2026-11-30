@@ -202,7 +202,7 @@ jobs:
           path: data/us-plan-last
           key: us-plan-v2-${{ steps.us-plan-week.outputs.week }}
       # Everything built above (site-zps.json, site-osm/, site-built-up-age/, site-us-plan/, site-<city>/data) is put together
-      # with the app by tools/build_site.mjs: the app in _site/profily/, the root pages and the redirects of the old addresses
+      # with the app by tools/build_site.mjs: the app in _site/profiles/, the root pages and the redirects of the old addresses
       # beside it, the versions of the modules last (the file's header says what each input is). Only the secrets stay here.
       - name: Assemble the site
         env:

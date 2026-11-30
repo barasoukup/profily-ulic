@@ -9,9 +9,10 @@ sestaví profil od fasády k fasádě z dat IPR a OSM, profil jde upravit (Stav 
 a exportovat (PNG, SVG, JSON). Lehká samostatná aplikace s ilustracemi Streetmixu.
 
 ## Kde to běží, příkazy a kontroly
-- Živě: https://streetspace.eu/profily/ (Bára 16. 11. 2026; doména u Wedosu, DNS v Cloudflaru: A/AAAA na GitHub Pages,
-  `www` CNAME, vše DNS only, `data` je R2). Pages nasazuje aplikaci do `profily/`, kořen domény, `/profile/` a staré
-  odkazy `barasoukup.github.io/profily-ulic/…` přesměrují tam i s řezem (`tools/build_root_site.mjs`).
+- Živě: https://streetspace.eu/profiles/ (Bára 30. 11. 2026, předtím `/profily/` od 16. 11.; doména u Wedosu, DNS v Cloudflaru:
+  A/AAAA na GitHub Pages, `www` CNAME, vše DNS only, `data` je R2). Pages nasazuje aplikaci do `profiles/`. Kořen domény,
+  `/profily/`, `/profile/` a staré odkazy `barasoukup.github.io/profily-ulic/…` jsou skutečné stránky s náhledem a přesměrují
+  tam i s řezem. Náhled odkazu v jazyce: `/profiles/<jazyk>/`, česky se sdílí `/profiles/cs/` (`tools/build_root_site.mjs`).
 - Repo: github.com/barasoukup/profily-ulic (MIT, © Bára Soukupová).
 - Lokálně: `node app/server.mjs` → http://localhost:5173 (Node 22+). Dlaždice OSM:
   `tools/build_osm_data.sh`, hranice ZPS: `node tools/build_zps.mjs`.
@@ -85,7 +86,7 @@ a exportovat (PNG, SVG, JSON). Lehká samostatná aplikace s ilustracemi Streetm
 Pokyny k novému státu: skill `add-state`. Zásady profilu, obecná rozhodnutí a smazané pokusy: `docs/decisions.md`, otevřené věci: `docs/backlog.md`.
 
 ### Státy a města
-- **Praha, Brno, Jihlava, Most, Opava, Plzeň a další města**: nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `https://streetspace.eu/profily/`) → `docs/countries/CZ.md`
+- **Praha, Brno, Jihlava, Most, Opava, Plzeň a další města**: nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `https://streetspace.eu/profiles/`) → `docs/countries/CZ.md`
 - **Slovensko**: větev `slovensko`, 15.–16. 11. 2026 → `docs/countries/SK.md`
 - **Rakousko**: větev `austria`, 16. 11. 2026, nenasazené → `docs/countries/AT.md`
 - **Německo**: 17. 11. 2026, nenasazené → `docs/countries/DE.md`

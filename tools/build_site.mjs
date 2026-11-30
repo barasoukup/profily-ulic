@@ -1,4 +1,4 @@
-// Builds the whole static site, as the deploy (.github/workflows/pages.yml) serves it: the app in <out>/profily/, the root
+// Builds the whole static site, as the deploy (.github/workflows/pages.yml) serves it: the app in <out>/profiles/, the root
 // pages and the redirects of the old addresses beside it (docs/code-health-plan.md, step 20).
 //   node tools/build_site.mjs <out> [--from <dir>]
 // What the deploy builds from the network first (steps of pages.yml: the paid-parking zones, the built-up area tiles, Prague's
@@ -50,7 +50,7 @@ export function buildSite(out, from = ".", env = process.env, appDir = path.join
   clearOutput(out);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, MARK), "tools/build_site.mjs: this folder is a built site and may be deleted by the next build\n");
-  const app = path.join(out, "profily"), data = path.join(app, "data");
+  const app = path.join(out, "profiles"), data = path.join(app, "data");
   fs.mkdirSync(data, { recursive: true });
   // The local file with the keys and the agents' working files (ignored by git, .gitignore) never go on the web.
   fs.cpSync(appDir, app, { recursive: true, filter: (f) => !/^(config\.local\.js|zz-.*|evaluation-.*)$/.test(path.basename(f)) });
@@ -99,7 +99,7 @@ Vytvořeno skripty tools/build_osm_data.sh a tools/pack_osm_tiles.mjs v repozit�
   // are final (the hash of the map goes into the CSP).
   const { count, hash } = versionSite(app);
   console.log(`verze modulů: ${count} souborů, import mapa ${hash}`);
-  // The app at streetspace.eu/profily/ (Bára 16. 11. 2026); the root and old links send there (tools/build_root_site.mjs).
+  // The app at streetspace.eu/profiles/ (Bára 30. 11. 2026, before /profily/); the root, the language pages and old links send there (tools/build_root_site.mjs).
   writeRootSite(out);
   fs.writeFileSync(path.join(out, ".nojekyll"), "");
 }

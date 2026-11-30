@@ -4,7 +4,7 @@ Přehled souborů po státech: jeden soubor na stát (`<ISO>.md`), v něm nahoř
 
 ## Státy
 
-- [Česko (CZ): Praha, Brno, Jihlava, Most, Opava, Plzeň a další města](CZ.md): nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `https://streetspace.eu/profily/`)
+- [Česko (CZ): Praha, Brno, Jihlava, Most, Opava, Plzeň a další města](CZ.md): nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `https://streetspace.eu/profiles/`)
 - [Slovensko (SK)](SK.md): větev `slovensko`, 15.–16. 11. 2026
 - [Rakousko (AT)](AT.md): větev `austria`, 16. 11. 2026, nenasazené
 - [Německo (DE)](DE.md): 17. 11. 2026, nenasazené

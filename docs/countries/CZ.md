@@ -1,6 +1,6 @@
 # Česko (CZ): Praha, Brno, Jihlava, Most, Opava, Plzeň a další města
 
-Stav nasazení: nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `https://streetspace.eu/profily/`). Přehled všech států: [docs/countries/README.md](README.md). Pravidla od Báry platí všude, jsou v `CLAUDE.md`.
+Stav nasazení: nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `https://streetspace.eu/profiles/`). Přehled všech států: [docs/countries/README.md](README.md). Pravidla od Báry platí všude, jsou v `CLAUDE.md`.
 
 ## Stav a rozhodnutí (dříve CLAUDE.md)
 

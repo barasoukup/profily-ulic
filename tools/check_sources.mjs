@@ -36,7 +36,7 @@ export async function load(url, ctx, next) {
 }`));
 
 // The app's relative requests (OSM tiles, data/zps.json…) go to the site, as in the browser.
-const SITE = process.env.SITE || "https://streetspace.eu/profily/";
+const SITE = process.env.SITE || "https://streetspace.eu/profiles/";
 const native = globalThis.fetch;
 globalThis.fetch = watched(native, SITE);
 console.warn = () => {}; // the sources' own notes on retries; the table says what came of them

@@ -30,14 +30,15 @@ const allFiles = (dir) => fs.readdirSync(dir, { recursive: true }).map(String);
 
 const out = path.join(tmp, "out");
 buildSite(out, from, env, appDir);
-const html = fs.readFileSync(path.join(out, "profily/index.html"), "utf8");
+const html = fs.readFileSync(path.join(out, "profiles/index.html"), "utf8");
 const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 
-test("sestavení webu: aplikace v profily/, kořen a přesměrování vedle, data z vstupů", () => {
-  for (const f of ["index.html", "404.html", ".nojekyll", "profily/index.html", "profily/version.json", "profily/brno/index.html", "profily/data/zps.json",
-    "profily/data/brno/parking/a.json", "profily/data/osm-pack/cz.posm", "profily/data/osm-pack/index.json", "profily/data/README.txt",
-    "profily/data/LICENSES-AND-SOURCES.md", "profily/data/LICENCE-A-ZDROJE.md"]) assert.ok(fs.existsSync(path.join(out, f)), f);
-  assert.ok(!fs.existsSync(path.join(out, "profily/data/built-up-age")), "bez vstupu žádná dlaždice");
+test("sestavení webu: aplikace v profiles/, kořen a přesměrování vedle, data z vstupů", () => {
+  for (const f of ["index.html", "404.html", ".nojekyll", "profiles/index.html", "profiles/version.json", "profiles/brno/index.html", "profiles/data/zps.json",
+    "profiles/data/brno/parking/a.json", "profiles/data/osm-pack/cz.posm", "profiles/data/osm-pack/index.json", "profiles/data/README.txt",
+    "profiles/data/LICENSES-AND-SOURCES.md", "profiles/data/LICENCE-A-ZDROJE.md", "profily/index.html", "profile/index.html",
+    "profiles/cs/index.html", "profiles/de/index.html", "profiles/en/index.html"]) assert.ok(fs.existsSync(path.join(out, f)), f);
+  assert.ok(!fs.existsSync(path.join(out, "profiles/data/built-up-age")), "bez vstupu žádná dlaždice");
   assert.match(html.match(/connect-src [^;]*/)[0], /https:\/\/log\.example\.org/);
 });
 
@@ -51,7 +52,7 @@ test("sestavení webu: config.js s klíči má v mapě verzi podle obsahu po zap
   const to = map["./config.js"];
   const m = to.match(/^\.\/config\.([0-9a-f]{10})\.js$/);
   assert.ok(m, to);
-  const file = path.join(out, "profily", to.slice(2));
+  const file = path.join(out, "profiles", to.slice(2));
   assert.equal(sha10(file), m[1]);
   const config = fs.readFileSync(file, "utf8");
   assert.match(config, /STATIC = true;/);
@@ -73,8 +74,30 @@ test("sestavení webu: smaže jen prázdnou složku nebo předchozí stavbu, ciz
   const empty = path.join(tmp, "empty");
   fs.mkdirSync(empty);
   buildSite(empty, from, env, appDir);
-  assert.ok(fs.existsSync(path.join(empty, "profily/index.html")));
+  assert.ok(fs.existsSync(path.join(empty, "profiles/index.html")));
   fs.writeFileSync(path.join(empty, "stale.txt"), "x");
   buildSite(empty, from, env, appDir);
   assert.ok(!fs.existsSync(path.join(empty, "stale.txt")), "an earlier build is replaced");
+});
+
+// The link previews (Bára 30. 11. 2026, docs/promotion.md): real pages with the preview in their language and their own
+// address; the app's page in English, the root and the old /profily/ in Czech.
+test("sestavení webu: náhledy odkazů podle jazyka, staré adresy jako skutečné stránky", () => {
+  const read = (f) => fs.readFileSync(path.join(out, f), "utf8");
+  const og = (html, p) => html.match(new RegExp(`<meta property="og:${p}" content="([^"]*)"`))?.[1];
+  assert.equal(og(html, "title"), "Street Profiles");
+  assert.equal(og(html, "locale"), "en_GB");
+  assert.equal(og(html, "url"), "https://streetspace.eu/profiles/");
+  const de = read("profiles/de/index.html");
+  assert.equal(og(de, "title"), "Straßenprofile");
+  assert.equal(og(de, "url"), "https://streetspace.eu/profiles/de/");
+  assert.match(de, /<link rel="canonical" href="https:\/\/streetspace\.eu\/profiles\/de\/">/);
+  assert.match(de, /lang=de/);
+  for (const f of ["index.html", "profily/index.html"]) {
+    assert.equal(og(read(f), "title"), "Profily ulic", f);
+    assert.equal(og(read(f), "locale"), "cs_CZ", f);
+    assert.ok(!/noindex/.test(read(f)), f);
+  }
+  assert.equal(og(read("profile/index.html"), "locale"), "en_GB");
+  assert.equal(og(read("profiles/cs/index.html"), "image"), "https://streetspace.eu/profiles/og.png");
 });

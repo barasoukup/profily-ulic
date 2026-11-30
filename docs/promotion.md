@@ -193,3 +193,8 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
 6. Adresa: **`streetspace.eu/profiles/`** (Bára 30. 11. 2026; „street section“ je dvojznačné, může být i úsek ulice).
    `/profily/`, kořen a `/profile/` jsou skutečné stránky s náhledem, které přesměrují.
    K sjednocení: aplikace se anglicky jmenuje „Street Profile“ (jednotné číslo), v příspěvku „Street Profiles“.
+
+## Hotovo 30. 11. 2026
+- Přesun na `/profiles/` (varianta B se skutečnými stránkami `/profily/`, `/profile/`, kořen), stránky jazyků
+  `/profiles/<jazyk>/` s náhledem v jazyce, anglický náhled aplikace (`tools/build_root_site.mjs`, testy root-site a build-site).
+- Zbývá: obrázek náhledu v jazycích (`tools/build_og.mjs`, dnes české texty v `og.png`), ukázkové řezy, text příspěvku.
