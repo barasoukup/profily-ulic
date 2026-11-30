@@ -169,3 +169,12 @@ Je jednodušší než varianta s dvěma adresami a doporučuji ji. Podmínky:
   - 18. 12.–5. 1. nic;
   - 12.–14. 1. hlavní vlna (LinkedIn EN, Reddit, spolky);
   - spolkům psát jejich jazykem, až rodilý mluvčí projde aspoň de, nl, fr a pl.
+
+## Rozhodnuto (Bára 30. 11. 2026)
+
+1. Anglické jméno v příspěvcích: **Street Profiles**.
+2. Kanály: Bára by chtěla všechno najednou (k doladění: viz odpověď o vlnách).
+3. Zdroj návštěvy (`?src=`): zatím ne.
+4. Před zveřejněním ověřit, které státy na webu opravdu běží; slibovat jen ty.
+5. Obrázek náhledu: česká ulice zůstává i pro cizí jazyky; přeložit jen texty v obrázku (`tools/build_og.mjs`).
+   Dnešní `og.png` má navíc „z technických map“, podle pravidla má být „mapa povrchů“.
