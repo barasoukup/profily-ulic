@@ -11,6 +11,7 @@ import { flag } from "../flags.js";
 import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, lanesFromShoulders, trackAlongRoad, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings } from "../derive.js";
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
+import { hatchMatters } from "../derive/lanes.js";
 import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
 import { aiCut, hatchMetres, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
@@ -302,6 +303,16 @@ async function modelCut(cx) {
   return cut;
 }
 
+// ?aihatch=1 under a surface map: the map holds no hatching, so the hatch model reads it on the orthophoto where it matters (a main
+// road OSM has no lanes on; lanes.js lanesByWidth), only its hatching, and the roadway is derived again with it.
+async function hatchOnMap(cx) {
+  if (flag("aihatch") !== "1" || !flag("lanesbywidth") || !AI_KERBS || !cx.orthoHere || !hatchMatters(cx.near.way.tags, flag("lanesbywidth") === "test" ? undefined : false)) return;
+  const cut = await modelCut(cx);
+  if (!cut?.hat) return;
+  cx.hatchAt = (s, e) => hatchMetres(cut, s, e);
+  cx.result = deriveProfile({ ...cx.args, hatchAt: cx.hatchAt });
+}
+
 // No surface of the street from the technical map (no answer, nothing here, nothing at the axis): the carriageway
 // read on the orthophoto near where OSM expects it, sidewalks to the OSM buildings (ortho-osm.js; Bára 15. 11.
 // 2026: better than OSM alone), all an estimate. The map's own surfaces, where there are any, stay behind it.
@@ -313,7 +324,7 @@ async function estimate(cx) {
   cx.decks = deckSpans(osm.elements, frame, dir, near.way);
   // Is there an orthophoto here at all (lanes-ortho.js orthoHereAt: Lombardy and most of Italy and Finland have none)?
   cx.orthoHere = orthoHereAt(city.laneOrtho || country.laneOrtho, cx.clon, cx.clat);
-  if (!cx.result.estimate) return;
+  if (!cx.result.estimate) { await hatchOnMap(cx); return; }
   // A trial (Bára 18. 11. 2026, ?ai=1): the carriageway's kerbs read by a trained model (ai-kerbs.js); without the
   // model or the photo the estimate's own.
   let ai = null, aiSurf = null;

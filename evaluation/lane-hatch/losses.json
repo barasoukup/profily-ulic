@@ -1,0 +1,38 @@
+[
+{
+"id": 93,
+"town": "nitra",
+"lat": 48.317187,
+"lon": 18.093075,
+"rec": "sample:93",
+"loss": "Mostná, Nitra",
+"sample": "sample"
+},
+{
+"id": 98,
+"town": "nitra",
+"lat": 48.311328,
+"lon": 18.09484,
+"rec": "sample:98",
+"loss": "Slančíkovej, Nitra",
+"sample": "sample"
+},
+{
+"id": 569,
+"town": "presov",
+"lat": 48.984249,
+"lon": 21.236457,
+"rec": "holdout:569",
+"loss": "Jána Pavla II., Prešov",
+"sample": "holdout"
+},
+{
+"id": 2299,
+"town": "antwerpen",
+"lat": 51.227332,
+"lon": 4.406733,
+"rec": "ax-west:89",
+"loss": "Oudeleeuwenrui, Antwerp",
+"sample": "ax-west"
+}
+]

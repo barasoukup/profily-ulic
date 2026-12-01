@@ -1,0 +1,552 @@
+[
+{
+"id": 320,
+"town": "praha",
+"lat": 50.119256,
+"lon": 14.392599,
+"group": "CZ",
+"sample": "sample",
+"street": "Podbabská",
+"rec": "sample:320"
+},
+{
+"id": 324,
+"town": "praha",
+"lat": 50.051132,
+"lon": 14.435951,
+"group": "CZ",
+"sample": "sample",
+"street": "Hvězdova",
+"rec": "sample:324"
+},
+{
+"id": 332,
+"town": "praha",
+"lat": 50.075487,
+"lon": 14.430251,
+"group": "CZ",
+"sample": "sample",
+"street": "Vinohradská",
+"rec": "sample:332"
+},
+{
+"id": 335,
+"town": "brno",
+"lat": 49.207361,
+"lon": 16.595672,
+"group": "CZ",
+"sample": "sample",
+"street": "Kounicova",
+"rec": "sample:335"
+},
+{
+"id": 338,
+"town": "brno",
+"lat": 49.209738,
+"lon": 16.589642,
+"group": "CZ",
+"sample": "sample",
+"street": "Šumavská",
+"rec": "sample:338"
+},
+{
+"id": 344,
+"town": "brno",
+"lat": 49.214583,
+"lon": 16.596306,
+"group": "CZ",
+"sample": "sample",
+"street": "Domažlická",
+"rec": "sample:344"
+},
+{
+"id": 351,
+"town": "brno",
+"lat": 49.189447,
+"lon": 16.599798,
+"group": "CZ",
+"sample": "sample",
+"street": "Hybešova",
+"rec": "sample:351"
+},
+{
+"id": 356,
+"town": "brno",
+"lat": 49.200003,
+"lon": 16.604284,
+"group": "CZ",
+"sample": "sample",
+"street": "Kounicova",
+"rec": "sample:356"
+},
+{
+"id": 7,
+"town": "pardubice",
+"lat": 50.02586,
+"lon": 15.791352,
+"group": "CZ",
+"sample": "sample-cz",
+"street": "Kyjevská",
+"rec": "sample-cz:7"
+},
+{
+"id": 12,
+"town": "olomouc",
+"lat": 49.610088,
+"lon": 17.25884,
+"group": "CZ",
+"sample": "sample-cz",
+"street": "Jablonského",
+"rec": "sample-cz:12"
+},
+{
+"id": 19,
+"town": "hradec",
+"lat": 50.212037,
+"lon": 15.813331,
+"group": "CZ",
+"sample": "sample-cz",
+"street": "Gočárova třída",
+"rec": "sample-cz:19"
+},
+{
+"id": 26,
+"town": "zlin",
+"lat": 49.221368,
+"lon": 17.671753,
+"group": "CZ",
+"sample": "sample-cz",
+"street": "Hradská",
+"rec": "sample-cz:26"
+},
+{
+"id": 46,
+"town": "chomutov",
+"lat": 50.453201,
+"lon": 13.43494,
+"group": "CZ",
+"sample": "sample-cz",
+"street": "Dukelská",
+"rec": "sample-cz:46"
+},
+{
+"id": 21,
+"town": "bratislava",
+"lat": 48.169719,
+"lon": 17.108038,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Hlavná",
+"rec": "sample:21"
+},
+{
+"id": 22,
+"town": "bratislava",
+"lat": 48.126542,
+"lon": 17.105055,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Panónska cesta",
+"rec": "sample:22"
+},
+{
+"id": 28,
+"town": "bratislava",
+"lat": 48.135239,
+"lon": 17.127759,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Most Apollo",
+"rec": "sample:28"
+},
+{
+"id": 35,
+"town": "bratislava",
+"lat": 48.159923,
+"lon": 17.086223,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Búdková",
+"rec": "sample:35"
+},
+{
+"id": 39,
+"town": "bratislava",
+"lat": 48.149807,
+"lon": 17.111306,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Kollárovo námestie",
+"rec": "sample:39"
+},
+{
+"id": 44,
+"town": "bratislava",
+"lat": 48.149393,
+"lon": 17.155875,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Mierová",
+"rec": "sample:44"
+},
+{
+"id": 55,
+"town": "kosice",
+"lat": 48.722074,
+"lon": 21.219256,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Trieda KVP",
+"rec": "sample:55"
+},
+{
+"id": 79,
+"town": "zilina",
+"lat": 49.217818,
+"lon": 18.762813,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Košická",
+"rec": "sample:79"
+},
+{
+"id": 80,
+"town": "zilina",
+"lat": 49.233309,
+"lon": 18.734681,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Estakáda",
+"rec": "sample:80"
+},
+{
+"id": 203,
+"town": "wien",
+"lat": 48.210477,
+"lon": 16.355746,
+"group": "rest of Europe",
+"sample": "sample",
+"street": null,
+"rec": "sample:203"
+},
+{
+"id": 204,
+"town": "wien",
+"lat": 48.212058,
+"lon": 16.386261,
+"group": "rest of Europe",
+"sample": "sample",
+"street": null,
+"rec": "sample:204"
+},
+{
+"id": 205,
+"town": "wien",
+"lat": 48.205112,
+"lon": 16.378702,
+"group": "rest of Europe",
+"sample": "sample",
+"street": null,
+"rec": "sample:205"
+},
+{
+"id": 208,
+"town": "wien",
+"lat": 48.215779,
+"lon": 16.356876,
+"group": "rest of Europe",
+"sample": "sample",
+"street": null,
+"rec": "sample:208"
+},
+{
+"id": 218,
+"town": "wien",
+"lat": 48.199108,
+"lon": 16.362999,
+"group": "rest of Europe",
+"sample": "sample",
+"street": null,
+"rec": "sample:218"
+},
+{
+"id": 220,
+"town": "wien",
+"lat": 48.202605,
+"lon": 16.390393,
+"group": "rest of Europe",
+"sample": "sample",
+"street": null,
+"rec": "sample:220"
+},
+{
+"id": 228,
+"town": "wien",
+"lat": 48.212381,
+"lon": 16.38106,
+"group": "rest of Europe",
+"sample": "sample",
+"street": null,
+"rec": "sample:228"
+},
+{
+"id": 238,
+"town": "wien",
+"lat": 48.235219,
+"lon": 16.356676,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Heiligenstädter Straße",
+"rec": "sample:238"
+},
+{
+"id": 6,
+"town": "hamburg",
+"lat": 53.544721,
+"lon": 10.017245,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "germany/ab:ha1",
+"rec": "ax-ab2:369"
+},
+{
+"id": 12,
+"town": "berlin",
+"lat": 52.518699,
+"lon": 13.417145,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "germany/ab:be11",
+"rec": "ax-ab2:359"
+},
+{
+"id": 18,
+"town": "lugano",
+"lat": 45.997721,
+"lon": 8.938437,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "switzerland/ab:lu1",
+"rec": "ax-ab3:27"
+},
+{
+"id": 23,
+"town": "zurich",
+"lat": 47.366698,
+"lon": 8.540239,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "switzerland/ab:zu1",
+"rec": "ax-ab3:1"
+},
+{
+"id": 41,
+"town": "diemen",
+"lat": 52.348341,
+"lon": 4.972266,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "universal:nl-diemen-1",
+"rec": "ax-west:73"
+},
+{
+"id": 49,
+"town": "antwerpen",
+"lat": 51.20996,
+"lon": 4.408839,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "belgium/ab-wbn:an1",
+"rec": "ax-ab1:1"
+},
+{
+"id": 54,
+"town": "gent",
+"lat": 51.064922,
+"lon": 3.706054,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "belgium/ab-wbn:ge1",
+"rec": "ax-ab1:9"
+},
+{
+"id": 166,
+"town": "tallinn",
+"lat": 59.41766,
+"lon": 24.76255,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "estonia/ab:tl36",
+"rec": "ax-north:252"
+},
+{
+"id": 170,
+"town": "tallinn",
+"lat": 59.427409,
+"lon": 24.778478,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "estonia/ab2:ts31",
+"rec": "ax-north:287"
+},
+{
+"id": 172,
+"town": "tallinn",
+"lat": 59.442509,
+"lon": 24.764015,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "estonia/ab2:ts12",
+"rec": "ax-north:268"
+},
+{
+"id": 192,
+"town": "helsinki",
+"lat": 60.189975,
+"lon": 24.90922,
+"group": "rest of Europe",
+"sample": "sample-states",
+"street": "finland/ab:hk1",
+"rec": "ax-ab2:1"
+},
+{
+"id": 199,
+"town": "sk-dialnica",
+"lat": 48.750108,
+"lon": 19.141027,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "R1",
+"rec": "sample:199"
+},
+{
+"id": 312,
+"town": "at-autobahn",
+"lat": 48.158144,
+"lon": 16.376371,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Südosttangente",
+"rec": "sample:312"
+},
+{
+"id": 313,
+"town": "at-autobahn",
+"lat": 48.201019,
+"lon": 16.427953,
+"group": "rest of Europe",
+"sample": "sample",
+"street": "Südosttangente",
+"rec": "sample:313"
+},
+{
+"id": 225,
+"town": "boston",
+"lat": 42.3217036,
+"lon": -71.0722832,
+"group": "North America",
+"sample": "sample-states",
+"street": "usa/boston/outer:bo-1",
+"rec": "ax-na:1"
+},
+{
+"id": 226,
+"town": "cambridge",
+"lat": 42.3578762,
+"lon": -71.1023919,
+"group": "North America",
+"sample": "sample-states",
+"street": "usa/boston/outer:bo-5",
+"rec": "ax-na:5"
+},
+{
+"id": 230,
+"town": "boston",
+"lat": 42.3419602,
+"lon": -71.1449562,
+"group": "North America",
+"sample": "sample-states",
+"street": "usa/boston/outer:bo-60",
+"rec": "ax-na:60"
+},
+{
+"id": 231,
+"town": "cambridge",
+"lat": 42.3665133,
+"lon": -71.0916592,
+"group": "North America",
+"sample": "sample-states",
+"street": "usa/boston/outer:bo-61",
+"rec": "ax-na:61"
+},
+{
+"id": 234,
+"town": "boston",
+"lat": 42.3239674,
+"lon": -71.0523694,
+"group": "North America",
+"sample": "sample-states",
+"street": "usa/boston/outer:bo-119",
+"rec": "ax-na:119"
+},
+{
+"id": 235,
+"town": "cambridge",
+"lat": 42.3904613,
+"lon": -71.1533359,
+"group": "North America",
+"sample": "sample-states",
+"street": "usa/boston/outer:bo-124",
+"rec": "ax-na:124"
+},
+{
+"id": 237,
+"town": "toronto",
+"lat": 43.7775003,
+"lon": -79.5119281,
+"group": "North America",
+"sample": "sample-states",
+"street": "canada/dev:d-1",
+"rec": "ax-na:161"
+},
+{
+"id": 239,
+"town": "toronto",
+"lat": 43.7108863,
+"lon": -79.3770773,
+"group": "North America",
+"sample": "sample-states",
+"street": "canada/tracks:c-20",
+"rec": "ax-na:220"
+},
+{
+"id": 240,
+"town": "toronto",
+"lat": 43.7722981,
+"lon": -79.3893117,
+"group": "North America",
+"sample": "sample-states",
+"street": "canada/dev:d-10",
+"rec": "ax-na:170"
+},
+{
+"id": 244,
+"town": "toronto",
+"lat": 43.7889357,
+"lon": -79.3743512,
+"group": "North America",
+"sample": "sample-states",
+"street": "canada/tracks:c-9",
+"rec": "ax-na:209"
+},
+{
+"id": 246,
+"town": "toronto",
+"lat": 43.779884,
+"lon": -79.251309,
+"group": "North America",
+"sample": "sample-states",
+"street": "canada/dev:d-27",
+"rec": "ax-na:187"
+}
+]

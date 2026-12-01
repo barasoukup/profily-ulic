@@ -137,5 +137,5 @@ Funkce, které zatím nic nevyhrálo; v kódu je smaže krok 6 plánu, nebo zůs
 
 | Vypínač | Výchozí | Co dělá | Od | Měření nebo zpráva |
 |---|---|---|---|---|
-| `?aihatch=1` | vypnuto | Model šraf (street-hatch.onnx) vedle modelu obrub: jen jeho šrafy se odečtou od šířky vozovky při počtu pruhů podle šířky (?lanesbywidth=1); obruby a stání zůstávají ze starého modelu. | 2026-12-01 | `docs/profile-derivation.md` |
+| `?aihatch=1` | vypnuto | Model šraf (street-hatch.onnx) vedle modelu obrub: jen jeho šrafy se odečtou od šířky vozovky při počtu pruhů podle šířky (?lanesbywidth=1); obruby a stání zůstávají ze starého modelu. Běží i pod mapou povrchů, na hlavní silnici bez počtu pruhů v OSM (mapa šrafy neobsahuje). | 2026-12-01 | `docs/profile-derivation.md` |
 | `?lanesbywidth=1` | vypnuto | Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 3,75 m na pruh), ne jeden nebo dva roztažené s krajnicí. | 2026-12-01 | `docs/profile-derivation.md` |

@@ -73,7 +73,7 @@ export const FLAGS = [
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),
 
   // ---- trials: off by default, waiting for a decision
-  { id: "aihatch", kind: "trial", default: false, how: "?aihatch=1", what: "Model šraf (street-hatch.onnx) vedle modelu obrub: jen jeho šrafy se odečtou od šířky vozovky při počtu pruhů podle šířky (?lanesbywidth=1); obruby a stání zůstávají ze starého modelu.", date: "2026-12-01", report: "docs/profile-derivation.md" },
+  { id: "aihatch", kind: "trial", default: false, how: "?aihatch=1", what: "Model šraf (street-hatch.onnx) vedle modelu obrub: jen jeho šrafy se odečtou od šířky vozovky při počtu pruhů podle šířky (?lanesbywidth=1); obruby a stání zůstávají ze starého modelu. Běží i pod mapou povrchů, na hlavní silnici bez počtu pruhů v OSM (mapa šrafy neobsahuje).", date: "2026-12-01", report: "docs/profile-derivation.md" },
   { id: "lanesbywidth", kind: "trial", default: false, how: "?lanesbywidth=1", what: "Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 3,75 m na pruh), ne jeden nebo dva roztažené s krajnicí.", date: "2026-12-01", report: "docs/profile-derivation.md" },
 
   // ---- sources of data: ?<id>=0 leaves them out (?<id>=1 asks for those off by default)

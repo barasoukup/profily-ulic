@@ -100,14 +100,17 @@ function countByWidth(width, oneway) {
   const n = oneway ? Math.round(width / LANE_BY_WIDTH) : 2 * Math.round(width / (2 * LANE_BY_WIDTH));
   return Math.max(1, Math.min(Math.max(base, n), Math.floor(width / MIN_LANE + 1e-9)));
 }
+// Is it a road whose lane count the width may give (the roadway's classes), and has OSM no lane count on it (cut-core.js hatchOnMap:
+// the hatch model runs there also under a surface map, which holds no hatching; ?lanesbywidth=test the other way round: the lanes OSM counts are the truth).
+export const hatchMatters = (tags, counted) => COUNT_BY_WIDTH.has(tags?.highway) && (counted === undefined || !!(tags.lanes || tags["lanes:forward"] || tags["lanes:backward"]) === counted);
 // A roundabout's lanes are no count of its width; the hatching the hatch model sees (?aihatch=1) is no lane (hatchAt(s, e): metres).
 const isRoundabout = (tags) => tags.junction === "roundabout" || tags.junction === "circular";
 function lanesByWidth(width, oneway, ctx, [s, e]) {
   const on = flag("lanesbywidth");
   const hatch = ctx.hatchAt ? ctx.hatchAt(s, e) : null;
   // ?lanesbywidth=test: the measurement of evaluation/lane-hatch (the lanes OSM counts are the truth, the variants go to the probe).
-  if (on === "test" && globalThis.__lanesProbe && ctx.single && ctx.axes?.length && ctx.axes.every((a) => a.counted) && COUNT_BY_WIDTH.has(ctx.tags.highway) && !ctx.trams?.length) {
-    globalThis.__lanesProbe({ s, e, width, oneway, truth: ctx.lanesTotal, hatch, roundabout: isRoundabout(ctx.tags), highway: ctx.tags.highway,
+  if (on === "test" && globalThis.__lanesProbe && ctx.single && ctx.axes?.length && COUNT_BY_WIDTH.has(ctx.tags.highway) && !ctx.trams?.length) {
+    globalThis.__lanesProbe({ s, e, width, oneway, truth: ctx.axes.every((a) => a.counted) ? ctx.lanesTotal : null, hatch, roundabout: isRoundabout(ctx.tags), highway: ctx.tags.highway,
       plain: countByWidth(width, oneway), cut: countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0), oneway) });
   }
   if (on !== "1" || !ctx.single || !ctx.axes?.length || ctx.axes.some((a) => a.counted) || !COUNT_BY_WIDTH.has(ctx.tags.highway) || isRoundabout(ctx.tags)) return null;
