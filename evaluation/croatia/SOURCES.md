@@ -122,3 +122,18 @@ Poznámka k pravidlům: proxy na vlastním serveru je vyloučena (statická apli
 - Registrace: formulář „Kreiraj račun“ (ime, prezime, e-mail, zaporka, souhlas s uvjety korištenja), bez chorvatské
   e-identity. Účet musí založit Bára.
 - Neověřeno do získání klíče: vodoznak ve verzi s klíčem, EPSG:3857 ve WMS `auth`, skutečné rozlišení.
+
+## Další vrstvy geoportálu DGU (1. 12. 2026, seznam „Podaci i servisi“)
+
+- **DOF1 1 : 1000, Záhřeb** (po zemětřesení): anonymně `services/inspire/orthophoto_1000/wms`, registrovaně
+  `services/auth/inspire/orthophoto_1000/wms?authKey=…` (i WMTS). **Ověřeno**: GetMap EPSG:3857 nad Trgem bana Jelačića
+  vrací JPEG asi 5 cm/px (vidět lidé), anonymně bez CORS a se slabším vodoznakem.
+- **DOF 1 : 500 zastavěných území** (víceletý program katastrálních měření): `services/inspire/orthophoto_500_gp/wms`,
+  registrovaně `services/auth/inspire/orthophoto_500_gp/wms?authKey=…` (i WMTS). Pokrytí a rozlišení neověřeny.
+  Zvlášť DOF 1 : 500 Sisačko-moslavačka (po zemětřesení).
+- DOF5 celostátní, LiDAR ortofoto, DMR (výšky), HOK 1 : 5000, topografické karty: jen jako obrázky.
+- Temeljna topografska baza, Digitalni katastarski plan, Registar prostornih jedinica: vektorová data (WFS) jen přes
+  dohodu (`services/sla/…`, pro veřejnoprávní subjekty), např. adresy INSPIRE `services/sla/inspire/wfs_ad/wfs`;
+  pro nás nedostupné (neověřeno, podle registru NIPP). Registar geografskih imena: otevřený WFS `rgi.dgu.hr` (jen jména míst).
+- Závěr: s registrací by šlo DOF1/DOF500 ve městech (velmi ostré) + DOF5 jinde, přes WMS s CORS; mapa povrchů a budovy
+  dál jen z OSM, hledání Photon.
