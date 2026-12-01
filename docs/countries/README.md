@@ -26,6 +26,7 @@ Přehled souborů po státech: jeden soubor na stát (`<ISO>.md`), v něm nahoř
 - [Litva (LT)](LT.md): větev `estonia`, 24. 11. 2026, nenasazené
 - [USA (US): Washington, New York, San Francisco, Boston](US.md): větve `usa`, `na-newyork`, `na-sanfrancisco`, `na-boston`, 24.–26. 11. 2026, nenasazené
 - [Kanada (CA): Toronto](CA.md): větev `canada`, 25. 11. 2026, nenasazené
+- [Nový Zéland (NZ)](NZ.md): větev `new-zealand`, 1. 12. 2026, nenasazené
 
 ### Jedna stránka pro celou ČR (Bára 10. 11. 2026)
 

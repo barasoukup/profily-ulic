@@ -109,6 +109,7 @@ Pokyny k novému státu: skill `add-state`. Zásady profilu, obecná rozhodnutí
 - **Litva**: větev `estonia`, 24. 11. 2026, nenasazené → `docs/countries/LT.md`
 - **USA (Washington, New York, San Francisco, Boston)**: větve `usa`, `na-newyork`, `na-sanfrancisco`, `na-boston`, 24.–26. 11. 2026, nenasazené → `docs/countries/US.md`
 - **Kanada (Toronto)**: větev `canada`, 25. 11. 2026, nenasazené → `docs/countries/CA.md`
+- **Nový Zéland (Wellington, Auckland, Christchurch)**: větev `new-zealand`, 1. 12. 2026, nenasazené, jízda vlevo, načítá se až na místě (`late.js`, `oceania.js`) → `docs/countries/NZ.md`
 Společné věci států: `docs/countries/README.md`.
 
 ### Témata
