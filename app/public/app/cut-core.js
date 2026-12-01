@@ -12,7 +12,7 @@ import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAl
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
 import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
-import { aiCut, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, onAiProgress } from "../ai-kerbs.js";
+import { aiCut, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
 import { markZones } from "../zones.js";
 import * as sources from "../sources.js";
@@ -231,7 +231,7 @@ function firstProfile(cx) {
 // come (about 7 MB), with their progress; past AI_WAIT the cut is drawn without it and the download goes on for the
 // next cut (Bára 19. 11. 2026).
 async function modelCut(cx) {
-  if (aiReady()) cx.say(tr("app.loadingOrthophoto"));
+  if (aiReady() || (await aiCachedAlready())) cx.say(tr("app.loadingOrthophoto"));
   else { cx.say(tr("app.loadingKerbModelFirst")); onAiProgress((p) => cx.say(tr("app.loadingKerbModelFirstTime", { p: Math.round(100 * p) }))); }
   const job = aiCut({ osm: cx.osm, frame: cx.frame, dir: cx.dir, source: city.laneOrtho || country.laneOrtho }).catch((err) => { console.warn("AI", err); return null; });
   const cut = aiReady() ? await job : await Promise.race([job, cx.wait(AI_WAIT).then(() => null)]);
@@ -406,6 +406,9 @@ function cutRecord(cx) {
   cut.sources = creditedSources(cx);
   // No orthophoto of the state at the cut (Madeira, the Azores, most of Italy): the short data line says OSM alone (cutData).
   if (!cx.orthoHere) cut.sources.noOrtho = true;
+  // The profile is the estimate (no map surface at the axis): the three lines of data (the note, the Stav's, the footer's)
+  // name its sources, not the city's map that stands beside it (Fable 1. 12. 2026: New York, Kolín).
+  if (cx.orthoOsm) cut.sources.estimate = { image: !!cx.orthoOsm.image, houses: cx.orthoOsm.houses?.length ? cx.orthoOsm.houses : ["OSM"] };
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
   cx.logCut = {
     detail: keepWay ? "move" : bearing !== null ? "link" : "click", city: city.id, country: city.country, street: name, highway: near.way.tags.highway,

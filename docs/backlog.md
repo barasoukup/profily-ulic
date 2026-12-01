@@ -481,3 +481,13 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
 - Hledání „Ostrožná, Opava“ udělá řez na Popské; klik do pole, řeky nebo kolejiště tiše udělá řez 100–300 m daleko.
 - Nepokrytý stát (Londýn): hláška radí kliknout na silnici a vpravo zůstane starý profil pod novou adresou.
 - Sdílený odkaz nese `?lang=` a příjemci natrvalo přepíše jazyk; texty o zdroji dat si u jednoho profilu odporují (New York, Kolín).
+- (1. 12. 2026, nálezy 27, 35, 36 z uživatelského testování, neopraveno)
+  - Nález 27, „Pobocze“ v Amsterdamu (Bloemstraat): není chodník, je to typ `hardStrip` (pl „Pobocze“, cs krajnice) z `capWideLanes` (`derive/adjust.js`):
+    pruh nad stropem šířky ulice (4,5 m) se rozdělí na pruh a dvě krajnice po 2,38 m, označené „odhad“. Podle návrhu je to záměr, jen uživatel čekal chodník.
+  - Nález 27, Starokolínská (Kolín): „Chodník 9,65 m“ je odhad z ortofota a RÚIAN u pravé strany (zelená 0,40 + chodník 9,65 m až k domům);
+    pravděpodobně předprostor nebo parkoviště přečtené jako chodník. Oprava patří do `ortho-osm.js`, musela by projít `evaluation/ortho-osm/regression.mjs`;
+    nezkoušeno. Díl 0,13 m „zpevněná plocha“ u kolejiště je zbytek odhadu. Milán (Via Giovanni Masera, chodníky 4,50 a 7,05 m): neověřeno, stejná příčina je pravděpodobná.
+  - Nález 35: při startu se načte kolem 250 modulů ES (bez bundleru) a 35 ilustrací Streetmixu (`draw/art.js loadSprites`), sada státu až při řezu v něm, takže „všechny sady najednou“
+    neplatí; 365 požadavků je moduly + ilustrace. Doladit by šlo bundlerem nebo `modulepreload`, mimo rozsah (kreslení patří jinam).
+  - Nález 36: bílé spáry mezi dlaždicemi: známá chyba Leafletu 1.9.4 při zlomkovém přiblížení (Chrome). Obvyklá oprava `mix-blend-mode: plus-lighter` na `img.leaflet-tile`
+    by zesvětlila průhledné vrstvy (čáry technické mapy nad ortofotem), proto nenasazena; vhodná je jen pro neprůhledné podklady (třída vrstvy v `basemaps.js`).

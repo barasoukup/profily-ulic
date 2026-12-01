@@ -60,9 +60,24 @@ let progressFn = null, ready = false;
 export const onAiProgress = (fn) => { progressFn = fn; };
 export const aiReady = () => ready;
 const report = () => progressFn?.(Math.min(0.99, (got.wasm + got.model) / (SIZES.wasm + SIZES.model)));
+// The files are kept in the Cache API: the page says the download is "only the first time" (Fable 1. 12. 2026: it came
+// after every load, GitHub Pages lets the browser revalidate after 10 minutes). The files are the app's own, a new model
+// has a new name (?aimodel) or a new cache name here.
+const CACHE_NAME = "kerb-model-1";
+const cacheOf = () => (globalThis.caches ? caches.open(CACHE_NAME).catch(() => null) : Promise.resolve(null));
+// Is the model in the cache already (then the first-time message is not true).
+export async function aiCachedAlready() {
+  const c = await cacheOf();
+  return !!(c && (await c.match(new URL(`./ai/${modelName()}.onnx`, import.meta.url).href).catch(() => null)));
+}
+const modelName = () => flag("aimodel")?.replace(/[^a-z0-9-]/gi, "") || "street";
 async function download(url, part) {
-  const r = await fetch(url);
+  const c = await cacheOf();
+  let r = await c?.match(url).catch(() => null);
+  const fromNet = !r;
+  if (fromNet) r = await fetch(url);
   if (!r.ok || !r.body) throw new Error(`${url} ${r.status}`);
+  if (fromNet) c?.put(url, r.clone()).catch(() => {});
   const reader = r.body.getReader(), chunks = [];
   for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got[part] += value.length; report(); }
   const out = new Uint8Array(got[part]);
@@ -75,7 +90,7 @@ async function model() {
     ort.env.wasm.wasmPaths = new URL("./ort/", import.meta.url).href;
     ort.env.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
     // ?aimodel=kerbs-int8: another file in ai/ (comparing a smaller model on the same cuts).
-    const name = flag("aimodel")?.replace(/[^a-z0-9-]/gi, "") || "street";
+    const name = modelName();
     const [wasm, bytes] = await Promise.all([download(new URL("./ort/ort-wasm-simd-threaded.wasm", import.meta.url).href, "wasm"),
       download(new URL(`./ai/${name}.onnx`, import.meta.url).href, "model")]);
     ort.env.wasm.wasmBinary = wasm;

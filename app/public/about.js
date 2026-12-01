@@ -22,15 +22,36 @@ export async function sendContact(data, { url = CONTACT_URL, fetchFn = globalThi
 // The classes of the overview map, drawn in the order of coverage.json (later over earlier).
 const COLORS = { surface: "#1d6b52", ortho: "#7fbf8e", osm: "#d9ecb8" };
 let map = null;
+// The views of the overview map: Europe (where nearly all of the data are) and North America (the United States and
+// Toronto lie outside the first view; Fable 1. 12. 2026), as bounds [south, west, north, east].
+const VIEWS = { europe: [[34, -12], [66, 36]], northAmerica: [[24, -128], [52, -66]] };
+function viewButtons(L) {
+  const control = L.control({ position: "topright" });
+  control.onAdd = () => {
+    const box = L.DomUtil.create("div", "leaflet-bar about-views");
+    for (const [view, text] of [["europe", t("about.viewEurope")], ["northAmerica", t("about.viewNorthAmerica")]]) {
+      const b = L.DomUtil.create("button", "", box);
+      b.type = "button";
+      b.textContent = text;
+      b.onclick = () => map.fitBounds(VIEWS[view], { animate: false });
+    }
+    L.DomEvent.disableClickPropagation(box);
+    return box;
+  };
+  return control;
+}
 async function showMap(el) {
   if (map) { map.invalidateSize(); return; }
   const L = globalThis.L;
-  map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, zoomSnap: 0.5 }).setView([50, 12], 3);
+  // Fitted at once, to Europe, not to the whole coverage (it reached to America: the world with grey bands and Europe a
+  // small blob) and before the colours come, so the view does not jump when they do.
+  map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, zoomSnap: 0.5 });
+  map.fitBounds(VIEWS.europe, { animate: false });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, opacity: 0.55, attribution: `© <a href="https://www.openstreetmap.org/copyright">${t("common.openstreetmapContributors")}</a>` }).addTo(map);
+  viewButtons(L).addTo(map);
   try {
     const data = await (await fetch("coverage.json")).json();
-    const layer = L.geoJSON(data, { interactive: false, style: (f) => ({ color: "#3d5a48", weight: 0.4, fillColor: COLORS[f.properties.c] || "#ccc", fillOpacity: 0.8 }) }).addTo(map);
-    map.fitBounds(layer.getBounds(), { padding: [4, 4] });
+    L.geoJSON(data, { interactive: false, style: (f) => ({ color: "#3d5a48", weight: 0.4, fillColor: COLORS[f.properties.c] || "#ccc", fillOpacity: 0.8 }) }).addTo(map);
   } catch (err) {
     console.warn("coverage.json", err);
   }

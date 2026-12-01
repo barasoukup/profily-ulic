@@ -57,6 +57,8 @@ const BY_FLAG = [
 ];
 
 export function cutDataParts(src = {}, { abroad, noOrtho } = {}) {
+  // The estimate from the orthophoto and the houses (ortho-osm.js): its own sources, whatever map lies beside it.
+  if (src.estimate) return [...new Set([...(src.estimate.image ? [bare("orthophoto")] : []), ...src.estimate.houses, OSM])];
   for (const [key, map] of Object.entries(BY_MAP)) if (map[src[key]]) return map[src[key]];
   for (const [key, parts] of BY_FLAG) if (src[key]) return parts;
   // The lines of a Belgian region's map that placed the kerbs (towns/belgium.js).
