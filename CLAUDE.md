@@ -47,6 +47,7 @@ a exportovat (PNG, SVG, JSON). Lehká samostatná aplikace s ilustracemi Streetm
 - `docs/backlog.md` (Bára 21. 11. 2026): věci ke kontrole a vylepšení po oblastech. Co se objeví při práci (recenze, A/B, měření) a hned se neopraví, zapsat tam; hotové škrtnout s datem.
 - Každá změna odhadu z ortofota a OSM (`ortho-osm.js`) musí projít regresí proti MTVU Prahy a Brna (`node evaluation/ortho-osm/regression.mjs`, výchozí stav ve `results/regression.txt`; Bára 16. 11. 2026: „u každé změny je samozřejmostí test, zda to dosavadní výsledky jinde nezhoršuje“). Co zhorší, zůstane vypnuté (Bára 27. 11. 2026: vypnuté pokusy se mažou, jen mapy povrchů `?krakow`, `?bologna`, `?vilnius` zůstanou).
 - Sdílený kód, málo výjimek (Bára 24. 11. 2026: co nejvíc sdíleně, výjimka jen s měřením nebo rozdílem zákona, norem a dat): oprava platí ve všech státech.
+- **Úrovně ověření pevně** (Bára 1. 12. 2026, `docs/measuring.md`): malé změny bez agenta; změna odvození za vypínačem a jen `node tools/measure_change.mjs --old='off=<vypínač>'`; agent jen Sonnet, nejvýš 2–3, nová kopie nejdřív `sh tools/worktree_setup.sh`; plné měření jednou před nasazením.
 - Univerzální měření přesnosti (skill `measure-accuracy`, `docs/measuring.md`): Použít u každého nového státu a u starých, když Bára řekne.
 - Nový vypínač (`?off=…`, zdroj dat, volba) se přidává do registru `app/public/flags.js` se záznamem (druh, výchozí hodnota, popis, datum, měření); adresu čte jen `flags.js` (hlídá `tests/flags.test.js`), přehled je `docs/switches.md` (`node tools/build_switches_doc.mjs`).
 

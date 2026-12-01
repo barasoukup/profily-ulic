@@ -45,14 +45,25 @@ Univerzální měření přesnosti, A/B test zdroje a výsledky po státech.
 Ověření podle velikosti změny; víc ne, než změna potřebuje.
 1. **Drobnost** (text, překlad, kredit, jedna malá oprava): `node --test tests/*.test.js` a `node evaluation/lib/control.mjs`
    (asi 10 s). Bez agenta, dělá hlavní relace.
-2. **Oprava odhadu nebo dat:** k tomu cíle offline, přehrávka v Node (`evaluation/replay/node.mjs --jobs=8`) a malé A/B
-   na cílech (20–30). A/B jen tam, kde se mění výsledek odhadu, ne u přesunů a textů.
+2. **Oprava odhadu nebo dat:** změna za vypínačem a jeden příkaz `node tools/measure_change.mjs --old='off=<vypínač>'`
+   (přehrávka tří vzorků v Node nové proti staré, kontrolní sada; asi 5 min, bez sítě; u odhadu z ortofota navíc
+   `--regression`). Malé A/B jen na řezech, které příkaz vypíše jako změněné (nejvýš 20), Sonnet, ortofoto.
+   Žádné vlastní skripty na přehrávku, žádný prohlížeč, žádné další vzorky.
 3. **Nová funkce nebo kresba:** k tomu přehrávka v prohlížeči a slepé A/B s fotkami z ulice.
 
 **Komplexní ověření jednou na konci série** (Bára 29. 11. 2026): když je v plánu víc změn za sebou, každá dostane jen svou
 rychlou kontrolu (úroveň 1, u odhadu cíle v Node); přehrávka v prohlížeči, regrese Prahy a Brna, plné vzorky a měření
 přesnosti až jednou po poslední změně série, před nasazením. Horší výsledek se pak hledá vypínači (`flags.js`) po jednom.
 Drobnosti se sbírají do jedné dávky.
+
+**Pevně (Bára 1. 12. 2026: „ať už na tom nepálíme tolik prostředků a pevně to dodržujme“)**, po odhadu počtu pruhů,
+kde agent na Opusu s plnou sadou měření běžel přes 40 minut kvůli změně o 35 řádcích:
+- Úroveň 1 a malé změny úrovně 2 dělá hlavní relace sama, bez agenta.
+- Agent jen na větší úkol, model **Sonnet** (Opus/Fable jen na těžký návrh nebo ladění a nepřátelské recenze), nejvýš
+  2–3 agenti najednou. Zadání říká úroveň ověření, přesné příkazy a co je hotovo; nic víc se neměří.
+- Pracovní kopie agenta: nejdřív `sh tools/worktree_setup.sh` (node_modules, klíče, data aplikace a vyhodnocení).
+- Regrese Prahy a Brna, plné vzorky, přehrávka v prohlížeči a měření přesnosti jen jednou před nasazením série
+  nebo když o to Bára řekne.
 
 ## Malé vzorky (Bára 27. 11. 2026, krok 18 plánu úklidu)
 Nikdy neměřit celý vzorek v prohlížeči jen proto, aby se našlo, co se změnilo. **Od 28. 11. 2026 (krok 13b) se A/B
