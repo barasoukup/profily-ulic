@@ -540,3 +540,5 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
     neplatí; 365 požadavků je moduly + ilustrace. Doladit by šlo bundlerem nebo `modulepreload`, mimo rozsah (kreslení patří jinam).
   - Nález 36: bílé spáry mezi dlaždicemi: známá chyba Leafletu 1.9.4 při zlomkovém přiblížení (Chrome). Obvyklá oprava `mix-blend-mode: plus-lighter` na `img.leaflet-tile`
     by zesvětlila průhledné vrstvy (čáry technické mapy nad ortofotem), proto nenasazena; vhodná je jen pro neprůhledné podklady (třída vrstvy v `basemaps.js`).
+
+- Kontrolní sada (1. 12. 2026): řez `ax-ab1:100` (Amsterdam) se liší ve „city“ proti uloženému stavu už bez dnešních změn; zjistit proč, případně obnovit výchozí stav sady.
