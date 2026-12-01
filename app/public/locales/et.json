@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Suurim lubatud kiirus (km/h):",
  "app.split": "Poolita",
  "app.splitTwo": "Poolita",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Tänava ristprofiil",
  "app.streetDataShowNot": "Selline on tänav nende andmete järgi: {data}. Ei klapi? Parandage andmed või teatage meile veast.",
  "app.streetId": "tänav {id}",

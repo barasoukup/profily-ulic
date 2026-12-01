@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Največja dovoljena hitrost (km/h):",
  "app.split": "Razdeli",
  "app.splitTwo": "Razdeli na dva",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Prečni profil ulice",
  "app.streetDataShowNot": "Tako je ulica videti po teh podatkih: {data}. Ne drži? Popravite jih ali nam napako sporočite.",
  "app.streetId": "ulica {id}",

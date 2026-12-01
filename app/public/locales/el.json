@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Ανώτατο όριο ταχύτητας (km/h):",
  "app.split": "Διαίρεση",
  "app.splitTwo": "Διαίρεση στα δύο",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Διατομή οδού",
  "app.streetDataShowNot": "Έτσι είναι η οδός σύμφωνα με αυτά τα δεδομένα: {data}. Δεν ταιριάζει; Διορθώστε τα ή αναφέρετέ μας το σφάλμα.",
  "app.streetId": "οδός {id}",

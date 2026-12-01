@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Viteza maximă admisă (km/h):",
  "app.split": "Împărțire",
  "app.splitTwo": "Împărțire în două",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Profil transversal al străzii",
  "app.streetDataShowNot": "Așa arată strada conform acestor date: {data}. Nu se potrivește? Corectați-le sau raportați-ne eroarea.",
  "app.streetId": "strada {id}",

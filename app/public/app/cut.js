@@ -5,9 +5,9 @@ import { parseCutHash } from "../share.js";
 import { log } from "../log.js";
 import { reportStale } from "../stale.js";
 import { t as tr } from "../i18n.js";
-import { dataLayers } from "./basemaps.js";
+import { dataLayers, mtvuLayer } from "./basemaps.js";
 import { computeCut, cutLayers } from "./cut-core.js";
-import { drawCut, showCutInfo, drawMtvu } from "./cutview.js";
+import { drawCut, showCutInfo, drawMtvu, cutLine, selLine, centerMarker, endMarkers } from "./cutview.js";
 import { resetHistory } from "./history.js";
 import { logEdits } from "./logging.js";
 import { map } from "./map.js";
@@ -24,6 +24,10 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
     if (!out.cut) {
       // A click with no street found is logged too (Bára: how many try outside the Czech Republic).
       if (out.noStreet) log("no_street", out.noStreet);
+      // A link (or a pasted position) that gives no cut: the address is the link's, so the profile of before goes (Fable
+      // 1. 12. 2026: London's link showed Jihlava's profile, Share would have sent it as London). Not saved: the work of
+      // before stays in the browser for a reload without the link; a click that finds nothing keeps the cut shown.
+      if (bearing !== null && !keepWay) hideCut();
       return status(out.status.text, out.status.kind);
     }
     showCut(out, keepWay);
@@ -33,6 +37,18 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
     console.error(err);
     status(tr("app.dataCouldNotLoaded", { error: err.message }), "error");
   }
+}
+
+function hideCut() {
+  Object.assign(state, { cut: null, existing: null, proposal: null, computed: null, proposalEdited: false, selected: null, underground: null });
+  cutLine.setLatLngs([]);
+  selLine.setLatLngs([]);
+  for (const m of [centerMarker, ...endMarkers]) m.setOpacity(0);
+  mtvuLayer.clearLayers();
+  dataLayers.clear();
+  $("#street-name").textContent = "";
+  resetHistory();
+  render();
 }
 
 // The cut computed becomes the page's: its state (Stav, a new Návrh unless the design is kept), the map, the log, the

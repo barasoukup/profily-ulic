@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Megengedett legnagyobb sebesség (km/h):",
  "app.split": "Felosztás",
  "app.splitTwo": "Kettéosztás",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Az utca keresztmetszete",
  "app.streetDataShowNot": "Az utca ezen adatok szerint így néz ki: {data}. Nem stimmel? Javítsa ki az adatokat, vagy jelezze nekünk a hibát.",
  "app.streetId": "utca {id}",

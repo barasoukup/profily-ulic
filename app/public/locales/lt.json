@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Didžiausias leistinas greitis (km/h):",
  "app.split": "Padalyti",
  "app.splitTwo": "Padalyti į du",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Gatvės skersinis profilis",
  "app.streetDataShowNot": "Taip gatvė atrodo pagal šiuos duomenis: {data}. Netinka? Ištaisykite juos arba praneškite mums apie klaidą.",
  "app.streetId": "gatvė {id}",

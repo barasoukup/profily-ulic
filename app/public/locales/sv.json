@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Högsta tillåtna hastighet (km/h):",
  "app.split": "Dela upp",
  "app.splitTwo": "Dela i två",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Gatans tvärsektion",
  "app.streetDataShowNot": "Så här ser gatan ut enligt dessa data: {data}. Stämmer det inte? Rätta dem eller rapportera felet till oss.",
  "app.streetId": "gata {id}",

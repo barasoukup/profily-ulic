@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Tilladt hastighed (km/t):",
  "app.split": "Opdel",
  "app.splitTwo": "Opdel i to",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Gadens tværprofil",
  "app.streetDataShowNot": "Sådan ser gaden ud ifølge disse data: {data}. Passer det ikke? Ret dem, eller meld fejlen til os.",
  "app.streetId": "gade {id}",

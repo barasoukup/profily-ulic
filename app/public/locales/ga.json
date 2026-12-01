@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Uasluas (km/h):",
  "app.split": "Roinn",
  "app.splitTwo": "Roinn ina dhá chuid",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Trasghearradh na sráide",
  "app.streetDataShowNot": "Seo an chuma atá ar an tsráid de réir na sonraí seo: {data}. Nach bhfuil sé ceart? Ceartaigh na sonraí, nó cuir an earráid in iúl dúinn.",
  "app.streetId": "sráid {id}",

@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Suurin sallittu nopeus (km/h):",
  "app.split": "Jaa kahtia",
  "app.splitTwo": "Jaa kahteen osaan",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Kadun poikkileikkaus",
  "app.streetDataShowNot": "Näin katu näkyy näissä tiedoissa: {data}. Eikö täsmää? Korjaa tiedot tai ilmoita meille virheestä.",
  "app.streetId": "katu {id}",

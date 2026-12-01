@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Nejvyšší dovolená rychlost (km/h):",
  "app.split": "Rozdělit",
  "app.splitTwo": "Rozdělit na dvě",
+ "app.stateNotCovered": "Tady profily zatím neumím: tento stát ještě nepokrýváme. Kde je umím, ukazuje mapa v Soubor → O aplikaci.",
  "app.streetCrossSection": "Příčný profil ulice",
  "app.streetDataShowNot": "Takhle ulice vypadá podle těchto dat: {data}. Nesedí? Opravte je, nebo nám chybu nahlaste.",
  "app.streetId": "ulice {id}",

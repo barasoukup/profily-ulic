@@ -43,7 +43,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * @param {{ onStatus?: (text: string) => void, onCityChange?: () => Promise<void>|void, wait?: (ms: number) => Promise<void> }} deps
  * @returns {Promise<{ status: { text: string, kind?: string }, noStreet?: object, cut?: object, stav?: object, eval?: object,
  *   view?: object, logCut?: object, dropped?: boolean }>} status: the status line the cut ends with; without `cut` the cut
- *   failed (closed, no street: noStreet is what the log gets).
+ *   failed (closed, no street: noStreet is what the log gets; uncovered: no state of the app there).
  */
 export async function computeCut(input, deps = {}) {
   const cx = { input, say: deps.onStatus || (() => {}), wait: deps.wait || sleep, keepWay: !!input.keepWay, bearing: input.bearing ?? null };
@@ -54,7 +54,12 @@ export async function computeCut(input, deps = {}) {
   if (closed) return { status: { text: closed, kind: "error" } };
   await useCity(input.lat, input.lon, deps.onCityChange);
   cx.say(tr("app.loadingOsmData"));
-  if (!(await findStreet(cx))) return { status: { text: tr("app.noStreetFoundTry"), kind: "error" }, noStreet: cx.noStreet };
+  if (!(await findStreet(cx))) {
+    // Outside the states the app covers there are no OSM data at all: say so, not "click right on a road" (Fable
+    // 1. 12. 2026, London's Whitehall); a margin abroad with OSM of a neighbour's packs is cut as before.
+    const uncovered = city.id === "abroad" && cx.noStreet?.detail === "no_data";
+    return { status: { text: uncovered ? tr("app.stateNotCovered") : tr("app.noStreetFoundTry"), kind: "error" }, noStreet: cx.noStreet, uncovered };
+  }
   await readSources(cx);
   firstProfile(cx);
   await estimate(cx);

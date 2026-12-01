@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Maximumsnelheid (km/h):",
  "app.split": "Splitsen",
  "app.splitTwo": "In tweeën splitsen",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Dwarsprofiel van de straat",
  "app.streetDataShowNot": "Zo ziet de straat eruit volgens deze gegevens: {data}. Klopt het niet? Corrigeer ze, of meld de fout bij ons.",
  "app.streetId": "straat {id}",

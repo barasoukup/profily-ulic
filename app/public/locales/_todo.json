@@ -2,6 +2,7 @@
  "bg": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -9,18 +10,21 @@
  "da": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "de": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "el": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -28,12 +32,14 @@
  "es": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "et": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -41,6 +47,7 @@
  "fi": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -48,6 +55,7 @@
  "fr": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -55,6 +63,7 @@
  "ga": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -62,6 +71,7 @@
  "hr": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -69,6 +79,7 @@
  "hu": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -76,12 +87,14 @@
  "it": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "lt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -89,6 +102,7 @@
  "lv": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -96,6 +110,7 @@
  "mt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -103,24 +118,28 @@
  "nl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "pl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "pt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "ro": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -128,12 +147,14 @@
  "sk": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ],
  "sl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "profile.turnDirection",
   "search.nothingFoundIn",
   "search.searching"
@@ -141,6 +162,7 @@
  "sv": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.stateNotCovered",
   "search.nothingFoundIn",
   "search.searching"
  ]

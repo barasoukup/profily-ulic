@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Limite di velocità (km/h):",
  "app.split": "Dividi",
  "app.splitTwo": "Dividi in due",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Sezione trasversale della strada",
  "app.streetDataShowNot": "Secondo questi dati la strada è così: {data}. Non corrisponde? Correggi i dati o segnalaci l'errore.",
  "app.streetId": "strada {id}",

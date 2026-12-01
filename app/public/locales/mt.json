@@ -144,6 +144,7 @@
  "app.speedLimitKmH": "Limitu tal-veloċità (km/h):",
  "app.split": "Aqsam",
  "app.splitTwo": "Aqsam fi tnejn",
+ "app.stateNotCovered": "No profiles here yet: this country isn't covered. The map in File → About shows where we have them.",
  "app.streetCrossSection": "Sezzjoni trasversali tat-triq",
  "app.streetDataShowNot": "Hekk tidher it-triq skont din id-data: {data}. Mhux korrett? Ikkoreġiha, jew ibgħatilna rapport dwar l-iżball.",
  "app.streetId": "triq {id}",
