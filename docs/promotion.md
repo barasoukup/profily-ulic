@@ -353,3 +353,9 @@ Obecně: textový příspěvek (ne jen odkaz), vlastní účet s historií, odpo
 
 Nedoporučuji: r/urbanplanning (pro odborníky, vlastní projekty obvykle maže), r/fuckcars (velký dosah, ale hlavně memy;
 jen kdyby se ozval někdo jiný).
+
+### Zveřejněno 1. 12. 2026
+- Bluesky (https://bsky.app/profile/barasoukup.bsky.social/post/3n3lx5g3v2k2g), LinkedIn anglicky (navazuje na české
+  příspěvky z 10. a 17. 11.), Reddit (r/openstreetmap, r/urbanism se Sokolskou v Praze:
+  `#cut=50.070461,14.429460,-2.9,22.0,22.0,218783674`, autům 67 % ulice).
+- Čeká: Mastodon (účet na pirati.cz, nešlo se přihlásit), fórum OSM, tip pro weeklyOSM.
