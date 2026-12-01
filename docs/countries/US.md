@@ -86,6 +86,32 @@ Stav nasazení: větve `usa`, `na-newyork`, `na-sanfrancisco`, `na-boston`, 24.�
   outerGapsByImage`): domy a parkoviště z OSM, zbytek ortofotem (MassGIS je bez listí, zeleň podle žlutosti a sytosti). A/B 52
   nových tepen 18 : 16, smazáno 28. 11. 2026, `docs/decisions.md`). Jen domy a parkoviště z OSM bez ortofota (`evaluation/usa/boston/outer-osm`): A/B 102 nových tepen 24 : 22, smazáno 28. 11. 2026, `docs/decisions.md`.
 
+### Pruhy: busway, stání z inventáře, stání na třídách (větev fix-us-lanes, 1. 12. 2026)
+
+Hlášení Báry z živého webu, opraveno sdíleně nebo pravidlem státu (`countries/US.js`):
+- **Van Ness Avenue (SF)**: řez na středové „Van Ness Bus Rapid Transit“ (`highway=busway`) bral busway jako ulici
+  (název profilu) a všech šest pruhů jako BUS (pruhy vozovky braly tagy první cesty, `access=no`, `bus=designated`). Nově
+  je busway mezi dvěma jednosměrnými vozovkami jednoho jména střed ulice jako promenáda (`placement.js streetAround`) a ve
+  vozovce s cestou pro auta i buswayí jsou BUS jen pruhy na straně buswaye, tolik, kolik cesty pro auta nechají (aspoň 1,
+  nejvýš počet buswaye; `profile-roadway.js mixedBanned`). Busway jen vedle jedné ulice (Schottenring ve Vídni) zůstává
+  ulicí. `?off=buswaystreet`. Před: „Van Ness Bus Rapid Transit“, stání 2,45 · 3 × BUS 3,15 · střed 4,30 · 3 × BUS 3,20 ·
+  stání 2,45; po: „Van Ness Avenue“, stání 2,45 · 2 pruhy 3,15 · BUS 3,15 · střed 4,30 · BUS 3,20 · 2 pruhy 3,20 · stání 2,45
+  (odkaz i klik).
+- **L Street NW (DC)**: jediné stání z inventáře DDOT bez strany šlo na pravou stranu čáry inventáře, tedy k severní obrubě,
+  kde OSM vede `primary_link` „L Street Northwest“ (odbočovací pruh s cyklopruhem). Jediný pás teď jde k druhé obrubě,
+  když v něm leží jiná cesta ulice (`towns/usa.js carveParking`, `?off=ddotside`). Před: chodník 4,70 · 3 × 4,00 · krajnice
+  1,20 · stání 3,00 · chodník 12,00 (stání u severní obruby); po: chodník 4,70 · stání 3,00 · 4 × 3,30 · chodník 12,00.
+  Cyklopruh zatím chybí (backlog). Chodník 12 m je náměstíčko na rohu Connecticut Avenue (mapa povrchů).
+- **New York, „často jeden velmi široký pruh“**: na třídách (tertiary, secondary, primary) se stání neodhadovalo, takže
+  pruhy na stropu 4 m a krajnice 2–5 m tam, kde auta stojí. V USA se teď zákonné stání odhaduje i tam (ne trunk; kde město
+  stání zná, DDOT a SFMTA, rozhoduje dál ono; `parkGuessRoads`, `?off=usparkroads`). 1st Avenue: před cyklostezka 1,80 ·
+  krajnice 1,80 · 3 × 4,00 · BUS 3,75 · krajnice 2,05; po cyklostezka 1,80 · stání 2,00 · 3 × 3,95 · BUS 3,75 · stání 2,00.
+  Na místních ulicích je pruh 4–4,5 m mezi dvěma stáními 2 m většinou skutečný (ulice 30 ft: 8 + 14 + 8 ft).
+- Měření: 165 řezů New Yorku (90 `park/sample.json` a 75 `sample-all.json`), živě v Node, třídy změněny ve 29 řezech,
+  řezů s pruhem ≥ 3,9 m na třídách 39 → 32. Slepé A/B (2 posuzovatelé Sonnet, ortofoto NYS 2024, 44 párů ve dvou kolech):
+  třídy **18 : 5** pro odhad (posuzováno s pásy 2,44 m, zapnuté jsou 2 m); stání 8 ft (2,44 m) místo 2 m na místních ulicích **7 : 13**, nezapnuto a smazáno
+  (`docs/decisions.md`). Přehrávka: vzorek 369 a `sample-cz` beze změny, `sample-states` 1 z 248 (Boston), 40 řezů Washingtonu (`ax-na`) beze změny, kontrolní sada 0 změn.
+
 ### Severní Amerika: rozhodnutí 26.–27. 11. 2026 (Bára)
 
 - USA a Kanada kvůli prestiži, ne kvůli rozsahu: jen území, které kryjí dobré a dostupné zdroje. Washington jen District

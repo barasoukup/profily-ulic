@@ -71,6 +71,10 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
 
 ### Odvození profilu (`derive.js`)
 
+- `?off=usparkwidth` (USA: odhadnuté podélné stání 2,44 m, 8 ft podle NYC Street Design Manual, místo 2 m; i se zpětným
+  pádem na 2 m, kde 8 ft nevyjde): slepé A/B 1. 12. 2026 na místních ulicích New Yorku 7 : 13 (ztrácely se celé pásy stání
+  a pruh vedle se zúžil pod skutečnost), smazáno týž den (`docs/countries/US.md`, větev fix-us-lanes).
+
 - `?treepits=1` (`treePitsAsSidewalk`, `stripLook`): úzký zelený pás mezi chodníkem a obrubou, který na ortofotu vypadá
   dlážděně (jamky stromů ve washingtonském chodníku), se připojí k chodníku. Slepé A/B 24. 11. 2026: Washington 2 : 2,
   české kontroly 0 : 1, skutečný trávník u silnice se četl jako dlažba (`evaluation/usa/REPORT.md`).

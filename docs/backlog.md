@@ -248,6 +248,27 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Státy a pravidla
 
+- USA, pruhy (1. 12. 2026, větev fix-us-lanes, `docs/countries/US.md`):
+  - L Street NW u Connecticut Avenue: chybí cyklopruh. OSM ho má jen jako `cycleway:right=lane` na `primary_link` „L Street
+    Northwest“ (pravá strana té cesty míří k pruhům, ne k obrubě; na ortofotu leží u severní obruby) a jako samostatnou
+    `cycleway` až západně od řezu; DDOT má `BIKELANE_CONVENTIONAL=OB` 5 ft, ale `blockTags` ho bere, jen když OSM nemá žádný
+    tag `cycleway*`. Možná oprava: `cycleway:<strana>=separate` bez stezky přes řez → cyklopruh z inventáře. Změřit na DC.
+  - Busway s `lanes=2` na jeden směr (Van Ness) se počítá do pruhů vozovky; vejde-li se míň pruhů, dostane BUS jen tolik,
+    kolik cesty pro auta nechají. Busway uprostřed obousměrné ulice s jednou osou pro auta (ne dvě jednosměrky) se jako
+    střed ulice nebere (řez zůstane na buswayi): najít příklad a rozhodnout.
+  - Boston: odhad stání na třídách mění 1 z 12 bostonských řezů `sample-states`, slepé A/B jen v New Yorku. Změřit na bostonských
+    tepnách (ortofoto MassGIS).
+  - Na třídách New Yorku zůstává 32 ze 58 řezů s pruhem ≥ 3,9 m: OSM `lanes` málo pruhů na široké vozovce (Bainbridge
+    Avenue: 1 pruh 4,00 a krajnice 3,50 po obou stranách vedle odhadnutého stání). Zkontrolovat, zda pruhy z ortofota NYS
+    tu čáry hledají a proč je nenašly.
+  - **Návrh zdroje stání New Yorku (nestavět bez Báry):** NYC Open Data „Parking Regulation Locations and Signs“ (`nfid-uabd`,
+    SODA s CORS, denně, bez omezení užití podle Admin. Code § 23-502). Pokus `?nycsigns=1` (každá strana podle nejbližší
+    značky do 40 m) je smazaný (17 : 8, p 0,11; Bára 27. 11.: „nechat NY jak je“). Teď, když odhad stání běží i na třídách,
+    by stačilo užší použití: značka zákazu kdykoli („NO STANDING/STOPPING ANYTIME“, zastávka autobusu, „NO PARKING ANYTIME“)
+    na straně ulice do 30 m od řezu stání na té straně ruší (`parking:<strana>=no`), nic nepřidává. Jeden dotaz v obdélníku
+    řezu jako ve smazaném pokusu (souřadnice EPSG:2263), kredit NYC DOT. Měřit slepým A/B jen na řezech, kde zákaz něco změní, a na třídách.
+    **(Bára)**
+
 - Lucembursko: malý vzorek měření (12 řezů, polovina cesty a parky), u Remiche bílé ortofoto.
 - Belgie: AR 1975 platí do 31. 5. 2027, pak nové kódy (federální a regionální): přečíslovat články a značky.
 - Polsko: třída ulice (GP–D) se odhaduje ze skupin OSM, hlavní ulice jako Z (opatrně).
