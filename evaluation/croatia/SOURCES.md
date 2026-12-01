@@ -137,3 +137,13 @@ Poznámka k pravidlům: proxy na vlastním serveru je vyloučena (statická apli
   pro nás nedostupné (neověřeno, podle registru NIPP). Registar geografskih imena: otevřený WFS `rgi.dgu.hr` (jen jména míst).
 - Závěr: s registrací by šlo DOF1/DOF500 ve městech (velmi ostré) + DOF5 jinde, přes WMS s CORS; mapa povrchů a budovy
   dál jen z OSM, hledání Photon.
+
+## Ověření s klíčem (1. 12. 2026, účet Báry; klíč jen v profilu geoportálu, nikde neuložen)
+
+- Klíč („Vjerodajnica za korištenje mrežnih usluga“, UUID) je v menu ☰ → Profil. **Platí jen do 4. 12. 2026**
+  („Rok valjanosti vjerodajnice“); jak se prodlužuje, neověřeno – pro web zásadní.
+- `services/auth/inspire/orthophoto_2023_2024/ows`, `…/orthophoto_1000/wms`, `…/orthophoto_500_gp/wms` s `authKey`:
+  GetMap **EPSG:3857 funguje** (v GetCapabilities ho neuvádějí), **CORS** pro https://streetspace.eu i http://localhost:5173,
+  **bez vodoznaku**. Cesta pro DOF5 je `auth/inspire/orthophoto_2023_2024/ows` (bez `inspire` 404).
+- DOF1 1 : 1000 jen Záhřeb (asi 5 cm); DOF 1 : 500 v centrech Splitu, Rijeky, Osijeku, Zadaru, Puly, Varaždínu,
+  Dubrovníku ani Záhřebu nic (zřejmě jen menší katastrální území). Jinde DOF5 (zhruba 0,3–0,5 m).
