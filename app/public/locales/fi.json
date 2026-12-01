@@ -860,6 +860,7 @@
  "profile.torontoBayGableHouse": "torontolainen erkkerillinen päätytalo",
  "profile.townHouse": "kaupunkitalo",
  "profile.trees": " ja puita",
+ "profile.turnDirection": "Direction: {dirs}",
  "profile.unpaved": ", päällystämätön",
  "profile.villaOlderFamilyHouse": "huvila, vanhempi omakotitalo",
  "profile.villageHouseGableStreet": "maalaistalo, pääty kadulle",

@@ -58,11 +58,14 @@ export function drawNetworks(svg, { items, span, kinds }, total) {
   // not floating), the kinds in their usual order from the top.
   const entries = netEntries(items, kinds);
   if (!entries.length) return; // the earth for a rainwater object alone
-  el("rect", { x: total, y: zero, width: EDGE, height: entries.length * LEGEND_ROW + 20, fill: "#fbfaf6", stroke: "#e2ded4", "stroke-width": 1.5 }, g);
+  // The page scales it to a readable size on screen (fit.js fitLabels reads these data-).
+  const legend = el("g", { class: "net-legend", "data-x": total, "data-y": zero, "data-w": EDGE, "data-h": base - zero - 6, "data-n": entries.length, "data-rows": LEGEND_ROW,
+    "data-chars": Math.max(...entries.map((e) => e.k.label.length)) }, g);
+  el("rect", { x: total, y: zero, width: EDGE, height: entries.length * LEGEND_ROW + 20, fill: "#fbfaf6", stroke: "#e2ded4", "stroke-width": 1.5 }, legend);
   entries.forEach((e, i) => {
     const lx = total + 16, ly = zero + 10 + (i + 0.5) * LEGEND_ROW;
-    if (e.empty) el("circle", { cx: lx + 22, cy: ly, r: 11, fill: "#6b6a65", "fill-opacity": 0.35, stroke: e.k.color, "stroke-width": 3, "stroke-dasharray": "4 3" }, g);
-    else el("circle", { cx: lx + 22, cy: ly, r: 11, fill: e.k.color, stroke: "#2a2622", "stroke-opacity": 0.35, "stroke-width": 2 }, g);
-    el("text", { x: lx + 44, y: ly + 9, "font-size": 26, fill: "#4f4e49" }, g).textContent = e.k.label;
+    if (e.empty) el("circle", { cx: lx + 22, cy: ly, r: 11, fill: "#6b6a65", "fill-opacity": 0.35, stroke: e.k.color, "stroke-width": 3, "stroke-dasharray": "4 3" }, legend);
+    else el("circle", { cx: lx + 22, cy: ly, r: 11, fill: e.k.color, stroke: "#2a2622", "stroke-opacity": 0.35, "stroke-width": 2 }, legend);
+    el("text", { x: lx + 44, y: ly + 9, "font-size": 26, fill: "#4f4e49" }, legend).textContent = e.k.label;
   });
 }

@@ -31,16 +31,32 @@ $("#profile").addEventListener("pointermove", netTip);
 $("#profile").addEventListener("pointerdown", netTip);
 $("#profile").addEventListener("pointerleave", () => { $("#net-tip").hidden = true; });
 export function fitPhone(box = $("#profile")) {
-  const vbWidth = Math.max(0, ...[...box.querySelectorAll("svg")].map((svg) => Number(svg.getAttribute("viewBox")?.split(" ")[2]) || 0));
+  settleWidth(box);
+  requestAnimationFrame(() => { fitLabels(box); settleWidth(box); });
+}
+// The drawing's width on screen: at least the box's, more for a wide street (it scrolls). The height cap (style.css)
+// shrinks a tall drawing inside its element, so the element is only as wide as what is really drawn (at least the box):
+// no blank strip to scroll over and no hint to scroll under a profile that fits whole (Fable 1. 12. 2026: a scrollbar
+// and "Široká ulice" under a profile that fitted).
+function settleWidth(box) {
+  const svgs = [...box.querySelectorAll("svg")];
   const scale = matchMedia("(max-width: 760px)").matches ? MIN_SCALE.phone : MIN_SCALE.desktop;
-  const width = Math.max(box.clientWidth, vbWidth * scale) * zoom;
+  const viewBox = (svg) => (svg.getAttribute("viewBox") || "").split(" ").map(Number);
+  let width = Math.max(box.clientWidth, ...svgs.map((svg) => (viewBox(svg)[2] || 0) * scale));
+  if (zoom === 1 && svgs.length) {
+    const drawn = svgs.map((svg) => {
+      const [, , vw, vh] = viewBox(svg), cap = parseFloat(getComputedStyle(svg).maxHeight);
+      return isFinite(cap) && vw && vh ? Math.min(width, (cap * vw) / vh) : width;
+    });
+    width = Math.max(box.clientWidth, ...drawn);
+  }
+  width *= zoom;
   box.style.setProperty("--fit-width", `${width}px`);
   box.classList.toggle("zoomed", zoom > 1);
   $("#zoom-ctl [data-z='-1']").disabled = zoom <= 1;
   $("#zoom-ctl [data-z='1']").disabled = zoom >= ZOOM_MAX;
   box.closest("#profile-wrap")?.classList.toggle("scrolls", width > box.clientWidth + 1);
   scrollFade();
-  requestAnimationFrame(() => fitLabels(box));
 }
 const coarse = matchMedia("(pointer: coarse)").matches;
 // Labels in the drawing keep a readable size on screen (k = drawing units per CSS pixel); a label
@@ -64,6 +80,10 @@ export function fitLabels(box) {
       t.dataset.full ??= t.textContent;
       const short = t.dataset.full.split(" · ")[0];
       t.textContent = t.dataset.full.length * 0.56 * 10 * k > Number(t.dataset.w) ? short : t.dataset.full;
+    }
+    for (const t of svg.querySelectorAll("text.lbl-turn[data-short]")) {
+      t.dataset.long ??= t.textContent;
+      t.textContent = t.dataset.long.length * 0.56 * 10 * k <= Number(t.dataset.w) * 1.05 ? t.dataset.long : t.dataset.short;
     }
     // Names drawn on two lines start again from one line (data-full).
     for (const t of svg.querySelectorAll("text.lbl-t[data-full]:not(.lbl-floor)")) t.textContent = t.dataset.full;
@@ -100,25 +120,7 @@ export function fitLabels(box) {
     }
     // Rows under the ground (width, type, turns) are stacked by their screen size; when they need
     // more room than the drawing has below the ground, the drawing grows downwards.
-    // Widths that would run into the one before drop a row (a narrow part has no name there).
-    let prevEnd = -Infinity;
-    for (const t of svg.querySelectorAll("text.lbl-w")) {
-      const half = (t.textContent.length * 0.56 * parseFloat(t.style.fontSize)) / 2, cx = Number(t.getAttribute("x"));
-      if (cx - half < prevEnd + 4 * k) {
-        t.dataset.row = 1;
-        for (const n of t.parentNode.querySelectorAll("text.lbl-t:not(.lbl-floor)")) n.style.display = "none";
-      } else prevEnd = cx + half;
-    }
-    // A width in the second row wins over a neighbour's name it would touch.
-    const span = (t) => { const h = (t.textContent.length * 0.56 * parseFloat(t.style.fontSize)) / 2, x = Number(t.getAttribute("x")); return [x - h - 3 * k, x + h + 3 * k]; };
-    for (const t of widths.filter((t) => t.dataset.row === "1")) {
-      const [a, b] = span(t);
-      for (const n of svg.querySelectorAll("text.lbl-t[data-row='1']")) {
-        if (n.style.display === "none") continue;
-        const [c, d] = span(n);
-        if (c < b && d > a) n.style.display = "none";
-      }
-    }
+    stackWidths(svg, k);
     const DROP = Number(svg.dataset.drop) || 0, GROUND = 760 + DROP, H = 1000 + DROP; // the networks' room (site.js)
     const row = (n) => GROUND + 130 + LABEL_PX["lbl-w"] * k + (n > 0 ? n * 1.3 * LABEL_PX["lbl-t"] * k : 0);
     for (const t of svg.querySelectorAll("text[data-row]")) t.setAttribute("y", row(Number(t.dataset.row)));
@@ -146,6 +148,7 @@ export function fitLabels(box) {
       knob.setAttribute("stroke-width", r / 3.6);
       arrow.setAttribute("transform", `translate(${bx} ${cy}) scale(${r / 18}) translate(${-bx} ${-cy})`);
     }
+    layoutNetLegend(svg, k);
     layoutTop(svg, k);
     // The title tag (Stav / Návrh in Porovnat) wraps its text at the new size.
     const title = svg.querySelector("text.lbl-title"), bg = svg.querySelector("rect.title-bg");
@@ -157,6 +160,39 @@ export function fitLabels(box) {
   }
 }
 addEventListener("resize", () => fitPhone());
+// Widths that would run into the one before drop a row (a narrow part has no name there), and on to the next row when
+// they run into that row's too (Fable 1. 12. 2026: "0,65" and "0,50" lay over each other in the second row).
+function stackWidths(svg, k) {
+  const widths = [...svg.querySelectorAll("text.lbl-w")], rowEnd = [];
+  for (const t of widths) {
+    const half = (t.textContent.length * 0.56 * parseFloat(t.style.fontSize)) / 2, cx = Number(t.getAttribute("x"));
+    let r = 0;
+    while (r < 3 && cx - half < (rowEnd[r] ?? -Infinity) + 4 * k) r++;
+    rowEnd[r] = cx + half;
+    t.dataset.row = r;
+    if (r) for (const n of t.parentNode.querySelectorAll("text.lbl-t:not(.lbl-floor)")) n.style.display = "none";
+  }
+  // A width below the first row wins over a neighbour's name or turn arrows in its row.
+  const span = (t) => { const h = (t.textContent.length * 0.56 * parseFloat(t.style.fontSize)) / 2, x = Number(t.getAttribute("x")); return [x - h - 3 * k, x + h + 3 * k]; };
+  for (const t of widths.filter((t) => t.dataset.row !== "0")) {
+    const [a, b] = span(t);
+    for (const n of svg.querySelectorAll(`text.lbl-t[data-row='${t.dataset.row}']:not(.lbl-floor)`)) {
+      if (n.style.display === "none") continue;
+      const [c, d] = span(n);
+      if (c < b && d > a) n.style.display = "none";
+    }
+  }
+}
+// The networks' legend, drawn in drawing units, is unreadable on a wide street (Fable 1. 12. 2026): scaled up to
+// about 11 px on screen, as far as its panel (the edge's width, the earth's depth) allows.
+function layoutNetLegend(svg, k) {
+  for (const g of svg.querySelectorAll("g.net-legend")) {
+    const d = (n) => Number(g.dataset[n]);
+    const s = Math.max(1, Math.min((11 * k) / 26, (d("w") - 26) / (44 + d("chars") * 0.56 * 26), d("h") / (d("n") * d("rows") + 20)));
+    g.setAttribute("transform", `translate(${d("x")} ${d("y")}) scale(${s}) translate(${-d("x")} ${-d("y")})`);
+    g.querySelector("rect").setAttribute("width", d("w") / s);
+  }
+}
 // The top row (total width, cut ends A/B) at a readable size, and the view starting just above the
 // highest thing drawn: no empty sky over a street without tall buildings, no label over a roof.
 function layoutTop(svg, k) {

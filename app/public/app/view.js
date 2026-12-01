@@ -106,14 +106,14 @@ function draw() {
     renderShares();
     $("#editor").replaceChildren();
     $("#palette").replaceChildren();
-    $("#rule-check").hidden = true; // the design's warnings belong to Návrh (they stayed from another street, Fable)
     renderWidthCheck();
+    renderRuleCheck(state.proposal, box.querySelectorAll("svg")[1]);
     fitPhone(box);
     return;
   }
   const p = current();
   mountEditor(box, p, {
-    editable: canEdit(),
+    editable: !!canEdit(), // not undefined: mountEditor would take its default, true, and draw handles in Stav
     selected: state.selected,
     onSelect: (i) => { state.selected = i; state.edge = null; render(); },
     selectedEdge: state.edge,
@@ -227,15 +227,19 @@ function diffList(a, b) {
   div.append(ul);
   return div;
 }
-// Widths against the IPR manual (rules.js; in Brno only as a guide), in Návrh only: a list under the profile and the parts
-// outlined in the drawing (red: below the minimum, orange: below the basic width). A click on a
-// line selects that part.
+// Widths against the IPR manual (rules.js; in Brno only as a guide), in Návrh and Porovnat: a list under the profile and
+// the parts outlined in the drawing (red: below the minimum, orange: below the basic width). A click on a line selects
+// that part. Only parts the design changed (or that lie by one that was): a thin strip of the data, which the user never
+// touched, is the street as it is, not a fault of the design (Fable 1. 12. 2026: "Chodník 0,30 m: pod minimem" right
+// after switching to Návrh).
 function renderRuleCheck(p, box) {
   const el = $("#rule-check");
-  if (state.mode !== "proposal") { el.hidden = true; return; }
+  if (!["proposal", "compare"].includes(state.mode)) { el.hidden = true; return; }
+  const touched = changedParts(state.existing, p);
+  const mine = (f) => [f.i - 1, f.i, f.i + 1].some((i) => touched.has(i));
   // The widths by the manual, and (with the networks on) rainwater objects and new trees near a network: each under
   // its own head.
-  const nets = undergroundFor(), widths = checkRules(p, state.cut), clashes = [...checkUnder(p, nets), ...checkTrees(p, state.existing, nets)];
+  const nets = undergroundFor(), widths = checkRules(p, state.cut).filter(mine), clashes = [...checkUnder(p, nets), ...checkTrees(p, state.existing, nets)];
   const found = [...widths, ...clashes];
   for (const f of found) box.querySelector(`g.seg[data-i="${f.i}"]`)?.classList.add(`warn-${f.level}`);
   if (!found.length) { el.hidden = true; el.replaceChildren(); return; }
@@ -250,7 +254,7 @@ function warnList(found) {
     // Short, with the rule after it in grey (Fable: the long sentences with brackets in brackets read badly).
     if (f.short) li.append(Object.assign(document.createElement("strong"), { textContent: f.short }), " ", Object.assign(document.createElement("span"), { className: "muted", textContent: f.why }));
     else li.textContent = f.text;
-    li.onclick = () => { state.selected = f.i; render(); };
+    li.onclick = () => { state.selected = f.i; state.mode = "proposal"; render(); };
     li.tabIndex = 0;
     li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.onclick(); } };
     ul.append(li);

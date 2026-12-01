@@ -86,14 +86,19 @@ export function layoutSigns(svg, size, top, px = size / 32) {
     for (const st of stacks) st.style.display = hidden ? "none" : "";
     let dot = g.querySelector("circle.sign-more");
     if (hidden) {
-      // Not room for the signs: a dot, their names in the title (and in the editor).
+      // Not room for the signs: a grey badge with their count (not an unexplained dot; Fable 1. 12. 2026), their
+      // names in the title (and in the editor).
       dot ??= el("circle", { class: "sign-more", fill: "#a8a397" }, g);
-      dot.setAttribute("cx", cx); dot.setAttribute("r", 3 * px); dot.dataset.dy = 4 * px;
+      dot.setAttribute("cx", cx); dot.setAttribute("r", 7 * px); dot.dataset.dy = 8 * px;
       dot.querySelector("title") || (el("title", {}, dot).textContent = stacks.map((st) => st.querySelector("title")?.textContent).join(", "));
-      lineH[line] = Math.max(lineH[line], 8 * px);
+      const count = g.querySelector("text.sign-more-n") || el("text", { class: "sign-more-n", fill: "#fff", "text-anchor": "middle", "pointer-events": "none", "font-weight": 600 }, g);
+      count.textContent = stacks.length;
+      count.setAttribute("x", cx); count.dataset.dy = 8 * px + 3.4 * px; count.style.fontSize = `${9.5 * px}px`;
+      lineH[line] = Math.max(lineH[line], 16 * px);
       continue;
     }
     dot?.remove();
+    g.querySelector("text.sign-more-n")?.remove();
     // Every sign of the line one under the other's bracket room, so all stand on one line (Bára).
     const pad = anyBracket[line] ? bracket : 0;
     let x = cx - (need * k) / 2;
@@ -120,6 +125,8 @@ export function layoutSigns(svg, size, top, px = size / 32) {
     for (const im of g.querySelectorAll("image")) im.setAttribute("y", t + Number(im.dataset.dy));
     const dot = g.querySelector("circle.sign-more");
     if (dot) dot.setAttribute("cy", t + Number(dot.dataset.dy));
+    const count = g.querySelector("text.sign-more-n");
+    if (count) count.setAttribute("y", t + Number(count.dataset.dy));
     const br = g.querySelector("path.sign-bracket");
     if (br) {
       // A bracket over the parts a shared sign belongs to, the sign in its middle below.

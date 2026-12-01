@@ -860,6 +860,7 @@
  "profile.torontoBayGableHouse": "maison de Toronto à oriel et pignon",
  "profile.townHouse": "maison de ville",
  "profile.trees": " avec arbres",
+ "profile.turnDirection": "Direction: {dirs}",
  "profile.unpaved": ", non revêtu",
  "profile.villaOlderFamilyHouse": "villa, maison individuelle ancienne",
  "profile.villageHouseGableStreet": "maison rurale, pignon sur rue",

@@ -860,6 +860,7 @@
  "profile.torontoBayGableHouse": "Toronto-hus med karnap og gavl",
  "profile.townHouse": "byhus",
  "profile.trees": " med træer",
+ "profile.turnDirection": "Retning: {dirs}",
  "profile.unpaved": ", ubefæstet",
  "profile.villaOlderFamilyHouse": "villa, ældre parcelhus",
  "profile.villageHouseGableStreet": "landsbyhus med gavlen mod gaden",

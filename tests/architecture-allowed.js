@@ -26,7 +26,6 @@ export const LONG_FILES = {
 export const LONG_FUNCTIONS = {
   "app/public/ai-kerbs.js:parkFromAi": 121,
   "app/public/app/editor.js:renderEditor": 248,
-  "app/public/app/fit.js:fitLabels": 109,
   "app/public/derive/lanes.js:splitRoadway": 228,
   "app/public/dmvs.js:dtmAreas": 128,
   "app/public/dmvs.js:fromLines": 107,

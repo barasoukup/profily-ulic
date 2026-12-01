@@ -860,6 +860,7 @@
  "profile.torontoBayGableHouse": "Torontohus med burspråk och gavel",
  "profile.townHouse": "kvartershus",
  "profile.trees": " med träd",
+ "profile.turnDirection": "Riktning: {dirs}",
  "profile.unpaved": ", ohårdgjord",
  "profile.villaOlderFamilyHouse": "villa, äldre småhus",
  "profile.villageHouseGableStreet": "lanthus med gaveln mot gatan",

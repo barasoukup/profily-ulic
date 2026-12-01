@@ -2,7 +2,7 @@
 import { HDV_UNDER, PARKING_POSITION, PARKING_USE, partLabel, SOURCES, TYPES } from "../types.js";
 import { t as tr } from "../i18n.js";
 import { artKey, CITY_ART, cityArt, exportCredits, sprite } from "./art.js";
-import { CAR_TRACK, isRaised, KERB_PAVING, laneDir, ORIENT_LABEL, turnLabel } from "./parts.js";
+import { CAR_TRACK, isRaised, KERB_PAVING, laneDir, ORIENT_LABEL, pairedLaneDir, turnLabel } from "./parts.js";
 import { CURB, DROP, EDGE, el, fmt, GROUND, NS, setDrop, totalWidth, twoLines } from "./svg.js";
 import { drawEdge, setLabelTop } from "./buildings/edge.js";
 import { drawItem, lampLight, nearestRoadway, ROADWAY } from "./items.js";
@@ -21,6 +21,7 @@ const H = 1000;
 
 const PEOPLE = ["people-01", "people-05", "people-12", "people-20", "people-27"];
 
+const TALL_MIN = 2000; // cm: a house of five floors with a roof storey fits whole in a street of ordinary width (Fable 1. 12. 2026: Veveří was cut off at 13 m)
 const TALL_SHARE = 0.45; // the most of the view's width a building may rise above the ground
 
 // ---------- Rainwater management (types.js water, HDV_UNDER; Bára after Magdalena, 12. 11. 2026) ----------
@@ -51,7 +52,7 @@ export function buildSvg(profile, opts = {}) {
   // A tower beside a narrow street would squash the street into a strip: the view shows at most
   // TALL_SHARE of its width above the ground, and taller buildings are cut with a break line.
   // opts.whole: the buildings whole (the sheets of evaluation/archive/regional-buildings).
-  const shown = opts.whole ? tallest : Math.min(tallest, Math.max(1300, view[1] * TALL_SHARE));
+  const shown = opts.whole ? tallest : Math.min(tallest, Math.max(TALL_MIN, view[1] * TALL_SHARE));
   // The top row (total width, cut ends A/B) sits above the tallest building and its floor label.
   const y0 = Math.min(0, GROUND - shown - 140) - 110;
   setLabelTop(y0 + 190);
@@ -138,7 +139,8 @@ function drawSegment(hs) {
   el("rect", { x, y: GROUND + 60, width: w, height: 40, fill: "#9b7f5f" }, g);
   el("rect", { x: x + 4, y: GROUND + DROP + 104, width: Math.max(w - 8, 1), height: 14, fill: SOURCES[s.source]?.color || "#999" }, g);
   const cx = x + w / 2;
-  const forward = s.dir !== "backward";
+  const paired = s.dir ? undefined : pairedLaneDir(segs, i, x, w, total);
+  const forward = (s.dir || paired) !== "backward";
   if (t.rails) drawRailway(g, s, x, w, top);
   if (t.bed) drawTramBed(g, s, x, w, top, TYPES[segs[i - 1]?.type]?.bed, TYPES[segs[i + 1]?.type]?.bed);
   // Under the part: drawn after the networks' earth (below), which would cover it.
@@ -162,7 +164,7 @@ function drawSegment(hs) {
   if (t.wall) el("rect", { x, y: top - 90, width: w, height: 90, fill: t.color }, g);
   Object.assign(hs, { g, i, s, segs, spans, top, total, w, x });
   drawSegmentItems(hs);
-  Object.assign(hs, { cx, forward, g, s, t, w });
+  Object.assign(hs, { cx, forward, g, paired, s, t, w });
   drawSegmentLabels(hs);
   Object.assign(hs, { g, s, t, top, w, x });
   drawSegmentCyclist(hs);
@@ -355,7 +357,7 @@ function drawSegmentItems(hs) {
 }
 
 function drawSegmentLabels(hs) {
-  const { cx, forward, g, s, t, w } = hs;
+  const { cx, forward, g, paired, s, t, w } = hs;
   el("text", { class: "lbl-w", "data-row": 0, "data-w": w, x: cx, y: GROUND + DROP + 170, "text-anchor": "middle", "font-size": 40, "font-weight": 600, fill: "#1f1f1d" }, g).textContent = fmt(s.width);
   let wrapped = false;
   if (w >= 80) {
@@ -368,7 +370,7 @@ function drawSegmentLabels(hs) {
       // A lane with a piktokoridor is first a lane (Bára): "Jízdní pruh ↑, piktokoridor ↓" with the cyclists' direction
       // when it differs; cyclists in contraflow in a plain lane likewise.
       : s.type === "sharrow_lane" ? `${TYPES.lane.label}${s.dir ? (forward ? " ↑" : " ↓") : ""}, ${tr("profile.cycleSymbols")}${contra ? (s.bikeDir === "backward" ? " ↓" : " ↑") : ""}`
-      : partLabel(s) + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : s.type === "lane" ? " ↑↓" : "") +
+      : partLabel(s) + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : s.type === "lane" ? (paired ? (forward ? " ↑" : " ↓") : " ↑↓") : "") +
         (contra ? `, ${tr("common.cyclists")} ${s.bikeDir === "backward" ? "↓" : "↑"}` : "");
     // Trees between the stalls are named with the parking (Bára).
     if (s.type === "parking" && s.items?.some((it) => it.kind === "tree")) label += tr("profile.trees");
@@ -385,7 +387,8 @@ function drawSegmentLabels(hs) {
     } else name.textContent = label;
   }
   if (s.turn) {
-    el("text", { class: "lbl-t lbl-turn", "data-row": 2, "data-w": w, x: cx, y: GROUND + DROP + (wrapped ? 290 : 255), "text-anchor": "middle", "font-size": 28, fill: "#185fa5" }, g).textContent = turnLabel(s.turn);
+    // "Richtung: links" where it fits, the bare "links" under a narrower part (fit.js; Fable 1. 12. 2026: "links" alone).
+    el("text", { class: "lbl-t lbl-turn", "data-short": turnLabel(s.turn), "data-row": 2, "data-w": w, x: cx, y: GROUND + DROP + (wrapped ? 290 : 255), "text-anchor": "middle", "font-size": 28, fill: "#185fa5" }, g).textContent = tr("profile.turnDirection", { dirs: turnLabel(s.turn) }); // not the bare "links" (Fable 1. 12. 2026)
   }
 }
 

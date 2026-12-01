@@ -20,6 +20,19 @@ export function laneDir(segs, i, right) {
   return "forward";
 }
 
+// The direction a traffic lane is drawn and labelled with. A lane with none of its own is one lane of a two-way street;
+// when the roadway has exactly two such lanes, one on each half of the profile, they are one lane each way (the right-hand
+// one forward ↑, the other ↓ where traffic keeps right), not both "↑↓" (Fable 1. 12. 2026, Veveří). Else undefined.
+export function pairedLaneDir(segs, i, x, w, total) {
+  const bare = [];
+  let at = 0;
+  segs.forEach((s, j) => { if (s.type === "lane" && !s.dir) bare.push({ j, mid: at + s.width * 50 }); at += s.width * 100; });
+  if (bare.length !== 2 || !bare.some((b) => b.j === i)) return undefined;
+  const half = total / 2;
+  if ((bare[0].mid < half) === (bare[1].mid < half)) return undefined;
+  return (x + w / 2 < half) === !!country.leftHand ? "forward" : "backward";
+}
+
 export const ORIENT_LABEL = { parallel: tr("common.parallel"), angled: tr("common.angled"), perpendicular: tr("common.perpendicular") };
 export const CAR_TRACK = 170; // wheel to wheel of the parked car's sprite (cm), for its tilt across the kerb
 export const KERB_PAVING = "#c4c0b4"; // the sidewalk's paving under parked cars, a shade darker than the sidewalk

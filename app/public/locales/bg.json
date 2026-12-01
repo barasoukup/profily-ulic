@@ -860,6 +860,7 @@
  "profile.torontoBayGableHouse": "къща в Торонто с еркер и фронтон",
  "profile.townHouse": "градска къща",
  "profile.trees": " с дървета",
+ "profile.turnDirection": "Direction: {dirs}",
  "profile.unpaved": ", без трайна настилка",
  "profile.villaOlderFamilyHouse": "вила, по-стара еднофамилна къща",
  "profile.villageHouseGableStreet": "селска къща с фронтон към улицата",

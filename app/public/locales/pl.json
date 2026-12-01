@@ -860,6 +860,7 @@
  "profile.torontoBayGableHouse": "torontoński dom z wykuszem i szczytem",
  "profile.townHouse": "dom miejski",
  "profile.trees": " z drzewami",
+ "profile.turnDirection": "Kierunek: {dirs}",
  "profile.unpaved": ", nawierzchnia nieutwardzona",
  "profile.villaOlderFamilyHouse": "willa, starszy dom jednorodzinny",
  "profile.villageHouseGableStreet": "dom wiejski szczytem do ulicy",

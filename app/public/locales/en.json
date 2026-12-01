@@ -860,6 +860,7 @@
  "profile.torontoBayGableHouse": "Toronto bay-and-gable house",
  "profile.townHouse": "town house",
  "profile.trees": " with trees",
+ "profile.turnDirection": "Direction: {dirs}",
  "profile.unpaved": ", unpaved",
  "profile.villaOlderFamilyHouse": "villa, older family house",
  "profile.villageHouseGableStreet": "village house, gable to the street",
