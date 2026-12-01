@@ -474,13 +474,17 @@ Co rozhodne Bára, je označeno **(Bára)**.
 ## Uživatelské testování živého webu (Fable, 1. 12. 2026)
 Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 středních, 24 drobností; ~35 řezů, počítač i mobil).
 - ~~Pražská otevřená data na webu chyběla (`data/praha/opendata` 404 od 28. 11.: `build_site.mjs` kopíroval `site-prague`)~~ opraveno 1. 12. 2026, hlídá `tests/build-site.test.js`.
-- Rozbalené „zdroje, licence a soukromí“ v patičce vytlačí aplikaci z okna (main i mapa výšky 0, text přes profil); i z `#sources`.
-- Sdílený odkaz dá trochu jiný Stav než klik (Korunní 22,89 → 22,84 m), příjemce návrhu vidí varování o šířce; zaokrouhlení polohy a azimutu v `#cut=`?
-- Hledání jen ve státě, kde je mapa, a neřekne to; našeptávač chvíli ukazuje výsledky předchozího dotazu a Enter vybere starý.
-- Vrstvy „u řezu“ jsou po obnovení stránky nebo přepnutí jazyka zaškrtnuté, ale prázdné, dokud se neklikne nový řez.
-- Hledání „Ostrožná, Opava“ udělá řez na Popské; klik do pole, řeky nebo kolejiště tiše udělá řez 100–300 m daleko.
-- Nepokrytý stát (Londýn): hláška radí kliknout na silnici a vpravo zůstane starý profil pod novou adresou.
-- Sdílený odkaz nese `?lang=` a příjemci natrvalo přepíše jazyk; texty o zdroji dat si u jednoho profilu odporují (New York, Kolín).
+- ~~Rozbalené „zdroje, licence a soukromí“ v patičce vytlačí aplikaci z okna (main i mapa výšky 0, text přes profil); i z `#sources`.~~ opraveno 1. 12. 2026 (vlastní posuvník, řádek na zdroj).
+- ~~Sdílený odkaz dá trochu jiný Stav než klik (Korunní 22,89 → 22,84 m), příjemce návrhu vidí varování o šířce; zaokrouhlení polohy a azimutu v `#cut=`?~~ opraveno 1. 12. 2026: odkaz nese polohu a azimut přesně (větev fix-cut-links).
+- ~~Hledání jen ve státě, kde je mapa, a neřekne to; našeptávač chvíli ukazuje výsledky předchozího dotazu a Enter vybere starý.~~ opraveno 1. 12. 2026 (viz níže jedno slovo).
+- ~~Vrstvy „u řezu“ jsou po obnovení stránky nebo přepnutí jazyka zaškrtnuté, ale prázdné, dokud se neklikne nový řez.~~ opraveno 1. 12. 2026 (`cutLayers`).
+- ~~Hledání „Ostrožná, Opava“ udělá řez na Popské~~ (opraveno 1. 12. 2026); ~~klik do pole, řeky nebo kolejiště tiše udělá řez 100–300 m daleko~~ (1. 12. 2026: klik dál než 60 m od ulice řez nedělá a řekne to; ve vzorku `sample-states` tím 22 z 248 náhodných bodů zůstane bez řezu).
+- ~~Nepokrytý stát (Londýn): hláška radí kliknout na silnici a vpravo zůstane starý profil pod novou adresou.~~ opraveno 1. 12. 2026.
+- ~~Sdílený odkaz nese `?lang=` a příjemci natrvalo přepíše jazyk~~ (opraveno 1. 12. 2026: `?lang=` platí pro návštěvu); ~~texty o zdroji dat si u jednoho profilu odporují (New York, Kolín)~~ opraveno 1. 12. 2026 (`cut.sources.estimate`).
+- ~~Ručně zadaná poloha s jiným azimutem (Mirošovice, Paříž), „ulice 156236047“, Zpět přeskočí řezy klikem, klik při malém přiblížení, konec řezu za fasádou bez vysvětlení, řez z odkazu na mobilu pod polem hledání~~ opraveno 1. 12. 2026.
+- Hledání v jiném státě funguje jen u dotazu o dvou a více slovech („Schönhauser Allee Berlin“ z Vídně ano, samotné „Berlin“ dá Berliner Hof ve Vídni), aby se Photon neptal dvakrát při každém psaní.
+- Holé „links“ pod úzkým pruhem v němčině (nález 18) zůstává, kde není místo na „Richtung: links“; střed Schönhauser Allee (nadzemní U2) je „Befestigte Fläche“.
+- Popisek podlaží „5 + 1 NP“ přes roh domu a značku A na mobilu u Dlouhé (nález 16) neověřeno.
 - (1. 12. 2026, nálezy 27, 35, 36 z uživatelského testování, neopraveno)
   - Nález 27, „Pobocze“ v Amsterdamu (Bloemstraat): není chodník, je to typ `hardStrip` (pl „Pobocze“, cs krajnice) z `capWideLanes` (`derive/adjust.js`):
     pruh nad stropem šířky ulice (4,5 m) se rozdělí na pruh a dvě krajnice po 2,38 m, označené „odhad“. Podle návrhu je to záměr, jen uživatel čekal chodník.
