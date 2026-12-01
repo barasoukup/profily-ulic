@@ -9,7 +9,6 @@
 // Prints per sample how many cuts changed and their ids (compare.mjs shows the details: the run names are printed),
 // the control set's result and the regression lines side by side. Level 2 of docs/measuring.md "Úrovně ověření".
 import { spawnSync } from "node:child_process";
-import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
