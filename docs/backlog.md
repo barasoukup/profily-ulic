@@ -76,6 +76,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - Kresby domů: statek má okno ve střeše jako tmavý čtvereček bez rámu; cihlový a štítový dům v 1 NP tmavou střechu
   bez okapu; druhá půlka severoamerických vzhledů neprošla kontrolou (27. 11. 2026).
 
+- New York, 2nd Avenue u St Marks Place (`#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725`, Bára 1. 12. 2026):
+  podle Street View je to cyklostezka, stání, 3 pruhy aut a pruh BUS. OSM (way 1021949725) má `lanes=3`, `lanes:bus=1`
+  (jen 2 pruhy aut) a stání netaguje, aplikace proto kreslí stezka, 1,85 bez určení, 2 pruhy po 4,00, BUS, 1,85.
+  Data: opravit OSM (`lanes=4`, `parking:left`). Kód: zvážit, jestli zbytek vozovky 1,85 vedle stezky v NY není stání.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).
