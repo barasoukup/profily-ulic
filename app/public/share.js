@@ -42,12 +42,16 @@ export async function unpackProfile(text) {
 // The cut's link: #cut=lat,lon,bearing,left,right,way (#rez= before 29. 11. 2026, still read). The last number is the
 // OSM way the cut belongs to (Bára 25. 11. 2026: of 226 cuts opened again at the same point 10 took the other carriageway): a sixth number after the reach, so a
 // page that does not know it, and logging/worker.js CUT_PATH, read the link as before. Links without it open as before.
-// The bearing has one decimal (Bára 25. 11. 2026: with whole degrees a link's profile was centimetres, rarely a part, off
-// the click's); a whole one is written without it, and links of whole degrees open as before.
-export const linkBearing = (b) => Math.round(b * 10) / 10 || 0;
+// The position and the bearing are written as exactly as the cut has them (Fable 1. 12. 2026: Korunní in Prague, 22.89 m on
+// the click and 22.84 m from its link; a centimetre or 0.01° off already changed a part by 0.1–0.3 m, the orthophoto's
+// lines read a pixel elsewhere): a link opens the very cut of the click. The links of before (6 decimals, the bearing
+// to 0.1° since 25. 11. 2026, whole degrees before) open as before, at the position they hold.
+const linkBearing = (b) => Math.round(b * 10) / 10 || 0;
+// The shortest decimal that reads back as the same number (no exponent: the link's readers take digits, points and minus).
+const exact = (v) => (Math.abs(v) < 1e-6 ? "0" : String(v));
 export function cutHash(cut, reach) {
   const way = Number.isSafeInteger(cut.wayId) && cut.wayId > 0 ? `,${cut.wayId}` : "";
-  return `#cut=${cut.lat.toFixed(6)},${cut.lon.toFixed(6)},${linkBearing(cut.bearing)},${reach.left.toFixed(1)},${reach.right.toFixed(1)}${way}`;
+  return `#cut=${exact(cut.lat)},${exact(cut.lon)},${exact(cut.bearing)},${reach.left.toFixed(1)},${reach.right.toFixed(1)}${way}`;
 }
 // "#cut=…" (or the old "#rez=…") anywhere in a text (an address, the copied position): { lat, lon, bearing, reach, way } or null.
 export function parseCutHash(text) {

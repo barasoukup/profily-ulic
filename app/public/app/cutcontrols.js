@@ -79,7 +79,8 @@ function endDrag(m, i) {
   const len = Math.hypot(x, y) || 1;
   const normal = i === 0 ? [-x / len, -y / len] : [x / len, y / len];
   const side = i === 0 ? "right" : "left";
-  const reach = { ...(state.cut.reach || defaultReach()), [side]: Math.max(MIN_REACH, Math.min(MAX_HALF - HALF_PAD, len)) };
+  // To a decimetre, as the link writes it (share.js cutHash): the link opens the same cut.
+  const reach = { ...(state.cut.reach || defaultReach()), [side]: Math.round(10 * Math.max(MIN_REACH, Math.min(MAX_HALF - HALF_PAD, len))) / 10 };
   return { normal, reach };
 }
 endMarkers.forEach((m, i) => m.on("drag", () => {
