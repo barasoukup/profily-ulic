@@ -13,11 +13,11 @@ import { findAxisRun, keepRuns, reachLimits, walkToEdges } from "./profile-reach
 
 // noParkGuess: no parking estimated by the law alone (Monaco; and everywhere for the profile the lanes are measured on, app.js lawAt).
 /** One object of arguments: @param {import("./types.js").DeriveArgs} args @returns {import("./types.js").Profile} */
-export function deriveProfile({ center, dir, half, polys, osm, frame, way, tracks = [], parking = [], lines = [], reach, inZps: zoneKnown, itemReach, ortho, lanesImage, roadOnPath = false, noParkGuess = false, lawAt = [], kerbParking = null, osmParkGive = false }) {
+export function deriveProfile({ center, dir, half, polys, osm, frame, way, tracks = [], parking = [], lines = [], reach, inZps: zoneKnown, itemReach, ortho, lanesImage, roadOnPath = false, noParkGuess = false, lawAt = [], kerbParking = null, osmParkGive = false, hatchAt = null }) {
   const reachItems = { ...REACH, ...itemReach };
   const normal = [-dir[1], dir[0]];
   const at = (t) => [center[0] + normal[0] * t, center[1] + normal[1] * t];
-  const ctx = { center, dir, half, polys, osm, frame, way, tracks, parking, lines, reach, lanesImage, roadOnPath, normal, at, zoneKnown, reachItems, ortho, lawAt, kerbParking, noParkGuess, osmParkGive };
+  const ctx = { center, dir, half, polys, osm, frame, way, tracks, parking, lines, reach, lanesImage, roadOnPath, normal, at, zoneKnown, reachItems, ortho, lawAt, kerbParking, noParkGuess, osmParkGive, hatchAt };
   const phases = [prepareCut, classifyRuns, findAxisRun, reachLimits, walkToEdges, keepRuns];
   for (const phase of phases) {
     const done = phase(ctx);

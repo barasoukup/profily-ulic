@@ -27,6 +27,7 @@ const GREEN = (t) => ["grass", "meadow", "village_green", "forest", "cemetery", 
   || ["park", "garden", "playground", "pitch"].includes(t.leisure) || ["wood", "scrub", "grassland", "heath"].includes(t.natural);
 const STEP = 0.2, LINES = [-3, 0, 3], CARRIAGE = 0;
 // Parking (Bára 20. 11. 2026): the model's second output, its probability averaged over 40 m along the street.
+const HLINES = [-6, -4, -2, 0, 2, 4, 6];
 const PLINES = Array.from({ length: 21 }, (_, k) => -20 + 2 * k);
 
 const merc = (lon, lat) => [(R * lon * Math.PI) / 180, R * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))];
@@ -55,7 +56,7 @@ let session = null;
 // The download of the library and the model (once, about 7 MB packed; Bára 19. 11. 2026: the first estimated cut
 // seemed stuck): its progress for the status line (onAiProgress), and whether it is ready (aiReady).
 const SIZES = { wasm: 11210254, model: 5470211 }; // unpacked bytes (what the stream gives); only for the share shown
-const got = { wasm: 0, model: 0 };
+const got = { wasm: 0, model: 0, hat: 0 };
 let progressFn = null, ready = false;
 export const onAiProgress = (fn) => { progressFn = fn; };
 export const aiReady = () => ready;
@@ -95,9 +96,11 @@ async function model() {
       download(new URL(`./ai/${name}.onnx`, import.meta.url).href, "model")]);
     ort.env.wasm.wasmBinary = wasm;
     const s = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+    // ?aihatch=1: the hatch model (ai/street-hatch.onnx) beside it, read for its hatching output only; the kinds and the parking stay the model's above.
+    const hs = flag("aihatch") === "1" ? await ort.InferenceSession.create(await download(new URL("./ai/street-hatch.onnx", import.meta.url).href, "hat"), { executionProviders: ["wasm"] }) : null;
     ready = true; progressFn?.(1);
-    return { ort, s };
-  })().catch((err) => { session = null; got.wasm = got.model = 0; throw err; });
+    return { ort, s, hs };
+  })().catch((err) => { session = null; got.wasm = got.model = got.hat = 0; throw err; });
   return session;
 }
 
@@ -144,7 +147,7 @@ function hints(elements, box, lat) {
 // (app.js; t across along the normal, u along dir); source: the orthophoto key (city.laneOrtho, country.laneOrtho).
 export async function aiCut({ osm, frame, dir, source }) {
   const [lon, lat] = frame.toLonLat(0, 0);
-  const [{ ort, s }, photo] = await Promise.all([model(), orthoPatch({ source, lon, lat, half: HALF, px: PX })]);
+  const [{ ort, s, hs }, photo] = await Promise.all([model(), orthoPatch({ source, lon, lat, half: HALF, px: PX })]);
   if (!photo) return null;
   const k = Math.cos((lat * Math.PI) / 180), [cx, cy] = merc(lon, lat), h = HALF / k;
   const box = [cx - h, cy - h, cx + h, cy + h];
@@ -152,9 +155,9 @@ export async function aiCut({ osm, frame, dir, source }) {
   for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) x[c * n + i] = (d[i * 4 + c] / 255 - MEAN[c]) / STD[c];
   osmL.forEach((l, c) => { for (let i = 0; i < n; i++) x[(3 + c) * n + i] = l[i]; });
   const out = await s.run({ image: new ort.Tensor("float32", x, [1, 3 + HINTS.length, PX, PX]) });
-  const logits = out.logits.data, kinds = out.logits.dims[1], parking = out.parking?.data;
+  const logits = out.logits.data, kinds = out.logits.dims[1], parking = out.parking?.data, hatching = (hs ? (await hs.run({ image: new ort.Tensor("float32", x, [1, 3 + HINTS.length, PX, PX]) })) : out).hatch?.data;
   const at = (row, col) => { let best = 0; for (let q = 1; q < kinds; q++) if (logits[q * n + row * PX + col] > logits[best * n + row * PX + col]) best = q; return best; };
-  const normal = [-dir[1], dir[0]], ts = [], cls = [], park = [];
+  const normal = [-dir[1], dir[0]], ts = [], cls = [], park = [], hat = [];
   for (let i = 0; i <= 400; i++) {
     const t = -40 + i * STEP, votes = new Array(kinds).fill(0);
     let seen = 0;
@@ -175,8 +178,18 @@ export async function aiCut({ osm, frame, dir, source }) {
       }
       park.push(m ? sum / m : -1);
     }
+    if (hatching) { // the hatching class of the retrained model (?aihatch=1): its probability across the roadway's 12 m along the street
+      let sum = 0, m = 0;
+      for (const u of HLINES) {
+        const [mx, my] = merc(...frame.toLonLat(normal[0] * t + dir[0] * u, normal[1] * t + dir[1] * u));
+        const col = Math.floor(((mx - box[0]) / (box[2] - box[0])) * PX), row = Math.floor(((box[3] - my) / (box[3] - box[1])) * PX);
+        if (row < 0 || col < 0 || row >= PX || col >= PX) continue;
+        sum += 1 / (1 + Math.exp(-hatching[row * PX + col])); m++;
+      }
+      hat.push(m ? sum / m : -1);
+    }
   }
-  const res = { ts, cls, source: photo.source, ...(parking && { park }) };
+  const res = { ts, cls, source: photo.source, ...(parking && { park }), ...(hatching && { hat }) };
   globalThis.__aiLast = res; // for checking (evaluation/ai-segmentation)
   return res;
 }
@@ -217,6 +230,16 @@ export function aiParking(cut) {
   if (!cut?.park) return null;
   const { ts, park } = cut, t0 = ts[0], step = ts[1] - ts[0];
   return (t) => { const i = Math.round((t - t0) / step); return i >= 0 && i < park.length && park[i] >= 0 ? park[i] : null; };
+}
+
+// The metres of the roadway between s and e (t across the cut) the hatch model marks as hatching (probability of 0.5 or more),
+// 0 without the model's hatch output (lanes.js lanesByWidth: they are no lanes).
+export function hatchMetres(cut, s, e) {
+  if (!cut?.hat) return 0;
+  const { ts, hat } = cut, t0 = ts[0], step = ts[1] - ts[0];
+  let n = 0;
+  for (let t = Math.min(s, e); t < Math.max(s, e); t += step) { const i = Math.round((t - t0) / step); if (hat[i] >= 0.5) n++; }
+  return n * step;
 }
 
 // Parking at the outer kerbs of an estimated profile as the model sees it (Bára 20. 11. 2026: the parking branch learnt

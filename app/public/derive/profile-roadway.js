@@ -226,7 +226,7 @@ function roadwayKerbs(ctx, r, rw) {
 
 // The lanes of the roadway: adds the roadway's own tags to ctx.roads and the lanes to ctx.segs.
 function roadwayLanes(ctx, r, rw) {
-  const { lines, noParkGuess, osmParkGive, lanesImage, inZps, roads, segs } = ctx;
+  const { lines, noParkGuess, osmParkGive, lanesImage, inZps, roads, segs, hatchAt } = ctx;
   const { here, inside, tags, axes, dirAt, lanesTotal, ownAxis, parked, sideTagsLR, kerbOpen, kerbBare, divided } = rw;
   // Trolley wires over the street (OSM trolley_wire, or over one direction only: trolley_wire:forward /
   // :backward, Plzeň): its bus lanes carry trolleybuses (Jihlava, Brno).
@@ -254,7 +254,7 @@ function roadwayLanes(ctx, r, rw) {
   // A lane over the town's bus lane (classify.js busSpans: Paris's Couloir bus) is the buses' (2: buses and bikes).
   const busOf = (x) => x.type === "lane" && r.busSpans?.find((b) => (x.s + x.e) / 2 > b.s && (x.s + x.e) / 2 < b.e)?.bus;
   const ownBus = (x) => ({ 1: { type: "bus" }, 2: { type: "bus_bike" } })[busOf(x)];
-  const parts = splitRoadway(r, { guessPark, osmParkGive, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass });
+  const parts = splitRoadway(r, { guessPark, osmParkGive, hatchAt, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass });
   const lanes = parts.filter((x) => x.type === "lane").sort((x, y) => x.s - y.s);
   segs.push(...parts.map((x) => ({ ...x, ...(x.type === "lane" && bannedOf(x, lanes)), ...ownBus(x) })).map((x) => ({ ...x, mtvu: r.code,
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport

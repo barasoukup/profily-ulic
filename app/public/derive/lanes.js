@@ -94,12 +94,24 @@ export const KRAJNICE_MIN = 1; // narrowest shoulder / hatched strip drawn (m)
 const LANE_BY_WIDTH = 3.75;
 const flag = flagsOf("PROFILY_OPTS");
 const COUNT_BY_WIDTH = new Set(["motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]);
-function lanesByWidth(width, oneway, ctx) {
+// The count itself: never fewer than the default, never lanes under MIN_LANE (a narrow two-way roadway stays one lane, as before).
+function countByWidth(width, oneway) {
   const base = oneway ? 1 : 2;
-  if (flag("lanesbywidth") !== "1" || !ctx.single || !ctx.axes?.length || ctx.axes.some((a) => a.counted) || !COUNT_BY_WIDTH.has(ctx.tags.highway)) return null;
   const n = oneway ? Math.round(width / LANE_BY_WIDTH) : 2 * Math.round(width / (2 * LANE_BY_WIDTH));
-  // Never fewer than the default, never lanes under MIN_LANE (a narrow two-way roadway stays one lane, as before).
   return Math.max(1, Math.min(Math.max(base, n), Math.floor(width / MIN_LANE + 1e-9)));
+}
+// A roundabout's lanes are no count of its width; the hatching the hatch model sees (?aihatch=1) is no lane (hatchAt(s, e): metres).
+const isRoundabout = (tags) => tags.junction === "roundabout" || tags.junction === "circular";
+function lanesByWidth(width, oneway, ctx, [s, e]) {
+  const on = flag("lanesbywidth");
+  const hatch = ctx.hatchAt ? ctx.hatchAt(s, e) : null;
+  // ?lanesbywidth=test: the measurement of evaluation/lane-hatch (the lanes OSM counts are the truth, the variants go to the probe).
+  if (on === "test" && globalThis.__lanesProbe && ctx.single && ctx.axes?.length && ctx.axes.every((a) => a.counted) && COUNT_BY_WIDTH.has(ctx.tags.highway) && !ctx.trams?.length) {
+    globalThis.__lanesProbe({ s, e, width, oneway, truth: ctx.lanesTotal, hatch, roundabout: isRoundabout(ctx.tags), highway: ctx.tags.highway,
+      plain: countByWidth(width, oneway), cut: countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0), oneway) });
+  }
+  if (on !== "1" || !ctx.single || !ctx.axes?.length || ctx.axes.some((a) => a.counted) || !COUNT_BY_WIDTH.has(ctx.tags.highway) || isRoundabout(ctx.tags)) return null;
+  return countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0), oneway);
 }
 const BUS_FROM_SHOULDER = 2.75; // a shoulder taken for a bus lane OSM tags at that kerb (m)
 // Streets where cars commonly park at the curb even where neither TSK nor OSM says so.
@@ -283,7 +295,7 @@ export function splitRoadway(run, ctx) {
     }
   }
   if (!trams.length) {
-    lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx) ?? 0); // main roads OSM does not count
+    lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx, [s, e]) ?? 0); // main roads OSM does not count
     // One lane on a two-way street carries both directions (no arrow).
     const twoWaySingle = lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
     // Lanes wider than the cap leave the rest as a shoulder / hatched area at the curbs (estimate):

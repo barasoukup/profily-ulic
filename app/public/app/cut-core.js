@@ -12,7 +12,7 @@ import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAl
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
 import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
-import { aiCut, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
+import { aiCut, hatchMetres, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
 import { markZones } from "../zones.js";
 import * as sources from "../sources.js";
@@ -307,7 +307,7 @@ async function modelCut(cx) {
 // 2026: better than OSM alone), all an estimate. The map's own surfaces, where there are any, stay behind it.
 async function estimate(cx) {
   const { osm, frame, dir, near, polys, args, reach } = cx;
-  cx.orthoOsm = null; cx.aiPark = null; cx.lastPolys = polys; cx.lastEnds = null;
+  cx.orthoOsm = null; cx.aiPark = null; cx.hatchAt = null; cx.lastPolys = polys; cx.lastEnds = null;
   // The deck of the bridge the street is on, where OSM maps it (ortho-osm.js deckSpans): the estimate ends at its
   // edge, a railing is drawn there (bridgeRailings below).
   cx.decks = deckSpans(osm.elements, frame, dir, near.way);
@@ -321,7 +321,7 @@ async function estimate(cx) {
   // Italy and Finland outside their orthophotos' boxes; the reviews of 24. 11. 2026).
   if (AI_KERBS && cx.orthoHere) {
     const cut = await modelCut(cx);
-    if (cut) { ai = (axis) => aiKerbs(cut, axis); aiSurf = aiSurface(cut); cx.aiPark = aiParking(cut); }
+    if (cut) { ai = (axis) => aiKerbs(cut, axis); aiSurf = aiSurface(cut); cx.aiPark = aiParking(cut); cx.hatchAt = cut.hat ? (s, e) => hatchMetres(cut, s, e) : null; }
   }
   // The map's runs where it has surfaces but none at the axis: its sidewalks and buildings bound the estimate.
   // The houses from the state's register first, OSM's where it has none (Czechia: RÚIAN; countries/CZ.js
@@ -334,7 +334,7 @@ async function estimate(cx) {
   // A field or a forest of the map (100, 200) where the estimate finds houses and sidewalks is a map not yet
   // redrawn (a new estate: Devětsilová in Prague, MTVU's farmland): it goes behind the estimate (?off=staramapa).
   const stale = (p) => (p.code === 100 || p.code === 200) && !ORTHO_P.off?.has("oldmap");
-  const again = deriveProfile({ ...args, polys: [fb[0], ...polys.filter((p) => !stale(p)), ...fb.slice(1), ...polys.filter(stale)] });
+  const again = deriveProfile({ ...args, hatchAt: cx.hatchAt, polys: [fb[0], ...polys.filter((p) => !stale(p)), ...fb.slice(1), ...polys.filter(stale)] });
   // A side without a house ends where orthoOsmPolys found (steps, a fence, the last thing of the street).
   if (!again.estimate) { cx.result = trimToEnds(again, fb.ends); cx.orthoOsm = fb; cx.lastPolys = [fb[0], ...polys, ...fb.slice(1)]; cx.lastEnds = fb.ends; }
 }
