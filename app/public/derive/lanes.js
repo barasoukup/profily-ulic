@@ -1,6 +1,7 @@
 // Lanes of a roadway: the tags of a kerb side, the split into lanes with directions, parking and the law, the lane tags.
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
+import { flagsOf } from "../flags.js";
 import { centreLine } from "../lanes-ortho.js";
 import { ORIENT } from "./parking.js";
 import { drivingLeft, isOnewayTags } from "./tags.js";
@@ -82,6 +83,24 @@ export const LANE_CAP_DEFAULT = 4;
 // 3.5 m; a cap of 4 m for MK II and 4.5 m for MK IV did not help, so there OSM decides.
 const LANE_CAP_CLASS = { motorway: 3.75, local1: 3.75 };
 export const KRAJNICE_MIN = 1; // narrowest shoulder / hatched strip drawn (m)
+// A main road whose lanes OSM does not count (no lanes, lanes:forward or lanes:backward): as many lanes as the width left for
+// driving holds at about LANE_BY_WIDTH each, rounded (two-way: an even number), at least the default 1 / 2, instead of one
+// or two lanes stretched to the cap with the rest a shoulder (New York's avenues: 1st Avenue 3 lanes + 2 shoulders of
+// 2 m). Fitted on the OSM ways that count their lanes (1245 roadways of the replay samples, the count hidden): main
+// roads 35 → 71 % right (CZ 30 → 70, Europe 39 → 70, North America 33 → 72 %), 3.7–3.9 m alike; local streets keep the
+// default (86 % right, by width 75 %: a wide single lane between parked cars is usual there). Blind A/B on the orthophoto
+// (27 changed cuts, 2 Sonnet judges): 11 : 8 cuts (verdicts 25 : 17), not clear, so off by default: ?lanesbywidth=1
+// (Bára 1. 12. 2026; docs/profile-derivation.md, point 5).
+const LANE_BY_WIDTH = 3.75;
+const flag = flagsOf("PROFILY_OPTS");
+const COUNT_BY_WIDTH = new Set(["motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]);
+function lanesByWidth(width, oneway, ctx) {
+  const base = oneway ? 1 : 2;
+  if (flag("lanesbywidth") !== "1" || !ctx.single || !ctx.axes?.length || ctx.axes.some((a) => a.counted) || !COUNT_BY_WIDTH.has(ctx.tags.highway)) return null;
+  const n = oneway ? Math.round(width / LANE_BY_WIDTH) : 2 * Math.round(width / (2 * LANE_BY_WIDTH));
+  // Never fewer than the default, never lanes under MIN_LANE (a narrow two-way roadway stays one lane, as before).
+  return Math.max(1, Math.min(Math.max(base, n), Math.floor(width / MIN_LANE + 1e-9)));
+}
 const BUS_FROM_SHOULDER = 2.75; // a shoulder taken for a bus lane OSM tags at that kerb (m)
 // Streets where cars commonly park at the curb even where neither TSK nor OSM says so.
 // Not on main streets (secondary, tertiary and up): there the curb is mostly kept free (Bára).
@@ -149,7 +168,7 @@ export function splitRoadway(run, ctx) {
   }
   const inner = width - edge.reduce((a, x) => a + x.w, 0);
   // A roadway too narrow for the tagged (or default) lanes holds as many as fit, at least one.
-  const lanesTotal = Math.max(1, Math.min(ctx.lanesTotal, Math.floor(inner / MIN_LANE + 1e-9)));
+  let lanesTotal = Math.max(1, Math.min(ctx.lanesTotal, Math.floor(inner / MIN_LANE + 1e-9)));
   // Curb strips are added while the driving lanes keep at least MIN_LANE each.
   let left = inner - lanesTotal * MIN_LANE;
   const fits = (side, w) => left >= w - 1e-9 && clear[side] >= w - 0.1;
@@ -264,14 +283,14 @@ export function splitRoadway(run, ctx) {
     }
   }
   if (!trams.length) {
+    lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx) ?? 0); // main roads OSM does not count
     // One lane on a two-way street carries both directions (no arrow).
     const twoWaySingle = lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
     // Lanes wider than the cap leave the rest as a shoulder / hatched area at the curbs (estimate):
     // the technical map has no lane markings, so an even split would make 5–8 m lanes.
     const cap = LANE_CAP_CLASS[ctx.roadClass] ?? LANE_CAP[tags.highway] ?? LANE_CAP_DEFAULT;
     const excess = (e - s) - lanesTotal * cap;
-    // Strips under KRAJNICE_MIN are left in the lanes (a lane 3.7 m wide is no error).
-    // A pedestrian or residential zone is one paved roadway without lanes: no shoulder is guessed in it.
+    // Strips under KRAJNICE_MIN stay in the lanes (a lane 3.7 m wide is no error); a pedestrian or residential zone is one paved roadway, no shoulder.
     const zone = tags.highway === "pedestrian" || tags.highway === "living_street";
     if (!twoWaySingle && !zone && excess >= KRAJNICE_MIN) {
       // A carriageway of a divided road has its shoulder on the outer edge, the driver's right, not along

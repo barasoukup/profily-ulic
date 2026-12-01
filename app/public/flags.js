@@ -72,6 +72,9 @@ export const FLAGS = [
   fix("lawparking", "Zákonný odhad stání (podle zákona o provozu státu).", "2026-11-17", null, "?lawparking=0"),
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),
 
+  // ---- trials: off by default, waiting for a decision
+  { id: "lanesbywidth", kind: "trial", default: false, how: "?lanesbywidth=1", what: "Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 3,75 m na pruh), ne jeden nebo dva roztažené s krajnicí.", date: "2026-12-01", report: "docs/profile-derivation.md" },
+
   // ---- sources of data: ?<id>=0 leaves them out (?<id>=1 asks for those off by default)
   town("aachen", "app/public/towns/germany.js", "Mapa povrchů Cách (WFS města).", "2026-11-17", "evaluation/germany/ab/REPORT.md"),
   source("aarbyg", "Budovy Aarhusu z BBR (CC BY 4.0).", "2026-11-23", "evaluation/denmark/buildings-ab/REPORT.md"),

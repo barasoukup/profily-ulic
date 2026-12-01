@@ -129,7 +129,9 @@ function roadwayAxes(ctx, r) {
     const zone = t2.highway === "pedestrian" || t2.highway === "living_street";
     const lanes = zone ? 1 : parseInt(t2.lanes, 10) || (oneway ? 1 : 2);
     const geomAlong = c.d[0] * dir[0] + c.d[1] * dir[1] >= 0;
-    return { t: c.t, oneway, along, geomAlong, lanes, id: c.way.id, tags: t2 };
+    // counted: OSM counts the lanes of this way (else lanes is today's default, splitRoadway may count them by width).
+    const counted = zone || !!(parseInt(t2.lanes, 10) || t2["lanes:forward"] || t2["lanes:backward"]);
+    return { t: c.t, oneway, along, geomAlong, lanes, counted, id: c.way.id, tags: t2 };
   });
   const dirAt = (m) => {
     const a = axes.reduce((b, x) => (Math.abs(x.t - m) < Math.abs(b.t - m) ? x : b));

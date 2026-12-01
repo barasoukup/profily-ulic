@@ -131,8 +131,10 @@ Jazyk, město, odkud číst OSM, sítě pod zemí a srovnávací přepínače.
 | `?osm=r2|pack` | `web: R2 a záloha na Pages, lokálně dlaždice` | Odkud se čtou balíky OSM (R2, soubory lokálního serveru). | 2026-11-16 | `evaluation/osm-r2/REPORT.md` |
 | `?surfacemap=0` | `zapnuto` | Odhad z ortofota a OSM i tam, kde odpovídá technická mapa (porovnání obou). | 2026-11-18 | – |
 
-## Pokusy (vypnuté, čekají na rozhodnutí) (0)
+## Pokusy (vypnuté, čekají na rozhodnutí) (1)
 
 Funkce, které zatím nic nevyhrálo; v kódu je smaže krok 6 plánu, nebo zůstanou, dokud Bára nerozhodne.
 
-Žádné.
+| Vypínač | Výchozí | Co dělá | Od | Měření nebo zpráva |
+|---|---|---|---|---|
+| `?lanesbywidth=1` | vypnuto | Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 3,75 m na pruh), ne jeden nebo dva roztažené s krajnicí. | 2026-12-01 | `docs/profile-derivation.md` |

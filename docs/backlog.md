@@ -6,6 +6,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
+- Počet pruhů podle šířky na hlavních silnicích bez `lanes` (`?lanesbywidth=1`, 1. 12. 2026, `docs/profile-derivation.md`
+  bod 5): A/B 11 : 8 neprůkazné, vypnuté. Rozhodne Bára. Před zapnutím: kruhové objezdy vynechat, zvážit práh pro úzké pruhy
+  (~3 m, kde bývá méně pruhů se šrafami nebo stáním) a A/B na víc řezech (New York a Washington mají třídy většinou s `lanes`;
+  1st Avenue už po `usparkroads` má 3 pruhy + BUS).
+
 - ~~Most v odhadu jako voda: bez mapy povrchů řeže řez most podle vody pod ním (Most Kotlarski v Krakově,
   `evaluation/poland/ab/`). Most z OSM (`bridge`) má mít přednost před vodou.~~ Hotovo 26. 11. (`ortho-osm.js`,
   `?off=mostvoda`; 27 mostů: lépe 18, hůř 0; regrese beze změny; `evaluation/archive/bridge-water/REPORT.md`). Zbývá: zeleň ze

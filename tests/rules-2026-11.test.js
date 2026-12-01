@@ -364,6 +364,18 @@ test("krajnice se kreslí až od 1 m, menší zbytek zůstane v pruzích (strop 
   assert.deepEqual(widthsOf(road(10.2, { highway: "secondary" }), "shoulder"), [1.1, 1.1]);
 });
 
+test("?lanesbywidth=1: hlavní silnice bez počtu pruhů v OSM má pruhy podle šířky vozovky, místní ulice ne", () => {
+  const on = (f) => { globalThis.PROFILY_OPTS = { lanesbywidth: "1" }; try { return f(); } finally { delete globalThis.PROFILY_OPTS; } };
+  // A one-way avenue of 11.4 m: three lanes, not one of 4 m and two shoulders of 3.7 m.
+  assert.deepEqual(on(() => widthsOf(road(11.4, { highway: "secondary", oneway: "yes" }), "lane")), [3.8, 3.8, 3.8]);
+  // Two-way: an even number (15 m: four lanes); OSM's count decides where it has one.
+  assert.equal(on(() => widthsOf(road(15, { highway: "primary" }), "lane")).length, 4);
+  assert.equal(on(() => widthsOf(road(15, { highway: "primary", lanes: "2" }), "lane")).length, 2);
+  // A local street keeps its wide lane; off by default.
+  assert.equal(on(() => widthsOf(road(11.4, { oneway: "yes", "parking:both": "no" }), "lane")).length, 1);
+  assert.equal(widthsOf(road(11.4, { highway: "secondary", oneway: "yes" }), "lane").length, 1);
+});
+
 test("v místní ulici je strop pruhu 4,5 m", () => {
   const p = road(9.5, { "parking:both": "no" });
   assert.deepEqual(widthsOf(p, "lane"), [4.75, 4.75], "0,5 m navíc zůstane v pruzích");
