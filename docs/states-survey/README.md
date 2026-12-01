@@ -16,6 +16,7 @@ města jen zběžně (většina „neověřeno“). Tabulky po skupinách v tomt
 | 8 | Slovinsko, Lotyšsko, Litva, Norsko, Island, Portugalsko | služby neodpověděly nebo jiný formát | neověřeno | zkusit znovu |
 | — | Chorvatsko | ortofoto DGU s CORS jen s klíčem, který platí 72 h; dlouhodobý jen pro úřady (`evaluation/croatia/SOURCES.md`, Bára 1. 12. 2026) | — | odloženo |
 | — | Malta | bez CORS / bez EPSG:3857 (jen přes proxy) | — | odložit |
-| — | Spojené království, Irsko, Řecko, Srbsko, Černá Hora, Severní Makedonie, Monako, San Marino | placené nebo bez veřejné služby | — | odložit |
+| — | Spojené království, Irsko | ortofoto celostátně i regionálně licencované; otevřené jen pobřeží Severního Irska (DAERA 2021, OGL, CORS, 10 cm); `evaluation/uk-ireland/SOURCES.md`, 1. 12. 2026 | — | odloženo |
+| — | Řecko, Srbsko, Černá Hora, Severní Makedonie, Monako, San Marino | placené nebo bez veřejné služby | — | odložit |
 | — | Rumunsko, Bulharsko, Bosna, Kosovo, Albánie, Andorra | nedostupné, omezený přístup, nebo jen jiné souřadnice | — | odložit, zkusit později |
 | — | Maďarsko | placené, služba kreslí prázdné dlaždice | — | odloženo (větev `hungary`) |
