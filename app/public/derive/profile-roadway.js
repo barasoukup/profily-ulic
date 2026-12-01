@@ -239,7 +239,10 @@ function roadwayLanes(ctx, r, rw) {
   // fwd: the roadway's traffic runs along the cut's direction (undefined: not known); signs.js, a one-way roadway of a divided street.
   roads.push({ s: r.s, e: r.e, tags, fwd: ownAxis ? ownAxis.along !== (tags.oneway === "-1") : undefined });
   const noCars = carsBanned(tags), toBus = noCars && transitAllowed(tags);
-  segs.push(...splitRoadway(r, { guessPark, osmParkGive, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass }).map((x) => ({ ...x, mtvu: r.code, ...(noCars && x.type === "lane" && (toBus ? { type: "bus" } : { noCar: true })),
+  // A lane over the town's bus lane (classify.js busSpans: Paris's Couloir bus) is the buses' (2: buses and bikes).
+  const busOf = (x) => x.type === "lane" && r.busSpans?.find((b) => (x.s + x.e) / 2 > b.s && (x.s + x.e) / 2 < b.e)?.bus;
+  const ownBus = (x) => ({ 1: { type: "bus" }, 2: { type: "bus_bike" } })[busOf(x)];
+  segs.push(...splitRoadway(r, { guessPark, osmParkGive, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass }).map((x) => ({ ...x, mtvu: r.code, ...(noCars && x.type === "lane" && (toBus ? { type: "bus" } : { noCar: true })), ...ownBus(x),
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport
     // (třída Míru in Pardubice: motor_vehicle=delivery, psv=yes).
     trolley: trolley && (x.type === "bus" || x.type === "bus_bike" || toBus || (x.type === "lane" && transitOnly(tags))),

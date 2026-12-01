@@ -25,10 +25,13 @@ export const AREAS = { paris: { box: [2.22, 48.81, 2.47, 48.91] } };
 // and cycle tracks drawn over the roadway or the sidewalk first.
 export const PARIS_LAYERS = ["plan-de-voirie-pistes-cyclables-et-couloirs-de-bus", "plan-de-voirie-terre-pleins", "plan-de-voirie-aires-mixtes-vehicules-et-pietons",
   "plan-de-voirie-chaussees", "plan-de-voirie-trottoirs-emprises"];
-// lib_classe → MTVU codes (city.js MTVU_LABELS). A bus lane, or one for buses and bikes, is roadway (OSM says which
-// lane); a mixed area (a raised crossing, a plateau where cars and walkers share) is roadway too.
+// lib_classe → MTVU codes (city.js MTVU_LABELS). A bus lane, or one for buses and bikes, is roadway marked BUS (1 a bus
+// lane, 2 one for buses and bikes): the lanes over it are bus lanes (Bára 1. 12. 2026: rue de Rivoli's Couloir bus is a
+// bus lane as the Czech one, OSM tags no busway there); a mixed area (a raised crossing, a plateau where cars and
+// walkers share) is roadway too.
 const PARIS_KIND = { "Chaussée": 701, Trottoir: 702, "Piste cyclable": 703, Piste: 704, "Couloir bus": 701, "Couloir mixte bus-vélo": 701, "Terre-plein": 1003, "Aire mixte véhicule-piéton": 701 };
 export const parisCode = (p) => PARIS_KIND[p?.lib_classe] ?? null;
+const PARIS_BUS = { "Couloir bus": 1, "Couloir mixte bus-vélo": 2 };
 
 async function parisLayer(name, bbox) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
@@ -36,7 +39,7 @@ async function parisLayer(name, bbox) {
   return opendataRecords(`${PARIS_API}/${name}`, { where: `in_bbox(geo_shape,${y0},${x0},${y1},${x1})`, select: "lib_classe,geo_shape" });
 }
 export function parisFeatures(layers) {
-  return { features: layers.flat().map((r) => ({ attributes: { code: parisCode(r) }, geometry: { rings: ringsOf(r.geo_shape?.geometry) } })).filter((f) => f.attributes.code && f.geometry.rings) };
+  return { features: layers.flat().map((r) => ({ attributes: { code: parisCode(r), ...(PARIS_BUS[r.lib_classe] && { BUS: PARIS_BUS[r.lib_classe] }) }, geometry: { rings: ringsOf(r.geo_shape?.geometry) } })).filter((f) => f.attributes.code && f.geometry.rings) };
 }
 async function paris(bbox) {
   return parisFeatures(await Promise.all(PARIS_LAYERS.map((l) => parisLayer(l, bbox))));

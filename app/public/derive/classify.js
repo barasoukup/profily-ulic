@@ -11,19 +11,25 @@ export function classify(center, normal, half, polys) {
   const runs = [];
   for (let t = -half; t <= half + 1e-9; t += STEP) {
     const x = center[0] + normal[0] * t, y = center[1] + normal[1] * t;
-    let code = null, orient, use, guess, carved, weak = null;
+    let code = null, orient, use, guess, carved, bus, weak = null;
     for (const p of polys) {
       const [x0, y0, x1, y1] = p.bbox;
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
       // An OSM building the map lacks: it takes the place of what is open (paving, yard, green), not of a road, a
       // sidewalk, a tram bed or a stall (withOsmBuildings).
       if (p.osmBuilding) { if (!weak && inside(p.rings, x, y)) weak = p; continue; }
-      if (inside(p.rings, x, y)) { code = p.code; orient = p.orient; use = p.use; guess = p.guess; carved = p.carvedTrack; break; }
+      if (inside(p.rings, x, y)) { code = p.code; orient = p.orient; use = p.use; guess = p.guess; carved = p.carvedTrack; bus = p.bus; break; }
     }
-    if (weak && (code === null || !(code >= 700 && code <= 705) && !(code >= 9700 && code < 9800))) { code = weak.code; orient = use = guess = carved = undefined; }
+    if (weak && (code === null || !(code >= 700 && code <= 705) && !(code >= 9700 && code < 9800))) { code = weak.code; orient = use = guess = carved = bus = undefined; }
     const last = runs[runs.length - 1];
     if (last && last.code === code && !!last.guess === !!guess) last.e = t + STEP / 2;
     else runs.push({ code, orient, use, guess, s: t - STEP / 2, e: t + STEP / 2, ...(carved && { carved: true }) });
+    // A town's bus lane inside the roadway run (polygons.js bus): its stretches, the lanes over them buses' (profile-roadway.js).
+    if (bus) {
+      const run = runs[runs.length - 1], spans = (run.busSpans ||= []), prev = spans[spans.length - 1];
+      if (prev && prev.bus === bus && Math.abs(prev.e - (t - STEP / 2)) < 1e-6) prev.e = t + STEP / 2;
+      else spans.push({ s: t - STEP / 2, e: t + STEP / 2, bus });
+    }
   }
   runs[0].s = -half;
   runs[runs.length - 1].e = half;
@@ -48,6 +54,7 @@ export function mergeTiny(runs) {
     for (let i = 0; i < runs.length - 1; i++) {
       if (runs[i].code === runs[i + 1].code) {
         runs[i].e = runs[i + 1].e;
+        if (runs[i + 1].busSpans) runs[i].busSpans = [...(runs[i].busSpans || []), ...runs[i + 1].busSpans];
         runs.splice(i + 1, 1);
         changed = true;
         break;

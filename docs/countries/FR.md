@@ -29,6 +29,9 @@ Stav nasazení: větev `france`, 22. 11. 2026, nenasazené. Přehled všech stá
 Stát `france` (FR), `countries/FR.js`, `towns/france.js`, `search/geopf.js`; hranice GISCO (pevninská Francie a Korsika, za
 Německem, Švýcarskem, Belgií a Lucemburskem). OSM po 22 regionech Geofabriku (`fr_*`, jen R2). Ortofoto IGN (Géoplateforme
 WMS-Raster v Web Mercatoru, `lanes-ortho.js` zdroj `fr`; mimo Francii bílé, proto v mapě jen nad Francií).
+- Pruh „Couloir bus“ mapy Paříže je pruh BUS, „Couloir mixte bus-vélo“ pruh BUS s koly (Bára 1. 12. 2026, rue de Rivoli;
+  `towns/france.js` BUS, `derive/classify.js` busSpans). Jedna plocha kol se dvěma jednosměrnými stezkami OSM proti sobě
+  jsou dvě stezky (`derive/walkways.js cycleTrack`).
 - **Mapa povrchů Paříže** (Plan de voirie, opendata.paris.fr: vozovky, chodníky, cyklostezky, buspruhy, zálivy stání
   „Piste“, střední pásy) tam, kde má u středu řezu vozovku, cyklostezku nebo stání (`?paris=0`). Ostatní města (Lyon,
   Bordeaux, Nantes, Toulouse) zatím ne.

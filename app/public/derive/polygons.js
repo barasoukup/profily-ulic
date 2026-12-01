@@ -111,6 +111,7 @@ export function mtvuPolygons(json, frame) {
       passport: f.attributes.PASPORT === 1, // a town's passport (gis.js asPassport)
       ...(f.attributes.ORIENT && { orient: f.attributes.ORIENT }), // a planimetric map's parking with its orientation (towns/sanfrancisco.js)
       medianGap: f.attributes.MEDIAN_GAP === 1, // a planimetric map's gap between two roadways taken as the median (towns/planimetrics.js gapsBetweenRoads)
+      ...(f.attributes.BUS && { bus: f.attributes.BUS }), // a town's bus lane in its roadway (1 buses, 2 buses and bikes; towns/france.js Paris)
       carvedTrack: f.attributes.CARVED_TRACK === 1, // a cycle track cut out of a planimetric map's roadway (towns/planimetrics.js osmTracks)
       rings,
       bbox: bboxOf(rings.flat()),
