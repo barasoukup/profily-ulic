@@ -80,6 +80,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   podle Street View je to cyklostezka, stání, 3 pruhy aut a pruh BUS. OSM (way 1021949725) má `lanes=3`, `lanes:bus=1`
   (jen 2 pruhy aut) a stání netaguje, aplikace proto kreslí stezka, 1,85 bez určení, 2 pruhy po 4,00, BUS, 1,85.
   Data: opravit OSM (`lanes=4`, `parking:left`). Kód: zvážit, jestli zbytek vozovky 1,85 vedle stezky v NY není stání.
+  1st Avenue (`#cut=40.726634,-73.986012,29.2,22.0,22.0,1052627487`, Bára 1. 12.): složení sedí, jen stání kreslí jako
+  krajnici. Důvod: odhad stání podle zákona jen na `residential` a `unclassified` (lanes.js PARK_GUESS), avenue jsou
+  `primary`, OSM stání netaguje a New York nemá zdroj parkování (DC má inventář DDOT, SF curb zones). Možnosti: stání
+  v OSM; data NYC (NYC Open Data, parking regulation signs); odhad i na `primary` (jen s měřením, platilo by všude).
 
 ## Mapy povrchů a data měst
 
