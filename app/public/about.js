@@ -98,6 +98,7 @@ export function setupAbout({ $, cut, country, lang }) {
     openSources();
   });
   if (location.hash === "#sources") openSources();
+  addEventListener("hashchange", () => { if (location.hash === "#sources") openSources(); });
   send.onclick = async () => {
     const message = $("#contact-text").value.trim().slice(0, CONTACT_MAX), email = $("#contact-email").value.trim();
     if (!message) { say(t("about.pleaseWriteMessage")); $("#contact-text").focus(); return; }
