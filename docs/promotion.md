@@ -198,3 +198,64 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
 - Přesun na `/profiles/` (varianta B se skutečnými stránkami `/profily/`, `/profile/`, kořen), stránky jazyků
   `/profiles/<jazyk>/` s náhledem v jazyce, anglický náhled aplikace (`tools/build_root_site.mjs`, testy root-site a build-site).
 - Zbývá: obrázek náhledu v jazycích (`tools/build_og.mjs`, dnes české texty v `og.png`), ukázkové řezy, text příspěvku.
+
+## Příspěvky (připraveno 1. 12. 2026)
+
+### Ukázkové řezy (ověřené na webu 1. 12. 2026)
+- Paříž, rue de Rivoli: cyklostezky v obou směrech, pruh BUS (po opravě 30. 11.–1. 12.)
+  https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
+- Amsterdam, Ferdinand Bolstraat: tramvaj v obou směrech, zeleň, cihlové domy
+  https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998
+- New York, 2nd Avenue: pruh BUS, chodníky, domy
+  https://streetspace.eu/profiles/#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725
+- Praha, Vinohradská: tramvaje, stání
+  https://streetspace.eu/profiles/cs/#cut=50.077336,14.439984,-76.2,22.0,22.0,141563532
+- Praha, Poděbradská (z README)
+  https://streetspace.eu/profiles/cs/#cut=50.103357,14.517910,-99,22.0,22.0
+- Nevhodné teď:
+  - Vídeň (mapa povrchů 1. 12. neodpovídala, profil byl jen odhad);
+  - Kodaň (ortofoto Dataforsyningen odmítá token webu, 401).
+
+### LinkedIn (anglicky)
+> I've been building **Street Profiles**: click any street on the map and get its cross-section from façade to façade:
+> pavements, trees, parking, cycle tracks, tram tracks and traffic lanes. It is built automatically from open data:
+> city surface maps, orthophotos and OpenStreetMap.
+>
+> You can then sketch a redesign, compare it with today's street and export it as an image.
+>
+> It started in Prague. It now covers Czechia, Slovakia, Austria, Germany, Switzerland, the Netherlands, Belgium,
+> Luxembourg, Poland, France, Spain, Portugal, Slovenia, Estonia, Lithuania, Finland, Denmark, Cyprus, Malta, parts of
+> Italy, and Washington, New York, San Francisco, Boston and Toronto.
+>
+> Where a city publishes a surface map (Paris, Vienna, Amsterdam, New York, Prague…), the widths are measured.
+> Elsewhere they are an estimate from the orthophoto and OSM, and the app says so.
+>
+> A few streets to try:
+> 🇫🇷 Rue de Rivoli, Paris: https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
+> 🇳🇱 Ferdinand Bolstraat, Amsterdam: https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998
+> 🇺🇸 2nd Avenue, New York: https://streetspace.eu/profiles/#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725
+>
+> It's free, open source (MIT) and needs no login: https://streetspace.eu/profiles/
+>
+> The interface is in 24 languages, 20 of them machine-translated. If a phrase in yours sounds clumsy, or a street
+> comes out wrong, I'd be grateful for a note through the contact form.
+>
+> #urbanism #streetdesign #opendata #OpenStreetMap #GIS #cycling
+
+### Mastodon / Bluesky (do 300 znaků)
+> Click a street, get its cross-section from façade to façade, built from city surface maps, orthophotos and
+> OpenStreetMap. Sketch a redesign, compare, export. Free & open source, 20+ countries.
+> https://streetspace.eu/profiles/ #urbanism #OpenStreetMap #streetdesign
+
+### Česky (LinkedIn, Facebook)
+> Profily ulic teď umí i mimo Česko: Slovensko, Rakousko, Německo, Švýcarsko, Nizozemsko, Belgii, Polsko, Francii,
+> Španělsko, Portugalsko, Slovinsko, Pobaltí, Finsko, Dánsko, Kypr, Maltu, část Itálie a k tomu Washington, New York,
+> San Francisco, Boston a Toronto. Klikněte na ulici a dostanete příčný profil od fasády k fasádě z map povrchů měst,
+> ortofot a OpenStreetMap. Pak ho můžete překreslit, porovnat se stavem a uložit jako obrázek.
+>
+> Zkuste třeba rue de Rivoli v Paříži, kde jsou cyklostezky v obou směrech a pruh BUS:
+> https://streetspace.eu/profiles/cs/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
+>
+> Česky: https://streetspace.eu/profiles/cs/ · anglicky: https://streetspace.eu/profiles/
+> Budu ráda, když to pošlete dál známým v zahraničí. Rozhraní mluví 24 jazyky a oprava strojového překladu od rodilého
+> mluvčího se vždycky hodí.
