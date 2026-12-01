@@ -349,7 +349,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   ověřit Dataforsyningen na nové platformě (náhrada Datafordeler s klíčem na 2 roky); 1. 12. 2026: ortofoto i GSearch vracejí
   403 (web jede na odhadu z OSM a Photonu); organizace „Profily“ schválená, „Token 1“ (do 24. 11. 2028) do ní přesunutý,
   nový klíč organizace „Profily web“ (2 roky, ortofoto + Dataforsyningen; lokálně v config.local.js) i osobní na 14 dní:
-  všechny 403 = chyba u nich; až půjde, dát „Profily web“ do proměnné DK_TOKEN a nasadit, osobní klíč smazat; (3) normy z vejregler 2019 (vydání
+  všechny 403 na orto_foraar_webm_DAF a GSearch, ale klíč „Profily web“ funguje (wms/kommunikation 200): ortofoto na nové
+  platformě Dataforsyningen není, jejich vlastní mapa ho bere z Datafordeleru (wmts.datafordeler.dk/GeoDanmarkOrto/
+  orto_foraar_wmts, klíč Datafordeleru, mřížka KortforsyningTilingDK); přejít na Datafordeler (účet a klíč Bára); (3) normy z vejregler 2019 (vydání
   31. 5. 2024 nečteno), jen oranžově; pruh 2,75 m (§ 164 vyhl. 426/2023 platí jen mezi čarami); (4) stání 3 m na směr,
   zákon je dává jen u plné čáry (§ 29 odst. 1 bod 8); (5) značky z Commons jako úřední díla (§ 9 odst. 2); zóna 30 (E 68)
   nemá kresbu se 30, nekreslí se; jednosměrka E 19 vynechána; (6) Aarhus: podlaží jen odhadem z ploch (OSM má přednost);
