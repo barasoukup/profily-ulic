@@ -216,31 +216,25 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
   - Vídeň (mapa povrchů 1. 12. neodpovídala, profil byl jen odhad);
   - Kodaň (ortofoto Dataforsyningen odmítá token webu, 401).
 
-### LinkedIn (anglicky)
-> I've been building **Street Profiles**: click any street on the map and get its cross-section from façade to façade:
-> pavements, trees, parking, cycle tracks, tram tracks and traffic lanes. It is built automatically from open data:
-> city surface maps, orthophotos and OpenStreetMap.
+### LinkedIn (anglicky; Bára 1. 12.: jen anglicky, věcně jako Bluesky)
+> Street Profiles is a small open-source web app: click a street on the map and it draws the cross-section from
+> façade to façade: pavements, trees, parking, cycle tracks, tram tracks, traffic lanes. You can then sketch a
+> redesign next to it and export it as an image.
 >
-> You can then sketch a redesign, compare it with today's street and export it as an image.
+> https://streetspace.eu/profiles/
 >
-> It started in Prague. It now covers Czechia, Slovakia, Austria, Germany, Switzerland, the Netherlands, Belgium,
-> Luxembourg, Poland, France, Spain, Portugal, Slovenia, Estonia, Lithuania, Finland, Denmark, Cyprus, Malta, parts of
-> Italy, and Washington, New York, San Francisco, Boston and Toronto.
+> The profile comes from open data. Where a city publishes a surface map (Prague, Brno, Paris, Amsterdam, New York…),
+> the widths are measured. Elsewhere they are estimated from orthophotos and OpenStreetMap, and the app marks them as
+> an estimate.
 >
-> Where a city publishes a surface map (Paris, Vienna, Amsterdam, New York, Prague…), the widths are measured.
-> Elsewhere they are an estimate from the orthophoto and OSM, and the app says so.
+> It started in Prague and now also works in much of Europe and a few American cities. A few streets to try:
+> Rue de Rivoli, Paris: https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
+> Ferdinand Bolstraat, Amsterdam: https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998
+> 2nd Avenue, New York: https://streetspace.eu/profiles/#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725
 >
-> A few streets to try:
-> 🇫🇷 Rue de Rivoli, Paris: https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
-> 🇳🇱 Ferdinand Bolstraat, Amsterdam: https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998
-> 🇺🇸 2nd Avenue, New York: https://streetspace.eu/profiles/#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725
+> If your street comes out wrong, I'd be glad to hear about it. There is a contact form in the app.
 >
-> It's free, open source (MIT) and needs no login: https://streetspace.eu/profiles/
->
-> The interface is in 24 languages, 20 of them machine-translated. If a phrase in yours sounds clumsy, or a street
-> comes out wrong, I'd be grateful for a note through the contact form.
->
-> #urbanism #streetdesign #opendata #OpenStreetMap #GIS #cycling
+> #streetdesign #urbanism #OpenStreetMap #opendata #GIS #cycling
 
 ### Mastodon (do 500 znaků, odkaz se počítá za 23; tenhle má 488)
 > Street Profiles: click any street on the map and get its cross-section from façade to façade: pavements, trees,
