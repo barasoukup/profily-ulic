@@ -206,7 +206,7 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
   https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
 - Amsterdam, Ferdinand Bolstraat: tramvaj v obou směrech, zeleň, cihlové domy
   https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998
-- New York, 2nd Avenue: pruh BUS, chodníky, domy
+- New York, 2nd Avenue: Bára 1. 12.: profil je špatně, z příspěvků vyřazeno (do backlogu, až bude jasné co)
   https://streetspace.eu/profiles/#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725
 - Praha, Vinohradská: tramvaje, stání
   https://streetspace.eu/profiles/cs/#cut=50.077336,14.439984,-76.2,22.0,22.0,141563532
@@ -231,7 +231,6 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
 > A few streets to try:
 > Rue de Rivoli, Paris: https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
 > Ferdinand Bolstraat, Amsterdam: https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998
-> 2nd Avenue, New York: https://streetspace.eu/profiles/#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725
 >
 > New address: https://streetspace.eu/profiles/ (the old link still works)
 >
