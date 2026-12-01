@@ -6,6 +6,7 @@ import { city, country, setCity, cityAt } from "../city.js";
 import { ensurePlace } from "../late.js";
 import { log } from "../log.js";
 import { t as tr } from "../i18n.js";
+import { showLayers } from "./cut.js";
 import { drawCut, showCutInfo } from "./cutview.js";
 import { undoStack, redoStack, resetHistory } from "./history.js";
 import { cutLog } from "./logging.js";
@@ -143,6 +144,7 @@ export function restore(data) {
     drawCut(cutEnds(f, n, cutSpan(state.cut)));
     $("#street-name").textContent = streetName(state.cut);
     showCutInfo();
+    showLayers();
   }
   save();
   render();

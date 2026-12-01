@@ -6,7 +6,7 @@ import { log } from "../log.js";
 import { reportStale } from "../stale.js";
 import { t as tr } from "../i18n.js";
 import { dataLayers } from "./basemaps.js";
-import { computeCut } from "./cut-core.js";
+import { computeCut, cutLayers } from "./cut-core.js";
 import { drawCut, showCutInfo, drawMtvu } from "./cutview.js";
 import { resetHistory } from "./history.js";
 import { logEdits } from "./logging.js";
@@ -68,6 +68,21 @@ function showCut(out, keepWay) {
   render();
   // On a phone the profile is under the map: bring it into view.
   if (matchMedia("(max-width: 760px)").matches) $("#profile-head").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+// The map's layers of a cut shown again without being derived (files.js restore: a reload, a change of language, a
+// file): read once more, drawn unless another cut came meanwhile.
+export async function showLayers() {
+  const cut = state.cut;
+  if (!cut) return;
+  try {
+    const v = await cutLayers(cut);
+    if (!v || state.cut !== cut) return;
+    drawMtvu(v.polys);
+    const facades = ["left", "right"].map((side) => state.existing?.edges?.[`${side}Info`]?.point).filter(Boolean);
+    dataLayers.draw({ ...v, span: cutSpan(cut), facades });
+  } catch (err) {
+    if (!reportStale(err)) console.warn("layers", err);
+  }
 }
 // Paste "lat, lon · azimut N°" (or a #rez= link) to jump to a cut.
 export function parseCut(text) {

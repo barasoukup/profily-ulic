@@ -150,14 +150,39 @@ async function findStreet(cx) {
     reach = { left: reach.right, right: reach.left };
   }
   const normal = [-dir[1], dir[0]];
+  cx.say(city.techMap ? tr("app.loadingMap", { map: city.techMap }) : tr("app.loadingOrthophoto"));
+  Object.assign(cx, { frame, osm, near, clon, clat, dir, reach, normal, ...dataBox(frame, normal, reach) });
+  return true;
+}
+
+// How far across the cut the data are read (half, m) and their box (lon, lat).
+function dataBox(frame, normal, reach) {
   const half = Math.min(MAX_HALF, Math.max(HALF, reach.left + HALF_PAD, reach.right + HALF_PAD));
   const full = [-1, 1].map((k) => frame.toLonLat(normal[0] * half * k, normal[1] * half * k));
   const lons = full.map((e) => e[0]), lats = full.map((e) => e[1]);
   const pad = 0.0004;
-  cx.say(city.techMap ? tr("app.loadingMap", { map: city.techMap }) : tr("app.loadingOrthophoto"));
-  const bbox = [Math.min(...lons) - pad, Math.min(...lats) - pad, Math.max(...lons) + pad, Math.max(...lats) + pad].join(",");
-  Object.assign(cx, { frame, osm, near, clon, clat, dir, reach, normal, half, bbox });
-  return true;
+  return { half, bbox: [Math.min(...lons) - pad, Math.min(...lats) - pad, Math.max(...lons) + pad, Math.max(...lats) + pad].join(",") };
+}
+
+/**
+ * The data of a cut shown again without being derived (a reload, a change of language, a loaded file) for the map's
+ * layers along it (Fable 1. 12. 2026: "Plochy, Parkování, Body u řezu" stayed empty after a reload though ticked): the
+ * OSM (the app's own tiles), the surface map, its lines and the parking, read as the cut read them; no orthophoto, no
+ * model. The street's way becomes the one a drag follows (osmCache).
+ * @param {{ lat: number, lon: number, bearing: number, wayId?: number, reach?: {left: number, right: number} }} cut
+ * @returns {Promise<object|null>} what maplayers.js draws (frame, dir, osm, way, polys, tracks, lines, parking), or
+ *   null where the way is not in OSM any more.
+ */
+export async function cutLayers(cut) {
+  const frame = localFrame(cut.lat, cut.lon), b = (cut.bearing * Math.PI) / 180, dir = [Math.sin(b), Math.cos(b)], normal = [-dir[1], dir[0]];
+  const reach = cut.reach || defaultReach(), radius = Math.max(OSM_RADIUS, Math.max(reach.left, reach.right) + HALF_PAD + 10);
+  const osm = await sources.osm(cut.lat, cut.lon, radius);
+  const way = osm?.elements?.find((e) => e.id === cut.wayId);
+  if (!way) return null;
+  const cx = { input: cut, say: () => {}, layersOnly: true, frame, osm, near: { way }, clat: cut.lat, clon: cut.lon, dir, reach, normal, ...dataBox(frame, normal, reach) };
+  await readSources(cx);
+  osmCache = { osm, way, radius };
+  return { frame, dir, osm: cx.osm, way: cx.near.way, polys: cx.polys, tracks: cx.tracks, lines: cx.lines, parking: cx.parking };
 }
 
 // The sources of the cut at once (the surface map, its lines, the parking, the paid zone, the tram bed's and the lanes'
@@ -173,9 +198,9 @@ async function readSources(cx) {
     // Where OSM has tram tracks across the cut: one small image of the orthophoto for the surface of the bed
     // (ortho.js, a short timeout; without it the rules decide).
     // The state's orthophoto (countries/<ISO>.js bedOrtho; Slovakia its own, elsewhere abroad none: ČÚZK's is blank there).
-    bedOrtho({ osm, frame, dir, half, source: country.bedOrtho }),
+    cx.layersOnly ? null : bedOrtho({ osm, frame, dir, half, source: country.bedOrtho }),
     // One image of the orthophoto across the whole cut for the road markings (lanes-ortho.js).
-    LANES_ORTHO ? laneImage({ frame, dir, t0: -Math.min(half, ORTHO_HALF), t1: Math.min(half, ORTHO_HALF), source: city.laneOrtho || country.laneOrtho }) : null,
+    LANES_ORTHO && !cx.layersOnly ? laneImage({ frame, dir, t0: -Math.min(half, ORTHO_HALF), t1: Math.min(half, ORTHO_HALF), source: city.laneOrtho || country.laneOrtho }) : null,
   ]);
   const ortho = o.status === "fulfilled" ? o.value : null;
   // A surface map's inventory of the street may correct the way's tags (towns/usa.js: DDOT's lane count and bike lanes),

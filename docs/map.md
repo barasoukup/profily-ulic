@@ -9,7 +9,7 @@ rychlý rastr IPR z ArcGIS Online, v Brně MTVU města), ortofoto ČÚZK s ortof
 s mapami měst; vrstvy měst se načítají a uvádějí jen na jejich území. Navrch jdou zapnout linie technické mapy,
 plochy u řezu a další data řezu (`public/maplayers.js`): parkování z místních dat a z OSM, body (stromy, lampy,
 sloupy…; v dosahu plné, mimo dosah prázdné), ploty, zdi a svahy, koleje, osy ulic, budovy na fasádách, dosah bodů.
-Kreslí se jen to, co už kliknutí načetlo, nic se kvůli tomu znovu neptá. Vybraný podklad a vrstvy si prohlížeč
+Kreslí se jen to, co už kliknutí načetlo, nic se kvůli tomu znovu neptá; jen řez obnovený bez odvození (obnovení stránky, změna jazyka, soubor) si OSM, mapu povrchů, její linie a parkování načte znovu jednou, bez ortofota (`cut-core.js cutLayers`, Fable 1. 12. 2026). Vybraný podklad a vrstvy si prohlížeč
 pamatuje.
 
 **Hledání adres** (`public/search.js`, služby v `public/search/`, registr `search/registry.js`): vyhledávací služba RÚIAN ČÚZK, návrhy od 3 znaků s prodlevou 300 ms; adresa
