@@ -1,36 +1,33 @@
 // Denmark (Bára 23. 11. 2026): the state and its borders (Bornholm in, the Faroes, Greenland, Flensburg and Malmö out),
-// the orthophoto only with the token (and an honest failure without it), Copenhagen's kerb lines, parking areas and
+// the orthophoto only with the Datafordeler key (and an honest failure without it), Copenhagen's kerb lines, parking areas and
 // buildings (off until their licence is known), Aarhus's buildings, GSearch, the signs and the norms (countries/DK.js).
-// No network: the fixtures are trimmed real answers, the token is set by the tests themselves.
+// No network: the fixtures are trimmed real answers, the keys are set by the tests themselves.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const fixture = (f) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8"));
 
-test("Dánsko: ortofoto jen s tokenem, bez něj poctivá chyba", async () => {
+test("Dánsko: ortofoto z Datafordeleru jen s klíčem, bez něj poctivá chyba", async () => {
   const K = await import("../app/public/keys.js");
   const L = await import("../app/public/lanes-ortho.js");
+  const { urlOf } = await import("../app/public/ortho/service.js");
   const frame = { toLonLat: (x, y) => [12.5685 + x / 63000, 55.6761 + y / 111000] };
   const opts = { source: "dk", frame, dir: [1, 0], t0: -10, t1: 10 };
-  K.setDkToken("");
-  await assert.rejects(L.laneImage({ ...opts, fetchImpl: () => { throw new Error("no request"); } }), (e) => e.noKey === true, "bez tokenu se nic neptá");
-  K.setDkToken("test-token");
-  const u = new URL(L.SOURCES.dk.service.tileUrl(20, 561234, 327654));
-  assert.equal(u.origin + u.pathname, "https://api.dataforsyningen.dk/orto_foraar_webm_DAF");
-  for (const [k, v] of Object.entries({ service: "WMTS", request: "GetTile", layer: "orto_foraar_webm", tilematrixset: "DFD_GoogleMapsCompatible", tilematrix: "20", tilerow: "327654", tilecol: "561234", token: "test-token" })) assert.equal(u.searchParams.get(k), v, k);
-  // The basemap's template (the review of 24. 11. 2026): Leaflet's placeholders stay as they are, not URL-encoded.
-  const tpl = L.SOURCES.dk.service.tileUrl("{z}", "{x}", "{y}");
-  for (const k of ["tilematrix={z}", "tilerow={y}", "tilecol={x}"]) assert.ok(tpl.includes(k), k);
-  assert.ok(!/%7B|%7D/i.test(tpl), "no encoded braces");
-  assert.deepEqual([...tpl.matchAll(/\{ *([\w_ -]+) *\}/g)].map((m) => m[1]).sort(), ["x", "y", "z"]);
-  // The token turned away on every tile (403): no key, not an empty image; a server error on every tile: an outage.
+  K.setDkOrthoKey("");
+  await assert.rejects(L.laneImage({ ...opts, fetchImpl: () => { throw new Error("no request"); } }), (e) => e.noKey === true, "bez klíče se nic neptá");
+  K.setDkOrthoKey("test-key");
+  // Dataforsyningen's quick orthophoto left on 26. 11. 2026: GeoDanmark's WMS on Datafordeler, in Web Mercator, the key as apikey.
+  const u = new URL(urlOf(L.SOURCES.dk.service, [1397500, 7493900, 1397600, 7494000], 512, 512));
+  assert.equal(u.origin + u.pathname, "https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS");
+  for (const [k, v] of Object.entries({ SERVICE: "WMS", REQUEST: "GetMap", LAYERS: "orto_foraar", CRS: "EPSG:3857", apikey: "test-key" })) assert.equal(u.searchParams.get(k), v, k);
+  // The key turned away (401/403): no key, not an empty image; a server error: an outage.
   const asked = [];
   globalThis.OffscreenCanvas ??= class { constructor(w, h) { this.width = w; this.height = h; } getContext() { return { drawImage() {}, getImageData: (x, y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }) }; } };
-  await assert.rejects(L.laneImage({ ...opts, fetchImpl: async (url) => { asked.push(url); return new Response("", { status: 403 }); } }), (e) => e.noKey === true);
-  assert.ok(asked.length > 0 && asked.every((x) => x.includes("token=test-token")));
-  await assert.rejects(L.laneImage({ ...opts, fetchImpl: async () => new Response("", { status: 503 }) }), (e) => e.outage === true);
-  K.setDkToken("");
+  for (const status of [401, 403]) await assert.rejects(L.laneImage({ ...opts, timeout: 2000, fetchImpl: async (url) => { asked.push(url); return new Response("", { status }); } }), (e) => e.noKey === true, String(status));
+  assert.ok(asked.length > 0 && asked.every((x) => x.includes("apikey=test-key")));
+  await assert.rejects(L.laneImage({ ...opts, timeout: 2000, fetchImpl: async () => new Response("", { status: 503 }) }), (e) => e.outage === true);
+  K.setDkOrthoKey("");
 });
 
 test("Dánsko: okraje vozovek a parkovací plochy Kodaně", async () => {

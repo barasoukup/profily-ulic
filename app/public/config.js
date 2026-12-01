@@ -16,3 +16,7 @@ export const LOG_URL = "";
 // from the repository variable DK_TOKEN; locally from config.local.js (export const DK_TOKEN = "…"). Empty: Denmark's
 // profile is the estimate from OSM and its search Photon, said so.
 export const DK_TOKEN = "";
+
+// Datafordeler API key (Denmark: the orthophoto GeoDanmarkOrto; keys.js). Filled by the deploy workflow from the repository
+// variable DK_DATAFORDELER_KEY; locally from config.local.js. Empty: Denmark's profile is the estimate from OSM, said so.
+export const DK_DATAFORDELER_KEY = "";

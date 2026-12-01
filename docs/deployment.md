@@ -14,7 +14,7 @@ Nasazení dělá `.github/workflows/pages.yml`: při každém pushi do `main`, r
 pak vyrobí dlaždice OSM celé ČR z výřezu Geofabrik (týdenní kopie v cache Actions), hranice ZPS, dlaždice vývoje
 zástavby, otevřená data Prahy, parkování v Brně a zóny v Plzni (při výpadku zdroje se použije soubor z minulého
 nasazení) a pak `node tools/build_site.mjs _site` složí web: kopii aplikace do `profiles/` (do 30. 11. 2026 `profily/`), `STATIC = true`, klíč Mapy.com
-(`MAPY_KEY`, tajná proměnná), `LOG_URL` a `DK_TOKEN`, data měst a dlaždic (vstupy `site-*` z předchozích kroků, popsané v záhlaví
+(`MAPY_KEY`, tajná proměnná), `LOG_URL`, `DK_TOKEN` a `DK_DATAFORDELER_KEY`, data měst a dlaždic (vstupy `site-*` z předchozích kroků, popsané v záhlaví
 nástroje), přesměrování starých stránek měst, verze modulů, kořen domény, stránky `profily/` a `profile/` a stránky jazyků `profiles/<jazyk>/` s náhledem odkazu; vše vystaví na GitHub Pages. V `pages.yml` zůstává
 jen to, co potřebuje síť, cache Actions nebo tajné hodnoty. Totéž jde sestavit lokálně: `node tools/build_site.mjs <složka>`
 (jen `site-zps.json` je povinný, `--from <složka>` říká, kde jsou vstupy; hlídá `tests/build-site.test.js`). Dlaždice se do repozitáře neukládají. Jsou to data odvozená z OpenStreetMap, takže

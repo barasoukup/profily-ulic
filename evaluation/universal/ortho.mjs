@@ -119,11 +119,11 @@ async function fetchOrtho(country, b, w, h, lon, lat) {
     else throw new Error("ortofoto: ve Finsku jen Helsinki, Espoo, Turku, Tampere a Vantaa");
   }
   else if (country === "DK") {
-    // Denmark: GeoDanmark's spring orthophoto through Dataforsyningen's WMS in Web Mercator, with the token (keys.js:
-    // the environment variable DK_TOKEN or config.local.js; never printed).
-    const { dkToken } = await import("../../app/public/keys.js");
-    if (!dkToken()) throw new Error("ortofoto: chybí token Dataforsyningen (DK_TOKEN)");
-    url = `https://api.dataforsyningen.dk/orto_foraar_DAF?${new URLSearchParams({ service: "WMS", request: "GetMap", version: "1.3.0", layers: "orto_foraar", styles: "", crs: "EPSG:3857", bbox: b.join(","), width: w, height: h, format: "image/png", token: dkToken() })}`;
+    // Denmark: GeoDanmark's spring orthophoto through Datafordeler's WMS in Web Mercator, with the API key (keys.js: the
+    // environment variable DK_DATAFORDELER_KEY or config.local.js; never printed).
+    const { dkOrthoKey } = await import("../../app/public/keys.js");
+    if (!dkOrthoKey()) throw new Error("ortofoto: chybí klíč Datafordeleru (DK_DATAFORDELER_KEY)");
+    url = urlOf(SOURCES.dk.service, b, w, h, "image/png");
   }
   else if (country === "LT") {
     // Lithuania: Vilnius's own orthophoto 2024 (gis.vplanas.lt, tiles of level 20, about 9 cm) for the judge only; the

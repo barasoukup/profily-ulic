@@ -27,9 +27,13 @@ Stav nasazení: větev `estonia`, 23. 11. 2026, nenasazené. Přehled všech st�
 
 Stát `denmark` (DK), `countries/DK.js`, `towns/denmark.js`; hranice GISCO s Bornholmem, Faerské ostrovy a Grónsko mimo
 (GISCO je má zvlášť), na pobřeží 400 m tolerance (`city.js` COAST); OSM balík `dk` (jen R2). Ortofoto jarní mozaika
-GeoDanmark přes Dataforsyningen (WMTS `orto_foraar_webm_DAF`, z20, asi 8 cm v Kodani; `lanes-ortho.js` `DK_ORTHO`, `dk`)
-pro pruhy i jako podklad mapy, jen s tokenem aplikace (`keys.js`: na webu `config.js` z proměnné repozitáře `DK_TOKEN`,
-lokálně `config.local.js`). Bez tokenu nebo když ho služba odmítne (401/403 na všech dlaždicích) chyba `noKey`: profil jen
+GeoDanmark (CC BY 4.0, kredit DMI, Kort og Grunddata) od 1. 12. 2026 přes **Datafordeler** (WMS
+`wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS`, vrstva `orto_foraar`, EPSG:3857, CORS `*`; `ortho/sources/dk.js`,
+`dk`) pro pruhy i jako podklad mapy, jen s API klíčem aplikace (IT-system „Profily ulic“, klíč „public“ do 1. 12. 2028;
+`keys.js` `dkOrthoKey`: na webu `config.js` z proměnné repozitáře `DK_DATAFORDELER_KEY`, lokálně `config.local.js`). Dřívější
+Quick ortofoto Dataforsyningen (`orto_foraar_webm_DAF`) zmizelo 26. 11. 2026 do produkce 2027, WMTS Datafordeleru je jen
+v EPSG:25832. Token Dataforsyningen (`DK_TOKEN`, organizace „Profily“, klíč „Profily web“ do 12/2028) zůstává pro GSearch.
+Bez klíče nebo když ho služba odmítne (401/403) chyba `noKey`: profil jen
 z OSM a poznámka „Ortofoto tu není k dispozici…“; chyba serveru je výpadek („Zkuste kliknout znovu“). Kodaň (WFS
 `wfs-kbhkort.kk.dk/k101`): okraje vozovek a cyklostezek GeoDanmark `vejkant` jako čáry pro obruby (`?kbhkant=0` vypne),
 parkovací plochy `parkering_areal` s úhlem stání (`?kbhpark=0`), budovy BBR (`?kbhbyg=0`; jen potřebná pole, nikdy

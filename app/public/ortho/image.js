@@ -120,7 +120,11 @@ async function laneImageOf(key, { frame, dir, t0, t1, timeout = TIMEOUT, fetchIm
       x0 = tx0 * size - Math.PI * R; x1 = (tx1 + 1) * size - Math.PI * R; y1 = Math.PI * R - ty0 * size; y0 = Math.PI * R - (ty1 + 1) * size;
     } else {
       const r = await askImage(fetchImpl, urlOf(src.service, [x0, y0, x1, y1], w, h, decode ? "image/png" : undefined), { signal: AbortSignal.timeout(timeout) });
-      if (!r.ok) { if (r.status >= 500) throw Object.assign(new Error(`ortofoto ${r.status}`), { outage: true }); return null; } // a server error: an outage
+      if (!r.ok) { // a server error: an outage; a key turned away (Denmark's): no key
+        if (r.status >= 500) throw Object.assign(new Error(`ortofoto ${r.status}`), { outage: true });
+        if (src.key && (r.status === 401 || r.status === 403)) throw Object.assign(new Error("ortofoto: klíč odmítnut"), { noKey: true });
+        return null;
+      }
       if (decode) {
         const png = await decode(await r.arrayBuffer());
         img = { width: png.width, height: png.height, data: png.rgba };

@@ -208,7 +208,8 @@ jobs:
         env:
           MAPY_KEY: ${{ secrets.MAPY_KEY }} # Mapy.com key for the street panorama; empty → a plain link instead
           LOG_URL: ${{ vars.LOG_URL }} # the Worker keeping the log of cuts (logging/README.md); empty → no log
-          DK_TOKEN: ${{ vars.DK_TOKEN }} # Dataforsyningen token (Denmark's orthophoto and address search; public in the page by design); empty → the estimate from OSM
+          DK_TOKEN: ${{ vars.DK_TOKEN }} # Dataforsyningen token (Denmark's address search; public in the page by design); empty → Photon
+          DK_DATAFORDELER_KEY: ${{ vars.DK_DATAFORDELER_KEY }} # Datafordeler API key (Denmark's orthophoto; public in the page by design); empty → the estimate from OSM
         run: node tools/build_site.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -26,7 +26,7 @@ const appDir = path.join(tmp, "app");
 fs.cpSync(new URL("../app/public/", import.meta.url).pathname, appDir, { recursive: true, filter: (f) => !/(config\.local|\/zz-[^/]*|\/evaluation-[^/]*)/.test(f) });
 fs.writeFileSync(path.join(appDir, "config.local.js"), 'export const MAPY_KEY = "local-secret";\n');
 fs.writeFileSync(path.join(appDir, "zz-test.js"), "export const x = 1;\n");
-const env = { MAPY_KEY: 'a$&"b', LOG_URL: "https://log.example.org/x", DK_TOKEN: "" };
+const env = { MAPY_KEY: 'a$&"b', LOG_URL: "https://log.example.org/x", DK_TOKEN: "", DK_DATAFORDELER_KEY: "" };
 const sha10 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 10);
 const allFiles = (dir) => fs.readdirSync(dir, { recursive: true }).map(String);
 
@@ -61,6 +61,7 @@ test("sestavení webu: config.js s klíči má v mapě verzi podle obsahu po zap
   assert.ok(config.includes(`MAPY_KEY = ${JSON.stringify('a$&"b')}`), "klíč jako řetězec JSON, bez zvláštních náhrad");
   assert.ok(config.includes('LOG_URL = "https://log.example.org/x"'));
   assert.ok(config.includes('DK_TOKEN = ""'));
+  assert.ok(config.includes('DK_DATAFORDELER_KEY = ""'));
 });
 
 test("sestavení webu: bez pásem zón se nesestaví", () => {

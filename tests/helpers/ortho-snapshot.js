@@ -75,6 +75,7 @@ export async function snapshotImages(pub, { full = false, quick = false } = {}) 
   const L = await import(`${pub}/lanes-ortho.js`);
   const K = await import(`${pub}/keys.js`);
   K.setDkToken("test-token");
+  K.setDkOrthoKey("test-key");
   const out = { here: {}, ask: {} }, answered = {};
   for (const [name, lon, lat] of POINTS) {
     out.here[name] = {};
@@ -191,6 +192,7 @@ export async function snapshotMap(pub) {
   register(new URL("./ortho-hooks.mjs", import.meta.url), { data: { pub } });
   const K = await import(`${pub}/keys.js`);
   K.setDkToken("test-token");
+  K.setDkOrthoKey("test-key");
   await import(`${pub}/app/basemaps.js`);
   const group = globalThis.__orthoBase[(await import(`${pub}/i18n.js`)).t("app.orthophoto")];
   // North America comes with a cut there (late.js): its towns' boundaries as the page loads them.

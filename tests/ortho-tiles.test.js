@@ -47,11 +47,9 @@ test("Kypr: chybějící dlaždice (404 u Zelené linie) je neznámá, ne čern�
   assert.equal(await L.laneImage({ ...opts, fetchImpl: async (url) => (xOf(url) !== east ? new Response("", { status: 404 }) : grey()) }), null);
 });
 
-test("Dánsko: dlaždice 400 je díra NaN, 429 se zeptá ještě jednou", async () => {
-  const K = await import("../app/public/keys.js");
-  K.setDkToken("test-token");
-  try {
-    const opts = optsAt("dk", 12.5685, 55.6761);
+test("dlaždice 400 je díra NaN, 429 se zeptá ještě jednou (Lucembursko; dřív Dánsko, to má od 1. 12. 2026 WMS)", async () => {
+  {
+    const opts = optsAt("lu", 6.1300, 49.6100);
     const tries = new Map();
     const once429 = await L.laneImage({ ...opts, fetchImpl: async (url) => { tries.set(url, (tries.get(url) || 0) + 1); return tries.get(url) === 1 ? new Response("", { status: 429, headers: { "retry-after": "0" } }) : grey(); } });
     assert.ok(once429 && nanShare(once429.st) === 0, "every tile came on the second try");
@@ -62,7 +60,7 @@ test("Dánsko: dlaždice 400 je díra NaN, 429 se zeptá ještě jednou", async 
     assert.ok(holes, "an image with holes");
     assert.ok(nanShare(holes.st) > 0, "holes are NaN");
     assert.ok(!holes.st.L.some((v) => v === 0), "no black holes");
-  } finally { K.setDkToken(""); }
+  }
 });
 
 test("Malta: výjimka WMS jako 200 text/xml je bez snímku (trvalý stav mimo pokrytí), ne výpadek; 5xx je výpadek", async () => {
