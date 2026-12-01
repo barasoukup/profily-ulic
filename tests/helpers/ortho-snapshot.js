@@ -216,3 +216,11 @@ export async function registryFlags(pub) {
     chains: Object.fromEntries(Object.values(CHAINS).sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id, of(c)])),
   };
 }
+
+// Numbers to 12 significant digits, in values and inside URLs: Linux's and macOS's Math differ in the last bit (CI 28. 11. 2026:
+// a bbox 6465484.948097781 against …834), the fixture was made on a Mac; a real change of what is asked moves far more.
+export const round = (n) => Number(Number(n).toPrecision(12));
+export const steady = (v) => typeof v === "number" ? round(v)
+  : typeof v === "string" ? v.replace(/-?\d+\.\d{7,}(e-?\d+)?/g, (m) => String(round(m)))
+  : Array.isArray(v) ? v.map(steady)
+  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, steady(x)])) : v;
