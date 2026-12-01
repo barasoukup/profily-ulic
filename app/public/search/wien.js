@@ -78,7 +78,7 @@ async function locate(item, { getJSON, signal }) {
   return { lon: point[0], lat: point[1], cut: item.type === "Obec" ? null : { lon: cut[0], lat: cut[1] } };
 }
 
-// Where the map shows Vienna or the query names it. Every item with a point (`at`) is located here: Photon's, GSearch's
+// Where the map shows Vienna or the query names it. Every item with a point (`at`) is located here: Photon's
 // and the other services' too (the point, and the axis of the street when the point lies in Vienna).
 export const wienService = {
   id: "wien",

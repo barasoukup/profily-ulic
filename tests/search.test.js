@@ -103,7 +103,6 @@ test("bod na ulici a střed ulice", () => {
 // give the same. To write the file again after an intended change: UPDATE_SEARCH=1 node --test tests/search.test.js
 import fs from "node:fs";
 import { mountSearch } from "../app/public/search.js";
-import { setDkToken } from "../app/public/keys.js";
 import { installPage, shown } from "./helpers/search-harness.js";
 
 const FIXTURE = new URL("./fixtures/search-behaviour.json", import.meta.url);
@@ -127,7 +126,6 @@ const plHit = { results: { 1: { x: "19.94", y: "50.06", street: "ulica Floriańs
 const eeHit = [["aks.geoportaal.ee", { addresses: [{ liikVal: "EHITISHOONE", viitepunkt_l: "24.76", viitepunkt_b: "59.43", ipikkaadress: "Narva mnt 10, Tallinn, Harju maakond" }] }]];
 const guHit = [["ipi.eprostor.gov.si", { features: [{ properties: { ULICA_NAZIV: "Trubarjeva cesta", HS_STEVILKA: 5, NASELJE_NAZIV: "Ljubljana" }, geometry: { coordinates: [14.51, 46.05] } }] }]];
 const wienAddress = [["ADRESSENOGD", { features: [wienPoint("Neubaugasse 12-14", "Neubaugasse", "12", "1070", 16.3497, 48.1993)] }], ["STRASSENGRAPHOGD", { features: [{ geometry: line([16.349, 48.199], [16.351, 48.1996]) }] }]];
-const dkAddress = [{ husnummertekst: "10", visningstekst: "Nørrebrogade 10, 2200 København N", vejnavn: "Nørrebrogade", geometri: { coordinates: [[12.55, 55.69]] } }];
 const photonDK = [["photon.komoot.io", { features: [photonStreet("Nørrebrogade", 12.55, 55.69, "DK", "København")] }]];
 
 // Each case: services (countries/<ISO>.js search), center of the map, where it is (inVienna, inCzechia), the query, the answers and a pick.
@@ -173,21 +171,17 @@ const CASES = [
   { name: "EE: In-ADS", services: ["inads"], center: TALLINN, inCzechia: false, text: "Narva mnt 10", replies: eeHit },
   { name: "SI: Photon SI a GURS s číslem", services: ["photon-si", "gurs"], center: LJUBLJANA, inCzechia: false, text: "Trubarjeva cesta 5", replies: [...guHit, ["photon.komoot.io", { features: [photonStreet("Trubarjeva cesta", 14.5, 46.05, "SI", "Ljubljana")] }]] },
   { name: "FI: Photon FI a Ryhti, první dotaz prázdný, druhý najde", services: ["photon-fi", "ryhti"], center: HELSINKI, inCzechia: false, text: "Bulevardi 5 Helsinki", replies: [["ILIKE", { features: [{ properties: { address_fin: "Bulevardi 5", address_name_fin: "Bulevardi", postal_office_fin: "HELSINKI" }, geometry: { coordinates: [24.94, 60.165] } }] }]] },
-  { name: "DK: GSearch s tokenem, adresa, Photon se neptá", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: true, text: "Nørrebrogade 10", replies: [["gsearch/v2.0/husnummer", dkAddress]], pick: 0 },
-  { name: "DK: GSearch s tokenem, ulice a obce", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: true, text: "Odense", replies: [["navngivenvej", [{ vejnavn: "Odensevej", visningstekst: "Odensevej, Odense", geometri: { type: "LineString", coordinates: [[10.4, 55.4], [10.41, 55.41]] } }]], ["stednavn", [{ stednavn_type: "bebyggelse", skrivemaade: "Odense", visningstekst: "Odense", bbox: { type: "Polygon", coordinates: [[[10.3, 55.3], [10.5, 55.5]]] } }]]] },
-  { name: "DK: token odmítnut (401), Photon DK", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: true, text: "Nørrebrogade", replies: [["api.dataforsyningen.dk", { status: 401 }], ...photonDK] },
-  { name: "DK: bez tokenu, jen Photon DK", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: false, text: "Nørrebrogade", replies: photonDK },
+  { name: "DK: jen Photon DK", services: ["photon-dk"], center: COPENHAGEN, inCzechia: false, text: "Nørrebrogade", replies: photonDK },
   { name: "SK mapa: německý dotaz, Photon", services: ["zbgis"], center: BRATISLAVA, inCzechia: false, text: "Hauptstraße 5", replies: photonDE },
   // Review 29. 11. 2026: the order of merging two services' items (PDOK merge 12 before Vienna 13) was not held by any case.
   { name: "NL mapa: dotaz s Wien, položky PDOK i Vídně naráz", services: ["pdok"], center: AMSTERDAM, inCzechia: false, text: "Prinsengracht Wien",
     replies: [...nlDoc, ["ADRESSENOGD", { features: [wienPoint("Prinsengasse 1", "Prinsengasse", "1", "1010", 16.37, 48.21)] }]] },
-  // …nor Denmark without the token when Photon finds nothing: Photon is asked once (gsearch-photon only with the token, gsearchReady).
-  { name: "DK: bez tokenu, Photon DK prázdný, podruhé se neptá", services: ["gsearch", "photon-dk"], center: COPENHAGEN, inCzechia: false, token: false, text: "Nørrebrogade", replies: [["photon.komoot.io", { features: [] }]] },
+  // …nor Denmark when Photon finds nothing: Photon is asked once.
+  { name: "DK: Photon DK prázdný, podruhé se neptá", services: ["photon-dk"], center: COPENHAGEN, inCzechia: false, text: "Nørrebrogade", replies: [["photon.komoot.io", { features: [] }]] },
 ];
 
 async function runCase(c) {
   const page = installPage({ replies: c.replies, center: c.center });
-  setDkToken(c.token ? "test-token" : "");
   try {
     let status = null, picked = null;
     mountSearch(page.map, {
@@ -208,7 +202,7 @@ async function runCase(c) {
       out.pick = { requests: page.requests.slice(before), view: page.views[0] || null, picked, status };
     }
     return out;
-  } finally { page.done(); setDkToken(""); }
+  } finally { page.done(); }
 }
 
 test("hledání: každá služba, pořadí dotazů a to, co uživatel uvidí, se nemění", async () => {

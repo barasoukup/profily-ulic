@@ -129,7 +129,7 @@ export const zbgisService = {
   parallel: true,
   looksLike: (query, ctx) => ctx.listed("zbgis") || looksSlovak(query),
   find: (query, ctx) => findSk(query.trim(), ctx.getJSON, ctx.signal),
-  lastResort: { order: 1, when: (_query, ctx) => !ctx.found("ruian", "pdok", "uug", "geopf", "cartociudad", "inads", "gurs", "gurs-photon", "ryhti", "ryhti-photon", "gsearch", "gsearch-photon") },
+  lastResort: { order: 1, when: (_query, ctx) => !ctx.found("ruian", "pdok", "uug", "geopf", "cartociudad", "inads", "gurs", "gurs-photon", "ryhti", "ryhti-photon") },
   owns: (item) => !!item.sk,
   locate,
 };

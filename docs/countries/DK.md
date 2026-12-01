@@ -6,7 +6,7 @@ Stav nasazení: větev `estonia`, 23. 11. 2026, nenasazené. Přehled všech st�
 
 ### Dánsko (větev estonia, Bára 23. 11. 2026, nenasazené)
 
-- `countries/DK.js`, `towns/denmark.js`, `search/gsearch.js` (GSearch s tokenem, jinak Photon), `keys.js`, `signs-DK/`,
+- `countries/DK.js`, `towns/denmark.js`, `keys.js` (klíč Datafordeleru), `signs-DK/`,
   `evaluation/denmark/` (ZDROJE, NORMY, buildings-ab/). Hranice GISCO s Bornholmem (bez Faerských ostrovů a Grónska),
   pobřeží 400 m. OSM balík `dk` (jen R2; viz seznam v `docs/deployment.md`), lokálně Kodaň, Aarhus, Odense, Aalborg.
 -  Ortofoto jaro GeoDanmark (WMTS
@@ -32,13 +32,14 @@ GeoDanmark (CC BY 4.0, kredit DMI, Kort og Grunddata) od 1. 12. 2026 přes **Dat
 `dk`) pro pruhy i jako podklad mapy, jen s API klíčem aplikace (IT-system „Profily ulic“, klíč „public“ do 1. 12. 2028;
 `keys.js` `dkOrthoKey`: na webu `config.js` z proměnné repozitáře `DK_DATAFORDELER_KEY`, lokálně `config.local.js`). Dřívější
 Quick ortofoto Dataforsyningen (`orto_foraar_webm_DAF`) zmizelo 26. 11. 2026 do produkce 2027, WMTS Datafordeleru je jen
-v EPSG:25832. Token Dataforsyningen (`DK_TOKEN`, organizace „Profily“, klíč „Profily web“ do 12/2028) zůstává pro GSearch.
+v EPSG:25832. Hledání adres jen Photon: GSearch Dánové 26. 11. 2026 vypnuli, token Dataforsyningen (`DK_TOKEN`) i
+`search/gsearch.js` 1. 12. 2026 odstraněny; náhradu Bifrost zatím nechceme (Bára).
 Bez klíče nebo když ho služba odmítne (401/403) chyba `noKey`: profil jen
 z OSM a poznámka „Ortofoto tu není k dispozici…“; chyba serveru je výpadek („Zkuste kliknout znovu“). Kodaň (WFS
 `wfs-kbhkort.kk.dk/k101`): okraje vozovek a cyklostezek GeoDanmark `vejkant` jako čáry pro obruby (`?kbhkant=0` vypne),
 parkovací plochy `parkering_areal` s úhlem stání (`?kbhpark=0`), budovy BBR (`?kbhbyg=0`; jen potřebná pole, nikdy
 vlastník); zapnuté od 24. 11. 2026 (Bára, licence vrstev neuvedená; A/B `evaluation/denmark/ab/REPORT.md`). Aarhus: budovy BBR (rok, užití, zdi, podlaží odhadem z ploch;
-CC BY 4.0, `?aarbyg=0`). Hledání GSearch (husnummer, navngivenvej; `search/gsearch.js`), bez tokenu Photon. Normy z vejregler
+CC BY 4.0, `?aarbyg=0`). Hledání Photon. Normy z vejregler
 (Tværprofiler i byer 2019, Anlæg for parkering 2023) jen oranžově, červeně obousměrná cyklostezka 2,5 m. Stání 3 m na
 směr, na chodníku v obci zakázané (§ 28). Značky `signs-DK/` (BEK 425/2023, Commons public domain; C 55 jako šablona
 aplikace). Bez paneláků, severské vzhledy domů (`nordicLook("DK")`), neutrální vozidla, český mobiliář, rakouské označníky.

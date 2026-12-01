@@ -27,7 +27,7 @@ if (!process.env.NODE_EXTRA_CA_CERTS) {
 }
 
 // The app's modules as published: config.js with STATIC = true (the deploy rewrites it the same way), whatever else it
-// exports (LOG_URL, DK_TOKEN…) as the repository has it: empty.
+// exports (LOG_URL, DK_DATAFORDELER_KEY…) as the repository has it: empty.
 register("data:text/javascript," + encodeURIComponent(`import fs from "node:fs";
 export async function load(url, ctx, next) {
   if (!url.endsWith("/app/public/config.js")) return next(url, ctx);

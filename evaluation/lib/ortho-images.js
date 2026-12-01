@@ -4,7 +4,7 @@
 //   const png = await orthoPng("de", { lon, lat }, [x0, y0, x1, y1], w, h);   // a PNG Buffer of the Web Mercator box
 // A branch is the id a state's or a city's laneOrtho names (de, pl, fr, si, fi, es, pt, be, dk, sk, at, ch, nl, ee …): its sources
 // at the place in the app's order (a chain by its pick: the Land, Belgium's region, Finland's town, Portugal's newest flight); a
-// blank answer (a small file, white beyond the coverage) falls to the next. Denmark needs the token (DK_TOKEN or config.local.js).
+// blank answer (a small file, white beyond the coverage) falls to the next. Denmark needs the Datafordeler key (DK_DATAFORDELER_KEY or config.local.js).
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";

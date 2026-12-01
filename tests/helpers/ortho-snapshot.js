@@ -74,7 +74,6 @@ export async function snapshotImages(pub, { full = false, quick = false } = {}) 
   globalThis.createImageBitmap = async (blob) => ({ width: 256, height: 256, rgb: (await blob.text()).split(",").map(Number) });
   const L = await import(`${pub}/lanes-ortho.js`);
   const K = await import(`${pub}/keys.js`);
-  K.setDkToken("test-token");
   K.setDkOrthoKey("test-key");
   const out = { here: {}, ask: {} }, answered = {};
   for (const [name, lon, lat] of POINTS) {
@@ -191,7 +190,6 @@ export async function snapshotMap(pub) {
   globalThis.devicePixelRatio = 1;
   register(new URL("./ortho-hooks.mjs", import.meta.url), { data: { pub } });
   const K = await import(`${pub}/keys.js`);
-  K.setDkToken("test-token");
   K.setDkOrthoKey("test-key");
   await import(`${pub}/app/basemaps.js`);
   const group = globalThis.__orthoBase[(await import(`${pub}/i18n.js`)).t("app.orthophoto")];

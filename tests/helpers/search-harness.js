@@ -19,7 +19,7 @@ const EMPTY = [
   ["GeocodeSOE/suggest", { suggestions: [] }], ["ags.cuzk.gov.cz", { features: [], candidates: [] }], ["zbgis.skgeodesy.sk", { results: [] }],
   ["data.wien.gv.at", { features: [] }], ["photon.komoot.io", { features: [] }], ["api.pdok.nl", { response: { docs: [] } }],
   ["services.gugik.gov.pl", { results: {} }], ["data.geopf.fr", { features: [] }], ["cartociudad.es", []], ["aks.geoportaal.ee", { addresses: [] }],
-  ["ipi.eprostor.gov.si", { features: [] }], ["paikkatiedot.ymparisto.fi", { features: [] }], ["api.dataforsyningen.dk", []],
+  ["ipi.eprostor.gov.si", { features: [] }], ["paikkatiedot.ymparisto.fi", { features: [] }],
 ];
 
 // replies: [[part of the address, body | (url) => body | { status } | Error]] — the first that fits answers.

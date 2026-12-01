@@ -913,71 +913,7 @@
   "note": null,
   "warns": 0
  },
- "DK: GSearch s tokenem, adresa, Photon se neptá": {
-  "requests": [
-   "https://api.dataforsyningen.dk/rest/gsearch/v2.0/husnummer?q=N%C3%B8rrebrogade+10&limit=15&srid=4326&token=test-token"
-  ],
-  "items": [
-   [
-    "Nørrebrogade 10",
-    "2200 København N · adresa"
-   ]
-  ],
-  "note": null,
-  "warns": 0,
-  "pick": {
-   "requests": [],
-   "view": [
-    [
-     55.69,
-     12.55
-    ],
-    19
-   ],
-   "picked": {
-    "item": "Nørrebrogade 10, 2200 København N",
-    "cut": [
-     12.55,
-     55.69
-    ]
-   },
-   "status": null
-  }
- },
- "DK: GSearch s tokenem, ulice a obce": {
-  "requests": [
-   "https://api.dataforsyningen.dk/rest/gsearch/v2.0/navngivenvej?q=Odense&limit=15&srid=4326&token=test-token",
-   "https://api.dataforsyningen.dk/rest/gsearch/v2.0/stednavn?q=Odense&limit=10&srid=4326&token=test-token"
-  ],
-  "items": [
-   [
-    "Odensevej",
-    "Odense · ulice"
-   ],
-   [
-    "Odense",
-    "obec"
-   ]
-  ],
-  "note": null,
-  "warns": 0
- },
- "DK: token odmítnut (401), Photon DK": {
-  "requests": [
-   "https://api.dataforsyningen.dk/rest/gsearch/v2.0/navngivenvej?q=N%C3%B8rrebrogade&limit=15&srid=4326&token=test-token",
-   "https://api.dataforsyningen.dk/rest/gsearch/v2.0/stednavn?q=N%C3%B8rrebrogade&limit=10&srid=4326&token=test-token",
-   "https://photon.komoot.io/api/?q=N%C3%B8rrebrogade&limit=20&lang=default&bbox=8.07%2C54.55%2C15.2%2C57.76&lat=55.6800&lon=12.5700"
-  ],
-  "items": [
-   [
-    "Nørrebrogade",
-    "København · ulice"
-   ]
-  ],
-  "note": null,
-  "warns": 1
- },
- "DK: bez tokenu, jen Photon DK": {
+ "DK: jen Photon DK": {
   "requests": [
    "https://photon.komoot.io/api/?q=N%C3%B8rrebrogade&limit=20&lang=default&bbox=8.07%2C54.55%2C15.2%2C57.76&lat=55.6800&lon=12.5700",
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Uzemnospravne_clenenie/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=N%C3%B8rrebrogade&layers=3&searchFields=NM4",
@@ -1034,7 +970,7 @@
   "note": null,
   "warns": 0
  },
- "DK: bez tokenu, Photon DK prázdný, podruhé se neptá": {
+ "DK: Photon DK prázdný, podruhé se neptá": {
   "requests": [
    "https://photon.komoot.io/api/?q=N%C3%B8rrebrogade&limit=20&lang=default&bbox=8.07%2C54.55%2C15.2%2C57.76&lat=55.6800&lon=12.5700",
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Uzemnospravne_clenenie/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=N%C3%B8rrebrogade&layers=3&searchFields=NM4",

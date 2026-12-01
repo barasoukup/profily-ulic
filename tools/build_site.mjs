@@ -12,7 +12,6 @@
 // The secrets come in the environment, none is needed (an empty one leaves the page with the fallback and a warning):
 //   MAPY_KEY   the Mapy.com key for the street panorama
 //   LOG_URL    the Worker keeping the log of cuts (its origin also goes into the CSP, connect-src)
-//   DK_TOKEN   the Dataforsyningen token (Denmark's address search; public in the page by design)
 //   DK_DATAFORDELER_KEY  the Datafordeler API key (Denmark's orthophoto; public in the page by design)
 // The output folder is made new: an existing one is deleted only when it is empty or holds the mark of an earlier build
 // (.profily-build), anything else stops the build (review 29. 11. 2026: a mistyped folder must not be wiped).
@@ -66,9 +65,7 @@ export function buildSite(out, from = ".", env = process.env, appDir = path.join
   const logUrl = env.LOG_URL || "";
   if (logUrl) fs.writeFileSync(html, fs.readFileSync(html, "utf8").replace(/(connect-src [^;]*)/, (all, a) => `${a} ${new URL(logUrl).origin}`));
   if (setConfig(config, "LOG_URL", logUrl)) warn("no log of cuts (repository variable LOG_URL)");
-  // Denmark's Dataforsyningen token (keys.js), as the Mapy.com key.
-  if (setConfig(config, "DK_TOKEN", env.DK_TOKEN || "")) warn("no Dataforsyningen token (repository variable DK_TOKEN), Denmark's search falls back to Photon");
-  // Denmark's Datafordeler API key (the orthophoto, keys.js).
+  // Denmark's Datafordeler API key (the orthophoto, keys.js), as the Mapy.com key.
   if (setConfig(config, "DK_DATAFORDELER_KEY", env.DK_DATAFORDELER_KEY || "")) warn("no Datafordeler key (repository variable DK_DATAFORDELER_KEY), Denmark falls back to the estimate from OSM");
 
   // The packed OSM tiles also on Pages: where R2 does not answer, the app reads them here (gis.js).

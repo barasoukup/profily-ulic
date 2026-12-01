@@ -1,5 +1,4 @@
 import { closedAt } from "../city.js";
-import { dkToken } from "../keys.js";
 import { looksViennese } from "./wien.js";
 import { norm } from "./text.js";
 // Address search in Austria outside Vienna's own data (Bára 16. 11. 2026), in Germany, Switzerland and Liechtenstein (17. 11. 2026): Photon of komoot (photon.komoot.io, built
@@ -87,12 +86,11 @@ export async function findPhotonWorld(text, getJSON, signal, near = null, closed
 }
 
 // ---------- the services ----------
-// The states whose Photon the state's own module lists ("photon-de" in countries/DE.js …), the first that fits wins. Denmark's
-// only without the token: with it GSearch asks first (gsearch.js) and Photon only after it.
+// The states whose Photon the state's own module lists ("photon-de" in countries/DE.js …), the first that fits wins.
 const LISTED = [
   ["photon-de", ["DE"]], ["photon-ch", ["CH", "LI"]], ["photon-be", ["BE", "LU"]], ["photon-pt", ["PT"]], ["photon-mc", ["MC"]],
   ["photon-cy", ["CY"]], ["photon-mt", ["MT"]], ["photon-it", ["IT"]], ["photon-si", ["SI"]], ["photon-fi", ["FI"]],
-  ["photon-dk", ["DK"], () => !dkToken()], ["photon-lt", ["LT"]], ["photon-us", ["US"]], ["photon-ca", ["CA"]],
+  ["photon-dk", ["DK"]], ["photon-lt", ["LT"]], ["photon-us", ["US"]], ["photon-ca", ["CA"]],
 ];
 // Which states the query asks about: those of the state the map shows; Austria (listed, or a query naming Vienna that
 // Vienna's own points did not answer); else a German-looking query nothing else found asks the German-speaking ones.

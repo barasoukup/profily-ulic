@@ -108,8 +108,8 @@ export default {
   art: { denmark: { ...czechFurniture, ...atPosts } },
   // The estates of the 1960s–70s (almene boliger) are not socialist panel houses (SOURCES.md 6).
   socialistLooks: false,
-  // GSearch of Dataforsyningen with the token (search/gsearch.js), Photon without it.
-  search: ["gsearch", "photon-dk"],
+  // Photon of komoot (GSearch of Dataforsyningen closed on 26. 11. 2026; its successor Bifrost not used, Bára 1. 12. 2026).
+  search: ["photon-dk"],
   // The Nordic looks (house-looks.js): the Danish brick tenement (rendered: the stone town's), the painted wooden house
   // only on Bornholm.
   houseLook: nordicLook("DK"),

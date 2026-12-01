@@ -14,12 +14,11 @@ import { cartociudadService } from "./cartociudad.js";
 import { inadsService } from "./inads.js";
 import { gursService, gursPhotonService } from "./gurs.js";
 import { ryhtiService, ryhtiPhotonService } from "./ryhti.js";
-import { gsearchService, gsearchPhotonService } from "./gsearch.js";
 
 export const SERVICES = [
   ruianService, zbgisService, // together: Czechia and Slovakia are asked at once
   wienService, pdokService, photonService, uugService, uugPhotonService, geopfService, cartociudadService, inadsService,
-  gursService, gursPhotonService, ryhtiService, ryhtiPhotonService, gsearchService, gsearchPhotonService,
+  gursService, gursPhotonService, ryhtiService, ryhtiPhotonService,
   photonWorldService, // last: when nothing found answers the query
 ];
 

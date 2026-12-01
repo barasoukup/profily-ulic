@@ -1,6 +1,6 @@
 // Denmark (Bára 23. 11. 2026): the state and its borders (Bornholm in, the Faroes, Greenland, Flensburg and Malmö out),
 // the orthophoto only with the Datafordeler key (and an honest failure without it), Copenhagen's kerb lines, parking areas and
-// buildings (off until their licence is known), Aarhus's buildings, GSearch, the signs and the norms (countries/DK.js).
+// buildings (off until their licence is known), Aarhus's buildings, the signs and the norms (countries/DK.js).
 // No network: the fixtures are trimmed real answers, the keys are set by the tests themselves.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -116,27 +116,6 @@ test("Dánsko: budovy Kodaně a Aarhusu", async () => {
   globalThis.PROFILY_DK = { kbhbyg: "0" };
   assert.deepEqual(await D.sources.podlaznost(55.6761, 12.5685), {});
   globalThis.PROFILY_DK = {};
-});
-
-test("Dánsko: hledání GSearch jen s tokenem", async () => {
-  const K = await import("../app/public/keys.js");
-  const S = await import("../app/public/search/gsearch.js");
-  K.setDkToken("");
-  assert.equal(S.gsearchReady(), false);
-  assert.deepEqual(await S.findDk("Nørrebrogade 10", () => { throw new Error("no request"); }), []);
-  K.setDkToken("test-token");
-  const u = new URL(S.gsearchUrl("Nørrebrogade 10"));
-  assert.equal(u.pathname, "/rest/gsearch/v2.0/husnummer");
-  assert.equal(u.searchParams.get("srid"), "4326");
-  assert.equal(new URL(S.gsearchUrl("Nørrebrogade")).pathname, "/rest/gsearch/v2.0/navngivenvej");
-  const adr = S.parseDk(fixture("dk-gsearch-husnummer.json"));
-  assert.equal(adr[0].text, "Nørrebrogade 10, 2200 København N");
-  assert.equal(adr[0].type, "AdresniMisto");
-  assert.ok(Math.abs(adr[0].at.lon - 12.562) < 0.01 && Math.abs(adr[0].at.lat - 55.6875) < 0.01);
-  const vej = S.parseDk(fixture("dk-gsearch-vej.json"));
-  assert.equal(vej[0].type, "Ulice");
-  assert.equal(vej[0].at.street, "Nørrebrogade");
-  K.setDkToken("");
 });
 
 test("Dánsko: značky a normy", async () => {
