@@ -358,4 +358,4 @@ jen kdyby se ozval někdo jiný).
 - Bluesky (https://bsky.app/profile/barasoukup.bsky.social/post/3n3lx5g3v2k2g), LinkedIn anglicky (navazuje na české
   příspěvky z 10. a 17. 11.), Reddit (r/openstreetmap, r/urbanism se Sokolskou v Praze:
   `#cut=50.070461,14.429460,-2.9,22.0,22.0,218783674`, autům 67 % ulice).
-- Čeká: Mastodon (účet na pirati.cz, nešlo se přihlásit), fórum OSM, tip pro weeklyOSM.
+- Také Mastodon (účet na pirati.cz) a fórum OSM. Čeká: tip pro weeklyOSM (den či dva po vlákně na fóru, s odkazem na něj).
