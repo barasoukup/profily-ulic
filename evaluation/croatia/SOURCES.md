@@ -111,3 +111,14 @@ Poznámka k pravidlům: proxy na vlastním serveru je vyloučena (statická apli
   Odkaz JOSM na NN 2013/403 je obecný zákon o přístupu k informacím a jejich opakovaném užití.
 - **Rozlišení**: DOF5 (ortofotomapa 1 : 5000). Ve zvětšeném výřezu (12 m) jsou bloky zhruba 0,3–0,5 m, tedy výrazně
   hrubší než 10–12,5 cm u Dánska nebo Prahy; přesné GSD v metadatech nenačteno.
+
+## Registrovaní uživatelé DGU (1. 12. 2026, ověřeno)
+
+- Služby pro registrované jsou pod `https://geoportal.dgu.hr/services/auth/…` s parametrem `authKey` (UID, který uživatel
+  dostane po přihlášení na geoportal.dgu.hr). Podmínky v GetCapabilities: Otvorena dozvola (data.gov.hr).
+- **CORS mají**: `access-control-allow-origin: https://streetspace.eu` i u odpovědi 403 bez klíče a u preflightu OPTIONS.
+- WMTS `auth/orthophoto_2024/wmts` (vrstva `DOF5_2024`) odpovídá i bez klíče, ale dlaždice jen v EPSG:3765 (HTRS96/TM);
+  aplikace by použila WMS (`auth/orthophoto_2023_2024/ows`, bez klíče 403), anonymní WMS umí EPSG:3857.
+- Registrace: formulář „Kreiraj račun“ (ime, prezime, e-mail, zaporka, souhlas s uvjety korištenja), bez chorvatské
+  e-identity. Účet musí založit Bára.
+- Neověřeno do získání klíče: vodoznak ve verzi s klíčem, EPSG:3857 ve WMS `auth`, skutečné rozlišení.
