@@ -242,10 +242,29 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
 >
 > #urbanism #streetdesign #opendata #OpenStreetMap #GIS #cycling
 
-### Mastodon / Bluesky (do 300 znaků)
-> Click a street, get its cross-section from façade to façade, built from city surface maps, orthophotos and
-> OpenStreetMap. Sketch a redesign, compare, export. Free & open source, 20+ countries.
-> https://streetspace.eu/profiles/ #urbanism #OpenStreetMap #streetdesign
+### Mastodon (do 500 znaků, odkaz se počítá za 23; tenhle má 488)
+> Street Profiles: click any street on the map and get its cross-section from façade to façade: pavements, trees,
+> parking, cycle tracks, tram tracks, traffic lanes. Built from city surface maps, orthophotos and OpenStreetMap. Then
+> sketch a redesign, compare it with today, export it.
+>
+> Free, open source, no login. 20+ countries, 24 languages.
+>
+> Rue de Rivoli, Paris: https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
+> Your street: https://streetspace.eu/profiles/
+>
+> #urbanism #OpenStreetMap #streetdesign #cycling #opendata #GIS
+
+### Bluesky (do 300 znaků; tenhle má 292)
+> Street Profiles: click a street, get its cross-section from façade to façade, built from city surface maps,
+> orthophotos and OpenStreetMap. Sketch a redesign, compare it with today, export it.
+>
+> Free & open source, 20+ countries, 24 languages.
+>
+> streetspace.eu/profiles
+>
+> #urbanism #OpenStreetMap
+
+Kartu odkazu přidá Bluesky po vložení adresy (anglický náhled `/profiles/`).
 
 ### Česky (LinkedIn, Facebook)
 > Profily ulic teď umí i mimo Česko: Slovensko, Rakousko, Německo, Švýcarsko, Nizozemsko, Belgii, Polsko, Francii,
