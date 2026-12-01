@@ -261,7 +261,11 @@ test("registr hledání: každé id v countries/<ISO>.js search je služba regis
 
 // ---------- user testing 1. 12. 2026: the list, the errors, the other states, the middle of a street ----------
 import { t } from "../app/public/i18n.js";
-const settle = () => new Promise((r) => setTimeout(r, 30));
+// The tests wait with Node's own timer: installPage's setTimeout is unref'd (the app's timers must not hold the run), and
+// a wait on an unref'd timer lets Node 22 end the file before it fires (CI, 1. 12. 2026).
+const nodeTimeout = setTimeout;
+const wait = (ms) => new Promise((r) => nodeTimeout(r, ms));
+const settle = () => wait(30);
 
 test("hledání: po změně textu starý seznam zmizí a Enter vybere výsledek nového dotazu, ne starého", async () => {
   const page = installPage({ replies: [["GeocodeSOE/suggest", (url) => (url.includes("text=Veve") ? sug(["Veveří, Brno", "4_1", "Ulice"]) : sug(["Lipnice nad Sázavou (Havlíčkův Brod)", "12_9", "Obec"]))],
@@ -270,12 +274,12 @@ test("hledání: po změně textu starý seznam zmizí a Enter vybere výsledek 
     let picked = null;
     mountSearch(page.map, { status() {}, onPick: (p) => { picked = p.item.text; }, services: () => [], inCzechia: () => true });
     page.input.value = "Lipnice"; page.input.fire("input");
-    await new Promise((r) => setTimeout(r, 400));
+    await wait(400);
     assert.equal(shown(page.list).items.length, 1);
     page.input.value = "Veveří 20 Brno"; page.input.fire("input");
     assert.deepEqual(shown(page.list), { items: [], note: t("search.searching") });
     page.input.fire("keydown", { key: "Enter" });
-    await new Promise((r) => setTimeout(r, 500));
+    await wait(500);
     assert.equal(picked, "Veveří, Brno");
   } finally { page.done(); }
 });
