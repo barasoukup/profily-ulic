@@ -347,8 +347,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   plocha kdekoli v okolí vypne odhad stání na obou stranách (Refshalevej, Dannevirkegade); (2) před nasazením: proměnná
   repozitáře `DK_TOKEN`, workflow OSM tiles se `states: dk`; po 30. 11.
   ~~ověřit Dataforsyningen na nové platformě~~ (1. 12. 2026: Quick ortofoto zmizelo 26. 11., ortofoto přešlo na Datafordeler
-  WMS s klíčem do 12/2028; GSearch na Dataforsyningen zatím 403 i s klíčem organizace, hledá Photon: ověřit v 1. čtvrtletí 2027,
-  až Dataforsyningen dostěhuje služby; osobní 14denní klíč „profily dočasný“ smazat); (3) normy z vejregler 2019 (vydání
+  WMS s klíčem do 12/2028; GSearch Dánové 26. 11. vypnuli, náhrada Bifrost (bifrost.dataforsyningen.dk, POST /resolve a /search,
+  Bearer klíč „Bifrost“ v organizaci Profily, souřadnice jen EPSG:25832) – Bára 1. 12. 2026: zatím ne, hledá Photon; osobní
+  14denní klíč „profily dočasný“ smazat); (3) normy z vejregler 2019 (vydání
   31. 5. 2024 nečteno), jen oranžově; pruh 2,75 m (§ 164 vyhl. 426/2023 platí jen mezi čarami); (4) stání 3 m na směr,
   zákon je dává jen u plné čáry (§ 29 odst. 1 bod 8); (5) značky z Commons jako úřední díla (§ 9 odst. 2); zóna 30 (E 68)
   nemá kresbu se 30, nekreslí se; jednosměrka E 19 vynechána; (6) Aarhus: podlaží jen odhadem z ploch (OSM má přednost);
