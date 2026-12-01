@@ -222,13 +222,11 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
 >
 > Since then the app has crossed the border. It now also works in much of Europe and a few American cities.
 >
-> What it uses abroad
-> Every country publishes its data differently, so each one needed its own sources. Where a city has a surface map
+> What it uses abroad. Every country publishes its data differently, so each one needed its own sources. Where a city has a surface map
 > (Paris, Amsterdam, Vienna, New York…), the widths are measured. Elsewhere they are estimated from orthophotos and
 > OpenStreetMap, and the app marks them as an estimate. Traffic signs follow each country's rules.
 >
-> English interface
-> The app now speaks English, so you can send it to colleagues abroad.
+> English interface. The app now speaks English, so you can send it to colleagues abroad.
 >
 > A few streets to try:
 > Rue de Rivoli, Paris: https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
