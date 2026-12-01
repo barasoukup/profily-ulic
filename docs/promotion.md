@@ -254,11 +254,11 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
 >
 > #urbanism #OpenStreetMap #streetdesign #cycling #opendata #GIS
 
-### Bluesky (do 300 znaků; tenhle má 298; Bára 1. 12.: míň marketingově, bez počtu jazyků)
-> Something I've been building: click a street on the map and it draws its cross-section from façade to façade, from
-> city surface maps and OpenStreetMap. You can sketch a redesign next to it.
+### Bluesky (do 300 znaků; tenhle má 296; Bára 1. 12.: míň marketingově, bez počtu jazyků, nevychloubat se, nepsat, že funguje všude)
+> Street Profiles: click a street on the map to get its cross-section from façade to façade, from city surface maps and
+> OpenStreetMap. You can sketch a redesign too.
 >
-> Started in Prague, now works elsewhere too. Open source.
+> Started in Prague, now also in parts of Europe and a few North American cities.
 >
 > streetspace.eu/profiles
 >
