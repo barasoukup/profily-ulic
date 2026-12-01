@@ -85,6 +85,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   `primary`, OSM stání netaguje a New York nemá zdroj parkování (DC má inventář DDOT, SF curb zones). Možnosti: stání
   v OSM; data NYC (NYC Open Data, parking regulation signs); odhad i na `primary` (jen s měřením, platilo by všude).
 
+- Paříž, rue de Rivoli (`#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122`): návštěvník 1. 12. 2026 v Opravě dat
+  posunul hranice: stezka ↓ 4,51 → 5,66, stezka ↑ 5,89 → 5,19, BUS 4,75 → 4,30. Hranici mezi směry stezky dáváme do
+  půlky mezi osami cyclewayí (walkways.js cycleTrack); ověřit na ortofotu, jestli to není soustavně posunuté.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).
