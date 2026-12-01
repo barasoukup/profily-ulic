@@ -1,3 +1,31 @@
-# Nový Zéland: zpráva (rozpracováno 1. 12. 2026)
+# Nový Zéland: zpráva (1. 12. 2026, větev `new-zealand`)
 
-Doplní se po A/B.
+## A/B: čáry obrubníků Wellingtonu (`?wcckerb`)
+
+Zdroj: Wellington City Council, ArcGIS `Transportation/Roads/MapServer` vrstva 1 Kerb (`kerb`, `ti` obruba ostrůvku, `eos`
+okraj vozovky bez obruby; kresleno z leteckých snímků 1999–2017, 0,2–0,3 m), GeoJSON v EPSG:4326, CORS pro streetspace.eu.
+Zapojení jako kodaňské okraje vozovek: kandidáti obrub odhadu (`towns/newzealand.js`, `edgesFrom: "wcc-kerb"`), jen uvnitř
+Wellington City (`towns-nz.json`).
+
+Postup (úroveň ověření 2, `docs/measuring.md`): vzorek `ab/sample.mjs` (50 náhodných bodů do 2 km od Lambton Quay, semínko
+20261201, 4 kontrolní v Aucklandu), sběr v prohlížeči `ab/collect.js` (každý bod A `?wcckerb=0` a B `?wcckerb=1`, mezi nimi řez
+daleko, aby B nepadl na místo A jako „znovu“), výsledky `ab/results/cuts.json`. **Bez klíče LINZ** (ortofoto aplikace nešlo):
+odhad jen z OSM v obou variantách. Obrázky `ab/images.mjs` nad snímky Esri World Imagery (jen k posouzení, nejsou v repozitáři).
+
+- Řezů s ulicí ve Wellingtonu: 28 (zbytek bodů v přístavu, parku nebo lese), čáry obrub použity ve 24, profil se změnil ve 20
+  (we5 a we18 je tentýž řez, tedy 19 různých).
+- Posudek okem (neslepý, posuzovala hlavní relace): **B lépe 10, A lépe 0, nerozhodně nebo obojí špatně 9**.
+  - B lépe: Abel Smith St, Boulcott St, Ghuznee St, Kelburn Parade, Botanic Gardens, Glenmore St (2×), Cambridge Terrace,
+    Walter St, Kent Terrace. Vozovka bez čar vycházela z OSM úzká (2 × 2,75–3,25 m), s čarami odpovídá snímku (Boulcott St
+    8,5 m, Ghuznee St 8,3 m, Abel Smith St 8 m s krajnicí).
+  - Nerozhodně: křižovatky (Taranaki St, Orangi Kaupapa Rd), drobné posuny do 0,3 m (Wesley Rd, Curtis St, Taranaki St),
+    úzké kopcové ulice, kde B dá jeden pruh místo dvou (Mount Pleasant Rd, Orangi Kaupapa Rd).
+- Kontrola: Auckland (Northwestern Motorway) beze změny; mimo Wellington se služba neptá (test `tests/newzealand.test.js`).
+- **Výsledek: čáry obrubníků zůstávají zapnuté** (`?wcckerb=0` vypne). Až bude klíč LINZ, zopakovat s ortofotem.
+
+## Česko a ostatní státy beze změny
+
+- Přehrávka v Node (`evaluation/replay/node.mjs`), kód `main` proti větvi: `sample-states` 248 řezů stejně, 0 jinak;
+  `sample-cz` 56 stejně, 0 jinak.
+- Kontrolní sada (`evaluation/lib/control.mjs`): 47 řezů, 1 změněný (ax-ab1:100 v Amsterdamu, pole `city`), **stejně i na
+  `main`**: `control.json` je starší než město Amsterdam (77f79a31), změna není z této větve.
