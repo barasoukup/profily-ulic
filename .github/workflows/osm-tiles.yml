@@ -110,12 +110,12 @@ jobs:
         timeout-minutes: 60
         run: |
           mkdir -p data/osm
-          # An extract with a continent (africa/, north-america/) is taken as it is, the others are under europe/.
+          # An extract with a continent (africa/, north-america/, australia-oceania/) is taken as it is, the others are under europe/.
           # Several extracts joined by "+" with a box after "@" (tools/countries.mjs, the USA's us_dc, us_bos): each is cut to the
           # box with osmium and the pieces are merged.
           e="${{ matrix.extract }}"; box=""
           case "$e" in *@*) box="${e##*@}"; e="${e%@*}";; esac
-          url() { case "$1" in africa/*|north-america/*) echo "https://download.geofabrik.de/$1-latest.osm.pbf";; *) echo "https://download.geofabrik.de/europe/$1-latest.osm.pbf";; esac; }
+          url() { case "$1" in africa/*|north-america/*|australia-oceania/*) echo "https://download.geofabrik.de/$1-latest.osm.pbf";; *) echo "https://download.geofabrik.de/europe/$1-latest.osm.pbf";; esac; }
           if [ -z "$box" ] && [ "${e#*+}" = "$e" ]; then
             curl -fL --retry 8 --retry-delay 60 --retry-all-errors --connect-timeout 30 -o "data/osm/${{ matrix.code }}.osm.pbf" "$(url "$e")"
           else

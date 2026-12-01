@@ -109,6 +109,14 @@
    "blank": true
   },
   "nl": {},
+  "nz": {
+   "key": "function",
+   "keyRefused": [
+    400,
+    401,
+    403
+   ]
+  },
   "pl": {},
   "plzen": {},
   "pt-18": {

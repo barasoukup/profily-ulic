@@ -87,6 +87,9 @@ export const COUNTRIES = {
   // Canada (Bára 25. 11. 2026): only Toronto (the city, Bára 26. 11. 2026), one pack ca_on_toronto of Geofabrik's
   // Ontario (1 GB of PBF) cut to the city's box and about 1 km round it, only on R2.
   ca: { iso: "CA", geofabrik: "north-america/canada/ontario", pages: false, parts: { ca_on_toronto: "north-america/canada/ontario@-79.66,43.57,-79.10,43.87" } },
+  // New Zealand (Bára 1. 12. 2026): Geofabrik's whole extract (in a folder, as Malta's), one pack nz, only on R2. The workflow
+  // OSM tiles must be run for it (states=nz) before the deploy (docs/deployment.md).
+  nz: { iso: "NZ", geofabrik: "australia-oceania/new-zealand/new-zealand", pages: false },
 };
 // The packs to build (osm-tiles.yml): a state's own, or its parts.
 export const PACKS = Object.entries(COUNTRIES).flatMap(([k, c]) => (c.parts ? Object.entries(c.parts).map(([code, extract]) => ({ code, extract })) : [{ code: k, extract: c.geofabrik }]));

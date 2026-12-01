@@ -1,10 +1,13 @@
 // The boundaries the app reads (app/public/*.json), built from the open services at build time, none on a click; the files are
 // kept in the repository (boundaries change rarely). One tool for all of them (docs/code-health-plan.md, step 20; before: build_states,
 // build_towns, build_towns_sk/at/us/ca, build_laender, build_regions_cz/be/es):
-//   node tools/build_boundaries.mjs states [id …]       states.json and states-america.json (all, or just the named states)
-//   node tools/build_boundaries.mjs towns [cz sk at eu us ca] [file.geojson]
-//                                                        towns.json (cz), towns-sk/at/eu/us/ca.json (default: all six; the file is
-//                                                        GISCO's LAU GeoJSON downloaded before, for at and eu); us needs states-america.json first
+//   node tools/build_boundaries.mjs states [id …]       states.json, states-america.json and states-oceania.json (all, or just the
+//                                                        named states)
+//   node tools/build_boundaries.mjs towns [cz sk at eu us ca nz] [file.geojson]
+//                                                        towns.json (cz), towns-sk/at/eu/us/ca/nz.json (default: all seven; the file is
+//                                                        GISCO's LAU GeoJSON downloaded before, for at and eu); us needs states-america.json
+//                                                        first; nz reads OSM's extract data/osm/nz/new-zealand-latest.osm.pbf with osmium
+//                                                        and writes tools/new-zealand-border.json too (then: states new_zealand)
 //   node tools/build_boundaries.mjs regions [cz be es]  regions-cz/be/es.json (default: all three)
 //   node tools/build_boundaries.mjs laender             laender.json (Germany's Länder)
 //   node tools/build_boundaries.mjs all                 all of the above, in this order
@@ -327,6 +330,10 @@ const BUILD = {
   // Malta (23. 11. 2026): OSM's boundary with the territorial waters (one ring round the islands, no neighbour; GISCO's
   // coast cuts off quays; tools/malta-border.json, © OpenStreetMap contributors, ODbL).
   malta: () => JSON.parse(fs.readFileSync(new URL("./malta-border.json", import.meta.url), "utf8")).map((r) => simplify(r)),
+  // New Zealand (1. 12. 2026): OSM's boundary with the territorial waters (as Malta's: GISCO's coast cuts off the wharves of Wellington
+  // and Auckland), only the North and South Islands, Stewart Island and the islands near them (not the Chatham, Kermadec and
+  // subantarctic islands, the Three Kings: LATE_BOUNDS.NZ); tools/new-zealand-border.json (buildTownsNz below), © OpenStreetMap contributors, ODbL.
+  new_zealand: () => JSON.parse(fs.readFileSync(new URL("./new-zealand-border.json", import.meta.url), "utf8")),
   // The land borders of the states with a coast's tolerance whose neighbours the app does not have (city.js stateEntry:
   // the tolerance holds by the sea, not along these; Bára 24. 11. 2026): GISCO's boundary lines of 1 : 1 000 000 without
   // the coast flag, the same vertices as the rings above (rounded alike). Lines, not rings: city.js loadStates keeps
@@ -354,17 +361,18 @@ const BUILD = {
   closed_ca: async () => closedFar(await gisco("CA"), CA_BORDER, 0.05, 0.02),
 };
 
-// Writes states.json and states-america.json; `only`: the ids of the states to build, the others stay as they are in the files.
+// Writes states.json, states-america.json and states-oceania.json; `only`: the ids of the states to build, the others stay as they are
+// in the files.
 async function buildStates(only = []) {
-  const file = pub("states.json");
-  // North America's entries have a file of their own, asked for only when a cut or the map is there (app/public/late.js).
-  const AMERICA = /^(closed_)?(usa?|canada|ca)$/, farFile = pub("states-america.json");
-  const old = only.length ? { ...JSON.parse(fs.readFileSync(file, "utf8")), ...JSON.parse(fs.readFileSync(farFile, "utf8")) } : {};
+  // North America's and Oceania's entries have files of their own, asked for only when a cut or the map is there (app/public/late.js).
+  const FILES = [[pub("states-america.json"), /^(closed_)?(usa?|canada|ca)$/], [pub("states-oceania.json"), /^new_zealand$/], [pub("states.json"), /./]];
+  const fileOf = (id) => FILES.find(([, re]) => re.test(id))[0];
+  const old = only.length ? Object.assign({}, ...FILES.map(([f]) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}))) : {};
   // The order of BUILD is the order of states.json (city.js cityAt takes the first state a point lies in).
   const out = {};
   for (const id of Object.keys(BUILD)) out[id] = !only.length || only.includes(id) ? await BUILD[id]() : old[id];
   for (const [id, r] of Object.entries(out)) console.log(id, r.length, "kruhů,", r.reduce((a, x) => a + x.length, 0), "bodů");
-  for (const [f, far] of [[file, false], [farFile, true]]) fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries(out).filter(([id]) => AMERICA.test(id) === far))));
+  for (const [f] of FILES) fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries(out).filter(([id]) => fileOf(id) === f))));
 }
 
 // ---- towns*.json: the boundaries of the cities the app knows (city.js cityAt, loadTowns)
@@ -570,7 +578,40 @@ async function buildTownsCa() {
   fs.writeFileSync(pub("towns-ca.json"), JSON.stringify(out));
 }
 
-const TOWNS_BUILD = { cz: buildTownsCz, sk: buildTownsSk, at: buildTownsAt, eu: buildTownsEu, us: buildTownsUs, ca: buildTownsCa };
+// New Zealand (1. 12. 2026): the state's ring and its cities' boundaries from OSM (no open national service without a key: Stats NZ's and
+// LINZ's need one; evaluation/new-zealand/SOURCES.md 4): the administrative boundaries of Geofabrik's extract read with osmium, the state
+// (admin_level 2, with its territorial waters) into tools/new-zealand-border.json, the territorial authorities of Auckland (a unitary
+// authority, admin_level 4), Wellington City and Christchurch City (6) into app/public/towns-nz.json. © OpenStreetMap contributors, ODbL.
+const NZ_PBF = process.env.NZ_PBF ? new URL(`file://${process.env.NZ_PBF}`) : new URL("../data/osm/nz/new-zealand-latest.osm.pbf", import.meta.url);
+const NZ_TOWNS = { auckland: ["Auckland", "4"], wellington: ["Wellington City", "6"], christchurch: ["Christchurch City", "6"] };
+const NZ_BOX = [166, -47.8, 178.9, -34.1];
+async function buildTownsNz() {
+  const { execFileSync } = await import("node:child_process");
+  const os = await import("node:os"), path = await import("node:path");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nz-"));
+  const admin = path.join(dir, "admin.osm.pbf"), json = path.join(dir, "admin.geojsonl");
+  execFileSync("osmium", ["tags-filter", "-O", "-o", admin, fileURLToPath(NZ_PBF), "r/boundary=administrative"]);
+  execFileSync("osmium", ["export", "-O", "-f", "geojsonseq", "-o", json, admin, "--geometry-types=polygon"]);
+  const feats = fs.readFileSync(json, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l.replace(/^\x1e/, "")));
+  fs.rmSync(dir, { recursive: true });
+  const ringsOf = (f) => (f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates]).map((p) => p[0]);
+  const inBox = (r) => r.every(([x, y]) => x >= NZ_BOX[0] && x <= NZ_BOX[2] && y >= NZ_BOX[1] && y <= NZ_BOX[3]);
+  const state = feats.find((f) => f.properties.admin_level === "2" && f.properties["ISO3166-1"] === "NZ");
+  if (!state) throw new Error("OSM: hranice Nového Zélandu nenalezena");
+  // The ring of the main islands (the North and South Islands with Stewart Island in one ring of the territorial waters).
+  const main = ringsOf(state).filter(inBox).sort((a, b) => b.length - a.length)[0];
+  fs.writeFileSync(new URL("./new-zealand-border.json", import.meta.url), JSON.stringify([simplify(main, 0.0003)]));
+  const out = {};
+  for (const [id, [name, level]] of Object.entries(NZ_TOWNS)) {
+    const f = feats.find((x) => x.properties.name === name && x.properties.admin_level === level);
+    if (!f) throw new Error(`OSM: ${name} nenalezen`);
+    out[id] = ringsOf(f).map((r) => simplify(r, 0.0001)).filter((r) => r.length >= 4);
+    console.log(id, out[id].map((r) => r.length), "bodů");
+  }
+  fs.writeFileSync(pub("towns-nz.json"), JSON.stringify(out));
+}
+
+const TOWNS_BUILD = { cz: buildTownsCz, sk: buildTownsSk, at: buildTownsAt, eu: buildTownsEu, us: buildTownsUs, ca: buildTownsCa, nz: buildTownsNz };
 
 // ---- regions-*.json: the regions the orthophoto, map lines and cadastres are asked by
 

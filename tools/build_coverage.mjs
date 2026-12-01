@@ -28,7 +28,7 @@ const json = (f) => JSON.parse(fs.readFileSync(new URL(f, PUB), "utf8"));
 // The orthophotos of lanes-ortho.js by the key a state names (countries/<ISO>.js laneOrtho): over the whole state, over
 // some boxes only (the rest OSM alone), or the whole state but some boxes. "none": no orthophoto may be used.
 // tests/coverage.test.js fails on a key that is none of these, so a new state is classified here.
-export const ORTHO_FULL = new Set(["cuzk", "sk", "at", "de", "ch", "nl", "be", "lu", "pl", "fr", "cy", "mt", "ee", "si", "dk"]);
+export const ORTHO_FULL = new Set(["cuzk", "sk", "at", "de", "ch", "nl", "be", "lu", "pl", "fr", "cy", "mt", "ee", "si", "dk", "nz"]);
 const lanes = await import(new URL("lanes-ortho.js", PUB));
 export const ORTHO_ONLY = {
   it: Object.values(lanes.IT_ORTHO).map((o) => o.box),
@@ -103,10 +103,11 @@ const readJson = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8"
 export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson(LAU_FILE) } = {}) {
   const { TOWNS } = await import(new URL("towns/index.js", PUB));
   await import(new URL("america.js", PUB)); // North America's modules (late.js)
+  await import(new URL("oceania.js", PUB)); // New Zealand's (late.js)
   const { COUNTRIES } = await import(new URL("countries/index.js", PUB));
   const { countryOfCity, cityById } = await import(new URL("city.js", PUB));
-  const STATY = { ...json("states.json"), ...json("states-america.json") };
-  const BOUNDS = Object.assign({}, ...["towns.json", "towns-sk.json", "towns-at.json", "towns-us.json", "towns-ca.json", "passports.json", "regions-be.json", "regions-es.json"].map(json));
+  const STATY = { ...json("states.json"), ...json("states-america.json"), ...json("states-oceania.json") };
+  const BOUNDS = Object.assign({}, ...["towns.json", "towns-sk.json", "towns-at.json", "towns-us.json", "towns-ca.json", "towns-nz.json", "passports.json", "regions-be.json", "regions-es.json"].map(json));
   // (Not a state's extra rings either, "<id>+<what>": tools/build_boundaries.mjs.)
   const states = Object.keys(STATY).filter((id) => !/^(land|foreign|closed)_|\+/.test(id));
   const problems = [];

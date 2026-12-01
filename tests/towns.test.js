@@ -2,6 +2,7 @@
 // states: every module exports what towns/index.js, sources.js, app.js and tools/build_coverage.mjs expect of it, in the
 // shape they expect, so a new town's module that forgets a part fails here and not in the browser on a click.
 import "../app/public/america.js"; // the towns of North America (late.js)
+import "../app/public/oceania.js"; // the towns of New Zealand (late.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

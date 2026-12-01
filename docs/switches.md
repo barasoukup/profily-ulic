@@ -60,7 +60,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
-## Zdroje dat (50)
+## Zdroje dat (51)
 
 Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=1` zapne.
 
@@ -113,6 +113,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?torontohouse=0` | zapnuto | Domy Toronta z mapy. | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?vilnius=1` | vypnuto | Vilnius: topografické plochy 1 : 500 (licence neuvedená). | 2026-11-24 | `evaluation/lithuania/REPORT.md` |
 | `?wbn=0` | zapnuto | Flandry: Wegenbouwkundige Noodzaak (WBN) z GRB. | 2026-11-24 | `evaluation/belgium/ab-wbn/REPORT.md` |
+| `?wcckerb=0` | zapnuto | Wellington: čáry obrubníků Wellington City Council (Kerb) jako kandidáti obrub. | 2026-12-01 | `evaluation/new-zealand/REPORT.md` |
 | `?wien=0` | zapnuto | Vídeň: Flächen-Mehrzweckkarte (FMZK). | 2026-11-16 | `evaluation/austria/ab/REPORT.md` |
 | `?zaragoza=0` | zapnuto | Zaragoza: mapa povrchů (dlažby 2017). | 2026-11-23 | `evaluation/spain/ab/REPORT.md` |
 | `?zbgis=0` | zapnuto | Slovensko: plochy a šířky ze ZBGIS. | 2026-11-16 | `evaluation/slovakia/REPORT.md` |

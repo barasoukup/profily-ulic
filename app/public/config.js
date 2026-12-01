@@ -16,3 +16,7 @@ export const LOG_URL = "";
 // Datafordeler API key (Denmark: the orthophoto GeoDanmarkOrto; keys.js). Filled by the deploy workflow from the repository
 // variable DK_DATAFORDELER_KEY; locally from config.local.js. Empty: Denmark's profile is the estimate from OSM, said so.
 export const DK_DATAFORDELER_KEY = "";
+
+// LINZ Basemaps API key (New Zealand: the aerial imagery; keys.js). Filled by the deploy workflow from the repository variable
+// NZ_LINZ_KEY; locally from config.local.js. Empty: New Zealand's profile is the estimate from OSM, said so.
+export const NZ_LINZ_KEY = "";

@@ -2,6 +2,7 @@
 // source module says where its surface map answers, every state's orthophoto is classified, every state of the app is on
 // the map, and the file is what the build makes of the modules now (else: node tools/build_coverage.mjs).
 import "../app/public/america.js"; // the states of North America (late.js)
+import "../app/public/oceania.js"; // New Zealand (late.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -62,7 +63,7 @@ test("pokrytí: každá třída má plochu, každý modul je zařazený, města 
   // a surface map unless its state is one already.
   const { cityById } = await import("../app/public/city.js");
   const ids = new Set(coverage.features.map((f) => f.properties.id));
-  const stateIds = new Set(coverage.features.filter((f) => /^[a-z]+$/.test(f.properties.id)).map((f) => f.properties.id));
+  const stateIds = new Set(coverage.features.filter((f) => /^[a-z_]+$/.test(f.properties.id)).map((f) => f.properties.id));
   for (const [id, m] of Object.entries(TOWNS)) {
     const state = stateIds.has(id) ? id : cityById(id).like || "czechia";
     assert.ok(stateIds.has(state), `${id}: stát ${state} bez třídy`);

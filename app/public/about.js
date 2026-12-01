@@ -23,13 +23,13 @@ export async function sendContact(data, { url = CONTACT_URL, fetchFn = globalThi
 const COLORS = { surface: "#1d6b52", ortho: "#7fbf8e", osm: "#d9ecb8" };
 let map = null;
 // The views of the overview map: Europe (where nearly all of the data are) and North America (the United States and
-// Toronto lie outside the first view; Fable 1. 12. 2026), as bounds [south, west, north, east].
-const VIEWS = { europe: [[34, -12], [66, 36]], northAmerica: [[24, -128], [52, -66]] };
+// Toronto lie outside the first view; Fable 1. 12. 2026) and New Zealand (1. 12. 2026), as bounds [south, west, north, east].
+const VIEWS = { europe: [[34, -12], [66, 36]], northAmerica: [[24, -128], [52, -66]], newZealand: [[-47.5, 166], [-34, 179]] };
 function viewButtons(L) {
   const control = L.control({ position: "topright" });
   control.onAdd = () => {
     const box = L.DomUtil.create("div", "leaflet-bar about-views");
-    for (const [view, text] of [["europe", t("about.viewEurope")], ["northAmerica", t("about.viewNorthAmerica")]]) {
+    for (const [view, text] of [["europe", t("about.viewEurope")], ["northAmerica", t("about.viewNorthAmerica")], ["newZealand", t("about.viewNewZealand")]]) {
       const b = L.DomUtil.create("button", "", box);
       b.type = "button";
       b.textContent = text;

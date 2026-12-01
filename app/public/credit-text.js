@@ -66,6 +66,10 @@ export const CR = {
   "credits.orthophotoGkuBratislavaNlc": () => cr(W("orthophoto"), "GKÚ Bratislava, NLC", { note: ["ZBGIS", "CC BY 4.0"] }),
   "credits.orthophotoHelsinginKaupunkiKaupunkimittauspalvel": () => cr(W("orthophoto"), "Helsingin kaupunki, kaupunkimittauspalvelut", { note: ["CC BY 4.0"] }),
   "credits.orthophotoIprPraha2024": () => cr(W("orthophoto"), "IPR Praha", { year: 2024 }),
+  // New Zealand (1. 12. 2026): LINZ Basemaps (CC BY 4.0, "Sourced from LINZ") and Wellington City Council's kerb lines (CC BY 4.0 by
+  // the catalogue data.govt.nz; evaluation/new-zealand/SOURCES.md).
+  "credits.orthophotoLinzBasemaps": () => cr(W("orthophoto"), "Toitū Te Whenua LINZ", { detail: ["LINZ Basemaps"], note: ["CC BY 4.0"] }),
+  "credits.kerbLinesWellingtonCity": () => cr(W("carriagewayEdges"), "Wellington City Council", { detail: ["Kerb"], note: ["CC BY 4.0"] }),
   "credits.orthophotoMassgisBureauGeographic": () => cr(W("orthophoto"), "MassGIS (Bureau of Geographic Information)", { year: 2025 }),
   "credits.orthophotoNysGeospatialServices": () => cr(W("orthophoto"), "NYS ITS Geospatial Services", { year: 2024 }),
   "credits.orthophotoPlanningAuthorityMalta": () => cr(W("orthophoto"), "Planning Authority Malta", { year: 2018, note: ["CC BY 4.0"] }),

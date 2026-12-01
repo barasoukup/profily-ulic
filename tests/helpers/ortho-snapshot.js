@@ -23,14 +23,14 @@ export const POINTS = [
   ["Helsinki/Espoo", 24.83, 60.2], ["Turku", 22.2666, 60.4518], ["Tampere", 23.7610, 61.4978], ["København", 12.5683, 55.6761], ["Rønne", 14.7, 55.1],
   ["Vilnius", 25.2797, 54.6872], ["Washington", -77.0365, 38.8977], ["Arlington", -77.0686, 38.8816], ["New York", -73.9857, 40.7484],
   ["Boston", -71.0578, 42.3603], ["Cambridge", -71.1097, 42.3736], ["San Francisco", -122.4194, 37.7749], ["Toronto", -79.3832, 43.6532],
-  ["Mississauga", -79.6441, 43.589], ["London", -0.1278, 51.5074],
+  ["Mississauga", -79.6441, 43.589], ["London", -0.1278, 51.5074], ["Wellington", 174.7763, -41.2839],
 ];
 // The sources (countries' and cities' laneOrtho, and others the code is asked about).
-export const SOURCES_ASKED = ["cuzk", "ipr", "brno", "plzen", "sk", "at", "at19", "ch", "nl", "be", "lu", "pl", "fr", "es", "pt", "it", "ee", "si", "mt", "cy", "dk", "fi", "us", "ca", "de",
+export const SOURCES_ASKED = ["cuzk", "ipr", "brno", "plzen", "sk", "at", "at19", "ch", "nl", "be", "lu", "pl", "fr", "es", "pt", "it", "ee", "si", "mt", "cy", "dk", "fi", "us", "ca", "de", "nz",
   "none", "xx", "pt-25", "it-bo", "de-BW", "us-dc", "fi-hki", "be-vl", "mc", undefined, null];
 
 // The sources asked as tiles (the others by the box of the image).
-const TILED = ["sk", "at", "at19", "ch", "nl", "lu", "ee", "cy", "dk", "brno", "us", "us-ma"];
+const TILED = ["sk", "at", "at19", "ch", "nl", "lu", "ee", "cy", "dk", "brno", "us", "us-ma", "nz"];
 const frameAt = (lon, lat) => ({ toLonLat: (x, y) => [lon + x / (111320 * Math.cos((lat * Math.PI) / 180)), lat + y / 110540] });
 // A canvas with real pixels, and a bitmap of the body's colour (as tests/ortho-tiles.test.js).
 class Canvas {
@@ -191,11 +191,13 @@ export async function snapshotMap(pub) {
   register(new URL("./ortho-hooks.mjs", import.meta.url), { data: { pub } });
   const K = await import(`${pub}/keys.js`);
   K.setDkOrthoKey("test-key");
+  K.setNzLinzKey("test-key");
   await import(`${pub}/app/basemaps.js`);
   const group = globalThis.__orthoBase[(await import(`${pub}/i18n.js`)).t("app.orthophoto")];
-  // North America comes with a cut there (late.js): its towns' boundaries as the page loads them.
-  const towns = Object.assign({}, ...["towns-us.json", "towns-ca.json"].map((f) => JSON.parse(fs.readFileSync(`${pub}/${f}`, "utf8"))));
-  globalThis.__orthoAmerica?.(towns);
+  // North America and Oceania come with a cut there (late.js): their towns' and states' boundaries as the page loads them.
+  const json = (f) => JSON.parse(fs.readFileSync(`${pub}/${f}`, "utf8"));
+  globalThis.__orthoAmerica?.(Object.assign({}, ...["towns-us.json", "towns-ca.json"].map(json)), json("states-america.json"));
+  globalThis.__orthoAmerica?.(json("towns-nz.json"), json("states-oceania.json"));
   await new Promise((done) => setTimeout(done, 20));
   const out = [];
   for (const layer of group.layers) out.push({ ...summary(layer), tiles: await tilesOf(layer, 16) });
@@ -206,7 +208,7 @@ export async function snapshotMap(pub) {
 // The named oddities of every source and chain of the registry (ortho/registry.js): the URLs do not show them (a tinted mosaic
 // balanced, ČÚZK's coarser photo, a blank image refused, Brno's shift, the sources sharing one timeout, the fallback, the server that
 // hangs, the key). A function is said by what it is, its value is the state's (the Danish token).
-export const FLAGS = ["balance", "fine", "share", "blank", "shift", "fallback", "hangs", "key"];
+export const FLAGS = ["balance", "fine", "share", "blank", "shift", "fallback", "hangs", "key", "keyRefused"];
 export async function registryFlags(pub) {
   const { SOURCES, CHAINS, MAP_LAYERS } = await import(`${pub}/ortho/registry.js`);
   const of = (s) => Object.fromEntries(FLAGS.filter((f) => s[f] !== undefined).map((f) => [f, typeof s[f] === "function" ? "function" : s[f]]));

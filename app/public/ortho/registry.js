@@ -14,7 +14,8 @@
 //   lanes     false: not asked for the lanes (only a layer of the map); map  the layer of the map (null: none), see app/ortho-layers.js
 //   named oddities: shift (where the image shows a point, m east and north: Brno), balance (a tinted mosaic: ZBGIS), fine (false:
 //             ČÚZK's coarser photo), blank (an image white or black beyond its coverage is no image), fallback (the source tried
-//             when a tile of this one is missing: basemap.at level 19), key (a function: the key it needs, Denmark's token),
+//             when a tile of this one is missing: basemap.at level 19), key (a function: the key it needs, Denmark's token; keyRefused the statuses that
+//             say the key was turned away, 401 and 403 by default),
 //             hangs (its server hangs now and then: si-retry.js), land / regions (the Land or the regions of Belgium a source
 //             serves), rank (the order a chain tries the sources of a box: Helsinki before Espoo)
 // A chain (`export const chain` of the state's file) says how a cut finds its sources: pick "area" (the boxes holding the cut), "lands"
@@ -43,10 +44,11 @@ import * as pt from "./sources/pt.js";
 import * as de from "./sources/de.js";
 import * as us from "./sources/us.js";
 import * as ca from "./sources/ca.js";
+import * as nz from "./sources/nz.js";
 import { landsAt, beRegionsAt } from "./regions.js";
 
 // The files in the order of the map's layers (the one drawn first is the lowest).
-const FILES = [cz, sk, at, ch, nl, lu, be, pl, fr, cy, it, ee, si, fi, dk, mt, mc, es, pt, de, us, ca];
+const FILES = [cz, sk, at, ch, nl, lu, be, pl, fr, cy, it, ee, si, fi, dk, mt, mc, es, pt, de, us, ca, nz];
 const ORTHO = FILES.flatMap((f) => f.sources);
 // The sources a cut may ask the lanes of, by id.
 export const SOURCES = Object.fromEntries(ORTHO.filter((s) => s.lanes !== false).map((s) => [s.id, s]));

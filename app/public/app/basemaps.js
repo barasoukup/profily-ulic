@@ -1,7 +1,7 @@
 // The base maps and their layers (the states' orthophotos, the cities' maps), the layer control, and the data layers of the cut.
 import { keptInside, boundsOf, orthoLayers } from "./ortho-layers.js";
 import { TOWNS } from "../towns/index.js";
-import { ensurePlace, isLate, onAmerica } from "../late.js";
+import { ensurePlace, isLate, onLate } from "../late.js";
 import { createDataLayers } from "../maplayers.js";
 import { t as tr, mark } from "../i18n.js";
 import { TOWN_BOUNDS, STATES } from "./boundaries.js";
@@ -94,16 +94,17 @@ function creditCities() {
   for (const a of want) if (!credited.has(a)) { map.attributionControl.addAttribution(a); credited.add(a); }
 }
 map.on("moveend layeradd layerremove", creditCities);
-// North America, when the map or a cut is there (late.js): the cities' orthophotos of the registry (ortho/sources/us.js, ca.js), each
-// only over its city (towns-us.json, towns-ca.json).
-onAmerica(async (towns) => {
-  for (const layer of await orthoLayers({ STATES, TOWN_BOUNDS, towns }, true)) {
+// Another continent, when the map or a cut is there (late.js): North America's cities' orthophotos of the registry (ortho/sources/us.js,
+// ca.js), each only over its city (towns-us.json, towns-ca.json); New Zealand's national one over its state (states-oceania.json). A
+// region's call finds only its own layers (the others' towns and states are not in it).
+onLate(async (towns, states) => {
+  for (const layer of await orthoLayers({ STATES: { ...STATES, ...states }, TOWN_BOUNDS, towns }, true)) {
     cityCredited.push(layer);
     baseMaps[tr("app.orthophoto")].addLayer(layer);
   }
   creditCities();
 });
-const lateMap = () => { const c = map.getCenter(); if (isLate(c.lat, c.lng)) ensurePlace(c.lat, c.lng).catch((err) => { if (!reportStale(err)) console.warn("America", err); }); };
+const lateMap = () => { const c = map.getCenter(); if (isLate(c.lat, c.lng)) ensurePlace(c.lat, c.lng).catch((err) => { if (!reportStale(err)) console.warn("late region", err); }); };
 map.on("moveend", lateMap);
 const baseMaps = { [tr("app.map")]: L.layerGroup(kinds.map), [tr("app.orthophoto")]: L.layerGroup(kinds.ortho), [tr("app.surfaceMap")]: L.layerGroup(kinds.tech), "OpenStreetMap": osmLayer() };
 const BASE_KEY = "streetdesign-basemap-cr";

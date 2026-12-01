@@ -2,6 +2,7 @@
 // connect-src (docs/architecture-countries.md, step 5): a new state's or city's source that is not there would fail
 // only in the browser, on the web. Hosts the code names only for map tiles (img-src) or links are listed here.
 import "../app/public/america.js"; // the states of North America (late.js)
+import "../app/public/oceania.js"; // New Zealand (late.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

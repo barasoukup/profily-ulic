@@ -581,6 +581,8 @@ function statusLine(cx, cut) {
   // Copenhagen's kerb lines or parking areas did not answer (towns/denmark.js dkFailed; the review of 24. 11. 2026: said
   // nothing before): the cut is made without them, said so.
   if ([k, pk].some((x) => x.status === "fulfilled" && x.value?.dkFailed)) failed(tr("app.copenhagenRoadwayEdgesParking"));
+  // Wellington's kerb lines did not answer (towns/newzealand.js nzFailed), the same way.
+  if (k.status === "fulfilled" && k.value?.nzFailed) failed(tr("app.wellingtonKerbLines"));
   // DDOT's inventory did not answer (towns/usa.js): the map's surfaces without it, said so.
   if (mv?.ddotFailed && !NO_MAP) failed(tr("app.washingtonStreetInventoryDdot"));
   // SFMTA's curb zones did not answer (towns/sanfrancisco.js): the kerbs without their parking, said so.

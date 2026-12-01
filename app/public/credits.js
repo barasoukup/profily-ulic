@@ -41,6 +41,8 @@ export const SOURCE_CREDITS = {
     grb: () => CR["credits.grbLinesBronGrootschalig"](), picc: () => CR["credits.piccLinesSpwService"](),
     // Copenhagen's kerb lines (towns/denmark.js, on; ?kbhkant=0 leaves them out).
     "kbh-vejkant": () => CR["credits.carriagewayEdgesGeodanmarkK"](),
+    // Wellington's kerb lines (towns/newzealand.js; ?wcckerb=0 leaves them out).
+    "wcc-kerb": () => CR["credits.kerbLinesWellingtonCity"](),
   },
   // Salzburg's cadastre of signs and Vienna's Flächen-Mehrzweckkarte (towns/austria.js).
   atSigns: { salzburg: () => CR["credits.trafficSignsStadtSalzburg"]() },

@@ -80,6 +80,8 @@ async function chainImage(chain, opts) {
   if (lastError) throw lastError;
   return null;
 }
+// A key turned away: 401 or 403, or the source's own statuses (LINZ answers 400 "API Key Invalid", ortho/sources/nz.js keyRefused).
+const refused = (src, status) => !!src.key && (src.keyRefused ?? [401, 403]).includes(status);
 async function laneImageOf(key, { frame, dir, t0, t1, timeout = TIMEOUT, fetchImpl = fetch, decode = null }) {
   // A source that needs a key (Denmark's token) and has none: said as such, nothing asked.
   if (SOURCES[key]?.key && !SOURCES[key].key()) throw Object.assign(new Error("ortofoto: chybí klíč"), { noKey: true });
@@ -111,7 +113,7 @@ async function laneImageOf(key, { frame, dir, t0, t1, timeout = TIMEOUT, fetchIm
       // A server error on every tile is an outage (app.js says so), not an empty image; a key turned away on every
       // tile is no key (noKey).
       let down = 0, missing = 0, denied = 0;
-      for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) jobs.push(askImage(fetchImpl, tileUrlOf(src.service, tx, ty), { signal }).then(async (r) => { if (r.ok) g.drawImage(await createImageBitmap(await r.blob()), (tx - tx0) * tp, (ty - ty0) * tp, tp, tp); else if (r.status >= 500) down++; else if (src.key && (r.status === 401 || r.status === 403)) denied++; else missing++; }));
+      for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) jobs.push(askImage(fetchImpl, tileUrlOf(src.service, tx, ty), { signal }).then(async (r) => { if (r.ok) g.drawImage(await createImageBitmap(await r.blob()), (tx - tx0) * tp, (ty - ty0) * tp, tp, tp); else if (r.status >= 500) down++; else if (refused(src, r.status)) denied++; else missing++; }));
       await Promise.all(jobs);
       if (jobs.length && down === jobs.length) throw Object.assign(new Error(`ortofoto ${down}× 5xx`), { outage: true });
       if (jobs.length && denied === jobs.length) throw Object.assign(new Error("ortofoto: klíč odmítnut"), { noKey: true });
@@ -122,7 +124,7 @@ async function laneImageOf(key, { frame, dir, t0, t1, timeout = TIMEOUT, fetchIm
       const r = await askImage(fetchImpl, urlOf(src.service, [x0, y0, x1, y1], w, h, decode ? "image/png" : undefined), { signal: AbortSignal.timeout(timeout) });
       if (!r.ok) { // a server error: an outage; a key turned away (Denmark's): no key
         if (r.status >= 500) throw Object.assign(new Error(`ortofoto ${r.status}`), { outage: true });
-        if (src.key && (r.status === 401 || r.status === 403)) throw Object.assign(new Error("ortofoto: klíč odmítnut"), { noKey: true });
+        if (refused(src, r.status)) throw Object.assign(new Error("ortofoto: klíč odmítnut"), { noKey: true });
         return null;
       }
       if (decode) {
