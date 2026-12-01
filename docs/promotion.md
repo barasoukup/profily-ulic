@@ -216,25 +216,26 @@ bude chuť. Zbytek oddílu E je zásobník nápadů, ne plán.
   - Vídeň (mapa povrchů 1. 12. neodpovídala, profil byl jen odhad);
   - Kodaň (ortofoto Dataforsyningen odmítá token webu, 401).
 
-### LinkedIn (anglicky; Bára 1. 12.: jen anglicky, věcně jako Bluesky)
-> Street Profiles is a small open-source web app: click a street on the map and it draws the cross-section from
-> façade to façade: pavements, trees, parking, cycle tracks, tram tracks, traffic lanes. You can then sketch a
-> redesign next to it and export it as an image.
+### LinkedIn (anglicky; Bára 1. 12.: jen anglicky, věcně, navázat na dřívější české příspěvky)
+> A few weeks ago I shared Street Profiles here: click a street on the map and it draws the cross-section from
+> façade to façade, so you can sketch a redesign next to it. Back then it covered Czechia.
 >
+> Since then it has learned to read other countries' data too. It now also works in much of Europe and a few
+> American cities, has an English interface and a new address:
 > https://streetspace.eu/profiles/
 >
-> The profile comes from open data. Where a city publishes a surface map (Prague, Brno, Paris, Amsterdam, New York…),
-> the widths are measured. Elsewhere they are estimated from orthophotos and OpenStreetMap, and the app marks them as
-> an estimate.
+> Where a city publishes a surface map (Paris, Amsterdam, New York…), the widths are measured. Elsewhere they are
+> estimated from orthophotos and OpenStreetMap, and the app says so.
 >
-> It started in Prague and now also works in much of Europe and a few American cities. A few streets to try:
+> A few streets abroad:
 > Rue de Rivoli, Paris: https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122
 > Ferdinand Bolstraat, Amsterdam: https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998
 > 2nd Avenue, New York: https://streetspace.eu/profiles/#cut=40.728295,-73.987892,29.2,22.0,22.0,1021949725
 >
-> If your street comes out wrong, I'd be glad to hear about it. There is a contact form in the app.
+> If you know someone abroad who cares about streets, feel free to pass it on. And if a street comes out wrong, I'd
+> be glad to hear about it through the contact form in the app.
 >
-> #streetdesign #urbanism #OpenStreetMap #opendata #GIS #cycling
+> #streetdesign #urbanism #OpenStreetMap #opendata #GIS
 
 ### Mastodon (do 500 znaků, odkaz se počítá za 23; tenhle má 488)
 > Street Profiles: click any street on the map and get its cross-section from façade to façade: pavements, trees,
