@@ -357,6 +357,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   poskytovateli?; (8) překlady strojové, sv.js cituje færdselsloven volně jako „trafiklagen“.
 
 ## Nasazení a provoz
+- „no_data“ v pokrytém městě (1. 12. 2026, 15:30): dvě relace v Paříži, 20 kliknutí po sobě a všechna bez dat OSM
+  (`cut-core.js` findStreet: prázdné `osm.elements`), i odkaz na Rivoli. Jiní návštěvníci ve stejné minutě Paříž i Kodaň
+  měli, takže nejde o výpadek, ale o jejich prohlížeč nebo síť (blokovaná doména dlaždic?). Návštěvník přitom nejspíš
+  viděl hlášku jako mimo pokryté území. Rozlišit chybu načtení dlaždic od místa bez dat a ukázat srozumitelnou hlášku.
 
 - ~~**Zelená střecha přístřešku padá**~~ (27. 11. 2026: `greenRoof` vrácená, Bára: dokreslit)
 - ~~Balík OSM `be` (0,7 GB PBF) po prvním běhu workflow změřit, případně rozdělit pod 512 MB.~~ 296 MB, stačí (26. 11. 2026).
