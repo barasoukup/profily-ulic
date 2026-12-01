@@ -542,3 +542,4 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
     by zesvětlila průhledné vrstvy (čáry technické mapy nad ortofotem), proto nenasazena; vhodná je jen pro neprůhledné podklady (třída vrstvy v `basemaps.js`).
 
 - Kontrolní sada (1. 12. 2026): řez `ax-ab1:100` (Amsterdam) se liší ve „city“ proti uloženému stavu už bez dnešních změn; zjistit proč, případně obnovit výchozí stav sady.
+- Načítání (1. 12. 2026): po nasazení GitHub Pages pár minut vracel 503 na náhodné moduly (france.js, SK.js) a jediný nenačtený modul shodí celou aplikaci („Aplikaci se nepodařilo spustit“). Zvážit opakování dotazu na modul nebo hlášku s tlačítkem „Načíst znovu“.
