@@ -147,3 +147,7 @@ Poznámka k pravidlům: proxy na vlastním serveru je vyloučena (statická apli
   **bez vodoznaku**. Cesta pro DOF5 je `auth/inspire/orthophoto_2023_2024/ows` (bez `inspire` 404).
 - DOF1 1 : 1000 jen Záhřeb (asi 5 cm); DOF 1 : 500 v centrech Splitu, Rijeky, Osijeku, Zadaru, Puly, Varaždínu,
   Dubrovníku ani Záhřebu nic (zřejmě jen menší katastrální území). Jinde DOF5 (zhruba 0,3–0,5 m).
+- **Platnost klíče 72 hodin** (neověřeno přímo u DGU): dokumentace programu G6CAD uvádí, že vjerodajnici je třeba
+  reaktivovat každých 72 hodin (přihlášením na geoportálu); s klíčem chybí vodoznak. Pro web nepoužitelné bez dohody
+  s DGU (sporazum; kontakt služeb services.geoportal@dgu.hr). Oznámení DGU z 18. 3. 2019 o službách pro registrované
+  uživatele platnost neuvádí.
