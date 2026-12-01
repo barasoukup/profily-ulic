@@ -28,7 +28,10 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
       // 1. 12. 2026: London's link showed Jihlava's profile, Share would have sent it as London). Not saved: the work of
       // before stays in the browser for a reload without the link; a click that finds nothing keeps the cut shown.
       if (bearing !== null && !keepWay) hideCut();
-      return status(out.status.text, out.status.kind);
+      status(out.status.text, out.status.kind);
+      // Outside the covered states: the About dialog at its coverage map, the place marked (about.js; Bára 1. 12. 2026). // DOM (13b)
+      if (out.uncovered) document.dispatchEvent(new CustomEvent("profily:uncovered", { detail: { lat, lon } }));
+      return;
     }
     showCut(out, keepWay);
   } catch (err) {

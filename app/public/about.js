@@ -40,8 +40,15 @@ function viewButtons(L) {
   };
   return control;
 }
-async function showMap(el) {
-  if (map) { map.invalidateSize(); return; }
+// The place clicked outside the covered states (Bára 1. 12. 2026): a mark on the coverage map, so one sees where it was
+// against where the app has data.
+let mark = null;
+function markPlace(L, at) {
+  mark?.remove();
+  mark = at ? L.circleMarker([at.lat, at.lon], { radius: 7, color: "#b3261e", weight: 2, fillColor: "#fff", fillOpacity: 1 }).addTo(map) : null;
+}
+async function showMap(el, at = null) {
+  if (map) { map.invalidateSize(); markPlace(globalThis.L, at); return; }
   const L = globalThis.L;
   // Fitted at once, to Europe, not to the whole coverage (it reached to America: the world with grey bands and Europe a
   // small blob) and before the colours come, so the view does not jump when they do.
@@ -49,6 +56,7 @@ async function showMap(el) {
   map.fitBounds(VIEWS.europe, { animate: false });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, opacity: 0.55, attribution: `© <a href="https://www.openstreetmap.org/copyright">${t("common.openstreetmapContributors")}</a>` }).addTo(map);
   viewButtons(L).addTo(map);
+  markPlace(L, at);
   try {
     const data = await (await fetch("coverage.json")).json();
     L.geoJSON(data, { interactive: false, style: (f) => ({ color: "#3d5a48", weight: 0.4, fillColor: COLORS[f.properties.c] || "#ccc", fillOpacity: 0.8 }) }).addTo(map);
@@ -62,7 +70,8 @@ async function showMap(el) {
 export function setupAbout({ $, cut, country, lang }) {
   const dlg = $("#about-dialog"), status = $("#contact-status"), send = $("#contact-send");
   const say = (text) => { status.textContent = text; };
-  $("#menu-about").onclick = () => {
+  // at: { lat, lon } of a click outside the covered states: the dialog opens at its map with the place marked.
+  const open = (at = null) => {
     // The author's name is a text of the language (Bára 26. 11. 2026): "Bára Soukupová" in Czech and Slovak, "Bara
     // Soukup" in the others, whatever the state of the cut.
     $("#about-author").textContent = t("about.authorName", { name: t("about.authorFullName") });
@@ -72,8 +81,12 @@ export function setupAbout({ $, cut, country, lang }) {
     send.disabled = !CONTACT_URL;
     say(CONTACT_URL ? "" : t("about.messagesCannotSentYet"));
     dlg.showModal();
-    showMap($("#about-map"));
+    showMap($("#about-map"), at);
+    if (at) $("#about-map").scrollIntoView({ block: "center" });
   };
+  $("#menu-about").onclick = () => open();
+  // A click where the app has no state (cut.js): the dialog shows where it has (Bára 1. 12. 2026: send them there).
+  document.addEventListener("profily:uncovered", (e) => open(e.detail));
   $("#about-close").onclick = () => dlg.close();
   // The footer's "kontakt" links open the dialog at the form (Bára 24. 11. 2026: the form instead of the e-mail address).
   // Delegated, because the footer's text is replaced by the language's; the hash stays (#rez= is the cut's link).
