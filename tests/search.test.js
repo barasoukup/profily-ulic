@@ -258,3 +258,68 @@ test("registr hledání: každé id v countries/<ISO>.js search je služba regis
     }
   }
 });
+
+// ---------- user testing 1. 12. 2026: the list, the errors, the other states, the middle of a street ----------
+import { t } from "../app/public/i18n.js";
+const settle = () => new Promise((r) => setTimeout(r, 30));
+
+test("hledání: po změně textu starý seznam zmizí a Enter vybere výsledek nového dotazu, ne starého", async () => {
+  const page = installPage({ replies: [["GeocodeSOE/suggest", (url) => (url.includes("text=Veve") ? sug(["Veveří, Brno", "4_1", "Ulice"]) : sug(["Lipnice nad Sázavou (Havlíčkův Brod)", "12_9", "Obec"]))],
+    ["/4/query", { features: [{ geometry: { paths: [[[16.6, 49.2], [16.601, 49.2]]] } }] }]], center: PRAGUE });
+  try {
+    let picked = null;
+    mountSearch(page.map, { status() {}, onPick: (p) => { picked = p.item.text; }, services: () => [], inCzechia: () => true });
+    page.input.value = "Lipnice"; page.input.fire("input");
+    await new Promise((r) => setTimeout(r, 400));
+    assert.equal(shown(page.list).items.length, 1);
+    page.input.value = "Veveří 20 Brno"; page.input.fire("input");
+    assert.deepEqual(shown(page.list), { items: [], note: t("search.searching") });
+    page.input.fire("keydown", { key: "Enter" });
+    await new Promise((r) => setTimeout(r, 500));
+    assert.equal(picked, "Veveří, Brno");
+  } finally { page.done(); }
+});
+
+test("hledání: služba, která nerozuměla dotazu (400), nic nenašla; jen výpadek je chyba", async () => {
+  for (const [status, note] of [[400, t("search.nothingFound")], [503, t("search.cuzkSearchNotResponding")]]) {
+    const page = installPage({ replies: [["GeocodeSOE/suggest", { status }]], center: PRAGUE });
+    try {
+      mountSearch(page.map, { status() {}, onPick() {}, services: () => [], inCzechia: () => true });
+      page.input.value = "asdfgh <script>"; page.input.fire("keydown", { key: "Enter" });
+      await settle();
+      assert.equal(shown(page.list).note, note, String(status));
+    } finally { page.done(); }
+  }
+});
+
+test("hledání: poznámka „nic nenalezeno“ říká, kde se hledalo, a seznam se zavře změnou adresy", async () => {
+  const page = installPage({ replies: [], center: PRAGUE });
+  try {
+    mountSearch(page.map, { status() {}, onPick() {}, services: () => [], inCzechia: () => true, where: () => "Česko" });
+    page.input.value = "xyzxyzxyz"; page.input.fire("keydown", { key: "Enter" });
+    await settle();
+    assert.equal(shown(page.list).note, t("search.nothingFoundIn", { where: "Česko" }));
+    assert.equal(page.list.hidden, false);
+    page.win.fire("hashchange");
+    assert.equal(page.list.hidden, true);
+  } finally { page.done(); }
+});
+
+test("hledání: co služby státu mapy nenašly, hledá Photon ve všech státech bez rámečku (Berlín z Vídně)", async () => {
+  const page = installPage({ replies: [["photon.komoot.io", { features: [photonStreet("Schönhauser Allee", 13.41, 52.54, "DE", "Berlin")] }]], center: VIENNA });
+  try {
+    mountSearch(page.map, { status() {}, onPick() {}, services: () => ["photon"], inVienna: () => true, inCzechia: () => false });
+    page.input.value = "Schönhauser Allee Berlin"; page.input.fire("keydown", { key: "Enter" });
+    await settle();
+    const world = page.requests.filter((u) => u.includes("photon.komoot.io") && !u.includes("bbox"));
+    assert.equal(world.length, 1, page.requests.join("\n"));
+    assert.equal(shown(page.list).items[0][0], "Schönhauser Allee");
+  } finally { page.done(); }
+});
+
+test("střed ulice je uprostřed dlouhého úseku, ne v lomu, kde bývá křižovatka", () => {
+  const paths = [[[14.0, 50.0], [14.0005, 50.0], [14.001, 50.0], [14.0015, 50.0001], [14.003, 50.0001]]];
+  const m = streetMiddle(paths);
+  assert.ok(![14.0, 14.0005, 14.001, 14.0015, 14.003].includes(m[0]), String(m));
+  assert.ok(m[0] > 14.0015 && m[0] < 14.003);
+});

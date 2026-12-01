@@ -1,6 +1,7 @@
 import { closedAt } from "../city.js";
 import { dkToken } from "../keys.js";
 import { looksViennese } from "./wien.js";
+import { norm } from "./text.js";
 // Address search in Austria outside Vienna's own data (Bára 16. 11. 2026), in Germany, Switzerland and Liechtenstein (17. 11. 2026): Photon of komoot (photon.komoot.io, built
 // on OpenStreetMap, CORS, fair use: search.js asks with its debounce and cancelling, at most one query a pause in
 // typing). Only the results of the asked states (countrycode AT, DE, CH, LI). The items look like RÚIAN's (text, type Ulice / AdresniMisto /
@@ -10,7 +11,7 @@ const MAX = 15;
 // The states' boxes (the results are filtered by their country code as well).
 // Switzerland and Liechtenstein (17. 11. 2026): their places in their own language (lang "default": Genève, Lugano,
 // not Genf, Lauis).
-const BOX = { AT: [9.53, 46.37, 17.16, 49.02], DE: [5.86, 47.27, 15.04, 55.06], CH: [5.95, 45.81, 10.5, 47.81], LI: [9.47, 47.04, 9.64, 47.28], BE: [2.5, 49.49, 6.41, 51.51], LU: [5.73, 49.44, 6.53, 50.19], PL: [14.1, 49.0, 24.2, 54.9], PT: [-31.3, 32.6, -6.18, 42.16], MC: [7.40, 43.72, 7.44, 43.76], CY: [32.2, 34.5, 34.65, 35.75], MT: [13.9, 35.5, 14.9, 36.35], IT: [6.6, 35.4, 18.6, 47.1], SI: [13.37, 45.42, 16.61, 46.88], FI: [19.08, 59.45, 31.59, 70.1], DK: [8.07, 54.55, 15.2, 57.76], LT: [20.93, 53.89, 26.84, 56.45], US: [-122.62, 37.64, -70.65, 42.74], CA: [-79.95, 43.45, -78.95, 44.05] };
+const BOX = { AT: [9.53, 46.37, 17.16, 49.02], DE: [5.86, 47.27, 15.04, 55.06], CH: [5.95, 45.81, 10.5, 47.81], LI: [9.47, 47.04, 9.64, 47.28], BE: [2.5, 49.49, 6.41, 51.51], LU: [5.73, 49.44, 6.53, 50.19], PL: [14.1, 49.0, 24.2, 54.9], PT: [-31.3, 32.6, -6.18, 42.16], MC: [7.40, 43.72, 7.44, 43.76], CY: [32.2, 34.5, 34.65, 35.75], MT: [13.9, 35.5, 14.9, 36.35], IT: [6.6, 35.4, 18.6, 47.1], SI: [13.37, 45.42, 16.61, 46.88], FI: [19.08, 59.45, 31.59, 70.1], DK: [8.07, 54.55, 15.2, 57.76], LT: [20.93, 53.89, 26.84, 56.45], CZ: [12.09, 48.55, 18.86, 51.06], SK: [16.84, 47.73, 22.57, 49.61], US: [-122.62, 37.64, -70.65, 42.74], CA: [-79.95, 43.45, -78.95, 44.05] };
 // The USA and Canada (24. and 25. 11. 2026): only the metros of Washington, New York, Boston, San Francisco and Toronto
 // (the box of one metro of the USA, METROS below; the places of the box outside the metro closed: closedAt),
 // the names as they are (English).
@@ -76,6 +77,15 @@ export async function findPhoton(text, getJSON, signal, countries = ["AT"], near
   return parsePhoton(await getJSON(`${PHOTON}?${new URLSearchParams({ q, limit: "20", lang: countries.every((c) => NATIVE.has(c)) ? "default" : "de", bbox: boxOf(countries, near, q).join(","), ...(near && { lat: near[0].toFixed(4), lon: near[1].toFixed(4) }) })}`, signal), countries, closed);
 }
 
+// Any of the states the app knows (Czechia and Slovakia too: they have their own services, but may be asked about from
+// elsewhere), asked without a box, near the map's centre: a query naming a place of another state than the map's.
+const WORLD = Object.keys(BOX);
+export async function findPhotonWorld(text, getJSON, signal, near = null, closed = closedAt) {
+  const q = String(text || "").trim();
+  if (q.length < 3) return [];
+  return parsePhoton(await getJSON(`${PHOTON}?${new URLSearchParams({ q, limit: "20", lang: "default", ...(near && { lat: near[0].toFixed(4), lon: near[1].toFixed(4) }) })}`, signal), WORLD, closed);
+}
+
 // ---------- the services ----------
 // The states whose Photon the state's own module lists ("photon-de" in countries/DE.js …), the first that fits wins. Denmark's
 // only without the token: with it GSearch asks first (gsearch.js) and Photon only after it.
@@ -107,3 +117,28 @@ export const photonService = {
 export function photonFallback({ id, merge, countries, looksLike }) {
   return { id, merge, looksLike, find: (query, ctx) => photonAt(query, ctx, countries), recover: () => [] };
 }
+
+// The words that only say "street" (a service writes the street without them: "Długa", not "ulica Długa").
+const STREET_WORDS = new Set(["ulica", "ul", "aleja", "al", "plac", "rue", "avenue", "ave", "street", "st", "road", "via", "calle", "strada",
+  "strasse", "str", "platz", "gasse", "allee", "namesti", "straat", "laan", "gata", "vej", "the", "de", "der", "die", "das", "la", "le"]);
+// Does an item answer the whole query: each of its words (not the numbers) is in the item's text.
+const answers = (item, words) => { const text = ` ${norm(item.text)}`; return words.every((w) => text.includes(w)); };
+// Where nothing the state's own services found answers the query (the map in Vienna, "Schönhauser Allee Berlin": only a
+// French "Allée de Berlin" did; user testing 1. 12. 2026), Photon of komoot asks the supported states together, not only
+// the map's. A last resort: one more request, only when the answers do not fit the query, failing quietly.
+export const photonWorldService = {
+  id: "photon-world",
+  label: "Photon",
+  merge: 17,
+  looksLike: () => false,
+  find: (query, ctx) => findPhotonWorld(query, ctx.getJSON, ctx.signal, ctx.near()),
+  recover: () => [],
+  lastResort: {
+    order: 3,
+    when: (query, ctx) => {
+      const all = norm(query).split(" ").filter((w) => w.length >= 2 && !/\d/.test(w));
+      const words = all.filter((w) => !STREET_WORDS.has(w));
+      return all.length >= 2 && words.length > 0 && !ctx.allItems().some((it) => answers(it, words));
+    },
+  },
+};

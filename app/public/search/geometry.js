@@ -20,18 +20,23 @@ export function nearestOnPaths(paths, p) {
   }
   return best?.point || null;
 }
-// The middle of a street: the length-weighted centre of its segments, put back on the street (a street of many
-// pieces, a curved one: the centre itself can lie off it).
+// The middle of a street: the length-weighted centre of its segments, then the middle of the long segment nearest to it
+// (not a vertex: a vertex of a street is often a junction, and a cut there lands on the side street; Ostrožná in Opava,
+// user testing 1. 12. 2026). A street of many pieces, a curved one: the centre itself can lie off it.
 export function streetMiddle(paths) {
   let sx = 0, sy = 0, sl = 0;
   const lat0 = paths?.[0]?.[0]?.[1];
   if (lat0 === undefined) return null;
-  const c = k(lat0);
+  const c = k(lat0), segments = [];
   for (const path of paths) for (let i = 0; i + 1 < path.length; i++) {
     const [ax, ay] = path[i], [bx, by] = path[i + 1];
-    const l = Math.hypot((bx - ax) * c, by - ay);
-    sx += ((ax + bx) / 2) * l; sy += ((ay + by) / 2) * l; sl += l;
+    const l = Math.hypot((bx - ax) * c, by - ay), mid = [(ax + bx) / 2, (ay + by) / 2];
+    segments.push({ l, mid });
+    sx += mid[0] * l; sy += mid[1] * l; sl += l;
   }
-  const centre = sl ? [sx / sl, sy / sl] : paths[0][0];
-  return nearestOnPaths(paths, centre);
+  if (!sl) return nearestOnPaths(paths, paths[0][0]);
+  const centre = [sx / sl, sy / sl], average = sl / segments.length;
+  const long = segments.filter((s) => s.l >= average);
+  const d2 = (s) => ((s.mid[0] - centre[0]) * c) ** 2 + (s.mid[1] - centre[1]) ** 2;
+  return long.reduce((a, s) => (d2(s) < d2(a) ? s : a)).mid;
 }

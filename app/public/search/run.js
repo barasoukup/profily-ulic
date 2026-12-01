@@ -7,7 +7,7 @@
 // The array's order is the order of asking: the state's own services first (the state lists them, looksLike says so),
 // the guesses from the query's letters after them, each only when the ones before found nothing (ctx.found).
 // ctx: getJSON, signal, near() ([lat, lon] of the map's centre), inVienna, inCzechia, listed(id) (the services the state of
-// the map lists), and while asking asked(id), found(...ids) (any of them has items), foundAny(), itemsOf(id).
+// the map lists), and while asking asked(id), found(...ids) (any of them has items), foundAny(), allItems(), itemsOf(id).
 
 const warnAndNothing = (service) => (err) => { console.warn(`hledání ${service.label}`, err); return []; };
 
@@ -19,6 +19,7 @@ export async function runSearch(services, query, ctx) {
     itemsOf: (id) => results.get(id) || [],
     found: (...ids) => ids.some((id) => results.get(id)?.length),
     foundAny: () => [...results.values()].some((items) => items.length),
+    allItems: () => [...results.values()].flat(),
   };
   const ask = async (service) => {
     asked.add(service.id);

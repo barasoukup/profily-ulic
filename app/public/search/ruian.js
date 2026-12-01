@@ -3,7 +3,7 @@
 // Considerate to ČÚZK: nothing under 3 characters (search.js), a stale request is cancelled, recent answers are kept in
 // memory. RÚIAN first only where the map shows Czechia (Bára 26. 11. 2026: ČÚZK only for Czechia); elsewhere it is asked
 // last, when the place's services found nothing (a Czech address typed in Paris), its failure no error.
-import { qs } from "./http.js";
+import { qs, isQueryError } from "./http.js";
 import { nearestOnPaths, streetMiddle } from "./geometry.js";
 
 const RUIAN_SEARCH = "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer";
@@ -64,7 +64,7 @@ export const ruianService = {
   merge: 15,
   looksLike: (_query, ctx) => ctx.inCzechia,
   find: (query, ctx) => ctx.getJSON(suggestUrl(query.trim()), ctx.signal).then(parseSuggestions),
-  recover: (err, _query, ctx) => { if (isOnlyService(ctx)) throw err; return []; },
+  recover: (err, _query, ctx) => { if (isOnlyService(ctx) && !isQueryError(err)) throw err; return []; },
   // Outside Czechia, when nothing else found anything (the Slovak service goes first).
   lastResort: { order: 2, when: (_query, ctx) => !ctx.inCzechia && !ctx.foundAny() },
   locate,

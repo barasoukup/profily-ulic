@@ -29,6 +29,8 @@ export function installPage({ replies = [], center = [50.08, 14.43] }) {
   root.querySelector = (sel) => (sel === "input" ? input : list);
   root.parentNode = { insertBefore() {}, firstChild: null };
   globalThis.document = { activeElement: input, createElement: (tag) => new FakeElement(tag) };
+  const win = new FakeElement("window");
+  globalThis.window = win;
   const realSetTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (fn, ms) => { const h = realSetTimeout(fn, ms); h.unref?.(); return h; };
   globalThis.L = {
@@ -50,8 +52,8 @@ export function installPage({ replies = [], center = [50.08, 14.43] }) {
     return { ok: true, status: 200, json: async () => body };
   };
   return {
-    input, list, map, requests, warns, views,
-    done: () => { globalThis.fetch = realFetch; globalThis.setTimeout = realSetTimeout; console.warn = realWarn; delete globalThis.document; delete globalThis.L; },
+    input, list, map, requests, warns, views, win,
+    done: () => { globalThis.fetch = realFetch; globalThis.setTimeout = realSetTimeout; console.warn = realWarn; delete globalThis.document; delete globalThis.window; delete globalThis.L; },
   };
 }
 

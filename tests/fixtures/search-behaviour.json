@@ -75,16 +75,16 @@
    ],
    "view": [
     [
-     50.081,
-     14.431
+     50.0805,
+     14.4305
     ],
     19
    ],
    "picked": {
     "item": "Mánesova, Kladno",
     "cut": [
-     14.431,
-     50.081
+     14.4305,
+     50.0805
     ]
    },
    "status": null
@@ -216,7 +216,8 @@
    "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/suggest?text=Hauptstra%C3%9Fe+5+Berlin&maxSuggestions=15&f=json",
    "https://photon.komoot.io/api/?q=Hauptstra%C3%9Fe+5+Berlin&limit=20&lang=de&bbox=5.86%2C45.81%2C17.16%2C55.06&lat=50.0800&lon=14.4300",
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ulice_MVSR/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=Hauptstra%C3%9Fe&layers=0&searchFields=STRT_NAME",
-   "https://zbgis.skgeodesy.sk/zbgis/rest/services/RA_Adresne_body/MapServer/find?contains=false&returnGeometry=false&f=json&searchText=Hauptstra%C3%9Fe&layers=0&searchFields=STREETNAME"
+   "https://zbgis.skgeodesy.sk/zbgis/rest/services/RA_Adresne_body/MapServer/find?contains=false&returnGeometry=false&f=json&searchText=Hauptstra%C3%9Fe&layers=0&searchFields=STREETNAME",
+   "https://photon.komoot.io/api/?q=Hauptstra%C3%9Fe+5+Berlin&limit=20&lang=default&lat=50.0800&lon=14.4300"
   ],
   "items": [
    [
@@ -224,8 +225,20 @@
     "Berlin · ulice"
    ],
    [
+    "Unter den Linden",
+    "Berlin · ulice"
+   ],
+   [
     "Unter den Linden 1",
     "1 Berlin · adresa"
+   ],
+   [
+    "Unter den Linden 1",
+    "1 Berlin · adresa"
+   ],
+   [
+    "Unter den Linden",
+    "Wien · ulice"
    ],
    [
     "Unter den Linden",
@@ -1005,7 +1018,8 @@
  "NL mapa: dotaz s Wien, položky PDOK i Vídně naráz": {
   "requests": [
    "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AADRESSENOGD&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=400&propertyName=NAME_STR%2CNAME%2CPLZ%2CONR_VON%2CSHAPE&CQL_FILTER=NAME_STR+ILIKE+%27Prinsengracht%25%27",
-   "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=Prinsengracht+Wien&rows=20&fq=type%3A%28adres+OR+weg+OR+woonplaats%29&fl=weergavenaam%2Ctype%2Ccentroide_ll%2Cstraatnaam"
+   "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=Prinsengracht+Wien&rows=20&fq=type%3A%28adres+OR+weg+OR+woonplaats%29&fl=weergavenaam%2Ctype%2Ccentroide_ll%2Cstraatnaam",
+   "https://photon.komoot.io/api/?q=Prinsengracht+Wien&limit=20&lang=default&lat=52.3700&lon=4.9000"
   ],
   "items": [
    [

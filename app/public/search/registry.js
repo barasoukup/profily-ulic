@@ -7,7 +7,7 @@ import { ruianService } from "./ruian.js";
 import { zbgisService } from "./zbgis.js";
 import { wienService } from "./wien.js";
 import { pdokService } from "./pdok.js";
-import { photonService } from "./photon.js";
+import { photonService, photonWorldService } from "./photon.js";
 import { uugService, uugPhotonService } from "./uug.js";
 import { geopfService } from "./geopf.js";
 import { cartociudadService } from "./cartociudad.js";
@@ -20,6 +20,7 @@ export const SERVICES = [
   ruianService, zbgisService, // together: Czechia and Slovakia are asked at once
   wienService, pdokService, photonService, uugService, uugPhotonService, geopfService, cartociudadService, inadsService,
   gursService, gursPhotonService, ryhtiService, ryhtiPhotonService, gsearchService, gsearchPhotonService,
+  photonWorldService, // last: when nothing found answers the query
 ];
 
 // The service that knows where an item is; an item nobody claims is RÚIAN's.
