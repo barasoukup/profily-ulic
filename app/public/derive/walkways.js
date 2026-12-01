@@ -55,11 +55,19 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
 }
 
 // A cycle track (MTVU 703) takes its direction from the OSM cycleway running in it: one-way
-// tracks ride with their way, two-way tracks split into two halves (keep right).
+// tracks ride with their way, two-way tracks split into two halves (keep right). One surface with several one-way
+// cycleways in it going different ways (Paris, rue de Rivoli: 10.45 m of the Plan de voirie, a way each direction;
+// Bára 30. 11. 2026) is a track per way, the borders halfway between them.
 export function cycleTrack(r, cross, dir) {
-  const c = cross.find((x) => x.t > r.s && x.t < r.e &&
-    (x.way.tags?.highway === "cycleway" || x.way.tags?.bicycle === "designated"));
+  const ways = cross.filter((x) => x.t > r.s && x.t < r.e &&
+    (x.way.tags?.highway === "cycleway" || x.way.tags?.bicycle === "designated")).sort((a, b) => a.t - b.t);
+  const c = ways[0];
   if (!c) return [{ type: "cycle_track", s: r.s, e: r.e, source: "dtm" }];
+  const dirs = ways.map((x) => bikeDir(x.way.tags, x.d, dir));
+  if (ways.length > 1 && dirs.every(Boolean) && new Set(dirs).size > 1) {
+    const borders = [r.s, ...ways.slice(1).map((x, i) => (ways[i].t + x.t) / 2), r.e];
+    return ways.map((x, i) => ({ type: "cycle_track", s: borders[i], e: borders[i + 1], dir: dirs[i], source: "dtm" }));
+  }
   const t = c.way.tags;
   const bd = bikeDir(t, c.d, dir);
   if (bd) {
