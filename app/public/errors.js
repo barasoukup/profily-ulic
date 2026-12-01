@@ -131,8 +131,21 @@ var PROFILY_ERROR_TEXTS = {
   // app deployed again (version.json, never from the cache, names another build than this page's), or is it the network?
   // Without the id (the local server) or without an answer it is the network (review 29. 11. 2026: not "updated" offline).
   var checking = false;
+  // Before the app started, a module that did not load is most often GitHub Pages answering 503 for a few minutes right after
+  // a deploy (Bára 1. 12. 2026: twice that day "the app could not start" until a reload): the page loads itself once more,
+  // after a short pause; at most once a minute (the tab's sessionStorage), so a real outage ends at the message and its button.
+  function retryOnce() {
+    try {
+      var key = "profily-start-retry", last = +sessionStorage.getItem(key) || 0;
+      if (Date.now() - last < 60000) return false;
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch (e) { return false; }
+    setTimeout(function () { location.reload(); }, 1500);
+    return true;
+  }
   function moduleFailed() {
     if (checking) return;
+    if (!window.profilyReady && retryOnce()) { checking = true; return; }
     checking = true;
     var meta = document.querySelector('meta[name="profily-build"]');
     var mine = meta && meta.getAttribute("content");
@@ -156,6 +169,7 @@ var PROFILY_ERROR_TEXTS = {
   }
   // Nothing has started after a while (a module that silently failed): say so.
   window.addEventListener("load", function () {
-    setTimeout(function () { if (!window.profilyReady) show(START); }, 8000);
+    // With the button: it no longer wipes the button of a module that did not load (seen 1. 12. 2026).
+    setTimeout(function () { if (!window.profilyReady && !checking) show(START, T.button); }, 8000);
   });
 })();
