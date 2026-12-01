@@ -17,6 +17,8 @@ fs.mkdirSync(path.join(from, "site-brno/data/parking"), { recursive: true });
 fs.mkdirSync(path.join(from, "site-osm"), { recursive: true });
 fs.writeFileSync(path.join(from, "site-zps.json"), '{"zps":1}');
 fs.writeFileSync(path.join(from, "site-brno/data/parking/a.json"), "{}");
+fs.mkdirSync(path.join(from, "site-praha/data/opendata"), { recursive: true });
+fs.writeFileSync(path.join(from, "site-praha/data/opendata/1_2.json"), "{}");
 fs.writeFileSync(path.join(from, "site-osm/index.json"), "{}");
 fs.writeFileSync(path.join(from, "site-osm/cz.posm"), "x");
 // A copy of the app's sources with a local key file and an agent's working file in it (ignored by git, never on the web).
@@ -35,7 +37,7 @@ const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>
 
 test("sestavení webu: aplikace v profiles/, kořen a přesměrování vedle, data z vstupů", () => {
   for (const f of ["index.html", "404.html", ".nojekyll", "profiles/index.html", "profiles/version.json", "profiles/brno/index.html", "profiles/data/zps.json",
-    "profiles/data/brno/parking/a.json", "profiles/data/osm-pack/cz.posm", "profiles/data/osm-pack/index.json", "profiles/data/README.txt",
+    "profiles/data/brno/parking/a.json", "profiles/data/praha/opendata/1_2.json", "profiles/data/osm-pack/cz.posm", "profiles/data/osm-pack/index.json", "profiles/data/README.txt",
     "profiles/data/LICENSES-AND-SOURCES.md", "profiles/data/LICENCE-A-ZDROJE.md", "profily/index.html", "profile/index.html",
     "profiles/cs/index.html", "profiles/de/index.html", "profiles/en/index.html"]) assert.ok(fs.existsSync(path.join(out, f)), f);
   assert.ok(!fs.existsSync(path.join(out, "profiles/data/built-up-age")), "bez vstupu žádná dlaždice");
@@ -103,4 +105,17 @@ test("sestavení webu: náhledy odkazů podle jazyka, staré adresy jako skuteč
   assert.equal(og(html, "image"), "https://streetspace.eu/profiles/og/en.png");
   // Every page's image is there.
   for (const lang of ["cs", "en", "de", "el", "bg"]) assert.ok(fs.existsSync(path.join(out, `profiles/og/${lang}.png`)), lang);
+});
+
+// The folders of the cities' data as pages.yml builds them (site-<x>/data) and as the app asks for them (data/<x>/…): the
+// rename of the ids to English must not touch them (Prague's open data were missing from 28. 11. to 1. 12. 2026).
+test("sestavení webu: data měst ve složkách, které staví pages.yml a čte aplikace", () => {
+  const yml = fs.readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+  const built = [...new Set([...yml.matchAll(/site-([a-z]+)\/data/g)].map((m) => m[1]))];
+  assert.ok(built.includes("praha"), built.join());
+  const src = fs.readFileSync(new URL("../tools/build_site.mjs", import.meta.url), "utf8");
+  const copied = JSON.parse(src.match(/for \(const id of (\[[^\]]*\])\) \{\s*const dir = own\(`site-\$\{id\}\/data`\)/)[1]);
+  for (const c of built) assert.ok(copied.includes(c), `site-${c}/data se nekopíruje`);
+  const sources = fs.readFileSync(new URL("../app/public/sources.js", import.meta.url), "utf8");
+  assert.match(sources, /data\/praha\/opendata\//);
 });

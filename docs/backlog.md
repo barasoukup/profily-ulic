@@ -471,3 +471,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - plocha cyklistů z Plan de voirie se asi slila do jedné, směr podle OSM;
   - řez má jen 22 m, chybí jižní strana s podloubím.
   - Prověřit, jak se dělí plochy kol z mapy Paříže, a přidat do A/B Paříže.
+## Uživatelské testování živého webu (Fable, 1. 12. 2026)
+Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 středních, 24 drobností; ~35 řezů, počítač i mobil).
+- ~~Pražská otevřená data na webu chyběla (`data/praha/opendata` 404 od 28. 11.: `build_site.mjs` kopíroval `site-prague`)~~ opraveno 1. 12. 2026, hlídá `tests/build-site.test.js`.
+- Rozbalené „zdroje, licence a soukromí“ v patičce vytlačí aplikaci z okna (main i mapa výšky 0, text přes profil); i z `#sources`.
+- Sdílený odkaz dá trochu jiný Stav než klik (Korunní 22,89 → 22,84 m), příjemce návrhu vidí varování o šířce; zaokrouhlení polohy a azimutu v `#cut=`?
+- Hledání jen ve státě, kde je mapa, a neřekne to; našeptávač chvíli ukazuje výsledky předchozího dotazu a Enter vybere starý.
+- Vrstvy „u řezu“ jsou po obnovení stránky nebo přepnutí jazyka zaškrtnuté, ale prázdné, dokud se neklikne nový řez.
+- Hledání „Ostrožná, Opava“ udělá řez na Popské; klik do pole, řeky nebo kolejiště tiše udělá řez 100–300 m daleko.
+- Nepokrytý stát (Londýn): hláška radí kliknout na silnici a vpravo zůstane starý profil pod novou adresou.
+- Sdílený odkaz nese `?lang=` a příjemci natrvalo přepíše jazyk; texty o zdroji dat si u jednoho profilu odporují (New York, Kolín).

@@ -84,7 +84,9 @@ export function buildSite(out, from = ".", env = process.env, appDir = path.join
   fs.copyFileSync(path.join(ROOT, "LICENSES-AND-SOURCES.md"), path.join(data, "LICENCE-A-ZDROJE.md"));
   // One page for the whole Czech Republic: the cities' own data under data/<city>/ (Brno's parking, Plzeň's zones,
   // Prague's open data), the former city sites as pages sending to it (old links keep working).
-  for (const id of ["brno", "plzen", "prague"]) {
+  // (The folders keep the names pages.yml builds and the app asks for, data/praha/opendata: not the cities' ids, whose
+  // English "prague" left Prague without its open data from 28. 11. to 1. 12. 2026.)
+  for (const id of ["brno", "plzen", "praha"]) {
     const dir = own(`site-${id}/data`);
     if (fs.existsSync(dir) && fs.readdirSync(dir).length) fs.cpSync(dir, path.join(data, id), { recursive: true });
   }
