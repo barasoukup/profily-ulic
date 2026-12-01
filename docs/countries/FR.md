@@ -50,3 +50,12 @@ WMS-Raster v Web Mercatoru, `lanes-ortho.js` zdroj `fr`; mimo Francii bílé, pr
   doporučení CEREMA a příručky Paříže 2023, stání podle Paříže, pruhy jen oranžově podle Grand Lyon 2010. **Stání:**
   zákon (Code de la route R417-10, R417-11) volnou šířku nemá, odhad jako v Lucembursku; auto na chodníku je „très
   gênant“. **Značky** `signs-FR/` (úřední díla). **Hledání** Géoplateforme (BAN). Bez paneláků, univerzální vozidla.
+
+## Paříž jako město (1. 12. 2026)
+
+- Paříž je od 1. 12. 2026 město státu FR (`city.js` `STATE_TOWNS.FR`, hranice obce Paříž z GISCO LAU 2024 v
+  `towns-eu.json`, i s Boulogneským a Vincennským lesíkem). Data, texty a normy má po státu (`towns/index.js` přes
+  `like`), mapa povrchů (`towns/france.js` `AREAS.paris`, `?paris=0`) beze změny.
+- Vlastní autobus: RATP Heuliez GX 337 ELEC v nátěru IDFM (`app/public/paris/`, `countries/FR.js` art `paris`);
+  tramvaj neutrální. Kresba a předlohy `evaluation/city-art-paris-amsterdam/`, popis v `docs/illustrations.md`.
+- Řezy v Paříži se od té doby logují s městem `paris` (dřív `france`).

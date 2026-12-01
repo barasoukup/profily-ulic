@@ -25,7 +25,7 @@ test("kontrola zdrojů: každá mapa povrchů má bod, plochy se žádají jen t
 test("kontrola zdrojů: bod mapy leží v jejím modulu", async () => {
   await loadCities();
   C.loadSkTowns(read("towns-sk.json"));
-  C.loadTowns(read("towns-sk.json")); C.loadTowns(read("towns-at.json"));
+  C.loadTowns(read("towns-sk.json")); C.loadTowns(read("towns-at.json")); C.loadTowns(read("towns-eu.json"));
   for (const p of PLAN.filter((x) => x.key)) {
     assert.equal(TOWNS[C.cityAt(...p.at)], TOWNS[p.id], p.key);
     const b = TOWNS[p.id].AREAS?.[p.key]?.box;

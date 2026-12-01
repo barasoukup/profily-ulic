@@ -2,7 +2,7 @@
 // towns/france.js (Paris's Plan de voirie, IGN's BD TOPO), IGN's orthophoto lanes-ortho.js "fr". Sources, norms and
 // signs: evaluation/france/ (SOURCES.md, NORMS.md, ab/).
 import { t } from "../i18n.js";
-import { czechFurniture, TOWN_ART } from "../art.js";
+import { czechFurniture, ownArt, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { franceDetails, franceLook } from "../house-looks.js";
 
@@ -96,7 +96,9 @@ export default {
   orthoEstimate: true,
   besideMax: 25,
   panorama: false,
-  art: { france: { ...czechFurniture, ...atPosts } },
+  // Paris its own bus (RATP's Heuliez GX 337 in the livery of Île-de-France Mobilités, paris/; Bára 1. 12. 2026), its
+  // trams the neutral ones (they run mostly on the outskirts).
+  art: { france: { ...czechFurniture, ...atPosts }, paris: { ...czechFurniture, ...atPosts, ...ownArt(["bus-inbound", "bus-outbound"]) } },
   search: ["geopf"],
   // The regional looks of its old houses (house-looks.js, docs/house-types-europe.md; Bára 23. 11. 2026).
   houseLook: franceLook,

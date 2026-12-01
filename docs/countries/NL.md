@@ -40,3 +40,7 @@ Ortofoto PDOK Luchtfoto `Actueel_orthoHR` (8 cm, WMTS z21 `{z}/{x}/{y}`, `lanes-
   obousměrně; nestojí se vedle cyklopruhu (RVV čl. 23).
 - **Hledání** PDOK Locatieserver (`search/pdok.js`). **Značky** `signs-NL/` (RVV 1990, Commons, bez dodatkových tabulek).
 - **Ilustrace** univerzální: neutrální vozidla, český mobiliář, rakouské označníky.
+- **Amsterdam** je od 1. 12. 2026 město státu NL (`city.js` `STATE_TOWNS.NL`, hranice obce z GISCO LAU 2024 v
+  `towns-eu.json`) s vlastní tramvají GVB 15G (CAF Urbos 100) a autobusem GVB VDL Citea SLF-120 Electric
+  (`app/public/amsterdam/`, `countries/NL.js` art `amsterdam`; `evaluation/city-art-paris-amsterdam/`,
+  `docs/illustrations.md`). Data, texty a normy po státu; řezy se logují s městem `amsterdam` (dřív `netherlands`).

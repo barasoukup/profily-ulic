@@ -2,9 +2,9 @@
 // kept in the repository (boundaries change rarely). One tool for all of them (docs/code-health-plan.md, step 20; before: build_states,
 // build_towns, build_towns_sk/at/us/ca, build_laender, build_regions_cz/be/es):
 //   node tools/build_boundaries.mjs states [id …]       states.json and states-america.json (all, or just the named states)
-//   node tools/build_boundaries.mjs towns [cz sk at us ca] [file.geojson]
-//                                                        towns.json (cz), towns-sk/at/us/ca.json (default: all five; the file is
-//                                                        GISCO's LAU GeoJSON downloaded before, for at); us needs states-america.json first
+//   node tools/build_boundaries.mjs towns [cz sk at eu us ca] [file.geojson]
+//                                                        towns.json (cz), towns-sk/at/eu/us/ca.json (default: all six; the file is
+//                                                        GISCO's LAU GeoJSON downloaded before, for at and eu); us needs states-america.json first
 //   node tools/build_boundaries.mjs regions [cz be es]  regions-cz/be/es.json (default: all three)
 //   node tools/build_boundaries.mjs laender             laender.json (Germany's Länder)
 //   node tools/build_boundaries.mjs all                 all of the above, in this order
@@ -446,10 +446,15 @@ async function buildTownsSk() {
 // none on a click. Simplified to about 30 m, written into app/public/towns-at.json (city.js loadTowns), kept in the
 // repository
 // (`file`: GISCO's LAU GeoJSON downloaded before, else it is fetched)
-async function buildTownsAt(file) {
+// city → LAU id (Gemeindekennziffer)
+const buildTownsAt = (file) => buildLauTowns(file, "towns-at.json", Object.fromEntries(Object.entries({ wien: "90001", graz: "60101", linz: "40101",
+  salzburg: "50101", innsbruck: "70101" }).map(([id, lau]) => [id, `AT_${lau}`])));
+// The cities of other states with illustrations of their own (Bára 1. 12. 2026: Paris and Amsterdam, the most visited
+// abroad; evaluation/city-art-paris-amsterdam/): their municipality from the same LAU file, into app/public/towns-eu.json.
+const buildTownsEu = (file) => buildLauTowns(file, "towns-eu.json", { paris: "FR_75056", amsterdam: "NL_GM0363" });
+// towns: city → GISCO_ID of the LAU 2024.
+async function buildLauTowns(file, name, towns) {
   const URL_LAU = "https://gisco-services.ec.europa.eu/distribution/v2/lau/geojson/LAU_RG_01M_2024_4326.geojson";
-  // city → LAU id (Gemeindekennziffer)
-  const TOWNS = { wien: "90001", graz: "60101", linz: "40101", salzburg: "50101", innsbruck: "70101" };
   const TOL = 0.0003;
 
   // Douglas–Peucker on a ring (degrees; about 30 m), rounded to 5 decimals.
@@ -473,14 +478,14 @@ async function buildTownsAt(file) {
 
   const all = file ? JSON.parse(fs.readFileSync(file, "utf8")) : await (await fetch(URL_LAU, { headers: { "User-Agent": "profily-ulic" } })).json();
   const out = {};
-  for (const [id, lau] of Object.entries(TOWNS)) {
-    const f = all.features.find((x) => x.properties.GISCO_ID === `AT_${lau}`);
-    if (!f) throw new Error(`LAU AT ${lau} (${id}) nenalezena`);
+  for (const [id, lau] of Object.entries(towns)) {
+    const f = all.features.find((x) => x.properties.GISCO_ID === lau);
+    if (!f) throw new Error(`LAU ${lau} (${id}) nenalezena`);
     const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
     out[id] = polys.map((p) => simplify(p[0]));
     console.log(id, f.properties.LAU_NAME, out[id].length, "kruhů", out[id].reduce((a, r) => a + r.length, 0), "bodů");
   }
-  fs.writeFileSync(pub("towns-at.json"), JSON.stringify(out));
+  fs.writeFileSync(pub(name), JSON.stringify(out));
 }
 
 // The boundaries of the American cities the app has illustrations or a surface map of (as the Slovak and
@@ -565,7 +570,7 @@ async function buildTownsCa() {
   fs.writeFileSync(pub("towns-ca.json"), JSON.stringify(out));
 }
 
-const TOWNS_BUILD = { cz: buildTownsCz, sk: buildTownsSk, at: buildTownsAt, us: buildTownsUs, ca: buildTownsCa };
+const TOWNS_BUILD = { cz: buildTownsCz, sk: buildTownsSk, at: buildTownsAt, eu: buildTownsEu, us: buildTownsUs, ca: buildTownsCa };
 
 // ---- regions-*.json: the regions the orthophoto, map lines and cadastres are asked by
 

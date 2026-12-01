@@ -3,7 +3,7 @@
 // Sources, norms and signs: evaluation/netherlands/ (SOURCES.md, NORMS.md, REVIEW.md).
 import { t } from "../i18n.js";
 import { GROUP } from "../norms.js";
-import { TOWN_ART, czechFurniture } from "../art.js";
+import { TOWN_ART, TRAM, czechFurniture, ownArt } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { netherlandsLook } from "../house-looks.js";
 
@@ -95,7 +95,8 @@ export default {
   // The BGT covers all land: a street's surface ends at a front garden or a yard, filled up to the houses within 25 m.
   besideMax: 25,
   panorama: false,
-  art: { netherlands: { ...czechFurniture, ...atPosts } },
+  // Amsterdam its own tram and bus (GVB's 15G and VDL Citea SLF-120 Electric, amsterdam/; Bára 1. 12. 2026).
+  art: { netherlands: { ...czechFurniture, ...atPosts }, amsterdam: { ...czechFurniture, ...atPosts, ...TRAM, ...ownArt(["bus-inbound", "bus-outbound"]) } },
   search: ["pdok"],
   // The regional looks of its old houses (house-looks.js, docs/house-types-europe.md; Bára 23. 11. 2026).
   houseLook: netherlandsLook,

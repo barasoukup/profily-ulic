@@ -168,3 +168,30 @@ test("placeAt: stát, město, ilustrace a zdroje s vlastním územím", async ()
   assert.equal(C.city.credit, C.cityById("slovakia").credit);
   C.setCity("prague");
 });
+
+// Paris and Amsterdam (Bára 1. 12. 2026): cities of their states by GISCO's LAU (towns-eu.json) with their own vehicles,
+// the rest their state's; outside them the state's set with the neutral vehicles.
+test("Paříž a Amsterdam: města podle hranic, vlastní vozidla, jinak sady státu", async () => {
+  const C = await import("../app/public/city.js");
+  const { placeAt, TOWNS } = await import("../app/public/towns/index.js");
+  const { CITY_ART } = await import("../app/public/draw/art.js");
+  await loadCities();
+  C.loadTowns(JSON.parse(read("towns-eu.json")));
+  assert.deepEqual(placeAt(48.8606, 2.3376), { country: "FR", city: "paris", art: "paris", sources: placeAt(48.8606, 2.3376).sources });
+  assert.ok(placeAt(48.8606, 2.3376).sources.includes("paris")); // rue de Rivoli: the surface map stays
+  assert.equal(placeAt(48.892, 2.236).city, "france"); // Puteaux: not Paris
+  assert.equal(placeAt(52.354253, 4.890572).city, "amsterdam"); // Ferdinand Bolstraat
+  assert.equal(placeAt(52.31, 4.87).city, "netherlands"); // Amstelveen
+  assert.equal(TOWNS.paris, TOWNS.france);
+  assert.equal(TOWNS.amsterdam, TOWNS.netherlands);
+  assert.equal(CITY_ART.paris["bus-inbound"], "bus-inbound");
+  assert.equal(CITY_ART.paris["streetcar-inbound"], "../generic/tram-inbound");
+  assert.equal(CITY_ART.amsterdam["streetcar-outbound"], "tram-outbound");
+  assert.equal(CITY_ART.amsterdam["bus-outbound"], "bus-outbound");
+  assert.equal(CITY_ART.france["bus-inbound"], "../generic/bus-inbound");
+  for (const f of ["paris/bus-inbound", "paris/bus-outbound", "amsterdam/bus-inbound", "amsterdam/bus-outbound", "amsterdam/tram-inbound", "amsterdam/tram-outbound"]) assert.ok(read(`${f}.svg`).startsWith("<svg"), f);
+  C.setCity("paris");
+  assert.equal(C.city.country, "FR");
+  assert.equal(C.city.credit, C.cityById("france").credit);
+  C.setCity("prague");
+});

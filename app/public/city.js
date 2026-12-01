@@ -383,18 +383,25 @@ export const STATE_TOWNS = {
   // MassGIS's orthophoto, Boston's guidelines); towns-us.json has both, in this order.
   US: ["washington", "newyork", "sanfrancisco", "boston", "bostonmetro"],
   CA: ["toronto"],
+  // Paris and Amsterdam (Bára 1. 12. 2026): the most visited cities abroad, their own buses and Amsterdam's tram
+  // (towns-eu.json from GISCO's LAU; evaluation/city-art-paris-amsterdam/); everything else their state's.
+  FR: ["paris"],
+  NL: ["amsterdam"],
 };
 const VIEW = { bratislava: [48.1440, 17.1100], kosice: [48.7190, 21.2580], zilina: [49.2230, 18.7400], bystrica: [48.7360, 19.1460], presov: [48.9980, 21.2400],
   nitra: [48.3120, 18.0870], trnava: [48.3774, 17.5883], trencin: [48.8945, 18.0444], martin: [49.0665, 18.9230], poprad: [49.0555, 20.2975],
   piestany: [48.5918, 17.8273], hlohovec: [48.4310, 17.8030], zvolen: [48.5762, 19.1371],
   wien: [48.2085, 16.3731], graz: [47.0707, 15.4395], linz: [48.3059, 14.2862], salzburg: [47.8, 13.045], innsbruck: [47.2654, 11.3927],
-  washington: [38.8977, -77.0365], newyork: [40.758, -73.9855], boston: [42.3603, -71.0578], bostonmetro: [42.3603, -71.0578], toronto: [43.6535, -79.3839], sanfrancisco: [37.7793, -122.4193] };
+  washington: [38.8977, -77.0365], newyork: [40.758, -73.9855], boston: [42.3603, -71.0578], bostonmetro: [42.3603, -71.0578], toronto: [43.6535, -79.3839], sanfrancisco: [37.7793, -122.4193],
+  paris: [48.8566, 2.3522], amsterdam: [52.3727, 4.8933] };
 for (const id of STATE_TOWNS.SK) CITIES[id] = stateTown(id, "slovakia", VIEW[id]);
 for (const id of STATE_TOWNS.AT) CITIES[id] = stateTown(id, "austria", VIEW[id]);
 for (const id of STATE_TOWNS.US) CITIES[id] = stateTown(id, "usa", VIEW[id]);
 // Boston's metro: its data and its rules of width (countries/US.js limitsBoston), not DC's: its texts are Boston's
 // (city.boston.* in locales/<lang>.json; i18n.js TEXT_ALIAS).
 for (const id of STATE_TOWNS.CA) CITIES[id] = stateTown(id, "canada", VIEW[id]);
+for (const id of STATE_TOWNS.FR) CITIES[id] = stateTown(id, "france", VIEW[id]);
+for (const id of STATE_TOWNS.NL) CITIES[id] = stateTown(id, "netherlands", VIEW[id]);
 // San Francisco (26. 11. 2026): its own surface map (towns/sanfrancisco.js) and its own norms (countries/US.js), not DC's
 // (its texts city.sanfrancisco.* in locales/<lang>.json).
 
@@ -479,7 +486,7 @@ export const addStates = (json) => {
   Object.assign(land, Object.fromEntries(entries.filter(([id]) => LAND.test(id)).map(([id, lines]) => [id.slice(5), { lines, at: new Set(lines.flat().map((p) => p.join())) }])));
   states = [...(states || []), ...entries.filter(([id]) => !LAND.test(id)).map(([id, rings]) => ({ ...boxed(id, rings), id: id.replace(PLUS, "") }))];
 };
-// The cities of the other states (towns-sk.json, towns-at.json, towns-us.json; STATE_TOWNS): within their state, else its rest.
+// The cities of the other states (towns-sk.json, towns-at.json, towns-eu.json, towns-us.json; STATE_TOWNS): within their state, else its rest.
 let towns = [];
 export const loadTowns = (json) => { loadSkTowns(json); towns = [...towns.filter((b) => !(b.id in (json || {}))), ...Object.entries(json || {}).filter(([id]) => CITIES[id]).map(([id, rings]) => boxed(id, rings))]; };
 // The state entry of a point: the first ring it lies in; on a coast (GISCO's 1 : 1 M ring cuts off quays and ports: the
