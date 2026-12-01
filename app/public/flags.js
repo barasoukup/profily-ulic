@@ -123,7 +123,7 @@ export const FLAGS = [
 
   // ---- the user's own choices and comparison switches
   option("aimodel", "?aimodel=<soubor>", "street", "Jiný soubor modelu obrub v ai/ (srovnání menšího modelu na týchž řezech).", "2026-11-19", "evaluation/orthophoto/REPORT.md"),
-  option("lang", "?lang=<jazyk>", "podle prohlížeče", "Jazyk rozhraní (cs, sk, en, de a další); zapamatuje se a z adresy zmizí.", "2026-11-12"),
+  option("lang", "?lang=<jazyk>", "podle prohlížeče", "Jazyk rozhraní (cs, sk, en, de a další); platí pro tuto návštěvu (kartu) a z adresy zmizí; natrvalo se pamatuje jen volba v nabídce (Fable 1. 12. 2026).", "2026-11-12"),
   option("surfacemap", "?surfacemap=0", "zapnuto", "Odhad z ortofota a OSM i tam, kde odpovídá technická mapa (porovnání obou).", "2026-11-18"),
   option("city", "?city=<id>", "podle místa řezu", "Stará adresa města (/brno/ …) otevře mapu nad ním.", "2026-11-10"),
   option("ortho", "?ortho=0", "zapnuto", "Pruhy a krajnice z čar na ortofotu; vypnuto: profil z pravidel.", "2026-11-11"),

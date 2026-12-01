@@ -84,7 +84,9 @@ var PROFILY_ERROR_TEXTS = {
   var known = function (l) { return !!l && TEXTS.hasOwnProperty(l); };
   try {
     var asked = /[?&]lang=([a-z]{2})\b/.exec(location.search);
-    var saved = localStorage.getItem("profily-lang");
+    var visit = null; // the language of this visit's link (i18n.js: ?lang= holds for the tab)
+    try { visit = sessionStorage.getItem("profily-lang"); } catch (e) {}
+    var saved = known(visit) ? visit : localStorage.getItem("profily-lang");
     var browser = navigator.languages || [navigator.language || ""];
     var first = "";
     for (var i = 0; i < browser.length && !first; i++) { var m = /^([a-z]{2})\b/i.exec(browser[i] || ""); if (m && known(m[1].toLowerCase())) first = m[1].toLowerCase(); }

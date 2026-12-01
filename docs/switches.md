@@ -122,7 +122,7 @@ Jazyk, město, odkud číst OSM, sítě pod zemí a srovnávací přepínače.
 | `?aimodel=<soubor>` | `street` | Jiný soubor modelu obrub v ai/ (srovnání menšího modelu na týchž řezech). | 2026-11-19 | `evaluation/orthophoto/REPORT.md` |
 | `?city=<id>` | `podle místa řezu` | Stará adresa města (/brno/ …) otevře mapu nad ním. | 2026-11-10 | – |
 | `?gable=0|1|full` | `zapnuto, uříznutý štít` | Obrys štítu u štítových domů: 0 vypne, full celý souměrný, 1 i u ostatních vzhledů. | 2026-11-23 | `evaluation/archive/regional-buildings/REPORT.md` |
-| `?lang=<jazyk>` | `podle prohlížeče` | Jazyk rozhraní (cs, sk, en, de a další); zapamatuje se a z adresy zmizí. | 2026-11-12 | – |
+| `?lang=<jazyk>` | `podle prohlížeče` | Jazyk rozhraní (cs, sk, en, de a další); platí pro tuto návštěvu (kartu) a z adresy zmizí; natrvalo se pamatuje jen volba v nabídce (Fable 1. 12. 2026). | 2026-11-12 | – |
 | `?networks=1` | `vypnuto` | Zapne sítě pod zemí (Praha), dokud je uživatel nevypne. | 2026-11-12 | – |
 | `?ortho=0` | `zapnuto` | Pruhy a krajnice z čar na ortofotu; vypnuto: profil z pravidel. | 2026-11-11 | – |
 | `?osm=r2|pack` | `web: R2 a záloha na Pages, lokálně dlaždice` | Odkud se čtou balíky OSM (R2, soubory lokálního serveru). | 2026-11-16 | `evaluation/osm-r2/REPORT.md` |

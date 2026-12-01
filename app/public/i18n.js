@@ -6,7 +6,7 @@
 // (Weblate, Crowdin) read; a new text: node tools/i18n_add.mjs <key> "<cs>" "<en>". The language is never the state of
 // the cut (city.country): a German interface on a cut in Prague shows Czech signs, rules and data. {name} in a text
 // takes vars.name.
-// The language: ?lang=sk in the address, else the visitor's last choice, else the browser's: the first of its
+// The language: ?lang=sk in the address (for that visit), else the visitor's last choice, else the browser's: the first of its
 // languages that the app speaks, English for everyone else (Bára). Changing it reloads the page (the cut and the
 // design are kept in localStorage), so modules may translate their tables once, when they load.
 // Only the page's language is loaded (locales/<lang>.json, by a top-level await: the modules importing i18n.js wait
@@ -26,11 +26,16 @@ const KEY = "profily-lang";
 function pick() {
   if (globalThis.PROFILY_LANG) return globalThis.PROFILY_LANG;
   if (typeof location === "undefined") return "cs";
+  // ?lang= of a link (a language's page /profiles/<lang>/ sends it) holds for this visit, the tab's session, and leaves the
+  // address at once, so a shared link or a copied position does not carry it; the visitor's own choice stays (Fable
+  // 1. 12. 2026: a link with ?lang= changed the recipient's language for good and went on in every link they shared).
   const asked = flag("lang");
   if (Object.hasOwn(LANGS, asked ?? "")) {
-    try { localStorage.setItem(KEY, asked); } catch {}
+    try { sessionStorage.setItem(KEY, asked); } catch {}
+    if (typeof history !== "undefined") history.replaceState(history.state, "", addressWithout("lang"));
     return asked;
   }
+  try { if (Object.hasOwn(LANGS, sessionStorage.getItem(KEY) ?? "")) return sessionStorage.getItem(KEY); } catch {}
   try { if (Object.hasOwn(LANGS, localStorage.getItem(KEY) ?? "")) return localStorage.getItem(KEY); } catch {}
   const browser = (typeof navigator !== "undefined" && (navigator.languages || [navigator.language])) || [];
   // A browser that tells no language gets English too, as one whose languages the app has none of (Bára 27. 11. 2026).
@@ -134,7 +139,7 @@ export const readNum = (text) => (/^\s*-?\d*[,.]?\d+\s*$/.test(text) ? Number(te
 const listeners = [];
 export const onLangChange = (cb) => listeners.push(cb);
 export async function setLang(l) {
-  try { localStorage.setItem(KEY, l); } catch {}
+  try { localStorage.setItem(KEY, l); sessionStorage.removeItem(KEY); } catch {}
   const href = addressWithout("lang");
   if (!listeners.length) { if (href === location.href) location.reload(); else location.replace(href); return; }
   history.replaceState(history.state, "", href);
