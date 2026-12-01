@@ -311,3 +311,45 @@ Název: **Street Profiles: cross-sections of streets from OSM and open city data
 > Street Profiles (https://streetspace.eu/profiles/) draws a street's cross-section from façade to façade with one
 > click, from city surface maps, orthophotos and OSM tags (lanes, bus lanes, cycleways, parking:*, sidewalks, tram
 > tracks). It covers much of Europe and a few American cities; open source (MIT). By Bara Soukup.
+
+### Reddit (pravidla skupin nešly načíst, Reddit blokuje automatické čtení: před odesláním je Bára projde v postranním panelu skupiny)
+Obecně: textový příspěvek (ne jen odkaz), vlastní účet s historií, odpovídat na komentáře, jedna skupina denně.
+
+**r/openstreetmap** (nejvstřícnější; nadpis):
+*I made a tool that turns OSM street tagging into a cross-section, façade to façade*
+> Click a street and Street Profiles draws its cross-section: sidewalks, trees, parking, cycle tracks, tram tracks,
+> bus and traffic lanes. Widths come from city surface maps where they exist (Paris, Amsterdam, Vienna, Washington,
+> Prague…), otherwise from orthophotos; what each strip is comes from OSM tags (`lanes`, `lanes:bus`, `cycleway:*`,
+> `parking:*`, `sidewalk:*`…). It's a quick way to see missing tags: on 1st Avenue in NYC the untagged parking shows
+> up as an unused strip.
+>
+> Covers much of Europe and a few US cities. Free, open source (MIT), no login: https://streetspace.eu/profiles/
+>
+> Example: [Rue de Rivoli, Paris](https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122).
+> Feedback on how it reads tags is very welcome.
+
+**r/gis** (technický úhel; nadpis):
+*Street cross-sections from open data: combining city surface maps, orthophotos and OSM*
+> A side project: click a street and get its cross-section from façade to façade. The interesting part was combining
+> sources that differ by country: municipal surface/planimetric maps where available (Paris's Plan de voirie,
+> Amsterdam, Vienna, DC, NYC planimetrics, Czech technical maps), national orthophotos (WMS/WMTS) for an estimate
+> elsewhere, and OSM for what each strip is. Every strip says which source it came from.
+>
+> Runs in the browser, OSM from our own vector tiles (no Overpass), open source (MIT):
+> https://streetspace.eu/profiles/ (example: [New York Avenue, Washington](https://streetspace.eu/profiles/#cut=38.899555,-77.031511,66.4,22.0,22.0,74100353))
+>
+> Happy to talk about the data side.
+
+**r/urbanism** (úhel: kolik místa ulice komu dává; nadpis):
+*How much of your street goes to cars? A tool that measures it from façade to façade*
+> Street Profiles draws a street's cross-section from open data and shows the share of space for walking, cycling,
+> transit, moving and parked cars, and greenery. You can then sketch a redesign next to today's street and compare.
+>
+> Example: [Rue de Rivoli, Paris](https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122),
+> after its cycle tracks. Covers much of Europe and a few US cities, free and open source:
+> https://streetspace.eu/profiles/
+>
+> Where a city publishes no surface map the widths are only an estimate; the app says so.
+
+Nedoporučuji: r/urbanplanning (pro odborníky, vlastní projekty obvykle maže), r/fuckcars (velký dosah, ale hlavně memy;
+jen kdyby se ozval někdo jiný).
