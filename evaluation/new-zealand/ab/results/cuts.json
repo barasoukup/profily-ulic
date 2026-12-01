@@ -1,0 +1,2870 @@
+[
+ {
+  "id": "we2",
+  "town": "wellington",
+  "lat": -41.296539,
+  "lon": 174.775233,
+  "A": {
+   "name": "Abel Smith Street",
+   "lat": -41.296596646699555,
+   "lon": 174.77520099653918,
+   "bearing": -67.2218761647218,
+   "span": {
+    "left": 7.72,
+    "right": 11.03
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.75,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     2,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Abel Smith Street",
+   "lat": -41.296596646699555,
+   "lon": 174.77520099653918,
+   "bearing": -67.2218761647218,
+   "span": {
+    "left": 7.72,
+    "right": 11.03
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.9,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.3,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.55,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we3",
+  "town": "wellington",
+  "lat": -41.282003,
+  "lon": 174.779715,
+  "A": {
+   "name": "Lady Elizabeth Lane",
+   "lat": -41.281884082616585,
+   "lon": 174.77949047578764,
+   "bearing": 34.99521128959738,
+   "span": {
+    "left": 1.37,
+    "right": 7.38
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "lane",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Lady Elizabeth Lane",
+   "lat": -41.281884082616585,
+   "lon": 174.77949047578764,
+   "bearing": 34.99521128959738,
+   "span": {
+    "left": 1.37,
+    "right": 7.38
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "lane",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we5",
+  "town": "wellington",
+  "lat": -41.288037,
+  "lon": 174.773808,
+  "A": {
+   "name": "Boulcott Street",
+   "lat": -41.287947599819915,
+   "lon": 174.77389264010804,
+   "bearing": 24.41248104382164,
+   "span": {
+    "left": 8.72,
+    "right": 7.93
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     5.75,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.9,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Boulcott Street",
+   "lat": -41.287947599819915,
+   "lon": 174.77389264010804,
+   "bearing": 24.41248104382164,
+   "span": {
+    "left": 8.72,
+    "right": 7.93
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.3,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.27,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.27,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.8,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we6",
+  "town": "wellington",
+  "lat": -41.301284,
+  "lon": 174.774085,
+  "A": {
+   "name": "Taranaki Street",
+   "lat": -41.30156101232222,
+   "lon": 174.77395783538705,
+   "bearing": -7.184410367207677,
+   "span": {
+    "left": 14.07,
+    "right": 8.48
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     3.09,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     7.7,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     5.25,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Taranaki Street",
+   "lat": -41.30156101232222,
+   "lon": 174.77395783538705,
+   "bearing": -7.184410367207677,
+   "span": {
+    "left": 10.97,
+    "right": 8.48
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     7.7,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     5.25,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we7",
+  "town": "wellington",
+  "lat": -41.303544,
+  "lon": 174.77899,
+  "A": {
+   "name": "King Street",
+   "lat": -41.30349337072428,
+   "lon": 174.7788892325541,
+   "bearing": -76.26353947499084,
+   "span": {
+    "left": 9.12,
+    "right": 10.73
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     6.35,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     8,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "King Street",
+   "lat": -41.30349337072428,
+   "lon": 174.7788892325541,
+   "bearing": -76.26353947499084,
+   "span": {
+    "left": 9.12,
+    "right": 10.73
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     6.35,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     8,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we12",
+  "town": "wellington",
+  "lat": -41.282902,
+  "lon": 174.768428,
+  "A": {
+   "name": "Manuka Path",
+   "lat": -41.28287403670758,
+   "lon": 174.7684531269314,
+   "bearing": -55.79234023490835,
+   "sources": {},
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     1.5,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Manuka Path",
+   "lat": -41.28287403670758,
+   "lon": 174.7684531269314,
+   "bearing": -55.79234023490835,
+   "sources": {},
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     1.5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we14",
+  "town": "wellington",
+  "lat": -41.293043,
+  "lon": 174.774389,
+  "A": {
+   "name": "Ghuznee Street",
+   "lat": -41.29287316390726,
+   "lon": 174.77448063961265,
+   "bearing": -67.79751415989759,
+   "span": {
+    "left": 11.02,
+    "right": 8.78
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     1.75,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     5.55,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Ghuznee Street",
+   "lat": -41.29287316390726,
+   "lon": 174.77448063961265,
+   "bearing": -67.79751415989759,
+   "span": {
+    "left": 11.02,
+    "right": 8.78
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     5.9,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.17,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.17,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     5.55,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we16",
+  "town": "wellington",
+  "lat": -41.290637,
+  "lon": 174.763805,
+  "A": {
+   "name": "Kelburn Parade",
+   "lat": -41.29064714643538,
+   "lon": 174.76375296610368,
+   "bearing": -14.455097214977014,
+   "span": {
+    "left": 15.62,
+    "right": 12.38
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     6.85,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ],
+    [
+     "paved_area",
+     9.65,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Kelburn Parade",
+   "lat": -41.29064714643538,
+   "lon": 174.76375296610368,
+   "bearing": -14.455097214977014,
+   "span": {
+    "left": 15.62,
+    "right": 12.38
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     4.95,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.67,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.67,
+     "osm"
+    ],
+    [
+     "paved_area",
+     9.7,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we18",
+  "town": "wellington",
+  "lat": -41.288061,
+  "lon": 174.773983,
+  "A": {
+   "name": "Boulcott Street",
+   "lat": -41.28794759973846,
+   "lon": 174.77389264015693,
+   "bearing": 24.412473111983736,
+   "span": {
+    "left": 8.72,
+    "right": 7.93
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     5.7,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.95,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Boulcott Street",
+   "lat": -41.28794759973846,
+   "lon": 174.77389264015693,
+   "bearing": 24.412473111983736,
+   "span": {
+    "left": 8.72,
+    "right": 7.93
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.3,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.27,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.27,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.8,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we19",
+  "town": "wellington",
+  "lat": -41.280383,
+  "lon": 174.769876,
+  "A": {
+   "name": "Botanic Gardens Public Access",
+   "lat": -41.28033142817969,
+   "lon": 174.76992599623827,
+   "bearing": -53.74195569269172,
+   "span": {
+    "left": 1.37,
+    "right": 3.37
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "access_road",
+     2.75,
+     "estimate"
+    ],
+    [
+     "green",
+     2,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Botanic Gardens Public Access",
+   "lat": -41.28033142817969,
+   "lon": 174.76992599623827,
+   "bearing": -53.74195569269172,
+   "span": {
+    "left": 2.82,
+    "right": 3.37
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "access_road",
+     4.2,
+     "estimate"
+    ],
+    [
+     "green",
+     2,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we21",
+  "town": "wellington",
+  "lat": -41.279429,
+  "lon": 174.761792,
+  "A": {
+   "name": "Orangi Kaupapa Road",
+   "lat": -41.27940906657139,
+   "lon": 174.76190106048588,
+   "bearing": 75.4704867844022,
+   "span": {
+    "left": 20.78,
+    "right": 7.68
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "unknown",
+     7.85,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ],
+    [
+     "unknown",
+     2.2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.9,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Orangi Kaupapa Road",
+   "lat": -41.27940906657139,
+   "lon": 174.76190106048588,
+   "bearing": 75.4704867844022,
+   "span": {
+    "left": 20.78,
+    "right": 7.68
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     7.85,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     5.35,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.12,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.12,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.75,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we22",
+  "town": "wellington",
+  "lat": -41.272091,
+  "lon": 174.775857,
+  "A": {
+   "name": "Goring Street",
+   "lat": -41.27217224573999,
+   "lon": 174.77597134418903,
+   "bearing": 43.199566126554,
+   "span": {
+    "left": 10.52,
+    "right": 6.98
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     1.8,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.7,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.7,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.3,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Goring Street",
+   "lat": -41.27217224573999,
+   "lon": 174.77597134418903,
+   "bearing": 43.199566126554,
+   "span": {
+    "left": 10.52,
+    "right": 6.98
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     7.8,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.85,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.85,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we23",
+  "town": "wellington",
+  "lat": -41.289955,
+  "lon": 174.797069,
+  "A": {
+   "name": "Oriental Parade",
+   "lat": -41.28997516207924,
+   "lon": 174.79712805329274,
+   "bearing": 24.291939635435376,
+   "span": {
+    "left": 15.47,
+    "right": 8.13
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "shared_path",
+     2.5,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     1.6,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.65,
+     "osm"
+    ],
+    [
+     "parking",
+     2.5,
+     "osm"
+    ],
+    [
+     "lane",
+     1.85,
+     "osm"
+    ],
+    [
+     "median",
+     2.1,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.9,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Oriental Parade",
+   "lat": -41.28997516207924,
+   "lon": 174.79712805329274,
+   "bearing": 24.291939635435376,
+   "span": {
+    "left": 15.47,
+    "right": 8.13
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "shared_path",
+     2.5,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     1.6,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.65,
+     "osm"
+    ],
+    [
+     "parking",
+     2.5,
+     "osm"
+    ],
+    [
+     "lane",
+     1.85,
+     "osm"
+    ],
+    [
+     "median",
+     2.1,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.9,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we26",
+  "town": "wellington",
+  "lat": -41.292748,
+  "lon": 174.795338,
+  "A": {
+   "name": "Telford Terrace",
+   "lat": -41.29291115032311,
+   "lon": 174.79537888670768,
+   "bearing": 79.26615851222905,
+   "span": {
+    "left": 4.17,
+    "right": 5.73
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     1.45,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.95,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Telford Terrace",
+   "lat": -41.29291115032311,
+   "lon": 174.79537888670768,
+   "bearing": 79.26615851222905,
+   "span": {
+    "left": 4.17,
+    "right": 5.73
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     1.45,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.05,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.05,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.35,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we27",
+  "town": "wellington",
+  "lat": -41.286705,
+  "lon": 174.757783,
+  "A": {
+   "name": "Glenmore Street",
+   "lat": -41.28671268342313,
+   "lon": 174.75818169880128,
+   "bearing": 1.4592751575226273,
+   "span": {
+    "left": 7.27,
+    "right": 9.68
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.25,
+     "estimate"
+    ],
+    [
+     "sharrow_lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     1.25,
+     "estimate"
+    ],
+    [
+     "cycle_track↓",
+     2.2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Glenmore Street",
+   "lat": -41.28671268342313,
+   "lon": 174.75818169880128,
+   "bearing": 1.4592751575226273,
+   "span": {
+    "left": 7.27,
+    "right": 9.68
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ],
+    [
+     "sharrow_lane↑",
+     4.5,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.5,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     1.25,
+     "estimate"
+    ],
+    [
+     "cycle_track↓",
+     1.95,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we29",
+  "town": "wellington",
+  "lat": -41.298526,
+  "lon": 174.78128,
+  "A": {
+   "name": "Cambridge Terrace",
+   "lat": -41.298573753597736,
+   "lon": 174.781136653327,
+   "bearing": 23.112660502552266,
+   "span": {
+    "left": 9.77,
+    "right": 23.13
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.15,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "bus_bike↑",
+     2.42,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.42,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.42,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "cycle_track",
+     3,
+     "osm"
+    ],
+    [
+     "paved_area",
+     1.35,
+     "estimate"
+    ],
+    [
+     "green",
+     1.89,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.16,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     4.6,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Cambridge Terrace",
+   "lat": -41.298573753597736,
+   "lon": 174.781136653327,
+   "bearing": 23.112660502552266,
+   "span": {
+    "left": 9.77,
+    "right": 23.13
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.1,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "bus_bike↑",
+     2.77,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.77,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.77,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "cycle_track",
+     3,
+     "osm"
+    ],
+    [
+     "paved_area",
+     1.35,
+     "estimate"
+    ],
+    [
+     "green",
+     1.89,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.16,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     4.6,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we30",
+  "town": "wellington",
+  "lat": -41.280853,
+  "lon": 174.776852,
+  "A": {
+   "name": "Stout Street",
+   "lat": -41.28090718297708,
+   "lon": 174.77688194182977,
+   "bearing": 54.949260745142794,
+   "span": {
+    "left": 9.07,
+    "right": 10.93
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     5.7,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     7.55,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Stout Street",
+   "lat": -41.28090718297708,
+   "lon": 174.77688194182977,
+   "bearing": 54.949260745142794,
+   "span": {
+    "left": 9.07,
+    "right": 10.93
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     5.7,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     7.55,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we31",
+  "town": "wellington",
+  "lat": -41.285256,
+  "lon": 174.767436,
+  "A": {
+   "name": "Upland Road",
+   "lat": -41.285377,
+   "lon": 174.767316,
+   "bearing": -61.15492793871337,
+   "span": {
+    "left": 3.5,
+    "right": 7.18
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "unknown",
+     1.98,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     1.9,
+     "estimate"
+    ],
+    [
+     "green",
+     0.8,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Upland Road",
+   "lat": -41.285377,
+   "lon": 174.767316,
+   "bearing": -61.15492793871337,
+   "span": {
+    "left": 3.5,
+    "right": 7.18
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "unknown",
+     1.98,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     1.9,
+     "estimate"
+    ],
+    [
+     "green",
+     0.8,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we32",
+  "town": "wellington",
+  "lat": -41.295161,
+  "lon": 174.772756,
+  "A": {
+   "name": "Walter Street",
+   "lat": -41.29523930243439,
+   "lon": 174.77298821788892,
+   "bearing": 24.02704168890509,
+   "span": {
+    "left": 6.37,
+    "right": 8.73
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Walter Street",
+   "lat": -41.29523930243439,
+   "lon": 174.77298821788892,
+   "bearing": 24.02704168890509,
+   "span": {
+    "left": 6.37,
+    "right": 5.43
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     1.85,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.62,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.62,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.7,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we33",
+  "town": "wellington",
+  "lat": -41.280802,
+  "lon": 174.770994,
+  "A": {
+   "name": "Wesley Road",
+   "lat": -41.28086917736738,
+   "lon": 174.77086290879686,
+   "bearing": -34.11148352574945,
+   "span": {
+    "left": 14.87,
+    "right": 7.28
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     2.53,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.25,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.51,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     0.85,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.5,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Wesley Road",
+   "lat": -41.28086917736738,
+   "lon": 174.77086290879686,
+   "bearing": -34.11148352574945,
+   "span": {
+    "left": 14.87,
+    "right": 7.28
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     2.53,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.25,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.51,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     0.65,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.85,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.85,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we34",
+  "town": "wellington",
+  "lat": -41.295971,
+  "lon": 174.783034,
+  "A": {
+   "name": "Kent Terrace",
+   "lat": -41.29594374872352,
+   "lon": 174.78294907861968,
+   "bearing": 22.989478072604005,
+   "span": {
+    "left": 20.73,
+    "right": 11.08
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "cycle_track↑",
+     1.45,
+     "estimate"
+    ],
+    [
+     "cycle_track↓",
+     1.45,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ],
+    [
+     "unknown",
+     0.45,
+     "estimate"
+    ],
+    [
+     "green",
+     5.55,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.8,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.51,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.51,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.51,
+     "osm"
+    ],
+    [
+     "bus_bike↓",
+     2.51,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.05,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Kent Terrace",
+   "lat": -41.29594374872352,
+   "lon": 174.78294907861968,
+   "bearing": 22.989478072604005,
+   "span": {
+    "left": 20.73,
+    "right": 11.08
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "cycle_track↑",
+     1.38,
+     "estimate"
+    ],
+    [
+     "cycle_track↓",
+     1.38,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.15,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.45,
+     "estimate"
+    ],
+    [
+     "green",
+     5.55,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.6,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.67,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.67,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.67,
+     "osm"
+    ],
+    [
+     "bus_bike↓",
+     2.67,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.6,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we35",
+  "town": "wellington",
+  "lat": -41.277298,
+  "lon": 174.75605,
+  "A": {
+   "name": "Curtis Street",
+   "lat": -41.277199617404136,
+   "lon": 174.75562205325136,
+   "bearing": 16.901600843525838,
+   "span": {
+    "left": 5.72,
+    "right": 9.23
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.35,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.35,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Curtis Street",
+   "lat": -41.277199617404136,
+   "lon": 174.75562205325136,
+   "bearing": 16.901600843525838,
+   "span": {
+    "left": 5.72,
+    "right": 9.23
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.3,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.32,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.32,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we37",
+  "town": "wellington",
+  "lat": -41.28377,
+  "lon": 174.772323,
+  "A": {
+   "name": "Clifton Terrace",
+   "lat": -41.28370454476654,
+   "lon": 174.77269619920264,
+   "bearing": -13.052689771273167,
+   "span": {
+    "left": 8.27,
+    "right": 4.83
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane",
+     4.55,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.55,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Clifton Terrace",
+   "lat": -41.28370454476654,
+   "lon": 174.77269619920264,
+   "bearing": -13.052689771273167,
+   "span": {
+    "left": 8.27,
+    "right": 4.83
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane",
+     4.55,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.55,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we39",
+  "town": "wellington",
+  "lat": -41.296017,
+  "lon": 174.75613,
+  "A": {
+   "name": "Mount Pleasant Road",
+   "lat": -41.2957989111176,
+   "lon": 174.75618538827996,
+   "bearing": -79.12603832690091,
+   "span": {
+    "left": 5.77,
+    "right": 2.73
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     3,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.75,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.75,
+     "osm"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Mount Pleasant Road",
+   "lat": -41.2957989111176,
+   "lon": 174.75618538827996,
+   "bearing": -79.12603832690091,
+   "span": {
+    "left": 5.77,
+    "right": 2.28
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     3.7,
+     "estimate"
+    ],
+    [
+     "lane",
+     4.35,
+     "osm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we43",
+  "town": "wellington",
+  "lat": -41.288503,
+  "lon": 174.757044,
+  "A": {
+   "name": "Glenmore Street",
+   "lat": -41.28855699325286,
+   "lon": 174.75709199325286,
+   "bearing": -37.106264052745225,
+   "span": {
+    "left": 9.97,
+    "right": 6
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "cycle_lane↑",
+     1.5,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "sharrow_lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "unknown",
+     1.98,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Glenmore Street",
+   "lat": -41.28855699325286,
+   "lon": 174.75709199325286,
+   "bearing": -37.106264052745225,
+   "span": {
+    "left": 7.62,
+    "right": 7.08
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.65,
+     "estimate"
+    ],
+    [
+     "cycle_lane↑",
+     1.5,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.77,
+     "osm"
+    ],
+    [
+     "sharrow_lane↓",
+     3.77,
+     "osm"
+    ],
+    [
+     "unknown",
+     2,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we44",
+  "town": "wellington",
+  "lat": -41.292529,
+  "lon": 174.796967,
+  "A": {
+   "name": "Southern Walkway",
+   "lat": -41.29237153577769,
+   "lon": 174.7969930036472,
+   "bearing": -82.87977313039384,
+   "sources": {},
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Southern Walkway",
+   "lat": -41.29237153577769,
+   "lon": 174.7969930036472,
+   "bearing": -82.87977313039384,
+   "sources": {},
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we47",
+  "town": "wellington",
+  "lat": -41.294031,
+  "lon": 174.762652,
+  "A": {
+   "name": "Semeloff Terrace",
+   "lat": -41.29392742153157,
+   "lon": 174.76286765386467,
+   "bearing": -32.4147077976283,
+   "sources": {},
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Semeloff Terrace",
+   "lat": -41.29392742153157,
+   "lon": 174.76286765386467,
+   "bearing": -32.4147077976283,
+   "sources": {},
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we48",
+  "town": "wellington",
+  "lat": -41.291941,
+  "lon": 174.779492,
+  "A": {
+   "name": "Taranaki Street",
+   "lat": -41.291823568558314,
+   "lon": 174.77923081796666,
+   "bearing": 23.376099352190383,
+   "span": {
+    "left": 16.97,
+    "right": 14.08
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.05,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     1.45,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     7.55,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Taranaki Street",
+   "lat": -41.291823568558314,
+   "lon": 174.77923081796666,
+   "bearing": 23.376099352190383,
+   "span": {
+    "left": 16.97,
+    "right": 14.08
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.7,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.8,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     7.55,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "we50",
+  "town": "wellington",
+  "lat": -41.282996,
+  "lon": 174.762092,
+  "A": {
+   "name": "Orangi Kaupapa Road",
+   "lat": -41.28317644169412,
+   "lon": 174.76192866652585,
+   "bearing": -55.596621012252974,
+   "span": {
+    "left": 2.72,
+    "right": 8.33
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "lane↑",
+     2.52,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.52,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Orangi Kaupapa Road",
+   "lat": -41.28317644169412,
+   "lon": 174.76192866652585,
+   "bearing": -55.596621012252974,
+   "span": {
+    "left": 2.57,
+    "right": 4.58
+   },
+   "sources": {
+    "skEdges": "wcc-kerb",
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "lane",
+     4.9,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "au2",
+  "town": "auckland",
+  "lat": -36.858461,
+  "lon": 174.767042,
+  "A": {
+   "name": "Northwestern Motorway",
+   "lat": -36.85848657329566,
+   "lon": 174.76709735493844,
+   "bearing": 29.83550871026396,
+   "span": {
+    "left": 27.85,
+    "right": -14.01
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "lane↑",
+     3.93,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.93,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.93,
+     "osm"
+    ],
+    [
+     "unknown",
+     2.03,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Northwestern Motorway",
+   "lat": -36.85848657329566,
+   "lon": 174.76709735493844,
+   "bearing": 29.83550871026396,
+   "span": {
+    "left": 27.85,
+    "right": -14.01
+   },
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "lane↑",
+     3.93,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.93,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.93,
+     "osm"
+    ],
+    [
+     "unknown",
+     2.03,
+     "estimate"
+    ]
+   ]
+  }
+ }
+]

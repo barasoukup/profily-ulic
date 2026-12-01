@@ -1,0 +1,326 @@
+[
+ {
+  "id": "we1",
+  "town": "wellington",
+  "lat": -41.299062,
+  "lon": 174.769056
+ },
+ {
+  "id": "we2",
+  "town": "wellington",
+  "lat": -41.296539,
+  "lon": 174.775233
+ },
+ {
+  "id": "we3",
+  "town": "wellington",
+  "lat": -41.282003,
+  "lon": 174.779715
+ },
+ {
+  "id": "we4",
+  "town": "wellington",
+  "lat": -41.298202,
+  "lon": 174.778127
+ },
+ {
+  "id": "we5",
+  "town": "wellington",
+  "lat": -41.288037,
+  "lon": 174.773808
+ },
+ {
+  "id": "we6",
+  "town": "wellington",
+  "lat": -41.301284,
+  "lon": 174.774085
+ },
+ {
+  "id": "we7",
+  "town": "wellington",
+  "lat": -41.303544,
+  "lon": 174.77899
+ },
+ {
+  "id": "we8",
+  "town": "wellington",
+  "lat": -41.271566,
+  "lon": 174.788196
+ },
+ {
+  "id": "we9",
+  "town": "wellington",
+  "lat": -41.300177,
+  "lon": 174.776409
+ },
+ {
+  "id": "we10",
+  "town": "wellington",
+  "lat": -41.272911,
+  "lon": 174.777291
+ },
+ {
+  "id": "we11",
+  "town": "wellington",
+  "lat": -41.277778,
+  "lon": 174.773733
+ },
+ {
+  "id": "we12",
+  "town": "wellington",
+  "lat": -41.282902,
+  "lon": 174.768428
+ },
+ {
+  "id": "we13",
+  "town": "wellington",
+  "lat": -41.277919,
+  "lon": 174.764908
+ },
+ {
+  "id": "we14",
+  "town": "wellington",
+  "lat": -41.293043,
+  "lon": 174.774389
+ },
+ {
+  "id": "we15",
+  "town": "wellington",
+  "lat": -41.298891,
+  "lon": 174.768067
+ },
+ {
+  "id": "we16",
+  "town": "wellington",
+  "lat": -41.290637,
+  "lon": 174.763805
+ },
+ {
+  "id": "we17",
+  "town": "wellington",
+  "lat": -41.270655,
+  "lon": 174.783385
+ },
+ {
+  "id": "we18",
+  "town": "wellington",
+  "lat": -41.288061,
+  "lon": 174.773983
+ },
+ {
+  "id": "we19",
+  "town": "wellington",
+  "lat": -41.280383,
+  "lon": 174.769876
+ },
+ {
+  "id": "we20",
+  "town": "wellington",
+  "lat": -41.285632,
+  "lon": 174.795691
+ },
+ {
+  "id": "we21",
+  "town": "wellington",
+  "lat": -41.279429,
+  "lon": 174.761792
+ },
+ {
+  "id": "we22",
+  "town": "wellington",
+  "lat": -41.272091,
+  "lon": 174.775857
+ },
+ {
+  "id": "we23",
+  "town": "wellington",
+  "lat": -41.289955,
+  "lon": 174.797069
+ },
+ {
+  "id": "we24",
+  "town": "wellington",
+  "lat": -41.269191,
+  "lon": 174.770048
+ },
+ {
+  "id": "we25",
+  "town": "wellington",
+  "lat": -41.283374,
+  "lon": 174.791722
+ },
+ {
+  "id": "we26",
+  "town": "wellington",
+  "lat": -41.292748,
+  "lon": 174.795338
+ },
+ {
+  "id": "we27",
+  "town": "wellington",
+  "lat": -41.286705,
+  "lon": 174.757783
+ },
+ {
+  "id": "we28",
+  "town": "wellington",
+  "lat": -41.2756,
+  "lon": 174.75776
+ },
+ {
+  "id": "we29",
+  "town": "wellington",
+  "lat": -41.298526,
+  "lon": 174.78128
+ },
+ {
+  "id": "we30",
+  "town": "wellington",
+  "lat": -41.280853,
+  "lon": 174.776852
+ },
+ {
+  "id": "we31",
+  "town": "wellington",
+  "lat": -41.285256,
+  "lon": 174.767436
+ },
+ {
+  "id": "we32",
+  "town": "wellington",
+  "lat": -41.295161,
+  "lon": 174.772756
+ },
+ {
+  "id": "we33",
+  "town": "wellington",
+  "lat": -41.280802,
+  "lon": 174.770994
+ },
+ {
+  "id": "we34",
+  "town": "wellington",
+  "lat": -41.295971,
+  "lon": 174.783034
+ },
+ {
+  "id": "we35",
+  "town": "wellington",
+  "lat": -41.277298,
+  "lon": 174.75605
+ },
+ {
+  "id": "we36",
+  "town": "wellington",
+  "lat": -41.287302,
+  "lon": 174.783281
+ },
+ {
+  "id": "we37",
+  "town": "wellington",
+  "lat": -41.28377,
+  "lon": 174.772323
+ },
+ {
+  "id": "we38",
+  "town": "wellington",
+  "lat": -41.283786,
+  "lon": 174.791329
+ },
+ {
+  "id": "we39",
+  "town": "wellington",
+  "lat": -41.296017,
+  "lon": 174.75613
+ },
+ {
+  "id": "we40",
+  "town": "wellington",
+  "lat": -41.277658,
+  "lon": 174.78911
+ },
+ {
+  "id": "we41",
+  "town": "wellington",
+  "lat": -41.272838,
+  "lon": 174.785184
+ },
+ {
+  "id": "we42",
+  "town": "wellington",
+  "lat": -41.285275,
+  "lon": 174.795921
+ },
+ {
+  "id": "we43",
+  "town": "wellington",
+  "lat": -41.288503,
+  "lon": 174.757044
+ },
+ {
+  "id": "we44",
+  "town": "wellington",
+  "lat": -41.292529,
+  "lon": 174.796967
+ },
+ {
+  "id": "we45",
+  "town": "wellington",
+  "lat": -41.283576,
+  "lon": 174.799518
+ },
+ {
+  "id": "we46",
+  "town": "wellington",
+  "lat": -41.28286,
+  "lon": 174.788476
+ },
+ {
+  "id": "we47",
+  "town": "wellington",
+  "lat": -41.294031,
+  "lon": 174.762652
+ },
+ {
+  "id": "we48",
+  "town": "wellington",
+  "lat": -41.291941,
+  "lon": 174.779492
+ },
+ {
+  "id": "we49",
+  "town": "wellington",
+  "lat": -41.283928,
+  "lon": 174.789299
+ },
+ {
+  "id": "we50",
+  "town": "wellington",
+  "lat": -41.282996,
+  "lon": 174.762092
+ },
+ {
+  "id": "au1",
+  "town": "auckland",
+  "lat": -36.840875,
+  "lon": 174.751028
+ },
+ {
+  "id": "au2",
+  "town": "auckland",
+  "lat": -36.858461,
+  "lon": 174.767042
+ },
+ {
+  "id": "au3",
+  "town": "auckland",
+  "lat": -36.840535,
+  "lon": 174.764864
+ },
+ {
+  "id": "au4",
+  "town": "auckland",
+  "lat": -36.847687,
+  "lon": 174.749064
+ }
+]

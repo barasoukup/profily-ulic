@@ -576,7 +576,8 @@ function statusLine(cx, cut) {
     // The houses' source as the estimate used them: RÚIAN in Czechia, the GRPK with OSM in Lithuania, else OSM
     // (ortho-osm.js houseSources; the backlog of 23. 11. 2026: it said OSM in Czechia too).
     : !orthoOsm ? "" : estimateNote(orthoOsm, LANES_ORTHO && orthoHere, tr, (xs) => new Intl.ListFormat(lang, { type: "conjunction" }).format(xs));
-  const out = sources.outage({ surfaces: m, lines: k, parking: pk }, undefined, { fallback: orthoNote, orthoEstimate: country.orthoEstimate && orthoHere });
+  // (Without the key, or with one turned away, no photo was read: the note says OSM only; 1. 12. 2026, New Zealand and Denmark.)
+  const out = sources.outage({ surfaces: m, lines: k, parking: pk }, undefined, { fallback: orthoNote, orthoEstimate: country.orthoEstimate && orthoHere && !orthoNoKey });
   const failed = (what) => { out.text = `${out.text ? out.text + " " : ""}${what} ${tr("common.tryClickingAgainMoment")}`; out.error = true; };
   // Copenhagen's kerb lines or parking areas did not answer (towns/denmark.js dkFailed; the review of 24. 11. 2026: said
   // nothing before): the cut is made without them, said so.
