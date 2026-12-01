@@ -56,10 +56,10 @@ Pravidla odvození profilu z dat (`derive.js` a okolí), číslované body.
    vodorovné značení. Vozovka směrově rozdělené silnice má krajnici jen u vnějšího okraje, ostatní vozovky
    (i jednosměrky ve městě) u obou obrub.
 
-   **Počet pruhů podle šířky** (pokus 1. 12. 2026, **vypnutý, zapne `?lanesbywidth=1`**, `lanes.js lanesByWidth`): hlavní silnice
+   **Počet pruhů podle šířky** (Bára 1. 12. 2026, **zapnuté**, `?off=lanesbywidth`, `lanes.js lanesByWidth`): hlavní silnice
    (motorway, trunk, primary, secondary, tertiary a jejich `_link`), u které OSM počet pruhů neuvádí (žádné `lanes`,
    `lanes:forward`, `lanes:backward`), dostane tolik pruhů, kolik se vejde do šířky vozovky po stání, cyklopruzích
-   a buspruzích z dat: zaokrouhleně šířka / 3,75 m, obousměrka sudý počet, aspoň dosavadní 1 (jednosměrka) nebo 2
+   a buspruzích z dat: zaokrouhleně šířka / 4 m (kruhové objezdy ne), obousměrka sudý počet, aspoň dosavadní 1 (jednosměrka) nebo 2
    a žádný pruh pod 2,5 m. Dřív jeden nebo dva pruhy na stropu a zbytek krajnice. Místní ulice (residential,
    unclassified, service) a zóny zůstávají u 1/2: široký pruh mezi stáním je tam běžný. Jen vozovka s jedinou osou OSM
    bez kolejí. Nastaveno na 1245 vozovkách vzorků přehrávky, kde OSM pruhy počítá (počet schovaný): hlavní silnice
@@ -68,8 +68,13 @@ Pravidla odvození profilu z dat (`derive.js` a okolí), číslované body.
    vozovka). Přehrávka mění 20 z 2 450 řezů (`sample` 3/369, `sample-cz` 0/56, `sample-states` 2/248, `ax-na` 3/305,
    ostatní `ax-*` 12) a 9 z 612 `holdout`; kontrolní sada 0 změn. Slepé A/B nad ortofotem a fotkami (27 změněných
    řezů + 6 kontrol, 2 posuzovatelé Sonnet): po řezech 11 : 8 pro nové (8 nerozhodně), verdikty 25 : 17, neprůkazné,
-   proto vypnuté (rozhodne Bára). Prohry: kruhový objezd (Mostná v Nitře), úzké pruhy kolem 3 m (Oudeleeuwenrui,
-   Qormi, Jána Pavla II. v Prešově), kde je ve skutečnosti méně pruhů a šrafy nebo stání (`docs/backlog.md`).
+   proto zprvu vypnuté. Zapnuto 1. 12. 2026 (Bára: dotáhnout) s dělitelem 4 m a bez kruhových objezdů: test se schovanými
+   pruhy na 193 vozovkách tří vzorků (bez kruhových objezdů) přesně 137 proti dosavadním 58 (ČR 15/25, zbytek Evropy
+   109/150, Severní Amerika 13/18), víc pruhů než ve skutečnosti 18× (3,75 m: 135, 25×); `tools/measure_change.mjs`
+   mění 3 řezy z 673 (Slančíkovej v Nitře 2 pruhy a krajnice → 4 pruhy, na ortofotu ZBGIS 4 pruhy, posuzovatelé A/B se
+   tu mýlili; Skuteckého v B. Bystrici pruh 4,92 a krajnice → 2 pruhy; Victoria na Maltě krajnice a pruh → 2 pruhy),
+   kontrolní sada 0. Šrafy z modelu (`?aihatch=1`) nepomohly ani pod mapou povrchů (`evaluation/lane-hatch/REPORT.md`,
+   `evaluation/hradec-hatch/`).
 6. **Odhadnuté podélné stání** 2 m podle § 25 zák. 361/2000 Sb.: při stání musí zůstat volný jízdní pruh aspoň
    3 m pro každý směr jízdy. Obousměrka ho dostane od 8 m vozovky na jedné straně a od 10 m na obou, jednosměrka
    od 5 m a od 7 m; pruhy vedle zůstanou široké aspoň 3 m (tolik, kolik jich OSM počítá). U tramvaje zůstane mezi

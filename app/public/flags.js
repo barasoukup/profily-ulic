@@ -29,6 +29,7 @@ export const FLAGS = [
   fix("busshoulder", "Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby.", "2026-11-23", "evaluation/france/ab/boulevards/REPORT.md"),
   fix("dcarterials", "Washington: tepny podle inventáře DDOT a ostrůvky vedle nich.", "2026-11-25", "evaluation/usa/arterials/REPORT.md"),
   fix("ddotfit", "Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky.", "2026-11-27", "evaluation/usa/ddot-fit/REPORT.md"),
+  fix("lanesbywidth", "Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 4 m na pruh), ne jeden nebo dva roztažené s krajnicí; kruhové objezdy ne. Test se schovanými pruhy (193 vozovek, kde OSM pruhy počítá): přesně 71 % proti 30 % dosud.", "2026-12-01", "docs/profile-derivation.md"),
   fix("rowfloors", "Dům v zahraničí, o kterém OSM neví nic (bez podlaží, výšky, roku, střechy, druhu): 2 podlaží pod okapem v řídké zástavbě, jinak 3, a střecha nad nimi, ne 5 (house-looks.js unknownFloors).", "2026-11-30", "evaluation/row-houses/REPORT.md"),
   fix("floorsh", "Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5.", "2026-11-27", "evaluation/archive/floors-height/REPORT.md"),
   fix("gapsortho", "Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené).", "2026-11-27", "evaluation/canada/losses/FIXES.md"),
@@ -74,7 +75,6 @@ export const FLAGS = [
 
   // ---- trials: off by default, waiting for a decision
   { id: "aihatch", kind: "trial", default: false, how: "?aihatch=1", what: "Model šraf (street-hatch.onnx) vedle modelu obrub: jen jeho šrafy se odečtou od šířky vozovky při počtu pruhů podle šířky (?lanesbywidth=1); obruby a stání zůstávají ze starého modelu. Běží i pod mapou povrchů, na hlavní silnici bez počtu pruhů v OSM (mapa šrafy neobsahuje).", date: "2026-12-01", report: "docs/profile-derivation.md" },
-  { id: "lanesbywidth", kind: "trial", default: false, how: "?lanesbywidth=1", what: "Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 3,75 m na pruh), ne jeden nebo dva roztažené s krajnicí.", date: "2026-12-01", report: "docs/profile-derivation.md" },
 
   // ---- sources of data: ?<id>=0 leaves them out (?<id>=1 asks for those off by default)
   town("aachen", "app/public/towns/germany.js", "Mapa povrchů Cách (WFS města).", "2026-11-17", "evaluation/germany/ab/REPORT.md"),

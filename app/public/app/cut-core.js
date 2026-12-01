@@ -306,7 +306,7 @@ async function modelCut(cx) {
 // ?aihatch=1 under a surface map: the map holds no hatching, so the hatch model reads it on the orthophoto where it matters (a main
 // road OSM has no lanes on; lanes.js lanesByWidth), only its hatching, and the roadway is derived again with it.
 async function hatchOnMap(cx) {
-  if (flag("aihatch") !== "1" || !flag("lanesbywidth") || !AI_KERBS || !cx.orthoHere || !hatchMatters(cx.near.way.tags, flag("lanesbywidth") === "test" ? undefined : false)) return;
+  if (flag("aihatch") !== "1" || !AI_KERBS || !cx.orthoHere || !hatchMatters(cx.near.way.tags, flag("lanesbywidth") === "test" ? undefined : false)) return;
   const cut = await modelCut(cx);
   if (!cut?.hat) return;
   cx.hatchAt = (s, e) => hatchMetres(cut, s, e);

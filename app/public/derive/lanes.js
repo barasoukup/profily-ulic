@@ -1,7 +1,7 @@
 // Lanes of a roadway: the tags of a kerb side, the split into lanes with directions, parking and the law, the lane tags.
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { flagsOf } from "../flags.js";
+import { flagsOf, offOf } from "../flags.js";
 import { centreLine } from "../lanes-ortho.js";
 import { ORIENT } from "./parking.js";
 import { drivingLeft, isOnewayTags } from "./tags.js";
@@ -91,8 +91,8 @@ export const KRAJNICE_MIN = 1; // narrowest shoulder / hatched strip drawn (m)
 // default (86 % right, by width 75 %: a wide single lane between parked cars is usual there). Blind A/B on the orthophoto
 // (27 changed cuts, 2 Sonnet judges): 11 : 8 cuts (verdicts 25 : 17), not clear, so off by default: ?lanesbywidth=1
 // (Bára 1. 12. 2026; docs/profile-derivation.md, point 5).
-const LANE_BY_WIDTH = 3.75;
-const flag = flagsOf("PROFILY_OPTS");
+const LANE_BY_WIDTH = 4; // (Bára 1. 12. 2026: 4 m over 3.75: as exact on the hidden-lanes test, fewer lanes too many)
+const flag = flagsOf("PROFILY_OPTS"), off = offOf("PROFILY_OPTS");
 const COUNT_BY_WIDTH = new Set(["motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]);
 // The count itself: never fewer than the default, never lanes under MIN_LANE (a narrow two-way roadway stays one lane, as before).
 function countByWidth(width, oneway) {
@@ -113,7 +113,7 @@ function lanesByWidth(width, oneway, ctx, [s, e]) {
     globalThis.__lanesProbe({ s, e, width, oneway, truth: ctx.axes.every((a) => a.counted) ? ctx.lanesTotal : null, hatch, roundabout: isRoundabout(ctx.tags), highway: ctx.tags.highway,
       plain: countByWidth(width, oneway), cut: countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0), oneway) });
   }
-  if (on !== "1" || !ctx.single || !ctx.axes?.length || ctx.axes.some((a) => a.counted) || !COUNT_BY_WIDTH.has(ctx.tags.highway) || isRoundabout(ctx.tags)) return null;
+  if (off("lanesbywidth") || !ctx.single || !ctx.axes?.length || ctx.axes.some((a) => a.counted) || !COUNT_BY_WIDTH.has(ctx.tags.highway) || isRoundabout(ctx.tags)) return null;
   return countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0), oneway);
 }
 const BUS_FROM_SHOULDER = 2.75; // a shoulder taken for a bus lane OSM tags at that kerb (m)
