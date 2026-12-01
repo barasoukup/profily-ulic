@@ -310,4 +310,4 @@ Název: **Street Profiles: cross-sections of streets from OSM and open city data
 ### weeklyOSM (tip; posílá se přes jejich web, „Your contribution“ / e-mail podle aktuálního návodu na weeklyosm.eu)
 > Street Profiles (https://streetspace.eu/profiles/) draws a street's cross-section from façade to façade with one
 > click, from city surface maps, orthophotos and OSM tags (lanes, bus lanes, cycleways, parking:*, sidewalks, tram
-> tracks). It covers much of Europe and a few American cities; open source (MIT). By Bára Soukupová.
+> tracks). It covers much of Europe and a few American cities; open source (MIT). By Bara Soukup.
