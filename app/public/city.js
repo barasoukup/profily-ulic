@@ -10,7 +10,7 @@ import { sourceCredits } from "./credits.js";
 import { TOWN_ART, TRAM, TROLLEY } from "./art.js";
 import { boxed, within, loadSkTowns, inSkTown } from "./places.js";
 import { countryOf, COUNTRIES } from "./countries/index.js";
-import { isLate } from "./late.js";
+import { lateRegion } from "./late.js";
 export { loadSkTowns, inSkTown };
 import { t } from "./i18n.js";
 import { cityTexts, CLOSED_TEXT } from "./data.js";
@@ -540,7 +540,7 @@ const AMERICAN_COAST = 6000, NEAR_MEXICO = 40000;
 const MEXICO = [[-117.12, 32.53], [-114.72, 32.72], [-114.81, 32.49], [-111.07, 31.33], [-108.21, 31.33], [-108.21, 31.78], [-106.53, 31.78], [-104.9, 30.6], [-103.15, 28.98],
   [-102.4, 29.77], [-101.4, 29.77], [-100.3, 28.28], [-99.5, 27.5], [-99.1, 26.4], [-97.14, 25.95]];
 function americanCoast(lat, lon, dist) {
-  if (!isLate(lat, lon) || MEXICO.some((p, i) => i > 0 && lon > -117.1 && dist(MEXICO[i - 1], p) < NEAR_MEXICO)) return null;
+  if (lateRegion(lat, lon) !== "america" || MEXICO.some((p, i) => i > 0 && lon > -117.1 && dist(MEXICO[i - 1], p) < NEAR_MEXICO)) return null;
   let best = null, dmin = AMERICAN_COAST;
   for (const b of states) {
     if (!/^(usa|canada|closed_(us|ca))$/.test(b.id) || lon < b.box[0] - 0.2 || lon > b.box[2] + 0.2 || lat < b.box[1] - 0.1 || lat > b.box[3] + 0.1) continue;

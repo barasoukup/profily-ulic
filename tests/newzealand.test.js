@@ -91,6 +91,13 @@ test("Nový Zéland: ortofoto LINZ jen s klíčem aplikace, klíč v adrese dla�
     assert.equal(u.pathname, "/v1/tiles/aerial/WebMercatorQuad/20/1033360/656545.webp");
     assert.equal(u.searchParams.get("api"), "test-key");
     assert.deepEqual(s.keyRefused, [400, 401, 403], "LINZ odmítá klíč stavem 400");
+    // A key turned away (LINZ: 400 "API Key Invalid") on every tile: no key, not an empty image; a server error: an outage.
+    globalThis.OffscreenCanvas ??= class { constructor(w, h) { this.width = w; this.height = h; } getContext() { return { drawImage() {}, getImageData: (x, y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }) }; } };
+    const opts = { source: "nz", frame: { toLonLat: (x, y) => [174.7763 + x / 83700, -41.2839 + y / 111000] }, dir: [1, 0], t0: -10, t1: 10, timeout: 2000 };
+    const asked = [];
+    await assert.rejects(L.laneImage({ ...opts, fetchImpl: async (url) => { asked.push(url); return new Response("{}", { status: 400 }); } }), (e) => e.noKey === true);
+    assert.ok(asked.length > 0 && asked.every((x) => x.includes("api=test-key")));
+    await assert.rejects(L.laneImage({ ...opts, fetchImpl: async () => new Response("", { status: 503 }) }), (e) => e.outage === true);
   } finally { K.setNzLinzKey(was); }
 });
 
@@ -99,6 +106,7 @@ test("Wellington: čáry obrubníků (kerb, ostrůvek, okraj vozovky) jen ve Wel
   const line = (code, pts) => ({ type: "Feature", properties: { feat_code: code }, geometry: { type: "LineString", coordinates: pts } });
   const json = { features: [line("kerb", [[174.77, -41.28], [174.771, -41.28]]), line("ti", [[1, 2], [3, 4]]), line("eos", [[5, 6], [7, 8]]), line("other", [[9, 9], [9, 8]])] };
   assert.equal(W.kerbPaths(json).length, 3);
+  assert.throws(() => W.kerbPaths({ ...json, properties: { exceededTransferLimit: true } }), "víc než 2000 čar není tiše useknutý výsledek");
   const u = new URL(W.kerbUrl("174.77,-41.29,174.78,-41.28"));
   assert.equal(u.searchParams.get("outSR"), "4326");
   assert.equal(u.searchParams.get("f"), "geojson");

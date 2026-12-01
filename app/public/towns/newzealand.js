@@ -16,9 +16,11 @@ export const on = (k) => (flag(k) ?? "1") === "1";
 
 export const WCC_ROADS = "https://gis.wcc.govt.nz/arcgis/rest/services/Transportation/Roads/MapServer";
 // Wellington City by its boundary (towns-nz.json), within its box.
-export const AREAS = { "wcc-kerb": { box: [174.6, -41.37, 174.9, -41.13], town: "wellington" } };
+// (30 m beyond it: a cut at the city's edge, Hutt Road, Ngauranga, still has its kerbs; the hostile review of 1. 12. 2026.)
+export const AREAS = { "wcc-kerb": { box: [174.6, -41.37, 174.9, -41.13], town: "wellington", near: 30 } };
 const KERB = new Set(["kerb", "ti", "eos"]);
-export const kerbPaths = (json) => (json?.features || []).filter((f) => KERB.has(f.properties?.feat_code)).flatMap((f) => pathsOf(f.geometry));
+// More than the service gives at once (2000) is a failure, not a cut short without a word.
+export const kerbPaths = (json) => { if (json?.exceededTransferLimit || json?.properties?.exceededTransferLimit) throw new Error("Kerb: over 2000 lines"); return (json?.features || []).filter((f) => KERB.has(f.properties?.feat_code)).flatMap((f) => pathsOf(f.geometry)); };
 export const kerbUrl = (bbox) => `${WCC_ROADS}/1/query?${new URLSearchParams({ geometry: bbox, geometryType: "esriGeometryEnvelope", inSR: "4326",
   spatialRel: "esriSpatialRelIntersects", outFields: "feat_code", outSR: "4326", resultRecordCount: "2000", f: "geojson" })}`;
 // One short try (the lesson of Copenhagen, the review of 24. 11. 2026: a hanging server held every cut); a failure is not kept, the

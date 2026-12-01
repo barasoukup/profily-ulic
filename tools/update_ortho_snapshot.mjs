@@ -1,7 +1,7 @@
 // The fixture of the orthophoto registry (tests/ortho-registry.test.js, tests/fixtures/ortho-points.json.gz) after an intended change of
 // a source (Bára 1. 12. 2026, Denmark's move to Datafordeler): lists which sources' requests and which map layers now differ from it,
 // so a change of one state that moved another shows; --write writes the fixture again (every source at every place, as FULL=1).
-// Keys are the tests' own (keys.js setDkOrthoKey "test-key"), never the local config's.
+// Keys are the tests' own (keys.js setDkOrthoKey, setNzLinzKey "test-key"), never the local config's.
 //   node tools/update_ortho_snapshot.mjs           what differs
 //   node tools/update_ortho_snapshot.mjs --write   and write it
 import fs from "node:fs";

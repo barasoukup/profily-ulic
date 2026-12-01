@@ -2,3 +2,4 @@
 export const onLate = (f) => { globalThis.__orthoAmerica = f; };
 export const isLate = () => false;
 export const ensurePlace = async () => {};
+export const lateRegion = () => null;

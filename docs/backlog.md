@@ -266,6 +266,17 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Státy a pravidla
 
+- Nový Zéland (1. 12. 2026, větev new-zealand, `docs/countries/NZ.md`), před nasazením:
+  - Klíč LINZ Basemaps (`NZ_LINZ_KEY`): ověřit šablonu dlaždic `WebMercatorQuad/{z}/{x}/{y}.webp`, nejvyšší úroveň (čteno 20, mapa
+    21) a podmínky použití klíče ve veřejné stránce; zvážit `.jpeg` místo `.webp` (starší Safari `createImageBitmap` webp neumí).
+  - A/B čar obrubníků Wellingtonu zopakovat s ortofotem (první bylo bez klíče, posudek neslepý nad snímky Esri).
+  - Univerzální měření přesnosti (skill `measure-accuracy`) zatím neproběhlo.
+  - Normy NZTA ověřit čtením originálů (TCD Manual část 5, Cycling Network Guidance, Road User Rule 6.9, 6.12, 6.14).
+  - Značky: licence NZTA dovoluje reprodukci, ale jmenuje soubory NZTA; rozhodnout, zda brát překreslení z Commons.
+  - Hlášky výpadků zdrojů měst (`dkFailed`, `nzFailed`, `ddotFailed`, `sfCurbFailed` v `app/cut-core.js`) sjednotit do jednoho
+    pole zdroje s textem (recenze 1. 12. 2026).
+  - Poznámka „odhad z ortofota a OSM“ zůstává i při výpadku ortofota (5xx); s chybějícím klíčem opraveno (recenze 1. 12. 2026).
+
 - USA, pruhy (1. 12. 2026, větev fix-us-lanes, `docs/countries/US.md`):
   - L Street NW u Connecticut Avenue: chybí cyklopruh. OSM ho má jen jako `cycleway:right=lane` na `primary_link` „L Street
     Northwest“ (pravá strana té cesty míří k pruhům, ne k obrubě; na ortofotu leží u severní obruby) a jako samostatnou

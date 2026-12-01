@@ -23,6 +23,15 @@ odhad jen z OSM v obou variantách. Obrázky `ab/images.mjs` nad snímky Esri Wo
 - Kontrola: Auckland (Northwestern Motorway) beze změny; mimo Wellington se služba neptá (test `tests/newzealand.test.js`).
 - **Výsledek: čáry obrubníků zůstávají zapnuté** (`?wcckerb=0` vypne). Až bude klíč LINZ, zopakovat s ortofotem.
 
+## Nepřátelská recenze (1. 12. 2026, celá větev)
+
+Bez blokujících nálezů; jízda vlevo a ostatní státy beze změny. Opraveno: snímek ortofot s testovacím klíčem LINZ (s klíčem
+v `config.local.js` by test spadl), test odmítnutého klíče (400) a výpadku přes `laneImage`, věty popisu stránky a řádek patičky
+přeložené do 22 jazyků (dřív holé jméno státu a angličtina), `towns`/`all` v `build_boundaries.mjs` bez `nz` (chce osmium
+a 400 MB výřez), čáry Wellingtonu i 30 m za hranicí města a výsledek nad 2000 čar jako výpadek, `americanCoast` jen v Americe
+(`lateRegion`). Do `docs/backlog.md`: klíč a podoba dlaždic LINZ, A/B s ortofotem, měření přesnosti, normy z originálů, značky,
+sjednocení hlášek výpadků, poznámka při výpadku ortofota.
+
 ## Česko a ostatní státy beze změny
 
 - Přehrávka v Node (`evaluation/replay/node.mjs`), kód `main` proti větvi: `sample-states` 248 řezů stejně, 0 jinak;

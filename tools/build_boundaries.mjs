@@ -4,7 +4,7 @@
 //   node tools/build_boundaries.mjs states [id …]       states.json, states-america.json and states-oceania.json (all, or just the
 //                                                        named states)
 //   node tools/build_boundaries.mjs towns [cz sk at eu us ca nz] [file.geojson]
-//                                                        towns.json (cz), towns-sk/at/eu/us/ca/nz.json (default: all seven; the file is
+//                                                        towns.json (cz), towns-sk/at/eu/us/ca/nz.json (default: all but nz; the file is
 //                                                        GISCO's LAU GeoJSON downloaded before, for at and eu); us needs states-america.json
 //                                                        first; nz reads OSM's extract data/osm/nz/new-zealand-latest.osm.pbf with osmium
 //                                                        and writes tools/new-zealand-border.json too (then: states new_zealand)
@@ -703,7 +703,8 @@ const STEPS = {
   states: (a) => buildStates(a),
   towns: async (a) => {
     const file = a.find((x) => /[./]/.test(x)), names = a.filter((x) => x !== file);
-    for (const k of names.length ? names : Object.keys(TOWNS_BUILD)) {
+    // nz only when named: it needs osmium and the extract of about 400 MB (the hostile review of 1. 12. 2026).
+    for (const k of names.length ? names : Object.keys(TOWNS_BUILD).filter((k) => k !== "nz")) {
       if (!TOWNS_BUILD[k]) throw new Error(`towns: neznám „${k}“ (${Object.keys(TOWNS_BUILD).join(", ")})`);
       await TOWNS_BUILD[k](file);
     }

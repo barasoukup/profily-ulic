@@ -17,6 +17,8 @@ export const LATE_BOUNDS = { US: [-123.2, 37.6, -70.6, 42.8], CA: [-79.95, 43.45
 const inBox = ([x0, y0, x1, y1], lat, lon) => lon >= x0 && lon <= x1 && lat >= y0 && lat <= y1;
 const regionAt = (lat, lon) => REGIONS.find((r) => inBox(r.box, lat, lon));
 export const isLate = (lat, lon) => !!regionAt(lat, lon);
+// The late region of a place ("america", "oceania"), null in Europe.
+export const lateRegion = (lat, lon) => regionAt(lat, lon)?.id ?? null;
 const jobs = {}, done = new Set();
 const after = [];
 // Is the place's state known (at once for Europe)?

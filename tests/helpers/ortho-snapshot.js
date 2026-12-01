@@ -75,6 +75,7 @@ export async function snapshotImages(pub, { full = false, quick = false } = {}) 
   const L = await import(`${pub}/lanes-ortho.js`);
   const K = await import(`${pub}/keys.js`);
   K.setDkOrthoKey("test-key");
+  K.setNzLinzKey("test-key");
   const out = { here: {}, ask: {} }, answered = {};
   for (const [name, lon, lat] of POINTS) {
     out.here[name] = {};
