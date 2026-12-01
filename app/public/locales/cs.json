@@ -123,6 +123,7 @@
  "app.position": "Poloha",
  "app.positionNotRecognisedPaste": "Polohu jsem nepoznala. Vložte třeba: {example} · azimut 344°",
  "app.profile": "Profil",
+ "app.profileEndsAtEdge": "Profil na té straně končí po {m} m u okraje ulice (dům, zahrada nebo plot); dál ho delší řez neprodlouží.",
  "app.profileFacadeBuiltOpen": "Profil od fasády k fasádě se sestaví z otevřených dat: map povrchů měst, ortofot a OSM. Zdroje konkrétního řezu jsou vždy pod profilem.",
  "app.proposal": "návrh",
  "app.proposalDNarrowerStreet": "Návrh je o {d} užší než ulice ({w}, návrh {now}).",

@@ -123,6 +123,7 @@
  "app.position": "Novietojums",
  "app.positionNotRecognisedPaste": "Vietu neizdevās atpazīt. Ielīmējiet, piemēram: {example} · azimuts 344°",
  "app.profile": "Šķērsprofils",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Šķērsprofils no fasādes līdz fasādei tiek veidots no atvērtajiem datiem: pilsētu segumu kartēm, ortofoto un OSM. Konkrētā griezuma avoti vienmēr ir zem profila.",
  "app.proposal": "projekts",
  "app.proposalDNarrowerStreet": "Projekts ir par {d} šaurāks nekā iela ({w}, projekts {now}).",

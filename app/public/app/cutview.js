@@ -2,6 +2,7 @@
 import { localFrame } from "../derive.js";
 import { cutHash, isCutHash } from "../share.js";
 import { country } from "../city.js";
+import { t as tr } from "../i18n.js";
 import { PLOCHY_PANE } from "../maplayers.js";
 import { mtvuLayer } from "./basemaps.js";
 import { map } from "./map.js";
@@ -28,10 +29,11 @@ export function drawSelection() {
   }));
 }
 const handleIcon = L.divIcon({ className: "cut-handle", iconSize: [14, 14] });
-export const centerMarker = L.marker([0, 0], { draggable: true, icon: handleIcon, opacity: 0 }).addTo(map);
+// The handles say what dragging them does (Fable 1. 12. 2026: the red dot in the middle of a cut looked like a leftover).
+export const centerMarker = L.marker([0, 0], { draggable: true, icon: handleIcon, opacity: 0, title: tr("page.dragMiddleCutMove") }).addTo(map);
 // Cut ends are lettered like the profile: A = left end of the profile (endMarkers[1]), B = right end.
 const endIcon = (letter) => L.divIcon({ className: "cut-handle cut-end", html: letter, iconSize: [22, 22] });
-export const endMarkers = ["B", "A"].map((letter) => L.marker([0, 0], { draggable: true, icon: endIcon(letter), opacity: 0 }).addTo(map));
+export const endMarkers = ["B", "A"].map((letter) => L.marker([0, 0], { draggable: true, icon: endIcon(letter), opacity: 0, title: tr("page.dragMiddleCutMove") }).addTo(map));
 export function drawCut(ends) {
   const ll = ends.map(([lon, lat]) => [lat, lon]);
   cutLine.setLatLngs(ll);

@@ -123,6 +123,7 @@
  "app.position": "Sijainti",
  "app.positionNotRecognisedPaste": "Sijaintia ei tunnistettu. Liitä esimerkiksi: {example} · atsimuutti 344°",
  "app.profile": "Poikkileikkaus",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Poikkileikkaus julkisivusta julkisivuun kootaan avoimesta datasta: kaupunkien pintakartoista, ortokuvista ja OSM:stä. Kunkin leikkauksen lähteet ovat aina poikkileikkauksen alla.",
  "app.proposal": "suunnitelma",
  "app.proposalDNarrowerStreet": "Suunnitelma on {d} kapeampi kuin katu ({w}, suunnitelma {now}).",

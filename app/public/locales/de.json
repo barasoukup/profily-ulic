@@ -123,6 +123,7 @@
  "app.position": "Lage",
  "app.positionNotRecognisedPaste": "Lage nicht erkannt. Fügen Sie zum Beispiel ein: {example} · Azimut 344°",
  "app.profile": "Querschnitt",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Der Querschnitt von Fassade zu Fassade entsteht aus offenen Daten: Flächenkarten der Städte, Luftbildern und OSM. Die Quellen des jeweiligen Schnitts stehen immer unter dem Querschnitt.",
  "app.proposal": "Planung",
  "app.proposalDNarrowerStreet": "Die Planung ist {d} schmaler als die Straße ({w}, Planung {now}).",

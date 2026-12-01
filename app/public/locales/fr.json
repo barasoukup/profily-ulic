@@ -123,6 +123,7 @@
  "app.position": "Position",
  "app.positionNotRecognisedPaste": "Position non reconnue. Collez par exemple : {example} · azimut 344°",
  "app.profile": "Profil",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Le profil de façade à façade est construit à partir de données ouvertes : plans des surfaces des villes, orthophotos et OSM. Les sources de la coupe choisie figurent toujours sous le profil.",
  "app.proposal": "projet",
  "app.proposalDNarrowerStreet": "Le projet est plus étroit de {d} que la rue ({w}, projet {now}).",

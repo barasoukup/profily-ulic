@@ -123,6 +123,7 @@
  "app.position": "Položaj",
  "app.positionNotRecognisedPaste": "Položaj nije prepoznat. Zalijepite primjerice: {example} · azimut 344°",
  "app.profile": "Profil",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Profil od pročelja do pročelja sastavlja se iz otvorenih podataka: karata površina gradova, ortofotografija i OSM-a. Izvori pojedinog presjeka uvijek su ispod profila.",
  "app.proposal": "prijedlog",
  "app.proposalDNarrowerStreet": "Prijedlog je za {d} uži od ulice ({w}, prijedlog {now}).",

@@ -123,6 +123,7 @@
  "app.position": "Положение",
  "app.positionNotRecognisedPaste": "Местоположението не е разпознато. Поставете например: {example} · азимут 344°",
  "app.profile": "Профил",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Профилът от фасада до фасада се съставя от отворени данни: карти на настилките на градовете, ортофото и OSM. Източниците на конкретния разрез винаги са под профила.",
  "app.proposal": "проект",
  "app.proposalDNarrowerStreet": "Проектът е с {d} по-тесен от улицата ({w}, проект {now}).",

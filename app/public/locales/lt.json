@@ -123,6 +123,7 @@
  "app.position": "Padėtis",
  "app.positionNotRecognisedPaste": "Vieta neatpažinta. Įklijuokite, pavyzdžiui: {example} · azimutas 344°",
  "app.profile": "Profilis",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Skersinis profilis nuo fasado iki fasado sudaromas iš atvirųjų duomenų: miestų dangų žemėlapių, ortofoto ir OSM. Konkretaus pjūvio šaltiniai visada pateikiami po profiliu.",
  "app.proposal": "projektas",
  "app.proposalDNarrowerStreet": "Projektas {d} siauresnis už gatvę ({w}, projekte {now}).",

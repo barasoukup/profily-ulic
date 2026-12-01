@@ -123,6 +123,7 @@
  "app.position": "Suíomh",
  "app.positionNotRecognisedPaste": "Níor aithníodh an suíomh. Greamaigh, mar shampla: {example} · asamat 344°",
  "app.profile": "Próifíl",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Cuirtear an phróifíl le chéile ó aghaidh go haghaidh as sonraí oscailte: léarscáileanna dromchlaí na gcathracha, ortafótagraif agus OSM. Bíonn foinsí an ghearrtha áirithe i gcónaí faoin bpróifíl.",
  "app.proposal": "dearadh",
  "app.proposalDNarrowerStreet": "Tá an dearadh {d} níos cúinge ná an tsráid ({w}, dearadh {now}).",

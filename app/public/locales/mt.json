@@ -123,6 +123,7 @@
  "app.position": "Pożizzjoni",
  "app.positionNotRecognisedPaste": "Il-pożizzjoni ma ntgħarfitx. Waħħal pereżempju: {example} · ażimut 344°",
  "app.profile": "Profil",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Il-profil minn faċċata għal faċċata jinbena minn data miftuħa: mapep tal-uċuħ tal-bliet, ortofoto u OSM. Is-sorsi tal-qatgħa partikolari dejjem jinsabu taħt il-profil.",
  "app.proposal": "proposta",
  "app.proposalDNarrowerStreet": "Il-proposta hija {d} idjaq mit-triq ({w}, proposta {now}).",

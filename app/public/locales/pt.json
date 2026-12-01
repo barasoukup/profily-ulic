@@ -123,6 +123,7 @@
  "app.position": "Posição",
  "app.positionNotRecognisedPaste": "Posição não reconhecida. Cole, por exemplo: {example} · azimute 344°",
  "app.profile": "Perfil",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "O perfil de fachada a fachada é construído a partir de dados abertos: mapas de superfícies das cidades, ortofotomapas e OSM. As fontes de cada corte estão sempre por baixo do perfil.",
  "app.proposal": "proposta",
  "app.proposalDNarrowerStreet": "A proposta é {d} mais estreita do que a rua ({w}, proposta {now}).",

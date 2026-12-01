@@ -123,6 +123,7 @@
  "app.position": "Posizione",
  "app.positionNotRecognisedPaste": "Posizione non riconosciuta. Incolla ad esempio: {example} · azimut 344°",
  "app.profile": "Sezione",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "La sezione da facciata a facciata viene ricavata da dati aperti: mappe delle superfici delle città, ortofoto e OSM. Le fonti di ciascun taglio sono sempre sotto la sezione.",
  "app.proposal": "progetto",
  "app.proposalDNarrowerStreet": "Il progetto è più stretto di {d} rispetto alla strada ({w}, progetto {now}).",

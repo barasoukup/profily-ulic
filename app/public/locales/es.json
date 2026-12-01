@@ -123,6 +123,7 @@
  "app.position": "Posición",
  "app.positionNotRecognisedPaste": "No se ha reconocido la posición. Pegue, por ejemplo: {example} · acimut 344°",
  "app.profile": "Sección",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "La sección de fachada a fachada se compone a partir de datos abiertos: mapas de superficies de las ciudades, ortofotos y OSM. Las fuentes de cada corte están siempre debajo de la sección.",
  "app.proposal": "propuesta",
  "app.proposalDNarrowerStreet": "La propuesta es {d} más estrecha que la calle ({w}, propuesta {now}).",

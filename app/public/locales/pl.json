@@ -123,6 +123,7 @@
  "app.position": "Położenie",
  "app.positionNotRecognisedPaste": "Nie rozpoznano położenia. Wklej na przykład: {example} · azymut 344°",
  "app.profile": "Profil",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Profil od fasady do fasady powstaje z otwartych danych: map powierzchni miast, ortofotomap i OSM. Źródła danego przekroju zawsze znajdują się pod profilem.",
  "app.proposal": "projekt",
  "app.proposalDNarrowerStreet": "Projekt jest o {d} węższy niż ulica ({w}, projekt {now}).",

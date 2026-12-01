@@ -123,6 +123,7 @@
  "app.position": "Läge",
  "app.positionNotRecognisedPaste": "Läget kändes inte igen. Klistra in till exempel: {example} · azimut 344°",
  "app.profile": "Sektion",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Sektionen från fasad till fasad byggs upp av öppna data: städernas ytkartor, ortofoton och OSM. Källorna till det valda snittet finns alltid under sektionen.",
  "app.proposal": "förslag",
  "app.proposalDNarrowerStreet": "Förslaget är {d} smalare än gatan ({w}, förslag {now}).",

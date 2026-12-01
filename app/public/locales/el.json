@@ -123,6 +123,7 @@
  "app.position": "Θέση",
  "app.positionNotRecognisedPaste": "Η θέση δεν αναγνωρίστηκε. Επικολλήστε π.χ.: {example} · αζιμούθιο 344°",
  "app.profile": "Διατομή",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Η διατομή από όψη σε όψη συντίθεται από ανοικτά δεδομένα: χάρτες επιφανειών των πόλεων, ορθοφωτογραφίες και OSM. Οι πηγές της συγκεκριμένης τομής βρίσκονται πάντα κάτω από τη διατομή.",
  "app.proposal": "πρόταση",
  "app.proposalDNarrowerStreet": "Η πρόταση είναι κατά {d} στενότερη από την οδό ({w}, πρόταση {now}).",

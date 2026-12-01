@@ -123,6 +123,7 @@
  "app.position": "Ligging",
  "app.positionNotRecognisedPaste": "Locatie niet herkend. Plak bijvoorbeeld: {example} · azimut 344°",
  "app.profile": "Profiel",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Het profiel van gevel tot gevel wordt samengesteld uit open data: oppervlakkenkaarten van steden, luchtfoto's en OSM. De bronnen van de gekozen doorsnede staan altijd onder het profiel.",
  "app.proposal": "ontwerp",
  "app.proposalDNarrowerStreet": "Het ontwerp is {d} smaller dan de straat ({w}, ontwerp {now}).",

@@ -123,6 +123,7 @@
  "app.position": "Asukoht",
  "app.positionNotRecognisedPaste": "Asukohta ei õnnestunud tuvastada. Kleepige näiteks: {example} · asimuut 344°",
  "app.profile": "Profiil",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Profiil fassaadist fassaadini koostatakse avaandmetest: linnade pinnakatete kaartidest, ortofotodest ja OSM-ist. Konkreetse lõike allikad on alati profiili all.",
  "app.proposal": "kavand",
  "app.proposalDNarrowerStreet": "Kavand on {d} kitsam kui tänav ({w}, kavand {now}).",

@@ -2,6 +2,7 @@
  "bg": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -12,6 +13,7 @@
  "da": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -21,6 +23,7 @@
  "de": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -30,6 +33,7 @@
  "el": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -40,6 +44,7 @@
  "es": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -49,6 +54,7 @@
  "et": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -59,6 +65,7 @@
  "fi": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -69,6 +76,7 @@
  "fr": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -79,6 +87,7 @@
  "ga": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -89,6 +98,7 @@
  "hr": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -99,6 +109,7 @@
  "hu": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -109,6 +120,7 @@
  "it": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -118,6 +130,7 @@
  "lt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -128,6 +141,7 @@
  "lv": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -138,6 +152,7 @@
  "mt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -148,6 +163,7 @@
  "nl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -157,6 +173,7 @@
  "pl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -166,6 +183,7 @@
  "pt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -175,6 +193,7 @@
  "ro": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -185,6 +204,7 @@
  "sk": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -194,6 +214,7 @@
  "sl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",
@@ -204,6 +225,7 @@
  "sv": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
   "app.unnamedStreet",

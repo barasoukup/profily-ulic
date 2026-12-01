@@ -123,6 +123,7 @@
  "app.position": "Elhelyezés",
  "app.positionNotRecognisedPaste": "A helyet nem sikerült felismerni. Illesszen be például ilyet: {example} · azimut 344°",
  "app.profile": "Keresztmetszet",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "A homlokzattól homlokzatig tartó keresztmetszet nyílt adatokból készül: a városok felületi térképeiből, ortofotókból és az OSM-ből. Az adott metszet forrásai mindig a keresztmetszet alatt vannak.",
  "app.proposal": "terv",
  "app.proposalDNarrowerStreet": "A terv keskenyebb az utcánál: {d} hiány ({w}, terv {now}).",

@@ -4,7 +4,7 @@ import { loadSprites } from "../profile.js";
 import { parseCutHash } from "../share.js";
 import { log } from "../log.js";
 import { reportStale } from "../stale.js";
-import { t as tr } from "../i18n.js";
+import { t as tr, num } from "../i18n.js";
 import { dataLayers, mtvuLayer } from "./basemaps.js";
 import { computeCut, cutLayers } from "./cut-core.js";
 import { drawCut, showCutInfo, drawMtvu, cutLine, selLine, centerMarker, endMarkers } from "./cutview.js";
@@ -51,9 +51,35 @@ function hideCut() {
   render();
 }
 
+// An end dragged out beyond where the profile ends (a house, a garden, a fence): the line goes back to that edge, said
+// in the status (Fable 1. 12. 2026: it snapped back unexplained while the address kept the reach of 63.4 m; the reach is
+// how far the data are read, the profile still ends at the edge).
+function endedShort(before, cut) {
+  if (!before?.reach || !cut?.reach || !cut.span) return null;
+  const side = ["left", "right"].find((s) => cut.reach[s] > before.reach[s] + 0.5 && cut.span[s] < cut.reach[s] - 1);
+  return side ? tr("app.profileEndsAtEdge", { m: num(cut.span[side], 1) }) : null;
+}
+
+// A new cut (a click, a searched place, a link) in view with both its ends, clear of the search field and the zoom
+// buttons at the top left (Fable 1. 12. 2026: a click at a low zoom left A and B as one point; on a phone, after a link,
+// the cut lay at the map's top edge, end A under the search field). A click at a good zoom with the cut in view moves
+// nothing.
+const VIEW_ZOOM = 17, MAX_ZOOM = 19;
+const VIEW_PAD = { paddingTopLeft: [56, 90], paddingBottomRight: [24, 24] };
+function bringIntoView(ends) {
+  map.invalidateSize(); // the map's box may have changed (a phone's layout) since it was last measured
+  const lls = ends.map(([lon, lat]) => L.latLng(lat, lon));
+  if (map.getZoom() < VIEW_ZOOM) return map.fitBounds(L.latLngBounds(lls), { ...VIEW_PAD, maxZoom: MAX_ZOOM });
+  const size = map.getSize(), [l, t] = VIEW_PAD.paddingTopLeft, [r, b] = VIEW_PAD.paddingBottomRight;
+  const inView = (ll) => { const p = map.latLngToContainerPoint(ll); return p.x >= l && p.y >= t && p.x <= size.x - r && p.y <= size.y - b; };
+  if (lls.every(inView)) return;
+  map.fitBounds(L.latLngBounds(lls), { ...VIEW_PAD, maxZoom: Math.max(map.getZoom(), VIEW_ZOOM) });
+}
+
 // The cut computed becomes the page's: its state (Stav, a new Návrh unless the design is kept), the map, the log, the
 // browser's storage, the status line and the drawing.
 function showCut(out, keepWay) {
+  const before = state.cut;
   if (!keepWay) state.proposalEdited = false;
   state.cut = out.cut;
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
@@ -69,15 +95,16 @@ function showCut(out, keepWay) {
   state.fixing = false;
   state.fixBase = null;
   resetHistory();
-  const v = out.view;
-  drawCut(cutEnds(v.frame, v.normal, cutSpan(state.cut)));
+  const v = out.view, ends = cutEnds(v.frame, v.normal, cutSpan(state.cut));
+  drawCut(ends);
   showCutInfo(!keepWay && out.logCut?.detail === "click");
   drawMtvu(v.polys);
   dataLayers.draw({ frame: v.frame, dir: v.dir, osm: v.osm, way: v.way, polys: v.polys, tracks: v.tracks, lines: v.lines, parking: v.parking, span: cutSpan(state.cut), facades: v.facades });
-  if (!map.getBounds().contains(v.at)) map.panTo(v.at);
+  if (keepWay) { if (!map.getBounds().contains(v.at)) map.panTo(v.at); } else bringIntoView(ends);
   // The heading is the street only (Bára 16. 11. 2026); where the data come from is said under it (#profile-sub).
   $("#street-name").textContent = streetName(state.cut);
-  status(out.status.text, out.status.kind);
+  const short = keepWay ? endedShort(before, state.cut) : null;
+  status([out.status.text, short].filter(Boolean).join(" "), out.status.kind);
   save();
   state.underground = null;
   loadUnderground();

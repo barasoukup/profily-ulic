@@ -123,6 +123,7 @@
  "app.position": "Placering",
  "app.positionNotRecognisedPaste": "Placeringen blev ikke genkendt. Indsæt f.eks.: {example} · azimut 344°",
  "app.profile": "Tværprofil",
+ "app.profileEndsAtEdge": "On that side the profile ends after {m} m at the street's edge (a house, a garden or a fence); a longer cut does not extend it.",
  "app.profileFacadeBuiltOpen": "Tværprofilet fra facade til facade sammensættes af åbne data: byernes fladekort, ortofotos og OSM. Kilderne til det valgte snit står altid under profilet.",
  "app.proposal": "forslag",
  "app.proposalDNarrowerStreet": "Forslaget er {d} smallere end gaden ({w}, forslag {now}).",
