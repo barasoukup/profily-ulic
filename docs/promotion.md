@@ -316,7 +316,7 @@ Název: **Street Profiles: cross-sections of streets from OSM and open city data
 Obecně: textový příspěvek (ne jen odkaz), vlastní účet s historií, odpovídat na komentáře, jedna skupina denně.
 
 **r/openstreetmap** (nejvstřícnější; nadpis):
-*I made a tool that turns OSM street tagging into a cross-section, façade to façade*
+*A tool that turns OSM street tagging into a cross-section, façade to façade*
 > Click a street and Street Profiles draws its cross-section: sidewalks, trees, parking, cycle tracks, tram tracks,
 > bus and traffic lanes. Widths come from city surface maps where they exist (Paris, Amsterdam, Vienna, Washington,
 > Prague…), otherwise from orthophotos; what each strip is comes from OSM tags (`lanes`, `lanes:bus`, `cycleway:*`,
