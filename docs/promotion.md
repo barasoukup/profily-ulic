@@ -278,3 +278,36 @@ Kartu odkazu přidá Bluesky po vložení adresy (anglický náhled `/profiles/`
 > Česky: https://streetspace.eu/profiles/cs/ · anglicky: https://streetspace.eu/profiles/
 > Budu ráda, když to pošlete dál známým v zahraničí. Rozhraní mluví 24 jazyky a oprava strojového překladu od rodilého
 > mluvčího se vždycky hodí.
+
+### Fórum OSM (community.openstreetmap.org, kategorie Showcase; anglicky, Markdown)
+Název: **Street Profiles: cross-sections of streets from OSM and open city data**
+
+> Hi all,
+>
+> I'd like to share a web app I've been working on: [Street Profiles](https://streetspace.eu/profiles/). You click a
+> street on the map and it draws the cross-section from façade to façade: sidewalks, trees, parking, cycle tracks, tram
+> tracks, bus and traffic lanes.
+>
+> **How it uses OSM.** Where a city publishes a surface map (Paris, Amsterdam, Vienna, Washington, Prague…), the
+> widths come from it and OSM says what each part is: `lanes`, `lanes:forward/backward`, `lanes:bus` and `bus:lanes`,
+> `cycleway:*`, `parking:*`, `sidewalk:*`, `oneway`, `embedded_rails`, tram tracks, buildings and their levels. Elsewhere
+> the widths are estimated from orthophotos and OSM, and the app marks them as an estimate. The OSM data comes from our
+> own extract, refreshed weekly (no Overpass load).
+>
+> **What it's good for in mapping.** It shows your tagging as a section across the street, so missing or outdated tags
+> stand out. On 1st Avenue in New York, for example, the parking between the cycle track and the traffic lanes
+> isn't tagged, so the app draws it as an unused strip. Every part says where it came from, and there is a link to fix
+> the data.
+>
+> It started in Czechia and now covers much of Europe and a few American cities. Some streets to try:
+> - [Rue de Rivoli, Paris](https://streetspace.eu/profiles/#cut=48.862538,2.336093,-64.5,22.0,22.0,192222122)
+> - [Ferdinand Bolstraat, Amsterdam](https://streetspace.eu/profiles/#cut=52.354253,4.890572,-14.3,22.0,22.0,613562998)
+> - [New York Avenue, Washington](https://streetspace.eu/profiles/#cut=38.899555,-77.031511,66.4,22.0,22.0,74100353)
+>
+> The code is open source (MIT). I'd be glad for any feedback, especially streets where the profile comes out wrong
+> or tags the app reads badly.
+
+### weeklyOSM (tip; posílá se přes jejich web, „Your contribution“ / e-mail podle aktuálního návodu na weeklyosm.eu)
+> Street Profiles (https://streetspace.eu/profiles/) draws a street's cross-section from façade to façade with one
+> click, from city surface maps, orthophotos and OSM tags (lanes, bus lanes, cycleways, parking:*, sidewalks, tram
+> tracks). It covers much of Europe and a few American cities; open source (MIT). By Bára Soukupová.
