@@ -23,6 +23,9 @@ export const FLAGS = [
   // ---- fixes: ?off=<id> (ORTHO_P.off, derive.js, ortho-osm.js, app.js, towns/)
   fix("beside", "Pravidlo „za pasportem“: chodník, zeleň a plochy odhadnuté vedle ploch mapy (besidePassport).", "2026-11-16", "evaluation/archive/unification/AUDIT.md"),
   fix("busduo", "Vozovka jen pro autobusy je druhá polovina ulice (bulvár v Paříži).", "2026-11-23", "evaluation/france/ab/boulevards/REPORT.md"),
+  fix("buswaystreet", "Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue).", "2026-12-01", "docs/countries/US.md"),
+  fix("ddotside", "Washington: jediné stání z inventáře DDOT bez strany jde k druhé obrubě, když u první leží jiná cesta ulice (L Street NW).", "2026-12-01", "docs/countries/US.md"),
+  fix("usparkroads", "USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC).", "2026-12-01", "docs/countries/US.md"),
   fix("busshoulder", "Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby.", "2026-11-23", "evaluation/france/ab/boulevards/REPORT.md"),
   fix("dcarterials", "Washington: tepny podle inventáře DDOT a ostrůvky vedle nich.", "2026-11-25", "evaluation/usa/arterials/REPORT.md"),
   fix("ddotfit", "Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky.", "2026-11-27", "evaluation/usa/ddot-fit/REPORT.md"),

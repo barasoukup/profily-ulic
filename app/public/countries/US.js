@@ -157,6 +157,11 @@ export default {
   freeLane: 3,
   halfKerbNote: (free, need) => t("common.parkingHalfSidewalkOsm", { free, need }),
   parkGuess: true,
+  // Kerbside parking is the rule on US city streets, avenues too, where no sign says otherwise (NYC Traffic Rules § 4-08;
+  // Bára 1. 12. 2026: New York's avenues drew lanes of the 4 m cap and shoulders where cars park), so the estimate also
+  // runs on tertiary, secondary and primary roads (not trunks). Where a city's data say the parking (DDOT, SFMTA) they
+  // decide. Blind A/B on New York's avenues 18 : 5 (docs/countries/US.md); ?off=usparkroads.
+  parkGuessRoads: new Set(["residential", "unclassified", "tertiary", "secondary", "primary"]),
   parkByCycleLane: true,
   roadClassFromOsm: true,
   // Boston's metro by Boston's guidelines, the rest by DC's (the town of the cut, city.js STATE_TOWNS).

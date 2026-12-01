@@ -152,7 +152,11 @@ export function blockOf(json, c, tags = null) {
 // "hi" at high t. wayAlong: does the OSM way run along the street's direction (for its parking:<side>). Returns the
 // sides with parking, or null where the block's strips (two or more) do not fit the carriageway's width at the cut (Bára
 // 27. 11. 2026, evaluation/usa/ddot-fit: the inventory is not the map's there; ?off=ddotfit: the strips that fit).
-export function carveParking(runs, block, tags = {}, wayAlong = true, { bySide = true } = {}) {
+// One parking lane with no side said (the line's right by default) does not go to a kerb where another way of the street
+// runs within the strip (Bára 1. 12. 2026, L Street NW at Connecticut Avenue: OSM's primary_link "L Street Northwest" with
+// its bike lane at the north kerb, the parking at the south one; the strip at the north took the lane and the bike lane):
+// the other kerb. others: the t of the street's other ways; ?off=ddotside: as before.
+export function carveParking(runs, block, tags = {}, wayAlong = true, { bySide = true, others = [] } = {}) {
   const a = block.a, n = Number(a.TOTALPARKINGLANES) || 0;
   if (!n) return [];
   const w = Math.min(3, Math.max(1.8, ft(a.TOTALPARKINGLANEWIDTH) / n || 2.4));
@@ -169,6 +173,8 @@ export function carveParking(runs, block, tags = {}, wayAlong = true, { bySide =
     // A two-way block: the side of fewer lanes has the parking (inbound runs against the line, so on its left).
     const ib = Number(a.TOTALTRAVELLANESINBOUND) || 0, ob = Number(a.TOTALTRAVELLANESOUTBOUND) || 0, fewer = bySide && ib && ob && ib !== ob ? (ib < ob ? left : right) : null;
     sides = [osmAt || fewer || right];
+    const kerb = sides[0] === "lo" ? runs[lo].s : runs[hi].e, into = sides[0] === "lo" ? 1 : -1;
+    if (!osmAt && !off("ddotside") && others.some((t) => (t - kerb) * into > -0.5 && (t - kerb) * into < w + 0.5)) sides = [sides[0] === "lo" ? "hi" : "lo"];
   }
   const fit = !off("ddotfit") && sides.length >= 2, saved = fit && runs.map((r) => ({ ...r }));
   const out = [];
@@ -209,12 +215,13 @@ function inventory(runs, { c, tags, way, wayAlong, osmElements, extra: sub }, ar
   if (!sub) return { ...(sub === null && { ddotFailed: true }) };
   const block = blockOf(sub, c, tags);
   if (!block) return {};
+  const car = (el) => el.id !== way?.id && el.tags.name && el.tags.name === tags.name && !WALKED.has(el.tags.highway);
+  const others = parallelsAt(osmElements, c, car);
   if (arterial) {
-    const car = (el) => el.id !== way?.id && el.tags.name && el.tags.name === tags.name && !WALKED.has(el.tags.highway);
     carveTracks(runs, block, tags, { wayAlong, tracks: parallelsAt(osmElements, c, isTrack),
-      way: way ? parallelsAt([way], c, () => true).sort((p, q) => Math.abs(p) - Math.abs(q))[0] ?? 0 : 0, others: parallelsAt(osmElements, c, car) });
+      way: way ? parallelsAt([way], c, () => true).sort((p, q) => Math.abs(p) - Math.abs(q))[0] ?? 0 : 0, others });
   }
-  const parked = carveParking(runs, block, tags, wayAlong, { bySide: arterial });
+  const parked = carveParking(runs, block, tags, wayAlong, { bySide: arterial, others });
   const wayTags = blockTags(block, tags, wayAlong, { byDirection: arterial });
   // (Strips of the block that do not fit: none, nor the ban of the law's estimate; OSM's parking and the estimate stand.)
   return { usDdot: true, ...(parked !== null && { noParkGuess: true }), ...(Object.keys(wayTags).length && { wayTags }) };

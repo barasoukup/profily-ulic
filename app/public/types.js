@@ -245,6 +245,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {string} laneOrtho orthophoto of the lanes (lanes-ortho.js), "none" for none
  * @property {boolean} parkGuess parking estimated by the law
  * @property {number} freeLane the free lane the law leaves beside parked cars (m per direction)
+ * @property {Set<string>} [parkGuessRoads] the OSM highway classes the parking estimate runs on (else residential, unclassified)
  * @property {boolean} panorama Mapy.com panoramas
  * @property {object} art the state's illustrations by city id
  * @property {boolean|((city: any) => boolean)} socialistLooks

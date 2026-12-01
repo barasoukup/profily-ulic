@@ -89,6 +89,9 @@ const BUS_FROM_SHOULDER = 2.75; // a shoulder taken for a bus lane OSM tags at t
 // places, so only parking from OSM or the city's data is drawn.
 const PARK_GUESS = new Set(["residential", "unclassified"]);
 const GUESS_PARK_W = 2; // estimated parallel parking strip (m)
+// The classes of a state's own practice (countries/<ISO>.js parkGuessRoads; the USA: kerbside parking on avenues too, Bára
+// 1. 12. 2026). ?off=usparkroads: the shared classes.
+const parkGuessRoads = () => (country.parkGuessRoads && !ORTHO_P.off?.has("usparkroads") ? country.parkGuessRoads : PARK_GUESS);
 
 // § 25 of act 361/2000 Sb. (silniční provoz): a parked car leaves a lane at least LAW_LANE wide free for each
 // direction (odst. 3) and keeps LAW_RAIL from the nearest tram rail (odst. 2, from 5 to 19 h).
@@ -177,7 +180,7 @@ export function splitRoadway(run, ctx) {
   // nearest rail (§ 25(2), from 5 to 19 h). A sidewalk at the curb does not decide; only an outer curb counts
   // (not one at a median, a tram bed or another roadway, ctx.kerbOpen).
   // Only outside the paid parking zones (Bára): inside them TSK has surveyed every stall.
-  if (!ctx.inZps && (ctx.guessPark ?? PARK_GUESS.has(tags.highway))) {
+  if (!ctx.inZps && (ctx.guessPark ?? parkGuessRoads().has(tags.highway))) {
     const oneway = isOnewayTags(tags) || tags.junction === "roundabout";
     const need = lawNeedFor(oneway, lanesTotal);
     // A state whose law keeps cars off some roadways altogether (countries/<ISO>.js parkOnRoadway; Slovenia: none on a

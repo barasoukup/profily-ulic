@@ -1,6 +1,6 @@
 // Where a cut lies: the nearest street, a saved cut, dragging along a way, keeping away from ends and junctions.
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { MINOR, isOnewayTags, isStreet } from "./tags.js";
+import { MINOR, busOnly, isOnewayTags, isStreet } from "./tags.js";
 import { bboxOf, closestOnPolyline, inside, nearestOnLine } from "./geometry.js";
 import { crossings, dualPartner } from "./crossings.js";
 
@@ -32,13 +32,17 @@ export function nearestStreet(osm, frame, p, name = null) {
 // cut took the footway down the middle, 2 m of paving, not the street): a footway, path, pedestrian way or cycleway
 // with a one-way carriageway of one name on each side of it, driving opposite ways, both along it, within PARTNER_REACH
 // of it, is the street's middle: the nearer carriageway is the cut's way (centerOnStreet then centres the cut on the
-// street).
+// street). So is a busway there, a click or a link on it (Bára 1. 12. 2026, Van Ness Avenue in San Francisco: the cut took
+// the centre-running "Van Ness Bus Rapid Transit", named the profile after it and made all six lanes the buses'; the busway
+// stays an axis of its roadway, profile-roadway.js mixedBanned). A busway beside one street only (Schottenring in Vienna)
+// stays the street. ?off=buswaystreet: as before.
 const PROMENADE = new Set(["footway", "path", "pedestrian", "cycleway"]);
+const middleWay = (t) => (PROMENADE.has(t?.highway) && !["sidewalk", "crossing"].includes(t.footway)) || (!!t && busOnly(t) && !ORTHO_P.off?.has("buswaystreet"));
 export function streetAround(osm, frame, near, p = [0, 0]) {
-  if (!near?.way || !PROMENADE.has(near.way.tags?.highway) || ["sidewalk", "crossing"].includes(near.way.tags.footway)) return near;
+  if (!near?.way || !middleWay(near.way.tags)) return near;
   const sides = {};
   for (const el of osm.elements || []) {
-    if (!isStreet(el) || MINOR.has(el.tags.highway) || !el.tags.name || !isOnewayTags(el.tags)) continue;
+    if (!isStreet(el) || MINOR.has(el.tags.highway) || busOnly(el.tags) || !el.tags.name || !isOnewayTags(el.tags)) continue;
     const pts = el.geometry.map((g) => frame.toXY(g.lon, g.lat)), c = closestOnPolyline(pts, near.point);
     if (!c.point || c.d > PARTNER_REACH || Math.abs(c.dir[0] * near.dir[0] + c.dir[1] * near.dir[1]) < 0.7) continue;
     const side = Math.sign((c.point[0] - near.point[0]) * near.dir[1] - (c.point[1] - near.point[1]) * near.dir[0]);

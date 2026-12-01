@@ -239,15 +239,39 @@ function roadwayLanes(ctx, r, rw) {
   // fwd: the roadway's traffic runs along the cut's direction (undefined: not known); signs.js, a one-way roadway of a divided street.
   roads.push({ s: r.s, e: r.e, tags, fwd: ownAxis ? ownAxis.along !== (tags.oneway === "-1") : undefined });
   const noCars = carsBanned(tags), toBus = noCars && transitAllowed(tags);
+  // A roadway with a road for cars and a busway in it (Van Ness Avenue: the general lanes' trunk and the centre-running
+  // "Van Ness Bus Rapid Transit" between the same kerbs, Bára 1. 12. 2026): the lanes on the busway's side are the buses',
+  // as many as the cars' ways leave (at least one, at most the busway's count), not all of them as the roadway's first
+  // way says. ?off=buswaystreet: that way decides.
+  const banned = mixedBanned(axes);
+  const bannedOf = (x, lanes) => {
+    if (!banned) return noCars && (toBus ? { type: "bus" } : { noCar: true });
+    const k = banned.fromEnd ? lanes.length - 1 - lanes.indexOf(x) : lanes.indexOf(x);
+    return k < banned.n(lanes.length) && (banned.bus ? { type: "bus" } : { noCar: true });
+  };
   // A lane over the town's bus lane (classify.js busSpans: Paris's Couloir bus) is the buses' (2: buses and bikes).
   const busOf = (x) => x.type === "lane" && r.busSpans?.find((b) => (x.s + x.e) / 2 > b.s && (x.s + x.e) / 2 < b.e)?.bus;
   const ownBus = (x) => ({ 1: { type: "bus" }, 2: { type: "bus_bike" } })[busOf(x)];
-  segs.push(...splitRoadway(r, { guessPark, osmParkGive, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass }).map((x) => ({ ...x, mtvu: r.code, ...(noCars && x.type === "lane" && (toBus ? { type: "bus" } : { noCar: true })), ...ownBus(x),
+  const parts = splitRoadway(r, { guessPark, osmParkGive, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass });
+  const lanes = parts.filter((x) => x.type === "lane").sort((x, y) => x.s - y.s);
+  segs.push(...parts.map((x) => ({ ...x, ...(x.type === "lane" && bannedOf(x, lanes)), ...ownBus(x) })).map((x) => ({ ...x, mtvu: r.code,
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport
     // (třída Míru in Pardubice: motor_vehicle=delivery, psv=yes).
-    trolley: trolley && (x.type === "bus" || x.type === "bus_bike" || toBus || (x.type === "lane" && transitOnly(tags))),
+    trolley: trolley && (x.type === "bus" || x.type === "bus_bike" || (toBus && !banned) || (x.type === "lane" && transitOnly(tags))),
     // The wires hang over the lanes (drawn in the profile).
     wires: trolley && WIRED.has(x.type), roadClass })));
+}
+
+// The axes of a roadway with both a way for cars and one closed to them: which end of the roadway (larger t) the closed
+// ways keep to, whether buses use them, and how many of n lanes are theirs. null for a roadway of one kind.
+function mixedBanned(axes) {
+  if (ORTHO_P.off?.has("buswaystreet")) return null;
+  const closed = axes.filter((a) => carsBanned(a.tags)), open = axes.filter((a) => !carsBanned(a.tags));
+  if (!closed.length || !open.length) return null;
+  const mean = (xs) => xs.reduce((s, a) => s + a.t, 0) / xs.length;
+  const count = (xs) => [...new Map(xs.map((a) => [a.id, a.lanes])).values()].reduce((x, y) => x + y, 0);
+  const own = count(closed), cars = count(open);
+  return { fromEnd: mean(closed) > mean(open), bus: closed.every((a) => transitAllowed(a.tags)), n: (len) => Math.max(1, Math.min(own, len - cars)) };
 }
 
 // One roadway run (MTVU 700, 701) as parts.
