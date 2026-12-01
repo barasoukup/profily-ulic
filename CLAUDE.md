@@ -105,7 +105,7 @@ Pokyny k novému státu: skill `add-state`. Zásady profilu, obecná rozhodnutí
 - **Estonsko**: větev `estonia`, 23. 11. 2026, nenasazené → `docs/countries/EE.md`
 - **Slovinsko**: větev `estonia`, 23. 11. 2026, nenasazené → `docs/countries/SI.md`
 - **Finsko**: větev `estonia`, 23. 11. 2026, nenasazené → `docs/countries/FI.md`
-- **Dánsko**: větev `estonia`, 23. 11. 2026, nenasazené → `docs/countries/DK.md`
+- **Dánsko**: větev `estonia`, 23. 11. 2026, nasazené (od 30. 11. 2026 bez ortofota: klíč čeká na organizaci u Dataforsyningen, backlog) → `docs/countries/DK.md`
 - **Litva**: větev `estonia`, 24. 11. 2026, nenasazené → `docs/countries/LT.md`
 - **USA (Washington, New York, San Francisco, Boston)**: větve `usa`, `na-newyork`, `na-sanfrancisco`, `na-boston`, 24.–26. 11. 2026, nenasazené → `docs/countries/US.md`
 - **Kanada (Toronto)**: větev `canada`, 25. 11. 2026, nenasazené → `docs/countries/CA.md`
