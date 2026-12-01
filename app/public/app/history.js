@@ -46,6 +46,8 @@ addEventListener("keydown", (e) => {
   if (e.shiftKey) redo(); else undo();
 });
 export function edited() {
+  // A confirmation such as "link copied" is about the moment before the edit: it goes with the next action (Fable's testing 1. 12. 2026).
+  if ($("#status").classList.contains("ok")) status("");
   if (state.mode === "proposal") state.proposalEdited = true;
   else if (state.fixing) state.existingEdited = true;
   // Once the design is changed here, the address no longer holds it: a reload keeps the saved work.

@@ -35,10 +35,10 @@ test("řez v moravských městech dostane své město (body v states.test.js), j
   C.setCity("prague");
 });
 
-test("kredity: Šlapanice a Kuřim vyřazené i z kreditu; New York z NYCmaps; Krakov v patičce jen s ?krakow=1", async () => {
+test("kredity: Šlapanice a Kuřim vyřazené i z kreditu; New York z NYCmaps; Krakov v patičce bez interního vypínače", async () => {
   const { SOURCE_CREDITS } = await import("../app/public/credits.js");
   assert.equal(SOURCE_CREDITS.passport.kurim, undefined, "Kuřim ani v kreditu (Bára 26. 11. 2026)");
   assert.equal(SOURCE_CREDITS.passport.slapanice, undefined, "Šlapanice ani v kreditu (Bára 26. 11. 2026)");
   assert.match(SOURCE_CREDITS.cityMap.nyc(), /\(NYCmaps, NYC Open Data\)/);
-  assert.match(fs.readFileSync(new URL("../app/public/index.html", import.meta.url), "utf8"), /Gmina Miejska Kraków \(jen s \?krakow=1\)/);
+  assert.match(fs.readFileSync(new URL("../app/public/index.html", import.meta.url), "utf8"), /Gmina Miejska Kraków, hranice/);
 });

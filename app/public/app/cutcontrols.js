@@ -37,7 +37,10 @@ $("#btn-copy-cut").onclick = async () => {
 };
 $("#cut-goto").onchange = (e) => {
   const c = parseCut(e.target.value);
-  if (!c) return status(tr("app.positionNotRecognisedPaste", { example: city.example }), "error");
+  if (!c) {
+    $("header details.menu").open = false; // the message would stay hidden under the open menu (Fable's testing 1. 12. 2026)
+    return status(tr("app.positionNotRecognisedPaste", { example: city.example }), "error");
+  }
   map.setView([c.lat, c.lon], 19);
   cutAt(c.lat, c.lon, false, c.bearing, c.reach, null, c.way);
   e.target.value = "";

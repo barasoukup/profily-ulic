@@ -444,3 +444,9 @@ footer details[open] summary { margin-bottom: 4px; }
 @media (max-width: 760px) { #editor .items select.item-opt { font-size: 16px; min-height: 40px; } } /* no zoom on focus in iOS */
 .share-sec { display: grid; gap: 6px; }
 .share-sec + .share-sec { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+/* The open credits are long (about ten thousand characters): they scroll in their own box, so the map and profile keep their room (Fable's user testing 1. 12. 2026) */
+footer details[open] > div { max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; line-height: 1.45; }
+/* The pasted position field fills the menu, so a long placeholder (pl, nl, bg) is not cut off by the field's width */
+.menu-list input#cut-goto { width: calc(100% - 8px); box-sizing: border-box; }
+/* A link shown as text (the share fallback when the clipboard fails) wraps and selects in one click */
+#status { overflow-wrap: anywhere; user-select: all; }
