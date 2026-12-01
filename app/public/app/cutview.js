@@ -1,6 +1,6 @@
 // The cut as drawn on the map: its line, its handles, the selected part, the surfaces of the map along it, the hint on dragging.
 import { localFrame } from "../derive.js";
-import { cutHash } from "../share.js";
+import { cutHash, isCutHash } from "../share.js";
 import { country } from "../city.js";
 import { PLOCHY_PANE } from "../maplayers.js";
 import { mtvuLayer } from "./basemaps.js";
@@ -38,10 +38,13 @@ export function drawCut(ends) {
   centerMarker.setLatLng([state.cut.lat, state.cut.lon]).setOpacity(1);
   endMarkers.forEach((m, i) => m.setLatLng(ll[i]).setOpacity(1));
 }
-export function showCutInfo() {
+// push: a new cut of a click goes into the browser's history, so Back returns to the cut before (Fable 1. 12. 2026: Back
+// skipped the clicked cuts); a moved, turned, restored or linked one replaces the entry.
+export function showCutInfo(push = false) {
   if (!state.cut) return;
   const r = state.cut.reach || defaultReach();
-  history.replaceState(null, "", cutHash(state.cut, r));
+  const hash = cutHash(state.cut, r);
+  if (push && isCutHash(location.hash) && hash !== location.hash) history.pushState(null, "", hash); else history.replaceState(null, "", hash);
   // Mapy.com at the cut with the panorama layer on (ovl=8). A link straight into a panorama needs
   // the photo's id (pid), which only their Panorama API (with a key) gives; one click on the street opens it.
   // With a Mapy.com key the panorama opens here; without one, a link to Mapy.com at the cut.

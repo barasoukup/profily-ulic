@@ -71,7 +71,7 @@ function showCut(out, keepWay) {
   resetHistory();
   const v = out.view;
   drawCut(cutEnds(v.frame, v.normal, cutSpan(state.cut)));
-  showCutInfo();
+  showCutInfo(!keepWay && out.logCut?.detail === "click");
   drawMtvu(v.polys);
   dataLayers.draw({ frame: v.frame, dir: v.dir, osm: v.osm, way: v.way, polys: v.polys, tracks: v.tracks, lines: v.lines, parking: v.parking, span: cutSpan(state.cut), facades: v.facades });
   if (!map.getBounds().contains(v.at)) map.panTo(v.at);
