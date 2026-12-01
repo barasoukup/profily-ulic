@@ -22,10 +22,11 @@ export const status = (msg, kind = "") => {
 export function current() {
   return state.mode === "proposal" ? state.proposal : state.existing;
 }
-// The cut's street as shown: its name, or "ulice 123" in the page's language. The cut keeps the name of the data
+// The cut's street as shown: its name, or "Unnamed street" in the page's language. The cut keeps the name of the data
 // only (empty for a street without one) and its note as a key (i18n.js), so a saved cut reads in any language
-// and the log gets the same name whatever the visitor's language (Fable's review).
-export const streetName = (c) => c?.name || (c?.wayId ? tr("app.streetId", { id: c.wayId }) : tr("common.street"));
+// and the log gets the same name whatever the visitor's language (Fable's review). Not the OSM way's number (Fable
+// 1. 12. 2026: "ulice 156236047" told nothing).
+export const streetName = (c) => c?.name || (c?.wayId ? tr("app.unnamedStreet") : tr("common.street"));
 // Stav is for looking at the street as it is; its data can be corrected only after "Opravit data"
 // (state.fixing), so nothing changes by accident. Návrh is always editable.
 export const canEdit = () => state.mode === "proposal" || (state.mode === "existing" && state.fixing);
