@@ -14,7 +14,8 @@ města jen zběžně (většina „neověřeno“). Tabulky po skupinách v tomt
 | 6 | Itálie | národní ortofoto z roku 2008 přes http (na https stránce blokováno); regiony (Emilia-Romagna) nejisté | neověřeno | po regionech, později |
 | 7 | Estonsko | jen v EPSG:3301 (potřebuje převod souřadnic v aplikaci) | neověřeno | nejisté |
 | 8 | Slovinsko, Lotyšsko, Litva, Norsko, Island, Portugalsko | služby neodpověděly nebo jiný formát | neověřeno | zkusit znovu |
-| — | Chorvatsko, Malta | bez CORS / bez EPSG:3857 (jen přes proxy) | — | odložit |
+| — | Chorvatsko | ortofoto DGU s CORS jen s klíčem, který platí 72 h; dlouhodobý jen pro úřady (`evaluation/croatia/SOURCES.md`, Bára 1. 12. 2026) | — | odloženo |
+| — | Malta | bez CORS / bez EPSG:3857 (jen přes proxy) | — | odložit |
 | — | Spojené království, Irsko, Řecko, Srbsko, Černá Hora, Severní Makedonie, Monako, San Marino | placené nebo bez veřejné služby | — | odložit |
 | — | Rumunsko, Bulharsko, Bosna, Kosovo, Albánie, Andorra | nedostupné, omezený přístup, nebo jen jiné souřadnice | — | odložit, zkusit později |
 | — | Maďarsko | placené, služba kreslí prázdné dlaždice | — | odloženo (větev `hungary`) |
