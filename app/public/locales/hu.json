@@ -150,6 +150,7 @@
  "app.streetId": "utca {id}",
  "app.streetLightHeight": "Lámpa magassága",
  "app.streetSurface": "Utcaburkolat",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – mi a hiba ebben a metszetben?",
  "app.stripBetweenDirectionsTraffic": "Sáv a menetirányok között vagy az úttest és a járda között.",
  "app.surface": "Burkolat",

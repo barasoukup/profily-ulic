@@ -150,6 +150,7 @@
  "app.streetId": "gade {id}",
  "app.streetLightHeight": "Lyspunktshøjde",
  "app.streetSurface": "Gadens belægning",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – hvad er forkert ved dette snit?",
  "app.stripBetweenDirectionsTraffic": "En rabat mellem kørselsretningerne eller mellem kørebane og fortov.",
  "app.surface": "Belægning",

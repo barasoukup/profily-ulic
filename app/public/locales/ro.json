@@ -150,6 +150,7 @@
  "app.streetId": "strada {id}",
  "app.streetLightHeight": "Înălțimea stâlpului de iluminat",
  "app.streetSurface": "Suprafața străzii",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – ce este greșit la această secțiune?",
  "app.stripBetweenDirectionsTraffic": "O fâșie între sensurile de circulație sau între carosabil și trotuar.",
  "app.surface": "Suprafață",

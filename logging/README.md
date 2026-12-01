@@ -14,7 +14,7 @@ kliknutí na nic nečeká, a když Worker neodpoví, nic se nestane.
   řezu a při zavření stránky, a jen když se něco změnilo.
 - **kliknutí bez ulice** (od 14. 11. 2026, Bára: kolik lidí zkouší klikat mimo Česko): když aplikace u kliknutí žádnou
   ulici nenajde, uloží se jen místo zaokrouhlené na setiny stupně (asi 1 km), město a jestli tam vůbec byla data OSM
-  (`no_data`: mimo Česko žádná nejsou, `no_street`: data jsou, ulice ne; do 29. 11. 2026 `bez_dat`, `bez_ulice`), bez ulice a bez profilu.
+  (`no_data`: mimo Česko žádná nejsou, `no_street`: data jsou, ulice ne; `too_far`: nejbližší ulice dál než 60 m, od 1. 12. 2026; do 29. 11. 2026 `bez_dat`, `bez_ulice`), bez ulice a bez profilu.
 - **hlášení chyb** (od 11. 11. 2026): co návštěvník u řezu označil za špatné (kategorie a vlastní text, nejvýš
   1 000 znaků) spolu s řezem a profilem, jak je na stránce, a profilem, jak ho aplikace při té návštěvě sestavila
   (chybí u profilu obnoveného nebo načteného ze souboru). V okně je

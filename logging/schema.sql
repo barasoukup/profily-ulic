@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS events (
   ts TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   kind TEXT NOT NULL,        -- cut | export | save | share | proposal | compare | correction | search | edits | report | no_street
                              -- (the rows of before 29. 11. 2026: rez | ulozeni | sdileni | navrh | porovnat | oprava | hledani | upravy | hlaseni | bez_ulice; app/public/legacy-ids.js)
-  detail TEXT,               -- cut: click | move | link; export: png | svg; edits: correction | proposal; no_street: no_street | no_data
+  detail TEXT,               -- cut: click | move | link; export: png | svg; edits: correction | proposal; no_street: no_street | no_data | too_far
   city TEXT,                 -- city.js id: prague, brno, bratislava, wien … or the rest of a state: czechia, slovakia, austria, abroad
   country TEXT,              -- the state of the cut, ISO 3166-1 (CZ, SK, AT; empty abroad)
   street TEXT,

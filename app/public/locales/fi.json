@@ -150,6 +150,7 @@
  "app.streetId": "katu {id}",
  "app.streetLightHeight": "Valaisimen korkeus",
  "app.streetSurface": "Kadun pinta",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – mikä tässä leikkauksessa on väärin?",
  "app.stripBetweenDirectionsTraffic": "Kaistale ajosuuntien välissä tai ajoradan ja jalkakäytävän välissä.",
  "app.surface": "Päällyste",

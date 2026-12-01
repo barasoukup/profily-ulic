@@ -150,6 +150,7 @@
  "app.streetId": "tänav {id}",
  "app.streetLightHeight": "Valgusti kõrgus",
  "app.streetSurface": "Tänava kate",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – mis on selles lõikes valesti?",
  "app.stripBetweenDirectionsTraffic": "Riba sõidusuundade vahel või sõidutee ja kõnnitee vahel.",
  "app.surface": "Kate",

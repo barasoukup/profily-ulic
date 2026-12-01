@@ -5,6 +5,10 @@ Pravidla odvození profilu z dat (`derive.js` a okolí), číslované body.
 ## Jak se profil skládá
 
 1. Najde se nejbližší ulice z OSM a řez se vede kolmo na její osu. Ulice pod mosty a podzemní cesty se ignorují.
+   Klik dál než 60 m od ulice (pole, řeka, kolejiště) řez nedělá a řekne to; mimo pokryté státy (žádná data OSM)
+   hláška řekne, že stát zatím neumíme. Odkaz nebo vložená poloha s azimutem leží přesně tam, kde byla uložena, jen když
+   řez nalezenou ulici v dosahu protne pod úhlem aspoň 45°; jinak se položí jako klik, kolmo na ulici. Odkaz nese
+   polohu a azimut přesně, takže dá týž profil jako klik (vše Fable 1. 12. 2026).
 2. Řez se rozdělí podle ploch technické mapy (silnice, chodník, cyklostezka, parkoviště, tramvajové těleso,
    zeleň, zahrady…). Profil končí u první budovy, u zahrady (ta se kreslí jako okraj mimo ulici),
    nebo 22 m od osy. Dům za výchozím dosahem, ke kterému vedou jen trávníky, cesty, vozovky a parkovací pruhy,

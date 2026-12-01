@@ -89,7 +89,9 @@ export function findAxisRun(ctx) {
   const street = !MINOR.has(way.tags?.highway) || (way.tags?.highway === "service" && !!way.tags?.name);
   if (street && isUnpaved(runs[i0]?.code)) {
     const code = runs[i0]?.code;
-    return { ...estimateFromOsm(way), runs, notice: t("derive.surfaceMapHasNo", { what: code === null || code === undefined ? t("derive.noSurface") : `${t("derive.surface")} ${code} ${polys.find((p) => p.code === code)?.label || ""}`.trim() }) };
+    // What the map has there by its name ("louky, zahrady"), not by its inner class code (Fable 1. 12. 2026: "plocha 300").
+    const label = code === null || code === undefined ? null : polys.find((p) => p.code === code)?.label;
+    return { ...estimateFromOsm(way), runs, notice: t("derive.surfaceMapHasNo", { what: label || (code === null || code === undefined ? t("derive.noSurface") : t("derive.surface")) }) };
   }
   Object.assign(ctx, { i0, axisT });
 }

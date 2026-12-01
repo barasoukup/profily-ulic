@@ -26,6 +26,9 @@ import { HALF, MAX_HALF, HALF_PAD, defaultReach, WIDE_REACH, WIDE_ROADS, widerSi
 
 // A click this close to the cut shown (m) is placed exactly, not moved away from junctions (cutAt; Bára 27. 11. 2026).
 const AGAIN_M = 200;
+// A click farther than this from the nearest street (m) cuts nothing (findStreet; Fable 1. 12. 2026): the middle of a block or
+// a wide square is nearer, a field, a river or a railway yard farther.
+const CLICK_MAX = 60;
 const AI_WAIT = 12000; // ms: the longest the first estimated cut waits for the model's download
 const OSM_RADIUS = 80; // OSM read round a new cut (m); a longer dragged side reads its reach and 10 m more
 // The orthophoto for the lanes (lanes-ortho.js) is read over the same ±25 m whatever the cut's ends, so dragging an
@@ -58,7 +61,8 @@ export async function computeCut(input, deps = {}) {
     // Outside the states the app covers there are no OSM data at all: say so, not "click right on a road" (Fable
     // 1. 12. 2026, London's Whitehall); a margin abroad with OSM of a neighbour's packs is cut as before.
     const uncovered = city.id === "abroad" && cx.noStreet?.detail === "no_data";
-    return { status: { text: uncovered ? tr("app.stateNotCovered") : tr("app.noStreetFoundTry"), kind: "error" }, noStreet: cx.noStreet, uncovered };
+    const text = uncovered ? tr("app.stateNotCovered") : cx.tooFar ? tr("app.streetTooFar", { m: CLICK_MAX }) : tr("app.noStreetFoundTry");
+    return { status: { text, kind: "error" }, noStreet: cx.noStreet, uncovered };
   }
   await readSources(cx);
   firstProfile(cx);
@@ -93,7 +97,8 @@ async function useCity(lat, lon, onCityChange) {
 
 // The street at the point, the cut placed on it and turned (A west, B east), its reach and the box of the data to read.
 async function findStreet(cx) {
-  const { lat, lon, wantName = null, wantWay = null } = cx.input, { keepWay, bearing } = cx;
+  const { lat, lon, wantName = null, wantWay = null } = cx.input, { keepWay } = cx;
+  let { bearing } = cx;
   let reach = cx.input.reach || null;
   let frame = localFrame(lat, lon);
   const radius = Math.max(OSM_RADIUS, (reach ? Math.max(reach.left, reach.right) + HALF_PAD : 0) + 10);
@@ -112,6 +117,17 @@ async function findStreet(cx) {
   } else {
     // The street the link names, if it is still there (derive.js savedStreet), else the nearest one.
     near = streetAround(osm, frame, (wantWay && savedStreet(osm, frame, wantWay)) || nearestStreet(osm, frame, [0, 0], wantName));
+    // A click far from any street (a field, a river, a railway yard) is no cut of the street beyond (Fable 1. 12. 2026:
+    // Mirošovice, a field 150–300 m from the road, was cut on the road unsaid). A searched place may lie farther.
+    if (near && bearing === null && !wantName && near.d > CLICK_MAX) { near = null; cx.tooFar = true; }
+    // A position given with its bearing (a link, a pasted or hand-written one) whose cut does not cross the street found
+    // within its reach, or crosses it at less than 45°, is placed as a click, across the street (Fable 1. 12. 2026:
+    // Mirošovice and Paris by hand, the cut ran along the street or through gardens under the street's name). The app's own
+    // links lie on their street (or between its two carriageways) and run with it.
+    if (near && !keepWay && bearing !== null && !crossesStreet(near, bearing, reach)) {
+      cx.bearing = bearing = null;
+      reach = null;
+    }
     // A click lands the cut away from junctions and crossings; a dragged cut stays where it is put, a saved one (a link,
     // a pasted position with its azimuth) exactly where it was saved. Only the first click in an area is moved (Bára
     // 27. 11. 2026): a click within AGAIN_M of the cut shown lands where it is, only snapped onto the street and between
@@ -122,7 +138,7 @@ async function findStreet(cx) {
   if (!near) {
     // A click with no street found is logged too (Bára: how many try outside the Czech Republic): only where, to
     // about a kilometre, and whether there were any OSM data there at all (outside the country there are none).
-    if (!keepWay) cx.noStreet = { detail: osm?.elements?.length ? "no_street" : "no_data", city: city.id, country: city.country, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 };
+    if (!keepWay) cx.noStreet = { detail: cx.tooFar ? "too_far" : osm?.elements?.length ? "no_street" : "no_data", city: city.id, country: city.country, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 };
     return false;
   }
   // A street of two one-way carriageways is cut from its middle (e.g. the tram belt).
@@ -158,6 +174,23 @@ async function findStreet(cx) {
   cx.say(city.techMap ? tr("app.loadingMap", { map: city.techMap }) : tr("app.loadingOrthophoto"));
   Object.assign(cx, { frame, osm, near, clon, clat, dir, reach, normal, ...dataBox(frame, normal, reach) });
   return true;
+}
+
+// Does a cut at the frame's origin, the street running at `bearing` (deg), cross the street found (near: its points
+// in the frame, its direction at the nearest point) within the reach, at 45° or more?
+function crossesStreet(near, bearing, reach) {
+  const r = (bearing * Math.PI) / 180, dir = [Math.sin(r), Math.cos(r)], normal = [-dir[1], dir[0]];
+  if (!near.pts || !near.dir || Math.abs(near.dir[0] * dir[0] + near.dir[1] * dir[1]) < Math.SQRT1_2) return false;
+  const far = Math.max(reach?.left ?? 0, reach?.right ?? 0, MAX_REACH);
+  const along = (p) => p[0] * dir[0] + p[1] * dir[1], across = (p) => p[0] * normal[0] + p[1] * normal[1];
+  return near.pts.some((p, i) => {
+    const q = near.pts[i + 1];
+    if (!q) return Math.abs(along(p)) < 0.5 && Math.abs(across(p)) <= far;
+    const a = along(p), b = along(q);
+    if (a * b > 0) return false;
+    const u = a === b ? 0 : a / (a - b);
+    return Math.abs(across(p) + u * (across(q) - across(p))) <= far;
+  });
 }
 
 // How far across the cut the data are read (half, m) and their box (lon, lat).

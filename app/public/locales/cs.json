@@ -150,6 +150,7 @@
  "app.streetId": "ulice {id}",
  "app.streetLightHeight": "Výška lampy",
  "app.streetSurface": "Povrch ulice",
+ "app.streetTooFar": "Tady ulice není: nejbližší je dál než {m} m. Klikněte přímo na ulici (pole, řeky a koleje profil nemají).",
  "app.streetWhatWrongCut": "{street} – co je na tomto řezu špatně?",
  "app.stripBetweenDirectionsTraffic": "Pás mezi jízdními směry nebo mezi vozovkou a chodníkem.",
  "app.surface": "Povrch",

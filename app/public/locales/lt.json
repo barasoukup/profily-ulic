@@ -150,6 +150,7 @@
  "app.streetId": "gatvė {id}",
  "app.streetLightHeight": "Šviestuvo aukštis",
  "app.streetSurface": "Gatvės danga",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – kas šiame pjūvyje negerai?",
  "app.stripBetweenDirectionsTraffic": "Juosta tarp eismo krypčių arba tarp važiuojamosios dalies ir šaligatvio.",
  "app.surface": "Danga",

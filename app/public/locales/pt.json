@@ -150,6 +150,7 @@
  "app.streetId": "rua {id}",
  "app.streetLightHeight": "Altura do candeeiro",
  "app.streetSurface": "Superfícies da rua",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – o que está errado neste corte?",
  "app.stripBetweenDirectionsTraffic": "Faixa entre os sentidos de circulação ou entre a faixa de rodagem e o passeio.",
  "app.surface": "Pavimento",

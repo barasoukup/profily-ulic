@@ -150,6 +150,7 @@
  "app.streetId": "ulica {id}",
  "app.streetLightHeight": "Višina svetilke",
  "app.streetSurface": "Površina ulice",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – kaj je narobe s tem prerezom?",
  "app.stripBetweenDirectionsTraffic": "Pas med smernima voziščema ali med voziščem in pločnikom.",
  "app.surface": "Površina",

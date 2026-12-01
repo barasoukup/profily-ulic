@@ -150,6 +150,7 @@
  "app.streetId": "calle {id}",
  "app.streetLightHeight": "Altura de la farola",
  "app.streetSurface": "Superficies de la calle",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street}: ¿qué está mal en este corte?",
  "app.stripBetweenDirectionsTraffic": "Una franja entre los sentidos de circulación o entre la calzada y la acera.",
  "app.surface": "Pavimento",

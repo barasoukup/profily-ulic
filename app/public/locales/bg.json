@@ -150,6 +150,7 @@
  "app.streetId": "улица {id}",
  "app.streetLightHeight": "Височина на лампата",
  "app.streetSurface": "Настилка на улицата",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – какво не е наред в този разрез?",
  "app.stripBetweenDirectionsTraffic": "Ивица между двете посоки на движение или между платното и тротоара.",
  "app.surface": "Настилка",

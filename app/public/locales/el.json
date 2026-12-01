@@ -150,6 +150,7 @@
  "app.streetId": "οδός {id}",
  "app.streetLightHeight": "Ύψος φωτιστικού",
  "app.streetSurface": "Επιφάνεια οδού",
+ "app.streetTooFar": "No street here: the nearest one is more than {m} m away. Click right on a street (fields, rivers and railways have no profile).",
  "app.streetWhatWrongCut": "{street} – τι είναι λάθος σε αυτή την τομή;",
  "app.stripBetweenDirectionsTraffic": "Ζώνη μεταξύ των ρευμάτων κυκλοφορίας ή μεταξύ οδοστρώματος και πεζοδρομίου.",
  "app.surface": "Επίστρωση",
