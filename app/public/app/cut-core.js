@@ -421,7 +421,7 @@ function lanesAndParking(cx) {
     if (cx.mapParked) capWideLanes(result.segments, tags);
   }
   if (lawAt.length) {
-    layLaw(result, lawAt, lawPark, lawNeed, { inside: !orthoOsm, skip: lawSkip });
+    layLaw(result, lawAt, lawPark, lawNeed, { inside: !orthoOsm, skip: lawSkip, open: !ORTHO_P.off?.has("shoulderpark") });
     widenLaw(result, lawRows);
   }
   // A cycle track OSM tags on the road (cycleway:<side>=track) beside its roadway (derive.js trackAlongRoad), before the
