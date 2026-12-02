@@ -301,6 +301,8 @@ export function attachItems(segs, items) {
     // One tree per parking part: it stands in the middle, behind the car.
     if (it.parked) { if (!host.items?.some((o) => o.kind === "tree")) (host.items ||= []).push({ kind: "tree", f: 0.5 }); continue; }
     if (!center && ONE_PER_PART.has(it.kind) && host.items?.some((o) => o.kind === it.kind && !o.center)) continue;
+    // A barrier OSM or the map has in the part replaces the one a dual road's reserve is given (dual-roadway.js).
+    if (it.kind === "crash_barrier") host.items = host.items?.filter((o) => !o.estimated);
     const item = { kind: it.kind, f: (t - host.s) / Math.max(host.e - host.s, 0.01) };
     if (it.tram) item.tram = true;
     if (it.lamp) item.lamp = true;

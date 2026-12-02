@@ -7,6 +7,7 @@ import { ORIENT } from "./parking.js";
 import { drivingLeft, isOnewayTags } from "./tags.js";
 import { CAR_MIN, RAIL_HALF, TRAM_HALF, TRAM_LANE_HALF, tramLanes } from "./tram.js";
 import { TRAM_KINDS } from "./part-types.js";
+import { dualCarriageways } from "./dual-roadway.js";
 
 const KERB_POSITIONS = new Set(["on_kerb", "half_on_kerb"]);
 
@@ -174,6 +175,18 @@ function dualBed(axes, trams) {
   return { R: below.reduce((n, a) => n + a.lanes, 0), L: above.reduce((n, a) => n + a.lanes, 0) };
 }
 
+// Two one-way carriageways drawn as one surface: the lanes round their axes, the central reserve and the barrier between
+// (dual-roadway.js). True where it laid them out. ?off=dualroad: not.
+function layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid }) {
+  if (off("dualroad")) return false;
+  const cap = LANE_CAP_CLASS[ctx.roadClass] ?? LANE_CAP[tags.highway] ?? LANE_CAP_DEFAULT;
+  const dual = dualCarriageways({ s, e, axes: ctx.axes, dirAt, cap, shoulderMin: KRAJNICE_MIN });
+  if (!dual) return false;
+  rightEdge.push(...dual.right); leftEdge.unshift(...dual.left); mid.push(...dual.mid);
+  if (!off("busaxes")) busOfAxes(mid, ctx.axes);
+  return true;
+}
+
 export function splitRoadway(run, ctx) {
   const { tags, trams, dirAt, along, single, parked, sides } = ctx;
   let s = run.s, e = run.e;
@@ -315,7 +328,7 @@ export function splitRoadway(run, ctx) {
         ...lanesOf(be, e, sep.L)];
     }
   }
-  if (!trams.length) {
+  if (!trams.length && !layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid })) {
     lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx, [s, e], parkRoomOf(ctx, sideL, sideR, leftEdge, rightEdge)) ?? 0); // main roads OSM does not count
     // One lane on a two-way street carries both directions (no arrow).
     const twoWaySingle = lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
@@ -399,7 +412,7 @@ export function splitRoadway(run, ctx) {
   return [...rightEdge, ...mid, ...leftEdge]
     .map((x) => ({ type: x.type, s: x.s, e: x.e, dir: x.dir, turn: x.turn, orient: x.orient, bikeDir: x.bikeDir, color: x.color, source: x.source || "osm",
       ...(TRAM_KINDS.has(x.type) && tags.embedded_rails === "tram" ? { embedded: true } : {}),
-      ...(x.position ? { position: x.position, lawFree: x.lawFree, lawNeed: x.lawNeed } : {}) }))
+      ...(x.position ? { position: x.position, lawFree: x.lawFree, lawNeed: x.lawNeed } : {}), ...(x.items ? { items: x.items } : {}) }))
     .sort((a, b) => a.s - b.s);
 }
 

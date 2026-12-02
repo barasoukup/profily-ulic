@@ -54,7 +54,7 @@ test("jízda vlevo (Kypr, Malta): směry podle pravidel otočené, data na svém
     assert.equal(measured([[0, bus]], 13), "sidewalk | bus↑ | lane↑ | lane↓ | lane↓ | sidewalk", "BUS u levé obruby po směru");
     assert.equal(measured([[0, { highway: "residential" }]], 7), "sidewalk | lane↑ | lane↓ | sidewalk");
     // Two one-way axes in one roadway: the directions of their geometry (north on the west), shoulders at the kerbs.
-    assert.equal(measured([[-5, ow], [5, ow, true]], 20), "sidewalk | shoulder | lane↑ | lane↑ | lane↓ | lane↓ | shoulder | sidewalk", "jednosměrné osy podle dat");
+    assert.equal(measured([[-5, ow], [5, ow, true]], 20), "sidewalk | shoulder | lane↑ | lane↑ | median | lane↓ | lane↓ | shoulder | sidewalk", "jednosměrné osy podle dat, mezi vozovkami střední pás");
     const seg = [{ type: "sidewalk", width: 2 }, { type: "lane", width: 6 }, { type: "sidewalk", width: 2 }];
     assert.equal(D.splitTwoWayLane(seg, { highway: "residential" }), 1);
     assert.deepEqual(seg.map((x) => x.dir), [undefined, "forward", "backward", undefined], "rozdělení pruhu z ortofota");
