@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (69)
+## Opravy (výchozí zapnuto) (70)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -31,6 +31,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dcarterials` | zapnuto | Washington: tepny podle inventáře DDOT a ostrůvky vedle nich. | 2026-11-25 | `evaluation/usa/arterials/REPORT.md` |
 | `?off=ddotfit` | zapnuto | Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky. | 2026-11-27 | `evaluation/usa/ddot-fit/REPORT.md` |
 | `?off=ddotside` | zapnuto | Washington: jediné stání z inventáře DDOT bez strany jde k druhé obrubě, když u první leží jiná cesta ulice (L Street NW). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=floorsh` | zapnuto | Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5. | 2026-11-27 | `evaluation/archive/floors-height/REPORT.md` |
 | `?off=gapsortho` | zapnuto | Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené). | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |

@@ -180,7 +180,7 @@ function dualBed(axes, trams) {
 function layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid }) {
   if (off("dualroad")) return false;
   const cap = LANE_CAP_CLASS[ctx.roadClass] ?? LANE_CAP[tags.highway] ?? LANE_CAP_DEFAULT;
-  const dual = dualCarriageways({ s, e, axes: ctx.axes, dirAt, cap, shoulderMin: KRAJNICE_MIN });
+  const dual = dualCarriageways({ s, e, axes: ctx.axes, dirAt, cap, shoulderMin: KRAJNICE_MIN, tags, allBarriers: !!ORTHO_P.off?.has("dualbarrier") });
   if (!dual) return false;
   rightEdge.push(...dual.right); leftEdge.unshift(...dual.left); mid.push(...dual.mid);
   if (!off("busaxes")) busOfAxes(mid, ctx.axes);

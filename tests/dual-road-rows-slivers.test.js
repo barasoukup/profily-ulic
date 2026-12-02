@@ -7,13 +7,18 @@ import { dualCarriageways } from "../app/public/derive/dual-roadway.js";
 import { parkingRows } from "../app/public/derive/parking-rows.js";
 import { mergeSlivers } from "../app/public/derive/slivers.js";
 
-test("dvě jednosměrné vozovky v jedné ploše: pruhy kolem os a mezi nimi střední pás se svodidlem", () => {
+test("dvě jednosměrné vozovky v jedné ploše: pruhy kolem os, mezi nimi střední pás, svodidlo jen na rychlé silnici", () => {
   const axes = [{ id: 1, t: -6.98, oneway: true, lanes: 3 }, { id: 2, t: 6.98, oneway: true, lanes: 3 }];
-  const dual = dualCarriageways({ s: -13.2, e: 14, axes, dirAt: (t) => (t < 0 ? "forward" : "backward"), cap: 4, shoulderMin: 1 });
+  const dual = dualCarriageways({ s: -13.2, e: 14, axes, dirAt: (t) => (t < 0 ? "forward" : "backward"), cap: 4, shoulderMin: 1, tags: { highway: "primary", maxspeed: "70" } });
   assert.equal(dual.mid.filter((x) => x.type === "lane").length, 6);
   const median = dual.mid.find((x) => x.type === "median");
   assert.ok(median.e - median.s >= 1);
   assert.equal(median.items[0].kind, "crash_barrier");
+  // A town street at 50 km/h: the reserve without a barrier (Bára 2. 12. 2026); allBarriers (?off=dualbarrier) as before.
+  const town = dualCarriageways({ s: -13.2, e: 14, axes, dirAt: (t) => (t < 0 ? "forward" : "backward"), cap: 4, shoulderMin: 1, tags: { highway: "secondary", maxspeed: "50" } });
+  assert.ok(!town.mid.find((x) => x.type === "median").items);
+  const all = dualCarriageways({ s: -13.2, e: 14, axes, dirAt: (t) => (t < 0 ? "forward" : "backward"), cap: 4, shoulderMin: 1, tags: { highway: "secondary" }, allBarriers: true });
+  assert.equal(all.mid.find((x) => x.type === "median").items[0].kind, "crash_barrier");
   // One carriageway, or both the same way: no reserve.
   assert.equal(dualCarriageways({ s: -13.2, e: 14, axes, dirAt: () => "forward", cap: 4, shoulderMin: 1 }), null);
   assert.equal(dualCarriageways({ s: -13.2, e: 14, axes: [axes[0]], dirAt: () => "forward", cap: 4, shoulderMin: 1 }), null);
