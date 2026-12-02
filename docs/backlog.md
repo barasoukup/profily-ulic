@@ -581,3 +581,14 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
 
 - Kontrolní sada (1. 12. 2026): řez `ax-ab1:100` (Amsterdam) se liší ve „city“ proti uloženému stavu už bez dnešních změn; zjistit proč, případně obnovit výchozí stav sady.
 - ~~Načítání (1. 12. 2026): po nasazení GitHub Pages pár minut vracel 503 na náhodné moduly (france.js, SK.js) a jediný nenačtený modul shodí celou aplikaci („Aplikaci se nepodařilo spustit“).~~ (1. 12. 2026: `errors.js` stránku před spuštěním jednou sama načte znovu, nejvýš jednou za minutu; pak hláška s tlačítkem „Načíst znovu“, které už pojistka po 8 s nesmaže)
+
+## Uživatelské testování (Fable, 2. 12. 2026, jen localhost)
+Celá zpráva s odkazy: `evaluation/user-testing/2026-12-02-fable.md` (19 nálezů; Nový Zéland a změny 1.–2. 12.).
+- Počet pruhů podle šířky dává na tertiary s neznačeným stáním 3–4 pruhy (4 z 8 ulic); vynechat tertiary, nebo odečíst stání (nález 1).
+- `country.nz.notFound`: „2.50 m m“ a chybějící oddělovač (nález 2).
+- Klik mimo pokrytí: posunout mapu O aplikaci, aby byla značka vidět (nález 3).
+- Christchurch: při přetečení se zužují jízdní pruhy pod 2,5 m místo stání nebo cyklopruhu; Riccarton Road krajnice místo cyklopruhu (nález 4).
+- `osmpedarea` slije pěší plochu se sousední společnou stezkou (Oriental Parade, Quay Street) (nález 5).
+- NZ: krajnice místo neznačeného stání (6), domy bez podlažnosti 4–5patrové (7), Nelson posezení stlačí šikmé stání (8), stání napůl na chodníku v NZ (12), nástupiště jako zeleň (13), chodník 0,35 m (14), Manchester Street dvě stezky a bez bus pruhu (15), pruh s piktogramy kol a norma (17).
+- Obecně: účelové cesty a parkoviště jako příjezdová cesta přes celou šířku (9), `indoor=yes` dá profil (10), Amsterdam Rokin bez BGT (16), přístupný název hledání s RÚIAN a ZBGIS i u Photonu (18), pěší zóna bez názvu zóny (19).
+- Lokální `app/data/brno/parking` má stará id (`zasobovani`): přestavět lokálně (`node tools/build_parking_brno.mjs`), web ho staví při nasazení (11).
