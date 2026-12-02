@@ -188,6 +188,7 @@
  "app.whatStands": "Cosa c'è qui",
  "app.wherePeopleWaitBoard": "Dove si attende e si sale sul tram o sull'autobus.",
  "app.width": "larghezza",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Larghezza (m)",
  "app.widths": "larghezze",
  "app.youCorrectingExistingData": "Stai correggendo i dati dello stato attuale: trascina le maniglie o fai clic su un elemento. Gli elementi corretti vengono segnati come modificati a mano.",

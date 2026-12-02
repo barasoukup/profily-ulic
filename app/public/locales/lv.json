@@ -188,6 +188,7 @@
  "app.whatStands": "Kas šeit atrodas",
  "app.wherePeopleWaitBoard": "Vieta, kur gaida un iekāpj tramvajā vai autobusā.",
  "app.width": "platums",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Platums (m)",
  "app.widths": "platumi",
  "app.youCorrectingExistingData": "Jūs labojat esošā stāvokļa datus: velciet rokturus vai noklikšķiniet uz elementa. Labotie elementi tiks atzīmēti kā laboti manuāli.",

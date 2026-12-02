@@ -188,6 +188,7 @@
  "app.whatStands": "Mitä tässä on",
  "app.wherePeopleWaitBoard": "Paikka, jossa odotetaan ja noustaan raitiovaunuun tai linja-autoon.",
  "app.width": "leveys",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Leveys (m)",
  "app.widths": "leveydet",
  "app.youCorrectingExistingData": "Korjaat nykytilan tietoja: vedä kahvoista tai napsauta osaa. Korjatut osat merkitään käsin muokatuiksi.",

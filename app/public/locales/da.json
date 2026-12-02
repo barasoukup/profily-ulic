@@ -188,6 +188,7 @@
  "app.whatStands": "Hvad står her",
  "app.wherePeopleWaitBoard": "Hvor man venter på og stiger på sporvogn eller bus.",
  "app.width": "bredde",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Bredde (m)",
  "app.widths": "bredder",
  "app.youCorrectingExistingData": "Du retter data for de eksisterende forhold: træk i håndtagene, eller klik på et element. Rettede elementer markeres som manuelt redigeret.",

@@ -6,11 +6,21 @@ import { isHole, buildingStyle, edgeInfo, ROADWAY, nearestRoadway, BUILDING_STYL
 import { retype } from "../validate.js";
 import { country } from "../city.js";
 import { ZONES, ZONE_LANES } from "../zones.js";
-import { t as tr, numField, readNum } from "../i18n.js";
+import { t as tr, num, numField, readNum } from "../i18n.js";
+import { feetOn } from "../draw/svg.js";
 import { edited } from "./history.js";
 import { HOLE, keepsPlace, mergeHoles, setWidth } from "./holes.js";
 import { TYPE_HINTS, paletteGroups } from "./palette.js";
 import { state, $, canEdit, render, fmtM } from "./state.js";
+
+// The width field in metres, or in feet when the widths are shown in feet (Bára 2. 12. 2026): typed and stepped by a
+// foot, kept in metres.
+const FT = 0.3048;
+function widthUnits() {
+  const ft = feetOn();
+  return { show: (m) => (ft ? num(m / FT, 1).replace(/[,.]0$/, "") : numField(m)), read: (text) => readNum(text) * (ft ? FT : 1),
+    step: ft ? FT : 0.25, label: ft ? tr("app.widthFt") : tr("app.widthM") };
+}
 
 // Stav without "Opravit data": a click on a part only tells what it is and where it comes from.
 function renderInfo(ed, s) {
@@ -127,11 +137,11 @@ export function renderEditor(p) {
     type.append(og);
   }
   type.onchange = () => { retype(s, type.value); s.source = "user"; done(); };
-  const width = Object.assign(document.createElement("input"), { type: "text", inputMode: "decimal", value: numField(s.width), className: "num" });
+  const wu = widthUnits(), width = Object.assign(document.createElement("input"), { type: "text", inputMode: "decimal", value: wu.show(s.width), className: "num" });
   width.onchange = () => {
     // Perpendicular parking keeps at least 4.5 m (ČSN 73 6056).
     const min = s.type === "parking" && s.orient === "perpendicular" ? 4.5 : 0.2;
-    const v = readNum(width.value);
+    const v = wu.read(width.value);
     if (!Number.isFinite(v)) return render(); // not a number: the width stays
     setWidth(segs, segs.indexOf(s), Math.max(min, +v.toFixed(2)));
     spreadAll(s);
@@ -178,8 +188,8 @@ export function renderEditor(p) {
   if (TYPE_HINTS[s.type]) ed.append(Object.assign(document.createElement("p"), { className: "ed-hint muted", textContent: TYPE_HINTS[s.type] }));
   const r1 = row();
   const wbox = Object.assign(document.createElement("span"), { className: "stepper" });
-  wbox.append(step(-0.25), width, step(0.25));
-  r1.append(lab(tr("app.type"), type), lab(tr("app.widthM"), wbox));
+  wbox.append(step(-wu.step), width, step(wu.step));
+  r1.append(lab(tr("app.type"), type), lab(wu.label, wbox));
   // The rarer choices: their row inside the folded box, and what is set in them named on the fold.
   const moreBox = Object.assign(document.createElement("details"), { className: "ed-more", open: moreOpen });
   moreBox.ontoggle = () => { moreOpen = moreBox.open; };

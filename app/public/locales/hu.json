@@ -188,6 +188,7 @@
  "app.whatStands": "Mi áll itt",
  "app.wherePeopleWaitBoard": "Hely, ahol a villamosra vagy buszra várnak és felszállnak.",
  "app.width": "szélesség",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Szélesség (m)",
  "app.widths": "szélességek",
  "app.youCorrectingExistingData": "Ön a meglévő állapot adatait javítja: húzza a fogantyúkat, vagy kattintson egy elemre. A javított elemek kézzel módosítottként jelennek meg.",

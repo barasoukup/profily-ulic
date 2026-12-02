@@ -188,6 +188,7 @@
  "app.whatStands": "Mis siin asub",
  "app.wherePeopleWaitBoard": "Koht, kus oodatakse trammi või bussi ja sisenetakse sellesse.",
  "app.width": "laius",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Laius (m)",
  "app.widths": "laiused",
  "app.youCorrectingExistingData": "Parandate olemasoleva olukorra andmeid: lohistage pidemeid või klõpsake osal. Parandatud osad märgitakse käsitsi muudetuks.",

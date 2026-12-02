@@ -188,6 +188,7 @@
  "app.whatStands": "Co tu stoi",
  "app.wherePeopleWaitBoard": "Miejsce oczekiwania i wsiadania do tramwaju lub autobusu.",
  "app.width": "szerokość",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Szerokość (m)",
  "app.widths": "szerokości",
  "app.youCorrectingExistingData": "Poprawiasz dane stanu istniejącego: przeciągnij uchwyty lub kliknij element. Poprawione elementy zostaną oznaczone jako edytowane ręcznie.",

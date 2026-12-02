@@ -188,6 +188,7 @@
  "app.whatStands": "What stands here",
  "app.wherePeopleWaitBoard": "Where people wait for and board a tram or bus.",
  "app.width": "width",
+ "app.widthFt": "Width (ft)",
  "app.widthM": "Width (m)",
  "app.widths": "widths",
  "app.youCorrectingExistingData": "You are correcting the existing data: drag the handles or click a part. Corrected parts are marked as edited manually.",
