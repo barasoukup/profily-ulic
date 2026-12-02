@@ -63,10 +63,10 @@ export function sideTags(tags, side) {
 const BIKE_WIDTH = { cycle_lane: 1.5, advisory_cycle_lane: 1.5 }; // basic widths (Bára: the protective lane too 1.5 m)
 // A bike lane next to parking includes the door-opening clearance (TP 179 tab. 2, IPR Manuál
 // C.2): 1.75 m beside parallel parking, 2.0 m beside perpendicular or angled parking.
-const bikeWidth = (type, parkOrient) =>
+export const bikeWidth = (type, parkOrient) =>
   !parkOrient ? BIKE_WIDTH[type] : parkOrient === "parallel" ? 1.75 : 2;
 
-const MIN_LANE = 2.5; // narrowest driving lane kept when curb strips are carved out (m)
+export const MIN_LANE = 2.5; // narrowest driving lane kept when curb strips are carved out (m)
 const OSM_LANE_GIVE = 0.3; // what each lane of an estimated roadway may give up for parking tagged in OSM (m)
 // Widest driving lane before the rest becomes a shoulder / hatched area (m). ČSN 73 6110 lanes
 // are 3.0–3.5 m, but Prague streets commonly have 4 m lanes (Bára: an 8 m street is two 4 m lanes,
