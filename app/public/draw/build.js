@@ -184,7 +184,11 @@ function drawEdges(hs) {
   // two-storey town house, or a garden).
   for (const [side, x, raised] of [["left", -EDGE, firstRaised], ["right", total, lastRaised]]) {
     const kind = profile.edges?.[side] || "open";
-    const g = drawEdge(svg, x, kind, side, raised ? GROUND - CURB : GROUND, edgeInfo(profile.edges, side), profile.edges?.[`${side}Style`]);
+    // The raised ground before the house (cm): steps before the facade leave a walkable sidewalk (houses-america.js).
+    const segs = side === "left" ? profile.segments : [...profile.segments].reverse(), info = edgeInfo(profile.edges, side);
+    let front = 0;
+    for (const s of segs) { if (!isRaised(s)) break; front += s.width * 100; }
+    const g = drawEdge(svg, x, kind, side, raised ? GROUND - CURB : GROUND, info && front ? { ...info, front } : info, profile.edges?.[`${side}Style`]);
     if (!opts.onEdge) continue;
     g.classList.add("edge");
     if (opts.selectedEdge === side) g.classList.add("selected");

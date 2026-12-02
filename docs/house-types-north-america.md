@@ -11,6 +11,11 @@ the typical storey only where they say nothing. Measures (cm) of each look are i
 Proportions and details come from general knowledge of the types and the street photos named below; the rows of
 Washington were checked on Mapillary (80 houses). No measured drawings were used.
 
+Steps before the facade (a stoop, the flight of a porch row or a frame house) leave 1.5 m of the sidewalk free (Bára
+2. 12. 2026; New York's stoops stand on the sidewalk, the city's sidewalk polygon runs to the facade): narrower treads
+first (down to 18 cm), then the flight turned along the facade, seen at its end (`houses-america.js` `stoopFit`,
+`?off=stoopfit`). A brownstone keeps its full stoop from about 4.1 m of sidewalk.
+
 ## New looks (14)
 
 | look | where, years | floors, storey | front | walls, roof | what the data tell |

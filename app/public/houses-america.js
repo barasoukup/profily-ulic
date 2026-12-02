@@ -4,12 +4,33 @@
 // house-looks-america.js northAmericaLook. d = distance from the street facade into the house (negative: towards the street),
 // z = height above the ground, in cm. Everything that stands before the facade (a bay, a porch, a stoop, a fire escape)
 // is drawn from the side; the facade's door and windows are drawn on the side wall, as in the other houses.
+import { offOf } from "./flags.js";
+
+const off = offOf("PROFILY_OPTS");
+// Steps before the facade leave this much sidewalk free (cm; Bára 2. 12. 2026): narrower treads first, then the flight
+// turned along the facade, seen at its end.
+const WALK_FREE = 150, TREAD_MIN = 18, SIDE_FLIGHT = 120;
 
 const GLASS = "#2f3557", GLINT = "#454a75", LIT = "#f4d98c", WHITE = "#f4f2ec", IRON = "#2b2d2f", LIME = "#ddd3bd", METAL = "#9aa0a3", PAINT = "#cfc7b5"; // PAINT: painted wood that stands before the pale sky
 const SHOP = "#45547c";
 const SHINGLE = [["#6d6a66", "#4f4d4a"], ["#7a6455", "#5b4a3f"], ["#565c62", "#3e4348"]];
 const LETTERS = ["#f6efdf", "#f4d98c"];
 export const isBrick = (wall) => parseInt(wall.slice(1, 3), 16) - parseInt(wall.slice(5, 7), 16) > 60;
+
+// The room before the facade for steps (the sidewalk less WALK_FREE): the tread that brings a flight of n steps from
+// d = from to within it (0 when even the narrowest does not), and the flight turned along the facade, seen at its end
+// (its cheek to the first floor, the rail on top).
+function stoopFit(info, box, thin, rail) {
+  const room = off("stoopfit") || !info?.front ? Infinity : info.front - WALK_FREE;
+  const fitTread = (from, n, tr) => (from - n * tr >= -room ? tr : from - n * TREAD_MIN >= -room ? (room + from) / n : 0);
+  const sideFlight = (from, z, c, rc, open) => {
+    const d0 = Math.max(from - SIDE_FLIGHT, Math.min(from - 40, -room));
+    if (open) { box(d0, from, z - 8, z, c); for (const d of [d0, from - 6]) box(d, d + 5, 0, z, c); } else box(d0, from, 0, z, c, thin(c));
+    rail(d0, from, z, 92, rc, 14);
+    return d0;
+  };
+  return { fitTread, sideFlight };
+}
 
 // info's year and floors decide the era of an apartment house (cornice and stone base before 1946, balconies 1946–90);
 // det: what the state's houseDetails say (front: "bay" | "flat" of a row house, palette, plain).
@@ -56,9 +77,11 @@ export function drawAmerican(kind, { g, el, X, surface, EDGE, f, seed, wall, det
     box(d0, d1, z + 6, z + 10, c);
     for (let d = d0; d <= d1 - 2; d += step) box(d, d + 3, z, z + h, c);
   };
+  const { fitTread, sideFlight } = stoopFit(info, box, thin, rail);
   // A flight of steps from the first floor (z) at d = from out to the sidewalk: solid (stone) or open iron, with its rail.
   const flight = (from, z, o = {}) => {
-    const steps = Math.max(2, Math.round(z / 18)), tr = o.tread || 27, r = z / steps, c = o.c || LIME;
+    const steps = Math.max(2, Math.round(z / 18)), r = z / steps, c = o.c || LIME, tr = fitTread(from, steps, o.tread || 27);
+    if (!tr) return sideFlight(from, z, c, o.rail || IRON, o.open);
     for (let i = 0; i < steps; i++) {
       const d1 = from - i * tr, zt = z - i * r;
       if (o.open) box(d1 - tr - 3, d1, zt - r, zt - r + 5, c);
@@ -432,13 +455,11 @@ export function drawAmerican(kind, { g, el, X, surface, EDGE, f, seed, wall, det
     front();
     cornice(top, 82, 66, CN, { panel: true });
     // the stoop: the landing, the steps, the stone cheek with its balustrade, the newels at the head and the foot
-    const steps = Math.round(base / 18), tr = 27, L = 70, end = -L - steps * tr, ST2 = tint(ST, 1.12);
-    for (let i = 0; i < steps; i++) box(-L - (i + 1) * tr, -L - i * tr, 0, base - (i + 1) * (base / steps), ST2, thin(ST));
+    const steps = Math.round(base / 18), L = 70, tr = fitTread(-L - 26, steps, 27), ST2 = tint(ST, 1.12);
+    const end = tr ? -L - steps * tr : sideFlight(-L, base, ST2, HD); // a narrow sidewalk: the flight turned along the facade
     box(-L, 0, 0, base, ST2, thin(ST));
-    poly([[0, base + 66], [0, base + 80], [-L, base + 80], [end, 80], [end, 66], [-L, base + 66]], HD, thin(ST));
-    poly([[0, base - 8], [0, base + 6], [-L, base + 6], [end, 6], [end, 0], [-L, base - 8]], HD, thin(ST));
-    for (let d = -12; d > end; d -= 18) { const zc = d > -L ? base : base + ((d + L) / (steps * tr)) * base; box(d - 4, d + 4, zc + 6, zc + 66, HD, thin(ST)); }
-    for (const [d, z] of [[-L - 8, base], [end - 10, 0]]) { box(d - 12, d + 12, z, z + 100, HD, thin(ST)); box(d - 16, d + 16, z + 100, z + 110, HD, thin(ST)); dot(d, z + 120, 11, HD); }
+    if (tr) { for (let i = 0; i < steps; i++) box(-L - (i + 1) * tr, -L - i * tr, 0, base - (i + 1) * (base / steps), ST2, thin(ST)); poly([[0, base + 66], [0, base + 80], [-L, base + 80], [end, 80], [end, 66], [-L, base + 66]], HD, thin(ST)); poly([[0, base - 8], [0, base + 6], [-L, base + 6], [end, 6], [end, 0], [-L, base - 8]], HD, thin(ST)); }
+    if (tr) { for (let d = -12; d > end; d -= 18) { const zc = d > -L ? base : base + ((d + L) / (steps * tr)) * base; box(d - 4, d + 4, zc + 6, zc + 66, HD, thin(ST)); } for (const [d, z] of [[-L - 8, base], [end - 10, 0]]) { box(d - 12, d + 12, z, z + 100, HD, thin(ST)); box(d - 16, d + 16, z + 100, z + 110, HD, thin(ST)); dot(d, z + 120, 11, HD); } }
   } else if (kind === "tenement") {
     // The tenement of 1870–1915: five or six floors of brick over a shop, the iron fire escape on the street, a big
     // sheet-metal cornice.
