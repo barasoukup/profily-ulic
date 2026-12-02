@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (50)
+## Opravy (výchozí zapnuto) (51)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -42,6 +42,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=oldmap` | zapnuto | Pole nebo les mapy tam, kde odhad našel domy a chodníky, jde za odhad (mapa ještě nepřekreslená). | 2026-11-23 | `docs/profile-derivation.md` |
 | `?off=opposite` | zapnuto | Výběr místa řezu mezi křižovatkami: nejbližší volné místo, ne obslužná cesta. | 2026-11-25 | – |
 | `?off=osmhouses` | zapnuto | Budovy z OSM doplňují plochy mapy tam, kde mapa budovy nemá. | 2026-11-27 | `docs/osm.md` |
+| `?off=osmpedarea` | zapnuto | Pěší plocha z OSM (highway=pedestrian jako plocha, chodník jako plocha, dlážděné náměstí) je v odhadu chodník a omezuje vozovku; ulice obytná zóna se s ní neslévá do jednoho pruhu. | 2026-12-02 | `docs/orthophoto.md` |
 | `?off=osmwalk` | zapnuto | Chodník z OSM za obrubou před domem nad trávníkem mapy. | 2026-11-16 | `docs/profile-derivation.md` |
 | `?off=otherstreet` | zapnuto | Upozornění „řez vede křižovatkou“ u jiné ulice šikmo v profilu. | 2026-11-25 | `docs/decisions.md` |
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |

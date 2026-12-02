@@ -60,6 +60,7 @@ export function orthoOsmPolys({ osm, frame, dir, way, st, mapRuns = [], edges = 
   addOsmSidewalks(cx);
   addOsmCycleTracks(cx);
   addMapAreas(cx);
+  addOsmWalkAreas(cx);
   addOsmGreens(cx);
   readyRest(cx);
   addMedian(cx);
@@ -192,6 +193,24 @@ function addOsmCycleTracks(cx) {
     }
   }
 }
+
+// A walking area OSM maps beside the street (a pedestrian area, a footway area, a paved square: osm-along.js WALK_AREA) is a
+// sidewalk part from its edge to its other edge, short of the carriageway (the first polygon wins: kerbs.js limits already
+// keeps the kerb off it) and of the house (Bára 2. 12. 2026, Wellington: "Zpevněná plocha 10,20 m" where OSM maps a
+// pedestrian area, and a living street's 16 m of "lane" over a pedestrian area beside it). After the national map's areas,
+// before OSM's green (a plaza in a park is paved). ?off=osmpedarea: as before.
+function addOsmWalkAreas(cx) {
+  if (P.off?.has("osmpedarea")) return;
+  const { o, k, k2, pSide, rect, polys } = cx;
+  for (const w of o.walks) {
+    for (const [side, sg] of [["A", -1], ["B", 1]]) {
+      const out = k2 && side === pSide, kerb = out ? k2[side] : k[side], f = o.facade[side];
+      const [a, b] = sg < 0 ? [Math.max(w.s, f ?? -Infinity), Math.min(w.e, kerb)] : [Math.max(w.s, kerb), Math.min(w.e, f ?? Infinity)];
+      if (b - a >= WALK_AREA_PART) polys.push(rect(702, "pěší plocha (OSM)", a, b));
+    }
+  }
+}
+const WALK_AREA_PART = 0.8; // m: a narrower stretch of a walking area is a sliver (an edge, a corner), no part
 
 // The areas of a national map beside the street.
 function addMapAreas(cx) {

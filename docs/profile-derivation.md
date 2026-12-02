@@ -145,6 +145,13 @@ Pravidla odvození profilu z dat (`derive.js` a okolí), číslované body.
     - **samostatný chodník OSM** (`footway=sidewalk`) za obrubou a před domem je chodník i přes trávník ZBGIS nebo
       zeleň OSM (Bára 16. 11. 2026, Štúrova v Nitře): mezi čarami mapy města do 3 m od něj, ven k domu do 4 m, jinak
       2 m kolem jeho čáry. `?off=osmwalk` vypne;
+    - **pěší plocha OSM** (`highway=pedestrian`/`footway` jako plocha, `area:highway=footway|pedestrian`, dlážděné `place=square`;
+      `osm-along.js WALK_AREA`, ne přechod, ostrůvek, nezpevněná plocha, podzemí ani jiná úroveň) je od okraje k domu
+      chodník (702 „pěší plocha (OSM)“, `polys.js addOsmWalkAreas`) a obruba vozovky za ni nesahá (`road-tags.js limits`; ne plocha
+      pod osou nebo do 2 m od ní: ulice vedená po náměstí). Wellington, Oriental Parade: místo „zpevněná plocha 10,20 m“
+      chodník 9,30 m. Dlaždice OSM ji dřív neměly (export `ways` bere jen čáry, plochy jen `area:highway`): export
+      `walkareas` v `tools/build_osm_data.sh`, jen blízko silnic (`build_osm_tiles.mjs`); platí až po novém sestavení
+      balíků. `?off=osmpedarea` vypne;
     - kde technická mapa má plochy, jen ne u osy, omezí obruby její chodníky a domy; obruby se nehledají u okraje
       pokrytí snímku a koruny nad osou nechají obruby podle OSM;
     - všechno kromě domů je „odhad“ a hláška dodá „Obruby jsou odhadnuté z ortofota a domy z RÚIAN, šířky ověřte.“

@@ -24,7 +24,7 @@ function parseOtherTags(s) {
 }
 
 // Tags kept: what derive.js and profile.js read, and what the ideas Bára has not picked yet would need.
-const KEEP = /^(highway|landuse|water|waterway|name|ref|local_ref|route_ref|railway|oneway|junction|lanes|turn|width|est_width|sidewalk|cycleway|parking|busway|bus|psv|bicycle|footway|service|bridge|tunnel|layer|level|indoor|area|trolley_wire|embedded_rails|surface|smoothness|barrier|natural|amenity|leisure|public_transport|shelter|building|roof:levels|height|orientation|parking_aisle|information|crossing|kerb|tactile_paving|tram|foot|access|motor_vehicle|covered|lit|maxspeed|zone|traffic_sign|leaf_type|leaf_cycle|diameter_crown|cyclestreet|bicycle_road|incline|bench|bin|segregated|location|placement|subway)(:|$)/;
+const KEEP = /^(highway|landuse|water|waterway|name|ref|local_ref|route_ref|railway|oneway|junction|lanes|turn|width|est_width|sidewalk|cycleway|parking|busway|bus|psv|bicycle|footway|service|bridge|tunnel|layer|level|indoor|area|trolley_wire|embedded_rails|surface|smoothness|barrier|natural|amenity|leisure|public_transport|shelter|building|roof:levels|height|orientation|parking_aisle|information|crossing|kerb|tactile_paving|tram|foot|access|motor_vehicle|covered|lit|maxspeed|zone|traffic_sign|leaf_type|leaf_cycle|diameter_crown|cyclestreet|bicycle_road|incline|bench|bin|segregated|location|placement|subway|place)(:|$)/;
 // Of a building: its floors and height, and (abroad, where no RÚIAN tells the year or panels) its year, roof and walls.
 const BUILDING_KEYS = new Set(["building", "building:levels", "roof:levels", "height", "start_date", "roof:shape", "building:material", "building:min_level"]);
 // Ways the profile never draws: tracks, roads not built (yet), and footways, paths, steps and bridleways
@@ -48,6 +48,10 @@ const hasLevels = (t) => t["building:levels"] !== undefined || t.height !== unde
 // Water and plots that end a profile, cut alike.
 const WATER = (t) => t.natural === "water" || t.water !== undefined || ["reservoir", "basin", "allotments", "cemetery"].includes(t.landuse) || t.waterway === "riverbank";
 const GREEN = (t) => ["grass", "meadow", "village_green", "flowerbed", "forest", "orchard", "recreation_ground"].includes(t.landuse) || ["park", "garden"].includes(t.leisure) || ["grass", "grassland", "scrub", "wood", "heath"].includes(t.natural);
+// Walking areas (Bára 2. 12. 2026): a pedestrian area or a paved square is kept only near a road (as a building without floors);
+// the footpaths mapped as areas in parks and woods are no part of a street.
+const WALK_AREA = (t) => t.highway === "pedestrian" || t.highway === "footway" || t.place === "square";
+const WALK_NEAR = 2;
 const roadTiles = new Set();
 const dropWay = (t, coords) => DROP_HW.has(t.highway) || (PATHS.has(t.highway) && !(t.highway === "cycleway") && !nearRoad(coords));
 // Railways (Bára 27. 11. 2026, the profile's "železnice"): the tracks of rail, narrow_gauge and subway only at ground
@@ -110,7 +114,7 @@ for (const src of sources) {
     const f = JSON.parse(line);
     const p = f.properties;
     const all = parseOtherTags(p.other_tags);
-    for (const k of ["name", "highway", "railway", "amenity", "barrier", "leisure", "building", "landuse", "natural", "man_made"]) if (p[k]) all[k] = p[k];
+    for (const k of ["name", "highway", "railway", "amenity", "barrier", "leisure", "building", "landuse", "natural", "man_made", "place"]) if (p[k]) all[k] = p[k];
     const g = f.geometry;
     const line_ = g.type === "LineString" || g.type === "MultiLineString";
     if (line_ && all.highway && dropWay(all, g.type === "LineString" ? g.coordinates : g.coordinates.flat())) continue;
@@ -119,6 +123,8 @@ for (const src of sources) {
     if (building && !hasLevels(all) && !nearRoad(g.type === "Polygon" ? g.coordinates[0] : g.coordinates.flatMap((pl) => pl[0]), BUILDING_NEAR)) continue;
     // Buildings under the ground (a garage under a yard: layer < 0, location=underground) are no facades.
     if (building && (Number(all.layer) < 0 || Number(all.level) < 0 || ["underground", "underwater"].includes(all.location) || all.building === "underground")) continue;
+    if (!building && WALK_AREA(all) && (g.type === "Polygon" || g.type === "MultiPolygon")
+      && !nearRoad(g.type === "Polygon" ? g.coordinates[0] : g.coordinates.flatMap((pl) => pl[0]), WALK_NEAR)) continue;
     const green = !building && (g.type === "Polygon" || g.type === "MultiPolygon") && (GREEN(all) || WATER(all));
     // The deck of a bridge (Bára 26. 11. 2026: a street on a bridge ends at its edge): cut by the road tiles like green.
     if (!building && !green && (g.type === "Polygon" || g.type === "MultiPolygon") && BRIDGE_AREA(all)) {
