@@ -121,7 +121,8 @@ Zásady profilu (platí, dokud je Bára nezmění; Bára 28. 11. 2026: nepatří
   části chceme** (Bára 28. 11. 2026), ale jen tam, kde opravdu je jednolitá plocha pro všechny (v jedné úrovni, bez
   obrub a dělení na chodník a vozovku); viz `docs/backlog.md`. Streetmix ho nezná, při exportu se převede na pruh.
 - Pěší zóna je chodník (kreslí se s lidmi, ne s auty; pruh jen tam, kde ho technická mapa opravdu má; Bára 17. 11. 2026,
-  `derive.js` `pedestrianZone`).
+  `derive.js` `pedestrianZone`). Pruh, který tam technická mapa má, se jmenuje „Pěší zóna“ a kreslí se v něm lidé, ne auto
+  (Fable 2. 12. 2026, `zones.js markZones`, `?off=pedzonelane`).
 - Ulice ze dvou vozovek se řeže uprostřed (středový pás / tramvaj).
 - Ignorovat ulice pod mosty a podzemní cesty (metro, tunely se záporným `layer`/`level`).
 - Interní model smí obsahovat i to, co Streetmix neumí (rychlosti apod.); převod na typy Streetmixu až při exportu.

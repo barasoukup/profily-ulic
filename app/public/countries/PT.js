@@ -6,6 +6,7 @@ import { norm } from "../norm-text.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { mediterraneanDetails, mediterraneanLook, portugalAfter } from "../house-looks.js";
+import { turnOnly } from "../norms.js";
 
 // Norms (evaluation/portugal/NORMS.md D): binding only accessibility (Decreto-Lei 163/2006: the free width of a sidewalk
 // of the main and collector streets 1.5 m, of every pedestrian route 1.2 m; Bára 23. 11. 2026: 1.5 m everywhere); the rest IMT's technical documents and
@@ -32,7 +33,7 @@ function limitsPT(s, segs, i) {
     case "bus_bike":
       return { min: 3.25, zaklad: 3.25, why: t("country.pt.sharedBusCycleLane") };
     case "lane": case "sharrow_lane": {
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       const L = lanes(segs), oneway = L.length > 0 && L.every((x) => (x.dir ?? "forward") === (L[0].dir ?? "forward"));
       return oneway && L.length >= 2
         ? { min: 0, zaklad: 2.75, why: t("country.pt.laneCarriagewaySeveralLanes") }

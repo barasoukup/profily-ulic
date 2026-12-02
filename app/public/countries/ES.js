@@ -5,6 +5,7 @@ import { t } from "../i18n.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { mediterraneanDetails, mediterraneanLook, spainAfter, spainRoof } from "../house-looks.js";
+import { turnOnly } from "../norms.js";
 
 // Norms (evaluation/spain/NORMS.md): binding only the accessibility order (Orden TMA/851/2021, art. 5.2 b: a free width
 // of 1.80 m on the accessible pedestrian route); the rest the ministry's recommendations for cycling infrastructure
@@ -21,7 +22,7 @@ function limitsES(s, segs) {
     case "cycle_track": case "cycle_lane":
       return { min: 1.4, zaklad: 1.4, why: t("country.es.oneWayCycleLane") };
     case "lane": case "sharrow_lane": {
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       // Several lanes one way may narrow to 2.5 m; one lane a direction keeps 3 m (Bára 23. 11. 2026, the review 14: the
       // guide's 2.50–3.00 m, "no dimensionar por encima de los 3,00 m").
       const L = lanes(segs), sameWay = L.filter((x) => (x.dir ?? "forward") === (s.dir ?? "forward")).length;

@@ -22,7 +22,7 @@ export function zoneCast(zone, { w, forward, odd, car }) {
   if (odd) return w >= 300 ? [[bike(forward), 0.5], [other, 0.2], [kid, 0.82]] : [[other, 0.5]];
   // One lane: the car in the middle, a cyclist beside it where there is room, the people at the edges.
   return [
-    ...(car && w >= 220 ? [[auto, 0.5]] : []),
+    ...(car && zone !== "pedestrian" && w >= 220 ? [[auto, 0.5]] : []),
     ...(w >= 450 ? [[bike(forward), 0.78]] : []),
     [kid, 0.12],
     ...(w >= 350 ? [[other, 0.9]] : []),

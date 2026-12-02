@@ -72,7 +72,7 @@ async function surfaces(bbox) {
   // monument there: the estimate).
   const dy = 1.5 / 110574, dx = 1.5 / (111320 * Math.cos((cy * Math.PI) / 180));
   const at = out.features.some((f) => STREET.has(f.attributes.CTVUK_KOD) && [[0, 0], [dx, 0], [-dx, 0], [0, dy], [0, -dy]].some(([ox, oy]) => inside(f.geometry.rings, cx + ox, cy + oy)));
-  if (!at) return { features: [], abroad: true };
+  if (!at) return { features: [], abroad: true, ...(out.features.length && { noStreet: true }) };
   return { ...out, atTown: "wien" };
 }
 

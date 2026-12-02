@@ -14,6 +14,7 @@ import { northAmericaFurniture, ownArt, NORTH_AMERICA_VEHICLES } from "../art.js
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
 import { city } from "../city.js";
+import { turnOnly } from "../norms.js";
 
 // Norms (evaluation/usa/NORMS.md): DDOT's Design and Engineering Manual (DEM, December 2023), its Bicycle Facility Design
 // Guide (v2, 2020) and NACTO's guides. The DEM is binding for new streets in DC, but DDOT may keep existing conditions
@@ -63,7 +64,7 @@ function limitsUS(s, segs = [], i = -1, place = city, street = null) {
     case "bus": case "bus_bike":
       return { min: 0, zaklad: 3.05, why: t("country.us.busLane1012") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return { min: 0, zaklad: 2.74, why: norm("turnLane", [["min", { ft: 9 }], ["rec", { ft: 10 }]], ["DDOT DEM 2023"]) };
+      if (turnOnly(s)) return { min: 0, zaklad: 2.74, why: norm("turnLane", [["min", { ft: 9 }], ["rec", { ft: 10 }]], ["DDOT DEM 2023"]) };
       return { min: 0, zaklad: 3.05, why: t("country.us.trafficLane10Ft") };
     case "parking":
       if (s.orient === "perpendicular") return { min: 0, zaklad: 5.49, why: norm("perpendicularParking", [["depth", { ft: 18 }]], ["DDOT DEM 2023"]) };
@@ -110,7 +111,7 @@ function limitsBoston(s) {
     case "bus_bike":
       return { min: 0, zaklad: 3.66, why: t("country.us.sharedBusCycleLane") };
     case "lane": case "sharrow_lane":
-      return { min: 0, zaklad: 3.05, why: s.turn ? norm("turnLane", [["min", { ft: 10 }]], ["Boston Complete Streets Guidelines 2013", ["page", "103"]])
+      return { min: 0, zaklad: 3.05, why: turnOnly(s) ? norm("turnLane", [["min", { ft: 10 }]], ["Boston Complete Streets Guidelines 2013", ["page", "103"]])
         : t("country.us.trafficLaneLeast10") };
     case "parking":
       return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 0, zaklad: 2.13, why: norm("parallelParking", [["min", { ft: 7 }]], ["Boston Complete Streets Guidelines 2013", ["page", "103"]]) };

@@ -81,7 +81,7 @@ async function surfaces(bbox) {
   const canton = (got.features[at0] || got.features.find((f) => f.attributes.canton))?.attributes.canton ?? null;
   const at = centre ? STREET.has(centre.attributes.CTVUK_KOD)
     : own.features.some((f) => STREET.has(f.attributes.CTVUK_KOD) && [[dx, 0], [-dx, 0], [0, dy], [0, -dy]].some(([ox, oy]) => inside(f.geometry.rings, cx + ox, cy + oy)));
-  if (!at) return { features: [], abroad: true };
+  if (!at) return { features: [], abroad: true, ...(own.features.length && { noStreet: true }) };
   // The survey's buildings stand; OSM's green and water fill what the survey leaves (it covers all land, so little).
   const o = await osmAreas(bbox);
   return { features: [...asPassport(own).features, ...o.rest], chAv: CANTONS.includes(canton) ? canton : "CH", passport: true };

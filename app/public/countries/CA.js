@@ -9,6 +9,7 @@ import { LATE_BOUNDS } from "../late.js";
 import { northAmericaFurniture, ownArt, NORTH_AMERICA_VEHICLES } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
+import { turnOnly } from "../norms.js";
 
 // Norms (evaluation/canada/NORMS.md): the City of Toronto's Lane Widths Guideline (V3.0, 2025), its On-Street Bikeway Design
 // Guidelines (2023) and its Complete Streets Guidelines (2017). Guidelines for new design in the city, and the app
@@ -26,7 +27,7 @@ function limitsCA(s, segs = [], i = -1) {
     case "bus": case "bus_bike":
       return { min: 0, zaklad: 3.3, why: norm("busLane", [[null, [3.3, 3.5]]], ["Toronto Lane Widths Guideline 2025", ["table", "11"]]) };
     case "lane": case "sharrow_lane":
-      if (s.turn) return { min: 0, zaklad: 3, why: norm("turnLane", [["min", 3]], ["Toronto Lane Widths Guideline 2025", ["table", "6 a 7"]]) };
+      if (turnOnly(s)) return { min: 0, zaklad: 3, why: norm("turnLane", [["min", 3]], ["Toronto Lane Widths Guideline 2025", ["table", "6 a 7"]]) };
       return { min: 0, zaklad: 3, why: t("country.ca.trafficLane30") };
     case "parking":
       return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 0, zaklad: 2, why: norm("parallelParking", [[null, [2, 2.4]]], ["Toronto Lane Widths Guideline 2025", ["table", "12"]]) };

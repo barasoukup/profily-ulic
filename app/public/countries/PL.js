@@ -3,7 +3,7 @@
 // evaluation/poland/ (SOURCES.md, NORMS.md, ab/).
 import { t } from "../i18n.js";
 import { norm } from "../norm-text.js";
-import { GROUP, fmt } from "../norms.js";
+import { GROUP, fmt, turnOnly } from "../norms.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 
@@ -30,7 +30,7 @@ function limitsPL(s, segs, i) {
     case "bus": case "bus_bike":
       return { min: 3, zaklad: 3.25, why: t("country.pl.busLane325") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       // A roadway of one lane: at least 3.5 m (RMI 2022 § 17 odst. 3; the hostile review).
       if (segs.filter((x) => x.type === "lane" || x.type === "sharrow_lane").length === 1) return { min: 3.5, zaklad: 3.5, why: norm("singleLaneCarriageway", [["min", 3.5]], ["RMI 2022 § 17 ust. 3"]) };
       return PL_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || null;

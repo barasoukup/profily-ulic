@@ -56,7 +56,7 @@ async function surfaces(bbox) {
   }
   const my = 1 / 110574, mx = 1 / (111320 * Math.cos((cy * Math.PI) / 180));
   const at = own.features.some((f) => STREET.has(f.attributes.CTVUK_KOD) && NEAR.some(([ox, oy]) => inside(f.geometry.rings, cx + ox * mx, cy + oy * my)));
-  if (!at) return { features: [], abroad: true };
+  if (!at) return { features: [], abroad: true, ...(own.features.length && { noStreet: true }) };
   const o = await osmAreas(bbox);
   return { features: [...o.buildings, ...asPassport(own).features, ...o.rest], plTown: id, passport: true };
 }

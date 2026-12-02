@@ -2,7 +2,7 @@
 // maps (Berlin, Hamburg, Aachen) are towns/germany.js, the orthophotos of its 16 Länder ortho/sources/de.js.
 // Sources, norms and signs: evaluation/germany/ (SOURCES.md, NORMS.md, REVIEW.md).
 import { t } from "../i18n.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { TOWN_ART, czechFurniture } from "../art.js";
 import { landsAt } from "../lanes-ortho.js";
 import base, { CZ_CODE } from "./default.js";
@@ -21,7 +21,7 @@ function limitsDE(s, segs, i) {
     case "shared_path":
       return { min: 2.5, zaklad: 3, why: t("country.de.sharedFootCyclePath") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       return DE_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || null;
     case "cycle_lane":
       return parking ? { min: 1.85, zaklad: 2.6, why: t("country.de.cycleLaneBesideParking") }

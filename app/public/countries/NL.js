@@ -2,7 +2,7 @@
 // large-scale topography (BGT) and the buildings of the BAG are towns/netherlands.js, PDOK's orthophoto lanes-ortho.js "nl".
 // Sources, norms and signs: evaluation/netherlands/ (SOURCES.md, NORMS.md, REVIEW.md).
 import { t } from "../i18n.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { TOWN_ART, TRAM, czechFurniture, ownArt } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { netherlandsLook } from "../house-looks.js";
@@ -20,7 +20,7 @@ function limitsNL(s, segs, i) {
     case "sidewalk": case "sidewalk_bikes":
       return { min: 1.8, zaklad: 2, why: t("country.nl.sidewalkClearWalkingWidth") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       return NL_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || null;
     case "cycle_lane": case "advisory_cycle_lane":
       return parking ? { min: 1.7, zaklad: 2, why: t("country.nl.cycleLaneBesideParallel") }

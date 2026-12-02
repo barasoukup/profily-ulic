@@ -3,7 +3,7 @@
 // SWISSIMAGE (lanes-ortho.js "ch"). Liechtenstein (countries/LI.js) takes these rules with its own law's names.
 // Sources, norms and signs: evaluation/switzerland/ (SOURCES.md, NORMS.md, SIGNS.md, REVIEW.md).
 import { t } from "../i18n.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { czechFurniture } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 
@@ -23,7 +23,7 @@ function limitsCH(s, segs, i) {
     case "shared_path":
       return { min: 0, zaklad: 3, why: t("country.ch.sharedFootCyclePath") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       return CH_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || null;
     case "bus_bike":
       return { min: 3, zaklad: 3, why: t("country.ch.busLaneCyclists3") };

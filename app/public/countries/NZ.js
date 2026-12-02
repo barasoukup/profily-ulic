@@ -3,7 +3,7 @@
 // are towns/newzealand.js (the estimate, Wellington's kerb lines), LINZ's aerial imagery lanes-ortho.js "nz" (with the app's key).
 // Loaded with a cut there (late.js, oceania.js). Sources and norms: evaluation/new-zealand/ (SOURCES.md, NORMS.md, REPORT.md).
 import { t } from "../i18n.js";
-import { GROUP, fmt } from "../norms.js";
+import { GROUP, fmt, turnOnly } from "../norms.js";
 import { LATE_BOUNDS } from "../late.js";
 import { czechFurniture, ownArt, TOWN_ART } from "../art.js";
 import { northAmericaLook, northAmericaDetails } from "../house-looks-america.js";
@@ -26,7 +26,7 @@ function limitsNZ(s, segs = [], i = -1) {
     case "shared_path":
       return notFound(2.5);
     case "lane": case "sharrow_lane": {
-      if (s.turn) return notFound(2.5);
+      if (turnOnly(s)) return notFound(2.5);
       // Table 16: 2.7 m in a local road, 3 m in a collector and an arterial (OSM class: derive.js osmGroup).
       const w = NZ_MAIN.has(GROUP[roadClassOf(s, segs)]) ? 3 : 2.7;
       return { min: 0, zaklad: w, why: t("country.nz.lane", { w: fmt(w) }) };
@@ -74,7 +74,8 @@ function signFile(s, seg) {
 const signLabel = (x, own, label) => {
   const code = x.k === "oneway" ? (x.dir === "backward" ? (x.plate === "contraflow" ? "R3-4 + R3-5.2" : "R3-4") : "")
     : x.k === "ip20a" ? (x.plate === "cycles_allowed" ? "R4-7" : "R4-7.1") : x.k === "c10a" ? (x.walk === "left" ? "R4-11.1" : "R4-11.2") : NZ_CODE[x.k];
-  const name = label.replace(CZ_CODE, "");
+  // R3-4 is "No entry" (Fable 2. 12. 2026: the Czech B 1's "No vehicles" under it was not what it says).
+  const name = x.k === "b1" ? t("signs.noEntry") : label.replace(CZ_CODE, "");
   return code ? `${code} ${name}` : name;
 };
 

@@ -585,10 +585,11 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
 ## Uživatelské testování (Fable, 2. 12. 2026, jen localhost)
 Celá zpráva s odkazy: `evaluation/user-testing/2026-12-02-fable.md` (19 nálezů; Nový Zéland a změny 1.–2. 12.).
 - ~~Počet pruhů podle šířky dává na tertiary s neznačeným stáním 3–4 pruhy (4 z 8 ulic); vynechat tertiary, nebo odečíst stání (nález 1).~~ 2. 12. 2026: na tertiary se nejdřív odečte místo na stání (`?off=lanesparkfirst`); Smith Street v Dunedinu má pruhy z čar ortofota, to je jiná věc.
-- `country.nz.notFound`: „2.50 m m“ a chybějící oddělovač (nález 2).
-- Klik mimo pokrytí: posunout mapu O aplikaci, aby byla značka vidět (nález 3).
+- ~~`country.nz.notFound`: „2.50 m m“ a chybějící oddělovač (nález 2).~~ 2. 12. 2026 (jednotka jednou; oddělovač je tučný popisek a šedý důvod, jako ve všech státech).
+- ~~Klik mimo pokrytí: posunout mapu O aplikaci, aby byla značka vidět (nález 3).~~ 2. 12. 2026 (`about.js markPlace`).
 - Christchurch: při přetečení se zužují jízdní pruhy pod 2,5 m místo stání nebo cyklopruhu; Riccarton Road krajnice místo cyklopruhu (nález 4).
-- `osmpedarea` slije pěší plochu se sousední společnou stezkou (Oriental Parade, Quay Street) (nález 5).
+- ~~`osmpedarea` slije pěší plochu se sousední společnou stezkou (Oriental Parade, Quay Street) (nález 5).~~ 2. 12. 2026: stezka jen ve své šířce, zbytek chodník (`?off=pathwidth`).
 - NZ: krajnice místo neznačeného stání (6), domy bez podlažnosti 4–5patrové (7), Nelson posezení stlačí šikmé stání (8), stání napůl na chodníku v NZ (12), nástupiště jako zeleň (13), chodník 0,35 m (14), Manchester Street dvě stezky a bez bus pruhu (15), pruh s piktogramy kol a norma (17).
-- Obecně: účelové cesty a parkoviště jako příjezdová cesta přes celou šířku (9), `indoor=yes` dá profil (10), Amsterdam Rokin bez BGT (16), přístupný název hledání s RÚIAN a ZBGIS i u Photonu (18), pěší zóna bez názvu zóny (19).
-- Lokální `app/data/brno/parking` má stará id (`zasobovani`): přestavět lokálně (`node tools/build_parking_brno.mjs`), web ho staví při nasazení (11).
+- Obecně: účelové cesty a parkoviště jako příjezdová cesta přes celou šířku (9), `indoor=yes` dá profil (10).
+- ~~Amsterdam Rokin bez BGT (16), přístupný název hledání s RÚIAN a ZBGIS i u Photonu (18), pěší zóna bez názvu zóny (19), R3-4 „No vehicles“ a pruh „vlevo a rovně“ jako odbočovací (17).~~ 2. 12. 2026: Rokin má ve středu řezu v BGT chodník (záměr z recenze), hláška teď říká, že mapa povrchů tu pod řezem ulici nemá (`noStreet`); hledání jen „Hledat adresu nebo ulici“; pruh pěší zóny „Pěší zóna“ (`?off=pedzonelane`); R3-4 „Zákaz vjezdu“; odbočovací pruh jen bez šipky rovně (`norms.js turnOnly`, všechny státy).
+- ~~Lokální `app/data/brno/parking` má stará id (`zasobovani`): přestavět lokálně (`node tools/build_parking_brno.mjs`), web ho staví při nasazení (11).~~ přestavěno 2. 12. 2026.

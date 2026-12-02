@@ -505,3 +505,12 @@ test("pojmenovaná služební cesta přes pole je ulice, kterou mapa povrchů ne
   assert.ok(cut({ name: "Devětsilová" }).estimate);
   assert.ok(!cut({}).estimate, "nepojmenovaná polní cesta zůstává, jak ji mapa má");
 });
+
+test("odbočovací pruh je jen pruh bez šipky rovně (Fable 2. 12. 2026, Colombo Street: left;through)", async () => {
+  const { turnOnly } = await import("../app/public/norms.js");
+  assert.equal(turnOnly({ turn: "left" }), true);
+  assert.equal(turnOnly({ turn: "left;right" }), true);
+  assert.equal(turnOnly({ turn: "left;through" }), false);
+  assert.equal(turnOnly({ turn: "through" }), false);
+  assert.equal(turnOnly({}), false);
+});

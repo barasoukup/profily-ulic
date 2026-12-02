@@ -3,7 +3,7 @@
 // are towns/cyprus.js (the estimate, the DLS buildings), the DLS orthophoto lanes-ortho.js "cy". Sources, norms and
 // signs: evaluation/cyprus/ (SOURCES.md, NORMS.md).
 import { t } from "../i18n.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { mediterraneanDetails, mediterraneanLook, cyprusFirst } from "../house-looks.js";
@@ -38,7 +38,7 @@ function limitsCY(s, segs, i) {
     case "bus_bike":
       return { min: 3.5, zaklad: 4, why: t("country.cy.sharedBusCycleLane") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       return { min: 0, zaklad: mainStreet(s, segs) ? 3.5 : 3, why: t("country.cy.trafficLane3M") };
     default:
       return null;

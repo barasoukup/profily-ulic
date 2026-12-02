@@ -93,7 +93,7 @@ async function surfaces(bbox) {
   }
   const my = 1 / 110574, mx = 1 / (111320 * Math.cos((cy * Math.PI) / 180));
   const at = own.features.some((f) => f.attributes.CTVUK_KOD === 702 && AROUND.some(([ox, oy]) => inside(f.geometry.rings, cx + ox * mx, cy + oy * my)));
-  if (!at) return { features: [], abroad: true };
+  if (!at) return { features: [], abroad: true, ...(own.features.length && { noStreet: true }) };
   const r = Math.max((x1 - x0) / mx, (y1 - y0) / my) / 2;
   const [o, osm] = await Promise.all([osmAreas(bbox), osmTiles(cy, cx, r)]);
   return { features: [...o.buildings, ...asPassport(own).features, ...o.rest, ...roadBands(osm.elements, cy)], esTown: id, passport: true };

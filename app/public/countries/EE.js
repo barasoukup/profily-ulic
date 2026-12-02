@@ -5,7 +5,7 @@ import { t } from "../i18n.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { estoniaDetails, estoniaLook } from "../house-looks.js";
 
 // Norms (evaluation/estonia/NORMS.md D): the sidewalk of 1.5 m binding (the accessibility regulation of 2026 for new and
@@ -32,7 +32,7 @@ function limitsEE(s, segs = [], i = -1) {
     case "bus":
       return { min: 0, zaklad: 3, why: t("country.ee.publicTransportLaneLeast") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       return localStreet(s, segs)
         ? { min: 0, zaklad: 2.75, why: t("country.ee.trafficLaneLocalStreet") }
         : { min: 0, zaklad: 3, why: t("country.ee.trafficLane3M") };

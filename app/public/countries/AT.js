@@ -2,7 +2,7 @@
 // towns/austria.js.
 import { t } from "../i18n.js";
 import { norm } from "../norm-text.js";
-import { GROUP, fmt } from "../norms.js";
+import { GROUP, fmt, turnOnly } from "../norms.js";
 import { TOWN_ART, TRAM, TROLLEY, czechFurniture } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 
@@ -27,7 +27,7 @@ function limitsAT(s, segs, i) {
       return parking ? { min: 3.05, zaklad: 3.75, why: t("country.at.sharedPathPedestriansCyclists") }
         : { min: 2.8, zaklad: 3.5, why: t("country.at.sharedPathPedestriansCyclistsLeast") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return { min: 0, zaklad: 2.75, why: t("country.at.turningLaneAbout2") };
+      if (turnOnly(s)) return { min: 0, zaklad: 2.75, why: t("country.at.turningLaneAbout2") };
       return AT_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || AT_LANE;
     case "bus":
       return { min: 0, zaklad: 3.5, why: norm("busLane", [[null, 3.5]], ["Wiener Projektierungshandbuch", ["chapter", "2"]]) };

@@ -7,6 +7,9 @@ import { num } from "./i18n.js";
 let widthText = (v) => `${num(v)} m`;
 export const fmt = (v) => widthText(v);
 export const setWidthText = (f) => { widthText = f; };
+// A lane only for turning: its arrows have no "through" (Fable 2. 12. 2026: Colombo Street's "left;through" lanes were
+// judged as turning lanes). The norms of a turning lane are for these only.
+export const turnOnly = (s) => !!s?.turn && !String(s.turn).split(";").some((v) => v === "through" || v === "none" || v === "");
 
 // A driving lane by the class of the street (Prague: TSK's class, derive.js classGroup, as the functional group of
 // ČSN 73 6110; Bára 10. 11. 2026). ČSN 73 6110 (after ČVUT FD): group A 3.50 m, B 3.00–3.25 m, C 2.75–3.00 m;

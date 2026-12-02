@@ -19,7 +19,7 @@ function createControl(map) {
   const L = globalThis.L;
   const el = L.DomUtil.create("div", "search leaflet-bar");
   el.innerHTML = `<input id="search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
-    aria-controls="search-list" aria-label="${t("search.searchAddressStreetRuian")}" placeholder="${t("search.searchAddressStreet")}"
+    aria-controls="search-list" aria-label="${t("search.searchAddressStreet")}" placeholder="${t("search.searchAddressStreet")}"
     autocomplete="off" spellcheck="false" enterkeyhint="search"><ul id="search-list" role="listbox" aria-label="${t("search.suggestions")}" hidden></ul>`;
   L.DomEvent.disableClickPropagation(el);
   L.DomEvent.disableScrollPropagation(el);

@@ -2,7 +2,7 @@
 // towns/slovakia.js.
 import { t, mark } from "../i18n.js";
 import { norm } from "../norm-text.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { TOWN_ART, TRAM, TROLLEY, czechFurniture } from "../art.js";
 import base, { CZ_CODE, lawNote } from "./default.js";
 
@@ -27,7 +27,7 @@ function limitsSK(s, segs, i) {
     case "shared_path":
       return { min: 2.5, zaklad: 3, why: t("country.sk.sharedPathPedestriansCyclistsTown") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return { min: 0, zaklad: 2.75, why: t("country.sk.turningLaneMarkedLane") };
+      if (turnOnly(s)) return { min: 0, zaklad: 2.75, why: t("country.sk.turningLaneMarkedLane") };
       return SK_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass]] || SK_LANE;
     case "bus":
       return { min: 3, zaklad: 3.5, why: t("country.sk.busLane35") };

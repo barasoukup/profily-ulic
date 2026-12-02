@@ -5,6 +5,7 @@ import { t } from "../i18n.js";
 import { czechFurniture, ownArt, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { franceDetails, franceLook } from "../house-looks.js";
+import { turnOnly } from "../norms.js";
 
 // Norms (evaluation/france/NORMS.md): France has no binding national table of widths beyond accessibility (the arrêté
 // of 15. 1. 2007 on the accessibility of streets: a sidewalk's free passage 1.4 m, 1.2 m where nothing stands beside
@@ -28,7 +29,7 @@ function limitsFR(s, segs) {
     case "bus_bike":
       return { min: 3, zaklad: 3.2, why: t("country.fr.sharedBusCycleLane") };
     case "lane": case "sharrow_lane": {
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       const L = lanes(segs), oneway = L.length > 0 && L.every((x) => (x.dir ?? "forward") === (L[0].dir ?? "forward"));
       // Two lanes or more one way: Grand Lyon's 2.5 m (double voie; the hostile review).
       if (oneway && L.length >= 2) return { min: 0, zaklad: 2.5, why: t("country.fr.laneMultiLaneOne") };

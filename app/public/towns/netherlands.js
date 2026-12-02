@@ -144,7 +144,7 @@ async function surfaces(bbox, tags) {
   const centre = own.features.find((f) => inside(f.geometry.rings, cx, cy))?.attributes.CTVUK_KOD;
   const around = centre === 702 ? NEAR : WIDE;
   const at = own.features.some((f) => STREET.has(f.attributes.CTVUK_KOD) && around.some(([ox, oy]) => inside(f.geometry.rings, cx + ox * mx, cy + oy * my)));
-  if (!at) return { features: [], abroad: true };
+  if (!at) return { features: [], abroad: true, ...(own.features.length && { noStreet: true }) };
   // The BGT covers all land, so OSM's green and water fill little.
   const o = await osmAreas(bbox);
   return { features: [...asPassport(own).features, ...o.rest], nlBgt: true, passport: true };

@@ -103,7 +103,9 @@ export function outage({ surfaces, lines, parking }, dataName = city.dataName, {
     if (s.mapMissing && ["boston", "cambridge"].includes(s.mapFailed)) return { note: noteKey, text: `${t("sources.missingOnSite", { name })} ${estimate}`, error: true };
     return { note: noteKey, text: `${t("sources.notResponding", { name })} ${estimate}${again}`, error: true };
   }
-  if (s?.abroad) return { note: orthoEstimate ? mark("note.estimateOrthophotoOsm") : mark("note.onlyEstimateOsm"), text: t("sources.weHaveNoSurface"), error: false };
+  // The surface map answered, but has no street under the cut (a footway or a square at its centre: towns/*.js noStreet; Fable
+  // 2. 12. 2026, Rokin in Amsterdam: "we have no surface map here yet" where the BGT is).
+  if (s?.abroad) return { note: orthoEstimate ? mark("note.estimateOrthophotoOsm") : mark("note.onlyEstimateOsm"), text: s.noStreet ? t("sources.surfaceMapNoStreet") : t("sources.weHaveNoSurface"), error: false };
   const note = failed ? mark("note.mapDown")
     : s.fallback ? mark("note.surfacesCuzkTechnicalMap")
     : empty ? (s.dmvsFailed ? mark("note.mapDown") : s.linesOnly ? mark("note.surfaceMapHasOnly") : mark("note.outsideSurfaceMapEstimate"))

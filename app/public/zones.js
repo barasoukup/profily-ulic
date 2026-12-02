@@ -29,7 +29,10 @@ export function zoneOf(tags = {}, code = null) {
   if (tags.cyclestreet === "yes" || tags.bicycle_road === "yes") return cycleCars(tags) ? "cycleCars" : "cycle";
   return c.sharedZone(tags) ? "shared" : null;
 }
-export const ZONES = ["home", "shared", "cycle", "cycleCars"];
+export const ZONES = ["home", "shared", "cycle", "cycleCars", "pedestrian"];
+// A lane in a pedestrian zone (highway=pedestrian: deliveries, a lane drawn by the surface map) is named and peopled as the zone,
+// not "jízdní pruh" (Fable 2. 12. 2026, Brno, Květinářská; ?off=pedzonelane). Not zoneOf's: signs.js draws its sign itself.
+const pedestrianLane = (tags) => tags.highway === "pedestrian" && !ORTHO_P.off?.has("pedzonelane");
 
 // The parts a zone's people and vehicles are drawn in.
 export const ZONE_LANES = new Set(["lane", "sharrow_lane", "access_road", "shared_space"]);
@@ -46,7 +49,7 @@ export function markZones(profile, tags = {}, { code = null, tagsOf = () => tags
   let n = 0;
   segs.forEach((s, i) => {
     if (!ZONE_LANES.has(s.type) || s.type === "shared_space") return;
-    const z = zoneOf(tagsOf(i), code);
+    const z = zoneOf(tagsOf(i), code) ?? (pedestrianLane(tagsOf(i)) ? "pedestrian" : null);
     if (z) { s.zone = z; n++; }
   });
   const z = zoneOf(tags, code);

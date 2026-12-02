@@ -6,6 +6,7 @@ import { t } from "../i18n.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
+import { turnOnly } from "../norms.js";
 
 // Norms (evaluation/lithuania/NORMS.md D): the state's STR 2.06.04:2014 was not read (e-seimas blocked), so only the
 // street guides of Vilnius (2021) and Kaunas (2024), which call themselves recommendations: orange only. Lithuania has
@@ -26,7 +27,7 @@ function limitsLT(s, segs = [], i = -1) {
     case "bus":
       return { min: 0, zaklad: 3.05, why: t("country.lt.publicTransportLane3") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return null;
+      if (turnOnly(s)) return null;
       return { min: 0, zaklad: 2.75, why: t("country.lt.lane3M50") };
     case "parking":
       // Angled stalls: the guide gives no size (only "in exceptional cases"); no warning.

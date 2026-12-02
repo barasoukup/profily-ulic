@@ -1,5 +1,8 @@
 // Sidewalks and cycle tracks: use of a walking surface, a cycle track, the direction of cycling.
 import { country } from "../city.js";
+import { offOf } from "../flags.js";
+
+const off = offOf("PROFILY_OPTS");
 
 const BIKE_OK = new Set(["yes", "permissive", "designated"]);
 
@@ -51,8 +54,24 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
   const shared = bikes === "designated" && (t.highway !== "cycleway" || t.foot === "designated" || t.segregated === "no");
   // Cyclists one way only (oneway:bicycle, else oneway): the part has that direction (the walkers keep both).
   const bd = shared && c ? bikeDir(t, c.d, dir) : null;
-  return [{ type: shared ? "shared_path" : "sidewalk_bikes", s: r.s, e: r.e, ...(bd && { dir: bd }), source: "dtm" }];
+  const part = { type: shared ? "shared_path" : "sidewalk_bikes", ...(bd && { dir: bd }), source: "dtm" };
+  // A paved surface much wider than the path OSM maps across it (a promenade, a pedestrian area beside a shared path:
+  // Oriental Parade in Wellington, 10.5 m of "shared-use path" where 6 m are the path; Fable 2. 12. 2026): the path its own
+  // width (OSM width, else 2.5 m two-way, 2 m one-way) about its line, the rest of the surface a sidewalk. Only a path way
+  // of its own (c), not the street's sidewalk:*:bicycle tag; a shared path only (a sidewalk cyclists may use is the sidewalk).
+  // ?off=pathwidth: the whole surface.
+  const pw = c && shared && !off("pathwidth") ? num(t.width) ?? (bd ? 2 : 2.5) : null;
+  if (pw !== null && r.e - r.s > pw + 2 * PATH_REST) {
+    let a = Math.max(r.s, c.t - pw / 2), b = Math.min(r.e, c.t + pw / 2);
+    if (b - a < pw) { if (a === r.s) b = Math.min(r.e, a + pw); else a = Math.max(r.s, b - pw); }
+    if (a - r.s < PATH_REST) a = r.s;
+    if (r.e - b < PATH_REST) b = r.e;
+    return [...(a > r.s ? [{ type: "sidewalk", s: r.s, e: a, source: "dtm" }] : []), { ...part, s: a, e: b }, ...(b < r.e ? [{ type: "sidewalk", s: b, e: r.e, source: "dtm" }] : [])];
+  }
+  return [{ ...part, s: r.s, e: r.e }];
 }
+const PATH_REST = 1.5; // m: a strip of the surface beside the path narrower than this stays the path's
+const num = (v) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return n > 0 && n < 15 ? n : null; };
 
 // A cycle track (MTVU 703) takes its direction from the OSM cycleway running in it: one-way
 // tracks ride with their way, two-way tracks split into two halves (keep right). One surface with several one-way

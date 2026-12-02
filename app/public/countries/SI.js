@@ -2,7 +2,7 @@
 // towns/slovenia.js (the buildings of GURS's cadastre), GURS's orthophoto lanes-ortho.js "si". Sources, norms and signs:
 // evaluation/slovenia/ (SOURCES.md, NORMS.md).
 import { t } from "../i18n.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
@@ -33,7 +33,7 @@ function limitsSI(s, segs = [], i = -1) {
     case "parking":
       return s.orient === "perpendicular" || s.orient === "angled" ? null : { min: 0, zaklad: 2.5, why: t("country.si.parallelParking25") };
     case "lane": case "sharrow_lane":
-      if (s.turn) return { min: 0, zaklad: 3, why: t("country.si.leftTurnLaneTown") };
+      if (turnOnly(s)) return { min: 0, zaklad: 3, why: t("country.si.leftTurnLaneTown") };
       // The OSM class as the regulation's kind of road is the app's reading (NORMS.md A): a motorway or trunk road as a
       // "daljinska cesta", a primary or secondary one (GROUP B) none: it may be a collector street of 50 km/h (2.5 m) or a
       // "povezovalna cesta" of 60–90 km/h (2.75–3.5 m) and the app knows neither its kind nor its design speed (the review

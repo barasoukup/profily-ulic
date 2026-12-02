@@ -5,7 +5,7 @@
 // (city.js imports the states).
 import { t, mark } from "../i18n.js";
 import { norm } from "../norm-text.js";
-import { GROUP, fmt } from "../norms.js";
+import { GROUP, fmt, turnOnly } from "../norms.js";
 
 const IZ10A = /\bIZ ?10a\b/i;
 
@@ -29,7 +29,7 @@ function limits(s, segs, i) {
       return { min: 1.5, zaklad: 2, why: t("country.default.pavementNarrowedMin1") };
     case "lane": case "sharrow_lane":
       // A turning lane: about 2.5 m in tight places (Manuál C.2); narrower is orange (Bára 11. 11. 2026).
-      if (s.turn) return { min: 0, zaklad: 2.5, why: t("country.default.turnLaneAbout2") };
+      if (turnOnly(s)) return { min: 0, zaklad: 2.5, why: t("country.default.turnLaneAbout2") };
       return laneByClass(s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass) || { min: 2.5, zaklad: 3, why: t("country.default.trafficLaneStandard3") };
     case "bus": case "bus_bike":
       return s.type === "bus_bike"

@@ -2,7 +2,7 @@
 // an open licence (states.json "italy"). Its sources are towns/italy.js (Bologna's road areas and buildings), the open
 // orthophotos lanes-ortho.js "it". Sources, norms and signs: evaluation/italy/ (SOURCES.md, NORMS.md).
 import { t } from "../i18n.js";
-import { GROUP } from "../norms.js";
+import { GROUP, turnOnly } from "../norms.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { mediterraneanDetails, mediterraneanLook, italyAfter } from "../house-looks.js";
@@ -41,7 +41,7 @@ function limitsIT(s, segs = [], i = -1) {
       // Binding only for new roads (as the sidewalk's 1.5 m): orange, not red (the review of 23. 11. 2026).
       return { min: 0, zaklad: 3.5, why: t("country.it.busLane35") };
     case "lane": case "sharrow_lane": {
-      if (s.turn || inZone(segs, "ip26a")) return null;
+      if (turnOnly(s) || inZone(segs, "ip26a")) return null;
       return IT_LANE_BY_GROUP[GROUP[s.roadClass ?? segs.find((x) => x?.roadClass)?.roadClass]] || IT_LANE;
     }
     case "parking":
