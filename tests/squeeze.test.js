@@ -77,3 +77,10 @@ test("vypínače lanelast, cyclebase a kerbout vrátí původní šířky", () =
   withOff("kerbout", () => assert.equal(moveKerbsOut(k, true), 0));
   assert.deepEqual(widths(k), [7, 2.2, 6]);
 });
+
+test("cyklopruh pod základní šířkou si vezme nejdřív z krajnice vedle (Riccarton Road)", async () => {
+  const { restoreCycleLanes } = await import("../app/public/derive/squeeze.js");
+  const segs = [{ type: "lane", width: 4, source: "orthophoto" }, { type: "shoulder", width: 2.47, source: "orthophoto" }, { type: "cycle_lane", width: 0.93, source: "osm" }];
+  assert.equal(restoreCycleLanes(segs), 1);
+  assert.deepEqual(segs.map((x) => [x.type, x.width]), [["lane", 4], ["shoulder", 1.9], ["cycle_lane", 1.5]]);
+});

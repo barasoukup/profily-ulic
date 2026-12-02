@@ -74,7 +74,7 @@ export function squeezeLast(segments) {
 
 /**
  * A tagged cycle lane under its basic width (the orthophoto's line moved its edge in) takes what it lacks from the lane beside
- * it, as far as that lane stays wider than a standard lane (3 m); ?off=cyclebase: not.
+ * it (a shoulder first, else a lane as far as that lane stays wider than a standard lane, 3 m); ?off=cyclebase: not.
  * @returns {number} how many cycle lanes got wider
  */
 export function restoreCycleLanes(segments) {
@@ -85,6 +85,18 @@ export function restoreCycleLanes(segments) {
     if (!BIKE.has(bike.type) || bike.source !== "osm") continue;
     const base = bikeBase(segments, i);
     if (bike.width >= base - 0.05) continue;
+    // A shoulder beside it first (Riccarton Road: 0.93 m of cycle lane beside a shoulder of 2.47 m the lines left): it gives what
+    // the cycle lane lacks, all of it when less than a shoulder's narrowest would stay.
+    const sk = [i - 1, i + 1].find((k) => segments[k]?.type === "shoulder" && OWN_SOURCE.has(segments[k].source));
+    if (sk !== undefined) {
+      const sh = segments[sk], need = base - bike.width;
+      const give = sh.width - need < KRAJNICE_MIN ? sh.width : need;
+      bike.width = round(bike.width + give);
+      sh.width = round(sh.width - give);
+      if (sh.width < 0.01) segments.splice(sk, 1);
+      n++;
+      continue;
+    }
     for (const k of [i - 1, i + 1]) {
       const lane = segments[k];
       if (!lane || lane.type !== "lane" || !OWN_SOURCE.has(lane.source) || lane.width - COMFORT_LANE < 0.05) continue;
