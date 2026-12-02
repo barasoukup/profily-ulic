@@ -8,7 +8,7 @@ import { absorbParkingSlivers, capParallelBay, classify, linePieces, mergeTiny }
 import { mapTramBeds, mergeTrackAxes, snapTracksToBeds } from "./tram.js";
 import { inside } from "./geometry.js";
 import { estimateFromOsm } from "./estimate.js";
-import { OSM_OUTDOOR, OSM_PARKING, TSK_CODES, TSK_PARKING, osmOutdoorPolygons, osmParkingPolygons, osmPlatformPolygons } from "./polygons.js";
+import { OSM_PARKING, TSK_CODES, TSK_PARKING, osmOutdoorPolygons, osmParkingPolygons, osmPlatformPolygons } from "./polygons.js";
 import { orientFromStalls } from "./parking.js";
 
 const PASSAGE_MIN = 10; // an "ostatní stavby" piece this long along the cut with a street through it is a passage over the street (m)
@@ -65,25 +65,6 @@ export function prepareCut(ctx) {
   Object.assign(ctx, { cross, polys, axisT, tramTs });
 }
 
-// A terrace OSM maps right beside (or over the edge of) a row of street parking, the two together no deeper than a stall, is
-// the stalls' own ground (a parklet in the bays, or a terrace drawn over them), not a part of the street of its own (Nelson,
-// Trafalgar Street, Bára's test of 2. 12. 2026: angled parking 1.35 m, "outdoor seating" 3.45 m, 4.8 m together): it
-// becomes parking of the neighbouring run's orientation, on the side away from the axis. ?off=seatbay.
-const BAY_MAX = 5.6, BAY_TOUCH = 0.3; // m: the deepest stall row (perpendicular 5 m) with a margin; the gap the two may have
-function seatingInBays(runs, axisT) {
-  const out = runs.map((r) => ({ ...r }));
-  for (let i = 0; i < out.length; i++) {
-    const seat = out[i];
-    if (seat.code !== OSM_OUTDOOR) continue;
-    const bay = out[seat.s + seat.e > 2 * axisT ? i - 1 : i + 1]; // the neighbour on the axis side
-    if (bay?.code !== OSM_PARKING || (Math.abs(bay.e - seat.s) > BAY_TOUCH && Math.abs(seat.e - bay.s) > BAY_TOUCH)) continue;
-    if (Math.max(bay.e, seat.e) - Math.min(bay.s, seat.s) > BAY_MAX) continue;
-    Object.assign(seat, { code: OSM_PARKING, orient: bay.orient });
-  }
-  // The runs now alike merge.
-  return out.reduce((acc, r) => { const l = acc.at(-1); if (l && l.code === OSM_PARKING && r.code === OSM_PARKING && l.orient === r.orient && !!l.guess === !!r.guess) l.e = r.e; else acc.push(r); return acc; }, []);
-}
-
 // Phase 2: the surfaces along the cut as runs (OSM and TSK parking, platforms and gardens among the polygons), the
 // parallel bays capped, a road on a path; sets ctx.runs.
 export function classifyRuns(ctx) {
@@ -93,12 +74,8 @@ export function classifyRuns(ctx) {
     // Special stalls (ZTP, deliveries…) before the plain sections that contain them.
     ...parking.filter((p) => p.kind !== "useky").map((p) => ({ ...p, code: TSK_CODES[p.kind] || TSK_PARKING, use: p.kind })),
     ...parking.filter((p) => p.kind === "useky").map((p) => ({ ...p, code: TSK_PARKING, orient: p.orient || orientFromStalls(p, dir) })),
-    // A restaurant terrace mapped over street parking does not squeeze the stalls (Nelson, Trafalgar Street: angled bays of
-    // 1.35 m beside a terrace of 3.45 m, Bára's test of 2. 12. 2026): the parking, which the data say is there, comes first
-    // and the terrace keeps what is left. ?off=seatpark: the terrace first.
-    ...(ORTHO_P.off?.has("seatpark") ? osmOutdoorPolygons(osm, frame) : []),
+    ...osmOutdoorPolygons(osm, frame),
     ...(osmParking ? osmParkingPolygons(osm, frame, way) : []),
-    ...(ORTHO_P.off?.has("seatpark") ? [] : osmOutdoorPolygons(osm, frame)),
     ...polys,
   ])));
   let runs = classifyAll(true);
@@ -106,7 +83,6 @@ export function classifyRuns(ctx) {
   // over the whole street): the bays cannot be told apart, so the technical map alone decides.
   if (runs[runUnder(runs, axisT)]?.code === OSM_PARKING) runs = classifyAll(false);
   runs = capParallelBay(runs, axisT);
-  if (!ORTHO_P.off?.has("seatbay")) runs = seatingInBays(runs, axisT);
   // roadOnPath (Prague, Bára 15. 11. 2026): a "sidewalk or park path" (702) at least ROAD_ON_PATH_MIN wide that an
   // OSM road crosses is its roadway, as an estimate, where the technical map has no roadway along the whole cut
   // (Poncarova: MTVU codes a two-lane road 702). OSM's sidewalks play no part. 142 cuts of Prague's samples

@@ -1,5 +1,5 @@
 // The findings of the user test of 2. 12. 2026 in New Zealand (Bára): kerbside parking guessed on collectors (nzparkroads),
-// the model's cars off the footpath (nzkerbpark), a terrace not squeezing street parking (seatpark), no sliver of sidewalk
+// the model's cars off the footpath (nzkerbpark), no sliver of sidewalk
 // beside a cycle track at the kerb (trackgap), low houses of unknown floors outside the CBDs (nzlowfloors). No network.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -42,30 +42,6 @@ test("Nový Zéland: stání z modelu nejde na obrubu (Road User Rule 6.14), jin
   assert.ok(!banned?.position, "se zákazem ne");
   await withCity("auckland", () => assert.equal(C.country.parkOnKerb, false));
   await withCity("czechia", () => assert.equal(C.country.parkOnKerb, true));
-});
-
-test("terasa z OSM přes stání z OSM stání nestlačí (Nelson, Trafalgar Street), ?off=seatpark vrací terasu první", async () => {
-  const { frame, ll, street } = osmAt(-41.272, 173.284);
-  const area = (x0, x1, tags) => ({ type: "area", id: 500 + x0, tags, geometry: [[x0, -20], [x1, -20], [x1, 20], [x0, 20], [x0, -20]].map(([x, y]) => ll(x, y)) });
-  const road = street({ highway: "unclassified" });
-  const elements = [road, area(-9.8, -5, { amenity: "parking", parking: "street_side", "parking:both:orientation": "diagonal" }), area(-9.8, -6.35, { leisure: "outdoor_seating" })];
-  const cut = () => deriveOn({ polys: [mtvuRect(702, 5, 9.8), mtvuRect(701, -5, 5), mtvuRect(702, -12, -9.8)], elements, frame, way: road, inZps: false });
-  const run = (p) => p.segments.find((s) => s.type === "parking" && s.source === "osm");
-  const w = (p) => run(p)?.width ?? 0;
-  assert.ok(w(cut()) > 4, `stání ${w(cut())} m`);
-  assert.ok(!cut().segments.some((s) => s.type === "outdoor_seating"), "terasa nad stáním se zahodí");
-  assert.ok(w(withOff("seatpark,seatbay", cut)) < 2, "dřív stlačené na 1,4 m");
-});
-
-test("terasa z OSM těsně vedle stání (1,35 + 3,45 m = hloubka stání) je půda stání, ?off=seatbay vrací terasu", () => {
-  const { frame, ll, street } = osmAt(-41.272, 173.284);
-  const area = (x0, x1, tags) => ({ type: "area", id: 600 + x0, tags, geometry: [[x0, -20], [x1, -20], [x1, 20], [x0, 20], [x0, -20]].map(([x, y]) => ll(x, y)) });
-  const road = street({ highway: "unclassified" });
-  const elements = [road, area(-6.55, -5, { amenity: "parking", parking: "street_side", orientation: "diagonal" }), area(-10, -6.6, { leisure: "outdoor_seating" })];
-  const cut = () => deriveOn({ polys: [mtvuRect(702, 5, 9.8), mtvuRect(701, -5, 5), mtvuRect(702, -13, -10)], elements, frame, way: road, inZps: false });
-  const bay = (p) => p.segments.find((s) => s.type === "parking" && s.source === "osm");
-  assert.ok(bay(cut()).width > 4.5 && !cut().segments.some((s) => s.type === "outdoor_seating"));
-  assert.ok(bay(withOff("seatbay", cut)).width < 2 && withOff("seatbay", cut).segments.some((s) => s.type === "outdoor_seating"));
 });
 
 test("cyklostezka z OSM u obruby: pruh chodníku pod 0,6 m mezi nimi se nekreslí (Adelaide Road), ?off=trackgap vrací pruh", () => {
