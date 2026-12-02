@@ -33,7 +33,7 @@ export function drawEdge(svg, x, kind, side, surface, info, style) {
       const text = lv ? (lv.cornice && lv.roof ? tr("profile.nRoofFl", { n: lv.cornice, roof: lv.roof }) : tr("profile.nFl", { n: lv.n }))
         : buildingStyle(info, style) === "hall" ? tr("profile.hall") : "";
       el("text", { ...floorLabelAt(x, side), y: top - 25, "font-size": 32, fill: "#4f4e49", class: "lbl-floor", "data-w": EDGE - 24, "data-free": 1 }, g).textContent =
-        [text, h ? `${info.height ? "" : "≈ "}${fmt(h).replace(/[,.]00 /, " ")}` : ""].filter(Boolean).join(" · ");
+        [text, h ? `${info.height ? "" : "≈ "}${fmt(h).replace(/[,.]00 /, " ").replace(/(\d+)[,.](\d) ft$/, (_, a, b) => `${+a + (b >= 5)} ft`)}` : ""].filter(Boolean).join(" · ");
     }
   } else if (kind === "building") {
     const h = buildingHeight(info);
@@ -61,7 +61,7 @@ export function drawEdge(svg, x, kind, side, surface, info, style) {
     if (lv) {
       const text = lv.cornice && lv.roof ? tr("profile.nRoofFl", { n: lv.cornice, roof: lv.roof }) : tr("profile.nFl", { n: lv.n });
       el("text", { ...floorLabelAt(x, side), y: top - 25, "font-size": 32, fill: "#4f4e49", class: "lbl-floor", "data-w": EDGE - 24, "data-free": 1 }, g).textContent =
-        text + (h ? ` · ${info.height ? "" : "≈ "}${fmt(h).replace(/[,.]00 /, " ")}` : "");
+        text + (h ? ` · ${info.height ? "" : "≈ "}${fmt(h).replace(/[,.]00 /, " ").replace(/(\d+)[,.](\d) ft$/, (_, a, b) => `${+a + (b >= 5)} ft`)}` : "");
     }
   } else if (kind === "structure") {
     // Minor structure (garage, kiosk, wall): a low block.

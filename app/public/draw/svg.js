@@ -2,6 +2,7 @@
 import { num } from "../i18n.js";
 import { country } from "../city.js";
 import { flag } from "../flags.js";
+import { setWidthText } from "../norms.js";
 
 export const NS = "http://www.w3.org/2000/svg";
 export const GROUND = 760; // roadway surface
@@ -21,12 +22,14 @@ export const el = (name, attrs = {}, parent) => {
   return e;
 };
 
-// A width as the profile shows it: metres, or feet in a state that measures in them (country.units, ?units=m|ft).
+// A width as the profile shows it: metres, or feet when chosen in the menu or the state measures in them (country.units,
+// ?units=m|ft).
 // The user's choice in the menu (app/toolbar.js, remembered per browser) wins over the state's, ?units= over both.
 let unitsChosen = null;
 export const chooseUnits = (u) => { unitsChosen = u; };
 export const feetOn = () => (flag("units") || unitsChosen || country.units) === "ft";
 export const fmt = (m) => (feetOn() ? `${num(m / 0.3048, 1).replace(/[,.]0$/, "")} ft` : num(m) + " m");
+setWidthText(fmt); // the rules' warnings as the profile
 export const totalWidth = (p) => p.segments.reduce((a, s) => a + s.width, 0);
 
 // anchor: the picture's x (its own units) that stands at cx; the middle when not given.

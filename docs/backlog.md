@@ -462,8 +462,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   domů a schody, chodník, stání, pruhy).
   - Panel „Podíl prostoru ulice“ zviditelnit (na mobilu je hluboko pod profilem) a předprostor domu (schody, odstup,
     předzahrádka) v něm ukázat zvlášť, ne jako zeleň.
-  - Stopy (`?units=ft`, v USA výchozí od 2. 12. 2026) ukazuje profil, nadpis, panely a texty stránky; pole šířky v
-    editoru a poznámky odvození jsou dál v metrech. Doplnit zadávání ve stopách (přepínač v nabídce je od 2. 12.).
+  - Stopy (přepínač v nabídce, `?units=ft`, v USA výchozí; 2. 12. 2026): profil, nadpis, panely, varování, pole šířky v
+    editoru (krok po celé stopě) a výšky domů. Dál v metrech (recenze Fable 2. 12.): hláška „profil končí po {m} m“
+    (`app/cut.js`), výšky lamp v editoru, poznámky odvození (`derive/parking.js`), podzemí a sítě, vzdálenosti v mapě.
+    Tažení hranice skáče po 5 cm (v stopách nerovné kroky); popisky dílů zaokrouhlené na 0,1 ft nemusí dát součet „Celkem“.
 
 - Srovnávat a přepínat normy různých států, aby byly vidět rozdíly přístupů (Bára 20. 11. 2026).
 - Výšky povrchu v profilu (DMR 5G, výškové body), jedna strana ulice výš než druhá (Bára 12. 11. 2026).

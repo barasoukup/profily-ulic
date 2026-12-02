@@ -2,7 +2,11 @@
 // streets and the number of a width. No import of city.js (city.js imports the states).
 import { num } from "./i18n.js";
 
-export const fmt = (v) => `${num(v)} m`;
+// A width in the rules' warnings: metres, or what draw/svg.js sets (feet when the profile shows feet, Fable's review of
+// 2. 12. 2026), as this module may not import city.js.
+let widthText = (v) => `${num(v)} m`;
+export const fmt = (v) => widthText(v);
+export const setWidthText = (f) => { widthText = f; };
 
 // A driving lane by the class of the street (Prague: TSK's class, derive.js classGroup, as the functional group of
 // ČSN 73 6110; Bára 10. 11. 2026). ČSN 73 6110 (after ČVUT FD): group A 3.50 m, B 3.00–3.25 m, C 2.75–3.00 m;

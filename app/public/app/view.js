@@ -199,7 +199,7 @@ function diffList(a, b) {
   if (a.segments.length === b.segments.length && a.segments.every((s, i) => s.type === b.segments[i].type)) {
     a.segments.forEach((s, i) => {
       const d = +(b.segments[i].width - s.width).toFixed(2);
-      if (d) items.push({ i, text: `${name(s)}: ${fmtM(s.width)} → ${fmtM(b.segments[i].width)} (${d > 0 ? "+" : "−"}${fmtM(Math.abs(d))})` });
+      if (d && fmtM(s.width) !== fmtM(b.segments[i].width)) items.push({ i, text: `${name(s)}: ${fmtM(s.width)} → ${fmtM(b.segments[i].width)} (${d > 0 ? "+" : "−"}${fmtM(Math.abs(d))})` });
       else if (TYPES[s.type]?.bed && (s.bed || "panels") !== (b.segments[i].bed || "panels")) items.push({ i, text: tr("app.typeTrackBedSurface", { type: name(s), from: TRAM_BEDS[s.bed || "panels"]?.label, to: TRAM_BEDS[b.segments[i].bed || "panels"]?.label }) });
       else if ((s.under || "") !== (b.segments[i].under || "")) items.push({ i, text: tr("app.typeBelowSurfaceWhat", { type: name(s), what: HDV_UNDER[b.segments[i].under]?.label || tr("app.nothing") }) });
       else if (hidden(s) !== hidden(b.segments[i])) items.push({ i, text: tr("app.typeOtherItemsPaving", { type: name(s) }) });
@@ -209,7 +209,7 @@ function diffList(a, b) {
     const ca = count(a), cb = count(b);
     for (const k of new Set([...ca.keys(), ...cb.keys()])) {
       const wa = ca.get(k) || 0, wb = cb.get(k) || 0;
-      if (Math.abs(wa - wb) >= 0.01) items.push({ text: `${k}: ${wa ? fmtM(wa) : "–"} → ${wb ? fmtM(wb) : "–"}` });
+      if (fmtM(wa) !== fmtM(wb)) items.push({ text: `${k}: ${wa ? fmtM(wa) : "–"} → ${wb ? fmtM(wb) : "–"}` });
     }
   }
   div.innerHTML = `<h3>${tr("app.changesProposal")}</h3>`;
@@ -273,9 +273,11 @@ function renderWidthCheck() {
   const target = fixing ? state.fixBase : totalWidth(state.existing), now = totalWidth(edit);
   const diff = +(now - target).toFixed(2);
   box.hidden = false;
-  box.className = Math.abs(diff) < 0.01 ? "ok" : "off";
+  // A difference the shown unit cannot tell counts as none (in feet: typed feet stored to the centimetre, Fable 2. 12. 2026).
+  const even = Math.abs(diff) < 0.01 || /^0 /.test(fmtM(Math.abs(diff)));
+  box.className = even ? "ok" : "off";
   // Only when the width does not fit (Fable: "drží šířku" all the time said nothing).
-  if (Math.abs(diff) < 0.01) { box.hidden = true; return; }
+  if (even) { box.hidden = true; return; }
   const v = { d: fmtM(Math.abs(diff)), w: fmtM(target), now: fmtM(now) };
   box.textContent = fixing
     ? (diff > 0 ? tr("app.afterCorrectionsProfileD", v) : tr("app.afterCorrectionsProfileDNarrower", v))

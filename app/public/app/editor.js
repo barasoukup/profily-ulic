@@ -13,13 +13,13 @@ import { HOLE, keepsPlace, mergeHoles, setWidth } from "./holes.js";
 import { TYPE_HINTS, paletteGroups } from "./palette.js";
 import { state, $, canEdit, render, fmtM } from "./state.js";
 
-// The width field in metres, or in feet when the widths are shown in feet (Bára 2. 12. 2026): typed and stepped by a
-// foot, kept in metres.
+// The width field in metres, or in feet when the widths are shown in feet (Bára 2. 12. 2026): typed in feet and stepped
+// to the next whole foot (Fable: 0.30 m a click drifted to 13.9 ft), kept in metres.
 const FT = 0.3048;
 function widthUnits() {
   const ft = feetOn();
   return { show: (m) => (ft ? num(m / FT, 1).replace(/[,.]0$/, "") : numField(m)), read: (text) => readNum(text) * (ft ? FT : 1),
-    step: ft ? FT : 0.25, label: ft ? tr("app.widthFt") : tr("app.widthM") };
+    next: (m, d) => (ft ? (Math.round(m / FT) + d) * FT : m + d * 0.25), label: ft ? tr("app.widthFt") : tr("app.widthM") };
 }
 
 // Stav without "Opravit data": a click on a part only tells what it is and where it comes from.
@@ -181,14 +181,14 @@ export function renderEditor(p) {
   acts.lastChild.setAttribute("aria-label", tr("app.closeSelection"));
   head.append(acts);
   const row = (into = ed) => into.appendChild(Object.assign(document.createElement("div"), { className: "ed-row" }));
-  const step = (d) => btn(d > 0 ? "+" : "−", () => { setWidth(segs, i, Math.max(minW(), +(s.width + d).toFixed(2))); spreadAll(s); s.source = "user"; done(); }, "step");
+  const step = (d) => btn(d > 0 ? "+" : "−", () => { setWidth(segs, i, Math.max(minW(), +wu.next(s.width, d).toFixed(2))); spreadAll(s); s.source = "user"; done(); }, "step");
   const minW = () => (s.type === "parking" && s.orient === "perpendicular" ? 4.5 : 0.2);
   ed.append(head);
   // What the part is, in plain words, where its name is a term (Fable: průleh, piktokoridor… for lay people).
   if (TYPE_HINTS[s.type]) ed.append(Object.assign(document.createElement("p"), { className: "ed-hint muted", textContent: TYPE_HINTS[s.type] }));
   const r1 = row();
   const wbox = Object.assign(document.createElement("span"), { className: "stepper" });
-  wbox.append(step(-wu.step), width, step(wu.step));
+  wbox.append(step(-1), width, step(1));
   r1.append(lab(tr("app.type"), type), lab(wu.label, wbox));
   // The rarer choices: their row inside the folded box, and what is set in them named on the fold.
   const moreBox = Object.assign(document.createElement("details"), { className: "ed-more", open: moreOpen });

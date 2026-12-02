@@ -172,6 +172,6 @@ export const offOf = (scope) => {
 // The app's own reads (the address only).
 export const flag = flagsOf(null);
 // Every pair of the address, the language aside (a cut saved under other switches is derived again, app.js optsKey).
-export const flagPairs = () => [...(query() ?? [])].filter(([k]) => k !== "lang");
+export const flagPairs = () => [...(query() ?? [])].filter(([k]) => k !== "lang" && k !== "units"); // (the units change no profile)
 // The address without one of its switches (the language chosen in the menu leaves the link).
 export const addressWithout = (key) => { const url = new URL(location.href); url.searchParams.delete(key); return url.href; };

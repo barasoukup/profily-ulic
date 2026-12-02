@@ -17,7 +17,7 @@ import { cycleTrackLimits } from "./cycletrack.js";
 // Collectors and arterials (OSM tertiary and above: GROUP A to C) against local roads (D).
 const NZ_MAIN = new Set(["A", "B", "C"]);
 const roadClassOf = (s, segs) => s.roadClass ?? segs.find((x) => x.roadClass)?.roadClass;
-const notFound = (w) => ({ min: 0, zaklad: w, why: t("country.nz.notFound", { w: `${fmt(w)} m` }) });
+const notFound = (w) => ({ min: 0, zaklad: w, why: t("country.nz.notFound", { w: fmt(w) }) });
 function limitsNZ(s, segs = [], i = -1) {
   const parking = [segs[i - 1], segs[i + 1]].find((x) => x?.type === "parking");
   switch (s.type) {
@@ -29,7 +29,7 @@ function limitsNZ(s, segs = [], i = -1) {
       if (s.turn) return notFound(2.5);
       // Table 16: 2.7 m in a local road, 3 m in a collector and an arterial (OSM class: derive.js osmGroup).
       const w = NZ_MAIN.has(GROUP[roadClassOf(s, segs)]) ? 3 : 2.7;
-      return { min: 0, zaklad: w, why: t("country.nz.lane", { w: `${fmt(w)} m` }) };
+      return { min: 0, zaklad: w, why: t("country.nz.lane", { w: fmt(w) }) };
     }
     case "bus":
       return { min: 0, zaklad: 3.2, why: t("country.nz.busLane32") };

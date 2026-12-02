@@ -31,7 +31,7 @@ export const streetName = (c) => c?.name || (c?.wayId ? tr("app.unnamedStreet") 
 // Stav is for looking at the street as it is; its data can be corrected only after "Opravit data"
 // (state.fixing), so nothing changes by accident. Návrh is always editable.
 export const canEdit = () => state.mode === "proposal" || (state.mode === "existing" && state.fixing);
-// A width in the page's texts as in the profile: metres, or feet in the United States (draw/svg.js fmt).
+// A width in the page's texts as in the profile: metres or feet (draw/svg.js fmt).
 export const fmtM = fmt;
 
 // render() lives in view.js, which imports the parts that call it (the editor, the history, the cut…): they call it from
