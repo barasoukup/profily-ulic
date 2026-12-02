@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import "../app/public/oceania.js";
 import { deriveProfile } from "../app/public/derive.js";
-import { parkFromAi, layLaw } from "../app/public/ai-kerbs.js";
+import { parkFromAi } from "../app/public/ai-kerbs.js";
 import { orthoOsmPolys, P } from "../app/public/ortho-osm.js";
 import { buildingForm } from "../app/public/draw/buildings/form.js";
 import { buildingStyle } from "../app/public/profile.js";
@@ -95,13 +95,5 @@ test("Nový Zéland: dům bez podlaží a výšky mimo CBD je nízký (hala 1 po
     globalThis.PROFILY_OPTS = { off: "nzlowfloors" };
     try { assert.equal(form(office).n, 5, "vypínač vrací 5"); } finally { delete globalThis.PROFILY_OPTS; }
   });
-});
-
-test("krajnice šířky stání u obruby zůstane odhadnutým stáním, i když snímek nevidí auta (Picton Avenue); bez open krajnice", () => {
-  // A cut from t = 5 to t = -5: a shoulder of 3.1 m at the kerb at 5, two lanes of 3.45 m, a sidewalk; the model sees no car anywhere.
-  const make = () => ({ extent: [-5, 5], segments: [{ type: "shoulder", width: 3.1, source: "estimate" }, { type: "lane", width: 3.45 }, { type: "lane", width: 3.45 }, { type: "sidewalk", width: 2 }] });
-  const lay = (open) => { const r = make(); layLaw(r, [{ t: 5, sg: -1 }], () => 0, () => 6, { open }); return r.segments.map((s) => `${s.type} ${s.width}`).join(" | "); };
-  assert.equal(lay(false), "shoulder 3.1 | lane 3.45 | lane 3.45 | sidewalk 2");
-  assert.equal(lay(true), "parking 2 | shoulder 1.1 | lane 3.45 | lane 3.45 | sidewalk 2");
 });
 

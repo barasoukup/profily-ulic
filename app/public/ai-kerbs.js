@@ -436,7 +436,7 @@ const LAW_LANE_MIN = 2.5; // the narrowest lane beside the strip (derive.js MIN_
 // doubt (neither sure of cars nor of none, PARK.off; a side OSM tags, skip, is not the model's to decide), while
 // need(lanes) stays free beside it: the shoulder at the kerb gives first, then an estimated one, then the lanes evenly.
 // A bike lane at the kerb stays inside the strip. Returns the number laid.
-export function layLaw(result, kerbs, pAt, need, { sure = false, inside = false, skip = {}, rows = [], open = false } = {}) {
+export function layLaw(result, kerbs, pAt, need, { sure = false, inside = false, skip = {}, rows = [] } = {}) {
   const segs = result.segments;
   let laid = 0;
   for (const { t, sg } of kerbs) {
@@ -451,7 +451,7 @@ export function layLaw(result, kerbs, pAt, need, { sure = false, inside = false,
     const most = (from, to) => { let m = 0; for (let q = from; q < to; q += STEP) { const p = pAt(t + d * q); if (p !== null) m = Math.max(m, p); } return m; };
     const cars = most(0.1, inside ? LAW_W + 2.5 : 2.5), tagged = sg < 0 ? skip.hi : skip.lo;
     // Parallel cars in the roadway: the model sees them in the strip, not beyond it nor on the kerb.
-    if (sure ? tagged || most(0.1, 2.5) < PARK.on || most(3.2, 4) >= PARK.on || most(-1, -0.6) >= PARK.on : cars < PARK.off && !tagged && !(open && X.type === "shoulder" && X.width >= LAW_W - 0.2)) continue; // open: a shoulder of a strip's width at the kerb stays the law's strip though the photo shows no cars (it is one instant)
+    if (sure ? tagged || most(0.1, 2.5) < PARK.on || most(3.2, 4) >= PARK.on || most(-1, -0.6) >= PARK.on : cars < PARK.off && !tagged) continue;
     const run = roadRun(segs, k), lanes = run.filter((x) => LAW_LANE.has(x.type));
     if (!lanes.length || free(run) - LAW_W < need(lanes.length) - 1e-6) continue;
     const give = [X, ...run.filter((x) => x !== X && x.source === "estimate")].filter((x) => x.type === "shoulder");

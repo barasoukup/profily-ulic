@@ -32,7 +32,6 @@ export const FLAGS = [
   fix("trackgap", "Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road).", "2026-12-02", "docs/countries/NZ.md"),
   fix("nzlowfloors", "Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů.", "2026-12-02", "docs/countries/NZ.md"),
   fix("seatbay", "Terasa z OSM těsně u řady stání z OSM (spolu nejvýš hloubka stání) je půda stání, ne zvláštní část: stání se nekreslí zmenšené (Nelson, Trafalgar Street: 1,35 m stání + 3,45 m terasa = 4,8 m).", "2026-12-02", "docs/countries/NZ.md"),
-  fix("shoulderpark", "Krajnice u obruby šířky stání, kde zákon stání odhaduje, zůstane stáním (odhad), i když model na snímku zrovna žádná auta nevidí (snímek je jeden okamžik); dřív se z ní stala krajnice (Picton Avenue v Christchurch, Wakefield Street ve Wellingtonu).", "2026-12-02", "docs/countries/NZ.md"),
   fix("busshoulder", "Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby.", "2026-11-23", "evaluation/france/ab/boulevards/REPORT.md"),
   fix("dcarterials", "Washington: tepny podle inventáře DDOT a ostrůvky vedle nich.", "2026-11-25", "evaluation/usa/arterials/REPORT.md"),
   fix("ddotfit", "Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky.", "2026-11-27", "evaluation/usa/ddot-fit/REPORT.md"),
