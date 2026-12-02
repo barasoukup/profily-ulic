@@ -1,104 +1,90 @@
-# Profily ulic
+# Street Profiles
 
-Příčné profily českých ulic na jedno kliknutí. Klikněte v mapě na ulici (nebo ji najděte podle adresy) a aplikace
-z technické mapy (šířky ploch) a z OpenStreetMap (pruhy, tramvaje, cyklopruhy, parkování, stromy, mobiliář) sestaví
-profil od fasády k fasádě. Profil pak můžete upravit, porovnat stav s návrhem, vyexportovat jako SVG nebo PNG,
-uložit jako JSON a sdílet odkazem.
+Street cross-sections in one click. Click a street on the map (or search an address) and the app builds its
+profile from facade to facade out of open data: surface maps of cities and states, orthophotos and OpenStreetMap.
+You can then edit the profile (existing state, proposal, comparison), export it as SVG, PNG or JSON and share it
+by a link.
 
-**Aplikace běží na https://streetspace.eu/profiles/** (česky https://streetspace.eu/profiles/cs/)
+**Live at https://streetspace.eu/profiles/** · Czech: [README.cs.md](README.cs.md)
 
-Na konkrétní řez se dá odkázat, například
-[Poděbradská](https://streetspace.eu/profiles/#cut=50.103357,14.517910,-99,22.0,22.0).
+A link can point to one cut, for example
+[Poděbradská, Prague](https://streetspace.eu/profiles/#cut=50.103357,14.517910,-99,22.0,22.0).
 
-## Města a zdroje
+## Where it works
 
-Je to jedna stránka pro celou Českou republiku. Město se pozná podle místa řezu a s ním se mění zdroje dat,
-ilustrace i texty. Staré adresy `/brno/`, `/jihlava/`… přesměrují na hlavní stránku i s řezem.
+One page for all covered places; the place of the cut picks the data sources, the rules (norms, traffic law,
+signs) and the illustrations.
 
-- **Praha:** technická mapa IPR (MTVU, koleje, bariéry, body), úseky parkování TSK, otevřená data Geoportálu
-  Praha (stromy, třídy ulic), podlažnosti a vývoj zástavby IPR.
-- **Města s vlastními zdroji:** Brno, Jihlava, Most, Opava, Plzeň, Ostrava, Frýdek-Místek, Karviná, Třebíč,
-  Přerov a Ústí nad Labem (technické mapy, pasporty komunikací nebo parkovací místa měst).
-- **Zbytek Česka** (i Pardubice): celostátní technická mapa ČÚZK (v devíti krajích jako polygony z WFS kraje),
-  budovy a parcely RÚIAN.
-- Všude: OpenStreetMap z vlastních dlaždic celé ČR, ortofoto ČÚZK.
-- Vlastní ilustrace vozidel MHD má Praha, Brno, Jihlava, Most, Opava, Pardubice, Plzeň, Ostrava a Ústí,
-  a navíc Olomouc, Liberec, Hradec Králové, České Budějovice a Zlín (ty berou data jako zbytek Česka).
+- **Europe:** Czechia, Slovakia, Austria, Germany, Switzerland, Liechtenstein, Poland, the Netherlands, Belgium,
+  Luxembourg, France, Monaco, Spain, Portugal, Italy, Malta, Cyprus, Slovenia, Estonia, Lithuania, Finland, Denmark.
+- **Elsewhere:** Washington, New York, San Francisco, Boston, Toronto, New Zealand.
 
-## Spuštění u sebe
+Each state's sources and rules are described in [docs/countries/](docs/countries/README.md).
+
+## How a profile is made
+
+1. The cut is laid across the street axis from OSM, away from junctions and crossings.
+2. **Where a surface map exists** (a city's or state's technical map, vector or raster), the widths of roadway,
+   sidewalks, greenery, tram tracks and parking are read from its lines and areas along the cut.
+3. **Where none exists**, the edges are found on the orthophoto along the cut, and a small segmentation model
+   running in the browser (`app/public/ai/street.onnx`, about 5 MB) tells roadway, sidewalk, greenery and parked cars apart.
+4. OSM adds what the surfaces do not say: the kind of street, lanes and their directions, tram, cycle lanes,
+   parking, trees, buildings and their floors. A lane count missing in OSM is estimated from the roadway's width.
+5. What no data knows is filled in as an estimate (shoulders, legal parking) and marked so in the profile.
+
+The rules in detail: [docs/profile-derivation.md](docs/profile-derivation.md) (Czech).
+
+## Run it locally
+
+You need Node.js 22 or newer and an internet connection.
 
 ```bash
 node app/server.mjs
 ```
 
-Pak otevřete http://localhost:5173. Potřebujete Node.js 22 nebo novější a připojení k internetu.
-Lokální server ukládá odpovědi IPR do cache, takže se místa, kde už jste byli, načítají hned.
-Dlaždice OSM celé ČR si nejdřív vyrobte z výřezu Geofabrik (potřebuje ogr2ogr z GDAL nebo QGIS):
+Then open http://localhost:5173. The local server caches the answers of the map services in `app/cache/`.
+OSM comes from the same packed tiles the web uses (on Cloudflare R2), so nothing else has to be built first. To
+work offline in Czechia, build the tiles yourself: [docs/osm.md](docs/osm.md). Optional static data (Prague open
+data, Brno parking…) are listed in [app/README.md](app/README.md); without them the app estimates more.
+
+Keys for the street panorama (Mapy.com) and a few orthophotos (Denmark, New Zealand) go into
+`app/public/config.local.js`, which git ignores; without them those features stay off.
+
+## Tests
 
 ```bash
-mkdir -p data/osm && curl -fL -o data/osm/cz.osm.pbf https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf
-NAME=cz tools/build_osm_data.sh data/osm/cz.osm.pbf app/data/osm-tiles
-```
-
-a hranice zón placeného stání v Praze (jednou, soubor `app/data/zps.json`):
-
-```bash
-node tools/build_zps.mjs
-```
-
-Další statická data (otevřená data Prahy, vývoj zástavby, parkování v Brně, zóny v Plzni) popisuje
-[app/README.md](app/README.md). Bez nich aplikace běží taky, jen víc odhaduje.
-
-Server poslouchá jen na tomto počítači. Pro vyzkoušení z telefonu ve stejné síti ho spusťte s
-`HOST=0.0.0.0 node app/server.mjs`.
-
-Testy (syntaxe všech skriptů a testy v `tests/`; běží i před každým nasazením):
-
-```bash
+npm install
 npm test
 ```
 
-## Jak to funguje
+runs the syntax and import checks, ESLint and the tests in `tests/` (no network, about a minute). The same runs
+before every deploy. A change to how profiles are derived is measured on recorded samples:
+[docs/measuring.md](docs/measuring.md).
 
-- Řez se vede kolmo na osu ulice z OSM, mimo křižovatky a přechody; u ulice ze dvou jednosměrných
-  vozovek se posune doprostřed.
-- Šířky ploch (vozovka, chodník, zeleň, tramvajové těleso, parkoviště…) se měří z technické mapy města
-  nebo kraje.
-- Vozovka se rozdělí na pruhy podle tagů OSM a os kolejí; parkování je z dat měst (v Praze úseky TSK) a z OSM.
-- Co data neznají, se doplní jako odhad (krajnice / šrafy, podélné stání podle zákona) a v profilu je to
-  označené šedým proužkem.
-- Pod profilem je řádek dopravních značek podle dat; v Návrhu se dají měnit.
+## Contributing
 
-Podrobný popis pravidel a zdrojů je v [docs/profile-derivation.md](docs/profile-derivation.md) a [docs/countries/README.md](docs/countries/README.md) (obsah v [app/README.md](app/README.md)), vyhodnocení na 100 náhodných řezech
-v [evaluation/archive/prague-100/REPORT.md](evaluation/archive/prague-100/REPORT.md) (další města v `evaluation/<město>/REPORT.md`).
+See [CONTRIBUTING.md](CONTRIBUTING.md): how the code is organised, the rules every change follows, how to add a
+text, a switch or a state, and how to measure a change.
 
-## Struktura
+## Repository
 
-- `app/public/` – aplikace (bez sestavování, ES moduly; `derive.js` skládá profil, `city.js` města)
-- `app/public/towns/` – zdroje dat jednotlivých měst a zbytku Česka
-- `app/server.mjs` – lokální server s cache dotazů na IPR
-- `app/public/queries.js` – co se ptá IPR (vrstvy, pole), společné pro server i web
-- `app/unused-illustrations/` – nepoužívané varianty pražských ilustrací (nenasazují se)
-- `tests/` – testy pravidel, převodu do Streetmixu, dotazů, zdrojů měst a odhadu profilu z OSM
-- `tools/` – výroba dlaždic OSM, statických dat a pomocné skripty
-- `evaluation/` – vyhodnocení řezů nad ortofotem a A/B testy zdrojů
-- `logging/` – záznam řezů (Cloudflare Worker a D1)
-- `.github/workflows/pages.yml` – nasazení na GitHub Pages (dlaždice OSM a statická data se vyrobí při nasazení)
+- `app/public/` – the app (no build step, plain ES modules); `app/public/countries/<ISO>.js` the rules of each state,
+  `app/public/towns/` the data sources of cities and regions, `app/public/derive/` the derivation of the profile
+- `app/server.mjs` – the local server
+- `tests/` – tests, including architecture checks
+- `tools/` – building data (OSM tiles, static data) and checks
+- `evaluation/` – measurements, A/B tests and their reports
+- `logging/` – the log of cuts (Cloudflare Worker and D1)
+- `docs/` – documentation by topic, mostly in Czech ([docs/repo-structure.md](docs/repo-structure.md))
 
-## Licence a zdroje
+## Licence and sources
 
-- Kód: MIT, © 2026 Bára Soukupová ([LICENSE](LICENSE)).
-- Ilustrace: © [Streetmix](https://github.com/streetmix/streetmix), CC BY-SA 4.0
-  (`app/public/streetmix/LICENSE`). Ilustrace měst (`app/public/praha/`, `brno/`…): MIT jako kód.
-- IPR Praha: technická mapa, MTVU a mapové podklady (povinně zveřejňovaná data); podlažnosti a vývoj
-  zástavby 1840–2010 (CC BY 4.0). Úseky parkování © TSK hl. m. Prahy, otevřená data Geoportálu Praha
-  (CC BY 4.0).
-- Technické mapy a služby měst a krajů, IS DMVS ČÚZK: čtou se při kliknutí, nešíří se. RÚIAN a ortofoto
-  © ČÚZK (CC BY 4.0). Panorama z ulice © Seznam.cz, a.s. / Mapy.com (přes jejich API).
-- Data OpenStreetMap: © přispěvatelé OpenStreetMap, ODbL 1.0. Dlaždice OSM na webu jsou z nich
-  odvozená databáze pod ODbL.
-- Písmo Inter (SIL OFL 1.1) a Leaflet (BSD-2-Clause) leží na našem webu.
-- Aplikace zaznamenává jen řezy a použité funkce, bez IP adres a cookies
-  ([logging/README.md](logging/README.md#soukromí)).
+- Code: MIT, © 2026 Bara Soukup ([LICENSE](LICENSE)).
+- Illustrations: © [Streetmix](https://github.com/streetmix/streetmix), CC BY-SA 4.0; the app's own illustrations
+  (`app/public/prague/`, vehicles of cities…) MIT like the code.
+- Data: © OpenStreetMap contributors (ODbL 1.0); surface maps, orthophotos and other data of cities and states
+  under their own terms, read when a street is clicked.
+- The app logs only the cuts made and the features used, without IP addresses or cookies
+  ([logging/README.md](logging/README.md)).
 
-Podrobnosti jsou v [LICENSES-AND-SOURCES.md](LICENSES-AND-SOURCES.md).
+Everything in detail: [LICENSES-AND-SOURCES.md](LICENSES-AND-SOURCES.md).
