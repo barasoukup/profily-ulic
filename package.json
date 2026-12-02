@@ -2,7 +2,7 @@
   "name": "profily-ulic",
   "private": true,
   "type": "module",
-  "description": "Příčné profily pražských ulic (app/public je aplikace, app/server.mjs místní server)",
+  "description": "Street Profiles: street cross-sections from open data in one click (app/public is the app, app/server.mjs the local server)",
   "license": "MIT",
   "engines": {
     "node": ">=22"
