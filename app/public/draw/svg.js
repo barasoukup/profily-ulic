@@ -22,7 +22,10 @@ export const el = (name, attrs = {}, parent) => {
 };
 
 // A width as the profile shows it: metres, or feet in a state that measures in them (country.units, ?units=m|ft).
-const feetOn = () => (flag("units") || country.units) === "ft";
+// The user's choice in the menu (app/toolbar.js, remembered per browser) wins over the state's, ?units= over both.
+let unitsChosen = null;
+export const chooseUnits = (u) => { unitsChosen = u; };
+export const feetOn = () => (flag("units") || unitsChosen || country.units) === "ft";
 export const fmt = (m) => (feetOn() ? `${num(m / 0.3048, 1).replace(/[,.]0$/, "")} ft` : num(m) + " m");
 export const totalWidth = (p) => p.segments.reduce((a, s) => a + s.width, 0);
 

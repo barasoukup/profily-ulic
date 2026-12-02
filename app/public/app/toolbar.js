@@ -5,6 +5,7 @@ import { cutLog, logEdits } from "./logging.js";
 import { state, $, render } from "./state.js";
 import { storedItem } from "./storage.js";
 import { newId } from "../legacy-ids.js";
+import { chooseUnits, feetOn } from "../draw/svg.js";
 
 document.querySelectorAll(".seg-toggle button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.mode !== state.mode && b.dataset.mode !== "existing") log(b.dataset.mode, cutLog());
@@ -25,6 +26,19 @@ $("#btn-signs").addEventListener("click", () => {
   setSignsShown(!getSignsShown());
   try { localStorage.setItem(SIGNS_KEY, getSignsShown() ? "yes" : "no"); } catch {}
   showSignsSwitch();
+  render();
+});
+// Widths in metres or feet (Bára 2. 12. 2026): feet by default in the United States, the choice remembered per browser.
+const UNITS_KEY = "profily-units";
+try { const u = localStorage.getItem(UNITS_KEY); if (u === "m" || u === "ft") chooseUnits(u); } catch {}
+const showFeetSwitch = () => $("#btn-feet").setAttribute("aria-checked", String(feetOn()));
+showFeetSwitch();
+$("#btn-feet").closest("details")?.addEventListener("toggle", showFeetSwitch); // the state of the cut decides the default
+$("#btn-feet").addEventListener("click", () => {
+  const u = feetOn() ? "m" : "ft";
+  chooseUnits(u);
+  try { localStorage.setItem(UNITS_KEY, u); } catch {}
+  showFeetSwitch();
   render();
 });
 // Illustrations: always each city's own (Bára 27. 11. 2026: the switch to Streetmix's is gone; profile.js setArt stays for the replay).
