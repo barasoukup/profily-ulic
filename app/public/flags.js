@@ -86,7 +86,8 @@ export const FLAGS = [
   fix("platformarea", "Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají.", "2026-12-02", "docs/countries/NZ.md"),
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),
   fix("cyclebase", "Cyklopruh z OSM pod základní šířkou (hranu mu posunula čára z ortofota) si vezme šířku z přilehlého pruhu širšího než 3 m (Riccarton Road v Christchurchi).", "2026-12-02", null),
-  fix("kerbout", "Odhadnutá obruba ustoupí, když pruhy z OSM nevycházejí na 2,5 m a odhadnutý chodník vedle je širší než 3 m (Colombo Street v Christchurchi).", "2026-12-02", null),
+  fix("lanesfit", "Odhadnuté obruby (z ortofota nebo modelu) se rozestoupí, když mezi nimi nevycházejí pruhy z lanes=N po 2,75 m a stání či cyklopruhy z OSM; kam to limity dovolí (fasáda, chodník, bez okrajů pěších ploch), k dosahu OSM nebo k obrubě modelu (Eisenhowerstraße ve Welsu, Kent Terrace ve Wellingtonu).", "2026-12-02", null),
+  fix("kerbout","Odhadnutá obruba ustoupí, když pruhy z OSM nevycházejí na 2,5 m a odhadnutý chodník vedle je širší než 3 m (Colombo Street v Christchurchi).", "2026-12-02", null),
 
   // ---- trials: off by default, waiting for a decision
   { id: "aihatch", kind: "trial", default: false, how: "?aihatch=1", what: "Model šraf (street-hatch.onnx) vedle modelu obrub: jen jeho šrafy se odečtou od šířky vozovky při počtu pruhů podle šířky (?lanesbywidth=1); obruby a stání zůstávají ze starého modelu. Běží i pod mapou povrchů, na hlavní silnici bez počtu pruhů v OSM (mapa šrafy neobsahuje).", date: "2026-12-01", report: "docs/profile-derivation.md" },

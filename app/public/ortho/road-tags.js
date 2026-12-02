@@ -34,6 +34,19 @@ export function parkingOrient(t, side) {
   const p = parkingSide(t || {}, side);
   return p.w && p.kind !== "half_on_kerb" && ["parallel", "diagonal", "perpendicular"].includes(p.or) ? p.or : null;
 }
+// What the tags put on the carriageway besides the driving lanes (m): parking in the lane, at the carriageway or just "yes"
+// (parking:<side>=yes is cars at the kerb, a parking lane on the photo), and cycle lanes (cycleway=lane; a shared bus lane
+// adds none). The roadway between estimated kerbs should hold the lanes and these (kerbs.js fitLanes, ?off=lanesfit).
+export function tagged(t) {
+  let w = 0;
+  for (const side of ["left", "right"]) {
+    const p = parkingSide(t, side);
+    const full = p.or === "perpendicular" ? 5 : p.or === "diagonal" ? 4.5 : 2;
+    w += p.w || (p.kind === "yes" ? full : 0);
+    w += (t[`cycleway:${side}`] ?? t["cycleway:both"] ?? t.cycleway) === "lane" ? 1.5 : 0;
+  }
+  return w;
+}
 const cyclewaySide = (t, side) => { const v = t[`cycleway:${side}`] ?? t["cycleway:both"] ?? t.cycleway; return v === "lane" || v === "share_busway" ? 1.5 : 0; };
 // own: osmAlong's own. Returns { w, reach: { A, B } (from the axis), lanes, parking, sidewalk, sidewalkW, from }; side A
 // of the cut is t < axis, the way's left is side B when it runs with u.
@@ -72,11 +85,11 @@ export function withRails(road, o) {
 // WALK_AREA_MIN of it: the street's own roadway mapped inside a plaza), halfway to a partner carriageway (ways of the
 // street's own level only); at most 25 m. ?off=osmpedarea: no walking areas.
 const WALK_AREA_MIN = 2; // m from the axis: a narrower stretch is no room for a carriageway, so the area overlaps it
-export function limits(o, axis) {
+export function limits(o, axis, { noAreas = false } = {}) {
   const lim = { A: axis - 25, B: axis + 25 };
   const near = (side, t, back = 0) => { if (side === "A" && t < axis && t + back > lim.A) lim.A = t + back; if (side === "B" && t > axis && t - back < lim.B) lim.B = t - back; };
   for (const side of ["A", "B"]) if (o.facade[side] !== null) near(side, o.facade[side]);
-  if (!P.off?.has("osmpedarea")) for (const w of o.walks || []) {
+  if (!P.off?.has("osmpedarea") && !noAreas) for (const w of o.walks || []) {
     if (w.s <= axis && axis <= w.e) continue;
     if (w.e < axis && axis - w.e >= WALK_AREA_MIN) near("A", w.e);
     if (w.s > axis && w.s - axis >= WALK_AREA_MIN) near("B", w.s);

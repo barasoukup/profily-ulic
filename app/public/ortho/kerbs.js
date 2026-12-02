@@ -1,5 +1,6 @@
 import { strongLines } from "./lines.js";
-import { limits } from "./road-tags.js";
+import { limits, tagged } from "./road-tags.js";
+import { P } from "./settings.js";
 import { columns, usable } from "./columns.js";
 import { median } from "./osm-along.js";
 
@@ -93,4 +94,36 @@ export function kerbsOnImage(st, o, road, mapRuns = [], edges = []) {
   const k = kerbs(cols, axis, lim, road, lines, edges);
   if (!k) return { ...byOsm, cols };
   return { ...k, lim, cols, image: k.why.A !== "osm" || k.why.B !== "osm" };
+}
+
+// The roadway the tags need (Bára's check of 2. 12. 2026: Eisenhowerstraße in Wels, three lanes of 2.27 m between kerbs
+// 8.8 m apart, the model's kerbs stopping at the shadow of a house; Kent Terrace in Wellington, a mapped walking area cut
+// the model's kerb short): the lanes OSM tags (lanes=N) at LANE_FIT each plus the parking and cycle lanes it tags
+// (road-tags.js tagged) do not fit between the kerbs read on the image or by the model. Where limits do not forbid it
+// (the facade; a sidewalk's line; here without the walking areas, whose edges are drawn loosely), the kerbs move out as far
+// as the shortfall asks, towards the farther of OSM's reach and the model's own kerb on that side, the side with more room
+// moving more. Only with an explicit lanes tag and no width tag, never beside tram tracks or where a map bounds the kerbs.
+// ?off=lanesfit: as before.
+const LANE_FIT = 2.75; // m: a driving lane the tags are taken to need (OSM's residential lane, road-tags.js laneWidth)
+const FACADE_KEEP = 1.5; // m of sidewalk left between a widened kerb and the facade
+export function fitLanes(k, { road, o, axis, aiRaw = null, mapBound = false }) {
+  if (P.off?.has("lanesfit") || road.from !== "lanes" || road.rails || road.embeddedOnly || mapBound) return false;
+  if (k.why.A === "mapa" || k.why.B === "mapa") return false;
+  const extra = tagged(o.own.tags);
+  // Two tagged lanes alone are no proof (Wiltz, Diekirch, Differdange: a 4.4 m road tagged lanes=2 went to 5.5 m and a shoulder).
+  if (road.lanes < 3 && !extra) return false;
+  const need = road.lanes * LANE_FIT + extra, short = need - (k.B - k.A);
+  if (short <= 0.05) return false;
+  const hard = limits(o, axis, { noAreas: true }), room = {};
+  for (const [side, sg] of [["A", -1], ["B", 1]]) {
+    const keep = o.facade[side] !== null && Math.abs(hard[side] - o.facade[side]) < 1e-6 ? FACADE_KEEP : 0;
+    const far = Math.max(road.reach[side], need / 2, aiRaw ? Math.abs(aiRaw[side] - axis) : 0), cap = Math.abs((sg < 0 ? hard.A + keep : hard.B - keep) - axis);
+    room[side] = Math.max(0, Math.min(far, cap) - Math.abs(k[side] - axis));
+  }
+  const total = room.A + room.B;
+  if (total < 0.05) return false;
+  const give = Math.min(short, total);
+  k.A -= give * (room.A / total);
+  k.B += give * (room.B / total);
+  return true;
 }

@@ -5,7 +5,7 @@ import { offDecks } from "./bridges.js";
 import { TRACK_HALF, heavyRail, railHalf, railTracks } from "./rail.js";
 import { OSM_CYCLEWAY, OSM_SHARED, OSM_SIDEWALK, STREET, num, osmRoad, partnerOf, withRails } from "./road-tags.js";
 import { P } from "./settings.js";
-import { kerbsOnImage } from "./kerbs.js";
+import { fitLanes, kerbsOnImage } from "./kerbs.js";
 import { ALONG, GREEN_AREA } from "./measures.js";
 import { houseSources } from "./estimate-info.js";
 import { DECK_MIN, findSideEnds, capAtDecks, addRailBeds } from "./polys-ends.js";
@@ -121,6 +121,7 @@ function findKerbs(cx) {
     if (B - A >= 2 && A < o.own.t && o.own.t < B) { k.A = A; k.B = B; k.why = { A: "ai", B: "ai" }; k.image = true; }
   }
   if (!Number.isFinite(k.A) || !Number.isFinite(k.B) || k.B - k.A < 2) return false;
+  fitLanes(k, { road, o, axis: o.own.t, aiRaw: byAi, mapBound: mapRuns.length > 0 });
   // No kerb across a track: with trams in the roadway it reaches at least as far as withRails says.
   if (road.embeddedOnly) { k.A = Math.min(k.A, o.own.t - road.reach.A); k.B = Math.max(k.B, o.own.t + road.reach.B); }
   // The other carriageway, its side (pSide) and the clicked one's kerb towards it.
