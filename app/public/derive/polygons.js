@@ -65,6 +65,11 @@ function ownParking(el, osm, frame, way) {
 // street's roadside parking (Krátká, Česká Třebová: a 4 m strip 150 m long, its angled stalls were drawn as the estimated
 // parallel ones on both sides). A lot is deeper: mean depth (area / length) up to STRIP_DEPTH_MAX and long.
 const STRIP_DEPTH_MAX = 6, STRIP_ELONGATION = 3, STRIP_LENGTH_MIN = 30; // m: a shorter bit is a lot's corner
+// A bay of perpendicular stalls along the street (Michalovce, Okružná: a lot 25 m long and 6.7 m deep, the stalls and the kerb;
+// Fable's check of 2. 12. 2026: the estimate drew 2 m of parallel parking there): from BAY_DEPTH_MIN (an angled or perpendicular
+// stall, ai-kerbs.js stallOf) up to BAY_DEPTH_MAX deep and BAY_LENGTH_MIN long counts as the street's parking too. ?off=parkbay:
+// only the strips above.
+const BAY_DEPTH_MIN = 4.4, BAY_DEPTH_MAX = 7.5, BAY_LENGTH_MIN = 20;
 function isParkingStrip(el, frame) {
   if (!(el.tags.parking === "surface" || el.tags.parking === undefined) || el.holes?.length) return false;
   const ring = el.geometry.map((g) => frame.toXY(g.lon, g.lat));
@@ -72,7 +77,8 @@ function isParkingStrip(el, frame) {
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) area += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
   for (let i = 0; i < ring.length; i++) for (let j = i + 1; j < ring.length; j++) length = Math.max(length, Math.hypot(ring[i][0] - ring[j][0], ring[i][1] - ring[j][1]));
   const depth = Math.abs(area) / 2 / (length || 1);
-  return depth <= STRIP_DEPTH_MAX && length >= Math.max(STRIP_ELONGATION * depth, STRIP_LENGTH_MIN);
+  if (depth <= STRIP_DEPTH_MAX && length >= Math.max(STRIP_ELONGATION * depth, STRIP_LENGTH_MIN)) return true;
+  return !ORTHO_P.off?.has("parkbay") && depth >= BAY_DEPTH_MIN && depth <= BAY_DEPTH_MAX && length >= Math.max(STRIP_ELONGATION * depth, BAY_LENGTH_MIN);
 }
 const ORIENT_TAGS = ["parking:both:orientation", "parking:left:orientation", "parking:right:orientation"];
 export function osmParkingPolygons(osm, frame, way) {

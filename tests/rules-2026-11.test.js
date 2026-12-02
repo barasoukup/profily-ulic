@@ -12,6 +12,7 @@ import { toStreetmix } from "../app/public/streetmix.js";
 import { bedOrtho, bedPixels, classifyBed, sleeperRepeat, tramOffsets } from "../app/public/ortho.js";
 import { deflateSync } from "node:zlib";
 import { mtvuRect, deriveOn } from "./helpers/osm.js";
+import { P as ORTHO_P } from "../app/public/ortho-osm.js";
 
 // A street running north; the cut runs west–east through y = 0 (t = −x). Houses, sidewalks of 3 m, and
 // between them what `middle` lists as [code, width] from west to east.
@@ -513,4 +514,14 @@ test("odbočovací pruh je jen pruh bez šipky rovně (Fable 2. 12. 2026, Colomb
   assert.equal(turnOnly({ turn: "left;through" }), false);
   assert.equal(turnOnly({ turn: "through" }), false);
   assert.equal(turnOnly({}), false);
+});
+
+test("záliv kolmého stání podél ulice (plocha 25 × 6,7 m) je stání ulice, ?off=parkbay ne (Michalovce, Okružná, 2. 12. 2026)", () => {
+  const bay = { type: "area", id: 11, tags: { amenity: "parking" }, geometry: [ll(-10.2, -12.5), ll(-3.5, -12.5), ll(-3.5, 12.5), ll(-10.2, 12.5), ll(-10.2, -12.5)] };
+  const kinds = (p) => p.segments.filter((s) => s.type === "parking").map((s) => s.width);
+  const p = street([[701, 7]], {}, { extra: [bay] });
+  assert.ok(kinds(p).some((w) => w > 6), parts(p).join(" | "));
+  const was = ORTHO_P.off;
+  ORTHO_P.off = new Set(["parkbay"]);
+  try { assert.ok(!kinds(street([[701, 7]], {}, { extra: [bay] })).some((w) => w > 6)); } finally { ORTHO_P.off = was; }
 });
