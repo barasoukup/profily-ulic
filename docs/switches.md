@@ -3,12 +3,13 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (61)
+## Opravy (výchozí zapnuto) (65)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
 | Vypínač | Výchozí | Co dělá | Od | Měření nebo zpráva |
 |---|---|---|---|---|
+| `?off=accessroad` | zapnuto | Obslužná komunikace na široké ploše (parkoviště) má jen rozumnou šířku (nejvýš 5,5 m, ulička parkoviště 6 m), zbytek jsou stání nebo zpevněná plocha. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?ai=0` | zapnuto | Obruby vozovky odhadu čte natrénovaný model (ai-kerbs.js). | 2026-11-19 | – |
 | `?aiareas=0` | zapnuto | Model rozhoduje i chodník, zeleň a ostatní mezi obrubou a domem. | 2026-11-19 | `evaluation/holdout` |
 | `?off=alleys` | zapnuto | Ústí uličky je křižovatka (plocha uličky jen pro ulici, do které ústí). | 2026-11-24 | `evaluation/usa/REPORT.md` |
@@ -22,6 +23,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=bikedouble` | zapnuto | Stezka vedle cesty z OSM (cycleway:<strana>=lane) nedělá ještě cyklopruh ve vozovce. | 2026-11-22 | `evaluation/france/REVIEW.md` |
 | `?off=bridgedeck` | zapnuto | Odhad končí na hraně mostovky. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
 | `?off=bridgewater` | zapnuto | Voda pod mostem a za krajním chodníkem mostu. | 2026-11-26 | `evaluation/archive/bridge-water/REPORT.md` |
+| `?off=busaxes` | zapnuto | Buspruh z bus:lanes cesty jedné vozovky v ploše vozovky se dvěma jednosměrnými cestami (Manchester Street, Christchurch). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=busduo` | zapnuto | Vozovka jen pro autobusy je druhá polovina ulice (bulvár v Paříži). | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=busshoulder` | zapnuto | Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby. | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=buswaystreet` | zapnuto | Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue). | 2026-12-01 | `docs/countries/US.md` |
@@ -32,6 +34,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=gapsortho` | zapnuto | Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené). | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=gapswide` | zapnuto | Mezera nad 10 m mezi vozovkami s jiným jménem jsou dvě ulice. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=hatching` | zapnuto | Šrafy (pruhy mezi plnými čarami) v pruzích z ortofota. | 2026-11-27 | `evaluation/orthophoto/REPORT.md` |
+| `?off=indoorway` | zapnuto | Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu) není ulice řezu. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=kerbbays` | zapnuto | Zálivy stání v obrubách mapy povrchů (Toronto, New York, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=lanecount` | zapnuto | Obousměrka se dělí od 4,0 m, kde je počet pruhů známý a u vozovky je stání. | 2026-11-24 | `evaluation/usa/REPORT.md` |
 | `?off=lanesbywidth` | zapnuto | Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 4 m na pruh), ne jeden nebo dva roztažené s krajnicí; kruhové objezdy ne. Test se schovanými pruhy (193 vozovek, kde OSM pruhy počítá): přesně 71 % proti 30 % dosud. | 2026-12-01 | `docs/profile-derivation.md` |
@@ -53,6 +56,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=pathwidth` | zapnuto | Stezka pro chodce a cyklisty z OSM přes mnohem širší zpevněnou plochu má svou šířku (OSM width, jinak 2,5 m, jednosměrná 2 m) kolem své osy, zbytek plochy je chodník (Fable 2. 12. 2026, Oriental Parade: stezka 10,50 m). | 2026-12-02 | `docs/profile-derivation.md` |
 | `?off=pedzone` | zapnuto | Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník). | 2026-11-17 | – |
 | `?off=pedzonelane` | zapnuto | Pruh v pěší zóně (highway=pedestrian) se jmenuje Pěší zóna a kreslí se v něm lidé, ne auto (Fable 2. 12. 2026, Brno, Květinářská). | 2026-12-02 | `docs/decisions.md` |
+| `?off=platformarea` | zapnuto | Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=railing` | zapnuto | Zábradlí mostu na okraji ulice na mostě. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
 | `?off=railway` | zapnuto | Železniční kolej z OSM vedle ulice jako štěrkové lože. | 2026-11-27 | `docs/rail.md` |
 | `?reach=0` | zapnuto | Strana, kterou uživatel natáhl, pokračuje za poslední cestu nebo chodník. | 2026-11-27 | – |

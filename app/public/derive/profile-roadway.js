@@ -7,6 +7,8 @@ import { MINOR, carsBanned, classGroup, isOnewayTags, osmGroup, transitAllowed, 
 import { OD_SECTION } from "./crossings.js";
 import { MEDIAN } from "./classify.js";
 import { OSM_PARKING, isTskParking } from "./polygons.js";
+import { orientFromDepth } from "./parking.js";
+import { inside } from "./geometry.js";
 import { TUNED_BUILDING } from "./buildings.js";
 import { sideTags, splitRoadway } from "./lanes.js";
 
@@ -85,6 +87,27 @@ const { osm, frame, polys, at, dir, normal } = ctx;
   return ctx.buildingRings.some((ring) => ring.some((p, i) => i > 0 && hits(uv(ring[i - 1]), uv(p))));
 }
 
+// A roadway surface crossed only by a service road (Wellington: Kumutoto Lane and a car park by Courtenay Place, Christchurch;
+// user test 2. 12. 2026): the road is not as wide as the surface (a whole car park came out as 24 m of "access road"). The road
+// keeps its plausible width around its axis (ACCESS_CAP; a parking aisle ACCESS_AISLE), the rest on either side is what the
+// ground is: stalls in a car park (the road is a parking aisle, or an OSM parking area holds the roadway's middle), else a
+// paved area; under ACCESS_REST it stays the road's. ?off=accessroad: the whole surface an access road as before.
+const ACCESS_CAP = 5.5, ACCESS_AISLE = 6, ACCESS_REST = 1.5, ACCESS_WIDE = 4; // ACCESS_WIDE: a plain road is capped only on a surface this much wider than its cap (a lane between old houses can be 9 m wall to wall: Ayia Napa, Valletta)
+function accessParts(ctx, r, minor) {
+  const mid = (r.s + r.e) / 2;
+  const axis = minor.reduce((a, c) => (Math.abs(c.t - mid) < Math.abs(a.t - mid) ? c : a));
+  const aisle = minor.some((c) => c.way.tags.service === "parking_aisle");
+  const cap = aisle ? ACCESS_AISLE : ACCESS_CAP;
+  if (r.e - r.s <= cap + (aisle ? ACCESS_REST : ACCESS_WIDE)) return [{ type: "access_road", s: r.s, e: r.e, source: "dtm" }];
+  const [px, py] = ctx.at(mid);
+  const carPark = aisle || (ctx.osm.elements || []).some((el) => el.type === "area" && el.tags?.amenity === "parking" && !/^(multi-storey|underground)$/.test(el.tags.parking || "") &&
+    inside([el.geometry.map((g) => ctx.frame.toXY(g.lon, g.lat))], px, py));
+  const lo = Math.max(r.s, Math.min(axis.t - cap / 2, r.e - cap)), hi = lo + cap;
+  const s = lo - r.s < ACCESS_REST ? r.s : lo, e = r.e - hi < ACCESS_REST ? r.e : hi;
+  const rest = (a, b) => (b - a < ACCESS_REST ? [] : [carPark ? { type: "parking", s: a, e: b, orient: orientFromDepth(b - a), source: "osm" } : { type: "paved_area", s: a, e: b, source: "dtm" }]);
+  return [...rest(r.s, s), { type: "access_road", s, e, source: "dtm" }, ...rest(e, r.e)];
+}
+
 // The roadway's OSM axes and the tram axes in it. Returns null (after adding an access way or a cycle track as the
 // part) for a surface that is no street with lanes.
 function roadwayAxes(ctx, r) {
@@ -115,7 +138,8 @@ function roadwayAxes(ctx, r) {
     // A cycle way (OSM highway=cycleway, or a path for bicycles) over the surface is a cycle track: a map that
     // draws it as a roadway (Bratislava's town map, Dunajská; Bára 16. 11. 2026) does not make it an access road.
     const bike = minor.some((c) => c.way.tags.highway === "cycleway" || (c.way.tags.highway === "path" && c.way.tags.bicycle === "designated"));
-    ctx.segs.push({ type: bike ? "cycle_track" : foot ? "sidewalk" : "access_road", s: r.s, e: r.e, source: "dtm" });
+    if (bike || foot || ORTHO_P.off?.has("accessroad")) ctx.segs.push({ type: bike ? "cycle_track" : foot ? "sidewalk" : "access_road", s: r.s, e: r.e, source: "dtm" });
+    else ctx.segs.push(...accessParts(ctx, r, minor));
     return null;
   }
   const own = here.find((c) => c.way.id === way.id) || here[0];

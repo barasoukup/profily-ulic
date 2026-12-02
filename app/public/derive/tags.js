@@ -15,7 +15,12 @@ export const tramWithBus = (t) => ["yes", "designated"].includes(t.psv) || ["yes
 export const MINOR = new Set(["footway", "path", "steps", "cycleway", "pedestrian", "service", "track", "corridor", "platform", "construction", "proposed"]);
 
 // Indoor corridors and passages through buildings are never the street being cut.
-export const isStreet = (el) => el.type === "way" && !!el.tags?.highway && !!el.geometry && el.tags.highway !== "corridor" && el.tags.indoor !== "yes" && el.tags.tunnel !== "building_passage" && !isUnderground(el.tags);
+// Nor is a way inside a building or on its roof (Dunedin, Meridian Mall, user test 2. 12. 2026: a click on the roof car park
+// cut its parking aisle, layer 3, as "Pavement 22.85 m"): any indoor tag but "no", or a service way (aisle, driveway) on a
+// layer above the ground that is no bridge. A click there takes the nearest street outdoors. ?off=indoorway: as before.
+const inBuilding = (t) => (!!t.indoor && t.indoor !== "no") || (t.highway === "service" && Number(t.layer) > 0 && (!t.bridge || t.bridge === "no") && !t.embankment);
+export const isStreet = (el) => el.type === "way" && !!el.tags?.highway && !!el.geometry && el.tags.highway !== "corridor" && el.tags.indoor !== "yes" && el.tags.tunnel !== "building_passage" && !isUnderground(el.tags) &&
+  (ORTHO_P.off?.has("indoorway") || !inBuilding(el.tags));
 
 // A crossing c of the cut's line by another street for cars: named otherwise, turned away, not a link nor on another level.
 export const levelTag = (t) => Number(t?.layer) || (inTunnel(t) ? -1 : t?.bridge && t.bridge !== "no" ? 1 : 0);
