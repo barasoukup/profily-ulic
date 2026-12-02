@@ -27,3 +27,10 @@ jako parking-lane, zvýšená u `on_kerb`), varování hlídá zbytek chodníku 
 Plocha `amenity=parking` + `parking=lane` s `parking:left|right|both:orientation` (neprávný, ale častý štítek na ploše; Wellington,
 Oriental Parade) bere řazení z něj, když plocha nemá vlastní `orientation` (`derive/polygons.js osmParkingPolygons`). Dřív
 se kreslilo podélné stání 2,50 m místo kolmého.
+
+## Záliv stání podél ulice (2. 12. 2026)
+Plocha `amenity=parking` bez typu nebo `parking=surface` je stání ulice, když je to pás podél ulice: do 6 m hloubky a aspoň 30 m
+délky, nebo záliv kolmého či šikmého stání od 4,4 do 7,5 m hloubky a aspoň 20 m délky (`derive/polygons.js isParkingStrip`,
+`?off=parkbay`; Fable 2. 12. 2026, Michalovce, Okružná: záliv 25 × 6,7 m, dřív odhad 2 m podélně a vymyšlené stání naproti).
+`measure_change.mjs`: 2 řezy ze 673 (Michalovce Okružná: kolmé stání z OSM 7,8 m místo odhadu, protější vymyšlené stání pryč;
+Vilnius Mečetės g.: druhý pás kolmého stání z OSM 5,35 m místo chodníku 6 m), regrese Praha a Brno beze změny.
