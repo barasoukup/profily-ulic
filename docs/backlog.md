@@ -89,6 +89,15 @@ Co rozhodne Bára, je označeno **(Bára)**.
   posunul hranice: stezka ↓ 4,51 → 5,66, stezka ↑ 5,89 → 5,19, BUS 4,75 → 4,30. Hranici mezi směry stezky dáváme do
   půlky mezi osami cyclewayí (walkways.js cycleTrack); ověřit na ortofotu, jestli to není soustavně posunuté.
 
+- Wellington (Bára 2. 12. 2026), řezy po Arthur Street (`#cut=-41.29739122023981,174.7740291367168,-66.88494330881109,22.0,22.0,24636032`
+  a tři další na SH 1, `…,-41.29736032668042,174.77427408503036,-66.76233486649939,35.0,35.0,16868570`): pěší plocha 285840922 neleží
+  na řezu, je 18–42 m dál podél ulice, takže `?off=osmpedarea` je tu nezmění. Příčiny, které zůstaly: (1) obytná ulice (zóna) je jedna
+  vozovka bez krajnice, proto 16 m „jízdní pruh“, když model obrub dá obrubu až k fasádě (jižní strana má šikmá/kolmá stání u
+  `parking_aisle`); šířka nad asi 8 m by měla být vozovka + stání + chodník, ne jeden pruh (`derive/lanes.js` „zone“). (2) Stání z modelu
+  aut (`ai-kerbs.js stallOf`): hloubka pod 4,4 m je šikmé, pod 3,2 m podélné, ač ortofoto má kolmé (4,2 m: „Parkování na chodníku 4,20“
+  se šikmým obrázkem, protože auta stojí za obrubou na dlažbě parkoviště). OSM parkoviště 661279199 (`parking=surface`) a `parking_aisle`
+  jsou od řezu daleko; řazení z nich nejde bez nové vazby. Nezměněno, bez měření nebezpečné.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).

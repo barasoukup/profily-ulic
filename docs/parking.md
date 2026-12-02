@@ -22,3 +22,8 @@ na užším se auto zúží (na celém chodníku nejméně na 1 m, polovina na c
 Pruhy se pak dělí podle zbytku vozovky (nejméně jeden). U úseku TSK, plochy MTVU 704 nebo úseku města u obruby
 zůstane jejich šířka a z OSM se vezme jen poloha. Část nese `position` (v Návrhu „Poloha“, v odkazu, do Streetmixu
 jako parking-lane, zvýšená u `on_kerb`), varování hlídá zbytek chodníku (min. 1,5 m) a značky jsou IP 11d až IP 11g.
+
+## Plocha stání se schématem po stranách (Bára 2. 12. 2026)
+Plocha `amenity=parking` + `parking=lane` s `parking:left|right|both:orientation` (neprávný, ale častý štítek na ploše; Wellington,
+Oriental Parade) bere řazení z něj, když plocha nemá vlastní `orientation` (`derive/polygons.js osmParkingPolygons`). Dřív
+se kreslilo podélné stání 2,50 m místo kolmého.
