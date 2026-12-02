@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (66)
+## Opravy (výchozí zapnuto) (64)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -39,7 +39,6 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=kerbbays` | zapnuto | Zálivy stání v obrubách mapy povrchů (Toronto, New York, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=kerbout` | zapnuto | Odhadnutá obruba ustoupí, když pruhy z OSM nevycházejí na 2,5 m a odhadnutý chodník vedle je širší než 3 m (Colombo Street v Christchurchi). | 2026-12-02 | – |
 | `?off=lanecount` | zapnuto | Obousměrka se dělí od 4,0 m, kde je počet pruhů známý a u vozovky je stání. | 2026-11-24 | `evaluation/usa/REPORT.md` |
-| `?off=lanelast` | zapnuto | Jízdní pruh pod 2,5 m si vezme šířku z toho, co data označila nad základní šířku: z krajnice, cyklopruhu nad 1,5 m a stání nad 2 m (Victoria Street v Christchurchi). | 2026-12-02 | – |
 | `?off=lanesbywidth` | zapnuto | Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 4 m na pruh), ne jeden nebo dva roztažené s krajnicí; kruhové objezdy ne. Test se schovanými pruhy (193 vozovek, kde OSM pruhy počítá): přesně 71 % proti 30 % dosud. | 2026-12-01 | `docs/profile-derivation.md` |
 | `?off=lanesparkfirst` | zapnuto | Počet pruhů podle šířky na silnici tertiary: nejdřív se odečte místo na neznačené stání (2 m u každé obruby, kde ho zákonný odhad zkouší), pruhy se počítají ze zbytku (Fable 2. 12. 2026: Nezvalova, Picton Street, Dalton Street). | 2026-12-02 | `docs/profile-derivation.md` |
 | `?off=lawlanes` | zapnuto | Zákonné stání čeká na pruhy a auta modelu (lawKerbs, layLaw). | 2026-11-25 | `evaluation/archive/unification/measure2/REPORT.md` |
@@ -48,7 +47,6 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=mapgaps` | zapnuto | Mezery mezi vozovkami mapy povrchů (Toronto, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=nzkerbpark` | zapnuto | Nový Zéland: odhad stání z modelu nedává auta na obrubu (stání na chodníku je zakázáno, Road User Rule 6.14); jen ta v jízdní dráze. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=nzlowfloors` | zapnuto | Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů. | 2026-12-02 | `docs/countries/NZ.md` |
-| `?off=nzparkroads` | zapnuto | Nový Zéland: odhad stání u obruby i na třídách tertiary a secondary (stání u obruby je v NZ povoleno, pokud značka neříká jinak); dřív se zbytek vozovky kreslil jako krajnice. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=oldmap` | zapnuto | Pole nebo les mapy tam, kde odhad našel domy a chodníky, jde za odhad (mapa ještě nepřekreslená). | 2026-11-23 | `docs/profile-derivation.md` |
 | `?off=opposite` | zapnuto | Výběr místa řezu mezi křižovatkami: nejbližší volné místo, ne obslužná cesta. | 2026-11-25 | – |
 | `?off=osmhouses` | zapnuto | Budovy z OSM doplňují plochy mapy tam, kde mapa budovy nemá. | 2026-11-27 | `docs/osm.md` |

@@ -594,3 +594,12 @@ Celá zpráva s odkazy: `evaluation/user-testing/2026-12-02-fable.md` (19 nález
 - Obecně: účelové cesty a parkoviště jako příjezdová cesta přes celou šířku (9), `indoor=yes` dá profil (10).
 - ~~Amsterdam Rokin bez BGT (16), přístupný název hledání s RÚIAN a ZBGIS i u Photonu (18), pěší zóna bez názvu zóny (19), R3-4 „No vehicles“ a pruh „vlevo a rovně“ jako odbočovací (17).~~ 2. 12. 2026: Rokin má ve středu řezu v BGT chodník (záměr z recenze), hláška teď říká, že mapa povrchů tu pod řezem ulici nemá (`noStreet`); hledání jen „Hledat adresu nebo ulici“; pruh pěší zóny „Pěší zóna“ (`?off=pedzonelane`); R3-4 „Zákaz vjezdu“; odbočovací pruh jen bez šipky rovně (`norms.js turnOnly`, všechny státy).
 - ~~Lokální `app/data/brno/parking` má stará id (`zasobovani`): přestavět lokálně (`node tools/build_parking_brno.mjs`), web ho staví při nasazení (11).~~ přestavěno 2. 12. 2026.
+
+## Kontrola oprav (Fable, 2. 12. 2026)
+Zpráva: `evaluation/user-testing/2026-12-02-fable-check.md`. Smazány `lanelast` a `nzparkroads` (bez účinku na fotkách).
+- Wels, Eisenhowerstraße: 3 pruhy po 2,27 m; Kent Terrace (Wellington): vozovka v odhadu užší než na fotce (obruby moc dovnitř).
+- Michalovce, Okružná: odhad dá podélné stání na obou stranách, na fotce vpravo kolmý záliv a vlevo nic.
+- Bratislava, Panónska cesta: chybí střední svodidlo mezi vozovkami, 6 pruhů v jedné vozovce.
+- `accessroad`: několik řad stání a uliček je jeden díl kolmého stání 19–20 m (Christchurch, Lipsko); rozdělit po řadách (hloubka 5 m, ulička 6 m).
+- Adelaide Road (nález 14): levý chodník 0,35 m je mezi domem a stezkou; na fotce chodník asi 3 m a žádná stezka (stezka z OSM nejspíš na druhé straně).
+- Karangahape Road: zbytky chodníku 0,65 a stromořadí 0,55 m na druhé straně nástupiště.

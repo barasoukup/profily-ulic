@@ -253,7 +253,6 @@ export const isMinorStructure = (code) => code === 602;
  * @property {Set<string>} [parkGuessRoads] the OSM highway classes the parking estimate runs on (else residential, unclassified)
  * @property {(info: any, look: string) => (number|undefined)} houseFloors the floors of a house of no known floors, by its look
  * @property {boolean} parkOnKerb the model's parking estimate may put cars on the kerb (false: only in the roadway)
- * @property {string} [parkGuessRoadsSwitch] the ?off= switch that returns parkGuessRoads to the shared classes
  * @property {boolean} panorama Mapy.com panoramas
  * @property {"m" | "ft"} units the widths in the profile: metres or feet
  * @property {object} art the state's illustrations by city id

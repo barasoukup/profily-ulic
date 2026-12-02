@@ -3,7 +3,7 @@
 // estimated sidewalks of 7.55 and 5.8 m). splitRoadway lays the tagged parts so that every lane keeps MIN_LANE; the orthophoto's
 // lines (ortho/lanes.js redraw) and the estimated kerbs then move boundaries without looking at that. Three small passes on the
 // finished parts, each behind a switch of its own (flags.js): what the data tagged above its basic width gives way first
-// (lanelast), a cycle lane under its width takes from a lane that is wider than a lane needs (cyclebase), and an estimated
+// (lanelast, deleted 2. 12. 2026: on the photos it widened no lane, only moved 0.3 m to the sidewalks), a cycle lane under its width takes from a lane that is wider than a lane needs (cyclebase), and an estimated
 // kerb gives way where the tagged parts do not fit the roadway and the sidewalk beside it is wide (kerbout).
 import { offOf } from "../flags.js";
 import { round } from "./geometry.js";
@@ -15,7 +15,6 @@ const BIKE = new Set(["cycle_lane", "advisory_cycle_lane"]);
 const ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "cycle_lane", "advisory_cycle_lane", "parking", "shoulder"]);
 // What the app drew from tags and estimates (a measured part, a user's own part is left alone).
 const OWN_SOURCE = new Set([undefined, "osm", "estimate", "orthophoto"]);
-const PARKING_BASE = 2; // parallel parking's width (m), derive/lanes.js parkingWidth
 const COMFORT_LANE = 3; // a lane wider than this has width to give a cycle lane (the standard lane, CLAUDE.md)
 const SIDEWALK_KEEP = 3; // an estimated sidewalk keeps at least this when its kerb moves out (m)
 
@@ -31,45 +30,6 @@ function roadRun(segments, i) {
 function bikeBase(segments, i) {
   const next = [segments[i - 1], segments[i + 1]].find((x) => x?.type === "parking");
   return bikeWidth(segments[i].type, next ? next.orient || "parallel" : null);
-}
-
-// What a part may give to a lane under its minimum, in the order shoulders, cycle lanes above their basic width, parking above
-// 2 m; null when it has nothing to give.
-function spareOf(segments, j) {
-  const x = segments[j];
-  if (!OWN_SOURCE.has(x.source)) return null;
-  if (x.type === "shoulder") return { rank: 0, spare: x.width - KRAJNICE_MIN };
-  if (BIKE.has(x.type)) return { rank: 1, spare: x.width - bikeBase(segments, j) };
-  if (x.type === "parking" && (!x.orient || x.orient === "parallel")) return { rank: 2, spare: x.width - PARKING_BASE };
-  return null;
-}
-
-/**
- * A lane narrower than MIN_LANE takes what it lacks from the parts the data tagged above their basic width (shoulders down to
- * 1 m, cycle lanes down to their basic width, parallel parking down to 2 m), the nearer first; ?off=lanelast: not.
- * @param {object[]} segments the profile's parts in screen order, changed in place
- * @returns {number} how many lanes got wider
- */
-export function squeezeLast(segments) {
-  if (off("lanelast")) return 0;
-  let n = 0;
-  for (let i = 0; i < segments.length; i++) {
-    const lane = segments[i];
-    if (!LANES.has(lane.type) || !OWN_SOURCE.has(lane.source) || lane.width >= MIN_LANE - 1e-6) continue;
-    let need = MIN_LANE - lane.width;
-    const [a, b] = roadRun(segments, i), donors = [];
-    for (let j = a; j <= b; j++) { const s = j === i ? null : spareOf(segments, j); if (s && s.spare > 1e-6) donors.push({ j, ...s }); }
-    donors.sort((x, y) => x.rank - y.rank || Math.abs(x.j - i) - Math.abs(y.j - i));
-    for (const d of donors) {
-      const give = Math.min(need, d.spare);
-      segments[d.j].width = round(segments[d.j].width - give);
-      lane.width = round(lane.width + give);
-      need -= give;
-      if (need < 1e-6) break;
-    }
-    if (lane.width > 0 && donors.length) n++;
-  }
-  return n;
 }
 
 /**

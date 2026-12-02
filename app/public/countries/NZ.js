@@ -123,14 +123,6 @@ export default {
   // No cars on the footpath (Rule 6.14, halfKerbNote above): the model's estimate reads cars standing at a green strip or the
   // sidewalk (Auckland, Picton Street: "half on the sidewalk") as roadway cars only. ?off=nzkerbpark.
   parkOnKerb: false,
-  // Kerbside parking is allowed on any NZ road unless signed otherwise (Land Transport (Road User) Rule 2004 part 6: only
-  // stopping on a footpath, a cycle lane, near junctions and crossings is banned; broken yellow lines and clearways mark the
-  // exceptions), and collectors and arterials of the towns (OSM tertiary, secondary: Picton Avenue, Wakefield Street)
-  // carry parked cars along the unmarked kerb. Bára's test of 2. 12. 2026: a leftover of 3-5 m on those was drawn as a "hard
-  // strip" (shoulder). So the estimate runs on them as in the USA; primary and trunk roads stay out (clearways, no kerb
-  // parking). ?off=nzparkroads.
-  parkGuessRoads: new Set(["residential", "unclassified", "tertiary", "secondary"]),
-  parkGuessRoadsSwitch: "nzparkroads",
   parkByCycleLane: true,
   roadClassFromOsm: true,
   limits: limitsNZ,

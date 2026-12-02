@@ -1,4 +1,4 @@
-// The findings of the user test of 2. 12. 2026 in New Zealand (Bára): kerbside parking guessed on collectors (nzparkroads),
+// The findings of the user test of 2. 12. 2026 in New Zealand (Bára): 
 // the model's cars off the footpath (nzkerbpark), no sliver of sidewalk
 // beside a cycle track at the kerb (trackgap), low houses of unknown floors outside the CBDs (nzlowfloors). No network.
 import { test } from "node:test";
@@ -9,28 +9,11 @@ import { parkFromAi } from "../app/public/ai-kerbs.js";
 import { orthoOsmPolys, P } from "../app/public/ortho-osm.js";
 import { buildingForm } from "../app/public/draw/buildings/form.js";
 import { buildingStyle } from "../app/public/profile.js";
-import { mtvuRect, osmAt, deriveOn } from "./helpers/osm.js";
+import { osmAt } from "./helpers/osm.js";
 
 const C = await import("../app/public/city.js");
 const withCity = async (id, fn) => { const was = C.city.id; C.setCity(id); try { return await fn(); } finally { C.setCity(was); } };
 const withOff = (id, fn) => { P.off = new Set(id.split(",")); try { return fn(); } finally { P.off = null; } };
-const parked = (p) => p.segments.filter((s) => s.type === "parking");
-
-function wide(highway, w) {
-  const { frame, street } = osmAt(-41.29, 174.78);
-  const way = street({ highway, lanes: "2" });
-  return deriveOn({ polys: [mtvuRect(702, -w / 2 - 3, -w / 2), mtvuRect(701, -w / 2, w / 2), mtvuRect(702, w / 2, w / 2 + 3)], elements: [way], frame, way, inZps: false });
-}
-
-test("Nový Zéland: stání u obruby se odhaduje i na třídě tertiary (Picton Avenue, Wakefield Street), vypínač nzparkroads to vrací", async () => {
-  await withCity("wellington", () => {
-    assert.equal(parked(wide("tertiary", 12)).length, 2, "dvě strany stání, ne krajnice");
-    assert.ok(!wide("tertiary", 12).segments.some((s) => s.type === "shoulder"));
-    assert.equal(parked(withOff("nzparkroads", () => wide("tertiary", 12))).length, 0, "dřív");
-    assert.equal(parked(wide("primary", 12)).length, 0, "hlavní silnice (primary) zůstává bez odhadu");
-  });
-  await withCity("czechia", () => assert.equal(parked(wide("tertiary", 12)).length, 0, "Česko beze změny"));
-});
 
 test("Nový Zéland: stání z modelu nejde na obrubu (Road User Rule 6.14), jinde ano", async () => {
   // A roadway of a lane and a shoulder of 2 m at its high end, a sidewalk beyond; the model sees cars from 1 m before the kerb to 1.5 m beyond.

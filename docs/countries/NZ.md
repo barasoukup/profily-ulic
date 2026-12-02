@@ -61,7 +61,6 @@ Stav nasazení: nasazeno 2. 12. 2026 (větev `new-zealand`, 1.–2. 12. 2026; dl
 
 ## Test uživatele 2. 12. 2026 (opravy)
 
-- `nzparkroads`: odhad stání u obruby i na třídách tertiary a secondary (v NZ je stání u obruby povolené, pokud značka neříká jinak); `country.parkGuessRoads`.
 - `nzkerbpark`: odhad stání z modelu nedává auta na obrubu (Road User Rule 6.14); `country.parkOnKerb` (výchozí true).
 - `trackgap` (sdílené): pruh pod 0,6 m mezi obrubou a cyklostezkou z OSM se nekreslí.
 - `nzlowfloors`: dům bez podlaží a výšky mimo CBD je nízký (1 podlaží při stopě nad 450 m², jinak 2); `country.houseFloors`.

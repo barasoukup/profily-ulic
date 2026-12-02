@@ -26,7 +26,6 @@ export const FLAGS = [
   fix("buswaystreet", "Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue).", "2026-12-01", "docs/countries/US.md"),
   fix("ddotside", "Washington: jediné stání z inventáře DDOT bez strany jde k druhé obrubě, když u první leží jiná cesta ulice (L Street NW).", "2026-12-01", "docs/countries/US.md"),
   fix("usparkroads", "USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC).", "2026-12-01", "docs/countries/US.md"),
-  fix("nzparkroads", "Nový Zéland: odhad stání u obruby i na třídách tertiary a secondary (stání u obruby je v NZ povoleno, pokud značka neříká jinak); dřív se zbytek vozovky kreslil jako krajnice.", "2026-12-02", "docs/countries/NZ.md"),
   fix("nzkerbpark", "Nový Zéland: odhad stání z modelu nedává auta na obrubu (stání na chodníku je zakázáno, Road User Rule 6.14); jen ta v jízdní dráze.", "2026-12-02", "docs/countries/NZ.md"),
   fix("trackgap", "Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road).", "2026-12-02", "docs/countries/NZ.md"),
   fix("nzlowfloors", "Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů.", "2026-12-02", "docs/countries/NZ.md"),
@@ -85,7 +84,6 @@ export const FLAGS = [
   fix("indoorway", "Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu) není ulice řezu.", "2026-12-02", "docs/countries/NZ.md"),
   fix("platformarea", "Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají.", "2026-12-02", "docs/countries/NZ.md"),
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),
-  fix("lanelast", "Jízdní pruh pod 2,5 m si vezme šířku z toho, co data označila nad základní šířku: z krajnice, cyklopruhu nad 1,5 m a stání nad 2 m (Victoria Street v Christchurchi).", "2026-12-02", null),
   fix("cyclebase", "Cyklopruh z OSM pod základní šířkou (hranu mu posunula čára z ortofota) si vezme šířku z přilehlého pruhu širšího než 3 m (Riccarton Road v Christchurchi).", "2026-12-02", null),
   fix("kerbout", "Odhadnutá obruba ustoupí, když pruhy z OSM nevycházejí na 2,5 m a odhadnutý chodník vedle je širší než 3 m (Colombo Street v Christchurchi).", "2026-12-02", null),
 

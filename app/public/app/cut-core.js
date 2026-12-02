@@ -12,7 +12,7 @@ import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAl
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
 import { hatchMatters } from "../derive/lanes.js";
-import { restoreCycleLanes, squeezeLast, moveKerbsOut } from "../derive/squeeze.js";
+import { restoreCycleLanes, moveKerbsOut } from "../derive/squeeze.js";
 import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
 import { aiCut, hatchMetres, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
@@ -425,10 +425,9 @@ function lanesAndParking(cx) {
     layLaw(result, lawAt, lawPark, lawNeed, { inside: !orthoOsm, skip: lawSkip });
     widenLaw(result, lawRows);
   }
-  // The lanes are squeezed last (derive/squeeze.js; Bára, test of 2. 12. 2026, Christchurch): what the data tagged above its basic
-  // width gives way first, then a tagged cycle lane under its width takes from a wide lane, then an estimated kerb moves out.
+  // The lanes are squeezed last (derive/squeeze.js; Bára, test of 2. 12. 2026, Christchurch): a tagged cycle lane under its width
+  // takes from a shoulder or a wide lane, then an estimated kerb moves out.
   restoreCycleLanes(result.segments);
-  squeezeLast(result.segments);
   moveKerbsOut(result.segments, !!orthoOsm);
   // A cycle track OSM tags on the road (cycleway:<side>=track) beside its roadway (derive.js trackAlongRoad), before the
   // cycle ways mapped on their own are carved, so one track is not drawn twice. Not over a map's own surfaces (they

@@ -165,7 +165,6 @@ export default {
   // runs on tertiary, secondary and primary roads (not trunks). Where a city's data say the parking (DDOT, SFMTA) they
   // decide. Blind A/B on New York's avenues 18 : 5 (docs/countries/US.md); ?off=usparkroads.
   parkGuessRoads: new Set(["residential", "unclassified", "tertiary", "secondary", "primary"]),
-  parkGuessRoadsSwitch: "usparkroads",
   parkByCycleLane: true,
   roadClassFromOsm: true,
   // Boston's metro by Boston's guidelines, the rest by DC's (the town of the cut, city.js STATE_TOWNS).
