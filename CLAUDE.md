@@ -38,6 +38,7 @@ a exportovat (PNG, SVG, JSON). Lehká samostatná aplikace s ilustracemi Streetm
 - OSM jen z vlastních dlaždic celé ČR. Overpass jsme zkusili jako zálohu a je nepoužitelně pomalý (Bára 10. 11. 2026: „musíme se mu obecně vyhnout“).
 - MTVU a technická mapa jsou povinně zveřejňovaná data, použití je v pořádku.
 - Panorama z ulice: Mapy.com Panorama API, klíč jen v tajné proměnné repozitáře `MAPY_KEY` a v lokálním `app/public/config.local.js` (git ho ignoruje), nikdy v kódu.
+- **Klíč LINZ Basemaps** (novozélandské ortofoto, vývojářský klíč): lokálně `NZ_LINZ_KEY` v `app/public/config.local.js`, na webu proměnná repozitáře `NZ_LINZ_KEY`, nikdy ho nevypisovat ani necommitovat.
 - **Klíč Datafordeleru** (Bára, dánské ortofoto): lokálně `DK_DATAFORDELER_KEY` v `app/public/config.local.js`, na webu proměnná repozitáře `DK_DATAFORDELER_KEY` (pages.yml ji zapíše do `config.js`), nikdy ho nevypisovat ani necommitovat.
 - Logovat chceme jen řezy, volitelně další akce. Řez přesně (souřadnice, azimut, dosah jako v `#rez=`, město, ulice, typ ulice, čas; Bára: na řezu není nic osobního). Cloudflare Worker + D1 (`logging/`, návod v `logging/README.md`), adresa v proměnné repozitáře `LOG_URL`; nasadit musí Bára (její účet).
 - QGIS je nainstalovaný; všechny soubory patří do této složky.
@@ -109,6 +110,7 @@ Pokyny k novému státu: skill `add-state`. Zásady profilu, obecná rozhodnutí
 - **Litva**: větev `estonia`, 24. 11. 2026, nenasazené → `docs/countries/LT.md`
 - **USA (Washington, New York, San Francisco, Boston)**: větve `usa`, `na-newyork`, `na-sanfrancisco`, `na-boston`, 24.–26. 11. 2026, nenasazené → `docs/countries/US.md`
 - **Kanada (Toronto)**: větev `canada`, 25. 11. 2026, nenasazené → `docs/countries/CA.md`
+- **Nový Zéland (Auckland, Wellington, Christchurch)**: 1.–2. 12. 2026, nasazené (načítá se pozdě, ortofoto LINZ s klíčem `NZ_LINZ_KEY`) → `docs/countries/NZ.md`
 - **Nový Zéland (Wellington, Auckland, Christchurch)**: větev `new-zealand`, 1. 12. 2026, nenasazené, jízda vlevo, načítá se až na místě (`late.js`, `oceania.js`) → `docs/countries/NZ.md`
 Společné věci států: `docs/countries/README.md`.
 

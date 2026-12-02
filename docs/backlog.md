@@ -266,13 +266,15 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Státy a pravidla
 
-- Nový Zéland (1. 12. 2026, větev new-zealand, `docs/countries/NZ.md`), před nasazením:
-  - Klíč LINZ Basemaps (`NZ_LINZ_KEY`): ověřit šablonu dlaždic `WebMercatorQuad/{z}/{x}/{y}.webp`, nejvyšší úroveň (čteno 20, mapa
-    21) a podmínky použití klíče ve veřejné stránce; zvážit `.jpeg` místo `.webp` (starší Safari `createImageBitmap` webp neumí).
-  - A/B čar obrubníků Wellingtonu zopakovat s ortofotem (první bylo bez klíče, posudek neslepý nad snímky Esri).
-  - Univerzální měření přesnosti (skill `measure-accuracy`) zatím neproběhlo.
+- Nový Zéland (1. 12. 2026, `docs/countries/NZ.md`, nasazeno 2. 12. 2026):
+  - ~~Klíč LINZ Basemaps (`NZ_LINZ_KEY`): ověřit šablonu dlaždic a nejvyšší úroveň~~ (2. 12. 2026: vývojářský klíč, dlaždice z20–22
+    odpovídají, z20 je nativní). Zvážit `.jpeg` místo `.webp` (starší Safari `createImageBitmap` webp neumí).
+  - ~~A/B čar obrubníků Wellingtonu zopakovat s ortofotem~~ (2. 12. 2026: B lépe 1, A 0, nerozhodně 4; zůstávají zapnuté).
+  - Univerzální měření přesnosti (skill `measure-accuracy`) zatím neproběhlo (Bára 2. 12. 2026: nasadit a změřit později).
   - Normy NZTA ověřit čtením originálů (TCD Manual část 5, Cycling Network Guidance, Road User Rule 6.9, 6.12, 6.14).
-  - Značky: licence NZTA dovoluje reprodukci, ale jmenuje soubory NZTA; rozhodnout, zda brát překreslení z Commons.
+  - ~~Značky: rozhodnout, zda brát překreslení z Commons~~ (Bára 2. 12. 2026: ano, úřední dílo).
+  - Patička NZ zatím nejmenuje značky z Commons (atribuce se nevyžaduje); při dalším překladu doplnit.
+  - Záď aucklandského autobusu bez fotky (neověřená); hlášku stání Christchurch a texty NZ projít rodilým mluvčím (ga, mt).
   - Hlášky výpadků zdrojů měst (`dkFailed`, `nzFailed`, `ddotFailed`, `sfCurbFailed` v `app/cut-core.js`) sjednotit do jednoho
     pole zdroje s textem (recenze 1. 12. 2026).
   - Poznámka „odhad z ortofota a OSM“ zůstává i při výpadku ortofota (5xx); s chybějícím klíčem opraveno (recenze 1. 12. 2026).

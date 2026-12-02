@@ -1,6 +1,6 @@
 # Nový Zéland (NZ)
 
-Stav nasazení: větev `new-zealand`, 1. 12. 2026, nenasazené. Přehled všech států: [docs/countries/README.md](README.md). Pravidla od Báry platí všude, jsou v `CLAUDE.md`.
+Stav nasazení: nasazeno 2. 12. 2026 (větev `new-zealand`, 1.–2. 12. 2026; dlaždice OSM `nz` na R2 od 2. 12.). Přehled všech států: [docs/countries/README.md](README.md). Pravidla od Báry platí všude, jsou v `CLAUDE.md`.
 
 ## Stav a rozhodnutí
 
