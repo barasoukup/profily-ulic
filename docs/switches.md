@@ -60,7 +60,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
-## Zdroje dat (51)
+## Zdroje dat (52)
 
 Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=1` zapne.
 
@@ -80,6 +80,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?cama=0` | zapnuto | Washington: domy z CAMA (podlaží, rok). | 2026-11-25 | `evaluation/north-america-art/cama` |
 | `?cambridge=0` | zapnuto | Mapa povrchů Cambridge (MA). | 2026-11-26 | `evaluation/usa/boston/REPORT.md` |
 | `?catastro=0` | zapnuto | Španělsko: budovy z katastru. | 2026-11-23 | – |
+| `?chchpark=0` | zapnuto | Christchurch: stání na ulici z otevřených dat Christchurch City Council (jako parking tagy ulice). | 2026-12-02 | `evaluation/new-zealand/REPORT.md` |
 | `?dc=0` | zapnuto | Washington: mapa povrchů Planimetrics 2023. | 2026-11-25 | `evaluation/usa/fresh/REPORT.md` |
 | `?ddot=0` | zapnuto | Washington: inventář DDOT Roadway SubBlock (pruhy, stání, cyklopruhy). | 2026-11-27 | `evaluation/usa/REPORT.md` |
 | `?dls=0` | zapnuto | Kypr: budovy z DLS s podlažími. | 2026-11-23 | `evaluation/cyprus/REPORT.md` |

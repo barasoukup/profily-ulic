@@ -22,6 +22,10 @@ Stav nasazení: větev `new-zealand`, 1. 12. 2026, nenasazené. Přehled všech 
 - **Wellington: čáry obrubníků WCC zapnuté** (`?wcckerb=0` vypne). A/B bez ortofota: B lépe 10, A 0, nerozhodně 9; zopakováno
   2. 12. 2026 s ortofotem LINZ: změnilo se jen 5 řezů z 41, B lépe 1, A 0, nerozhodně 4, zůstává zapnuté
   (`evaluation/new-zealand/REPORT.md`). Auckland a Christchurch: OSM a ortofoto (všechny řezy „odhad z ortofota a OSM“).
+- **Christchurch: stání na ulici z otevřených dat města** (`towns/newzealand-parking.js`, vrstvy 10 a 11 `OpenData/Road`, CC BY 4.0,
+  `?chchpark=0` vypne): strana s úsekem u řezu dostane tagy `parking:<strana>` s řazením z metrů obruby na místo (jako `wayTags`
+  jiných map), bez úseku strana nic. A/B 2. 12. 2026 na 33 řezech: změna ve 20, B lépe 10, A 0, nerozhodně 10, kontroly beze změny
+  (`evaluation/new-zealand/REPORT.md`).
 - **Normy jen oranžově** (NZTA, Auckland Transport; čísla NZTA jen ze sekundárních výňatků, `evaluation/new-zealand/NORMS.md`),
   kde zdroj chybí, orientační základ s textem „novozélandský zdroj nenalezen“. Stání 3 m na směr (pravidla volnou šířku neuvádějí),
   na chodníku zákaz (Road User Rule 6.14).

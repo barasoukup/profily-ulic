@@ -70,6 +70,7 @@ export const CR = {
   // the catalogue data.govt.nz; evaluation/new-zealand/SOURCES.md).
   "credits.orthophotoLinzBasemaps": () => cr(W("orthophoto"), "Toitū Te Whenua LINZ", { detail: ["LINZ Basemaps"], note: ["CC BY 4.0"] }),
   "credits.kerbLinesWellingtonCity": () => cr(W("carriagewayEdges"), "Wellington City Council", { detail: ["Kerb"], note: ["CC BY 4.0"] }),
+  "credits.parkingChristchurchCityCouncil": () => cr(W("parking"), "Christchurch City Council", { detail: ["On-street parking"], note: ["CC BY 4.0"] }),
   "credits.orthophotoMassgisBureauGeographic": () => cr(W("orthophoto"), "MassGIS (Bureau of Geographic Information)", { year: 2025 }),
   "credits.orthophotoNysGeospatialServices": () => cr(W("orthophoto"), "NYS ITS Geospatial Services", { year: 2024 }),
   "credits.orthophotoPlanningAuthorityMalta": () => cr(W("orthophoto"), "Planning Authority Malta", { year: 2018, note: ["CC BY 4.0"] }),

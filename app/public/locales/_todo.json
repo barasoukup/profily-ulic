@@ -2,6 +2,7 @@
  "bg": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -23,6 +24,7 @@
  "da": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -43,6 +45,7 @@
  "de": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -63,6 +66,7 @@
  "el": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -84,6 +88,7 @@
  "es": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -104,6 +109,7 @@
  "et": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -125,6 +131,7 @@
  "fi": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -146,6 +153,7 @@
  "fr": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -167,6 +175,7 @@
  "ga": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -188,6 +197,7 @@
  "hr": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -209,6 +219,7 @@
  "hu": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -230,6 +241,7 @@
  "it": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -250,6 +262,7 @@
  "lt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -271,6 +284,7 @@
  "lv": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -292,6 +306,7 @@
  "mt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -313,6 +328,7 @@
  "nl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -333,6 +349,7 @@
  "pl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -353,6 +370,7 @@
  "pt": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -373,6 +391,7 @@
  "ro": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -394,6 +413,7 @@
  "sk": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -414,6 +434,7 @@
  "sl": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",
@@ -435,6 +456,7 @@
  "sv": [
   "about.viewEurope",
   "about.viewNorthAmerica",
+  "app.christchurchParking",
   "app.profileEndsAtEdge",
   "app.stateNotCovered",
   "app.streetTooFar",

@@ -1,0 +1,240 @@
+[
+ {
+  "id": "ch1",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.528813,
+  "lon": 172.64379
+ },
+ {
+  "id": "ch2",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.529783,
+  "lon": 172.641755
+ },
+ {
+  "id": "ch3",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.532526,
+  "lon": 172.6398
+ },
+ {
+  "id": "ch4",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.525554,
+  "lon": 172.640913
+ },
+ {
+  "id": "ch5",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.535264,
+  "lon": 172.640495
+ },
+ {
+  "id": "ch6",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.525441,
+  "lon": 172.632655
+ },
+ {
+  "id": "ch7",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.532108,
+  "lon": 172.627968
+ },
+ {
+  "id": "ch8",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.526651,
+  "lon": 172.632489
+ },
+ {
+  "id": "ch9",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.53643,
+  "lon": 172.638629
+ },
+ {
+  "id": "ch10",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.529791,
+  "lon": 172.637009
+ },
+ {
+  "id": "ch11",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.52205,
+  "lon": 172.643423
+ },
+ {
+  "id": "ch12",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.537234,
+  "lon": 172.633717
+ },
+ {
+  "id": "ch13",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.534119,
+  "lon": 172.612176
+ },
+ {
+  "id": "ch14",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.538958,
+  "lon": 172.619531
+ },
+ {
+  "id": "ch15",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.529915,
+  "lon": 172.612165
+ },
+ {
+  "id": "ch16",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.537915,
+  "lon": 172.612191
+ },
+ {
+  "id": "ch17",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.523538,
+  "lon": 172.618815
+ },
+ {
+  "id": "ch18",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.539471,
+  "lon": 172.618667
+ },
+ {
+  "id": "ch19",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.531023,
+  "lon": 172.612169
+ },
+ {
+  "id": "ch20",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.530562,
+  "lon": 172.614335
+ },
+ {
+  "id": "ch21",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.538852,
+  "lon": 172.612189
+ },
+ {
+  "id": "ch22",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.5362,
+  "lon": 172.612174
+ },
+ {
+  "id": "ch23",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.534849,
+  "lon": 172.612174
+ },
+ {
+  "id": "ch24",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.533559,
+  "lon": 172.612173
+ },
+ {
+  "id": "ch25",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.538523,
+  "lon": 172.620467
+ },
+ {
+  "id": "ch26",
+  "town": "christchurch",
+  "kind": "line",
+  "lat": -43.539512,
+  "lon": 172.62172
+ },
+ {
+  "id": "cc1",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.520863,
+  "lon": 172.669372
+ },
+ {
+  "id": "cc2",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.531167,
+  "lon": 172.638955
+ },
+ {
+  "id": "cc3",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.555516,
+  "lon": 172.648486
+ },
+ {
+  "id": "cc4",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.515689,
+  "lon": 172.651754
+ },
+ {
+  "id": "cc5",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.485399,
+  "lon": 172.620148
+ },
+ {
+  "id": "cc6",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.559533,
+  "lon": 172.582045
+ },
+ {
+  "id": "cc7",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.565508,
+  "lon": 172.599349
+ },
+ {
+  "id": "cc8",
+  "town": "christchurch",
+  "kind": "control",
+  "lat": -43.50961,
+  "lon": 172.578581
+ }
+]

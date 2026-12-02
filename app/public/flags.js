@@ -119,6 +119,7 @@ export const FLAGS = [
   source("tallinn", "Mapa povrchů Tallinnu.", "2026-11-23", "evaluation/estonia/ab/REPORT.md"),
   source("toronto", "Mapa povrchů Toronta (OGL – Toronto).", "2026-11-25", "evaluation/canada/REPORT.md"),
   source("wcckerb", "Wellington: čáry obrubníků Wellington City Council (Kerb) jako kandidáti obrub.", "2026-12-01", "evaluation/new-zealand/REPORT.md"),
+  source("chchpark", "Christchurch: stání na ulici z otevřených dat Christchurch City Council (jako parking tagy ulice).", "2026-12-02", "evaluation/new-zealand/REPORT.md"),
   source("torontohouse", "Domy Toronta z mapy.", "2026-11-25", "evaluation/canada/REPORT.md"),
   source("vilnius", "Vilnius: topografické plochy 1 : 500 (licence neuvedená).", "2026-11-24", "evaluation/lithuania/REPORT.md", false),
   source("wbn", "Flandry: Wegenbouwkundige Noodzaak (WBN) z GRB.", "2026-11-24", "evaluation/belgium/ab-wbn/REPORT.md"),

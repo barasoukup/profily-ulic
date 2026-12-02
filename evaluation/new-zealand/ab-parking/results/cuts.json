@@ -1,0 +1,4596 @@
+[
+ {
+  "id": "ch1",
+  "town": "christchurch",
+  "lat": -43.528813,
+  "lon": 172.64379,
+  "A": {
+   "name": "Armagh Street",
+   "lat": -43.528755,
+   "lon": 172.64379,
+   "bearing": 90,
+   "span": {
+    "left": 10.17,
+    "right": 10.18
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.65,
+     "estimate"
+    ],
+    [
+     "parking",
+     2.2,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.33,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.33,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.34,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.5,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Armagh Street",
+   "lat": -43.528755,
+   "lon": 172.64379,
+   "bearing": 90,
+   "span": {
+    "left": 10.17,
+    "right": 10.18
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.65,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     4.1,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.27,
+     "osm"
+    ],
+    [
+     "parking",
+     1.83,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch2",
+  "town": "christchurch",
+  "lat": -43.529783,
+  "lon": 172.641755,
+  "A": {
+   "name": "Gloucester Street",
+   "lat": -43.529845,
+   "lon": 172.641755,
+   "bearing": 90,
+   "span": {
+    "left": 11.62,
+    "right": 12.68
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.9,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.62,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.25,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     4.6,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.93,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Gloucester Street",
+   "lat": -43.529845,
+   "lon": 172.641755,
+   "bearing": 90,
+   "span": {
+    "left": 11.62,
+    "right": 12.68
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.9,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.47,
+     "estimate"
+    ],
+    [
+     "parking",
+     1.93,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch3",
+  "town": "christchurch",
+  "lat": -43.532526,
+  "lon": 172.6398,
+  "A": {
+   "name": "Manchester Street",
+   "lat": -43.53252638636153,
+   "lon": 172.63968758377368,
+   "bearing": -0.26979631527659925,
+   "span": {
+    "left": 22,
+    "right": 16.33
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     9.37,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.77,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.93,
+     "orthophoto"
+    ],
+    [
+     "median",
+     1.95,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     0.12,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.32,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.31,
+     "orthophoto"
+    ],
+    [
+     "parking",
+     2.5,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     1.89,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.5,
+     "osm"
+    ],
+    [
+     "shared_path",
+     2.91,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.75,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Manchester Street",
+   "lat": -43.53252638636153,
+   "lon": 172.63968758377368,
+   "bearing": -0.26979631527659925,
+   "span": {
+    "left": 22,
+    "right": 16.33
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     9.37,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.77,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.93,
+     "orthophoto"
+    ],
+    [
+     "paved_area",
+     1.95,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.62,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.62,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "shared_path",
+     1.89,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.5,
+     "osm"
+    ],
+    [
+     "shared_path",
+     2.91,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.75,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch4",
+  "town": "christchurch",
+  "lat": -43.525554,
+  "lon": 172.640913,
+  "A": {
+   "name": "Peterborough Street",
+   "lat": -43.52548171400904,
+   "lon": 172.640912591995,
+   "bearing": 89.76393585187307,
+   "span": {
+    "left": 12.37,
+    "right": 16.38
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     2.25,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.2,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     0.4,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.9,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.9,
+     "osm"
+    ],
+    [
+     "parking",
+     3.6,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3.6,
+     "estimate"
+    ],
+    [
+     "green",
+     4.9,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Peterborough Street",
+   "lat": -43.52548171400904,
+   "lon": 172.640912591995,
+   "bearing": 89.76393585187307,
+   "span": {
+    "left": 12.37,
+    "right": 16.38
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     2.25,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.2,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.4,
+     "osm"
+    ],
+    [
+     "parking",
+     5,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.6,
+     "estimate"
+    ],
+    [
+     "green",
+     4.9,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch5",
+  "town": "christchurch",
+  "lat": -43.535264,
+  "lon": 172.640495,
+  "A": {
+   "name": "Tuam Street",
+   "lat": -43.535313,
+   "lon": 172.6400639989603,
+   "bearing": 90,
+   "span": {
+    "left": 11.5,
+    "right": 22
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     0.72,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.8,
+     "estimate"
+    ],
+    [
+     "cycle_track↑",
+     2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     1.45,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.27,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.16,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.17,
+     "orthophoto"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3.45,
+     "estimate"
+    ],
+    [
+     "green",
+     6.6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     6.87,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Tuam Street",
+   "lat": -43.535313,
+   "lon": 172.6400639989603,
+   "bearing": 90,
+   "span": {
+    "left": 11.5,
+    "right": 22
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     0.72,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.8,
+     "estimate"
+    ],
+    [
+     "cycle_track↑",
+     2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     1.45,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.67,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.3,
+     "orthophoto"
+    ],
+    [
+     "parking",
+     1.63,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.45,
+     "estimate"
+    ],
+    [
+     "green",
+     6.6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     6.87,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch6",
+  "town": "christchurch",
+  "lat": -43.525441,
+  "lon": 172.632655,
+  "A": {
+   "name": "Peterborough Street",
+   "lat": -43.52551684470117,
+   "lon": 172.63251833259366,
+   "bearing": 89.55403385822487,
+   "span": {
+    "left": 11.18,
+    "right": 19.93
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3,
+     "estimate"
+    ],
+    [
+     "parking",
+     4.15,
+     "osm"
+    ],
+    [
+     "lane↑",
+     4.07,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.43,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "green",
+     2.94,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     0.96,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     2.45,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Peterborough Street",
+   "lat": -43.52551684470117,
+   "lon": 172.63251833259366,
+   "bearing": 89.55403385822487,
+   "span": {
+    "left": 11.18,
+    "right": 19.93
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3,
+     "estimate"
+    ],
+    [
+     "parking",
+     4.15,
+     "osm"
+    ],
+    [
+     "lane↑",
+     4.07,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.43,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "green",
+     2.94,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     0.96,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     2.45,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch7",
+  "town": "christchurch",
+  "lat": -43.532108,
+  "lon": 172.627968,
+  "A": {
+   "name": "Hereford Street",
+   "lat": -43.53205307646389,
+   "lon": 172.62796757220192,
+   "bearing": 89.67427611033584,
+   "span": {
+    "left": 22,
+    "right": 18.48
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     9.47,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5.4,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     3.17,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     4.2,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.03,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     3.94,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.5,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.56,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     3.2,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Hereford Street",
+   "lat": -43.53205307646389,
+   "lon": 172.62796757220192,
+   "bearing": 89.67427611033584,
+   "span": {
+    "left": 22,
+    "right": 18.48
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     9.47,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5.4,
+     "estimate"
+    ],
+    [
+     "parking",
+     2.47,
+     "osm"
+    ],
+    [
+     "lane↑",
+     4.7,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.23,
+     "orthophoto"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.94,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.5,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.56,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     3.2,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch8",
+  "town": "christchurch",
+  "lat": -43.526651,
+  "lon": 172.632489,
+  "A": {
+   "name": "Kilmore Street",
+   "lat": -43.526594,
+   "lon": 172.63250829115995,
+   "bearing": 90,
+   "span": {
+    "left": 11.87,
+    "right": 9.53
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.95,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.6,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     2.6,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3.25,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Kilmore Street",
+   "lat": -43.526594,
+   "lon": 172.63250829115995,
+   "bearing": 90,
+   "span": {
+    "left": 11.87,
+    "right": 9.53
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     4.95,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.2,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.25,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch9",
+  "town": "christchurch",
+  "lat": -43.53643,
+  "lon": 172.638629,
+  "A": {
+   "name": "Saint Asaph Street",
+   "lat": -43.53638147284886,
+   "lon": 172.638628911376,
+   "bearing": 89.92363240968184,
+   "span": {
+    "left": 8.02,
+    "right": 12.03
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.45,
+     "estimate"
+    ],
+    [
+     "parking",
+     2.22,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.1,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.2,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     2.53,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     0.7,
+     "estimate"
+    ],
+    [
+     "cycle_track↓",
+     2,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.58,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.27,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Saint Asaph Street",
+   "lat": -43.53638147284886,
+   "lon": 172.638628911376,
+   "bearing": 89.92363240968184,
+   "span": {
+    "left": 8.02,
+    "right": 12.03
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.45,
+     "estimate"
+    ],
+    [
+     "parking",
+     2.22,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.1,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.2,
+     "orthophoto"
+    ],
+    [
+     "parking",
+     2.52,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.7,
+     "estimate"
+    ],
+    [
+     "cycle_track↓",
+     2,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.58,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.27,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch10",
+  "town": "christchurch",
+  "lat": -43.529791,
+  "lon": 172.637009,
+  "A": {
+   "name": "Gloucester Street",
+   "lat": -43.52985433556008,
+   "lon": 172.6368881854985,
+   "bearing": -89.66310565581853,
+   "span": {
+    "left": 11.27,
+    "right": 17.08
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     5.1,
+     "estimate"
+    ],
+    [
+     "lane",
+     12.25,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     5,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Gloucester Street",
+   "lat": -43.52985433556008,
+   "lon": 172.6368881854985,
+   "bearing": -89.66310565581853,
+   "span": {
+    "left": 11.27,
+    "right": 17.08
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     5.1,
+     "estimate"
+    ],
+    [
+     "lane",
+     10.25,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch11",
+  "town": "christchurch",
+  "lat": -43.52205,
+  "lon": 172.643423,
+  "A": {
+   "name": "Melrose Street",
+   "lat": -43.52208425096493,
+   "lon": 172.64342312372,
+   "bearing": 89.84891812847516,
+   "span": {
+    "left": 10.42,
+    "right": 8.38
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     4.1,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.8,
+     "estimate"
+    ],
+    [
+     "green",
+     2.5,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Melrose Street",
+   "lat": -43.52208425096493,
+   "lon": 172.64342312372,
+   "bearing": 89.84891812847516,
+   "span": {
+    "left": 10.42,
+    "right": 8.38
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     4.1,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     2.2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.8,
+     "estimate"
+    ],
+    [
+     "green",
+     2.5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch12",
+  "town": "christchurch",
+  "lat": -43.537234,
+  "lon": 172.633717,
+  "A": {
+   "name": "Durham Street South",
+   "lat": -43.537233899178105,
+   "lon": 172.6336284126086,
+   "bearing": 0.0893492318685642,
+   "span": {
+    "left": 12.77,
+    "right": 22
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     2.45,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     2.67,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.9,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.5,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.13,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     10.52,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Durham Street South",
+   "lat": -43.537233899178105,
+   "lon": 172.6336284126086,
+   "bearing": 0.0893492318685642,
+   "span": {
+    "left": 12.77,
+    "right": 22
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     2.45,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.2,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     10.52,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch13",
+  "town": "christchurch",
+  "lat": -43.534119,
+  "lon": 172.612176,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.53411878688618,
+   "lon": 172.6122809521738,
+   "bearing": -0.15940607050659328,
+   "span": {
+    "left": 16.22,
+    "right": 7.08
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     3.9,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.27,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     4.6,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.83,
+     "orthophoto"
+    ],
+    [
+     "median",
+     1.3,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     2.77,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.03,
+     "orthophoto"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.53411878688618,
+   "lon": 172.6122809521738,
+   "bearing": -0.15940607050659328,
+   "span": {
+    "left": 16.22,
+    "right": 7.08
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     3.9,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.87,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.83,
+     "orthophoto"
+    ],
+    [
+     "median",
+     1.3,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     2.77,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.03,
+     "orthophoto"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch14",
+  "town": "christchurch",
+  "lat": -43.538958,
+  "lon": 172.619531,
+  "A": {
+   "name": "Hagley Avenue",
+   "lat": -43.53891906176746,
+   "lon": 172.6197138706953,
+   "bearing": 50.8576997731071,
+   "span": {
+    "left": 12.47,
+    "right": 10.58
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.8,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.66,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.64,
+     "estimate"
+    ],
+    [
+     "parking",
+     2.95,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.54,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     4.5,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3.8,
+     "estimate"
+    ],
+    [
+     "green",
+     2.9,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Hagley Avenue",
+   "lat": -43.53891906176746,
+   "lon": 172.6197138706953,
+   "bearing": 50.8576997731071,
+   "span": {
+    "left": 12.47,
+    "right": 10.58
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.8,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.66,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.64,
+     "estimate"
+    ],
+    [
+     "parking",
+     2.95,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.5,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.55,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.8,
+     "estimate"
+    ],
+    [
+     "green",
+     2.9,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch15",
+  "town": "christchurch",
+  "lat": -43.529915,
+  "lon": 172.612165,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.5299144481741,
+   "lon": 172.61226857809103,
+   "bearing": -0.4181980575252528,
+   "span": {
+    "left": 39.02,
+    "right": 7.08
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     25.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5.6,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.57,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     4.7,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     0.73,
+     "orthophoto"
+    ],
+    [
+     "median",
+     2,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.07,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     2.93,
+     "orthophoto"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.5299144481741,
+   "lon": 172.61226857809103,
+   "bearing": -0.4181980575252528,
+   "span": {
+    "left": 39.02,
+    "right": 7.08
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     25.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5.6,
+     "estimate"
+    ],
+    [
+     "parking",
+     1.57,
+     "osm"
+    ],
+    [
+     "lane↑",
+     4.7,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     0.73,
+     "orthophoto"
+    ],
+    [
+     "median",
+     2,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.07,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     2.93,
+     "orthophoto"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch16",
+  "town": "christchurch",
+  "lat": -43.537915,
+  "lon": 172.612191,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.537913859702655,
+   "lon": 172.61229904477614,
+   "bearing": -0.828508980111824,
+   "span": {
+    "left": 10.87,
+    "right": 19.92
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.15,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.32,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     2.32,
+     "estimate"
+    ],
+    [
+     "parking",
+     5.35,
+     "osm"
+    ],
+    [
+     "paved_area",
+     0.9,
+     "estimate"
+    ],
+    [
+     "green",
+     5.45,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     3.3,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.537913859702655,
+   "lon": 172.61229904477614,
+   "bearing": -0.828508980111824,
+   "span": {
+    "left": 10.87,
+    "right": 19.92
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.15,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.32,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     2.32,
+     "estimate"
+    ],
+    [
+     "parking",
+     5.35,
+     "osm"
+    ],
+    [
+     "paved_area",
+     0.9,
+     "estimate"
+    ],
+    [
+     "green",
+     5.45,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     3.3,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch17",
+  "town": "christchurch",
+  "lat": -43.523538,
+  "lon": 172.618815,
+  "A": {
+   "name": "Harper Avenue",
+   "lat": -43.52364202606494,
+   "lon": 172.61883475780576,
+   "bearing": 82.10645137515621,
+   "span": {
+    "left": 11.12,
+    "right": 18.18
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "shoulder",
+     2.77,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.6,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.03,
+     "orthophoto"
+    ],
+    [
+     "median",
+     2.1,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     4.37,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.9,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     0.13,
+     "orthophoto"
+    ],
+    [
+     "paved_area",
+     2.5,
+     "estimate"
+    ],
+    [
+     "green",
+     4.4,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     2.5,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Harper Avenue",
+   "lat": -43.52364202606494,
+   "lon": 172.61883475780576,
+   "bearing": 82.10645137515621,
+   "span": {
+    "left": 11.12,
+    "right": 18.18
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.7,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.7,
+     "osm"
+    ],
+    [
+     "median",
+     2.1,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     4.37,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.9,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     0.13,
+     "orthophoto"
+    ],
+    [
+     "paved_area",
+     2.5,
+     "estimate"
+    ],
+    [
+     "green",
+     4.4,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     2.5,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch18",
+  "town": "christchurch",
+  "lat": -43.539471,
+  "lon": 172.618667,
+  "A": {
+   "name": "Hagley Avenue",
+   "lat": -43.53951413429414,
+   "lon": 172.6187152661844,
+   "bearing": 50.76433177882335,
+   "span": {
+    "left": 12.37,
+    "right": 7.88
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ],
+    [
+     "green",
+     0.4,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.75,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.51,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.99,
+     "estimate"
+    ],
+    [
+     "parking",
+     4.4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     0.3,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     4.5,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3.4,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Hagley Avenue",
+   "lat": -43.53951413429414,
+   "lon": 172.6187152661844,
+   "bearing": 50.76433177882335,
+   "span": {
+    "left": 12.37,
+    "right": 7.88
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ],
+    [
+     "green",
+     0.4,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.75,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.51,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.99,
+     "estimate"
+    ],
+    [
+     "parking",
+     4.4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.97,
+     "osm"
+    ],
+    [
+     "parking",
+     1.83,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.4,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch19",
+  "town": "christchurch",
+  "lat": -43.531023,
+  "lon": 172.612169,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.53102294397207,
+   "lon": 172.61227395832407,
+   "bearing": -0.041903581031939224,
+   "span": {
+    "left": 15.67,
+    "right": 7.58
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     1.95,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5.8,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.37,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     4.5,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     2.03,
+     "orthophoto"
+    ],
+    [
+     "green",
+     1.2,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.2,
+     "osm"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.53102294397207,
+   "lon": 172.61227395832407,
+   "bearing": -0.041903581031939224,
+   "span": {
+    "left": 15.67,
+    "right": 7.58
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     1.95,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5.8,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.87,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     2.03,
+     "orthophoto"
+    ],
+    [
+     "green",
+     1.2,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.2,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.2,
+     "osm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch20",
+  "town": "christchurch",
+  "lat": -43.530562,
+  "lon": 172.614335,
+  "A": {
+   "name": "Riccarton Avenue",
+   "lat": -43.53049928973918,
+   "lon": 172.6144285831876,
+   "bearing": -42.55427555056973,
+   "span": {
+    "left": 22.68,
+    "right": 9.83
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "shared_path",
+     2.5,
+     "estimate"
+    ],
+    [
+     "green",
+     7.35,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.7,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.7,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.7,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.7,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.35,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Riccarton Avenue",
+   "lat": -43.53049928973918,
+   "lon": 172.6144285831876,
+   "bearing": -42.55427555056973,
+   "span": {
+    "left": 22.68,
+    "right": 9.83
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "shared_path",
+     2.5,
+     "estimate"
+    ],
+    [
+     "green",
+     7.35,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.7,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.7,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.7,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.7,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     3.35,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch21",
+  "town": "christchurch",
+  "lat": -43.538852,
+  "lon": 172.612189,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.5388510062022,
+   "lon": 172.6123137832703,
+   "bearing": -0.6252365077946748,
+   "span": {
+    "left": 12.02,
+    "right": 19.18
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.8,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     2.6,
+     "estimate"
+    ],
+    [
+     "parking",
+     4.3,
+     "estimate"
+    ],
+    [
+     "green",
+     5.7,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     3.31,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.5388510062022,
+   "lon": 172.6123137832703,
+   "bearing": -0.6252365077946748,
+   "span": {
+    "left": 12.02,
+    "right": 19.18
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.8,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     2.6,
+     "estimate"
+    ],
+    [
+     "parking",
+     4.3,
+     "estimate"
+    ],
+    [
+     "green",
+     5.7,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     3.31,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch22",
+  "town": "christchurch",
+  "lat": -43.5362,
+  "lon": 172.612174,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.53619709086806,
+   "lon": 172.61228383881044,
+   "bearing": -2.07834604233713,
+   "span": {
+    "left": 10.42,
+    "right": 7.8
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.8,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "median",
+     3.3,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.6,
+     "osm"
+    ],
+    [
+     "unknown",
+     2.02,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.53619709086806,
+   "lon": 172.61228383881044,
+   "bearing": -2.07834604233713,
+   "span": {
+    "left": 10.42,
+    "right": 7.8
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     2.8,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "median",
+     3.3,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.6,
+     "osm"
+    ],
+    [
+     "unknown",
+     2.02,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch23",
+  "town": "christchurch",
+  "lat": -43.534849,
+  "lon": 172.612174,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.534849225934906,
+   "lon": 172.6122817342829,
+   "bearing": 0.1646339071975037,
+   "span": {
+    "left": 18.72,
+    "right": 7.38
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     6.6,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.4,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.37,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     4.5,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     0.93,
+     "orthophoto"
+    ],
+    [
+     "green",
+     2.2,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.05,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.05,
+     "osm"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.534849225934906,
+   "lon": 172.6122817342829,
+   "bearing": 0.1646339071975037,
+   "span": {
+    "left": 18.72,
+    "right": 7.38
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     6.6,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.4,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3.87,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     0.93,
+     "orthophoto"
+    ],
+    [
+     "green",
+     2.2,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.05,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.05,
+     "osm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch24",
+  "town": "christchurch",
+  "lat": -43.533559,
+  "lon": 172.612173,
+  "A": {
+   "name": "Deans Avenue",
+   "lat": -43.53352994060711,
+   "lon": 172.6122784616024,
+   "bearing": -0.5584867743602674,
+   "span": {
+    "left": 10.93,
+    "right": 7.58
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.41,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     3,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "median",
+     1.5,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.3,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.3,
+     "osm"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Deans Avenue",
+   "lat": -43.53352994060711,
+   "lon": 172.6122784616024,
+   "bearing": -0.5584867743602674,
+   "span": {
+    "left": 10.93,
+    "right": 7.58
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     3.41,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     4,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1,
+     "estimate"
+    ],
+    [
+     "median",
+     1.5,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.3,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.3,
+     "osm"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch25",
+  "town": "christchurch",
+  "lat": -43.538523,
+  "lon": 172.620467,
+  "A": {
+   "name": "Hagley Avenue",
+   "lat": -43.53849163312138,
+   "lon": 172.62043189649881,
+   "bearing": 50.760086139378075,
+   "span": {
+    "left": 12.57,
+    "right": 26.43
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.7,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.77,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.73,
+     "estimate"
+    ],
+    [
+     "parking",
+     5.05,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.35,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "green",
+     17.55,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Hagley Avenue",
+   "lat": -43.53849163312138,
+   "lon": 172.62043189649881,
+   "bearing": 50.760086139378075,
+   "span": {
+    "left": 12.57,
+    "right": 26.43
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.25,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     0.7,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     1.77,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     0.73,
+     "estimate"
+    ],
+    [
+     "parking",
+     5.05,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.35,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "green",
+     17.55,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ch26",
+  "town": "christchurch",
+  "lat": -43.539512,
+  "lon": 172.62172,
+  "A": {
+   "name": "Selwyn Street",
+   "lat": -43.53951175752054,
+   "lon": 172.62181674709421,
+   "bearing": -0.1967704897310708,
+   "span": {
+    "left": 10.42,
+    "right": 14.78
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.66,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.66,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.67,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     3.7,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Selwyn Street",
+   "lat": -43.53951175752054,
+   "lon": 172.62181674709421,
+   "bearing": -0.1967704897310708,
+   "span": {
+    "left": 10.42,
+    "right": 14.78
+   },
+   "sources": {
+    "nzParking": true,
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "lane↑",
+     3,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3,
+     "osm"
+    ],
+    [
+     "parking",
+     2,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     3.7,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc1",
+  "town": "christchurch",
+  "lat": -43.520863,
+  "lon": 172.669372,
+  "A": {
+   "name": "Victoria Street West",
+   "lat": -36.84841951263433,
+   "lon": 174.7633210692893,
+   "bearing": -70.793251407566,
+   "span": {
+    "left": 17.97,
+    "right": 8.88
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.5,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     6.35,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.3,
+     "estimate"
+    ],
+    [
+     "cycle_track",
+     2.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     1.2,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     3.17,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.43,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     5.4,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Victoria Street West",
+   "lat": -36.848422950278795,
+   "lon": 174.76333331798367,
+   "bearing": -70.793251407566,
+   "span": {
+    "left": 17.92,
+    "right": 8.88
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     2.4,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     6.6,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.1,
+     "estimate"
+    ],
+    [
+     "cycle_track",
+     2.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     1.4,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.97,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.43,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     5.4,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc2",
+  "town": "christchurch",
+  "lat": -43.531167,
+  "lon": 172.638955,
+  "A": {
+   "name": "Tramway Lane",
+   "lat": -43.531167,
+   "lon": 172.639024,
+   "bearing": 0,
+   "span": {
+    "left": 2.72,
+    "right": 2.08
+   },
+   "sources": {
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     0.8,
+     "estimate"
+    ],
+    [
+     "tram_mixed↑",
+     3.3,
+     "osm"
+    ],
+    [
+     "paved_area",
+     0.7,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Tramway Lane",
+   "lat": -43.531167,
+   "lon": 172.639024,
+   "bearing": 0,
+   "span": {
+    "left": 2.72,
+    "right": 2.08
+   },
+   "sources": {
+    "nzParking": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "sidewalk",
+     0.8,
+     "estimate"
+    ],
+    [
+     "tram_mixed↑",
+     3.3,
+     "osm"
+    ],
+    [
+     "paved_area",
+     0.7,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc3",
+  "town": "christchurch",
+  "lat": -43.555516,
+  "lon": 172.648486,
+  "A": {
+   "name": "Riverlaw Terrace",
+   "lat": -43.55548296671654,
+   "lon": 172.6483969625915,
+   "bearing": 26.95363523172117,
+   "span": {
+    "left": 10.39,
+    "right": 13.63
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.27,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.8,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.8,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.2,
+     "estimate"
+    ],
+    [
+     "green",
+     8.95,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Riverlaw Terrace",
+   "lat": -43.55548296671654,
+   "lon": 172.6483969625915,
+   "bearing": 26.95363523172117,
+   "span": {
+    "left": 10.39,
+    "right": 13.63
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "tree_row",
+     3,
+     "estimate"
+    ],
+    [
+     "green",
+     1.27,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     2.8,
+     "osm"
+    ],
+    [
+     "lane↓",
+     2.8,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     2.2,
+     "estimate"
+    ],
+    [
+     "green",
+     8.95,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc4",
+  "town": "christchurch",
+  "lat": -43.515689,
+  "lon": 172.651754,
+  "A": {
+   "name": "Hills Road",
+   "lat": -43.51568926354921,
+   "lon": 172.65169211129333,
+   "bearing": -0.334193902253575,
+   "span": {
+    "left": 30.83,
+    "right": 20.03
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     20.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3.6,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.15,
+     "estimate"
+    ],
+    [
+     "bus_bike↑",
+     4.52,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.48,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.62,
+     "estimate"
+    ],
+    [
+     "cycle_lane↓",
+     1.03,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     1,
+     "estimate"
+    ],
+    [
+     "green",
+     7.95,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Hills Road",
+   "lat": -43.51568926354921,
+   "lon": 172.65169211129333,
+   "bearing": -0.334193902253575,
+   "span": {
+    "left": 30.83,
+    "right": 20.03
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     20.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     3.6,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.15,
+     "estimate"
+    ],
+    [
+     "bus_bike↑",
+     4.52,
+     "osm"
+    ],
+    [
+     "lane↓",
+     3.48,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.62,
+     "estimate"
+    ],
+    [
+     "cycle_lane↓",
+     1.03,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     6,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     1,
+     "estimate"
+    ],
+    [
+     "green",
+     7.95,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc5",
+  "town": "christchurch",
+  "lat": -43.485399,
+  "lon": 172.620148,
+  "A": {
+   "name": "Queen Elizabeth II Drive",
+   "lat": -43.48532978129104,
+   "lon": 172.62015387721544,
+   "bearing": -86.4510309405664,
+   "span": {
+    "left": 21.18,
+    "right": 13.58
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     7.05,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     4,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.77,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.5,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.5,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.33,
+     "orthophoto"
+    ],
+    [
+     "median",
+     1.5,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.37,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.53,
+     "orthophoto"
+    ],
+    [
+     "paved_area",
+     5.2,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Queen Elizabeth II Drive",
+   "lat": -43.48532978129104,
+   "lon": 172.62015387721544,
+   "bearing": -86.4510309405664,
+   "span": {
+    "left": 21.18,
+    "right": 13.58
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     7.05,
+     "estimate"
+    ],
+    [
+     "shared_path",
+     4,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.77,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.5,
+     "orthophoto"
+    ],
+    [
+     "lane↑",
+     3.5,
+     "orthophoto"
+    ],
+    [
+     "shoulder",
+     1.33,
+     "orthophoto"
+    ],
+    [
+     "median",
+     1.5,
+     "estimate"
+    ],
+    [
+     "lane↓",
+     3.37,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     3.53,
+     "orthophoto"
+    ],
+    [
+     "paved_area",
+     5.2,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc6",
+  "town": "christchurch",
+  "lat": -43.559533,
+  "lon": 172.582045,
+  "A": {
+   "name": "Warren Crescent",
+   "lat": -43.5595215194609,
+   "lon": 172.5820640713269,
+   "bearing": -39.52740475293076,
+   "span": {
+    "left": 19.78,
+    "right": 18.63
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     9.15,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ],
+    [
+     "green",
+     2.7,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.1,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.5,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.5,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.1,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "green",
+     8.75,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Warren Crescent",
+   "lat": -43.5595215194609,
+   "lon": 172.5820640713269,
+   "bearing": -39.52740475293076,
+   "span": {
+    "left": 19.78,
+    "right": 18.63
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     9.15,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2,
+     "estimate"
+    ],
+    [
+     "green",
+     2.7,
+     "estimate"
+    ],
+    [
+     "shoulder",
+     1.1,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.5,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.5,
+     "osm"
+    ],
+    [
+     "shoulder",
+     1.1,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     4.6,
+     "estimate"
+    ],
+    [
+     "green",
+     8.75,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc7",
+  "town": "christchurch",
+  "lat": -43.565508,
+  "lon": 172.599349,
+  "A": {
+   "name": "Marion Street",
+   "lat": -43.565391164367156,
+   "lon": 172.59973586034,
+   "bearing": -26.221897534781625,
+   "span": {
+    "left": 15.22,
+    "right": 11.08
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     8.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.17,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     4.03,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     2.2,
+     "estimate"
+    ],
+    [
+     "green",
+     4.8,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Marion Street",
+   "lat": -43.565391164367156,
+   "lon": 172.59973586034,
+   "bearing": -26.221897534781625,
+   "span": {
+    "left": 15.22,
+    "right": 11.08
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "green",
+     8.5,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     2.6,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.17,
+     "orthophoto"
+    ],
+    [
+     "lane↓",
+     4.03,
+     "orthophoto"
+    ],
+    [
+     "sidewalk",
+     2.2,
+     "estimate"
+    ],
+    [
+     "green",
+     4.8,
+     "estimate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cc8",
+  "town": "christchurch",
+  "lat": -43.50961,
+  "lon": 172.578581,
+  "A": {
+   "name": "Chateau Drive",
+   "lat": -43.50973247819643,
+   "lon": 172.57895927502207,
+   "bearing": 23.91456035260972,
+   "span": {
+    "left": 22,
+    "right": 13.48
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     8.08,
+     "estimate"
+    ],
+    [
+     "green",
+     3,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.9,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.9,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.2,
+     "estimate"
+    ],
+    [
+     "green",
+     2,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     3.4,
+     "estimate"
+    ]
+   ]
+  },
+  "B": {
+   "name": "Chateau Drive",
+   "lat": -43.50973247819643,
+   "lon": 172.57895927502207,
+   "bearing": 23.91456035260972,
+   "span": {
+    "left": 22,
+    "right": 13.48
+   },
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "nz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   },
+   "note": "note.estimateOrthophotoOsm",
+   "segments": [
+    [
+     "paved_area",
+     8.08,
+     "estimate"
+    ],
+    [
+     "green",
+     3,
+     "estimate"
+    ],
+    [
+     "sidewalk",
+     5,
+     "estimate"
+    ],
+    [
+     "lane↑",
+     4.9,
+     "osm"
+    ],
+    [
+     "lane↓",
+     4.9,
+     "osm"
+    ],
+    [
+     "sidewalk",
+     4.2,
+     "estimate"
+    ],
+    [
+     "green",
+     2,
+     "estimate"
+    ],
+    [
+     "paved_area",
+     3.4,
+     "estimate"
+    ]
+   ]
+  }
+ }
+]

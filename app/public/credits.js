@@ -119,6 +119,8 @@ export const SOURCE_CREDITS = {
   },
   // Copenhagen's parking areas (towns/denmark.js, on; ?kbhpark=0 leaves them out).
   dkParking: { true: () => CR["credits.parkingAreasKBenhavns"]() },
+  // Christchurch's on-street parking (towns/newzealand-parking.js, on; ?chchpark=0 leaves it out).
+  nzParking: { true: () => CR["credits.parkingChristchurchCityCouncil"]() },
   fiBuild: {
     hki: () => CR["credits.buildingsHelsinginKaupunkiCc"](),
     ryhti: () => CR["credits.buildingsSuomenYmparistokeskusSyke"](),
