@@ -6,6 +6,9 @@ import { BASE_STYLE, buildingStyle, houseDetails, IPR_ROOF, MED_LOOKS, pitchedLo
 import { buildingHeight, buildingLevels, edgeInfo, heightFloors } from "./info.js";
 import { cityArt } from "../art.js";
 import { EDGE } from "../svg.js";
+import { offOf } from "../../flags.js";
+
+const off = offOf("PROFILY_OPTS");
 
 const STOREY = { pitched: 360, socialist_realist: 330, brick_block: 300, postwar: 290, burgher_house: 330, school_house: 380, church_house: 1000, garage_house: 260, functionalist: 310, modern: 300, panel: 280, office_block: 330, town_house: 300, villa_house: 300, cube_house: 280, new_house: 280, village_house: 280, hall: 700,
   haussmann: 330, mediterranean: 340, azulejo: 320, galeria: 330, malta: 360, cypriot: 380, brick: 310, gable: 310, danish: 300, stenstad: 330, wooden: 270, puukaupunki: 290, tallinnamaja: 290, hanseatic: 320 }; // typical storey (cm); a hall is one tall storey
@@ -18,7 +21,8 @@ export const RIDGE = 260; // ridge of a family house, from its street facade (cm
 export const ARCADE_D = 260; // how far the drawn arcade reaches from the facade into the house (cm)
 // Roof pitch of the family houses: the low hipped roof of the "cube", the steep one of a new house.
 const deg = (a) => Math.tan((a * Math.PI) / 180);
-const ROOF_PITCH = { cube_house: deg(18), new_house: deg(38), burgher_house: deg(52), church_house: deg(55),
+// A tenement's roof is lower than 40° (Bára 2. 12. 2026, photos of Prague's rows): 33°.
+const ROOF_PITCH = { pitched: deg(off("ridgeoutside") ? 40 : 33), cube_house: deg(18), new_house: deg(38), burgher_house: deg(52), church_house: deg(55),
   mediterranean: deg(20), azulejo: deg(22), galeria: deg(28), cypriot: deg(18), danish: deg(45), stenstad: deg(30), wooden: deg(35), puukaupunki: deg(27), tallinnamaja: deg(27) };
 // The ground floor of the regional looks: Haussmann's shop floor with its entresol, the Hanseatic house's hall.
 const GROUND_K = { haussmann: 1.5, stenstad: 1.2, mediterranean: 1.2, azulejo: 1.2, galeria: 1.2, malta: 1.1, cypriot: 1, brick: 1.2, gable: 1.2, danish: 1.1, hanseatic: 1.4, wooden: 1, puukaupunki: 1, tallinnamaja: 1 };
@@ -51,7 +55,10 @@ export const BARN_RISE = 380; // a village house: its roof rises this high (cm) 
 // gabled houses' default, the frame shows the street-side part of the gable, its ridge at TENEMENT_RIDGE (cm from the
 // street facade) and the back slope running down to the cut. Only a tenement without a mansard (its gable is plain).
 export const TENEMENT_RIDGE = 300;
-export const tenementGable = (kind, roofRows, flat) => (kind === "pitched" || kind === "haussmann") && !roofRows && !flat;
+// Since 2. 12. 2026 the ridge lies past the cut again (Bára: the gable 3 m deep made the house look 6 m deep, the roof a
+// small tent): the strip shows the front slope rising to the cut at the height of a 10–12 m deep house; ?off=ridgeoutside
+// shows the gable.
+export const tenementGable = (kind, roofRows, flat) => off("ridgeoutside") && (kind === "pitched" || kind === "haussmann") && !roofRows && !flat;
 // The wall between the top floor's window heads and the main cornice (Bára 23. 11. 2026: the cornice must not sit on the
 // windows): the attic's knee wall over the top floor's ceiling, added to the wall's height (cm at the look's own storey,
 // scaled with it). About 1.5 m on a Prague tenement from the window head to the cornice's underside (an architrave line,

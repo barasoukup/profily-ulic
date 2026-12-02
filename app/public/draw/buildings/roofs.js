@@ -180,7 +180,9 @@ function drawPitchedRoof(hs) {
     box(dc - 24, dc + 24, top, z(dc) + 100, "#c46a4b");
     box(dc - 32, dc + 32, z(dc) + 90, z(dc) + 102, "#8d4a34");
   }
-  poly([[0, top], [Math.min(ridge, EDGE), z(Math.min(ridge, EDGE)) - 12], [EDGE, z(EDGE) - 12], [EDGE, top]], ["cube_house", "villa_house", "socialist_realist", "brick_block", "burgher_house", "school_house", "church_house", "danish"].includes(kind) ? tint(tile[0], 1.08)
+  // A tenement in a row shows its tiled slope, not a bare gable: the neighbours cover it (Bára 2. 12. 2026).
+  const rowSlope = kind === "pitched" && !f.roofRows && !tenementGable(kind, f.roofRows, f.flat);
+  poly([[0, top], [Math.min(ridge, EDGE), z(Math.min(ridge, EDGE)) - 12], [EDGE, z(EDGE) - 12], [EDGE, top]], rowSlope || ["cube_house", "villa_house", "socialist_realist", "brick_block", "burgher_house", "school_house", "church_house", "danish"].includes(kind) ? tint(tile[0], 1.08)
     : tenementGable(kind, f.roofRows, f.flat) ? tint(wall, 1.04) : shade, outline); // a hipped roof shows its slope; a tenement's gable is its plastered wall
   const slab = (d0, d1) => {
     poly([[d0, z(d0)], [d1, z(d1)], [d1, z(d1) + 30], [d0, z(d0) + 30]], tile[0]);
@@ -213,7 +215,7 @@ function drawPitchedRoof(hs) {
   } else if (kind === "brick_block") { // rows of tiles and a second chimney
     for (let zr = top + 40; zr < z(Math.min(ridge, EDGE)) - 30; zr += 34) box((zr - top - 12) / P + 8, EDGE, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });
   }
-  else if (kind === "villa_house" || kind === "socialist_realist" || kind === "burgher_house") { // a hipped roof: rows of tiles on the slope, a dormer with its little gable
+  else if (rowSlope || kind === "villa_house" || kind === "socialist_realist" || kind === "burgher_house") { // a hipped roof: rows of tiles on the slope, a dormer with its little gable
     Object.assign(hs, { P, ridge, z });
     drawVillaRoof(hs);
   }
