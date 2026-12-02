@@ -17,9 +17,11 @@ Stav nasazení: větev `new-zealand`, 1. 12. 2026, nenasazené. Přehled všech 
 - **Ortofoto LINZ Basemaps** jen s klíčem (`NZ_LINZ_KEY`: web `config.js` z proměnné repozitáře, lokálně `config.local.js`,
   testy vlastní). Bez klíče nebo s odmítnutým (LINZ vrací 400 „API Key Invalid“, proto `keyRefused: [400, 401, 403]`) odhad
   jen z OSM s poctivou hláškou a poznámkou „jen odhad z OSM“ (oprava platí i pro Dánsko). Mapa vrstvu bez klíče nemá.
-  Šablona dlaždic a nejvyšší úroveň (čteno na 20, mapa do 21) **ověřit s klíčem** (bez klíče odpovídá jen část dlaždic z cache).
-- **Wellington: čáry obrubníků WCC zapnuté** (`?wcckerb=0` vypne). A/B bez ortofota: B lépe 10, A 0, nerozhodně 9
-  (`evaluation/new-zealand/REPORT.md`). Auckland a Christchurch jen OSM a ortofoto.
+  Šablona dlaždic a úrovně ověřeny s klíčem 2. 12. 2026: dlaždice `…/aerial/WebMercatorQuad/{z}/{x}/{y}.webp?api=` odpovídají 200 s CORS `*` na z20–22 ve Wellingtonu, Aucklandu
+  a Christchurchi, z20 je nativní rozlišení (asi 11 cm), čte se na 20.
+- **Wellington: čáry obrubníků WCC zapnuté** (`?wcckerb=0` vypne). A/B bez ortofota: B lépe 10, A 0, nerozhodně 9; zopakováno
+  2. 12. 2026 s ortofotem LINZ: změnilo se jen 5 řezů z 41, B lépe 1, A 0, nerozhodně 4, zůstává zapnuté
+  (`evaluation/new-zealand/REPORT.md`). Auckland a Christchurch: OSM a ortofoto (všechny řezy „odhad z ortofota a OSM“).
 - **Normy jen oranžově** (NZTA, Auckland Transport; čísla NZTA jen ze sekundárních výňatků, `evaluation/new-zealand/NORMS.md`),
   kde zdroj chybí, orientační základ s textem „novozélandský zdroj nenalezen“. Stání 3 m na směr (pravidla volnou šířku neuvádějí),
   na chodníku zákaz (Road User Rule 6.14).

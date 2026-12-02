@@ -21,7 +21,25 @@ odhad jen z OSM v obou variantách. Obrázky `ab/images.mjs` nad snímky Esri Wo
   - Nerozhodně: křižovatky (Taranaki St, Orangi Kaupapa Rd), drobné posuny do 0,3 m (Wesley Rd, Curtis St, Taranaki St),
     úzké kopcové ulice, kde B dá jeden pruh místo dvou (Mount Pleasant Rd, Orangi Kaupapa Rd).
 - Kontrola: Auckland (Northwestern Motorway) beze změny; mimo Wellington se služba neptá (test `tests/newzealand.test.js`).
-- **Výsledek: čáry obrubníků zůstávají zapnuté** (`?wcckerb=0` vypne). Až bude klíč LINZ, zopakovat s ortofotem.
+- **Výsledek bez ortofota: čáry obrubníků zůstávají zapnuté** (`?wcckerb=0` vypne). Zopakováno s ortofotem LINZ viz dál.
+
+### Zopakováno s ortofotem LINZ (2. 12. 2026)
+
+Stejný vzorek (`ab/sample.json`, 54 bodů), stejný sběr (`ab/collect.js`), tentokrát s klíčem LINZ v `config.local.js`: odhad čte
+ortofoto LINZ (zdroj `nz`, `orthoCity`, poznámka „odhad z ortofota a OSM“) v 30 ze 38 řezů ve Wellingtonu, jen 8 řezů na cestách a
+v parcích (Manuka Path, Southern Walkway, bezejmenné stezky) ortofoto nepoužilo. Výsledky `ab/results/cuts-linz.json` (13 bodů
+leží v přístavu nebo lese a řez nevznikl, sběr u nich nechá poslední řez, který není jejich; vyřazeno podle polohy). Obrázky
+`ab/images.mjs` nad ortofotem LINZ (z20, 60 × 60 m; klíč se čte z `config.local.js` a nikam nezapisuje, snímky nejsou v repozitáři).
+
+- 41 řezů (38 Wellington, 3 Auckland) s výsledkem, **profil se změnil v 5** (bez ortofota ve 20 z 28): ortofoto dává obrubníky samo, čáry
+  WCC mu je jen potvrdí.
+- Posudek okem: **B lépe 1 (Glenmore St, zeleň vlevo místo prázdna), A lépe 0, nerozhodně 4** (křižovatka Orangi Kaupapa Rd, drobné
+  posuny do 0,25 m na Glenmore St, Kent Terrace a Curtis St pod stromy nebo stínem).
+- Zbylých 36 řezů beze změny, Auckland (3 řezy) beze změny.
+- **Výsledek: čáry obrubníků zůstávají zapnuté** (`?wcckerb=0`): nikde neškodí, s ortofotem už skoro nic nemění; pro město bez ortofota
+  (výpadek klíče) dál pomáhají.
+- Auckland a Christchurch: všechny řezy řeknou „odhad z ortofota a OSM“ (`orthoCity: nz`) a vypadají věrohodně (Panama Street
+  v Aucklandu: jednosměrka 4,5 m se stáním po obou stranách; Armagh Street v Christchurchi: dva pruhy a stání po obou stranách).
 
 ## Nepřátelská recenze (1. 12. 2026, celá větev)
 

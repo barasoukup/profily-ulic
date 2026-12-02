@@ -1,9 +1,11 @@
 // Pictures of the A/B test of Wellington's kerb lines (results/cuts.json from collect.js): for each cut whose profiles differ, an aerial
 // photo 60 × 60 m round the cut (10 px = 1 m), the cut in yellow, the boundaries of the parts of A (without the kerb lines) as blue
 // ticks 4 m before the cut, of B (with them) as red ticks 4 m beyond it; the roadway's edges long and thick, the others short.
-// LINZ's imagery needs the app's key, which the evaluation did not have on 1. 12. 2026: the photo for judging only is Esri's World
-// Imagery (one export a cut; not used by the app, not kept in the repository). Writes into OUT (default: the system temp folder nz-kerb-ab; Esri imagery is not kept in the repository).
-//   OUT=/path node evaluation/new-zealand/ab/images.mjs
+// The photo for judging: LINZ's aerial imagery (z20 tiles, with the key NZ_LINZ_KEY of app/public/config.local.js, from 2. 12. 2026;
+// the key is read there and never written anywhere) or, with ESRI=1, Esri's World Imagery (the first run, 1. 12. 2026, without a
+// key; one export a cut; not used by the app). Photos are not kept in the repository. Writes into OUT (default: the system temp
+// folder nz-kerb-ab). RESULTS: the file of results/ (default cuts.json), A and B as the file's rows have them.
+//   OUT=/path RESULTS=cuts-linz.json node evaluation/new-zealand/ab/images.mjs
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execFile } from "node:child_process";
@@ -16,7 +18,27 @@ const R = 6378137, HALF = 30, PX = 10, SIZE = 2 * HALF * PX;
 const ROAD = /^(lane|sharrow_lane|bus|bus_bike|parking|cycle_lane|advisory_cycle_lane|shoulder|access_road|tram)/;
 const merc = (lon, lat) => [(R * lon * Math.PI) / 180, R * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))];
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export";
-const rows = JSON.parse(await fs.readFile(path.join(ROOT, "results/cuts.json"), "utf8"));
+const rows = JSON.parse(await fs.readFile(path.join(ROOT, "results", process.env.RESULTS || "cuts.json"), "utf8"));
+const LINZ_KEY = process.env.ESRI ? null : (await fs.readFile(path.join(ROOT, "../../../app/public/config.local.js"), "utf8")).match(/NZ_LINZ_KEY\s*[:=]\s*["']([^"']+)["']/)?.[1];
+const TILES = 2 ** 20, EARTH = 2 * Math.PI * R;
+// LINZ's z20 tiles round the cut, joined and cut to 60 × 60 m at 10 px a metre.
+async function linzPhoto(file, cx, cy, h) {
+  const size = EARTH / TILES, x0 = Math.floor((cx - h + EARTH / 2) / size), x1 = Math.floor((cx + h + EARTH / 2) / size);
+  const y0 = Math.floor((EARTH / 2 - (cy + h)) / size), y1 = Math.floor((EARTH / 2 - (cy - h)) / size);
+  const args = ["-size", `${(x1 - x0 + 1) * 256}x${(y1 - y0 + 1) * 256}`, "xc:black"];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const res = await fetch(`https://basemaps.linz.govt.nz/v1/tiles/aerial/WebMercatorQuad/20/${x}/${y}.webp?api=${LINZ_KEY}`);
+    if (!res.ok) throw new Error(`LINZ tile ${res.status}`);
+    const tile = `${file}.${x}.${y}.webp`;
+    await fs.writeFile(tile, Buffer.from(await res.arrayBuffer()));
+    args.push(tile, "-geometry", `+${(x - x0) * 256}+${(y - y0) * 256}`, "-composite");
+  }
+  // The pixel of the mosaic's top left corner is the tile's; the cut's square (2h wide) is cut out and scaled to SIZE.
+  const px = (v) => (v / size) * 256;
+  const left = px(cx - h + EARTH / 2 - x0 * size), top = px(EARTH / 2 - (cy + h) - y0 * size), w = px(2 * h);
+  await run("magick", [...args, "-crop", `${w.toFixed(1)}x${w.toFixed(1)}+${left.toFixed(1)}+${top.toFixed(1)}`, "+repage", "-resize", `${SIZE}x${SIZE}!`, file]);
+  await Promise.all(args.filter((a) => a.endsWith(".webp")).map((f) => fs.rm(f)));
+}
 const line = (x) => (x.segments || []).map((s) => `${s[0]} ${s[1]}`).join(" | ");
 await fs.mkdir(OUT, { recursive: true });
 
@@ -37,10 +59,13 @@ for (const r of rows) {
   const c = r.A, k = Math.cos((c.lat * Math.PI) / 180), [cx, cy] = merc(c.lon, c.lat), h = HALF / k;
   const file = path.join(OUT, `${r.id}.jpg`);
   try { await fs.access(file); } catch {
+    if (LINZ_KEY) await linzPhoto(file, cx, cy, h);
+    else {
     const url = `${ESRI}?${new URLSearchParams({ bbox: [cx - h, cy - h, cx + h, cy + h].join(","), bboxSR: 3857, imageSR: 3857, size: `${SIZE},${SIZE}`, format: "jpg", f: "image" })}`;
     const res = await fetch(url, { headers: { "User-Agent": "profily-ulic" } });
     await fs.writeFile(file, Buffer.from(await res.arrayBuffer()));
     await new Promise((d) => setTimeout(d, 1000));
+    }
   }
   const b = (c.bearing * Math.PI) / 180, along = [Math.sin(b), Math.cos(b)], normal = [-Math.cos(b), Math.sin(b)];
   const px = ([e, n]) => [SIZE / 2 + e * PX, SIZE / 2 - n * PX].map((v) => v.toFixed(1)).join(",");
