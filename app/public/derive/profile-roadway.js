@@ -8,6 +8,7 @@ import { OD_SECTION } from "./crossings.js";
 import { MEDIAN } from "./classify.js";
 import { OSM_PARKING, isTskParking } from "./polygons.js";
 import { orientFromDepth } from "./parking.js";
+import { parkingRows } from "./parking-rows.js";
 import { inside } from "./geometry.js";
 import { TUNED_BUILDING } from "./buildings.js";
 import { sideTags, splitRoadway } from "./lanes.js";
@@ -102,6 +103,10 @@ function accessParts(ctx, r, minor) {
   const [px, py] = ctx.at(mid);
   const carPark = aisle || (ctx.osm.elements || []).some((el) => el.type === "area" && el.tags?.amenity === "parking" && !/^(multi-storey|underground)$/.test(el.tags.parking || "") &&
     inside([el.geometry.map((g) => ctx.frame.toXY(g.lon, g.lat))], px, py));
+  if (carPark && !ORTHO_P.off?.has("parkrows")) {
+    const aisles = aisle ? minor.filter((c) => c.way.tags.service === "parking_aisle" && c.t > r.s && c.t < r.e).map((c) => c.t) : [axis.t];
+    return parkingRows(r, aisles.length ? aisles : [axis.t], { accessRest: ACCESS_REST, roadWidth: cap });
+  }
   const lo = Math.max(r.s, Math.min(axis.t - cap / 2, r.e - cap)), hi = lo + cap;
   const s = lo - r.s < ACCESS_REST ? r.s : lo, e = r.e - hi < ACCESS_REST ? r.e : hi;
   const rest = (a, b) => (b - a < ACCESS_REST ? [] : [carPark ? { type: "parking", s: a, e: b, orient: orientFromDepth(b - a), source: "osm" } : { type: "paved_area", s: a, e: b, source: "dtm" }]);
