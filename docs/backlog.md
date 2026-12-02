@@ -584,7 +584,7 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
 
 ## Uživatelské testování (Fable, 2. 12. 2026, jen localhost)
 Celá zpráva s odkazy: `evaluation/user-testing/2026-12-02-fable.md` (19 nálezů; Nový Zéland a změny 1.–2. 12.).
-- Počet pruhů podle šířky dává na tertiary s neznačeným stáním 3–4 pruhy (4 z 8 ulic); vynechat tertiary, nebo odečíst stání (nález 1).
+- ~~Počet pruhů podle šířky dává na tertiary s neznačeným stáním 3–4 pruhy (4 z 8 ulic); vynechat tertiary, nebo odečíst stání (nález 1).~~ 2. 12. 2026: na tertiary se nejdřív odečte místo na stání (`?off=lanesparkfirst`); Smith Street v Dunedinu má pruhy z čar ortofota, to je jiná věc.
 - `country.nz.notFound`: „2.50 m m“ a chybějící oddělovač (nález 2).
 - Klik mimo pokrytí: posunout mapu O aplikaci, aby byla značka vidět (nález 3).
 - Christchurch: při přetečení se zužují jízdní pruhy pod 2,5 m místo stání nebo cyklopruhu; Riccarton Road krajnice místo cyklopruhu (nález 4).

@@ -105,7 +105,7 @@ function countByWidth(width, oneway) {
 export const hatchMatters = (tags, counted) => COUNT_BY_WIDTH.has(tags?.highway) && (counted === undefined || !!(tags.lanes || tags["lanes:forward"] || tags["lanes:backward"]) === counted);
 // A roundabout's lanes are no count of its width; the hatching the hatch model sees (?aihatch=1) is no lane (hatchAt(s, e): metres).
 const isRoundabout = (tags) => tags.junction === "roundabout" || tags.junction === "circular";
-function lanesByWidth(width, oneway, ctx, [s, e]) {
+function lanesByWidth(width, oneway, ctx, [s, e], parkRoom = 0) {
   const on = flag("lanesbywidth");
   const hatch = ctx.hatchAt ? ctx.hatchAt(s, e) : null;
   // ?lanesbywidth=test: the measurement of evaluation/lane-hatch (the lanes OSM counts are the truth, the variants go to the probe).
@@ -114,7 +114,25 @@ function lanesByWidth(width, oneway, ctx, [s, e]) {
       plain: countByWidth(width, oneway), cut: countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0), oneway) });
   }
   if (off("lanesbywidth") || !ctx.single || !ctx.axes?.length || ctx.axes.some((a) => a.counted) || !COUNT_BY_WIDTH.has(ctx.tags.highway) || isRoundabout(ctx.tags)) return null;
-  return countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0), oneway);
+  return countByWidth(width - (hatch >= KRAJNICE_MIN ? hatch : 0) - parkRoom, oneway);
+}
+// The room unmarked parking may take before a tertiary road's lanes are counted by its width (Bára 2. 12. 2026, Fable's user
+// testing: Nezvalova in Hradec Králové, Picton Street in Auckland, Dalton Street in Napier got 3–4 lanes where 2 lanes and
+// parked cars are): GUESS_PARK_W at each outer kerb the law's estimate would also try (open, with a sidewalk, no parking
+// tagged there or no, no cycle lane where the state keeps cars from it, outside a paid zone). The lanes are counted on the
+// rest; the room stays in the roadway (a shoulder, or the parking the model sees there). The cost: Slančíkovej in Nitra (sample
+// cut 98), a tertiary road of 14 m with 4 lanes on ZBGIS's orthophoto, gets 2 lanes and shoulders again; by its width it is not
+// told from Nezvalova (13.4 m, 2 lanes), and the kerb model takes its moving cars for parked ones. ?off=lanesparkfirst: the whole width.
+const PARK_FIRST = new Set(["tertiary", "tertiary_link"]);
+function parkRoomOf(ctx, sideL, sideR, leftEdge, rightEdge) {
+  if (off("lanesparkfirst") || ctx.inZps || !PARK_FIRST.has(ctx.tags.highway)) return 0;
+  let room = 0;
+  for (const [side, st, strips] of [["L", sideL, leftEdge], ["R", sideR, rightEdge]]) {
+    if (!(ctx.kerbOpen ?? ["L", "R"]).includes(side) || ctx.kerbBare?.includes(side) || ctx.parked?.includes(side) || st.parkingNo || st.parking) continue;
+    if (strips.some((x) => x.type === "parking" || (!country.parkByCycleLane && (x.type === "cycle_lane" || x.type === "advisory_cycle_lane")))) continue;
+    room += GUESS_PARK_W;
+  }
+  return room;
 }
 const BUS_FROM_SHOULDER = 2.75; // a shoulder taken for a bus lane OSM tags at that kerb (m)
 // Streets where cars commonly park at the curb even where neither TSK nor OSM says so.
@@ -298,7 +316,7 @@ export function splitRoadway(run, ctx) {
     }
   }
   if (!trams.length) {
-    lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx, [s, e]) ?? 0); // main roads OSM does not count
+    lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx, [s, e], parkRoomOf(ctx, sideL, sideR, leftEdge, rightEdge)) ?? 0); // main roads OSM does not count
     // One lane on a two-way street carries both directions (no arrow).
     const twoWaySingle = lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
     // Lanes wider than the cap leave the rest as a shoulder / hatched area at the curbs (estimate):

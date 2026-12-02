@@ -379,6 +379,17 @@ test("počet pruhů podle šířky (?off=lanesbywidth): hlavní silnice bez poč
   assert.equal(on(() => widthsOf(road(11.4, { highway: "secondary", oneway: "yes", junction: "roundabout" }), "lane")).length, 1);
 });
 
+test("počet pruhů podle šířky na tertiary nejdřív odečte místo na stání (?off=lanesparkfirst; Fable 2. 12. 2026, Nezvalova)", () => {
+  const offP = (f) => { globalThis.PROFILY_OPTS = { off: "lanesparkfirst" }; try { return f(); } finally { delete globalThis.PROFILY_OPTS; } };
+  // 13.4 m of a tertiary road: 2 lanes (9.4 m after 2 × 2 m), not 4 of 3.34 m.
+  assert.equal(widthsOf(road(13.4, { highway: "tertiary" }), "lane").length, 2);
+  assert.equal(offP(() => widthsOf(road(13.4, { highway: "tertiary" }), "lane")).length, 4);
+  // Parking tagged no on both sides: the whole width counts.
+  assert.equal(widthsOf(road(13.4, { highway: "tertiary", "parking:both": "no" }), "lane").length, 4);
+  // A secondary road keeps the count by its whole width.
+  assert.equal(widthsOf(road(13.4, { highway: "secondary" }), "lane").length, 4);
+});
+
 test("v místní ulici je strop pruhu 4,5 m", () => {
   const p = road(9.5, { "parking:both": "no" });
   assert.deepEqual(widthsOf(p, "lane"), [4.75, 4.75], "0,5 m navíc zůstane v pruzích");

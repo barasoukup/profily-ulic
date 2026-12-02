@@ -77,6 +77,15 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    orthophoto 4 lanes, the A/B judges were wrong there; Skuteckého in B. Bystrica lane 4.92 and a shoulder → 2 lanes;
    Victoria in Malta a shoulder and a lane → 2 lanes), the control set 0. Hatching from the model (`?aihatch=1`) did not
    help, even under a surface map (`evaluation/lane-hatch/REPORT.md`, `evaluation/hradec-hatch/`).
+
+   **On a tertiary road parking first** (2. 12. 2026, `?off=lanesparkfirst`, `lanes.js parkRoomOf`): before the width is
+   divided, 2 m are subtracted at each kerb where the law's parking estimate would also try (a kerb with a sidewalk, OSM neither
+   tags parking there nor forbids it, no cycle lane, outside a paid zone); the lanes are counted on the rest, the room stays in
+   the roadway as a shoulder or the parking the model sees. Fable's user testing (2. 12.): Nezvalova (Hradec Králové)
+   4 × 3.34 → 2 lanes and shoulders of 2.67 m, Picton Street (Auckland) 3 lanes → 2 and the model's parking, Dalton Street
+   (Napier) 4 → 2 and shoulders. `measure_change.mjs`: 1 change of 673, Slančíkovej in Nitra (14 m, 4 lanes on the
+   orthophoto) back to 2 lanes and shoulders; by its width it is not told from Nezvalova, and the kerb model takes its moving
+   cars for parked ones (tried, hence without the model). Control set unchanged. Secondary and above unchanged.
 6. **Estimated parallel parking** 2 m under § 25 of Act 361/2000 Coll.: when parking, a free traffic lane of at least 3 m
    must remain for each direction of travel. A two-way street gets it from 8 m of roadway on one side and from 10 m on both,
    a one-way street from 5 m and from 7 m; the lanes beside stay at least 3 m wide (as many as OSM counts). By a tram,
