@@ -1,8 +1,6 @@
 // Sidewalks and cycle tracks: use of a walking surface, a cycle track, the direction of cycling.
 import { country } from "../city.js";
-import { offOf } from "../flags.js";
-
-const off = offOf("PROFILY_OPTS");
+import { P as ORTHO_P } from "../ortho-osm.js";
 
 const BIKE_OK = new Set(["yes", "permissive", "designated"]);
 
@@ -60,7 +58,7 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
   // width (OSM width, else 2.5 m two-way, 2 m one-way) about its line, the rest of the surface a sidewalk. Only a path way
   // of its own (c), not the street's sidewalk:*:bicycle tag; a shared path only (a sidewalk cyclists may use is the sidewalk).
   // ?off=pathwidth: the whole surface.
-  const pw = c && shared && !off("pathwidth") ? num(t.width) ?? (bd ? 2 : 2.5) : null;
+  const pw = c && shared && !ORTHO_P.off?.has("pathwidth") ? num(t.width) ?? (bd ? 2 : 2.5) : null;
   if (pw !== null && r.e - r.s > pw + 2 * PATH_REST) {
     let a = Math.max(r.s, c.t - pw / 2), b = Math.min(r.e, c.t + pw / 2);
     if (b - a < pw) { if (a === r.s) b = Math.min(r.e, a + pw); else a = Math.max(r.s, b - pw); }
