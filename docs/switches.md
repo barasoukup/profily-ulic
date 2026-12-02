@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (66)
+## Opravy (výchozí zapnuto) (69)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -31,6 +31,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dcarterials` | zapnuto | Washington: tepny podle inventáře DDOT a ostrůvky vedle nich. | 2026-11-25 | `evaluation/usa/arterials/REPORT.md` |
 | `?off=ddotfit` | zapnuto | Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky. | 2026-11-27 | `evaluation/usa/ddot-fit/REPORT.md` |
 | `?off=ddotside` | zapnuto | Washington: jediné stání z inventáře DDOT bez strany jde k druhé obrubě, když u první leží jiná cesta ulice (L Street NW). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=floorsh` | zapnuto | Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5. | 2026-11-27 | `evaluation/archive/floors-height/REPORT.md` |
 | `?off=gapsortho` | zapnuto | Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené). | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=gapswide` | zapnuto | Mezera nad 10 m mezi vozovkami s jiným jménem jsou dvě ulice. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
@@ -55,6 +56,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=osmwalk` | zapnuto | Chodník z OSM za obrubou před domem nad trávníkem mapy. | 2026-11-16 | `docs/profile-derivation.md` |
 | `?off=otherstreet` | zapnuto | Upozornění „řez vede křižovatkou“ u jiné ulice šikmo v profilu. | 2026-11-25 | `docs/decisions.md` |
 | `?off=parkbay` | zapnuto | Plocha parkoviště podél ulice do 7,5 m hloubky a aspoň 20 m délky (záliv kolmého stání) je stání ulice, ne samostatné parkoviště (Michalovce, Okružná; Fable 2. 12. 2026). | 2026-12-02 | `docs/parking.md` |
+| `?off=parkrows` | zapnuto | Plocha parkoviště se dělí na řady stání (5 m) a uličky (6 m), podle uliček parking_aisle z OSM, jinak se střídají (Christchurch, Lipsko). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |
 | `?off=pedzone` | zapnuto | Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník). | 2026-11-17 | – |
 | `?off=pedzonelane` | zapnuto | Pruh v pěší zóně (highway=pedestrian) se jmenuje Pěší zóna a kreslí se v něm lidé, ne auto (Fable 2. 12. 2026, Brno, Květinářská). | 2026-12-02 | `docs/decisions.md` |
@@ -67,6 +69,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=rowfloors` | zapnuto | Dům v zahraničí, o kterém OSM neví nic (bez podlaží, výšky, roku, střechy, druhu): 2 podlaží pod okapem v řídké zástavbě, jinak 3, a střecha nad nimi, ne 5 (house-looks.js unknownFloors). | 2026-11-30 | `evaluation/row-houses/REPORT.md` |
 | `?off=ruianhouses` | zapnuto | Budovy odhadu z RÚIAN, z OSM jen tam, kde RÚIAN žádnou nemá. | 2026-11-23 | `docs/profile-derivation.md` |
 | `?off=serviceroads` | zapnuto | Obslužné cesty u řezu jako křižovatky. | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
+| `?off=slivers` | zapnuto | Pás pod 0,7 m (chodník, stromořadí, zeleň) mezi dvěma díly se připojí k sousedovi, který dává smysl (Karangahape Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=stoopfit` | zapnuto | Schody před americkým domem (brownstone, řadový dům) nechají na chodníku aspoň 1,5 m volných: užší stupně (nejméně 18 cm), a když se ani tak nevejdou, schodiště otočené podél fasády (Bára 2. 12. 2026: v New Yorku zasahovaly skoro přes celý chodník). | 2026-12-02 | `docs/house-types-north-america.md` |
 | `?off=trackaxis` | zapnuto | Cyklostezka z OSM přes osu mapy povrchů. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=trackgap` | zapnuto | Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road). | 2026-12-02 | `docs/countries/NZ.md` |

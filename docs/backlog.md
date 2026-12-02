@@ -599,7 +599,7 @@ Celá zpráva s odkazy: `evaluation/user-testing/2026-12-02-fable.md` (19 nález
 Zpráva: `evaluation/user-testing/2026-12-02-fable-check.md`. Smazány `lanelast` a `nzparkroads` (bez účinku na fotkách).
 - Wels, Eisenhowerstraße: 3 pruhy po 2,27 m; Kent Terrace (Wellington): vozovka v odhadu užší než na fotce (obruby moc dovnitř).
 - Michalovce, Okružná: odhad dá podélné stání na obou stranách, na fotce vpravo kolmý záliv a vlevo nic.
-- Bratislava, Panónska cesta: chybí střední svodidlo mezi vozovkami, 6 pruhů v jedné vozovce.
-- `accessroad`: několik řad stání a uliček je jeden díl kolmého stání 19–20 m (Christchurch, Lipsko); rozdělit po řadách (hloubka 5 m, ulička 6 m).
+- ~~Bratislava, Panónska cesta: chybí střední svodidlo mezi vozovkami, 6 pruhů v jedné vozovce.~~ 2. 12. 2026 `?off=dualroad`: střední pás se svodidlem, Zvolen a Südosttangente (Vídeň) se změnily taky.
+- ~~`accessroad`: několik řad stání a uliček je jeden díl kolmého stání 19–20 m (Christchurch, Lipsko); rozdělit po řadách (hloubka 5 m, ulička 6 m).~~ 2. 12. 2026 `?off=parkrows` (Lipsko ověřeno v záznamu; Christchurch není v žádném vzorku).
 - Adelaide Road (nález 14): levý chodník 0,35 m je mezi domem a stezkou; na fotce chodník asi 3 m a žádná stezka (stezka z OSM nejspíš na druhé straně).
-- Karangahape Road: zbytky chodníku 0,65 a stromořadí 0,55 m na druhé straně nástupiště.
+- ~~Karangahape Road: zbytky chodníku 0,65 a stromořadí 0,55 m na druhé straně nástupiště.~~ 2. 12. 2026 obecně `?off=slivers` (pás pod 0,7 m se připojí k sousedovi); řez samotný není v záznamu, ověřit v prohlížeči.

@@ -71,5 +71,8 @@ Stav nasazení: nasazeno 2. 12. 2026 (větev `new-zealand`, 1.–2. 12. 2026; dl
 - `accessroad`: obslužná komunikace na široké ploše (parkoviště) má nejvýš 5,5 m (ulička parkoviště 6 m), po stranách jsou stání (uvnitř plochy `amenity=parking` nebo u uličky), jinak zpevněná plocha (Kumutoto Lane, parkoviště u Courtenay Place, Christchurch).
 - `indoorway`: cesta s `indoor` a obslužná cesta v nadzemním podlaží bez mostu (střecha parkovací budovy, Dunedin) není ulice řezu; klik vezme nejbližší venkovní.
 - `platformarea`: nástupiště mapované jako plocha (`highway=platform`) do 10 m podél řezu je díl nástupiště, přilehlé škraloupy se přidají (Karangahape Road).
+- `dualroad` (všechny státy): dvě jednosměrné cesty protisměrně v jedné ploše vozovky (Panónska cesta v Bratislavě): pruhy kolem os po 3,5 m, vně krajnice od 1 m, mezi nimi střední pás (od 1 m) s odhadnutým svodidlem; tvar je v `derive/dual-roadway.js`.
+- `parkrows` (všechny státy): plocha parkoviště kolem uličky se dělí na řady stání (5 m) a uličky (6 m): kolem uliček `parking_aisle` z OSM, za nejvzdálenější střídavě (`derive/parking-rows.js`; Christchurch, Lipsko).
+- `slivers` (všechny státy): chodník, stromořadí, zeleň nebo plocha pod 0,7 m mezi dvěma díly se připojí k sousedovi (stejný druh, jinak chodník, jinak cyklostezka); měřené díly, díly s položkami a konce profilu zůstanou (`derive/slivers.js`; Karangahape Road).
 - `busaxes`: `bus:lanes` jednosměrné cesty druhé vozovky ve společném pásu vozovky značí buspruh.
 - Měřeno offline nad dlaždicemi z `data/osm/nz` (bez ortofota LINZ a čar města: odhad jen z OSM), `tools/measure_change.mjs` pro změněné řezy ve vzorcích.
