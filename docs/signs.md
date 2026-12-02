@@ -39,4 +39,4 @@ tečka. V Návrhu jdou značky měnit u každé části i přes celou vozovku. Z
 
 `countries/NZ.js` kreslí značky NZTA (`signs-NZ/`, kódy R1-1, R3-4, R4-7.1, R4-11…, Commons, šablona `NZTA-Sign-Spec`). Co NZ
 nemá nebo aplikace neumí, je `null` (zákaz parkování, obecné parkoviště, čelní jednosměrka, zóny 30 a obytné); jednosměrka se
-kreslí jen proti směru (R3-4). Podrobnosti, licence a výhrada `~` v `docs/countries/NZ.md` a `signs-NZ/README.md`.
+kreslí jen proti směru (R3-4). Podrobnosti, licence (potvrzená Bárou 2. 12. 2026) v `docs/countries/NZ.md` a `signs-NZ/README.md`.

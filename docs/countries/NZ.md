@@ -35,11 +35,10 @@ Stav nasazení: větev `new-zealand`, 1. 12. 2026, nenasazené. Přehled všech 
   R4-11, R4-11.1/.2, A41-1 (Motorway), A40-7 (Shared zone), R6-55 (ZTP). Bez značky: zákaz parkování (R6-70 je jen symbol součástí
   jiných značek), obecné parkoviště (R6-30 je vždy s časovým limitem, aplikace čas nezná, neznačené stání se neznačí), čelní
   jednosměrka (R3-12 stojí podél ulice, jako v Rakousku), zóna 30, obytná zóna, zákaz motorových vozidel, „kromě obsluhy“.
-  - **Licence `~` (potvrdí Bára):** všechny soubory jsou na Commons pod šablonou `NZTA-Sign-Spec` (překreslení uživatele Fry1989 podle
+  - **Licence potvrzená (Bára 2. 12. 2026: „to je prostě úřední dílo a kopírovat se můžou“):** všechny soubory jsou na Commons pod šablonou `NZTA-Sign-Spec` (překreslení uživatele Fry1989 podle
     specifikací NZTA; NZTA: reprodukce nevyžaduje svolení, užití komerční i nekomerční bez souhlasu). Není to PD ani CC a nejsou to
     soubory z webu NZTA, ale překreslení; zadání přijímalo jen PD, CC0, CC BY a CC BY-SA, a těch pro tyto značky není (PD jsou jen
-    neoficiální nebo jiné značky). Kdyby Bára výklad nepotvrdila, stačí smazat `signs-NZ/` a vrátit `signs` ve `countries/NZ.js` na
-    `file: () => null`. Atribuce se nevyžaduje; patička zatím značky NZ nejmenuje (text: „traffic signs Wikimedia Commons (NZTA
+    neoficiální nebo jiné značky). Atribuce se nevyžaduje; patička zatím značky NZ nejmenuje (text: „traffic signs Wikimedia Commons (NZTA
     sign specifications)“, přidat při dalším překladu patičky).
 - **Bez vlastních ilustrací** (Bára rozhodne později): neutrální vozidla `generic/`, český mobiliář, rakouské označníky; domy
   západní vzhled bez paneláků (severoamerické domy by potřebovaly kresbu `america.js`).

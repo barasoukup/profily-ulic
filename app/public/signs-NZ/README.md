@@ -8,7 +8,7 @@ Commons uživatel Fry1989). Jméno souboru je kód NZTA (`R4-7-1.svg` = R4-7.1).
 these images do not require copyright approval … can be used for commercial and non-commercial purposes without the NZTA's
 approval“ (https://www.nzta.govt.nz/resources/traffic-control-devices-manual/sign-specifications/). Není to PD ani CC, ale
 výslovné svolení držitele práv k užití; kreslí je ale uživatel Commons podle předlohy, ne soubory ze stránek NZTA. Výklad
-potvrdí Bára (`~` v LICENSES-AND-SOURCES.md). Atribuce se nevyžaduje, podle souborů v `evaluation/new-zealand/signs-licence.json`
+potvrdila Bára 2. 12. 2026 (úřední dílo, kopírovat se smí). Atribuce se nevyžaduje, podle souborů v `evaluation/new-zealand/signs-licence.json`
 (autor, licence, stránka každého souboru). Úpravy: žádné (všechny soubory mají `viewBox` s mezerami).
 
 | Klíč | Značka | Soubor |
