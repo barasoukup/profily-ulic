@@ -29,8 +29,18 @@ Stav nasazení: větev `new-zealand`, 1. 12. 2026, nenasazené. Přehled všech 
 - **Normy jen oranžově** (NZTA, Auckland Transport; čísla NZTA jen ze sekundárních výňatků, `evaluation/new-zealand/NORMS.md`),
   kde zdroj chybí, orientační základ s textem „novozélandský zdroj nenalezen“. Stání 3 m na směr (pravidla volnou šířku neuvádějí),
   na chodníku zákaz (Road User Rule 6.14).
-- **Bez značek**: NZTA reprodukci dovoluje, svolení ale jmenuje soubory NZTA, které nešly stáhnout (stránka blokuje); překreslení
-  na Commons jsou odvozená díla. Rozhodne Bára (`signs-NZ` zatím neexistuje, nic se nekreslí ani nenabízí).
+- **Dopravní značky** (Bára 2. 12. 2026: z Wikimedia Commons; `app/public/signs-NZ/`, README tam, autoři a licence každého souboru
+  v `evaluation/new-zealand/signs-licence.json`): 26 souborů podle kódů NZTA Traffic Control Devices Manual: rychlost R1-1 (10 až 110),
+  R3-4 (zákaz vjezdu a protisměr, s R3-5.2 „kromě cyklistů“), R5-1, R5-2, R5-5, R6-10 (zákaz zastavení), R4-7 a R4-7.1 (pruh BUS), R4-9.1,
+  R4-11, R4-11.1/.2, A41-1 (Motorway), A40-7 (Shared zone), R6-55 (ZTP). Bez značky: zákaz parkování (R6-70 je jen symbol součástí
+  jiných značek), obecné parkoviště (R6-30 je vždy s časovým limitem, aplikace čas nezná, neznačené stání se neznačí), čelní
+  jednosměrka (R3-12 stojí podél ulice, jako v Rakousku), zóna 30, obytná zóna, zákaz motorových vozidel, „kromě obsluhy“.
+  - **Licence `~` (potvrdí Bára):** všechny soubory jsou na Commons pod šablonou `NZTA-Sign-Spec` (překreslení uživatele Fry1989 podle
+    specifikací NZTA; NZTA: reprodukce nevyžaduje svolení, užití komerční i nekomerční bez souhlasu). Není to PD ani CC a nejsou to
+    soubory z webu NZTA, ale překreslení; zadání přijímalo jen PD, CC0, CC BY a CC BY-SA, a těch pro tyto značky není (PD jsou jen
+    neoficiální nebo jiné značky). Kdyby Bára výklad nepotvrdila, stačí smazat `signs-NZ/` a vrátit `signs` ve `countries/NZ.js` na
+    `file: () => null`. Atribuce se nevyžaduje; patička zatím značky NZ nejmenuje (text: „traffic signs Wikimedia Commons (NZTA
+    sign specifications)“, přidat při dalším překladu patičky).
 - **Bez vlastních ilustrací** (Bára rozhodne později): neutrální vozidla `generic/`, český mobiliář, rakouské označníky; domy
   západní vzhled bez paneláků (severoamerické domy by potřebovaly kresbu `america.js`).
 - OSM balík `nz` (celý výřez Geofabriku `australia-oceania/new-zealand/new-zealand`, jen R2; workflow OSM tiles umí výřezy

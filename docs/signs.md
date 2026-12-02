@@ -34,3 +34,9 @@ BUS IP 20a (i s cyklisty), směrové šipky V 9a z `turn:lanes`. Rychlost, jedno
 značka společná sousedním částem se kreslí jednou se závorkou; nejvýš 2 značky na část, co se nevejde, ukáže šedá
 tečka. V Návrhu jdou značky měnit u každé části i přes celou vozovku. Značky se drží v odkazu, v souboru i po
 „Otočit“.
+
+## Nový Zéland (2. 12. 2026)
+
+`countries/NZ.js` kreslí značky NZTA (`signs-NZ/`, kódy R1-1, R3-4, R4-7.1, R4-11…, Commons, šablona `NZTA-Sign-Spec`). Co NZ
+nemá nebo aplikace neumí, je `null` (zákaz parkování, obecné parkoviště, čelní jednosměrka, zóny 30 a obytné); jednosměrka se
+kreslí jen proti směru (R3-4). Podrobnosti, licence a výhrada `~` v `docs/countries/NZ.md` a `signs-NZ/README.md`.

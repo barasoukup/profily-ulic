@@ -137,3 +137,35 @@ test("Nový Zéland: normy jen oranžově, kde zdroj chybí, s poznámkou", asyn
   assert.equal(NZ.tramBelt([], 5).length, 0);
   assert.equal(NZ.signs.drawable({ k: "b29" }), false);
 });
+
+test("Nový Zéland: značky NZTA (signs-NZ), co nemá, se nekreslí, a každý soubor má v licenčním přehledu autora a licenci", async () => {
+  const { COUNTRIES } = await import("../app/public/countries/index.js");
+  const { signLabel } = await import("../app/public/signs.js");
+  const f = COUNTRIES.NZ.signs.file;
+  assert.equal(f({ k: "b20a", v: 50 }), "R1-1-50");
+  assert.equal(f({ k: "b20a", v: 100 }), "R1-1-100");
+  assert.equal(f({ k: "b20a", v: 25 }), null);
+  assert.equal(f({ k: "oneway", dir: "backward" }), "R3-4");
+  assert.equal(f({ k: "oneway", dir: "backward", plate: "contraflow" }), "R3-4-plus-R3-5-2");
+  assert.equal(f({ k: "oneway", dir: "forward" }), null);
+  assert.equal(f({ k: "ip20a" }), "R4-7-1");
+  assert.equal(f({ k: "ip20a", plate: "cycles_allowed" }), "R4-7");
+  assert.equal(f({ k: "c10a", walk: "left" }), "R4-11-1");
+  assert.equal(f({ k: "c10a" }), "R4-11-2");
+  for (const k of ["b29", "b11", "ip11a", "zone30", "ip26a", "ip15a", "cycle_zone"]) assert.equal(f({ k }), null, k);
+  assert.equal(f({ k: "b1", plate: "access_only" }), null);
+  assert.equal(signLabel({ k: "b28" }, "NZ"), "R6-10 Zákaz zastavení");
+  assert.match(signLabel({ k: "b20a", v: 50 }, "NZ"), /^R1-1 .* 50/);
+  const dir = new URL("../app/public/signs-NZ/", import.meta.url);
+  const lic = JSON.parse(fs.readFileSync(new URL("../evaluation/new-zealand/signs-licence.json", import.meta.url), "utf8"));
+  const svgs = fs.readdirSync(dir).filter((x) => x.endsWith(".svg")).map((x) => x.slice(0, -4)).sort();
+  assert.deepEqual(Object.keys(lic).sort(), svgs);
+  // Every file a key can ask for is there, and each has a viewBox with spaces (profile.js loadSign reads the size from it).
+  const asked = new Set();
+  for (const k of ["b1", "b8", "b30", "b28", "ip14a", "ip20a", "shared_zone", "c8a", "c9a", "c10a", "c7a", "ip27a", "disabled", "oneway"])
+    for (const extra of [{}, { dir: "backward" }, { walk: "left" }, { plate: "cycles_allowed" }, { dir: "backward", plate: "contraflow" }]) { const x = f({ k, ...extra }); if (x) asked.add(x); }
+  for (const v of [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110]) asked.add(f({ k: "b20a", v }));
+  for (const a of asked) assert.ok(svgs.includes(a), a);
+  for (const x of svgs) assert.match(fs.readFileSync(new URL(`${x}.svg`, dir), "utf8"), /viewBox="[-\d.]+ [-\d.]+ [\d.]+ [\d.]+"/, x);
+  for (const [k, v] of Object.entries(lic)) assert.ok(v.lic && v.artist && v.url, k);
+});

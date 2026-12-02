@@ -48,6 +48,35 @@ function limitsNZ(s, segs = [], i = -1) {
   }
 }
 
+// The signs of the state NZ (app/public/signs-NZ/, README there; NZTA Traffic Control Devices Manual, sign specifications, the
+// Commons redrawings licensed NZTA-Sign-Spec; Bára 2. 12. 2026). The file is the NZTA code (R4-7-1 = R4-7.1). What NZ has no
+// drawing of here is null: no sign for no parking by itself (R6-70 is only a symbol of other signs), for parking without a time or
+// a class (unsigned in NZ), for a zone of 30 or a living street, for no motor vehicles, nor a frontal one-way (R3-12 stands along
+// the street), and a plate "except access" (R3-5.3 says authorised vehicles).
+const NZ_FILE = { b1: "R3-4", b8: "R5-1", b30: "R5-2", b28: "R6-10", ip14a: "A41-1", c8a: "R4-9-1", c9a: "R4-11", c7a: "R5-5", ip27a: "R5-5",
+  shared_zone: "A40-7", disabled: "R6-55" };
+const NZ_CODE = { b1: "R3-4", b8: "R5-1", b30: "R5-2", b28: "R6-10", ip14a: "A41-1", c8a: "R4-9.1", c9a: "R4-11", c7a: "R5-5", ip27a: "R5-5",
+  shared_zone: "A40-7", disabled: "R6-55", b20a: "R1-1" };
+const NZ_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110];
+function signFile(s, seg) {
+  const dir = s.dir ?? seg?.dir;
+  // R3-4 where the lane comes towards the viewer, with R3-5.2 "except cycles" for contraflow cyclists; where it goes away
+  // there is no frontal sign.
+  if (s.k === "oneway") return dir === "backward" ? (s.plate === "contraflow" ? "R3-4-plus-R3-5-2" : "R3-4") : null;
+  if (s.k === "b20a") return NZ_SPEEDS.includes(s.v) ? `R1-1-${s.v}` : null;
+  // R4-7 (without "only") lets cycles into the bus lane, R4-7.1 reserves it for buses.
+  if (s.k === "ip20a") return s.plate === "cycles_allowed" ? "R4-7" : s.plate ? null : "R4-7-1";
+  if (s.k === "c10a") return s.walk === "left" ? "R4-11-1" : "R4-11-2";
+  if (s.plate) return null;
+  return NZ_FILE[s.k] || null;
+}
+const signLabel = (x, own, label) => {
+  const code = x.k === "oneway" ? (x.dir === "backward" ? (x.plate === "contraflow" ? "R3-4 + R3-5.2" : "R3-4") : "")
+    : x.k === "ip20a" ? (x.plate === "cycles_allowed" ? "R4-7" : "R4-7.1") : x.k === "c10a" ? (x.walk === "left" ? "R4-11.1" : "R4-11.2") : NZ_CODE[x.k];
+  const name = label.replace(CZ_CODE, "");
+  return code ? `${code} ${name}` : name;
+};
+
 // No drawings of its own (Bára decides later): the neutral vehicles of generic/, the Czech furniture, the Austrian stop posts.
 const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-post-tram-left", "stop-post-tram-right"].map((k) => [k, `../austria/${TOWN_ART[k]}`]));
 
@@ -69,9 +98,7 @@ export default {
   limits: limitsNZ,
   contraflow: () => null,
   tramBelt: () => [],
-  // No sign row yet: NZTA lets its sign drawings be reproduced, but only the files of its own site are named (evaluation/new-zealand/
-  // REPORT.md); nothing drawn, nothing offered in the design.
-  signs: { dir: "signs-NZ", file: () => null, plate: () => null, label: (x, own, label) => label.replace(CZ_CODE, ""), drawable: () => false },
+  signs: { dir: "signs-NZ", file: signFile, plate: () => null, label: signLabel, drawable: (x, seg) => !!signFile(x, seg) },
   bedOrtho: null,
   laneOrtho: "nz",
   orthoEstimate: true,
