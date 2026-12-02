@@ -422,7 +422,7 @@ function lanesAndParking(cx) {
     if (cx.mapParked) capWideLanes(result.segments, tags);
   }
   if (lawAt.length) {
-    layLaw(result, lawAt, lawPark, lawNeed, { inside: !orthoOsm, skip: lawSkip });
+    layLaw(result, lawAt, lawPark, lawNeed, { inside: !orthoOsm, skip: lawSkip, open: !ORTHO_P.off?.has("shoulderpark") });
     widenLaw(result, lawRows);
   }
   // The lanes are squeezed last (derive/squeeze.js; Bára, test of 2. 12. 2026, Christchurch): what the data tagged above its basic
