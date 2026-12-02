@@ -377,7 +377,7 @@ for (const c of Object.values(CITIES)) if (c.abroad && c.country) { c.art = c.id
 // Brno): by their boundaries (towns-sk.json from ZBGIS, towns-at.json from GISCO's LAU, towns-us.json of DC, towns-ca.json of Toronto), everything else of their
 // state's rest (texts, sources, orthophoto), only the illustrations their own where the state has a set of the town
 // (else the state's). Their sources keep their own territories (towns/slovakia.js, towns/austria.js AREAS).
-const LATE_ART = new Set(["washington", "boston", "bostonmetro", "newyork", "toronto", "sanfrancisco"]); // their states' sets come later (late.js)
+const LATE_ART = new Set(["washington", "boston", "bostonmetro", "newyork", "toronto", "sanfrancisco", "auckland", "wellington", "christchurch"]); // their states' sets come later (late.js)
 // (A late state's module is not loaded yet: its towns without a set of their own draw the state's, New Zealand's.)
 const stateTown = (id, state, view) => ({ ...CITIES[state], id, like: state, view, art: LATE_ART.has(id) || COUNTRIES[CITIES[state].country]?.art[id] ? id : state });
 export const STATE_TOWNS = {

@@ -21,3 +21,18 @@ Vozidla, mobiliář a ilustrace po městech (pravidla o ilustracích jsou v `CLA
 - Zapojení: Paříž a Amsterdam jsou města svých států (`city.js` `STATE_TOWNS` FR a NL, hranice obce z GISCO LAU 2024 v
   `towns-eu.json`, `node tools/build_boundaries.mjs towns eu <LAU.geojson>`); sady `paris` v `countries/FR.js` a
   `amsterdam` v `countries/NL.js`, jinak vše po státu (data, texty, normy, mobiliář). Auta zůstávají ze Streetmixu.
+
+## Nový Zéland (2. 12. 2026)
+
+- Bára 2. 12. 2026: lavička, lampa a autobusy tří měst. Kresby `evaluation/new-zealand/art/draw_*.py` (1 jednotka = 1 cm,
+  měřítko a ukotvení jako Paříž a Amsterdam), přehled `evaluation/new-zealand/art/prehled.png`. Jízda vlevo: řidič vpravo,
+  dveře vlevo. Workflow kreslířka a kritik (Sonnet, kritik porovnával s fotkami z Commons, jména fotek v hlavičkách skriptů),
+  3 kola, známky posledního kola čelo / záď: Auckland 3/3, Wellington 4/3, Christchurch 3/3, lavička a lampa 4/4. Barvy
+  Aucklandu (černá maska čela, stříbrný spodek) a Christchurch (tyrkysový spodek čela, šedý nosič kol) opravené ručně podle fotek.
+- **Auckland** (`app/public/auckland/`): Alexander Dennis Enviro200 v barvách AT Metro (námořnická modř a stříbrná).
+- **Wellington** (`app/public/wellington/`): autobus Metlink ve žluté.
+- **Christchurch** (`app/public/christchurch/`): elektrický autobus Metro v tyrkysové, nosič kol vpředu.
+- **Mobiliář celého státu** (`app/public/new-zealand/`): lamelová lavička podle Cuba Street ve Wellingtonu, pozinkovaný stožár
+  s LED svítidlem podle Queen Street v Aucklandu; ostatní mobiliář český, označníky rakouské. Zapojení `countries/NZ.js art`
+  (sady `new_zealand`, `auckland`, `wellington`, `christchurch`; NZ se načítá pozdě, proto města v `city.js LATE_ART`).
+- Záď aucklandského autobusu bez fotky na Commons (podle čela a známé stavby Enviro200), neověřená.

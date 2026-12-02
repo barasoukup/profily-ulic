@@ -5,7 +5,7 @@
 import { t } from "../i18n.js";
 import { GROUP, fmt } from "../norms.js";
 import { LATE_BOUNDS } from "../late.js";
-import { czechFurniture, TOWN_ART } from "../art.js";
+import { czechFurniture, ownArt, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
 
@@ -80,6 +80,12 @@ const signLabel = (x, own, label) => {
 // No drawings of its own (Bára decides later): the neutral vehicles of generic/, the Czech furniture, the Austrian stop posts.
 const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-post-tram-left", "stop-post-tram-right"].map((k) => [k, `../austria/${TOWN_ART[k]}`]));
 
+// Own drawings (Bára 2. 12. 2026, evaluation/new-zealand/art/): a Wellington-style slatted bench and a plain galvanised LED street
+// light for the whole state, each city's bus in its operator's colours (Auckland AT Metro, Wellington Metlink, Christchurch Metro).
+const nzArt = { ...czechFurniture, ...atPosts, "bench-center": "../new-zealand/bench-center",
+  "lamp-modern-left": "../new-zealand/lamp-left", "lamp-modern-right": "../new-zealand/lamp-right" };
+const BUSES = ["bus-inbound", "bus-outbound"];
+
 /** @type {import("../types.js").Country} */
 export default {
   ...base,
@@ -104,7 +110,8 @@ export default {
   orthoEstimate: true,
   besideMax: 25,
   panorama: false,
-  art: { new_zealand: { ...czechFurniture, ...atPosts } },
+  art: { new_zealand: nzArt, auckland: { ...nzArt, ...ownArt(BUSES) }, wellington: { ...nzArt, ...ownArt(BUSES) },
+    christchurch: { ...nzArt, ...ownArt(BUSES) } },
   socialistLooks: false,
   search: ["photon-nz"],
 };

@@ -1,0 +1,31 @@
+<svg viewBox="0 0 370 930" xmlns="http://www.w3.org/2000/svg">
+  <!-- Typical New Zealand city-centre street light (Auckland, Queen Street type): plain straight pale galvanised pole that
+       continues above the arm, a straight horizontal 2 m arm to the left over the road leaving at a collar, slim silver-grey
+       cobra-style LED head, a strapped sensor box, plain base with a small door. No banner arm, camera bracket or name plate.
+       1 unit = 1 cm, foot on x = 348 as in czechia/lamp-left.svg. -->
+
+    <!-- pole: straight, plain, continues 70 cm above the arm; slim; domed cap -->
+    <path d="M342.5 36 Q348 30 353.5 36 L355.5 826 H340.5Z" fill="#c4c8c9"/>
+    <path d="M350.6 33 Q352.5 34 353.5 36 L355.5 826 H351.8Z" fill="#a3a8aa"/>
+    <!-- arm: straight, horizontal, 2 m, leaves the pole at a collar -->
+    <rect x="150" y="106.5" width="198" height="7" fill="#c4c8c9"/>
+    <rect x="150" y="111" width="198" height="2.5" fill="#a3a8aa"/>
+    <!-- collar where the arm leaves the pole, and a ring lower down -->
+    <rect x="338.5" y="99" width="19" height="22" rx="2" fill="#c4c8c9"/>
+    <rect x="351" y="99" width="6.5" height="22" rx="2" fill="#a3a8aa"/>
+    <rect x="338.5" y="99" width="19" height="3" rx="1.2" fill="#8b9092"/>
+    <rect x="339" y="190" width="18" height="4" rx="1.5" fill="#a3a8aa"/>
+    <!-- strapped sensor box on the road-side face of the pole -->
+    <rect x="330.5" y="282" width="12" height="26" rx="2" fill="#a3a8aa"/>
+    <rect x="339.5" y="282" width="3" height="26" rx="1.2" fill="#8b9092"/>
+    <rect x="339" y="284" width="18" height="2.2" fill="#8b9092"/><rect x="339" y="304" width="18" height="2.2" fill="#8b9092"/>
+    <!-- cobra-style LED head, about 65 cm, pale silver-grey like the arm, arm enters it through a short clamp -->
+    <path d="M154 104 L96 105 Q86 106 85 111 Q85 116 94 117 L152 119 Q158 119 158 112 Q158 104 154 104Z" fill="#c4c8c9"/>
+    <path d="M154 112 L96 113 Q85 113 85 111 Q85 116 94 117 L152 119 Q158 119 158 112Z" fill="#a3a8aa"/>
+    <path d="M98 116.2 L146 117.6" stroke="#dfe5e6" stroke-width="1.6" fill="none"/>
+    <rect x="144" y="101.5" width="10" height="5" rx="1.5" fill="#a3a8aa"/>
+    <!-- slim plain base, small door -->
+    <path d="M340.5 826 L338.5 930 H357.5 L355.5 826Z" fill="#c4c8c9"/>
+    <path d="M351.8 826 H355.5 L357.5 930 H353Z" fill="#a3a8aa"/>
+    <rect x="343.5" y="866" width="8" height="28" rx="1" fill="#a3a8aa" stroke="#8b9092" stroke-width="1"/>
+</svg>

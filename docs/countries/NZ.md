@@ -40,8 +40,9 @@ Stav nasazení: větev `new-zealand`, 1. 12. 2026, nenasazené. Přehled všech 
     soubory z webu NZTA, ale překreslení; zadání přijímalo jen PD, CC0, CC BY a CC BY-SA, a těch pro tyto značky není (PD jsou jen
     neoficiální nebo jiné značky). Atribuce se nevyžaduje; patička zatím značky NZ nejmenuje (text: „traffic signs Wikimedia Commons (NZTA
     sign specifications)“, přidat při dalším překladu patičky).
-- **Bez vlastních ilustrací** (Bára rozhodne později): neutrální vozidla `generic/`, český mobiliář, rakouské označníky; domy
-  západní vzhled bez paneláků (severoamerické domy by potřebovaly kresbu `america.js`).
+- **Vlastní ilustrace** (Bára 2. 12. 2026): autobusy Aucklandu, Wellingtonu a Christchurch a novozélandská lavička a lampa
+  (`docs/illustrations.md`); tramvaj neutrální `generic/`, jinak český mobiliář a rakouské označníky; domy západní vzhled bez
+  paneláků (severoamerické domy by potřebovaly kresbu `america.js`).
 - OSM balík `nz` (celý výřez Geofabriku `australia-oceania/new-zealand/new-zealand`, jen R2; workflow OSM tiles umí výřezy
   `australia-oceania/`). **Před nasazením workflow OSM tiles se `states: nz`** (`docs/deployment.md`). Lokálně balík jen
   Wellingtonu, Aucklandu a Christchurch (`osmium extract`, 32 MB).
