@@ -65,7 +65,7 @@ const tile = (n) => {
   }
   if (tiles.size >= TILES_KEPT) tiles.delete(tiles.keys().next().value);
   // With a timeout: a tile that does not come would otherwise hold the cut up for good.
-  tiles.set(n, fetch(`${TILES_AT}/${n}.json`, { signal: AbortSignal.timeout(TIMEOUT) }).then((r) => (r.ok ? r.text().then(decodeTile) : r.status === 404 ? [] : Promise.reject(new Error(t("gis.osmTileStatus", { status: r.status })))))
+  tiles.set(n, fetch(`${TILES_AT}/${n}.json`, { signal: AbortSignal.timeout(TIMEOUT) }).then((r) => (r.ok ? r.text().then(decodeTile) : r.status === 404 ? fromR2(n) : Promise.reject(new Error(t("gis.osmTileStatus", { status: r.status })))))
     .catch((err) => { tiles.delete(n); throw err; }));
   return tiles.get(n);
 };
@@ -82,6 +82,10 @@ export const OSM_PACK = (() => {
 // (?osm=r2 on the local server: R2 through the server, app/server.mjs /r2osm/, as R2 sends CORS for streetspace.eu only.)
 const PACK_AT = { web: [OSM_R2, "data/osm-pack"], r2: STATIC ? [OSM_R2, OSM_R2_DEV] : ["r2osm"], pack: ["data/osm-pack"] }[OSM_PACK];
 const packs = PACK_AT && new PackSet(PACK_AT, { timeout: TIMEOUT });
+// A tile the local server does not have (a fresh clone without tools/build_osm_data.sh, or a state outside the local
+// extract) comes from the packs on R2 through the server; a tile no pack holds (the sea) has nothing in it.
+let r2 = null;
+const fromR2 = async (n) => (await (r2 ??= new PackSet(["r2osm"], { timeout: TIMEOUT })).tiles([n])).flat();
 
 // OSM elements around a point, from the tiles it touches, lines joined back across them (as the server's localOsm()).
 export async function osmTiles(lat, lon, radius) {

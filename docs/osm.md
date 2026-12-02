@@ -41,5 +41,6 @@ Cloudflare R2 (kbelík `profily-ulic-osm`, `https://data.streetspace.eu/osm/`) a
 kam aplikace sáhne, když R2 neodpovídá. `index.json` vedle nich jmenuje soubor každého státu; týdenní obnova je
 nahrává pod novým jménem s datem. ČR asi 281 MB místo 1,3 GB ve 246 000 souborech, Slovensko 107 MB.
 Lokálně: `node tools/pack_osm_tiles.mjs app/data/osm-tiles app/data/osm-pack/cz.posm` a aplikace s `?osm=balik`
-(soubory z místního serveru) nebo `?osm=r2` (z R2); bez přepínače čte místní server dlaždice jako dřív.
+(soubory z místního serveru) nebo `?osm=r2` (z R2); bez přepínače čte místní server dlaždice jako dřív a dlaždici, kterou nemá
+(čerstvý klon bez `tools/build_osm_data.sh`, stát mimo místní výřez), vezme z balíků na R2 (2. 12. 2026).
 Kontrola balíku proti dlaždicím: `node evaluation/osm_pack_check.mjs <dlaždice> <soubor nebo URL> [samples.json …] --all`.

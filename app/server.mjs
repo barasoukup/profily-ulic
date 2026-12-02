@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { SITES } from "../tools/cities.mjs";
 import { LEGACY } from "./public/legacy-ids.js";
 import { TILE, decodeTile, mergePieces } from "./public/osmtile.js";
+import { PackSet } from "./public/osmpack.js";
 import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKOVANI, PARKING_LAYERS, parkingFields, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./public/queries.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -70,8 +71,18 @@ async function localOsm(lat, lon, radius) {
       } catch {}
     }
   }
-  return lists.length ? JSON.stringify({ source: "local", elements: mergePieces(lists) }) : null;
+  if (lists.length) return JSON.stringify({ source: "local", elements: mergePieces(lists) });
+  // No local tile here (a fresh clone without tools/build_osm_data.sh, or a place outside the local extract): the packs
+  // the web reads, on R2.
+  r2packs ??= new PackSet(["https://data.streetspace.eu/osm"], { timeout: TIMEOUT });
+  const names = [];
+  for (let ix = Math.floor((lon - dLon) / TILE); ix <= Math.floor((lon + dLon) / TILE); ix++) {
+    for (let iy = Math.floor((lat - dLat) / TILE); iy <= Math.floor((lat + dLat) / TILE); iy++) names.push(`${ix}_${iy}`);
+  }
+  const els = await r2packs.tiles(names);
+  return els.length ? JSON.stringify({ source: "local", elements: mergePieces(els) }) : null;
 }
+let r2packs = null;
 
 // Tram track axes, barriers and slopes of the technical map (queries.js); with layer = TM_POINTS its
 // points (traction poles, stop poles, bollards, trees, poles without wires).
