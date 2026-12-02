@@ -121,6 +121,12 @@ export default {
   // in CZ.js.)
   halfKerbNote: (free, need) => t("common.parkingHalfSidewalkOsm", { free, need }),
   parkGuess: true,
+  // The floors of a house of no known floors or height, by its look (countries/NZ.js: low outside the CBDs); undefined: the look's own.
+  houseFloors: () => undefined,
+  // May the model's estimate put cars on the kerb (half or fully on the sidewalk or green strip; ai-kerbs.js parkFromAi)? Data
+  // (OSM on_kerb, a city's inventory) say it wherever they do; New Zealand forbids it (Road User Rule 6.14) and takes only the
+  // cars in the roadway.
+  parkOnKerb: true,
   // The group of a street from its OSM class where there is no class of the city's own (derive.js).
   roadClassFromOsm: false,
   // The width rules (rules.js): the minimum and basic width of a part, the one-way street with contraflow cyclists

@@ -6,7 +6,9 @@ import { t } from "../i18n.js";
 import { GROUP, fmt, turnOnly } from "../norms.js";
 import { LATE_BOUNDS } from "../late.js";
 import { czechFurniture, ownArt, TOWN_ART } from "../art.js";
-import { northAmericaLook, northAmericaDetails } from "../house-looks-america.js";
+import { northAmericaLook, northAmericaDetails, NA_DOWNTOWNS } from "../house-looks-america.js";
+import { inOldTown, placeOf } from "../house-looks.js";
+import { offOf } from "../flags.js";
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
 
@@ -88,6 +90,23 @@ const nzArt = { ...czechFurniture, ...atPosts, "bench-center": "../new-zealand/b
   "lamp-modern-left": "../new-zealand/lamp-left", "lamp-modern-right": "../new-zealand/lamp-right" };
 const BUSES = ["bus-inbound", "bus-outbound"];
 
+// The floors of a house NZ's data say nothing about (Bára's test of 2. 12. 2026: Christchurch, Picton Avenue, a ground-floor hall drawn
+// as a four-storey brick block; Napier, Dalton Street, an office of five floors): the tall looks' defaults (4–5 floors, North
+// American downtowns) belong in the CBDs (house-looks-america.js NA_DOWNTOWNS) only; outside them a house of no known floors is
+// low, one floor for a big footprint (a hall, a shop, a shed), else two. Floors, height or a flat's own kind in OSM decide as
+// before. ?off=nzlowfloors.
+const off = offOf("PROFILY_OPTS");
+const NZ_TALL_LOOKS = new Set(["brickblock", "slab", "podium", "tenement", "glasstower", "office_block"]);
+const NZ_FLATS = new Set(["apartments", "dormitory", "condominium", "hotel"]);
+const NZ_BIG_FOOTPRINT = 450; // m²
+const lowRise = (info) => !off("nzlowfloors") && !inOldTown(NA_DOWNTOWNS, placeOf(info)) && !NZ_FLATS.has(info?.type);
+function nzHouseLook(style, info, n, city) {
+  const look = northAmericaLook(style, info, n, city);
+  // A big building of no known kind, floors or office use is a hall or a shop, not the brick apartment block.
+  return look === "brickblock" && !n && !info?.type && !info?.office && info?.footprint > NZ_BIG_FOOTPRINT && lowRise(info) ? "stripmall" : look;
+}
+const nzHouseFloors = (info, look) => (NZ_TALL_LOOKS.has(look) && lowRise(info) ? (info?.footprint > NZ_BIG_FOOTPRINT ? 1 : 2) : undefined);
+
 /** @type {import("../types.js").Country} */
 export default {
   ...base,
@@ -101,6 +120,17 @@ export default {
   freeLane: 3,
   halfKerbNote: (free, need) => t("country.nz.parkingHalfSidewalkOsm", { free, need }),
   parkGuess: true,
+  // No cars on the footpath (Rule 6.14, halfKerbNote above): the model's estimate reads cars standing at a green strip or the
+  // sidewalk (Auckland, Picton Street: "half on the sidewalk") as roadway cars only. ?off=nzkerbpark.
+  parkOnKerb: false,
+  // Kerbside parking is allowed on any NZ road unless signed otherwise (Land Transport (Road User) Rule 2004 part 6: only
+  // stopping on a footpath, a cycle lane, near junctions and crossings is banned; broken yellow lines and clearways mark the
+  // exceptions), and collectors and arterials of the towns (OSM tertiary, secondary: Picton Avenue, Wakefield Street)
+  // carry parked cars along the unmarked kerb. Bára's test of 2. 12. 2026: a leftover of 3-5 m on those was drawn as a "hard
+  // strip" (shoulder). So the estimate runs on them as in the USA; primary and trunk roads stay out (clearways, no kerb
+  // parking). ?off=nzparkroads.
+  parkGuessRoads: new Set(["residential", "unclassified", "tertiary", "secondary"]),
+  parkGuessRoadsSwitch: "nzparkroads",
   parkByCycleLane: true,
   roadClassFromOsm: true,
   limits: limitsNZ,
@@ -119,7 +149,8 @@ export default {
   livingStreet: "shared",
   // The houses (Bára 2. 12. 2026: the Central European house of the 19th century does not fit): North America's looks and
   // drawings (house-looks-america.js; the timber villa, the main-street shop, offices in the CBDs of NA_DOWNTOWNS).
-  houseLook: northAmericaLook,
+  houseLook: nzHouseLook,
   houseDetails: northAmericaDetails,
+  houseFloors: nzHouseFloors,
   search: ["photon-nz"],
 };
