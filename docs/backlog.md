@@ -379,6 +379,12 @@ Co rozhodne Bára, je označeno **(Bára)**.
   poskytovateli?; (8) překlady strojové, sv.js cituje færdselsloven volně jako „trafiklagen“.
 
 ## Nasazení a provoz
+
+- **Ortofoto Saska-Anhaltska nejde (zjištěno 2. 12. 2026, na webu i lokálně):** brána `geodatenportal.sachsen-anhalt.de`
+  posílá dvě hlavičky `Access-Control-Allow-Origin` (`*` a adresu stránky), prohlížeč obrázek odmítne a profil je jen
+  odhad z OSM. Stejně odpovídá i druhá služba `ST_LVermGeo_DOP_WMS_OpenData` (vrstva `lsa_lvermgeo_dop20_2`), celostátní
+  `sgx.geodatenzentrum.de/wms_dop` vrací 403. 17. 11. fungovalo, chyba je na jejich straně. Možnosti: napsat LVermGeo ST,
+  nebo vést obrázky přes vlastní Worker (nasazuje Bára).
 - „no_data“ v pokrytém městě (1. 12. 2026, 15:30): dvě relace v Paříži, 20 kliknutí po sobě a všechna bez dat OSM
   (`cut-core.js` findStreet: prázdné `osm.elements`), i odkaz na Rivoli. Jiní návštěvníci ve stejné minutě Paříž i Kodaň
   měli, takže nejde o výpadek, ale o jejich prohlížeč nebo síť (blokovaná doména dlaždic?). Návštěvník přitom nejspíš
