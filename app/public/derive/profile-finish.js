@@ -7,6 +7,7 @@ import { inside } from "./geometry.js";
 import { carveKerbParking, markIslands, mergeParking, perpDepth } from "./parking.js";
 import { buildingAt, centreKm, gableToStreet } from "./buildings.js";
 import { aisleOrient, toSegment } from "./output.js";
+import { mergeSlivers } from "./slivers.js";
 
 const WALK_FRONT = 6; // m: a wider paving before a house is a yard read as a sidewalk
 const ARCADE_COVER = new Set(["arcade", "colonnade", "building_arcade"]);
@@ -112,7 +113,7 @@ export function markSurfaces(ctx) {
 export function profileOf(ctx) {
   const { withItems, edges, runs, axisT, roads, kept, forks, kerbNotes } = ctx;
   return {
-    segments: aisleOrient(withItems.reverse().map(toSegment)),
+    segments: aisleOrient((ORTHO_P.off?.has("slivers") ? withItems : mergeSlivers(withItems)).reverse().map(toSegment)),
     edges: { ...edges },
     runs,
     axisT,

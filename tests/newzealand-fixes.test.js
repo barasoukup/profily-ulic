@@ -38,7 +38,7 @@ test("cyklostezka z OSM u obruby: pruh chodníku pod 0,6 m mezi nimi se nekresl�
   const st = { nt, nu, res, t0, L, G: new Float32Array(nt * nu), S: new Float32Array(nt * nu).fill(8), fine: true };
   const make = () => deriveProfile({ center: [0, 0], dir: [0, 1], half: 40, osm, frame, way: road, polys: orthoOsmPolys({ osm, frame, dir: [0, 1], way: road, st }) });
   const order = (p) => p.segments.map((s) => s.type).join(" ");
-  assert.match(order(withOff("trackgap", make)), /cycle_track sidewalk lane/, "dřív: pruh chodníku mezi cyklostezkou a obrubou");
+  assert.match(order(withOff("trackgap,slivers", make)), /cycle_track sidewalk lane/, "dřív: pruh chodníku mezi cyklostezkou a obrubou");
   assert.match(order(make()), /cycle_track lane/, order(make()));
 });
 
