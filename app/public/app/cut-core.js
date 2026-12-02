@@ -409,7 +409,7 @@ function lanesAndParking(cx) {
     // A strip the law estimated, gone back to the roadway, keeps the lane's cap there too (as in a map's roadway below;
     // evaluation/archive/unification, Slovakia: Royova in Bratislava, one lane of 6 m).
     const old = ORTHO_P.off?.has("parkshare");
-    if (parkFromAi(result, aiPark, { ...parkSkip(tags, along, inZps === true || parking.length > 0), old }) > 0 && !old) capWideLanes(result.segments, tags);
+    if (parkFromAi(result, aiPark, { ...parkSkip(tags, along, inZps === true || parking.length > 0), old, noKerb: country.parkOnKerb === false && !ORTHO_P.off?.has("nzkerbpark") }) > 0 && !old) capWideLanes(result.segments, tags);
   }
   // In a surface map's roadway (mapFill above) the same, but never over the map's own sidewalk or green (inside).
   const mapPark = mapCut && aiParking(mapCut);

@@ -187,7 +187,11 @@ function addOsmCycleTracks(cx) {
       const lo = edgeT.filter((t) => t < w.t - 0.3 && t > w.t - width / 2 - 0.5).at(-1) ?? w.t - width / 2;
       const hi = edgeT.filter((t) => t > w.t + 0.3 && t < w.t + width / 2 + 0.5)[0] ?? w.t + width / 2;
       const clip = (t) => (sg < 0 ? Math.min(Math.max(t, f ?? -Infinity), kerb) : Math.max(Math.min(t, f ?? Infinity), kerb));
-      const [a, b] = [clip(lo), clip(hi)];
+      let [a, b] = [clip(lo), clip(hi)];
+      // A track a sliver away from the kerb lies at it: the kerb is read on the image or from OSM's lanes to some 0.5 m, and a
+      // strip of "sidewalk" between them is no walkway (Wellington, Adelaide Road: 0.35 m of sidewalk beside the kerb
+      // and the separated cycleway; Bára's test of 2. 12. 2026). ?off=trackgap.
+      if (!P.off?.has("trackgap") && Math.abs(sg < 0 ? kerb - b : a - kerb) < TRACK_GAP) { if (sg < 0) b = kerb; else a = kerb; }
       // A path shared with walkers is a sidewalk-like part (702: derive.js sidewalkUse makes it C 9 / C 10), not a cycle track.
       if (b - a >= 0.8) polys.push(OSM_SHARED(w.tags) ? rect(702, "stezka pro chodce a cyklisty (OSM)", a, b) : rect(703, "cyklostezka (OSM)", a, b));
     }
@@ -210,6 +214,7 @@ function addOsmWalkAreas(cx) {
     }
   }
 }
+const TRACK_GAP = 0.6; // m: the strip between the kerb and an OSM cycle track that is closed (addOsmCycleTracks)
 const WALK_AREA_PART = 0.8; // m: a narrower stretch of a walking area is a sliver (an edge, a corner), no part
 
 // The areas of a national map beside the street.

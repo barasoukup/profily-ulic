@@ -330,7 +330,7 @@ export function parkFromAi(result, pAt, skip = {}) {
     // a little off; Charbulova in Brno).
     // skip.inside (a surface map's roadway, app.js mapFill): the map measured what lies beyond its kerb, only the cars in
     // the roadway count.
-    if (skip.inside) b = 0;
+    if (skip.inside || skip.noKerb) b = 0; // noKerb: a state that bans parking on the footpath (countries/<ISO>.js parkOnKerb)
     else if (!KERBSIDE.has(N?.type)) { a += b; b = 0; }
     if (a < 0.6 && b < 0.6) {
       // No cars at this kerb: a strip the law estimated goes back to the lane. In a surface map's roadway (inside) none

@@ -74,8 +74,12 @@ export function classifyRuns(ctx) {
     // Special stalls (ZTP, deliveries…) before the plain sections that contain them.
     ...parking.filter((p) => p.kind !== "useky").map((p) => ({ ...p, code: TSK_CODES[p.kind] || TSK_PARKING, use: p.kind })),
     ...parking.filter((p) => p.kind === "useky").map((p) => ({ ...p, code: TSK_PARKING, orient: p.orient || orientFromStalls(p, dir) })),
-    ...osmOutdoorPolygons(osm, frame),
+    // A restaurant terrace mapped over street parking does not squeeze the stalls (Nelson, Trafalgar Street: angled bays of
+    // 1.35 m beside a terrace of 3.45 m, Bára's test of 2. 12. 2026): the parking, which the data say is there, comes first
+    // and the terrace keeps what is left. ?off=seatpark: the terrace first.
+    ...(ORTHO_P.off?.has("seatpark") ? osmOutdoorPolygons(osm, frame) : []),
     ...(osmParking ? osmParkingPolygons(osm, frame, way) : []),
+    ...(ORTHO_P.off?.has("seatpark") ? [] : osmOutdoorPolygons(osm, frame)),
     ...polys,
   ])));
   let runs = classifyAll(true);

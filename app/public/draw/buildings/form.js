@@ -1,6 +1,6 @@
 // The shape of a house: floors, storey heights, roof, gable; the height of an edge. Side outline in cm.
 import { AMERICA } from "../../houses-america-spec.js";
-import { city } from "../../city.js";
+import { city, country } from "../../city.js";
 import { houseHash, LOOKS, unknownFloors } from "../../house-looks.js";
 import { BASE_STYLE, buildingStyle, houseDetails, IPR_ROOF, MED_LOOKS, pitchedLow } from "./style.js";
 import { buildingHeight, buildingLevels, edgeInfo, heightFloors } from "./info.js";
@@ -69,7 +69,7 @@ const FRIEZE = { pitched: 145, burgher_house: 130, socialist_realist: 180, brick
 function americaForm(info, kind) {
   const A = AMERICA[kind], h = buildingHeight(info), lv = buildingLevels(info);
   const k = A.groundK || 1;
-  const n = Math.max(1, lv?.n || (h ? Math.max(1, Math.round((h * 100 - A.base - A.attic) / A.storey)) : A.floors));
+  const n = Math.max(1, lv?.n || (h ? Math.max(1, Math.round((h * 100 - A.base - A.attic) / A.storey)) : country.houseFloors?.(info, kind) ?? A.floors));
   const s0 = info?.height ? (info.height * 100 - A.base - A.attic) / (n - 1 + k) : A.storey;
   const storey = Math.min(A.storey * 1.5, Math.max(A.storey * 0.7, s0));
   const ground = A.base + storey * k;
@@ -83,7 +83,7 @@ export function buildingForm(info, kind) {
   const style = BASE_STYLE[kind] || kind;
   const lv = buildingLevels(info);
   const h = buildingHeight(info);
-  const n = style === "hall" || kind === "church_house" || kind === "garage_house" ? 1 : Math.max(1, lv?.n || heightFloors(h) || abroadFloors(info, kind) || DEFAULT_FLOORS[kind]);
+  const n = style === "hall" || kind === "church_house" || kind === "garage_house" ? 1 : Math.max(1, lv?.n || heightFloors(h) || country.houseFloors?.(info, kind) || abroadFloors(info, kind) || DEFAULT_FLOORS[kind]);
   let roofRows = style !== "hall" && kind !== "church_house" && kind !== "garage_house" && lv?.roof && lv.cornice ? Math.min(lv.roof, n - 1) : 0;
   // A Haussmann house always has its zinc mansard: one floor of its seven, two from seven floors.
   if (kind === "haussmann" && !roofRows && n >= 3) roofRows = n >= 7 ? 2 : 1;

@@ -125,7 +125,9 @@ const PARK_GUESS = new Set(["residential", "unclassified"]);
 const GUESS_PARK_W = 2; // estimated parallel parking strip (m)
 // The classes of a state's own practice (countries/<ISO>.js parkGuessRoads; the USA: kerbside parking on avenues too, Bára
 // 1. 12. 2026). ?off=usparkroads: the shared classes.
-const parkGuessRoads = () => (country.parkGuessRoads && !ORTHO_P.off?.has("usparkroads") ? country.parkGuessRoads : PARK_GUESS);
+// A state's own switch (countries/<ISO>.js parkGuessRoadsSwitch; the USA usparkroads, New Zealand nzparkroads).
+const parkRoadsOff = () => ({ usparkroads: ORTHO_P.off?.has("usparkroads"), nzparkroads: ORTHO_P.off?.has("nzparkroads") })[country.parkGuessRoadsSwitch];
+const parkGuessRoads = () => (country.parkGuessRoads && !parkRoadsOff() ? country.parkGuessRoads : PARK_GUESS);
 
 // § 25 of act 361/2000 Sb. (silniční provoz): a parked car leaves a lane at least LAW_LANE wide free for each
 // direction (odst. 3) and keeps LAW_RAIL from the nearest tram rail (odst. 2, from 5 to 19 h).
