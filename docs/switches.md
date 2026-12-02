@@ -122,7 +122,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?zaragoza=0` | zapnuto | Zaragoza: mapa povrchů (dlažby 2017). | 2026-11-23 | `evaluation/spain/ab/REPORT.md` |
 | `?zbgis=0` | zapnuto | Slovensko: plochy a šířky ze ZBGIS. | 2026-11-16 | `evaluation/slovakia/REPORT.md` |
 
-## Volby uživatele a srovnávací přepínače (8)
+## Volby uživatele a srovnávací přepínače (9)
 
 Jazyk, město, odkud číst OSM, sítě pod zemí a srovnávací přepínače.
 
@@ -136,6 +136,7 @@ Jazyk, město, odkud číst OSM, sítě pod zemí a srovnávací přepínače.
 | `?ortho=0` | `zapnuto` | Pruhy a krajnice z čar na ortofotu; vypnuto: profil z pravidel. | 2026-11-11 | – |
 | `?osm=r2|pack` | `web: R2 a záloha na Pages, lokálně dlaždice` | Odkud se čtou balíky OSM (R2, soubory lokálního serveru). | 2026-11-16 | `evaluation/osm-r2/REPORT.md` |
 | `?surfacemap=0` | `zapnuto` | Odhad z ortofota a OSM i tam, kde odpovídá technická mapa (porovnání obou). | 2026-11-18 | – |
+| `?units=m|ft` | `podle státu (USA stopy, jinde metry)` | Jednotky šířek v profilu: m metry, ft stopy (Bára 2. 12. 2026, podnět z Redditu). | 2026-12-02 | – |
 
 ## Pokusy (vypnuté, čekají na rozhodnutí) (1)
 

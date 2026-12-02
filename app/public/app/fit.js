@@ -74,7 +74,7 @@ export function fitLabels(box) {
     const widths = [...svg.querySelectorAll("text.lbl-w")];
     for (const t of widths) { t.dataset.full ??= t.textContent; t.dataset.row = 0; }
     const bare = widths.some((t) => t.dataset.full.length * 0.56 * LABEL_PX["lbl-w"] * k > Number(t.dataset.w));
-    for (const t of widths) t.textContent = bare ? t.dataset.full.replace(/ m$/, "") : t.dataset.full;
+    for (const t of widths) t.textContent = bare ? t.dataset.full.replace(/ (m|ft)$/, "") : t.dataset.full;
     for (const t of svg.querySelectorAll("text.lbl-floor")) {
       // Floors over a slim building: the height is left out before the label runs into A/B.
       t.dataset.full ??= t.textContent;

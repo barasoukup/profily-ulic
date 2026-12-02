@@ -1,5 +1,7 @@
 // The primitives of the drawing: SVG elements, the sizes (cm), the earth drop under the street, clip ids, stacked export.
 import { num } from "../i18n.js";
+import { country } from "../city.js";
+import { flag } from "../flags.js";
 
 export const NS = "http://www.w3.org/2000/svg";
 export const GROUND = 760; // roadway surface
@@ -19,7 +21,9 @@ export const el = (name, attrs = {}, parent) => {
   return e;
 };
 
-export const fmt = (m) => num(m) + " m";
+// A width as the profile shows it: metres, or feet in a state that measures in them (country.units, ?units=m|ft).
+const feetOn = () => (flag("units") || country.units) === "ft";
+export const fmt = (m) => (feetOn() ? `${num(m / 0.3048, 1).replace(/[,.]0$/, "")} ft` : num(m) + " m");
 export const totalWidth = (p) => p.segments.reduce((a, s) => a + s.width, 0);
 
 // anchor: the picture's x (its own units) that stands at cx; the middle when not given.

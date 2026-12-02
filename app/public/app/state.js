@@ -1,6 +1,7 @@
 // The state of the page (the mode, the Stav and Návrh profiles, the cut) and the few small things every part of the app
 // needs. app.js was split by its sections on 28. 11. 2026 (code-health plan, step 13a: code only moved).
-import { t as tr, num } from "../i18n.js";
+import { t as tr } from "../i18n.js";
+import { fmt } from "../draw/svg.js";
 
 export const state = {
   mode: "existing",
@@ -30,7 +31,8 @@ export const streetName = (c) => c?.name || (c?.wayId ? tr("app.unnamedStreet") 
 // Stav is for looking at the street as it is; its data can be corrected only after "Opravit data"
 // (state.fixing), so nothing changes by accident. Návrh is always editable.
 export const canEdit = () => state.mode === "proposal" || (state.mode === "existing" && state.fixing);
-export const fmtM = (v) => `${num(v)} m`;
+// A width in the page's texts as in the profile: metres, or feet in the United States (draw/svg.js fmt).
+export const fmtM = fmt;
 
 // render() lives in view.js, which imports the parts that call it (the editor, the history, the cut…): they call it from
 // here, and view.js registers it, so no import cycle (code-health plan, step 13a).

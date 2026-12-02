@@ -458,6 +458,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Nápady (Bára zatím nevybrala)
 
+- **Podnět z Redditu (r/urbanism, 2. 12. 2026):** čtenář si podíly prostoru americké ulice spočítal ručně (předprostor
+  domů a schody, chodník, stání, pruhy).
+  - Panel „Podíl prostoru ulice“ zviditelnit (na mobilu je hluboko pod profilem) a předprostor domu (schody, odstup,
+    předzahrádka) v něm ukázat zvlášť, ne jako zeleň.
+  - Stopy (`?units=ft`, v USA výchozí od 2. 12. 2026) ukazuje profil, nadpis, panely a texty stránky; pole šířky v
+    editoru a poznámky odvození jsou dál v metrech. Doplnit zadávání ve stopách a přepínač jednotek v nabídce.
+
 - Srovnávat a přepínat normy různých států, aby byly vidět rozdíly přístupů (Bára 20. 11. 2026).
 - Výšky povrchu v profilu (DMR 5G, výškové body), jedna strana ulice výš než druhá (Bára 12. 11. 2026).
 - Zóny a rychlosti po pruzích z OSM, povrch, názvy zastávek MHD, přechody.

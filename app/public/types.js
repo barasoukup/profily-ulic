@@ -252,6 +252,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {number} freeLane the free lane the law leaves beside parked cars (m per direction)
  * @property {Set<string>} [parkGuessRoads] the OSM highway classes the parking estimate runs on (else residential, unclassified)
  * @property {boolean} panorama Mapy.com panoramas
+ * @property {"m" | "ft"} units the widths in the profile: metres or feet
  * @property {object} art the state's illustrations by city id
  * @property {boolean|((city: any) => boolean)} socialistLooks
  * @property {string[]} search the search services besides RÚIAN

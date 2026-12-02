@@ -151,6 +151,7 @@ export default {
   besideMax: null,
   // Mapy.com's panoramas (app.js): only in Czechia (CZ.js).
   panorama: false,
+  units: "m", // the widths in the profile: "m", or "ft" (feet, the United States; ?units=m|ft overrides)
   // What a cut lacks when its lines do not answer (sources.js outage), marked for t().
   linesMissing: mark("country.default.tracksFencesSlopes"),
   // The state's illustrations (profile.js): the sets of its cities by their id, its own set by the id of its rest
