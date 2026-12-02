@@ -4,8 +4,12 @@
 import { city } from "./city.js";
 import { t } from "./i18n.js";
 
-// A part's name: the hatched strip of a roadway (V 13) is a krajnice drawn so, named by what it is.
-export const partLabel = (s) => (s?.hatched ? t("types.hatchedArea") : TYPES[s?.type]?.label || s?.type);
+// A part's name: the hatched strip of a roadway (V 13) is a krajnice drawn so, named by what it is; a lane of an obytná
+// or sdílená zóna by its zone (Bára 2. 12. 2026: a living street's lane is no "jízdní pruh"; zones.js, the state's livingStreet).
+const ZONE_NAMES = { home: () => t("app.zoneHome"), shared: () => t("app.zoneShared") };
+const ZONE_PARTS = new Set(["lane", "sharrow_lane", "access_road"]);
+export const partLabel = (s) => (s?.hatched ? t("types.hatchedArea")
+  : ZONE_NAMES[s?.zone] && ZONE_PARTS.has(s.type) ? ZONE_NAMES[s.zone]() : TYPES[s?.type]?.label || s?.type);
 export const TYPES = {
   sidewalk: { label: t("common.sidewalk"), color: "#d6d1c4", raised: true, sprite: "people" },
   sidewalk_bikes: { label: t("types.sidewalkCyclingAllowed"), color: "#d9c9c0", raised: true, sprite: "people", withBike: true },
