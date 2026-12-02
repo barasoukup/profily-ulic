@@ -1,138 +1,152 @@
-# Měření přesnosti a test nového zdroje
+# Accuracy measurement and testing a new source
 
-Univerzální měření přesnosti, A/B test zdroje a výsledky po státech.
+Universal accuracy measurement, A/B test of a source and results by state.
 
-## Měření přesnosti (Bára 17. 11. 2026, přeměřeno 24. 11. 2026)
+## Accuracy measurement (17. 11. 2026, re-measured 24. 11. 2026)
 
-- Jedna univerzální metoda pro všechny státy: skill `measure-accuracy`, kód a zpráva `evaluation/universal/`.  Hodnotí složení uličního prostoru, pak šířku; jen řezy s fotkou
-  z ulice (Mapillary, v Česku i Mapy.com).
-- Pravidla od 24. 11. 2026 ve **všech** státech (všechny řádky počítá jedna metoda): strana bez fasády se srovnává šířkou
-  i složením jen po okraj ulice, za ním se nehodnotí nic, ani zeleň (konec u obruby je pro uživatele správně, zelený pás
-  za obrubou Bára zamítla, `evaluation/ortho-osm/green-strip/REPORT.md`); řezy na `service=driveway`, `parking_aisle` a
-  `drive-through` se vynechají (značka cesty z balíku OSM státu, `results/sluzebni-<iso>.json`; `BRIEF.md`).
-- Přesbíráno 25. 11. 2026 (stejná posouzení, 467 řezů přesně na posouzeném místě, kód b4b8964, `results/staty.md`):
-  shoda složení CZ 58 %, SK 84 %, AT 58 %, DE 57 %, CH 62 %, LI 69 %, NL 59 %, BE 47 %, LU 51 %, PL 65 %, FR 58 %, ES 56 %,
-  PT 64 %, CY 55 %, MT 58 %, IT 56 %, EE 44 %, SI 62 %, LT 75 %, FI 52 %, DK 59 % (FI a DK posuzoval Opus, ne Sonnet). Sdílené změny
-  24.–25. 11. (mapFill, lawlanes, parkshare, křižovatky a osy, widereach) zapnuté proti vypnutým v témže sběru: 59 ze 402 řezů
-  jinak, lépe 9, hůř 10, celkem 58 → 58 %; 226 nových ulic naslepo: mapFill 8 : 7 (Zaragoza 0 : 4, jinde 8 : 3), lawlanes 7 : 8.
-  Nalezené chyby (piktokoridor, `markIslands`, jednosměrka na dva pruhy) opravené 25. 11. (7af8747, AT 60 %, ES 55 %, PT 65 %). Na 571 nových
-  ulicích `lawlanes` proti vypnutému 34 : 21 (složení 11 : 11, šířky 23 : 10), oficiálně 1 : 3 beze změny shody: zůstává zapnuté, rozhodne Bára
-  (`evaluation/archive/unification/measure2/REPORT.md`). SK odhad stání zapnutý 12 : 7, bez `lawlanes` 16 : 11.
-- Přeměření 24. 11. 2026 (předchozí řádky v `evaluation/universal/REPORT.md`):
-  CZ a PL přesbírané týž večer: CZ po opravě čtení DTM krajů po JVF DTM 1.5 (63b9726; řezy s DTM krajů 34 → 51 %, Praha,
-  Brno, Plzeň, Jihlava 68 %), PL po návratu ortofota Geoportalu (ortofoto ve 23 z 29 řezů). Před → po a výklad v
-  `evaluation/universal/REPORT.md` (oddíl 24. 11.). CZ znovu 25. 11. s doplněním kolem mapy i v Česku: 58 % beze změny
-  (2 ze 40 řezů jinak, olomouc-4 lépe).
-- Přesnější pokyn posuzovatelům (25. 11. 2026, `BRIEF.md`: každá část od 0,5 m i pásy trávy u obruby, stání podle pruhu, ne podle
-  aut): 40 evropských řezů 54 → 55 %, kontrola starým pokynem 50 % (šum posuzovatelů); doporučení: staré státy neposuzovat
-  znovu, pokyn používat dál (Bára rozhodne; `evaluation/universal/REPORT.md`).
-- Doplnění kolem mapy povrchů (mapFill: stání z aut modelu ve vozovce mapy, zákonný pruh bez aut zpět, OSM stání smí
-  ubrat pruhům 0,3 m) platí od 25. 11. 2026 ve všech státech i v Česku, příznak státu zrušen, vypíná jen `?off=mapfill`
-  (Bára: výjimka jen s měřením). A/B 90 nových českých řezů: změna 7, lépe 6 : 2 (kraje 4 : 1, Praha 1 : 0, Brno 1 : 1),
-  `evaluation/archive/mapfill-cz/REPORT.md`.
-- Sjednocení výjimek (Bára 24. 11. 2026: co nejvíc sdíleně, výjimka jen s měřením nebo rozdílem zákona, norem a dat;
-  `evaluation/archive/unification/AUDIT.md`, `REPORT.md`): `besidePassport` všude (i CZ), osy OSM, obslužné cesty a ústí uliček jako křižovatky
-  všude i v Praze (`city.fix` zrušené, `evaluation/archive/unification/praha/REPORT.md`; plocha uličky jen pro ulici, do které ústí, kliky `evaluation/clicks/REPORT.md`: oprava naslepo 17 : 2, obslužné cesty zůstávají, limit posunu nezapnutý; po změně pravidel umístění `node evaluation/clicks/collect.mjs`), delší dosah dálnic a hlavních ulic jedním pravidlem dat řezu (`app.js widerSides`,
-  příznaky `wideRoads`/`wideStreets` zrušené), oprava stání z modelu u zákonného pruhu (`?off=parkshare`). Zákonný odhad
-  stání platí i na Slovensku (25. 11.: jeho prohry byly z chyby sdíleného kódu, zákonný pruh ležel ve vozovce dřív, než se měřily
-  pruhy; teď pruhy napřed, `ai-kerbs.js lawKerbs`, `?off=lawlanes`, A/B oprava 13 : 6, SK se zákonem 6 : 7 a CZ 5 : 5,
-  `evaluation/archive/unification/slovakia-parking/REPORT.md`); výjimku stání má jen Monako (zákon). Uložený řez (`#rez=`, vložená
-  poloha s azimutem) se otevře přesně tam, kde byl uložen (`derive.js placeCut`), pravidla křižovatek a středu dvou vozovek
-  posouvají jen kliknutí. Odkaz nese i cestu OSM (`#rez=lat,lon,azimut,vlevo,vpravo,way`, azimut na 0,1° od 25. 11. 2026; `share.js`, `derive.js savedStreet`);
-  starý odkaz nebo zaniklá cesta: nejbližší ulice jako dřív.
+- One universal method for all states: skill `measure-accuracy`, code and report in `evaluation/universal/`. It evaluates the
+  composition of the street space first, then the width; only cuts with a street photo (Mapillary, in Czechia also Mapy.com).
+- Rules since 24. 11. 2026 in **all** states (one method counts every row): a side without a facade is compared, in width and
+  in composition, only up to the edge of the street, and nothing behind it is evaluated, not even greenery (ending at the kerb
+  is right for the user; a green strip behind the kerb was rejected, `evaluation/ortho-osm/green-strip/REPORT.md`); cuts on
+  `service=driveway`, `parking_aisle` and `drive-through` are left out (the way marker comes from the state's OSM pack,
+  `results/sluzebni-<iso>.json`; `BRIEF.md`).
+- Collected again on 25. 11. 2026 (the same judgements, 467 cuts exactly at the judged place, code b4b8964, `results/staty.md`):
+  composition agreement CZ 58 %, SK 84 %, AT 58 %, DE 57 %, CH 62 %, LI 69 %, NL 59 %, BE 47 %, LU 51 %, PL 65 %, FR 58 %,
+  ES 56 %, PT 64 %, CY 55 %, MT 58 %, IT 56 %, EE 44 %, SI 62 %, LT 75 %, FI 52 %, DK 59 % (FI and DK were judged by Opus, not
+  Sonnet). Shared changes of 24.–25. 11. (mapFill, lawlanes, parkshare, junctions and axes, widereach) switched on against off in
+  the same collection: 59 of 402 cuts differ, better 9, worse 10, overall 58 → 58 %; 226 new streets blind: mapFill 8 : 7
+  (Zaragoza 0 : 4, elsewhere 8 : 3), lawlanes 7 : 8. Bugs found (sharrow, `markIslands`, a one-way street split into two
+  lanes) fixed 25. 11. (7af8747, AT 60 %, ES 55 %, PT 65 %). On 571 new streets `lawlanes` against off 34 : 21 (composition
+  11 : 11, widths 23 : 10), officially 1 : 3 with no change in agreement: it stays on, the maintainer decides
+  (`evaluation/archive/unification/measure2/REPORT.md`). SK parking estimate on 12 : 7, without `lawlanes` 16 : 11.
+- Re-measurement of 24. 11. 2026 (earlier rows in `evaluation/universal/REPORT.md`):
+  CZ and PL collected again the same evening: CZ after fixing the reading of regional DTM (digital technical map) through the
+  JVF DTM 1.5 (63b9726; cuts with regional DTM 34 → 51 %, Prague, Brno, Plzeň, Jihlava 68 %), PL after the return of the
+  Geoportal orthophoto (orthophoto in 23 of 29 cuts). Before → after and the explanation in `evaluation/universal/REPORT.md`
+  (section 24. 11.). CZ again on 25. 11. with the fill around the map in Czechia too: 58 % unchanged (2 of 40 cuts differ,
+  olomouc-4 better).
+- More precise instruction for the judges (25. 11. 2026, `BRIEF.md`: every part from 0.5 m and also grass strips at the kerb,
+  parking by lane, not by cars): 40 European cuts 54 → 55 %, a check with the old instruction 50 % (judge noise);
+  recommendation: do not judge the old states again, keep using the instruction (the maintainer decides;
+  `evaluation/universal/REPORT.md`).
+- The fill around the surface map (mapFill: parking from the model's cars in the map roadway, the legal lane without cars
+  back, OSM parking may take 0.3 m from lanes) applies since 25. 11. 2026 in all states including Czechia, the state flag is
+  removed, only `?off=mapfill` switches it off (an exception only with a measurement). A/B of 90 new Czech cuts: 7 changed,
+  better 6 : 2 (regions 4 : 1, Prague 1 : 0, Brno 1 : 1), `evaluation/archive/mapfill-cz/REPORT.md`.
+- Unification of exceptions (24. 11. 2026: as shared as possible, an exception only with a measurement or a difference in law,
+  standards or data; `evaluation/archive/unification/AUDIT.md`, `REPORT.md`): `besidePassport` everywhere (CZ too), OSM axes,
+  service roads and lane mouths as junctions everywhere including Prague (`city.fix` removed,
+  `evaluation/archive/unification/praha/REPORT.md`; the area of a lane only for the street it opens into, clicks
+  `evaluation/clicks/REPORT.md`: blind fix 17 : 2, service roads stay, the shift limit not switched on; after a change of the
+  placement rules `node evaluation/clicks/collect.mjs`), a longer reach of motorways and main streets by one rule of the cut
+  data (`app.js widerSides`, flags `wideRoads`/`wideStreets` removed), a fix of model parking at the legal lane
+  (`?off=parkshare`). The legal parking estimate also applies in Slovakia (25. 11.: its losses came from a bug in shared code,
+  the legal lane lay in the roadway before the lanes were measured; now lanes first, `ai-kerbs.js lawKerbs`, `?off=lawlanes`,
+  A/B fix 13 : 6, SK with the law 6 : 7 and CZ 5 : 5, `evaluation/archive/unification/slovakia-parking/REPORT.md`); only Monaco
+  has a parking exception (law). A saved cut (`#rez=`, an embedded position with an azimuth) opens exactly where it was saved
+  (`derive.js placeCut`); the junction and two-roadway-centre rules move only clicks. The link also carries the OSM way
+  (`#rez=lat,lon,azimuth,left,right,way`, azimuth to 0.1° since 25. 11. 2026; `share.js`, `derive.js savedStreet`); an old link
+  or a vanished way: the nearest street as before.
 
-## Úrovně ověření (Bára 29. 11. 2026)
-Ověření podle velikosti změny; víc ne, než změna potřebuje.
-1. **Drobnost** (text, překlad, kredit, jedna malá oprava): `node --test tests/*.test.js` a `node evaluation/lib/control.mjs`
-   (asi 10 s). Bez agenta, dělá hlavní relace.
-2. **Oprava odhadu nebo dat:** změna za vypínačem a jeden příkaz `node tools/measure_change.mjs --old='off=<vypínač>'`
-   (přehrávka tří vzorků v Node nové proti staré, kontrolní sada; asi 5 min, bez sítě; u odhadu z ortofota navíc
-   `--regression`). Malé A/B jen na řezech, které příkaz vypíše jako změněné (nejvýš 20), Sonnet, ortofoto.
-   Žádné vlastní skripty na přehrávku, žádný prohlížeč, žádné další vzorky.
-3. **Nová funkce nebo kresba:** k tomu přehrávka v prohlížeči a slepé A/B s fotkami z ulice.
+## Verification levels (29. 11. 2026)
+Verification according to the size of the change; no more than the change needs.
+1. **A trifle** (text, translation, credit, one small fix): `node --test tests/*.test.js` and `node evaluation/lib/control.mjs`
+   (about 10 s). No agent, done by the main session.
+2. **A fix of an estimate or data:** the change behind a switch and one command `node tools/measure_change.mjs --old='off=<switch>'`
+   (replay of three samples in Node, new against old, the control set; about 5 min, no network; for an orthophoto estimate also
+   `--regression`). A small A/B only on the cuts the command lists as changed (at most 20), Sonnet, orthophoto. No own replay
+   scripts, no browser, no further samples.
+3. **A new function or drawing:** plus a replay in the browser and a blind A/B with street photos.
 
-**Komplexní ověření jednou na konci série** (Bára 29. 11. 2026): když je v plánu víc změn za sebou, každá dostane jen svou
-rychlou kontrolu (úroveň 1, u odhadu cíle v Node); přehrávka v prohlížeči, regrese Prahy a Brna, plné vzorky a měření
-přesnosti až jednou po poslední změně série, před nasazením. Horší výsledek se pak hledá vypínači (`flags.js`) po jednom.
-Drobnosti se sbírají do jedné dávky.
+**One comprehensive verification at the end of a series** (29. 11. 2026): when several changes are planned in a row, each gets
+only its quick check (level 1, for an estimate of the target in Node); the browser replay, the Prague and Brno regression, full
+samples and accuracy measurement only once after the last change of the series, before deployment. A worse result is then
+searched for by switches (`flags.js`) one at a time. Trifles are collected into one batch.
 
-**Pevně (Bára 1. 12. 2026: „ať už na tom nepálíme tolik prostředků a pevně to dodržujme“)**, po odhadu počtu pruhů,
-kde agent na Opusu s plnou sadou měření běžel přes 40 minut kvůli změně o 35 řádcích:
-- Úroveň 1 a malé změny úrovně 2 dělá hlavní relace sama, bez agenta.
-- Agent jen na větší úkol, model **Sonnet** (Opus/Fable jen na těžký návrh nebo ladění a nepřátelské recenze), nejvýš
-  2–3 agenti najednou. Zadání říká úroveň ověření, přesné příkazy a co je hotovo; nic víc se neměří.
-- Pracovní kopie agenta: nejdřív `sh tools/worktree_setup.sh` (node_modules, klíče, data aplikace a vyhodnocení).
-- Regrese Prahy a Brna, plné vzorky, přehrávka v prohlížeči a měření přesnosti jen jednou před nasazením série
-  nebo když o to Bára řekne.
+**Fixed rules (1. 12. 2026)**, after the lane-count-by-width estimate, where an agent on Opus with the full set of
+measurements ran for over 40 minutes for a change of 35 lines. Measurement effort is kept low and these rules are followed
+strictly:
+- Level 1 and small changes of level 2 are done by the main session itself, without an agent.
+- Automated agents only for a larger task, model **Sonnet** (Opus/Fable only for hard design or debugging and adversarial
+  reviews), at most 2–3 agents at a time. The assignment states the verification level, the exact commands and what counts as
+  done; nothing more is measured.
+- Working copy of an agent: first `sh tools/worktree_setup.sh` (node_modules, keys, application data and evaluation data).
+- The Prague and Brno regression, full samples, browser replay and accuracy measurement only once before deploying a series,
+  or when the maintainer asks.
 
-## Malé vzorky (Bára 27. 11. 2026, krok 18 plánu úklidu)
-Nikdy neměřit celý vzorek v prohlížeči jen proto, aby se našlo, co se změnilo. **Od 28. 11. 2026 (krok 13b) se A/B
-a kontroly dělají v Node**: `node evaluation/replay/node.mjs <vzorek> <běh> [--switches='off=mapfill']` přehraje řezy
-jádrem řezu (`app/public/app/cut-core.js`) nad nahrávkou bez prohlížeče, `compare.mjs <A> <B>` porovná dva běhy
-(profil, řez, kredity, město, stavový řádek). Prohlížeč jen na kresbu (SVG, ilustrace, karty Návrhu) a na závěrečnou
-kontrolu; co Node neporovnává, je v `evaluation/replay/README.md` (Přehrávka v Node).
+## Small samples (27. 11. 2026, step 18 of the cleanup plan)
+Never measure a whole sample in the browser just to find what changed. **Since 28. 11. 2026 (step 13b) A/B and checks are done
+in Node**: `node evaluation/replay/node.mjs <sample> <run> [--switches='off=mapfill']` replays cuts with the cut core
+(`app/public/app/cut-core.js`) over a recording without a browser, `compare.mjs <A> <B>` compares two runs (profile, cut,
+credits, town, status line). The browser only for drawing (SVG, illustrations, Proposal cards) and for the final check; what
+Node does not compare is in `evaluation/replay/README.md` (Replay in Node).
 
-**Po každé změně, která sahá na kresbu, kredity nebo vrstvy mapy, je povinná jedna přehrávka v prohlížeči** (recenze
-29. 11. 2026): Node kresbu, export ani vrstvy mapy neporovnává, jeho 0 rozdílů nic neříká o tom, co návštěvník uvidí.
-V souhrnu Node běhu (`node.mjs` vypíše `canvas: N recorded, M drawn in Node`, totéž `_done.json`) sledovat počet
-**drawn in Node**: tolik pláten se kreslilo v Node místo nahraných, protože je nahrávka nemá (nová kresba, změněné pořadí
-čtení obrázku). Jejich výsledek je blízký, ne stejný; čím víc jich je, tím méně běh v Node dokazuje. Běh v Node se vždy dělá
-do nové složky (bez `--keep` se smaže), `_done.json` s `ok: false` znamená, že běh nedoběhl, a `compare.mjs` takový běh ani
-běhy dvou různých vzorků neporovná; nezachycené chyby řezu jsou v poli `errors`, které porovnává i kontrolní sada.
+**After every change that touches drawing, credits or map layers, one replay in the browser is mandatory** (review of
+29. 11. 2026): Node does not compare drawing, export or map layers, so its 0 differences say nothing about what a visitor will
+see. In the summary of the Node run (`node.mjs` prints `canvas: N recorded, M drawn in Node`, the same in `_done.json`) watch the
+count **drawn in Node**: that many canvases were drawn in Node instead of recorded, because the recording lacks them (new
+drawing, changed order of image reading). Their result is close, not identical; the more of them, the less the Node run
+proves. A Node run is always made into a new folder (without `--keep` it is deleted); `_done.json` with `ok: false` means the
+run did not finish, and `compare.mjs` compares neither such a run nor runs of two different samples; uncaught cut errors are in
+the `errors` field, which the control set also compares.
 
-**Knihovna `evaluation/lib/`** (krok 19, 28. 11. 2026) drží, co měření opakují; nástroj z ní si vezme, co potřebuje:
-`sample.js` (vzorek podle délky sítě `lengthWeighted`, vzorek ze seznamu `randomSubset`, rozložení po skupinách `spread`,
-nahrané vzorky přehrávky `loadSample`), `collect.js` (profily řezů v Node nad nahrávkou: `collect({ cuts, switches })`, celý
-vzorek v procesech `collectRun`), `ab.js` (míry profilu, `differs`, soubor verdiktů `review.md`, shrnutí, slepé páry
-`blindPairs` s náhodným a zaznamenaným pořadím, `unblind`, `tally` se znaménkovým testem), `score.js` (skóre složení a šířky
-jako v `universal/`, řádek tabulky `tableRow`), `report.js` (kostra `REPORT.md`), `control.mjs` (kontrolní sada).
+**The library `evaluation/lib/`** (step 19, 28. 11. 2026) holds what measurements repeat; a tool takes from it what it needs:
+`sample.js` (a sample by network length `lengthWeighted`, a sample from a list `randomSubset`, distribution by groups `spread`,
+recorded replay samples `loadSample`), `collect.js` (cut profiles in Node over a recording: `collect({ cuts, switches })`, a whole
+sample in processes `collectRun`), `ab.js` (profile measures, `differs`, the verdict file `review.md`, summary, blind pairs
+`blindPairs` with random and recorded order, `unblind`, `tally` with a sign test), `score.js` (composition and width score as in
+`universal/`, a table row `tableRow`), `report.js` (skeleton of `REPORT.md`), `control.mjs` (the control set).
 
-**Postup: oprava → cíle offline → kontrolní sada → A/B na cílech → regrese**
-1. **Oprava** se napíše za vypínač (`?off=…`, `flags.js`), aby šla srovnat se stavem bez ní.
-2. **Dotčené řezy najít offline**: predikát v Node nad nahranými vstupy přehrávky (`data/replay/`, `evaluation/replay/`)
-   nebo nad uloženými vstupy sběračů (OSM tagy, plochy, uložené díly), např. „řez má `highway=service` a úsek bez
-   volného místa“. `loadSample("sample-cz")` dá řezy, `targets(cuts, predikát)` vybere dotčené, `randomSubset(cíle, 40, semínko)`
-   zmenší na 20–40 pro slepé A/B (každý změněný řez se prohlédne). Výstup: seznam řezů, které oprava může změnit.
-3. **Kontrolní sada**: `node evaluation/lib/control.mjs` přehraje v Node 47 řezů ve 24 státech (`control.json`, v gitu;
-   Praha, Brno, kraje, SK, AT, 20 dalších států po dvou) a porovná hash každého pole výstupu s uloženým (stav, řez, kredity,
-   město, stavový řádek…). **0 změn = OK**, jinak vypíše změněné řezy (pole, profil před a po). Trvá asi 6 s. Pořadí řezů v souboru
-   se nemění (řez si pamatuje ten před sebou, `AGAIN_M`). `--switches='off=mapfill'` ukáže, které řezy vypínač mění. Změna,
-   která se má projevit: zkontrolovat změněné řezy, pak `node evaluation/lib/control.mjs --make` (nový `control.json` do
-   téhož commitu, výběr řezů drží semínko; nový stát přidat do `replay/sample.mjs`, ne sem).
-4. **A/B na cílech**: `node evaluation/replay/node.mjs <vzorek> <běh> --jobs=8` s vypínačem a bez něj a
-   `node evaluation/replay/compare.mjs`, nebo vlastní skript s `collect()`; páry pro posuzovatele `blindPairs(páry, semínko)`
-   (klíč `key` do souboru, který posuzovatel nedostane), po posouzení `unblind(verdikty, key)` a `tally(…)` (počty a p).
-   Dva posuzovatelé, pokyn neutrální, levnější model. Míry šířek a `review.md` z `ab.js` (`evaluation/ab.mjs` je používá).
-5. Oprava, která jen přepisuje díly profilu, se ověří offline nad uloženými díly a tagy; prohlížeč jen pro pár cílů.
-6. **Regrese** Prahy a Brna (`evaluation/ortho-osm/regression.mjs`) jednou po sérii oprav, ne po každé; horší výsledek se
-   hledá vypínáním oprav po jedné (`flags.js`).
-7. **Zpráva**: `reportSkeleton({…})` z `report.js` dá kostru `REPORT.md` (co se měnilo, vzorek a sběr, výsledky, rozhodnutí,
-   co zůstává). Do zadání agenta vždy napsat: filtr cílů, velikost vzorku, kontrolní sadu, levnější model pro posuzovatele.
-   Nové obrázky z měření do gitu nepřidávat.
+**Procedure: fix → targets offline → control set → A/B on targets → regression**
+1. **The fix** is written behind a switch (`?off=…`, `flags.js`), so it can be compared with the state without it.
+2. **Find the affected cuts offline**: a predicate in Node over the recorded replay inputs (`data/replay/`, `evaluation/replay/`)
+   or over the stored inputs of the collectors (OSM tags, areas, stored parts), e.g. "the cut has `highway=service` and a
+   stretch without free space". `loadSample("sample-cz")` gives the cuts, `targets(cuts, predicate)` selects the affected ones,
+   `randomSubset(targets, 40, seed)` reduces them to 20–40 for the blind A/B (every changed cut is looked at). Output: a list of
+   cuts the fix may change.
+3. **The control set**: `node evaluation/lib/control.mjs` replays in Node 47 cuts in 24 states (`control.json`, in git; Prague,
+   Brno, regions, SK, AT, 20 further states two each) and compares the hash of every output field with the stored one (state,
+   cut, credits, town, status line…). **0 changes = OK**, otherwise it lists the changed cuts (field, profile before and after).
+   It takes about 6 s. The order of cuts in the file does not change (a cut remembers the one before it, `AGAIN_M`).
+   `--switches='off=mapfill'` shows which cuts a switch changes. A change that is meant to show: check the changed cuts, then
+   `node evaluation/lib/control.mjs --make` (the new `control.json` goes in the same commit; the choice of cuts is held by the
+   seed; add a new state to `replay/sample.mjs`, not here).
+4. **A/B on targets**: `node evaluation/replay/node.mjs <sample> <run> --jobs=8` with the switch and without it and
+   `node evaluation/replay/compare.mjs`, or an own script with `collect()`; pairs for judges `blindPairs(pairs, seed)` (the
+   `key` goes into a file the judge does not get), after judging `unblind(verdicts, key)` and `tally(…)` (counts and p). Two
+   judges, a neutral instruction, a cheaper model. The width measures and `review.md` from `ab.js` (`evaluation/ab.mjs` uses them).
+5. A fix that only rewrites parts of the profile is verified offline over stored parts and tags; the browser only for a few targets.
+6. **Regression** of Prague and Brno (`evaluation/ortho-osm/regression.mjs`) once after a series of fixes, not after each; a worse
+   result is searched for by switching the fixes off one at a time (`flags.js`).
+7. **Report**: `reportSkeleton({…})` from `report.js` gives the skeleton of `REPORT.md` (what changed, sample and collection,
+   results, decision, what remains). Always write into an agent's assignment: the target filter, sample size, the control set,
+   a cheaper model for the judges. Do not add new images from measurements to git.
 
-Co je zatím mimo knihovnu: nástroje, které se nepoužívají, se přepíšou, až se budou používat (`clicks/`, `holdout/`,
-`ortho-osm/regression.mjs`, `variants/`, `streetview/`, `universal/` kromě `score-states.mjs`; ten, `ab.mjs` a `sample.mjs` knihovnu používají).
+What is still outside the library: tools that are not used get rewritten when they are used (`clicks/`, `holdout/`,
+`ortho-osm/regression.mjs`, `variants/`, `streetview/`, `universal/` except `score-states.mjs`; that one, `ab.mjs` and
+`sample.mjs` use the library).
 
-## Test nového zdroje (A/B)
+## Testing a new source (A/B)
 
-**Pravidlo: nový zdroj (nebo jiné použití starého) jde do aplikace, jen když nad ortofotem vyhraje.**
+**Rule: a new source (or a new use of an old one) goes into the application only if it wins over the orthophoto.**
 
-- Varianta je soubor `evaluation/variants/<název>.mjs`. Exportuje náhrady některých z pěti zdrojů
-  `sources.js` (`osm`, `surfaces`, `lines`, `parking`, `podlaznost`, se stejnými argumenty a odpověďmi) a krátký
-  popis `about`. Co nenahradí, bere se z běžných zdrojů města. Varianta `city` je současný stav (bez souboru).
-- `CITY=jihlava VARIANTS=city,moje-varianta node evaluation/ab.mjs [od] [do]` spočítá každý řez vzorku
-  (`evaluation/<město>/data/samples.json`) jednou za každou variantu, na stejné čáře řezu. Víc variant
-  (`city,x,y`) srovná první s každou další. `ONLY=9,10` jen vybrané řezy; `CACHE=disk` si odpovědi služeb uloží
-  (`data/ab-cache`) a opakovaný běh se už služeb neptá. Dotazy na ČÚZK jdou ohleduplně přes `evaluation/polite.mjs`
-  (jeden po druhém, 300 ms od sebe, pauza při 429 nebo 503).
-- Výstup `evaluation/<město>/data/ab-<a>-<b>/`: `<n>.json` (oba profily, čas, počet dotazů, míry: šířka celkem,
-  vozovka, chodník, okraje, podíl „Neurčeno“, odhad z OSM), `png/<n>.svg.png` (lišící se řezy nad ortofotem,
-  A nahoře, B dole) a `review.md` (řádek na každý lišící se řez: vozovka nebo chodník o víc než 0,5 m, jiný okraj).
-- Do `review.md` se místo `?` doplní verdikt `a`, `b`, `obě` nebo `žádná`. Pak
-  `… node evaluation/ab.mjs --summary` vypíše shodu, mediány rozdílů a součty verdiktů; `--render [n …]` znovu
-  nakreslí obrázky.
-- Příklad: pasport komunikací v Jihlavě, `evaluation/jihlava/PASSPORT.md`.
-- **Změna pravidla** (ne zdroje): varianta exportuje `deriveProfile` z kopie kódu před změnou
-  (`cp -R app/public/*.js app/public/towns evaluation/<složka>/data/kod-0`, vzor `variants/pred-zakon.mjs`).
-  `ITEMS=1` počítá i stání a předměty, `PARTS=1` i druhy částí (např. druh tramvaje) a šířky pruhů a krajnic.
-  Příklad: `evaluation/archive/rules-2026-11/REPORT.md`.
+- A variant is a file `evaluation/variants/<name>.mjs`. It exports replacements for some of the five sources of `sources.js`
+  (`osm`, `surfaces`, `lines`, `parking`, `podlaznost`, with the same arguments and responses) and a short description
+  `about`. What it does not replace is taken from the town's usual sources. The variant `city` is the current state (no file).
+- `CITY=jihlava VARIANTS=city,my-variant node evaluation/ab.mjs [from] [to]` computes every cut of the sample
+  (`evaluation/<town>/data/samples.json`) once per variant, on the same cut line. More variants (`city,x,y`) compare the first
+  with each other one. `ONLY=9,10` only the chosen cuts; `CACHE=disk` stores the service responses (`data/ab-cache`) and a
+  repeated run no longer asks the services. Queries to ČÚZK go politely through `evaluation/polite.mjs` (one at a time, 300 ms
+  apart, a pause on 429 or 503).
+- Output `evaluation/<town>/data/ab-<a>-<b>/`: `<n>.json` (both profiles, time, number of queries, measures: total width,
+  roadway, sidewalk, edges, share of "Undetermined", estimate from OSM), `png/<n>.svg.png` (differing cuts over the
+  orthophoto, A on top, B below) and `review.md` (a row for every differing cut: roadway or sidewalk by more than 0.5 m, a
+  different edge).
+- In `review.md` a verdict `a`, `b`, `both` or `none` is filled in instead of `?`. Then `… node evaluation/ab.mjs --summary`
+  prints the agreement, medians of differences and totals of verdicts; `--render [n …]` redraws the images.
+- Example: the road passport (city inventory of roads) of Jihlava, `evaluation/jihlava/PASSPORT.md`.
+- **A change of a rule** (not of a source): the variant exports `deriveProfile` from a copy of the code before the change
+  (`cp -R app/public/*.js app/public/towns evaluation/<folder>/data/kod-0`, pattern `variants/pred-zakon.mjs`). `ITEMS=1` also
+  counts parking and objects, `PARTS=1` also the kinds of parts (e.g. the kind of tram) and the widths of lanes and shoulders.
+  Example: `evaluation/archive/rules-2026-11/REPORT.md`.

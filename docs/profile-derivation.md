@@ -1,184 +1,194 @@
-# Jak se profil skládá
+# How a profile is composed
 
-Pravidla odvození profilu z dat (`derive.js` a okolí), číslované body.
+Rules for deriving a profile from data (`derive.js` and its surroundings), numbered points.
 
-## Jak se profil skládá
+## How a profile is composed
 
-1. Najde se nejbližší ulice z OSM a řez se vede kolmo na její osu. Ulice pod mosty a podzemní cesty se ignorují.
-   Klik dál než 60 m od ulice (pole, řeka, kolejiště) řez nedělá a řekne to; mimo pokryté státy (žádná data OSM)
-   hláška řekne, že stát zatím neumíme. Odkaz nebo vložená poloha s azimutem leží přesně tam, kde byla uložena, jen když
-   řez nalezenou ulici v dosahu protne pod úhlem aspoň 45°; jinak se položí jako klik, kolmo na ulici. Odkaz nese
-   polohu a azimut přesně, takže dá týž profil jako klik (vše Fable 1. 12. 2026).
-2. Řez se rozdělí podle ploch technické mapy (silnice, chodník, cyklostezka, parkoviště, tramvajové těleso,
-   zeleň, zahrady…). Profil končí u první budovy, u zahrady (ta se kreslí jako okraj mimo ulici),
-   nebo 22 m od osy. Dům za výchozím dosahem, ke kterému vedou jen trávníky, cesty, vozovky a parkovací pruhy,
-   profil k sobě protáhne (do 40 m); dvůr, zahrada, pole nebo neznámý úsek ho zastaví. Tažením konce řezu jde
-   dosah na každé straně zvlášť zkrátit nebo prodloužit (3–67 m, data se čtou až do 70 m): zkrácená strana končí
-   volným okrajem, prodloužená jde přes ploty, zahrady a trávníky k další budově nebo k taženému konci.
-3. Vozovka se podle tagů OSM rozdělí na parkovací pruhy, cyklopruhy a jízdní pruhy:
-   `cycleway:*=lane` → cyklopruh 1,5 m, `soft_lane` → ochranný pruh 1,5 m, `shared_lane` → piktokoridor
-   v krajním pruhu; cyklisté v protisměru (`oneway:bicycle=no` u jednosměrky, `opposite_lane`, `opposite`,
-   `cycleway:*:oneway=-1`) dostanou opačný směr než auta a popisek „cyklisté v protisměru“;
-   `parking:*=lane|street_side` → parkovací pruh (pokud tam už není parkoviště z technické mapy nebo plocha z OSM);
-   `lanes:forward`/`lanes:backward` určí počty pruhů v každém směru a `turn:lanes(:forward|:backward)` řazení
-   (vlevo, rovně, vpravo). Obousměrná ulice s jednou osou má polovinu pruhů každým směrem; místní obousměrka se
-   dělí na dva pruhy od 5,0 m vozovky (2 × 2,5 m). Směr pruhů se bere z nejbližší osy OSM ve vozovce,
-   takže sedí i na směrově rozdělených silnicích. Kde vozovkou vedou koleje, vznikne kolem každé osy koleje pruh
-   s tramvají a vedle něj jízdní pruhy pro auta.
+1. The nearest OSM street is found and the cut runs perpendicular to its axis. Streets under bridges and underground paths
+   are ignored. A click farther than 60 m from a street (field, river, railway yard) makes no cut and says so; outside the
+   covered states (no OSM data) the message says the state is not supported yet. A link or an embedded position with an
+   azimuth lies exactly where it was saved, but only when the cut crosses the street found in reach at an angle of at least
+   45°; otherwise it is placed like a click, perpendicular to the street. A link carries the position and azimuth exactly, so
+   it gives the same profile as the click (all decided 1. 12. 2026).
+2. The cut is divided by the areas of the technical map (road, sidewalk, cycle path, car park, tram body, greenery,
+   gardens…). The profile ends at the first building, at a garden (drawn as an edge outside the street), or 22 m from the
+   axis. A house beyond the default reach, reached only by lawns, paths, roadways and parking lanes, pulls the profile
+   toward it (up to 40 m); a yard, garden, field or unknown stretch stops it. By dragging the end of the cut, the reach on
+   each side can be shortened or extended separately (3–67 m, data are read up to 70 m): a shortened side ends with a free
+   edge, an extended one goes through fences, gardens and lawns to the next building or to the dragged end.
+3. The roadway is divided by OSM tags into parking lanes, cycle lanes and traffic lanes:
+   `cycleway:*=lane` → cycle lane 1.5 m, `soft_lane` → protective lane 1.5 m, `shared_lane` → sharrow in the outer lane;
+   cyclists in the opposite direction (`oneway:bicycle=no` on a one-way street, `opposite_lane`, `opposite`,
+   `cycleway:*:oneway=-1`) get the direction opposite to cars and the label "cyclists in the opposite direction";
+   `parking:*=lane|street_side` → parking lane (unless a car park from the technical map or an OSM area is already there);
+   `lanes:forward`/`lanes:backward` give the number of lanes in each direction and `turn:lanes(:forward|:backward)` their
+   order (left, straight, right). A two-way street with one axis has half of the lanes in each direction; a local two-way
+   street is split into two lanes from 5.0 m of roadway (2 × 2.5 m). The lane direction is taken from the nearest OSM axis
+   in the roadway, so it also fits directionally divided roads. Where tracks run through the roadway, a lane with the tram
+   arises around each track axis, with traffic lanes for cars next to it.
 
-   **Tři druhy tramvaje** (A/B v `evaluation/archive/rules-2026-11/REPORT.md`):
-   - *Tramvaj v pruhu* (`tramvaj_v_pruhu`): koleje ve vozovce (`embedded_rails=tram`) a auta jezdí po nich, protože
-     se vedle nevejdou všechny pruhy, které OSM počítá, nebo je OSM nepočítá.
-   - *Tramvajový pruh* (`tramvaj_pruh`, vyhrazený ve vozovce): všechny pruhy z OSM (`lanes`, `lanes:forward`,
-     `lanes:backward`) se vejdou vedle kolejí (Národní, Spálená), nebo koleje ve vozovce ulice s `embedded_rails`
-     nemají auta vedle sebe. Kreslí se v úrovni vozovky se širokou čarou u pruhů pro auta.
-   - *Tramvajové těleso* (`tramvaj`, samostatné): MTVU 705 a obdobné plochy měst, koleje v zeleni (tráva) a koleje
-     ve vozovce bez aut vedle, když ulice nemá `embedded_rails` (Patočkova). Kreslí se zvýšené mezi obrubami.
-     Povrch (`bed`) podle `surface` tramvajové trati v OSM; jinak tráva, kde je na malém výřezu ortofota ČÚZK
-     zeleno (`ortho.js`, jen pro řez s kolejemi, souběžně s ostatními dotazy), a jinak podle pravidel jako odhad:
-     asfalt, kde jezdí autobusy, štěrk u okraje ulice nebo mezi vozovkami od 6 m, panely jinde a v pěší zóně.
-   - Tramvajová trať s `psv` nebo `bus` = `yes`/`designated` (nebo `highway=busway`) dává části vlastnost
-     `withBus` („+ BUS“). Do Streetmixu jdou všechny tři druhy jako streetcar.
+   **Three kinds of tram** (A/B in `evaluation/archive/rules-2026-11/REPORT.md`):
+   - *Tram in the lane* (`tramvaj_v_pruhu`): tracks in the roadway (`embedded_rails=tram`) and cars drive on them, because
+     not all the lanes OSM counts fit next to them, or OSM does not count them.
+   - *Tram lane* (`tramvaj_pruh`, reserved within the roadway): all lanes from OSM (`lanes`, `lanes:forward`,
+     `lanes:backward`) fit next to the tracks (Národní, Spálená), or the tracks in the roadway of a street with
+     `embedded_rails` have no cars next to them. Drawn at roadway level with a wide line by the car lanes.
+   - *Tram body* (`tramvaj`, separate): MTVU (Prague's technical map of surfaces) 705 and similar areas of towns, tracks in
+     greenery (grass) and tracks in a roadway without cars next to them, when the street has no `embedded_rails`
+     (Patočkova). Drawn raised between kerbs. The surface (`bed`) follows `surface` of the tram line in OSM; otherwise grass
+     where a small orthophoto crop from ČÚZK (Czech land survey office) is green (`ortho.js`, only for a cut with tracks,
+     in parallel with the other queries), and otherwise by the rules as an estimate: asphalt where buses run, gravel at the
+     street edge or between roadways from 6 m, panels elsewhere and in a pedestrian zone.
+   - A tram line with `psv` or `bus` = `yes`/`designated` (or `highway=busway`) gives the part the property `withBus`
+     ("+ BUS"). All three kinds go to Streetmix as streetcar.
 
-4. Chodník (MTVU 702) s osou OSM, po které smějí kola: `segregated=yes` → oddělená stezka C 10 (chodník a
-   cyklostezka, každý na polovinu, kola blíž vozovce), `bicycle=designated` (nebo `segregated=no`) → společná
-   stezka pro chodce a cyklisty C 9, `bicycle=yes` → chodník s vjezdem cyklistů. Bez vlastní osy rozhoduje
-   tag ulice `sidewalk:<strana>:bicycle`. Do Streetmixu jde C 9 jako cyklopruh v úrovni chodníku, chodník s koly
-   jako chodník.
+4. A sidewalk (MTVU 702) with an OSM axis on which bicycles are allowed: `segregated=yes` → separated path C 10 (sidewalk
+   and cycle path, each half, bicycles nearer the roadway), `bicycle=designated` (or `segregated=no`) → shared path for
+   pedestrians and cyclists C 9, `bicycle=yes` → sidewalk with cyclists permitted. Without its own axis, the street tag
+   `sidewalk:<side>:bicycle` decides. C 9 goes to Streetmix as a cycle lane at sidewalk level, a sidewalk with bicycles as
+   a sidewalk.
 
-   Cyklostezka (MTVU 703) dostane směr z cyklostezky v OSM, která jí vede: jednosměrná jede se svou osou,
-   obousměrná se rozdělí na dvě poloviny. Úzký vyvýšený zpevněný pás (do 6 m) mezi dvěma vozovkami
-   se označí jako dělicí pás / ostrůvek.
+   A cycle path (MTVU 703) gets its direction from the OSM cycle path that runs along it: a one-way one goes with its axis,
+   a two-way one is split into two halves. A narrow raised paved strip (up to 6 m) between two roadways is marked as a
+   median / island.
 
-5. Pruh je široký nejvýš 4 m (dálnice a silnice pro motorová vozidla 3,75 m, místní ulice 4,5 m; v Praze MK I
-   a dálnice podle zatřídění TSK 3,75 m, i když je OSM má za primary nebo residential). Zbytek vozovky
-   od 1 m se nakreslí jako **krajnice / šrafy** a označí jako odhad: technická mapa neobsahuje
-   vodorovné značení. Vozovka směrově rozdělené silnice má krajnici jen u vnějšího okraje, ostatní vozovky
-   (i jednosměrky ve městě) u obou obrub.
+5. A lane is at most 4 m wide (motorways and motor roads 3.75 m, local streets 4.5 m; in Prague, MK I (local roads of
+   class I) and motorways by the TSK (Prague road administration) classification 3.75 m, even when OSM has them as primary or
+   residential). The rest of the roadway from 1 m is drawn as a **shoulder / hatching** and marked as an estimate: the
+   technical map has no road markings. The roadway of a directionally divided road has a shoulder only at the outer edge,
+   other roadways (also one-way streets in a town) at both kerbs.
 
-   **Počet pruhů podle šířky** (Bára 1. 12. 2026, **zapnuté**, `?off=lanesbywidth`, `lanes.js lanesByWidth`): hlavní silnice
-   (motorway, trunk, primary, secondary, tertiary a jejich `_link`), u které OSM počet pruhů neuvádí (žádné `lanes`,
-   `lanes:forward`, `lanes:backward`), dostane tolik pruhů, kolik se vejde do šířky vozovky po stání, cyklopruzích
-   a buspruzích z dat: zaokrouhleně šířka / 4 m (kruhové objezdy ne), obousměrka sudý počet, aspoň dosavadní 1 (jednosměrka) nebo 2
-   a žádný pruh pod 2,5 m. Dřív jeden nebo dva pruhy na stropu a zbytek krajnice. Místní ulice (residential,
-   unclassified, service) a zóny zůstávají u 1/2: široký pruh mezi stáním je tam běžný. Jen vozovka s jedinou osou OSM
-   bez kolejí. Nastaveno na 1245 vozovkách vzorků přehrávky, kde OSM pruhy počítá (počet schovaný): hlavní silnice
-   správně 35 → 71 % (ČR 30 → 70, zbytek Evropy 39 → 70, Severní Amerika 33 → 72 %; dělitel 3,7–3,9 m vychází stejně),
-   místní ulice podle šířky 86 → 75 %, proto beze změny. Regrese Praha a Brno beze změny (krajnice i pruh jsou
-   vozovka). Přehrávka mění 20 z 2 450 řezů (`sample` 3/369, `sample-cz` 0/56, `sample-states` 2/248, `ax-na` 3/305,
-   ostatní `ax-*` 12) a 9 z 612 `holdout`; kontrolní sada 0 změn. Slepé A/B nad ortofotem a fotkami (27 změněných
-   řezů + 6 kontrol, 2 posuzovatelé Sonnet): po řezech 11 : 8 pro nové (8 nerozhodně), verdikty 25 : 17, neprůkazné,
-   proto zprvu vypnuté. Zapnuto 1. 12. 2026 (Bára: dotáhnout) s dělitelem 4 m a bez kruhových objezdů: test se schovanými
-   pruhy na 193 vozovkách tří vzorků (bez kruhových objezdů) přesně 137 proti dosavadním 58 (ČR 15/25, zbytek Evropy
-   109/150, Severní Amerika 13/18), víc pruhů než ve skutečnosti 18× (3,75 m: 135, 25×); `tools/measure_change.mjs`
-   mění 3 řezy z 673 (Slančíkovej v Nitře 2 pruhy a krajnice → 4 pruhy, na ortofotu ZBGIS 4 pruhy, posuzovatelé A/B se
-   tu mýlili; Skuteckého v B. Bystrici pruh 4,92 a krajnice → 2 pruhy; Victoria na Maltě krajnice a pruh → 2 pruhy),
-   kontrolní sada 0. Šrafy z modelu (`?aihatch=1`) nepomohly ani pod mapou povrchů (`evaluation/lane-hatch/REPORT.md`,
-   `evaluation/hradec-hatch/`).
-6. **Odhadnuté podélné stání** 2 m podle § 25 zák. 361/2000 Sb.: při stání musí zůstat volný jízdní pruh aspoň
-   3 m pro každý směr jízdy. Obousměrka ho dostane od 8 m vozovky na jedné straně a od 10 m na obou, jednosměrka
-   od 5 m a od 7 m; pruhy vedle zůstanou široké aspoň 3 m (tolik, kolik jich OSM počítá). U tramvaje zůstane mezi
-   autem a kolejnicí 3,5 m (§ 25 odst. 2). U obruby ke střednímu pásu, tramvajovému tělesu, zeleni do 15 m před
-   další vozovkou nebo k další vozovce se neodhaduje. Mimo zástavbu bez chodníku také ne: u obruby není chodník
-   (plocha chodníku nebo stezky za ní, i za zelení do 10 m, tag OSM `sidewalk` nebo pěší cesta OSM podél ulice
-   do 12 m) a na té straně není dům (OSM ani plochy města) do 40 m od obruby a ±40 m podél ulice. Ve vesnici
-   a v úzkých uličkách se domy najdou, odhad tam zůstává.
-   Platí v ulicích residential a unclassified (na hlavních ulicích ne; v Praze ani v MK I a II podle TSK), jen mimo
-   zóny placeného stání: do 100 m od řezu nesmí být žádná zóna TSK (vrstva „Zóny placeného stání vymezené
-   tarifem“). Hranice zón se stahují jednou skriptem `node tools/build_zps.mjs` do `app/data/zps.json` (na webu
-   při nasazení), takže se kvůli nim IPR při kliknutí neptá. Bez souboru rozhodují úseky TSK kolem řezu. Odhad se
-   nepřidá, kde je stání z dat města nebo z OSM nebo kde ho tag zakazuje.
-7. Obytné a pěší zóny (`living_street`, `pedestrian`) mají vozovku jako jeden pruh bez ohledu na počet pruhů v OSM
-   a bez krajnice (Streetmix sdílený prostor nezná). Odhad stání v obytné zóně není (§ 39: stání jen na
-   vyznačených místech), stání z OSM nebo z dat města zůstává. V zóně uzavřené autům, kudy jezdí MHD, nese pruh
-   autobus nebo pod trolejí trolejbus.
-8. Svodidlo z technické mapy s osou silnice na obou stranách rozdělí plochu vozovky a vznikne **dělicí pás** 0,6 m.
-   U ulice ze dvou jednosměrných os se stejným jménem (protisměrných) se střed řezu posune doprostřed mezi ně
-   (třeba na tramvajový pás), dosah se měří odtud a zeleň mezi vozovkami profil neukončí.
-9. Klik do mapy posune řez po ulici aspoň 15 m od křižovatky, 12 m od kruhového objezdu a obratiště a 6 m od
-   přechodu (tažený řez zůstane, kam ho dáte).
-10. Kde technická mapa pod osou ulice nemá zpevněnou plochu (pole, louka, zeleň, díra v mapě), profil je odhad
-    z OSM a aplikace to napíše. Parkoviště MTVU (704) široké aspoň 8 m profil ukončí jako okraj „parkoviště“.
-    Úsek useknutý dosahem se celý ponechá nebo vynechá, když by z něj zbylo méně než 1,5 m.
-    Plot nebo zeď (technická mapa: ploty a zdi nad 0,3 m; OSM: fence, wall, hedge) za krajní vozovkou
-    profil ukončí jako okraj „plot“; plot do 1 m od fasády budovy ale okrajem zůstává budova.
-11. **Pruhy z ortofota** (`public/lanes-ortho.js`, vyhodnocení `evaluation/orthophoto/REPORT.md`): při kliknutí se
-    souběžně stáhne výřez ortofota ±25 m kolem středu řezu (zarovnaný na pixely zdroje, takže tažení konců řezu
-    výsledek nemění): Praha IPR 10 cm, Brno 2025 (posun 1,06 m na východ a 3,09 m na sever), Plzeň 2024, jinde ČÚZK
-    12,5 cm. Na každé vozovce technické mapy se najdou čáry podél ulice (jeden směr a oblouk na vozovku, plné
-    a přerušované podle mezer) a vybere se sada, jejíž mezery vypadají jako pruhy (2,5–4,75 m). Podle nich se
-    přeměří pruhy a krajnice (zdroj „podle čar na ortofotu“, v legendě oranžovohnědá):
-    - plná vodicí čára u obruby dělá krajnici i úzkou (od 10 cm; Bára 12. 11. 2026), za plnou čarou je krajnice
-      i do šířky pruhu, kde ji měla pravidla; za přerušovanou čarou je pruh (úzký kus se přidá k pruhu: přidávání
-      pruhu);
-    - pás mezi dvěma plnými čarami s pruhy po obou stranách je středová krajnice (zpevněný střední pás);
-    - na ČÚZK dělá čára krajnici jen u obou obrub zároveň (u jedné bývá obrubou nebo ojetým asfaltem); na
-      městských ortofotech se zahodí čára o 45 % slabší než nejsilnější (ojetý asfalt mezi stopami kol);
-    - přerušovaná čára skoro zakrytá autem se vezme, kde bez ní pruhy nevycházejí;
-    - pás u obruby 1,6–2,8 m, jiný a nerovnoměrný proti hladkému asfaltu (dlažba stání), je podélné stání.
-    Co nevychází (pruh pod 2,3 m nebo nad 5 m), nechá profil podle pravidel. `?orto=0` ukáže profil bez ortofota.
-11a. **Bez technické mapy: ortofoto a OSM** (`public/ortho-osm.js`, Bára 15. 11. 2026, vyhodnocení
-    `evaluation/ortho-osm/REPORT.md`). Když technická mapa neodpoví, nic nevrátí nebo nemá u osy povrch ulice,
-    profil se místo odhadu jen z OSM poskládá z ploch, které se vyrobí z ortofota (stejný výřez jako u bodu 11)
-    a OSM:
-    - **vozovka:** obruby jsou hrany jasu nebo zeleně, které drží podél ulice (v kusech po 5 m na ±20 m). Mezi
-      kandidáty se vybírá podle asfaltu mezi osou a hranou a podle toho, kde obrubu čeká OSM: `width`, jinak
-      `lanes` × 3,5 / 3,25 / 3,0 / 2,75 m podle třídy, plus stání (`parking:*`), cyklopruhy a koleje OSM ve
-      vozovce. Místo 0,4 m za plnou čarou je taky kandidát. Kde hrana není, platí šířka podle OSM;
-    - **domy:** budovy OSM (čtené i ±1 a ±2 m podél ulice; dům jen vedle řezu se dokreslí přes řez). Mají přednost
-      před zelenými plochami OSM (trávník, park, les), ty před chodníky; voda, zahrádky a hřbitovy profil ukončí.
-      Ulice na mostě (`bridge` a úroveň nad zemí) leží nad vodou a zelení OSM: ty se pod ní neberou a ulice končí
-      za krajním chodníkem jako u map povrchů (`evaluation/archive/bridge-water/`, `?off=mostvoda` jako dřív). Kde OSM
-      nakreslí mostovku (`man_made=bridge`, v dlaždicích od 27. 11. 2026), končí ulice na její hraně (aspoň 1 m za
-      obrubou) a voda mezi dvěma mostovkami zůstane (`evaluation/archive/bridge-water/edge/`, `?off=mostdeska`). Na okraji
-      ulice na mostě se kreslí zábradlí (`?off=zabradli`).
-      **Chodník** vede od obruby k domu, nejvýš 6 m. Zbytek, a s `sidewalk=no` celý prostor, je zeleň, kde je
-      ortofoto převážně zelené (podíl ≥ 0,1), jinak plocha do 12 m, jinak tam profil končí. Bez domu je chodník jen
-      podle OSM (`sidewalk*`, šířka `sidewalk:width` nebo 2,5 m) a za ním profil končí;
-    - **domy z RÚIAN** (Česko, `countries/CZ.js estimateBuildings`, Bára 23. 11. 2026: „RÚIAN by měl mít nejlepší
-      data“): budovy odhadu jsou z RÚIAN, z OSM jen tam, kde RÚIAN žádnou nemá (`gis.js withBuildings`; `?off=ruiandomy`).
-      Regrese proti MTVU (`RUIAN=first node evaluation/ortho-osm/regression.mjs`): víc metrů správného složení ve všech
-      čtyřech (Praha +13 a +12 m, Brno +2 a +18 m), chodník po metrech −1 p. b. Domy z RÚIAN sedí na fasádu MTVU (do
-      0,25 m); horší strany kreslí chodník až k domu přes zeleň, stání nebo za špatnou obrubou (řezy 8, 74, 86, 87).
-      Pole a les mapy (100, 200) pod odhadem jdou za něj: mapa, která na místě nové zástavby kreslí pole, ještě není
-      překreslená (Devětsilová; `?off=staramapa`);
-    - **samostatný chodník OSM** (`footway=sidewalk`) za obrubou a před domem je chodník i přes trávník ZBGIS nebo
-      zeleň OSM (Bára 16. 11. 2026, Štúrova v Nitře): mezi čarami mapy města do 3 m od něj, ven k domu do 4 m, jinak
-      2 m kolem jeho čáry. `?off=osmwalk` vypne;
-    - **pěší plocha OSM** (`highway=pedestrian`/`footway` jako plocha, `area:highway=footway|pedestrian`, dlážděné `place=square`;
-      `osm-along.js WALK_AREA`, ne přechod, ostrůvek, nezpevněná plocha, podzemí ani jiná úroveň) je od okraje k domu
-      chodník (702 „pěší plocha (OSM)“, `polys.js addOsmWalkAreas`) a obruba vozovky za ni nesahá (`road-tags.js limits`; ne plocha
-      pod osou nebo do 2 m od ní: ulice vedená po náměstí). Wellington, Oriental Parade: místo „zpevněná plocha 10,20 m“
-      chodník 9,30 m. Dlaždice OSM ji dřív neměly (export `ways` bere jen čáry, plochy jen `area:highway`): export
-      `walkareas` v `tools/build_osm_data.sh`, jen blízko silnic (`build_osm_tiles.mjs`); platí až po novém sestavení
-      balíků. `?off=osmpedarea` vypne;
-    - kde technická mapa má plochy, jen ne u osy, omezí obruby její chodníky a domy; obruby se nehledají u okraje
-      pokrytí snímku a koruny nad osou nechají obruby podle OSM;
-    - všechno kromě domů je „odhad“ a hláška dodá „Obruby jsou odhadnuté z ortofota a domy z RÚIAN, šířky ověřte.“
-      Zdroj domů je ten, ze kterého jsou fasády na koncích řezu (`ortho-osm.js houseSources`, prvek s `from`: RÚIAN
-      z `gis.js ruianOutlines`, GRPK z `towns/lithuania.js`), jinak OSM; dva zdroje spojí `Intl.ListFormat` jazyka
-      stránky („z RÚIAN a OSM“), jména se nesklánějí (26. 11. 2026).
-      Přesnost proti MTVU (jednoduché řezy Prahy a Brna): obruba do 0,5 m u 39–50 % stran, do 1 m u 57–69 %. Samotné
-      OSM má 26–34 % a 51–58 %. Ve vsích a v cizině bude nejspíš horší.
-11b. **Obruby vozovky z AI** (zapnuté od 19. 11. 2026, `?ai=0` vypne; Bára 18. 11. 2026, `public/ai-kerbs.js`, pilot a měření
-    `evaluation/ai-segmentation/`). Jen v odhadu z bodu 11a a jen obě obruby vozovky u osy: čtverec ortofota 83,2 m
-    kolem řezu (416 px po 20 cm, sever nahoře, stejný zdroj jako u bodu 11) a osm vrstev OSM na něm (ulice, šířka
-    ulice podle OSM, pěší cesty, cyklostezky, koleje, budovy, zeleň, parkoviště) dostane model, který každý pixel
-    zařadí do pěti druhů (vozovka, chodník, zeleň, budova, ostatní). Napříč řezem po 20 cm rozhoduje většina tří
-    čar 3 m od sebe, vozovka je úsek nejblíž osy (mezery do 0,6 m přemostí, do 4 m od osy), uvnitř mezí z OSM.
-    Chodníky, zeleň, stání a domy zůstávají z bodu 11a. Model (int8, 4,7 MB, zabalený asi 4,2 MB) a onnxruntime-web
-    (11 MB, zabalený asi 2,9 MB) se stáhnou až při prvním řezu s odhadem; řez pak trvá asi 0,6–0,8 s. V cílovém území
-    (pasporty Bratislavy, Prešova, Žiliny a Cáchy): obruby do 0,5 m 42 % proti 26 %, do 1 m 63 % proti 49 % (lépe 22,
-    hůř 14 ze 43 řezů); Brno do 1 m 74 % proti 62 %. Obě sady posloužily i při výběru modelu (validační, ne nezávislý
-    test; `evaluation/ai-segmentation/TOWNS.md`). Kredit: mapy povrchů, na kterých se model učil (credits.js aiKerbs).
-    Odkazy na proklikání `evaluation/ai-segmentation/LINKS.md`.
-12. Konec A je vždy západní, B východní; tlačítko **⇄ Otočit** je prohodí (zrcadlí stav, návrh i opravy, domy si
-    nechají barvy).
-13. Trakční sloup dál než 4 m od kolejí (mezi nimi pruhy pro auta, 17. listopadu) nemá výložník, ale drží vodorovné
-    příčné lano nad koleje (`spanPlan` v `draw/overhead.js`, věšák s trolejí nad každou kolejí pod lanem): na druhé straně ke
-    sloupu za kolejemi (před další řadou kolejí; ten pak také nemá výložník), jinak k domu na kraji, sahá-li fasáda
-    do výšky lana (růžice), jinak lano končí u kraje kolejí. Na každé straně řady kolejí drží lano jen sloup nejbližší
-    kolejím, další stojí bez výložníku. Koleje se sloupy mezi sebou (Olšanská) lano nemají. Řídí se sloupy a okraji
-    profilu, takže v Návrhu ho změní přidání či smazání sloupu nebo jiný okraj (Bára 13. 11. 2026).
-14. Lokální server neukládá do cache chybové odpovědi IPR a dotazy na IPR vzdá po 20 s; server IPR často vrací
-    503, aplikace dotaz opakuje.
+   **Number of lanes by width** (1. 12. 2026, **on**, `?off=lanesbywidth`, `lanes.js lanesByWidth`): a main road
+   (motorway, trunk, primary, secondary, tertiary and their `_link`) for which OSM gives no number of lanes (no `lanes`,
+   `lanes:forward`, `lanes:backward`) gets as many lanes as fit the roadway width after parking, cycle lanes and bus lanes
+   from the data: rounded width / 4 m (not roundabouts), a two-way road an even number, at least the current 1 (one-way) or
+   2, and no lane under 2.5 m. Before, it was one or two lanes at the cap and the rest a shoulder. Local streets
+   (residential, unclassified, service) and zones stay at 1/2: a wide lane between parked cars is common there. Only a roadway
+   with a single OSM axis and no tracks. Set on 1245 roadways of the replay samples where OSM counts the lanes (count
+   hidden): main roads correct 35 → 71 % (CZ 30 → 70, rest of Europe 39 → 70, North America 33 → 72 %; a divisor of
+   3.7–3.9 m gives the same), local streets by width 86 → 75 %, so unchanged. The Prague and Brno regression unchanged (a
+   shoulder and a lane are both roadway). The replay changes 20 of 2 450 cuts (`sample` 3/369, `sample-cz` 0/56,
+   `sample-states` 2/248, `ax-na` 3/305, other `ax-*` 12) and 9 of 612 `holdout`; the control set 0 changes. A blind A/B
+   over orthophoto and photos (27 changed cuts + 6 controls, 2 Sonnet judges): by cuts 11 : 8 for the new (8 undecided),
+   verdicts 25 : 17, inconclusive, so first off. Switched on 1. 12. 2026 (decided to finish it) with a divisor of 4 m and
+   without roundabouts: a test with hidden lanes on 193 roadways of three samples (without roundabouts) exactly 137 against
+   the current 58 (CZ 15/25, rest of Europe 109/150, North America 13/18), more lanes than in reality 18× (3.75 m: 135, 25×);
+   `tools/measure_change.mjs` changes 3 cuts of 673 (Slančíkovej in Nitra 2 lanes and a shoulder → 4 lanes, on the ZBGIS
+   orthophoto 4 lanes, the A/B judges were wrong there; Skuteckého in B. Bystrica lane 4.92 and a shoulder → 2 lanes;
+   Victoria in Malta a shoulder and a lane → 2 lanes), the control set 0. Hatching from the model (`?aihatch=1`) did not
+   help, even under a surface map (`evaluation/lane-hatch/REPORT.md`, `evaluation/hradec-hatch/`).
+6. **Estimated parallel parking** 2 m under § 25 of Act 361/2000 Coll.: when parking, a free traffic lane of at least 3 m
+   must remain for each direction of travel. A two-way street gets it from 8 m of roadway on one side and from 10 m on both,
+   a one-way street from 5 m and from 7 m; the lanes beside stay at least 3 m wide (as many as OSM counts). By a tram,
+   3.5 m remains between the car and the rail (§ 25 para. 2). It is not estimated at a kerb toward a median, a tram body,
+   greenery up to 15 m before another roadway, or toward another roadway. Also not outside built-up areas without a sidewalk:
+   there is no sidewalk at the kerb (an area of sidewalk or path behind it, also behind greenery up to 10 m, the OSM tag
+   `sidewalk`, or an OSM footpath along the street within 12 m) and there is no house on that side (OSM or town areas) within
+   40 m of the kerb and ±40 m along the street. In a village and in narrow lanes houses are found and the estimate stays.
+   It applies on residential and unclassified streets (not on main streets; in Prague not on MK I and II by the TSK either),
+   only outside paid-parking zones: within 100 m of the cut there must be no TSK zone (the layer "Paid parking zones defined
+   by tariff"). The zone boundaries are downloaded once by the script `node tools/build_zps.mjs` into `app/data/zps.json`
+   (on the web at deployment), so IPR is not queried for them at a click. Without the file, the TSK sections around the cut
+   decide. The estimate is not added where parking comes from town data or OSM or where a tag forbids it.
+7. Residential and pedestrian zones (`living_street`, `pedestrian`) have the roadway as one lane regardless of the number of
+   lanes in OSM, and without a shoulder (Streetmix has no shared space). There is no parking estimate in a residential zone
+   (§ 39: parking only at marked places); parking from OSM or town data stays. In a zone closed to cars where public
+   transport runs, the lane carries a bus, or a trolleybus under an overhead line.
+8. A guard rail from the technical map with a road axis on both sides divides the roadway area and gives a **median** of
+   0.6 m. For a street made of two one-way axes with the same name (opposite directions), the centre of the cut shifts to the
+   middle between them (e.g. onto a tram belt), the reach is measured from there, and greenery between the roadways does not
+   end the profile.
+9. A click on the map moves the cut along the street at least 15 m from a junction, 12 m from a roundabout and turning head
+   and 6 m from a crossing (a dragged cut stays where you put it).
+10. Where the technical map has no paved area under the street axis (field, meadow, greenery, a hole in the map), the profile
+    is an estimate from OSM and the application says so. A MTVU (704) car park at least 8 m wide ends the profile as a
+    "car park" edge. A section cut off by the reach is kept whole or dropped when less than 1.5 m of it would remain.
+    A fence or wall (technical map: fences and walls above 0.3 m; OSM: fence, wall, hedge) behind the outermost roadway ends
+    the profile as a "fence" edge; a fence within 1 m of a building facade, however, leaves the building as the edge.
+11. **Lanes from orthophoto** (`public/lanes-ortho.js`, evaluation `evaluation/orthophoto/REPORT.md`): at a click, an
+    orthophoto crop of ±25 m around the centre of the cut is downloaded in parallel (aligned to the source pixels, so dragging
+    the ends of the cut does not change the result): Prague IPR 10 cm, Brno 2025 (shift 1.06 m east and 3.09 m north), Plzeň
+    2024, elsewhere ČÚZK 12.5 cm. On each roadway of the technical map, lines along the street are found (one direction and
+    one arc per roadway, solid and dashed by gaps) and the set whose gaps look like lanes (2.5–4.75 m) is chosen. By them, the
+    lanes and shoulders are re-measured (source "by lines on the orthophoto", orange-brown in the legend):
+    - a solid edge line at the kerb makes a shoulder even a narrow one (from 10 cm; 12. 11. 2026), behind a solid line there is
+      a shoulder even up to a lane width where the rules had one; behind a dashed line there is a lane (a narrow piece is
+      added to the lane: lane widening);
+    - a strip between two solid lines with lanes on both sides is a central shoulder (a paved median strip);
+    - on ČÚZK a line makes a shoulder only at both kerbs at once (at one it is usually the kerb or worn asphalt); on the town
+      orthophotos a line 45 % weaker than the strongest is discarded (worn asphalt between wheel tracks);
+    - a dashed line almost covered by a car is taken where the lanes do not work out without it;
+    - a strip at the kerb of 1.6–2.8 m, different and uneven against smooth asphalt (parking paving), is parallel parking.
+    What does not work out (a lane under 2.3 m or over 5 m) is left to the profile by the rules. `?orto=0` shows the profile
+    without the orthophoto.
+11a. **Without the technical map: orthophoto and OSM** (`public/ortho-osm.js`, 15. 11. 2026, evaluation
+    `evaluation/ortho-osm/REPORT.md`). When the technical map does not answer, returns nothing or has no street surface at the
+    axis, the profile is composed, instead of an estimate from OSM alone, from areas made from the orthophoto (the same crop as
+    in point 11) and OSM:
+    - **roadway:** kerbs are edges of brightness or green that hold along the street (in 5 m pieces over ±20 m). Among
+      candidates the choice is by asphalt between the axis and the edge and by where OSM expects the kerb: `width`, otherwise
+      `lanes` × 3.5 / 3.25 / 3.0 / 2.75 m by class, plus parking (`parking:*`), cycle lanes and OSM tracks in the roadway. A
+      place 0.4 m behind a solid line is also a candidate. Where there is no edge, the width by OSM applies;
+    - **houses:** OSM buildings (read also ±1 and ±2 m along the street; a house only beside the cut is added over the cut).
+      They take precedence over OSM green areas (lawn, park, forest), which take precedence over sidewalks; water, allotment
+      gardens and cemeteries end the profile. A street on a bridge (`bridge` and a level above ground) lies above water and OSM
+      greenery: these are not taken under it, and the street ends behind the outermost sidewalk as with surface maps
+      (`evaluation/archive/bridge-water/`, `?off=mostvoda` as before). Where OSM draws a bridge deck (`man_made=bridge`, in
+      tiles since 27. 11. 2026), the street ends at its edge (at least 1 m behind the kerb) and water between two decks stays
+      (`evaluation/archive/bridge-water/edge/`, `?off=mostdeska`). A railing is drawn at the edge of a street on a bridge
+      (`?off=zabradli`).
+      The **sidewalk** runs from the kerb to the house, at most 6 m. The rest, and with `sidewalk=no` the whole space, is
+      greenery where the orthophoto is mostly green (share ≥ 0.1), otherwise an area up to 12 m, otherwise the profile ends
+      there. Without a house, the sidewalk is only by OSM (`sidewalk*`, width `sidewalk:width` or 2.5 m) and the profile ends
+      behind it;
+    - **houses from RÚIAN** (Czechia, `countries/CZ.js estimateBuildings`, 23. 11. 2026: RÚIAN should have the best data):
+      the buildings of the estimate are from RÚIAN, from OSM only where RÚIAN has none (`gis.js withBuildings`;
+      `?off=ruiandomy`). Regression against MTVU (`RUIAN=first node evaluation/ortho-osm/regression.mjs`): more metres of
+      correct composition in all four (Prague +13 and +12 m, Brno +2 and +18 m), sidewalk by metres −1 pp. RÚIAN houses fit
+      the MTVU facade (within 0.25 m); the worse sides draw a sidewalk up to the house across greenery, parking or behind a
+      wrong kerb (cuts 8, 74, 86, 87). Field and forest of the map (100, 200) under the estimate go behind it: a map that
+      draws a field where new development stands is not redrawn yet (Devětsilová; `?off=staramapa`);
+    - **a separate OSM sidewalk** (`footway=sidewalk`) behind the kerb and in front of the house is a sidewalk even across a
+      ZBGIS lawn or OSM greenery (16. 11. 2026, Štúrova in Nitra): between the town map lines within 3 m of it, out toward
+      the house within 4 m, otherwise 2 m around its line. `?off=osmwalk` switches it off;
+    - **an OSM pedestrian area** (`highway=pedestrian`/`footway` as an area, `area:highway=footway|pedestrian`, a paved
+      `place=square`; `osm-along.js WALK_AREA`, not a crossing, an island, an unpaved area, underground or another level) is
+      sidewalk from the edge to the house (702 "pedestrian area (OSM)", `polys.js addOsmWalkAreas`), and the roadway's kerb
+      does not reach past it (`road-tags.js limits`; not an area under the axis or within 2 m of it: a street led across a
+      square). Wellington, Oriental Parade: a 9.30 m sidewalk instead of "paved area 10.20 m". The OSM tiles did not have
+      it before (the `ways` export takes only lines, areas only `area:highway`): the `walkareas` export in
+      `tools/build_osm_data.sh`, only near roads (`build_osm_tiles.mjs`); it applies once the packs are rebuilt.
+      `?off=osmpedarea` switches it off;
+    - where the technical map has areas, just not at the axis, its sidewalks and houses limit the kerbs; kerbs are not
+      searched for at the edge of the image coverage, and tree crowns above the axis leave the kerbs as in OSM;
+    - everything except houses is an "estimate" and the message adds "Kerbs are estimated from the orthophoto and houses from
+      RÚIAN, check the widths." The house source is the one the facades at the ends of the cut come from
+      (`ortho-osm.js houseSources`, an element with `from`: RÚIAN from `gis.js ruianOutlines`, GRPK (Lithuanian georeferenced base cadastre) from
+      `towns/lithuania.js`), otherwise OSM; two sources are joined by the page language's `Intl.ListFormat` ("from RÚIAN and
+      OSM"), Czech names are not inflected (26. 11. 2026).
+      Accuracy against MTVU (simple cuts of Prague and Brno): kerb within 0.5 m on 39–50 % of sides, within 1 m on 57–69 %. OSM
+      alone has 26–34 % and 51–58 %. In villages and abroad it will probably be worse.
+11b. **Roadway kerbs from AI** (on since 19. 11. 2026, `?ai=0` switches off; 18. 11. 2026, `public/ai-kerbs.js`, pilot and
+    measurement `evaluation/ai-segmentation/`). Only in the estimate of point 11a and only both roadway kerbs at the axis: a
+    square of orthophoto 83.2 m around the cut (416 px at 20 cm, north up, the same source as in point 11) and eight OSM layers
+    on it (streets, street width by OSM, footpaths, cycle paths, tracks, buildings, greenery, car parks) go to a model that
+    classifies every pixel into five kinds (roadway, sidewalk, greenery, building, other). Across the cut every 20 cm, the
+    majority of three lines 3 m apart decides; the roadway is the stretch nearest the axis (gaps up to 0.6 m are bridged, up
+    to 4 m from the axis), within the OSM limits. Sidewalks, greenery, parking and houses stay from point 11a. The model (int8,
+    4.7 MB, about 4.2 MB compressed) and onnxruntime-web (11 MB, about 2.9 MB compressed) are downloaded only at the first cut
+    with an estimate; the cut then takes about 0.6–0.8 s. In the target territory (road passports of Bratislava, Prešov,
+    Žilina and Aachen): kerbs within 0.5 m 42 % against 26 %, within 1 m 63 % against 49 % (better in 22, worse in 14 of 43
+    cuts); Brno within 1 m 74 % against 62 %. Both sets also served for choosing the model (validation, not an independent
+    test; `evaluation/ai-segmentation/TOWNS.md`). Credit: the surface maps the model was trained on (credits.js aiKerbs).
+    Links to click through: `evaluation/ai-segmentation/LINKS.md`.
+12. End A is always west, B east; the button **⇄ Flip** swaps them (it mirrors the Existing state, the Proposal and the fixes;
+    houses keep their colours).
+13. An overhead-line pole farther than 4 m from the tracks (with car lanes between, 17. listopadu) has no bracket but holds a
+    horizontal transverse wire over the tracks (`spanPlan` in `draw/overhead.js`, a hanger with a contact wire over each track
+    under the wire): on the other side to the pole behind the tracks (before the next row of tracks; that one then has no
+    bracket either), otherwise to a house at the edge if the facade reaches the height of the wire (a rosette), otherwise the
+    wire ends at the edge of the tracks. On each side of a row of tracks the wire is held only by the pole nearest the tracks,
+    the others stand without a bracket. Tracks with poles between them (Olšanská) have no wire. It follows the poles and the
+    edges of the profile, so in the Proposal adding or deleting a pole or a different edge changes it (13. 11. 2026).
+14. The local server does not cache IPR error responses and gives up IPR queries after 20 s; the IPR server often returns 503,
+    and the application repeats the query.
