@@ -46,6 +46,7 @@ export const FLAGS = [
   fix("axismedian", "Dlážděný pás pod osou mezi dvěma vozovkami je střední pás, jeho osa je střed ulice (test osy).", "2026-11-25", "evaluation/archive/unification/AUDIT.md"),
   fix("osmhouses", "Budovy z OSM doplňují plochy mapy tam, kde mapa budovy nemá.", "2026-11-27", "docs/osm.md"),
   fix("osmwalk", "Chodník z OSM za obrubou před domem nad trávníkem mapy.", "2026-11-16", "docs/profile-derivation.md"),
+  fix("osmpedarea", "Pěší plocha z OSM (highway=pedestrian jako plocha, chodník jako plocha, dlážděné náměstí) je v odhadu chodník a omezuje vozovku; ulice obytná zóna se s ní neslévá do jednoho pruhu.", "2026-12-02", "docs/orthophoto.md"),
   fix("otherstreet", "Upozornění „řez vede křižovatkou“ u jiné ulice šikmo v profilu.", "2026-11-25", "docs/decisions.md"),
   fix("parkshare", "Oprava stání z modelu u zákonného pruhu.", "2026-11-24", "evaluation/archive/unification/slovakia-parking/REPORT.md"),
   fix("pedzone", "Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník).", "2026-11-17"),

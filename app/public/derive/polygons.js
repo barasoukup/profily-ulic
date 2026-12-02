@@ -74,6 +74,7 @@ function isParkingStrip(el, frame) {
   const depth = Math.abs(area) / 2 / (length || 1);
   return depth <= STRIP_DEPTH_MAX && length >= Math.max(STRIP_ELONGATION * depth, STRIP_LENGTH_MIN);
 }
+const ORIENT_TAGS = ["parking:both:orientation", "parking:left:orientation", "parking:right:orientation"];
 export function osmParkingPolygons(osm, frame, way) {
   return (osm.elements || [])
     .filter((el) => el.type === "area" && el.tags?.amenity === "parking" && (STREET_PARKING.has(el.tags.parking) || isParkingStrip(el, frame)) && ownParking(el, osm, frame, way))
@@ -81,7 +82,10 @@ export function osmParkingPolygons(osm, frame, way) {
       const rings = [el.geometry, ...(el.holes || [])].map((r) => r.map((g) => frame.toXY(g.lon, g.lat)));
       // parking=lane is parking in the roadway, parallel unless OSM says otherwise: its area drawn roughly deep does not
       // make it angled (Klánovická: a lane area 3.5 m deep read as angled parking; the orthophoto shows a parallel lane).
-      const orient = ORIENT[el.tags.orientation] || (el.tags.parking === "lane" ? "parallel" : undefined);
+      // The area's own orientation tag, else the street-side scheme some mappers put on the area (parking:left:orientation: way
+      // 1499874645 on Oriental Parade in Wellington, stalls drawn angled on the orthophoto; Bára 2. 12. 2026).
+      const tagged = el.tags.orientation ?? ORIENT_TAGS.map((k) => el.tags[k]).find((v) => ORIENT[v]);
+      const orient = ORIENT[tagged] || (el.tags.parking === "lane" ? "parallel" : undefined);
       return { code: OSM_PARKING, orient, rings, bbox: bboxOf(rings[0]) };
     });
 }

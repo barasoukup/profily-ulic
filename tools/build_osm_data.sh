@@ -62,7 +62,11 @@ export_layer areas multipolygons "other_tags LIKE '%\"area:highway\"%'" osm_id,o
 export_layer water multipolygons "natural = 'water' OR landuse IN ('reservoir', 'basin', 'allotments', 'cemetery') OR other_tags LIKE '%\"waterway\"=>\"riverbank\"%' OR other_tags LIKE '%\"water\"=>\"river\"%'" osm_id,osm_way_id,landuse,natural,other_tags
 # Bridge decks (man_made=bridge, Bára 26. 11. 2026): a street on a bridge ends at the deck's edge (with a railing),
 # and the water between two decks of one bridge stays water (ortho-osm.js, derive.js).
+# Walking areas (Bára 2. 12. 2026, Wellington): a pedestrian area (highway=pedestrian, highway=footway + area=yes, a paved
+# place=square) is a polygon, so the "ways" export above never had it; the estimate reads it as a pedestrian surface beside
+# the street (ortho/osm-along.js walkAreas). Kept whole in the tiles it touches (build_osm_tiles.mjs).
+export_layer walkareas multipolygons "$(tag highway pedestrian) OR $(tag highway footway) OR place = 'square'" osm_id,osm_way_id,name,place,other_tags
 export_layer bridges multipolygons "man_made = 'bridge'" osm_id,osm_way_id,name,man_made,other_tags
 export_layer green multipolygons "landuse IN ('grass', 'meadow', 'village_green', 'flowerbed', 'forest', 'orchard', 'recreation_ground') OR leisure IN ('park', 'garden') OR natural IN ('grass', 'grassland', 'scrub', 'wood', 'heath')" osm_id,osm_way_id,name,landuse,leisure,natural,barrier,other_tags
 
-node tools/build_osm_tiles.mjs "$OUT" "$DIR"/"$NAME"_{ways,parking,trees,treerows,platforms_area,furniture,barriers,outdoor,outdoor_pts,buildings,green,areas,water,bridges}.geojsonl
+node tools/build_osm_tiles.mjs "$OUT" "$DIR"/"$NAME"_{ways,parking,trees,treerows,platforms_area,furniture,barriers,outdoor,outdoor_pts,buildings,green,areas,water,bridges,walkareas}.geojsonl

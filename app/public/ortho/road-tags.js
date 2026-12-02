@@ -1,4 +1,5 @@
 import { sameLevel } from "./osm-along.js";
+import { P } from "./settings.js";
 
 // ---------- the carriageway OSM implies ----------
 export const num = (v) => { const x = parseFloat(String(v ?? "").replace(",", ".")); return Number.isFinite(x) ? x : null; };
@@ -67,11 +68,19 @@ export function withRails(road, o) {
   return { ...road, reach, w: reach.A + reach.B, rails: rails.length };
 }
 // Where a kerb may lie on each side: up to the facade, 0.75 m short of a separately mapped sidewalk (its line is the
-// sidewalk's middle), halfway to a partner carriageway (ways of the street's own level only); at most 25 m.
+// sidewalk's middle), short of a walking area OSM maps beside the street (its edge; not one under the axis or within
+// WALK_AREA_MIN of it: the street's own roadway mapped inside a plaza), halfway to a partner carriageway (ways of the
+// street's own level only); at most 25 m. ?off=osmpedarea: no walking areas.
+const WALK_AREA_MIN = 2; // m from the axis: a narrower stretch is no room for a carriageway, so the area overlaps it
 export function limits(o, axis) {
   const lim = { A: axis - 25, B: axis + 25 };
   const near = (side, t, back = 0) => { if (side === "A" && t < axis && t + back > lim.A) lim.A = t + back; if (side === "B" && t > axis && t - back < lim.B) lim.B = t - back; };
   for (const side of ["A", "B"]) if (o.facade[side] !== null) near(side, o.facade[side]);
+  if (!P.off?.has("osmpedarea")) for (const w of o.walks || []) {
+    if (w.s <= axis && axis <= w.e) continue;
+    if (w.e < axis && axis - w.e >= WALK_AREA_MIN) near("A", w.e);
+    if (w.s > axis && w.s - axis >= WALK_AREA_MIN) near("B", w.s);
+  }
   for (const w of o.ways) {
     if (!sameLevel(w, o)) continue;
     const hw = w.tags.highway, side = w.t < axis ? "A" : "B";

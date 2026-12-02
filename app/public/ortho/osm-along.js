@@ -20,18 +20,25 @@ export const BUILDING_U = [0, -1, 1, -2, 2];
 // Water, allotments and cemeteries (kept alike): where a profile ends, as MTVU's water (501) and gardens (300).
 export const WATER = (t) => t.natural === "water" || t.water !== undefined || ["reservoir", "basin", "allotments", "cemetery"].includes(t.landuse) || t.waterway === "riverbank";
 export const GREEN = (t) => ["grass", "meadow", "village_green", "flowerbed", "forest", "orchard", "recreation_ground"].includes(t.landuse) || ["park", "garden"].includes(t.leisure) || ["grass", "grassland", "scrub", "wood", "heath"].includes(t.natural);
+// A walking area OSM maps as a polygon (Bára 2. 12. 2026, Wellington: Oriental Parade, Arthur Street): a pedestrian area
+// (highway=pedestrian), a footway mapped as an area, an area:highway of footway or pedestrian, a paved square. Not a crossing
+// or a traffic island (they lie in the roadway), not a path across grass or sand, not under the ground.
+const UNPAVED_SURFACE = new Set(["grass", "dirt", "ground", "earth", "mud", "sand", "unpaved", "gravel", "fine_gravel", "pebblestone", "compacted", "woodchips"]);
+export const WALK_AREA = (t) => (["pedestrian", "footway"].includes(t.highway) || ["footway", "pedestrian"].includes(t["area:highway"]) || t.place === "square")
+  && !["crossing", "traffic_island"].includes(t.footway) && !UNPAVED_SURFACE.has(t.surface) && !underground(t) && t.indoor === undefined && !(t.highway === "footway" && t.footway === "access_aisle");
 // tu: (lon, lat) → [t across the cut, u along it]; wayId: the clicked street. Returns the clicked way's crossing
 // { t, along (+1 when it runs with u), tags }, the other ways crossing the cut, the buildings' stretches on the lines
 // u, the nearest facade on each side of the axis (A: t below it, B: above; null where none within 40 m) and the
-// buildings' outlines (in [t, u]).
+// buildings' outlines (in [t, u]), the walking areas' stretches (walks).
 export function osmAlong(elements, tu, wayId, half = 45) {
   const toTU = (g) => g.map((p) => tu(p.lon, p.lat));
-  const buildings = [], ways = [], outlines = [], greens = [];
+  const buildings = [], ways = [], outlines = [], greens = [], walkAreas = [];
   let own = null;
   for (const el of elements || []) {
     const tags = el.tags || {};
     if (!el.geometry) continue;
     if (el.type === "area" && !tags.building && (GREEN(tags) || WATER(tags))) { greens.push(el); continue; }
+    if (el.type === "area" && !tags.building && WALK_AREA(tags)) { walkAreas.push(el); continue; }
     if (el.type === "area" && tags.building && tags.building !== "no" && tags.building !== "roof" && !underground(tags)) {
       const rings = [toTU(el.geometry), ...(el.holes || []).map(toTU)];
       let hit = false;
@@ -63,7 +70,16 @@ export function osmAlong(elements, tu, wayId, half = 45) {
       }
     }
   }
-  return { own, buildings, ways, facade, facadeU, facadeFrom, outlines, greens };
+  // The walking areas at the clicked street's level, as their stretches across the cut (on the line u = 0, all the
+  // crossings: a plaza reaches far beyond the window) with the area's tags: [{ s, e, tags }].
+  const walks = [];
+  for (const el of walkAreas) {
+    if (levelOf(el.tags) !== levelOf(own?.tags || {})) continue;
+    const rings = [toTU(el.geometry), ...(el.holes || []).map(toTU)];
+    const xs = rings.flatMap((r) => crossT([...r, r[0]], Infinity).map((x) => x.t)).sort((a, b) => a - b);
+    for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] - xs[i] > 0.05) walks.push({ s: xs[i], e: xs[i + 1], tags: el.tags });
+  }
+  return { own, buildings, ways, facade, facadeU, facadeFrom, outlines, greens, walks };
 }
 // The level of a way: its layer, or −1 in a tunnel and 1 on a bridge without one. Ways of another level than the
 // clicked street (a road in a tunnel under it, tracks on a bridge over it) do not limit or widen it.
