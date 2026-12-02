@@ -76,8 +76,10 @@ jobs:
     strategy:
       fail-fast: false
       # Geofabrik refused the connection when 20 downloads began at once (Thuringia, Switzerland, 17. 11. 2026): a few
-      # at a time, and a longer wait between tries.
-      max-parallel: 6
+      # at a time, and a longer wait between tries. With 6 at once it still refused for 8 minutes and more (28. 11.–1. 12.
+      # 2026: Madrid, Melilla, Warmia-Masuria, Massachusetts, Overijssel, Picardy), so 3 and up to 30 minutes of retries
+      # (Bára 2. 12. 2026).
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ubuntu-latest
     # Each well under an hour (the largest: Austria, Czechia, Bavaria, North Rhine-Westphalia).
@@ -117,13 +119,13 @@ jobs:
           case "$e" in *@*) box="${e##*@}"; e="${e%@*}";; esac
           url() { case "$1" in africa/*|north-america/*|australia-oceania/*) echo "https://download.geofabrik.de/$1-latest.osm.pbf";; *) echo "https://download.geofabrik.de/europe/$1-latest.osm.pbf";; esac; }
           if [ -z "$box" ] && [ "${e#*+}" = "$e" ]; then
-            curl -fL --retry 8 --retry-delay 60 --retry-all-errors --connect-timeout 30 -o "data/osm/${{ matrix.code }}.osm.pbf" "$(url "$e")"
+            curl -fL --retry 10 --retry-delay 180 --retry-all-errors --connect-timeout 30 -o "data/osm/${{ matrix.code }}.osm.pbf" "$(url "$e")"
           else
             sudo apt-get install -y -q --no-install-recommends osmium-tool
             i=0; parts=()
             for x in ${e//+/ }; do
               i=$((i + 1))
-              curl -fL --retry 8 --retry-delay 60 --retry-all-errors --connect-timeout 30 -o "data/osm/part$i.osm.pbf" "$(url "$x")"
+              curl -fL --retry 10 --retry-delay 180 --retry-all-errors --connect-timeout 30 -o "data/osm/part$i.osm.pbf" "$(url "$x")"
               if [ -n "$box" ]; then osmium extract -b "$box" "data/osm/part$i.osm.pbf" -o "data/osm/cut$i.osm.pbf" --overwrite; rm "data/osm/part$i.osm.pbf"; parts+=("data/osm/cut$i.osm.pbf"); else parts+=("data/osm/part$i.osm.pbf"); fi
             done
             osmium merge "${parts[@]}" -o "data/osm/${{ matrix.code }}.osm.pbf" --overwrite

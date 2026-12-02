@@ -27,7 +27,9 @@ export const NA_TOWNS = [
 // The office districts, where a big house of no known kind is an office.
 export const NA_DOWNTOWNS = [at("Washington", -77.0350, 38.9020, 1.2), at("Southwest Federal Center", -77.0220, 38.8860, 0.6), at("NoMa", -77.0060, 38.9040, 0.4),
   at("Rosslyn", -77.0710, 38.8960, 0.5), at("Crystal City", -77.0500, 38.8540, 0.6), at("Midtown", -73.9800, 40.7560, 1.4), at("Financial District", -74.0100, 40.7070, 0.7),
-  at("Boston", -71.0570, 42.3560, 0.7), at("Toronto", -79.3810, 43.6490, 0.8), at("San Francisco", -122.3990, 37.7910, 0.8)];
+  at("Boston", -71.0570, 42.3560, 0.7), at("Toronto", -79.3810, 43.6490, 0.8), at("San Francisco", -122.3990, 37.7910, 0.8),
+  // New Zealand (countries/NZ.js, 2. 12. 2026): the CBDs.
+  at("Auckland", 174.7660, -36.8480, 0.9), at("Wellington", 174.7770, -41.2860, 0.8), at("Christchurch", 172.6370, -43.5320, 0.7)];
 const naTown = (p) => (p ? NA_TOWNS.find((t) => inOldTown(t.places, p)) : undefined);
 const NA_FLATS = new Set(["apartments", "dormitory", "condominium"]);
 const NA_SHOPS = new Set(["retail", "commercial", "shop", "supermarket", "restaurant", "kiosk"]);

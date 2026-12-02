@@ -6,6 +6,7 @@ import { t } from "../i18n.js";
 import { GROUP, fmt } from "../norms.js";
 import { LATE_BOUNDS } from "../late.js";
 import { czechFurniture, ownArt, TOWN_ART } from "../art.js";
+import { northAmericaLook, northAmericaDetails } from "../house-looks-america.js";
 import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
 
@@ -113,5 +114,9 @@ export default {
   art: { new_zealand: nzArt, auckland: { ...nzArt, ...ownArt(BUSES) }, wellington: { ...nzArt, ...ownArt(BUSES) },
     christchurch: { ...nzArt, ...ownArt(BUSES) } },
   socialistLooks: false,
+  // The houses (Bára 2. 12. 2026: the Central European house of the 19th century does not fit): North America's looks and
+  // drawings (house-looks-america.js; the timber villa, the main-street shop, offices in the CBDs of NA_DOWNTOWNS).
+  houseLook: northAmericaLook,
+  houseDetails: northAmericaDetails,
   search: ["photon-nz"],
 };
