@@ -46,6 +46,13 @@ let mark = null;
 function markPlace(L, at) {
   mark?.remove();
   mark = at ? L.circleMarker([at.lat, at.lon], { radius: 7, color: "#b3261e", weight: 2, fillColor: "#fff", fillOpacity: 1 }).addTo(map) : null;
+  // The mark in sight (Fable 2. 12. 2026: a click in Sydney showed Europe without it, one in London after the New Zealand
+  // button showed New Zealand): the view of VIEWS that holds the place, else the place itself at a zoom showing its region.
+  if (at && !map.getBounds().contains([at.lat, at.lon])) {
+    const view = Object.values(VIEWS).find(([[s, w], [n, e]]) => at.lat >= s && at.lat <= n && at.lon >= w && at.lon <= e);
+    if (view) map.fitBounds(view, { animate: false });
+    else map.setView([at.lat, at.lon], 4, { animate: false });
+  }
 }
 async function showMap(el, at = null) {
   if (map) { map.invalidateSize(); markPlace(globalThis.L, at); return; }
