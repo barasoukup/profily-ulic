@@ -1,3 +1,0 @@
-import{snap,tree,path,sum,towns,W}from'./route.mjs';
-const G={Lovosice:[50.5115,14.0455],Liberec:[50.767,15.056],Humpolec:[49.541,15.359],Pisek:[49.309,14.147],Hradek:[50.858,14.859]};
-for(const[a,b]of[['Lovosice','Liberec'],['Lovosice','Hradek'],['Humpolec','Pisek']]){console.log('##',a,b);for(const k in W){const p=path(tree(snap(...G[a])[0],W[k]),snap(...G[b])[0]),q=sum(p);console.log(k,q.km.toFixed(0)+'km',(q.h*60).toFixed(0)+'min D',q.c[0].toFixed(0),'myto',q.toll.toFixed(0),'celk',q.total.toFixed(0),'plosne',(q.oper+q.km*5.9644).toFixed(0),'| 2027 myto',(q.toll).toFixed(0),q.seq.filter(x=>x[1]>4).map(x=>x[0]+':'+x[1].toFixed(0)).join(' '));if(k==='cheap')console.log('   ',towns(p).map(t=>t.n).join(', '))}}
