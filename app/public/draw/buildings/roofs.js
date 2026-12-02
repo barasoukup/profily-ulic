@@ -216,7 +216,8 @@ function drawPitchedRoof(hs) {
     for (let zr = top + 40; zr < z(Math.min(ridge, EDGE)) - 30; zr += 34) box((zr - top - 12) / P + 8, EDGE, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });
   }
   else if (rowSlope || kind === "villa_house" || kind === "socialist_realist" || kind === "burgher_house") { // a hipped roof: rows of tiles on the slope, a dormer with its little gable
-    Object.assign(hs, { P, ridge, z });
+    // A tenement has a dormer only now and then (Bára 2. 12. 2026): one house in three, the same house always alike.
+    Object.assign(hs, { P, ridge, z, dormer: !rowSlope || houseHash(hs.info) % 3 === 0 });
     drawVillaRoof(hs);
   }
   else if (kind === "new_house") { // a new house: a larch-clad gable with a square window
@@ -263,13 +264,14 @@ function drawDanishRoof(hs) {
 }
 
 function drawVillaRoof(hs) {
-  const { P, box, kind, outline, poly, ridge, tile, top, wall, window, z } = hs;
+  const { P, box, dormer, kind, outline, poly, ridge, tile, top, wall, window, z } = hs;
   for (let zr = top + 40; zr < z(Math.min(ridge, EDGE)) - 30; zr += 34) {
     const d0 = (zr - top - 12) / P, d1 = Math.min(EDGE, ridge + (z(ridge) - zr) / P);
     if (d1 > d0 + 20) box(d0 + 8, d1 - 8, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });
   }
   // A dormer in the slope, centred on the back column of the floors below (as wide as theirs). Its little gable has the
   // main roof's pitch (P) and its eaves run parallel to the roof's edge, so it sits true on the slope (Bára 27. 11. 2026).
+  if (!dormer) return;
   const ww = WINDOWS[kind].w, d0 = (125 + EDGE - 30 - ww) / 2, dc = d0 + ww / 2, hw = ww / 2 + 36; // half the face's width + 12 of eaves
   const zf0 = top + (dc - hw) * P - 36; // the face's top: its street-side foot of the gable 0.4 m under the roof's edge
   const zf = Math.min(zf0, z(dc) - 33 - hw * P); // and its apex 0.3 m under the ridge's underside
