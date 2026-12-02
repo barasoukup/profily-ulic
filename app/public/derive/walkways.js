@@ -1,5 +1,6 @@
 // Sidewalks and cycle tracks: use of a walking surface, a cycle track, the direction of cycling.
 import { country } from "../city.js";
+import { P as ORTHO_P } from "../ortho-osm.js";
 
 const BIKE_OK = new Set(["yes", "permissive", "designated"]);
 
@@ -51,8 +52,20 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
   const shared = bikes === "designated" && (t.highway !== "cycleway" || t.foot === "designated" || t.segregated === "no");
   // Cyclists one way only (oneway:bicycle, else oneway): the part has that direction (the walkers keep both).
   const bd = shared && c ? bikeDir(t, c.d, dir) : null;
-  return [{ type: shared ? "shared_path" : "sidewalk_bikes", s: r.s, e: r.e, ...(bd && { dir: bd }), source: "dtm" }];
+  const use = { type: shared ? "shared_path" : "sidewalk_bikes", ...(bd && { dir: bd }), source: "dtm" };
+  // A path whose OSM width is told, on a surface wider than it (Christchurch, Manchester Street, user test 2. 12. 2026: a 4 m
+  // shared path beside pedestrian areas came out as 7 m of shared path, and a tree strip cut it in two): the path is its
+  // width about its way, what is left of the surface on either side is sidewalk. ?off=pathwidth: the whole surface as before.
+  const w = c && shared ? pathWidth(t.width) : null;
+  if (w && r.e - r.s > w + PATH_REST && !ORTHO_P.off?.has("pathwidth")) {
+    const lo = Math.max(r.s, Math.min(c.t - w / 2, r.e - w)), hi = lo + w;
+    const a = lo - r.s < PATH_REST ? r.s : lo, b = r.e - hi < PATH_REST ? r.e : hi;
+    return [...(a > r.s ? [{ type: "sidewalk", s: r.s, e: a, source: "dtm" }] : []), { ...use, s: a, e: b }, ...(b < r.e ? [{ type: "sidewalk", s: b, e: r.e, source: "dtm" }] : [])];
+  }
+  return [{ ...use, s: r.s, e: r.e }];
 }
+const PATH_REST = 1; // m: a strip of the surface narrower than this beside the path belongs to the path
+const pathWidth = (v) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return n >= 1.5 && n <= 8 ? n : null; };
 
 // A cycle track (MTVU 703) takes its direction from the OSM cycleway running in it: one-way
 // tracks ride with their way, two-way tracks split into two halves (keep right). One surface with several one-way

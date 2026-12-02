@@ -329,7 +329,7 @@ export function splitRoadway(run, ctx) {
       const half = 2 * i + 1 === lanesTotal ? null : (2 * i + 1 < lanesTotal) !== !!country.leftHand ? "forward" : "backward";
       mid.push({ type: "lane", s: ls, e: le, dir: twoWaySingle ? undefined : (halves && half) || dirAt((ls + le) / 2) });
     }
-    if (single) applyLaneTags(mid, tags, along);
+    if (single) applyLaneTags(mid, tags, along); else if (!off("busaxes")) busOfAxes(mid, ctx.axes);
   }
   // Shared lane markings (piktokoridor) sit in the lane next to the curb; cyclists ride with
   // the traffic, or against it on a contraflow side.
@@ -383,6 +383,24 @@ export function splitRoadway(run, ctx) {
       ...(TRAM_KINDS.has(x.type) && tags.embedded_rails === "tram" ? { embedded: true } : {}),
       ...(x.position ? { position: x.position, lawFree: x.lawFree, lawNeed: x.lawNeed } : {}) }))
     .sort((a, b) => a.s - b.s);
+}
+
+// A roadway of several one-way axes (the two carriageways of a street drawn as one surface: Manchester Street in Christchurch,
+// user test 2. 12. 2026, bus:lanes:forward=yes|designated on the way of the other carriageway only): the bus lanes of each
+// one-way axis mark the lanes nearest to it, counted from the driver's left as applyLaneTags does. Only where the axis lists as
+// many lanes as it has here. ?off=busaxes: as before (no bus lane).
+function busOfAxes(lanes, axes) {
+  const nearest = (l) => axes.reduce((b, x) => (Math.abs(x.t - (l.s + l.e) / 2) < Math.abs(b.t - (l.s + l.e) / 2) ? x : b));
+  for (const a of axes || []) {
+    if (!a.oneway || !a.tags) continue;
+    const list = turnList(a.tags["bus:lanes:forward"] || a.tags["bus:lanes"] || a.tags["bus:lanes:backward"] || a.tags["psv:lanes:forward"] || a.tags["psv:lanes"]);
+    if (!list) continue;
+    const closed = turnList(a.tags["access:lanes:forward"] || a.tags["access:lanes"] || a.tags["motor_vehicle:lanes:forward"] || a.tags["motor_vehicle:lanes"]);
+    const mine = lanes.filter((l) => l.type === "lane" && nearest(l).id === a.id);
+    if (mine.length !== list.length) continue;
+    const ordered = a.along ? [...mine].sort((p, q) => q.s - p.s) : [...mine].sort((p, q) => p.s - q.s);
+    ordered.forEach((l, i) => { if (list[i] === "designated" || (["yes", "permissive"].includes(list[i]) && closed?.[i] === "no")) l.type = "bus"; });
+  }
 }
 
 // lanes:forward / lanes:backward and turn:lanes(:forward|:backward) for a single carriageway.

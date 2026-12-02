@@ -74,6 +74,11 @@ export const FLAGS = [
   fix("axisroad", "Vlastní vozovka ulice, kterou osa neprotíná (Lippard Avenue).", "2026-11-26", "evaluation/axisroad-check/REPORT.md", "?axisroad=0"),
   fix("reach", "Strana, kterou uživatel natáhl, pokračuje za poslední cestu nebo chodník.", "2026-11-27", null, "?reach=0"),
   fix("lawparking", "Zákonný odhad stání (podle zákona o provozu státu).", "2026-11-17", null, "?lawparking=0"),
+  fix("busaxes", "Buspruh z bus:lanes cesty jedné vozovky v ploše vozovky se dvěma jednosměrnými cestami (Manchester Street, Christchurch).", "2026-12-02", "docs/countries/NZ.md"),
+  fix("accessroad", "Obslužná komunikace na široké ploše (parkoviště) má jen rozumnou šířku (nejvýš 5,5 m, ulička parkoviště 6 m), zbytek jsou stání nebo zpevněná plocha.", "2026-12-02", "docs/countries/NZ.md"),
+  fix("indoorway", "Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu) není ulice řezu.", "2026-12-02", "docs/countries/NZ.md"),
+  fix("platformarea", "Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají.", "2026-12-02", "docs/countries/NZ.md"),
+  fix("pathwidth", "Stezka s udanou šířkou (width) na širší ploše zabere jen tu šířku, zbytek plochy je chodník.", "2026-12-02", "docs/countries/NZ.md"),
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),
 
   // ---- trials: off by default, waiting for a decision

@@ -2,6 +2,7 @@
 import { OD_ROW, OD_TREE, lineCrossings } from "./crossings.js";
 import { TRAFFIC, WALK } from "./part-types.js";
 import { isPlatformTags } from "./tags.js";
+import { P as ORTHO_P } from "../ortho-osm.js";
 
 const TREE_STRIP = 1.5; // width of a tree strip carved out of a sidewalk (m)
 // A cut never hits a point: a point this close to the cut, measured along the street, is drawn in the
@@ -99,19 +100,50 @@ export function insertTrees(segs, trees, parked = [], unknownWalk = false) {
   return out;
 }
 
-// Public transport platforms crossing the cut (OSM lines along the platform edge).
+// Public transport platforms crossing the cut (OSM lines along the platform edge). A platform OSM maps as an area (a bus
+// stop island, highway=platform + area=yes: Karangahape Road in Auckland, user test 2. 12. 2026: "Greenery 1.6 m" with
+// a shelter between two slivers) is its stretch across the cut, { t: its middle, s, e, area: true }. ?off=platformarea: lines only.
 export function platformPositions(osm, frame, center, normal, half) {
   const lines = (osm.elements || [])
     .filter((el) => el.type === "way" && isPlatformTags(el.tags))
     .map((el) => el.geometry.map((g) => frame.toXY(g.lon, g.lat)));
-  return lineCrossings(lines, center, normal, half);
+  const out = lineCrossings(lines, center, normal, half);
+  if (ORTHO_P.off?.has("platformarea")) return out;
+  for (const el of osm.elements || []) {
+    if (el.type !== "area" || !isPlatformTags(el.tags) || !el.geometry) continue;
+    const ring = el.geometry.map((g) => frame.toXY(g.lon, g.lat));
+    // A stop's island is longer than its mapped platform: the cut within 10 m of the polygon's end is on it too
+    // (Karangahape Road: the cut fell 7 m past the platform, between two).
+    for (const along of [0, 2, -2, 4, -4, 6, -6, 8, -8, 10, -10]) {
+      const c = [center[0] + normal[1] * along, center[1] - normal[0] * along];
+      const ts = lineCrossings([[...ring, ring[0]]], c, normal, half).sort((a, b) => a - b);
+      const hits = [];
+      for (let i = 0; i + 1 < ts.length; i += 2) if (ts[i + 1] - ts[i] >= 0.5) hits.push({ t: (ts[i] + ts[i + 1]) / 2, s: ts[i], e: ts[i + 1], area: true });
+      if (hits.length) { out.push(...hits); break; }
+    }
+  }
+  return out;
+}
+
+// A platform island mapped as an area: the part it lies on (a strip of green, paving, an island) becomes the platform, and
+// the slivers beside it that the estimate left (under SLIVER) join it.
+const SLIVER = 0.7;
+function areaPlatform(out, p) {
+  const i = out.findIndex((x) => x.s <= p.t && x.e >= p.t);
+  const host = out[i];
+  if (!host || !(WALK.has(host.type) || ["median", "unknown", "green", "tree_row"].includes(host.type)) || host.e - host.s > PLATFORM_STRIP + 1.5) return out;
+  const joins = (x) => x && x.e - x.s < SLIVER && (WALK.has(x.type) || ["green", "tree_row", "unknown"].includes(x.type)) && x.source !== "user";
+  const a = joins(out[i - 1]) ? i - 1 : i, b = joins(out[i + 1]) ? i + 1 : i;
+  return [...out.slice(0, a), { ...host, type: "platform", s: out[a].s, e: out[b].e, source: "osm" }, ...out.slice(b + 1)];
 }
 
 // A raised island holding a platform becomes the platform; on a wide sidewalk only the
 // strip along the curb (PLATFORM_STRIP) is the waiting area of the stop.
 export function insertPlatforms(segs, platforms, axisT) {
   let out = segs;
-  for (const t of platforms) {
+  for (const p of platforms) {
+    if (typeof p === "object") { out = areaPlatform(out, p); continue; }
+    const t = p;
     const i = out.findIndex((x) => x.s <= t && x.e >= t);
     const host = out[i];
     if (!host || !(WALK.has(host.type) || ["median", "unknown"].includes(host.type))) continue;

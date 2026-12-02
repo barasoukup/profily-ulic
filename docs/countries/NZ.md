@@ -58,3 +58,12 @@ Stav nasazení: nasazeno 2. 12. 2026 (větev `new-zealand`, 1.–2. 12. 2026; dl
 - Texty: `country.nz.*`, `app.wellingtonKerbLines` (hláška výpadku čar), patička ve všech jazycích (řádek Nového Zélandu
   anglicky v jazycích kromě češtiny), popis stránky s Novým Zélandem (jméno státu v jazyce z `Intl.DisplayNames`).
 - Pořadí měst: `city.js STATE_TOWNS.NZ` (auckland, wellington, christchurch), zbytek státu `new_zealand`.
+
+## Opravy z uživatelského testu 2. 12. 2026 (sdílený kód, platí ve všech státech)
+
+- `accessroad`: obslužná komunikace na široké ploše (parkoviště) má nejvýš 5,5 m (ulička parkoviště 6 m), po stranách jsou stání (uvnitř plochy `amenity=parking` nebo u uličky), jinak zpevněná plocha (Kumutoto Lane, parkoviště u Courtenay Place, Christchurch).
+- `indoorway`: cesta s `indoor` a obslužná cesta v nadzemním podlaží bez mostu (střecha parkovací budovy, Dunedin) není ulice řezu; klik vezme nejbližší venkovní.
+- `platformarea`: nástupiště mapované jako plocha (`highway=platform`) do 10 m podél řezu je díl nástupiště, přilehlé škraloupy se přidají (Karangahape Road).
+- `pathwidth`: stezka s udanou `width` na širší ploše zabere jen tu šířku, zbytek je chodník (Manchester Street).
+- `busaxes`: `bus:lanes` jednosměrné cesty druhé vozovky ve společném pásu vozovky značí buspruh.
+- Měřeno offline nad dlaždicemi z `data/osm/nz` (bez ortofota LINZ a čar města: odhad jen z OSM), `tools/measure_change.mjs` pro změněné řezy ve vzorcích.
