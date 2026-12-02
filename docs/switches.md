@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (68)
+## Opravy (výchozí zapnuto) (67)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -56,7 +56,6 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=osmwalk` | zapnuto | Chodník z OSM za obrubou před domem nad trávníkem mapy. | 2026-11-16 | `docs/profile-derivation.md` |
 | `?off=otherstreet` | zapnuto | Upozornění „řez vede křižovatkou“ u jiné ulice šikmo v profilu. | 2026-11-25 | `docs/decisions.md` |
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |
-| `?off=pathwidth` | zapnuto | Stezka pro chodce a cyklisty z OSM přes mnohem širší zpevněnou plochu má svou šířku (OSM width, jinak 2,5 m, jednosměrná 2 m) kolem své osy, zbytek plochy je chodník (Fable 2. 12. 2026, Oriental Parade: stezka 10,50 m). | 2026-12-02 | `docs/profile-derivation.md` |
 | `?off=pedzone` | zapnuto | Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník). | 2026-11-17 | – |
 | `?off=pedzonelane` | zapnuto | Pruh v pěší zóně (highway=pedestrian) se jmenuje Pěší zóna a kreslí se v něm lidé, ne auto (Fable 2. 12. 2026, Brno, Květinářská). | 2026-12-02 | `docs/decisions.md` |
 | `?off=platformarea` | zapnuto | Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají. | 2026-12-02 | `docs/countries/NZ.md` |

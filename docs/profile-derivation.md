@@ -47,13 +47,6 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    pedestrians and cyclists C 9, `bicycle=yes` → sidewalk with cyclists permitted. Without its own axis, the street tag
    `sidewalk:<side>:bicycle` decides. C 9 goes to Streetmix as a cycle lane at sidewalk level, a sidewalk with bicycles as
    a sidewalk.
-   A surface much wider than a shared path running across it as an OSM way of its own (a promenade, a pedestrian area beside
-   the path) is not all path: the path gets its own width (OSM `width`, else 2.5 m, one-way 2 m) about its line, the rest is a
-   sidewalk; a strip narrower than 1.5 m stays the path's (Fable 2. 12. 2026, Oriental Parade: a path of 10.50 m → sidewalk
-   5.0, path 2.5, sidewalk 3.0; `walkways.js sidewalkUse`, `?off=pathwidth`). A shared path only; a sidewalk cyclists may use
-   stays whole (Antwerp, Ghent, Charleroi would split otherwise). `measure_change.mjs`: 4 cuts of 673, Vienna 3× (FMZK: a wide
-   sidewalk with a path whose width OSM gives → a path of 3.3–3.9 m and a sidewalk) and Espoo (a path of 6.2 → 2.5 m and a
-   sidewalk of 3.7 m), control set unchanged.
 
    A cycle path (MTVU 703) gets its direction from the OSM cycle path that runs along it: a one-way one goes with its axis,
    a two-way one is split into two halves. A narrow raised paved strip (up to 6 m) between two roadways is marked as a

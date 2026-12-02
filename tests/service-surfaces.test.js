@@ -69,20 +69,6 @@ test("zastávkový ostrůvek mapovaný jako plocha je nástupiště a přilehlé
   withOff("platformarea", () => assert.equal(platformPositions({ elements: [island] }, frame, center, normal, 40).length, 0));
 });
 
-test("stezka s udanou šířkou na širší ploše je jen tak široká, zbytek je chodník", () => {
-  const road = way(1, { highway: "residential", name: "R" }, [[0, -60], [0, 60]]);
-  const path = way(2, { highway: "cycleway", foot: "designated", segregated: "no", bicycle: "designated", width: "4" }, [[14, -60], [14, 60]]);
-  const polys = [poly(701, -4, 4), poly(702, 4, 18)];
-  const make = () => run([road, path], polys, road);
-  const types = (p) => p.segments.map((s) => s.type).filter((x) => x !== "unknown");
-  const p = make();
-  assert.ok(types(p).includes("shared_path") && types(p).includes("sidewalk"), JSON.stringify(parts(p)));
-  const sp = p.segments.find((s) => s.type === "shared_path");
-  assert.ok(Math.abs((sp.width ?? sp.e - sp.s) - 4) < 0.01, JSON.stringify(parts(p)));
-  const old = withOff("pathwidth", make);
-  assert.ok(Math.abs(old.segments.find((s) => s.type === "shared_path").width - 14) < 0.01);
-});
-
 test("buspruh na druhé vozovce ulice se dvěma jednosměrnými cestami v jednom pásu vozovky se čte z její cesty", () => {
   // Two one-way halves of one street, lanes 2 each, driving opposite ways; the bus lane (the second) tagged on one of them only.
   const a = way(1, { highway: "secondary", name: "M", oneway: "yes", lanes: "2" }, [[-3.7, -60], [-3.7, 60]]);
