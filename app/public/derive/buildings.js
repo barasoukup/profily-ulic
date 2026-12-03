@@ -33,7 +33,9 @@ export function buildingAt(osm, frame, p) {
     const height = parseFloat(el.tags.height);
     // The roof's shape and the year built, where OSM has them (the look of a house abroad: profile.js buildingStyle).
     const year = parseInt(String(el.tags.start_date ?? "").slice(0, 4), 10);
-    return { levels: levels ? levels + (roof || 0) : undefined, height: height || undefined, type: el.tags.building, block: blockShape(b, all), axis: mainAxis(b.ring),
+    // roof:levels are floors under the roof: kept apart as IPR's cornice and roof floors (draw/buildings/form.js draws
+    // them in the roof; report of 2. 12. 2026, Utrecht: 2 + 1 was drawn as three full floors under a roof).
+    return { levels: levels ? levels + (roof || 0) : undefined, ...(levels && roof > 0 && { cornice: levels, roof }), height: height || undefined, type: el.tags.building, block: blockShape(b, all), axis: mainAxis(b.ring),
       roofShape: el.tags["roof:shape"], start: year > 1000 ? year : undefined, material: el.tags["building:material"],
       // OSM says panels (building:prefabricated=yes, building:material=concrete_panel…): the panel house's own evidence.
       panel: el.tags["building:prefabricated"] === "yes" || /panel|prefab/i.test(el.tags["building:material"] || "") ? true : undefined,

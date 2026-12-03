@@ -43,6 +43,7 @@ export function describeEdges(ctx) {
     const b = buildingAt(osm, frame, probe[side]);
     const point = frame.toLonLat(...probe[side]);
     edges[`${side}Info`] = { levels: b?.levels, height: b?.height, point, km: +centreKm(point).toFixed(1), block: b?.block, tint: side === "left" ? 0 : 3 };
+    if (b?.roof) Object.assign(edges[`${side}Info`], { cornice: b.cornice, roof: b.roof });
     if (b?.type && b.type !== "yes") edges[`${side}Info`].type = b.type;
     if (b?.roofShape) edges[`${side}Info`].roofShape = b.roofShape;
     if (b?.start) edges[`${side}Info`].start = b.start;
