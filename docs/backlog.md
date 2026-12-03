@@ -389,6 +389,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (`cut-core.js` findStreet: prázdné `osm.elements`), i odkaz na Rivoli. Jiní návštěvníci ve stejné minutě Paříž i Kodaň
   měli, takže nejde o výpadek, ale o jejich prohlížeč nebo síť (blokovaná doména dlaždic?). Návštěvník přitom nejspíš
   viděl hlášku jako mimo pokryté území. Rozlišit chybu načtení dlaždic od místa bez dat a ukázat srozumitelnou hlášku.
+  Znovu 3. 12. 2026, 9:06: jedna relace hledala adresu v Seville a pak 19 kliknutí za 30 s bez dat, v 9:12 i León;
+  Praha jí mezitím šla. Dlaždice Andalusie (`es_and`) i Kastilie a Leónu odpovídají a Sevilla v nich ulice má.
 
 - ~~**Zelená střecha přístřešku padá**~~ (27. 11. 2026: `greenRoof` vrácená, Bára: dokreslit)
 - ~~Balík OSM `be` (0,7 GB PBF) po prvním běhu workflow změřit, případně rozdělit pod 512 MB.~~ 296 MB, stačí (26. 11. 2026).
