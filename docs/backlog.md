@@ -391,6 +391,12 @@ Co rozhodne Bára, je označeno **(Bára)**.
   viděl hlášku jako mimo pokryté území. Rozlišit chybu načtení dlaždic od místa bez dat a ukázat srozumitelnou hlášku.
   Znovu 3. 12. 2026, 9:06: jedna relace hledala adresu v Seville a pak 19 kliknutí za 30 s bez dat, v 9:12 i León;
   Praha jí mezitím šla. Dlaždice Andalusie (`es_and`) i Kastilie a Leónu odpovídají a Sevilla v nich ulice má.
+  **Příčina (3. 12. 2026, zopakováno):** `osmpack.js` PackSet: když jednou selže `index.json` na R2 (krátký výpadek sítě,
+  timeout), `this.at` se přepne na zálohu na Pages (`data/osm-pack`) a zůstane tam po celou dobu stránky. Záloha má jen
+  soubory CZ a SK, takže pro jiný stát žádný soubor nevyhovuje, nic neselže a `tiles()` vrátí prázdno → „no_data“.
+  Česko a Slovensko dál fungují. Zpět na R2 se přepne jen po výjimce, která tu nenastane. Oprava: stát, který zálohy
+  `bbox` drží, ale `files` nemá, brát jako chybu (zkusit znovu R2), a `this.at` po úspěchu nedržet natrvalo na záloze;
+  test s jednou selhaným indexem R2 (`tests/`), který teď prochází prázdnem.
 
 - ~~**Zelená střecha přístřešku padá**~~ (27. 11. 2026: `greenRoof` vrácená, Bára: dokreslit)
 - ~~Balík OSM `be` (0,7 GB PBF) po prvním běhu workflow změřit, případně rozdělit pod 512 MB.~~ 296 MB, stačí (26. 11. 2026).
