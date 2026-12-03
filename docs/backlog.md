@@ -272,6 +272,16 @@ Co rozhodne Bára, je označeno **(Bára)**.
   Nebo mapu jen pro místní ulice (nový vzorek). Ve všech variantách nejčastěji chybí stání (mapy ho nemají; BTD má značení
   `Cartegraph_BTD_readonly` LongMarkings a ParkingMeters, nezkoumáno). ~~**(Bára)**~~ (Bára 27. 11. 2026: spolehnout se na PDDL portálu, uvádět zdroj) licence Street Edges (PDDL z položky celé
   podkladové mapy). Podlaží budov Bostonu neměřená. Somerville, Brookline, Newton bez otevřené mapy povrchů (jen odhad).
+- Německo, výšky domů Severního Porýní-Vestfálska z 3D budov LoD2 (průzkum 3. 12. 2026; Bára: udělat, až bude vidět, že to
+  dává smysl). Služba `https://ogc-api.nrw.de/3dg/v1/collections/building/items?bbox=lon,lat,lon,lat` (OGC API, CORS pro
+  streetspace.eu, dl-de/zero-2-0, data 2025/26) vrací CityJSON 1.1 (`f=json` dává 400), pole `measuredHeight` (m); u dómu
+  v Kolíně 188 budov s výškou 3–161 m na 200 m. Výšku stačí přiřadit k obrysu domu z OSM (bod v polygonu). OSM má podlaží
+  nebo výšku v Kolíně jen u 20–47 % budov, v Berlíně u 41–73 %. Domy jsou kulisa (složení před přesností), proto jen když
+  se ukáže, že vzhled domů v NRW vadí. Zamítnuté v témže průzkumu (OSM je už má nebo nestačí): cyklistická infrastruktura
+  Berlína (`gdi.berlin.de` radverkehrsanlagen; tagy kol má v OSM 100 % hlavních ulic vzorku), podlaží Berlína
+  (`gebaeude_geschosse`), cyklostezky Mnichova (`mor_wfs`), BAYSIS (jen silnice státu a okresů, bez CORS), šířky Freiburgu
+  (služba zrušená); plochy ulic dalších 20 velkých měst ani LoD2 jinde jako služba nenalezeny, úřední mapa Kolína (ABK) je
+  jen rastr.
 
 ## Státy a pravidla
 
