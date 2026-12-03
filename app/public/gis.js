@@ -71,21 +71,22 @@ const tile = (n) => {
 };
 
 // The OSM tiles of each country in one file (osmpack.js, tools/pack_osm_tiles.mjs), read in pieces over HTTP Range
-// (Bára 15. 11. 2026): on the web from Cloudflare R2 (data.streetspace.eu), the same files on Pages when R2 fails.
-// ?osm=r2 reads R2 only (its r2.dev address as the second place), ?osm=pack (?osm=balik before 29. 11. 2026) the files of the local server
-// (app/data/osm-pack); the local server otherwise keeps to the tiles of data/osm-tiles.
-export const OSM_R2 = "https://data.streetspace.eu/osm", OSM_R2_DEV = "https://pub-a2b7312aca0a4dfe8a49583ae59ddbc6.r2.dev/osm";
+// (Bára 15. 11. 2026): on the web from Cloudflare R2 (data.streetspace.eu) only (Bára 3. 12. 2026: the copy of Czechia
+// and Slovakia on Pages as a fallback is gone, osmpack.js PackSet says why). ?osm=r2 on the local server reads R2
+// through the server, ?osm=pack (?osm=balik before 29. 11. 2026) the files of the local server (app/data/osm-pack);
+// the local server otherwise keeps to the tiles of data/osm-tiles.
+const OSM_R2 = "https://data.streetspace.eu/osm";
 export const OSM_PACK = (() => {
   const v = flag("osm");
   return v === "r2" || v === "pack" ? v : STATIC ? "web" : null;
 })();
 // (?osm=r2 on the local server: R2 through the server, app/server.mjs /r2osm/, as R2 sends CORS for streetspace.eu only.)
-const PACK_AT = { web: [OSM_R2, "data/osm-pack"], r2: STATIC ? [OSM_R2, OSM_R2_DEV] : ["r2osm"], pack: ["data/osm-pack"] }[OSM_PACK];
+const PACK_AT = { web: OSM_R2, r2: STATIC ? OSM_R2 : "r2osm", pack: "data/osm-pack" }[OSM_PACK];
 const packs = PACK_AT && new PackSet(PACK_AT, { timeout: TIMEOUT });
 // A tile the local server does not have (a fresh clone without tools/build_osm_data.sh, or a state outside the local
 // extract) comes from the packs on R2 through the server; a tile no pack holds (the sea) has nothing in it.
 let r2 = null;
-const fromR2 = async (n) => (await (r2 ??= new PackSet(["r2osm"], { timeout: TIMEOUT })).tiles([n])).flat();
+const fromR2 = async (n) => (await (r2 ??= new PackSet("r2osm", { timeout: TIMEOUT })).tiles([n])).flat();
 
 // OSM elements around a point, from the tiles it touches, lines joined back across them (as the server's localOsm()).
 export async function osmTiles(lat, lon, radius) {

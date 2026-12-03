@@ -31,7 +31,7 @@ const fileFetch = async (url, opts = {}) => {
   const body = m ? buf.subarray(+m[1], +m[2] + 1) : buf;
   return { ok: true, status: m ? 206 : 200, headers: { get: () => null }, json: async () => JSON.parse(buf), arrayBuffer: async () => body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) };
 };
-const packs = new PackSet(["pack://."], { fetch: fileFetch });
+const packs = new PackSet("pack://.", { fetch: fileFetch });
 const names = [];
 for (let ix = Math.floor(BOX[0] / TILE); ix <= Math.floor(BOX[2] / TILE); ix++) for (let iy = Math.floor(BOX[1] / TILE); iy <= Math.floor(BOX[3] / TILE); iy++) names.push(`${ix}_${iy}`);
 const els = mergePieces(await packs.tiles(names));

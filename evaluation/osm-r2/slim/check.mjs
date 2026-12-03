@@ -17,7 +17,7 @@ const fileFetch = (dir) => async (url, opts = {}) => {
   const body = m ? buf.subarray(+m[1], +m[2] + 1) : buf;
   return { ok: true, status: m ? 206 : 200, headers: { get: () => null }, json: async () => JSON.parse(buf), arrayBuffer: async () => body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) };
 };
-const full = new PackSet(["pack://."], { fetch: fileFetch(fullDir) }), slim = new PackSet(["pack://."], { fetch: fileFetch(slimDir) });
+const full = new PackSet("pack://.", { fetch: fileFetch(fullDir) }), slim = new PackSet("pack://.", { fetch: fileFetch(slimDir) });
 const around = (lat, lon, r = 80) => {
   const dLat = r / 110574, dLon = r / (111320 * Math.cos((lat * Math.PI) / 180)), names = [];
   for (let ix = Math.floor((lon - dLon) / TILE); ix <= Math.floor((lon + dLon) / TILE); ix++)

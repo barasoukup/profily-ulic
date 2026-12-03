@@ -67,63 +67,72 @@ test("soubor vyměněný mezitím (jiné ETag) se přečte znovu od hlavy", asyn
   assert.deepEqual((await pack.tiles(["2885_10016"]))[0], decodeTile(text("2885_10016")));
 });
 
-test("státy podle index.json; když R2 selže, čte se tentýž balík odjinud (Pages)", async () => {
-  const cz = packTiles(["2884_10016"], text).file, sk = packTiles(["2885_10016"], text).file;
-  const index = { files: { cz: "cz-1.posm", sk: "sk-1.posm" } };
-  const hosts = { pages: { "index.json": index, "cz-1.posm": cz, "sk-1.posm": sk }, r2: null };
-  const asked = [];
+// A file server of packs: index.json and Range reads; fail(file, attempt) answers instead (a Response, or throws).
+function server(files, fail = () => null) {
+  const attempts = {};
   const f = async (url, opts) => {
-    const [host, file] = url.split("/");
-    asked.push(host);
-    const at = hosts[host];
-    if (!at) return new Response("", { status: 503 });
-    if (file === "index.json") return Response.json(at[file]);
+    const file = url.split("/").pop();
+    attempts[file] = (attempts[file] || 0) + 1;
+    const bad = fail(file, attempts[file]);
+    if (bad) return bad;
+    if (file === "index.json") return Response.json(files[file]);
+    if (!files[file]) return new Response("", { status: 404 });
     const [, s, e] = /bytes=(\d+)-(\d+)/.exec(opts.headers.Range).map(Number);
-    return new Response(at[file].subarray(s, e + 1), { status: 206, headers: { ETag: "x" } });
+    return new Response(files[file].subarray(s, e + 1), { status: 206, headers: { ETag: file } });
   };
-  const set = new PackSet(["r2", "pages"], { fetch: f });
-  const lists = await set.tiles(["2884_10016", "2885_10016", "9_9"]);
+  return { f, attempts };
+}
+const quiet = async (run) => { const warn = console.warn; console.warn = () => {}; try { return await run(); } finally { console.warn = warn; } };
+
+test("státy podle index.json: dlaždice z balíků všech států, místo bez balíku prázdné", async () => {
+  const cz = packTiles(["2884_10016"], text).file, sk = packTiles(["2885_10016"], text).file;
+  const { f } = server({ "index.json": { files: { cz: "cz-1.posm", sk: "sk-1.posm" } }, "cz-1.posm": cz, "sk-1.posm": sk });
+  const lists = await new PackSet("r2", { fetch: f }).tiles(["2884_10016", "2885_10016", "9_9"]);
   assert.deepEqual(lists, [decodeTile(text("2884_10016")), decodeTile(text("2885_10016"))]);
-  assert.deepEqual([...new Set(asked)], ["r2", "pages"]);
-  hosts.pages = null; // both down (a fresh set: the first has the tile read already): an error, the next cut tries R2 first again
-  const down = new PackSet(["r2", "pages"], { fetch: f });
-  await assert.rejects(down.tiles(["2884_10016"]));
-  assert.equal(down.at, 0);
+});
+
+// Bára 3. 12. 2026 (Seville and Paris): one failed index on R2 sent the page to the Pages copy of Czechia and Slovakia
+// for good, and every other state then read empty ("no data") while Prague worked.
+test("index, který jednou selže (výpadek sítě), se zkusí znovu a stát se přečte celý", async () => {
+  const es = packTiles(["2884_10016"], text).file;
+  const { f } = server({ "index.json": { files: { es_and: "es_and-1.posm" } }, "es_and-1.posm": es },
+    (file, n) => (file === "index.json" && n === 1 ? Promise.reject(new TypeError("Failed to fetch")) : null));
+  assert.deepEqual(await new PackSet("r2", { fetch: f }).tiles(["2884_10016"]), [decodeTile(text("2884_10016"))]);
+});
+
+test("balík, který selže i podruhé, řez shodí chybou, ne prázdnými daty; další řez to zkusí znovu", async () => {
+  const es = packTiles(["2884_10016"], text).file;
+  let down = true;
+  const { f } = server({ "index.json": { files: { es_and: "es_and-1.posm" } }, "es_and-1.posm": es },
+    (file) => (down && file !== "index.json" ? new Response("", { status: 503 }) : null));
+  const set = new PackSet("r2", { fetch: f });
+  await quiet(() => assert.rejects(set.tiles(["2884_10016"]), /503/));
+  down = false;
+  assert.deepEqual(await set.tiles(["2884_10016"]), [decodeTile(text("2884_10016"))]);
+});
+
+test("timeout se neopakuje (návštěvník by čekal dvakrát)", async () => {
+  const es = packTiles(["2884_10016"], text).file;
+  const { f, attempts } = server({ "index.json": { files: { es_and: "es_and-1.posm" } }, "es_and-1.posm": es },
+    (file) => (file !== "index.json" ? Promise.reject(Object.assign(new Error("timeout"), { name: "TimeoutError" })) : null));
+  await quiet(() => assert.rejects(new PackSet("r2", { fetch: f }).tiles(["2884_10016"])));
+  assert.equal(attempts["es_and-1.posm"], 1);
 });
 
 test("jen balíky, jejichž obdélník drží dlaždice řezu; chyba jednoho balíku nechá ostatní odpovědět (recenze Německa)", async () => {
   const cz = packTiles(["2884_10016"], text).file;
-  const index = { files: { cz: "cz-1.posm", de_by: "de_by-1.posm", at: "at-1.posm" }, bbox: { cz: [2884, 10016, 2884, 10016], de_by: [2885, 10016, 2885, 10016], at: [1, 1, 2, 2] } };
-  const asked = [];
-  const f = async (url, opts) => {
-    const file = url.split("/")[1];
-    asked.push(file);
-    if (file === "index.json") return Response.json(index);
-    if (file === "de_by-1.posm") return new Response("", { status: 503 });
-    const [, s, e] = /bytes=(\d+)-(\d+)/.exec(opts.headers.Range).map(Number);
-    return new Response({ "cz-1.posm": cz }[file].subarray(s, e + 1), { status: 206, headers: { ETag: "x" } });
-  };
-  const set = new PackSet(["r2", "pages"], { fetch: f });
-  const lists = await set.tiles(["2884_10016", "2885_10016"]);
+  const { f, attempts } = server({ "index.json": { files: { cz: "cz-1.posm", de_by: "de_by-1.posm", at: "at-1.posm" }, bbox: { cz: [2884, 10016, 2884, 10016], de_by: [2885, 10016, 2885, 10016], at: [1, 1, 2, 2] } }, "cz-1.posm": cz },
+    (file) => (file === "de_by-1.posm" ? new Response("", { status: 503 }) : null));
+  const lists = await quiet(() => new PackSet("r2", { fetch: f }).tiles(["2884_10016", "2885_10016"]));
   assert.deepEqual(lists, [decodeTile(text("2884_10016"))], "Česko odpoví, i když bavorský balík ne");
-  assert.ok(!asked.includes("at-1.posm"), "rakouský balík mimo řez se neotevře");
-  assert.equal(set.at, 0, "zůstává R2");
+  assert.ok(!attempts["at-1.posm"], "rakouský balík mimo řez se neotevře");
 });
 
-test("balík, který na R2 selže, se zkusí na Pages, i když soused s překrytým obdélníkem odpoví prázdně (recenze přenosu)", async () => {
-  const cz = packTiles(["2884_10016"], text).file, de = packTiles(["2885_10016"], text).file;
-  const r2 = { files: { cz: "cz-1.posm", de_sn: "de_sn-1.posm" }, bbox: { cz: [2884, 10016, 2885, 10016], de_sn: [2884, 10016, 2885, 10016] } };
-  const pages = { files: { cz: "cz-1.posm" } };
-  const f = async (url, opts) => {
-    const [host, file] = url.split("/");
-    if (file === "index.json") return Response.json(host === "r2" ? r2 : pages);
-    if (host === "r2" && file === "cz-1.posm") return new Response("", { status: 503 });
-    const [, s, e] = /bytes=(\d+)-(\d+)/.exec(opts.headers.Range).map(Number);
-    return new Response({ "cz-1.posm": cz, "de_sn-1.posm": de }[file].subarray(s, e + 1), { status: 206, headers: { ETag: "x" } });
-  };
-  const set = new PackSet(["r2", "pages"], { fetch: f });
-  const lists = await set.tiles(["2884_10016"]);
-  assert.deepEqual(lists, [decodeTile(text("2884_10016"))], "český balík z Pages");
+test("selhaný balík se neschová za souseda, který odpoví prázdně (recenze přenosu)", async () => {
+  const de = packTiles(["2885_10016"], text).file;
+  const { f } = server({ "index.json": { files: { cz: "cz-1.posm", de_sn: "de_sn-1.posm" }, bbox: { cz: [2884, 10016, 2885, 10016], de_sn: [2884, 10016, 2885, 10016] } }, "de_sn-1.posm": de },
+    (file) => (file === "cz-1.posm" ? new Response("", { status: 503 }) : null));
+  await quiet(() => assert.rejects(new PackSet("r2", { fetch: f }).tiles(["2884_10016"]), /503/));
 });
 
 // Bára 26. 11. 2026: only the newest file of a state stays on R2, so a page open over the weekly rebuild holds an
@@ -139,12 +148,12 @@ test("smazaný starý balík: stránka otevřená přes týdenní obnovu přečt
     const [, s, e] = /bytes=(\d+)-(\d+)/.exec(opts.headers.Range).map(Number);
     return new Response(files[file].subarray(s, e + 1), { status: 206, headers: { ETag: file } });
   };
-  const set = new PackSet(["r2"], { fetch: f });
+  const set = new PackSet("r2", { fetch: f });
   assert.deepEqual(await set.tiles(["2884_10016"]), [decodeTile(text("2884_10016"))]);
   index = { files: { at: "at-2.posm" } }; files["at-2.posm"] = cz; delete files["at-1.posm"];
-  assert.deepEqual(await new PackSet(["r2"], { fetch: f }).tiles(["2884_10016"]), [decodeTile(text("2884_10016"))]);
+  assert.deepEqual(await new PackSet("r2", { fetch: f }).tiles(["2884_10016"]), [decodeTile(text("2884_10016"))]);
   index = { files: { at: "at-1.posm" } }; // the old index once more: the open page's view
-  const old = new PackSet(["r2"], { fetch: f });
+  const old = new PackSet("r2", { fetch: f });
   await old.open();
   index = { files: { at: "at-2.posm" } };
   assert.deepEqual(await old.tiles(["2884_10016"]), [decodeTile(text("2884_10016"))], "hned první řez najde nový soubor");
@@ -167,14 +176,14 @@ test("index se čte znovu jen po 404 souboru (ne po výpadku nebo timeoutu), v j
   try {
     const both = [decodeTile(text("2884_10016")), decodeTile(text("2885_10016"))];
     // Both files deleted by the weekly rebuild: the index once, both new files found.
-    const set = new PackSet(["r2"], { fetch: f });
+    const set = new PackSet("r2", { fetch: f });
     await set.open(); indexReads = 0;
     index = { files: { cz: "cz-2.posm", de: "de-2.posm" } }; files = { "cz-2.posm": cz, "de-2.posm": de };
     assert.deepEqual(await set.tiles(["2884_10016", "2885_10016"]), both);
     assert.equal(indexReads, 1, "index jednou");
     // A server error or a timeout: the index not read again (the cut fails, the next one starts afresh).
     for (const d of [true, null]) {
-      const s2 = new PackSet(["r2"], { fetch: f });
+      const s2 = new PackSet("r2", { fetch: f });
       await s2.open(); indexReads = 0; down = d;
       await assert.rejects(s2.tiles(["2884_10016", "2885_10016"]));
       assert.equal(indexReads, 0, `po ${d ? "503" : "timeoutu"} bez nového indexu`);

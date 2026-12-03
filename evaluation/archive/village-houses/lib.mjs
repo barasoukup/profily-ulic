@@ -12,7 +12,7 @@ export const D = await imp("derive.js"), P = await imp("profile.js"), C = await 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(PUB, f)));
 C.loadBounds(read("towns.json")); C.loadStates(read("states.json")); C.loadSkTowns?.(read("towns-sk.json")); C.loadTowns?.(read("towns-at.json"));
 // OSM from the R2 packs (the app's ?osm=r2), ranges read over HTTP; the whole state, villages too.
-const PS = new PackSet(["https://data.streetspace.eu/osm"], { timeout: 60000 });
+const PS = new PackSet("https://data.streetspace.eu/osm", { timeout: 60000 });
 export async function elements(iso, lat, lon, r) {
   const T = 0.005, dy = r / 110574, dx = r / (111320 * Math.cos((lat * Math.PI) / 180)), names = [];
   for (let x = Math.floor((lon - dx) / T); x <= Math.floor((lon + dx) / T); x++) for (let y = Math.floor((lat - dy) / T); y <= Math.floor((lat + dy) / T); y++) names.push(`${x}_${y}`);

@@ -70,13 +70,6 @@ export function buildSite(out, from = ".", env = process.env, appDir = path.join
   if (setConfig(config, "DK_DATAFORDELER_KEY", env.DK_DATAFORDELER_KEY || "")) warn("no Datafordeler key (repository variable DK_DATAFORDELER_KEY), Denmark falls back to the estimate from OSM");
   if (setConfig(config, "NZ_LINZ_KEY", env.NZ_LINZ_KEY || "")) warn("no LINZ Basemaps key (repository variable NZ_LINZ_KEY), New Zealand falls back to the estimate from OSM");
 
-  // The packed OSM tiles also on Pages: where R2 does not answer, the app reads them here (gis.js).
-  // Austria's file only on R2 (Bára 16. 11. 2026): with it the site would pass Pages' 1 GB.
-  const packs = has("site-osm") ? fs.readdirSync(own("site-osm")).filter((f) => f.endsWith(".posm")) : [];
-  if (has("site-osm/index.json") && packs.length) {
-    fs.mkdirSync(path.join(data, "osm-pack"), { recursive: true });
-    for (const f of [...packs, "index.json"]) fs.copyFileSync(own(`site-osm/${f}`), path.join(data, "osm-pack", f));
-  }
   fs.copyFileSync(own("site-zps.json"), path.join(data, "zps.json"));
   if (has("site-built-up-age")) fs.cpSync(own("site-built-up-age"), path.join(data, "built-up-age"), { recursive: true });
   else warn("no built-up area tiles, flat roofs judged by the house alone");
@@ -93,8 +86,8 @@ export function buildSite(out, from = ".", env = process.env, appDir = path.join
     if (fs.existsSync(dir) && fs.readdirSync(dir).length) fs.cpSync(dir, path.join(data, id), { recursive: true });
   }
   console.log(`přesměrování: ${writeCitySites(app).join(", ")}`);
-  fs.writeFileSync(path.join(data, "README.txt"), `data/osm-pack: dlaždice odvozené z OpenStreetMap (výřezy Geofabrik Česká republika a Slovensko; Rakousko jen na R2), jeden
-soubor na stát (index.json, formát v app/public/osmpack.js); tytéž soubory jsou na data.streetspace.eu/osm.
+  fs.writeFileSync(path.join(data, "README.txt"), `Dlaždice odvozené z OpenStreetMap jsou na data.streetspace.eu/osm (Cloudflare R2), jeden soubor na stát
+(index.json, formát v app/public/osmpack.js).
 © přispěvatelé OpenStreetMap, licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/).
 Vytvořeno skripty tools/build_osm_data.sh a tools/pack_osm_tiles.mjs v repozitáři této aplikace.
 `);

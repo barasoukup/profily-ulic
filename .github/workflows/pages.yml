@@ -40,27 +40,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # The packed OSM tiles are built apart (osm-tiles.yml, onto R2; Bára 17. 11. 2026: more states will come): here
-      # only the files of the states that also go on Pages (tools/countries.mjs pages) are copied from R2 as the fallback
-      # the app reads when R2 does not answer (gis.js). Without R2 the site goes out without the fallback.
-      - name: OSM tiles for the fallback on Pages
-        timeout-minutes: 15
-        run: |
-          mkdir -p site-osm
-          if curl -fsS --retry 3 --retry-delay 10 -o site-osm/r2-index.json https://data.streetspace.eu/osm/index.json; then
-            for c in $(node tools/countries.mjs --list pages); do
-              f=$(node -e 'const j = require("./site-osm/r2-index.json"); process.stdout.write(j.files[process.argv[1]] || "")' "$c")
-              [ -n "$f" ] && curl -fsS --retry 3 --retry-delay 10 -o "site-osm/$f" "https://data.streetspace.eu/osm/$f" || echo "::warning::no OSM file of $c on R2"
-            done
-            node --input-type=module -e 'import fs from "fs"; import { COUNTRIES } from "./tools/countries.mjs";
-              const j = JSON.parse(fs.readFileSync("site-osm/r2-index.json", "utf8"));
-              j.files = Object.fromEntries(Object.entries(j.files).filter(([c, f]) => COUNTRIES[c]?.pages && fs.existsSync("site-osm/" + f)));
-              fs.writeFileSync("site-osm/index.json", JSON.stringify(j, null, 1))'
-            rm site-osm/r2-index.json
-            ls -l site-osm
-          else
-            echo "::warning::data.streetspace.eu did not answer: the site goes out without the OSM fallback on Pages"
-          fi
       # The zone file of the last good deploy is kept in the Actions cache: when IPR does not answer
       # now, that one goes out; with neither, the deploy stops (without it many more cuts would be
       # guesses).
@@ -201,7 +180,7 @@ jobs:
         with:
           path: data/us-plan-last
           key: us-plan-v2-${{ steps.us-plan-week.outputs.week }}
-      # Everything built above (site-zps.json, site-osm/, site-built-up-age/, site-us-plan/, site-<city>/data) is put together
+      # Everything built above (site-zps.json, site-built-up-age/, site-us-plan/, site-<city>/data) is put together
       # with the app by tools/build_site.mjs: the app in _site/profiles/, the root pages and the redirects of the old addresses
       # beside it, the versions of the modules last (the file's header says what each input is). Only the secrets stay here.
       - name: Assemble the site

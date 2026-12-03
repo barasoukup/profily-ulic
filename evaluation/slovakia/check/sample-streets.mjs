@@ -16,7 +16,7 @@ const fileFetch = async (url, opts = {}) => {
   const body = m ? buf.subarray(+m[1], +m[2] + 1) : buf;
   return { ok: true, status: m ? 206 : 200, headers: { get: () => null }, json: async () => JSON.parse(buf), arrayBuffer: async () => body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) };
 };
-const packs = new PackSet(["pack://."], { fetch: fileFetch });
+const packs = new PackSet("pack://.", { fetch: fileFetch });
 const STREETS = new Set(["primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "trunk", "primary_link", "secondary_link", "tertiary_link"]);
 const R = 250;
 

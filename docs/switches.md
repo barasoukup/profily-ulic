@@ -151,7 +151,7 @@ Jazyk, město, odkud číst OSM, sítě pod zemí a srovnávací přepínače.
 | `?lang=<jazyk>` | `podle prohlížeče` | Jazyk rozhraní (cs, sk, en, de a další); platí pro tuto návštěvu (kartu) a z adresy zmizí; natrvalo se pamatuje jen volba v nabídce (Fable 1. 12. 2026). | 2026-11-12 | – |
 | `?networks=1` | `vypnuto` | Zapne sítě pod zemí (Praha), dokud je uživatel nevypne. | 2026-11-12 | – |
 | `?ortho=0` | `zapnuto` | Pruhy a krajnice z čar na ortofotu; vypnuto: profil z pravidel. | 2026-11-11 | – |
-| `?osm=r2|pack` | `web: R2 a záloha na Pages, lokálně dlaždice` | Odkud se čtou balíky OSM (R2, soubory lokálního serveru). | 2026-11-16 | `evaluation/osm-r2/REPORT.md` |
+| `?osm=r2|pack` | `web: R2, lokálně dlaždice` | Odkud se čtou balíky OSM (R2, soubory lokálního serveru). | 2026-11-16 | `evaluation/osm-r2/REPORT.md` |
 | `?surfacemap=0` | `zapnuto` | Odhad z ortofota a OSM i tam, kde odpovídá technická mapa (porovnání obou). | 2026-11-18 | – |
 | `?units=m|ft` | `podle státu (USA stopy, jinde metry)` | Jednotky šířek v profilu: m metry, ft stopy (Bára 2. 12. 2026, podnět z Redditu). | 2026-12-02 | – |
 

@@ -74,7 +74,7 @@ async function localOsm(lat, lon, radius) {
   if (lists.length) return JSON.stringify({ source: "local", elements: mergePieces(lists) });
   // No local tile here (a fresh clone without tools/build_osm_data.sh, or a place outside the local extract): the packs
   // the web reads, on R2.
-  r2packs ??= new PackSet(["https://data.streetspace.eu/osm"], { timeout: TIMEOUT });
+  r2packs ??= new PackSet("https://data.streetspace.eu/osm", { timeout: TIMEOUT });
   const names = [];
   for (let ix = Math.floor((lon - dLon) / TILE); ix <= Math.floor((lon + dLon) / TILE); ix++) {
     for (let iy = Math.floor((lat - dLat) / TILE); iy <= Math.floor((lat + dLat) / TILE); iy++) names.push(`${ix}_${iy}`);

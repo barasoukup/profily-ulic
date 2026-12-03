@@ -1,5 +1,5 @@
-// The OSM tiles of one country in one file (tools/pack_osm_tiles.mjs), read in pieces over HTTP Range:
-// a trial (?osm=r2) of keeping them on Cloudflare R2 instead of 245 000 files on GitHub Pages. The tiles
+// The OSM tiles of one country in one file (tools/pack_osm_tiles.mjs), read in pieces over HTTP Range from
+// Cloudflare R2 (data.streetspace.eu) instead of 245 000 files on GitHub Pages. The tiles
 // are the ones of osmtile.js (same grid of TILE degrees, same elements), only written shorter:
 //
 //   file = "POSM" | u32 version | u32 length of the head | head (gzip JSON) | blocks …
@@ -189,71 +189,67 @@ export const rangeFetch = (url, timeout, f = (...a) => fetch(...a)) => async (st
   return { bytes, etag: r.headers.get("ETag") || undefined };
 };
 
-// The files of all countries at one of several places (R2, then the same files on Pages): index.json there names
-// them, { "files": { "cz": "cz-2026-11-16.posm", … } } (tools/pack_osm_tiles.mjs). A new week's files get new
-// names, so a reader never mixes two weeks. A place that fails (its index or a piece) gives way to the next; when
-// the last one fails too, the next cut starts again from the first.
+// The files of all countries at one place (R2): index.json there names them, { "files": { "cz": "cz-2026-11-16.posm", … } }
+// (tools/pack_osm_tiles.mjs). A new week's files get new names, so a reader never mixes two weeks.
+// One place only (Bára 3. 12. 2026): the copy of Czechia and Slovakia on Pages was a fallback that, once R2 failed a
+// single time, held the page there for good and read every other state empty, so a cut in Seville or Paris said "no
+// data" while Prague worked. A request that fails is now tried once more; what still fails fails the cut, never empty.
 export class PackSet {
-  constructor(bases, { timeout, fetch: f = (...a) => fetch(...a) } = {}) {
-    // at: the first place to ask (one whose index failed gives way to the next until every place has failed).
-    Object.assign(this, { bases, timeout, f, at: 0, places: new Map() });
+  constructor(base, { timeout, fetch: f = (...a) => fetch(...a) } = {}) {
+    Object.assign(this, { base, timeout, f, index: null });
   }
 
-  // The files of one place: { code: Pack with its box }, its index read once (a failed index is asked again later).
-  open(at = this.at) {
-    const base = this.bases[at];
-    if (!this.places.has(base)) {
-      this.places.set(base, (async () => {
-        const r = await this.f(`${base}/index.json`, { cache: "no-cache", signal: this.timeout ? AbortSignal.timeout(this.timeout) : undefined });
-        if (!r.ok) throw new Error(`dlaždice OSM ${r.status}`);
-        const { files, bbox = {} } = await r.json();
-        return Object.fromEntries(Object.entries(files).map(([code, file]) => [code, Object.assign(new Pack(rangeFetch(`${base}/${file}`, this.timeout, this.f)), { code, file, box: bbox[code] })]));
-      })().catch((err) => { this.places.delete(base); throw err; }));
-    }
-    return this.places.get(base);
+  // The files: { code: Pack with its box }, the index read once (a failed index is asked again by the next cut).
+  open() {
+    this.index ??= (async () => {
+      const r = await this.f(`${this.base}/index.json`, { cache: "no-cache", signal: this.timeout ? AbortSignal.timeout(this.timeout) : undefined });
+      if (!r.ok) throw Object.assign(new Error(`dlaždice OSM ${r.status}`), { status: r.status });
+      const { files, bbox = {} } = await r.json();
+      return Object.fromEntries(Object.entries(files).map(([code, file]) => [code, Object.assign(new Pack(rangeFetch(`${this.base}/${file}`, this.timeout, this.f)), { code, file, box: bbox[code] })]));
+    })().catch((err) => { this.index = null; throw err; });
+    return this.index;
   }
 
   // The element lists of the tiles names ("ix_iy") in all countries (a tile on a border may be in two), for mergePieces.
-  // Only the files whose box (index.json bbox) holds one of the tiles are asked. A file that fails is asked at the next
-  // place (Pages) on its own, while the others keep answering from the first (the review of Germany: one bad file sent
-  // every state to the fallback without AT and DE; and a neighbour answering empty must not hide a failed file).
-  // Only when no place has a file answering does the cut fail; the next cut starts again from the first place.
+  // Only the files whose box (index.json bbox) holds one of the tiles are asked. A file that fails leaves the others
+  // answering (the review of Germany: one bad file must not stop the states around it); the cut fails only when nothing
+  // came, so a failed file never reads as a place without data.
   async tiles(names) {
     const ij = names.map((n) => n.split("_").map(Number));
     const holds = (p) => !p.box || ij.some(([x, y]) => x >= p.box[0] && x <= p.box[2] && y >= p.box[1] && y <= p.box[3]);
-    let first, err;
-    for (; this.at < this.bases.length; this.at++) {
-      try { first = await this.open(this.at); break; } catch (e) { err = e; console.warn("dlaždice OSM jinde", this.bases[this.at], e.message); }
-    }
-    if (!first) { this.at = 0; throw err; }
+    const files = await again(() => this.open());
     const lists = [];
-    // reread: the first place's index read again in this cut, at most once however many files fail (the hostile review).
-    let answered = 0, failed = null, reread = null;
-    await Promise.all(Object.values(first).filter(holds).map(async (p) => {
-      let fresh = false; // the index of the first place read again once
-      for (let at = this.at; at < this.bases.length; at++) {
+    let failed = null, reread = null;
+    await Promise.all(Object.values(files).filter(holds).map(async (p) => {
+      try {
+        lists.push(await again(() => p.tiles(names)));
+      } catch (e) {
+        // Only the newest file of a state stays on R2 (Bára 26. 11. 2026): a page open over the weekly rebuild holds an
+        // index naming a deleted file. Read the index again, once a cut however many files are gone (the hostile review
+        // of 26. 11. 2026), and only for a file that is gone (404), not a timeout or another error.
+        const next = e.status === 404 ? (await (reread ??= (this.index = null, this.open().catch(() => null))))?.[p.code] : null;
         try {
-          const pack = at === this.at && !fresh ? p : (await this.open(at))[p.code];
-          if (!pack) break; // the next place has no file of this state (Pages: only CZ and SK)
-          lists.push(await pack.tiles(names));
-          answered++;
-          return;
-        } catch (e) {
-          failed = e; console.warn("dlaždice OSM", p.code, this.bases[at], e.message);
-          // Only the newest file of a state stays on R2 (Bára 26. 11. 2026): a page open over the weekly rebuild
-          // holds an index naming a deleted file. Read the index again; a new file of the state is tried at once. Only
-          // for a file that is gone (404), not a timeout or another error (the index would not have changed), and once a
-          // cut, also when two files fail (the hostile review of 26. 11. 2026).
-          if (at === this.at && !fresh && e.status === 404) {
-            fresh = true;
-            reread ??= (this.places.delete(this.bases[at]), this.open(at).catch(() => null));
-            const next = (await reread)?.[p.code];
-            if (next && next.file !== p.file) at--;
-          }
+          if (!next || next.file === p.file) throw e;
+          lists.push(await next.tiles(names));
+        } catch (err) {
+          failed = err;
+          console.warn("dlaždice OSM", p.code, err.message);
         }
       }
     }));
-    if (!answered && failed) { this.at = 0; this.places.clear(); throw failed; }
-    return names.flatMap((_, i) => lists.map((list) => list[i]).filter((els) => els.length));
+    const out = names.flatMap((_, i) => lists.map((list) => list[i]).filter((els) => els.length));
+    if (failed && !out.length) throw failed;
+    return out;
+  }
+}
+
+// A request tried once more after a failure that may pass (a dropped connection, a server error), not after a timeout
+// (the visitor would wait twice as long) or an answer that will not change (4xx: a deleted file, a refused range).
+async function again(ask) {
+  try {
+    return await ask();
+  } catch (err) {
+    if (err.name === "TimeoutError" || err.name === "AbortError" || (err.status >= 400 && err.status < 500)) throw err;
+    return ask();
   }
 }

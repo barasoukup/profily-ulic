@@ -14,7 +14,7 @@ for (let off = 0; off < 30000; off += 1000) {
 }
 const PACK = path.join(path.dirname(new URL(import.meta.url).pathname), "../../app/data/osm-pack/");
 const fileFetch = async (url, opts = {}) => { const buf = fs.readFileSync(path.join(PACK, String(url).replace(/^pack:\/\/\.?\/?/, ""))); const m = /bytes=(\d+)-(\d+)/.exec(opts.headers?.Range || ""); const body = m ? buf.subarray(+m[1], +m[2] + 1) : buf; return { ok: true, status: m ? 206 : 200, headers: { get: () => null }, json: async () => JSON.parse(buf), arrayBuffer: async () => body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) }; };
-const packs = new PackSet(["pack://."], { fetch: fileFetch });
+const packs = new PackSet("pack://.", { fetch: fileFetch });
 const names = []; for (let ix = Math.floor(BOX[0] / TILE); ix <= Math.floor(BOX[2] / TILE); ix++) for (let iy = Math.floor(BOX[1] / TILE); iy <= Math.floor(BOX[3] / TILE); iy++) names.push(`${ix}_${iy}`);
 const osmB = mergePieces(await packs.tiles(names)).filter((e) => e.type === "area" && e.tags?.building);
 const lat0 = (BOX[1] + BOX[3]) / 2, kx = 111320 * Math.cos((lat0 * Math.PI) / 180), ky = 110574, xy = ([lon, lat]) => [(lon - BOX[0]) * kx, (lat - BOX[1]) * ky];

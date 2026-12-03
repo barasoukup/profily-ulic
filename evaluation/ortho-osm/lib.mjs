@@ -88,7 +88,7 @@ async function tile(name) {
 const packs = process.env.OSM_PACK && (async () => {
   const { PackSet } = await import("../../app/public/osmpack.js");
   const dir = process.env.OSM_PACK, files = new Map();
-  return new PackSet(["pack://."], { fetch: async (url, opts = {}) => {
+  return new PackSet("pack://.", { fetch: async (url, opts = {}) => {
     const f = path.join(dir, String(url).replace(/^pack:\/\/\.\//, ""));
     if (!files.has(f)) files.set(f, fs.readFile(f));
     const buf = await files.get(f);

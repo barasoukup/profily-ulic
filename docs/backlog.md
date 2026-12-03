@@ -385,7 +385,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
   odhad z OSM. Stejně odpovídá i druhá služba `ST_LVermGeo_DOP_WMS_OpenData` (vrstva `lsa_lvermgeo_dop20_2`), celostátní
   `sgx.geodatenzentrum.de/wms_dop` vrací 403. 17. 11. fungovalo, chyba je na jejich straně. E-mail LVermGeo ST (service@lvermgeo.sachsen-anhalt.de)
   odeslán 2. 12. 2026, čeká se na odpověď; jinak vést obrázky přes vlastní Worker (nasazuje Bára).
-- „no_data“ v pokrytém městě (1. 12. 2026, 15:30): dvě relace v Paříži, 20 kliknutí po sobě a všechna bez dat OSM
+- ~~„no_data“ v pokrytém městě (1. 12. 2026, 15:30): dvě relace v Paříži, 20 kliknutí po sobě a všechna bez dat OSM
   (`cut-core.js` findStreet: prázdné `osm.elements`), i odkaz na Rivoli. Jiní návštěvníci ve stejné minutě Paříž i Kodaň
   měli, takže nejde o výpadek, ale o jejich prohlížeč nebo síť (blokovaná doména dlaždic?). Návštěvník přitom nejspíš
   viděl hlášku jako mimo pokryté území. Rozlišit chybu načtení dlaždic od místa bez dat a ukázat srozumitelnou hlášku.
@@ -396,7 +396,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
   soubory CZ a SK, takže pro jiný stát žádný soubor nevyhovuje, nic neselže a `tiles()` vrátí prázdno → „no_data“.
   Česko a Slovensko dál fungují. Zpět na R2 se přepne jen po výjimce, která tu nenastane. Oprava: stát, který zálohy
   `bbox` drží, ale `files` nemá, brát jako chybu (zkusit znovu R2), a `this.at` po úspěchu nedržet natrvalo na záloze;
-  test s jednou selhaným indexem R2 (`tests/`), který teď prochází prázdnem.
+  test s jednou selhaným indexem R2 (`tests/`), který teď prochází prázdnem.~~ Opraveno 3. 12. 2026 (Bára: zálohu na
+  Pages zrušit): data OSM jen z R2, selhaný požadavek jednou znovu, co selže i podruhé, hlásí chybu načtení.
 
 - ~~**Zelená střecha přístřešku padá**~~ (27. 11. 2026: `greenRoof` vrácená, Bára: dokreslit)
 - ~~Balík OSM `be` (0,7 GB PBF) po prvním běhu workflow změřit, případně rozdělit pod 512 MB.~~ 296 MB, stačí (26. 11. 2026).

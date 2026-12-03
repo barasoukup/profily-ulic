@@ -18,7 +18,7 @@ const fileFetch = async (url, opts = {}) => {
   const body = m ? buf.subarray(+m[1], +m[2] + 1) : buf;
   return { ok: true, status: m ? 206 : 200, headers: { get: () => null }, json: async () => JSON.parse(buf), arrayBuffer: async () => body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) };
 };
-const packs = new PackSet(["pack://."], { fetch: fileFetch });
+const packs = new PackSet("pack://.", { fetch: fileFetch });
 const R = 120;
 async function around(lat, lon) {
   const dLat = R / 110574, dLon = R / (111320 * Math.cos((lat * Math.PI) / 180)), names = [];

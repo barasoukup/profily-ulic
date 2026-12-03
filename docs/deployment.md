@@ -67,8 +67,8 @@ chybou (překlep v cestě nesmaže cizí složku).
 
 -  Dlaždice OSM ČR a Slovenska (Geofabrik) jsou zabalené do jednoho souboru na stát (`tools/pack_osm_tiles.mjs`,
   `app/public/osmpack.js`, čtení přes HTTP Range) na Cloudflare R2: kbelík `profily-ulic-osm` v Bářině účtu, doména
-  `https://data.streetspace.eu/osm/` (DNS v Cloudflaru, Cache Rule), tytéž soubory na Pages (`data/osm-pack/`) jako
-  záloha. Nahrává workflow přes S3 API (tajné `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, proměnná `R2_ACCOUNT_ID`).
+  `https://data.streetspace.eu/osm/` (DNS v Cloudflaru, Cache Rule), jen tam (záloha ČR a SK na Pages zrušena
+  3. 12. 2026, viz `docs/osm.md`). Nahrává workflow přes S3 API (tajné `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, proměnná `R2_ACCOUNT_ID`).
   ČR 281 MB, SK 107 MB (Bára 15. 11. 2026, zpráva `evaluation/osm-r2/REPORT.md`). Lokálně server čte dlaždice
   `app/data/osm-tiles` jako dřív, `?osm=balik` balík z `app/data/osm-pack`, `?osm=r2` z R2.
 - Naposledy nasazeno 10. 11. 2026: celá ČR (dlaždice OSM ČR, WFS krajů), nová města, značky, vrstvy, hledání,

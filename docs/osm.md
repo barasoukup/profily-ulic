@@ -37,8 +37,11 @@ přes limit GitHub Pages 1 GB, proto se čeká na dlaždice na Cloudflare R2 (B�
 Na webu (Bára 15. 11. 2026) jsou dlaždice každého státu (ČR, Slovensko) zabalené do jednoho souboru
 (`tools/pack_osm_tiles.mjs`, formát v `app/public/osmpack.js`: slovník tagů, krátký zápis prvků, každá dlaždice
 zvlášť gzip, dvouúrovňový index) a aplikace z něj čte jen potřebné kousky přes HTTP Range. Soubory leží na
-Cloudflare R2 (kbelík `profily-ulic-osm`, `https://data.streetspace.eu/osm/`) a tytéž na Pages (`data/osm-pack/`),
-kam aplikace sáhne, když R2 neodpovídá. `index.json` vedle nich jmenuje soubor každého státu; týdenní obnova je
+Cloudflare R2 (kbelík `profily-ulic-osm`, `https://data.streetspace.eu/osm/`), jen tam. Požadavek, který selže
+(výpadek sítě, chyba serveru), se jednou zopakuje; co selže i podruhé, ukáže „Data se nepodařilo načíst“, nikdy
+prázdné místo. Do 3. 12. 2026 byla na Pages (`data/osm-pack/`) záloha s ČR a SK: po jediném selhání R2 na ní stránka
+zůstala a každý jiný stát četla prázdný („bez dat“ v Seville a Paříži, Praha přitom šla), proto ji Bára zrušila.
+`index.json` vedle nich jmenuje soubor každého státu; týdenní obnova je
 nahrává pod novým jménem s datem. ČR asi 281 MB místo 1,3 GB ve 246 000 souborech, Slovensko 107 MB.
 Lokálně: `node tools/pack_osm_tiles.mjs app/data/osm-tiles app/data/osm-pack/cz.posm` a aplikace s `?osm=balik`
 (soubory z místního serveru) nebo `?osm=r2` (z R2); bez přepínače čte místní server dlaždice jako dřív a dlaždici, kterou nemá

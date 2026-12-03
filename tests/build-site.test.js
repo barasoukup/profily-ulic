@@ -14,13 +14,10 @@ after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
 const from = path.join(tmp, "in");
 fs.mkdirSync(path.join(from, "site-brno/data/parking"), { recursive: true });
-fs.mkdirSync(path.join(from, "site-osm"), { recursive: true });
 fs.writeFileSync(path.join(from, "site-zps.json"), '{"zps":1}');
 fs.writeFileSync(path.join(from, "site-brno/data/parking/a.json"), "{}");
 fs.mkdirSync(path.join(from, "site-praha/data/opendata"), { recursive: true });
 fs.writeFileSync(path.join(from, "site-praha/data/opendata/1_2.json"), "{}");
-fs.writeFileSync(path.join(from, "site-osm/index.json"), "{}");
-fs.writeFileSync(path.join(from, "site-osm/cz.posm"), "x");
 // A copy of the app's sources with a local key file and an agent's working file in it (ignored by git, never on the web).
 const appDir = path.join(tmp, "app");
 fs.cpSync(new URL("../app/public/", import.meta.url).pathname, appDir, { recursive: true, filter: (f) => !/(config\.local|\/zz-[^/]*|\/evaluation-[^/]*)/.test(f) });
@@ -37,7 +34,7 @@ const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>
 
 test("sestavení webu: aplikace v profiles/, kořen a přesměrování vedle, data z vstupů", () => {
   for (const f of ["index.html", "404.html", ".nojekyll", "profiles/index.html", "profiles/version.json", "profiles/brno/index.html", "profiles/data/zps.json",
-    "profiles/data/brno/parking/a.json", "profiles/data/praha/opendata/1_2.json", "profiles/data/osm-pack/cz.posm", "profiles/data/osm-pack/index.json", "profiles/data/README.txt",
+    "profiles/data/brno/parking/a.json", "profiles/data/praha/opendata/1_2.json", "profiles/data/README.txt",
     "profiles/data/LICENSES-AND-SOURCES.md", "profiles/data/LICENCE-A-ZDROJE.md", "profily/index.html", "profile/index.html",
     "profiles/cs/index.html", "profiles/de/index.html", "profiles/en/index.html"]) assert.ok(fs.existsSync(path.join(out, f)), f);
   assert.ok(!fs.existsSync(path.join(out, "profiles/data/built-up-age")), "bez vstupu žádná dlaždice");
