@@ -277,7 +277,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   streetspace.eu, dl-de/zero-2-0, data 2025/26) vrací CityJSON 1.1 (`f=json` dává 400), pole `measuredHeight` (m); u dómu
   v Kolíně 188 budov s výškou 3–161 m na 200 m. Výšku stačí přiřadit k obrysu domu z OSM (bod v polygonu). OSM má podlaží
   nebo výšku v Kolíně jen u 20–47 % budov, v Berlíně u 41–73 %. Domy jsou kulisa (složení před přesností), proto jen když
-  se ukáže, že vzhled domů v NRW vadí. Zamítnuté v témže průzkumu (OSM je už má nebo nestačí): cyklistická infrastruktura
+  se ukáže, že vzhled domů v NRW vadí. Druh budovy by ke stejnému dal zjednodušený ALKIS NRW (`https://www.wfs.nrw.de/geobasis/wfs_nw_alkis_vereinfacht`,
+  `ave:GebaeudeBauwerk`, pole `funktion`: Wohngebäude, gemischt genutzt, Gewerbe…; CORS, bez podlaží); OSM má v Kolíně jen
+  `building=yes` u 58–69 % budov, v Berlíně u 21 %. Zamítnuté v témže průzkumu (OSM je už má nebo nestačí): cyklistická infrastruktura
   Berlína (`gdi.berlin.de` radverkehrsanlagen; tagy kol má v OSM 100 % hlavních ulic vzorku), podlaží Berlína
   (`gebaeude_geschosse`), cyklostezky Mnichova (`mor_wfs`), BAYSIS (jen silnice státu a okresů, bez CORS), šířky Freiburgu
   (služba zrušená); plochy ulic dalších 20 velkých měst ani LoD2 jinde jako služba nenalezeny, úřední mapa Kolína (ABK) je
