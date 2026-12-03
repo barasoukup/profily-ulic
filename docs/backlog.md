@@ -275,7 +275,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - Německo, výšky domů Severního Porýní-Vestfálska z 3D budov LoD2 (průzkum 3. 12. 2026; Bára: udělat, až bude vidět, že to
   dává smysl). Služba `https://ogc-api.nrw.de/3dg/v1/collections/building/items?bbox=lon,lat,lon,lat` (OGC API, CORS pro
   streetspace.eu, dl-de/zero-2-0, data 2025/26) vrací CityJSON 1.1 (`f=json` dává 400), pole `measuredHeight` (m); u dómu
-  v Kolíně 188 budov s výškou 3–161 m na 200 m. Výšku stačí přiřadit k obrysu domu z OSM (bod v polygonu). OSM má podlaží
+  v Kolíně 188 budov s výškou 3–161 m na 200 m. Odpověď trvá asi 3 s bez ohledu na velikost obdélníku a má stovky kB (celé tvary
+  se střechami: 100 × 100 m 187 kB), velké budovy po částech (BuildingPart) s vlastní výškou; domy by se kreslily z OSM a výška
+  doplnila, až přijde. Výšku stačí přiřadit k obrysu domu z OSM (bod v polygonu). OSM má podlaží
   nebo výšku v Kolíně jen u 20–47 % budov, v Berlíně u 41–73 %. Domy jsou kulisa (složení před přesností), proto jen když
   se ukáže, že vzhled domů v NRW vadí. Druh budovy by ke stejnému dal zjednodušený ALKIS NRW (`https://www.wfs.nrw.de/geobasis/wfs_nw_alkis_vereinfacht`,
   `ave:GebaeudeBauwerk`, pole `funktion`: Wohngebäude, gemischt genutzt, Gewerbe…; CORS, bez podlaží); OSM má v Kolíně jen
