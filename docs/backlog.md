@@ -506,6 +506,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (`draw/cast.js`): 35 chodců Streetmixu (děti, senioři s holí a chodítkem, vozíčkáři, se psem, s dítětem, nevidomá s holí),
   dva cyklisté, dítě na kole, koloběžka; bez plavek z pláže. Zbývá: nákladní kolo a žena na kole nejsou ve Streetmixu
   (vlastní kresba), cyklisté Streetmixu mají špičatou helmu (Bára: divná, překreslit).
+- **Na týden od 7. 12. 2026, až bude dost tokenů (Bára 4. 12. 2026):**
+  - Vlastní cyklisté místo Streetmixu (špičatá helma): cyklista a cyklistka tam i zpět, s kulatou helmou i bez, nákladní
+    kolo. Kreslení jako u vozidel (kreslířka a kritička Sonnet, tři kola, náhled jednou montáží).
+  - Zapojit nepoužité kresby Streetmixu (`vendor/streetmix-src/packages/illustrations/images`, přehled 111 kusů 4. 12.):
+    náklaďák a dodávka pro pestřejší pruhy, dřevěné sloupy vedení (USA, Nový Zéland), historické lampy do starých center,
+    betonové svodidlo do středního pásu, sloupky oddělující cyklopruh, květiny a rákosí do zeleně, parklet, stánky
+    a food truck jako díly Návrhu, taxi na stanoviště.
 - Zóny a rychlosti po pruzích z OSM, povrch, názvy zastávek MHD, přechody.
 - **Severní Amerika, druhá recenze (25. 11. 2026, `evaluation/canada/review`):** okolí Washingtonu a Toronta bez mapy 51 % (zúžit, nebo přidat ortofoto: USGS/NAIP,
   Maryland 15 cm, Ontario 16 cm, licence neprověřené); Queen Street West má tři pruhy místo čtyř (koleje OSM asi metr vedle středu vozovky mapy);
