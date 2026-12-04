@@ -54,7 +54,7 @@ export function findAxisRun(ctx) {
     const near = open.sort((a, b) => Math.min(Math.abs(a.s - axisT), Math.abs(a.e - axisT)) - Math.min(Math.abs(b.s - axisT), Math.abs(b.e - axisT)))[0];
     i0 = runs.indexOf(near);
   }
-  if (i0 < 0) return { ...estimateFromOsm(way), runs };
+  if (i0 < 0) return { ...estimateFromOsm(way, ctx), runs };
   // The OSM axis fixes (first Brno's, 9. 11. 2026; every city since 25. 11. 2026, Bára: one rule everywhere;
   // ?off=osafix: none, Prague's old behaviour). A paved strip under the axis between two roadways is a median, whose
   // axis is the street's middle (Prague č. 42, Generála Šišky: a single OSM axis on the 1.5 m paved divider of two
@@ -91,7 +91,7 @@ export function findAxisRun(ctx) {
     const code = runs[i0]?.code;
     // What the map has there by its name ("louky, zahrady"), not by its inner class code (Fable 1. 12. 2026: "plocha 300").
     const label = code === null || code === undefined ? null : polys.find((p) => p.code === code)?.label;
-    return { ...estimateFromOsm(way), runs, notice: t("derive.surfaceMapHasNo", { what: label || (code === null || code === undefined ? t("derive.noSurface") : t("derive.surface")) }) };
+    return { ...estimateFromOsm(way, ctx), runs, notice: t("derive.surfaceMapHasNo", { what: label || (code === null || code === undefined ? t("derive.noSurface") : t("derive.surface")) }) };
   }
   Object.assign(ctx, { i0, axisT });
 }
@@ -245,7 +245,7 @@ export function keepRuns(ctx) {
     e: Math.min(clip(r, ref + reachL, true), fenceL),
   })).filter((r) => r.e - r.s > 0.05), cross, lineCrossings(lines.filter((l) => isLine(l) && GUARD_RAILS.has(l.code)).map((l) => l.pts), center, normal, half));
   // A profile cut short by the user ends in open space, not at the building behind.
-  if (!kept.length) return { ...estimateFromOsm(way), runs };
+  if (!kept.length) return { ...estimateFromOsm(way, ctx), runs };
   if (kept[0].s > runs[lo].s + 0.05) edges.right = "open";
   if (kept.at(-1).e < runs[hi].e - 0.05) edges.left = "open";
   if (Math.abs(kept[0].s - fenceR) < 0.06) edges.right = "fence";

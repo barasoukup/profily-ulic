@@ -1,0 +1,46 @@
+// One cut anywhere, in Node, over live answers kept in a cache (a new place to try a fix on before it is recorded in a
+// sample): today's core of a cut (app/public/app/cut-core.js) with today's OSM of the web (R2), the parts printed.
+//   node evaluation/live-cut.mjs <lat> <lon> [bearing] [--switches='wien=0&off=x']
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { execSync } from "node:child_process";
+import { useAddress, useCanvas } from "./replay/node-browser.mjs";
+
+const HERE = path.dirname(new URL(import.meta.url).pathname), PUBLIC = path.join(HERE, "..", "app", "public");
+const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const switches = (process.argv.find((a) => a.startsWith("--switches=")) || "").slice("--switches=".length);
+const [lat, lon, bearing] = args.map(Number);
+if (!Number.isFinite(lat) || !Number.isFinite(lon)) { console.error("node evaluation/live-cut.mjs <lat> <lon> [bearing] [--switches=…]"); process.exit(2); }
+const MAIN = path.resolve(execSync("git rev-parse --git-common-dir", { cwd: HERE, encoding: "utf8" }).trim(), "..");
+const CACHE = path.join(MAIN, "data", "live-cut-cache");
+fs.mkdirSync(CACHE, { recursive: true });
+const ORIGIN = "http://localhost:5190";
+useAddress(`${ORIGIN}/?osm=r2&lang=cs${switches ? "&" + switches : ""}`);
+useCanvas(null);
+
+const realFetch = globalThis.fetch;
+const own = (file) => (fs.existsSync(file) && fs.statSync(file).isFile() ? new Response(fs.readFileSync(file), { status: 200 }) : new Response("not found", { status: 404 }));
+globalThis.fetch = async (input, init = {}) => {
+  let u = new URL(typeof input === "string" || input instanceof URL ? String(input) : input.url, location.href);
+  if (u.protocol === "file:") return own(decodeURIComponent(u.pathname));
+  if (u.origin === ORIGIN && u.pathname.startsWith("/r2osm/")) u = new URL("https://data.streetspace.eu/osm/" + u.pathname.slice("/r2osm/".length));
+  else if (u.origin === ORIGIN && u.pathname.startsWith("/data/")) {
+    const file = path.join(MAIN, "app", "data", decodeURIComponent(u.pathname.slice("/data/".length)));
+    if (fs.existsSync(file)) return own(file);
+    u = new URL("https://streetspace.eu/profiles/data/" + u.pathname.slice("/data/".length));
+  } else if (u.origin === ORIGIN) return own(path.join(PUBLIC, decodeURIComponent(u.pathname)));
+  const key = crypto.createHash("sha1").update(`${init.method || "GET"} ${u.href} ${init.body || ""}${new Headers(init.headers || {}).get("Range") || ""}`).digest("hex"), file = path.join(CACHE, key);
+  if (fs.existsSync(file)) { const m = JSON.parse(fs.readFileSync(file + ".json", "utf8")); return new Response(m.status === 204 ? null : fs.readFileSync(file), m); }
+  const r = await realFetch(u, { ...init, signal: AbortSignal.timeout(30000) });
+  const body = Buffer.from(await r.arrayBuffer());
+  const meta = { status: r.status, headers: { "content-type": r.headers.get("content-type") || "" } };
+  if (r.ok || r.status === 404) { fs.writeFileSync(file, body); fs.writeFileSync(file + ".json", JSON.stringify(meta)); }
+  return new Response(r.status === 204 ? null : body, meta);
+};
+for (const k of ["error", "warn", "log"]) console[k] = () => {};
+const { computeCut } = await import("../app/public/app/cut-core.js");
+const done = await computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
+const segs = done.existing?.segments || [];
+process.stdout.write(`${done.cut?.name || "?"} ${Math.round(done.cut?.bearing ?? 0)}° · ${done.status?.text || ""}\n${segs.map((s) => `${s.type} ${(+s.width).toFixed(2)}`).join(" | ")}\nedges: ${JSON.stringify({ left: done.existing?.edges?.left, right: done.existing?.edges?.right })}\n`);
+process.exit(0);

@@ -55,7 +55,7 @@ export function prepareCut(ctx) {
   tramTs.measured = measured.length > 0;
   if (!tramTs.measured && !ORTHO_P.off?.has("tramsnap")) snapTracksToBeds(tramTs, beds);
 
-  if (!polys.length) return estimateFromOsm(way);
+  if (!polys.length) return estimateFromOsm(way, { ...ctx, axisT });
   // Areas above the ground (bridge decks, Brno's MTVU level 1) count only for a cut on a bridge, and
   // then before the ground under them.
   if (polys.some((p) => p.level)) {
