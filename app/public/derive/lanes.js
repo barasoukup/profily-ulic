@@ -84,6 +84,17 @@ export const LANE_CAP_DEFAULT = 4;
 // 3.5 m; a cap of 4 m for MK II and 4.5 m for MK IV did not help, so there OSM decides.
 const LANE_CAP_CLASS = { motorway: 3.75, local1: 3.75 };
 export const KRAJNICE_MIN = 1; // narrowest shoulder / hatched strip drawn (m)
+// A living street whose OSM width is well under its roadway (Carrer del Consell de Cent in Barcelona: width=5 between
+// kerbs 10.8 m apart; Bára 4. 12. 2026): the zone's lane as wide as OSM says, the rest paved at both sides, in the same
+// zone (no sidewalk: there is no kerb; one surface from facade to facade stays the surface map's, zones.js). ?off=livingwidth
+function livingWidth(tags, s, e, rightEdge, leftEdge) {
+  if (tags.highway !== "living_street" || off("livingwidth")) return [s, e];
+  const w = parseFloat(String(tags.width || "").replace(",", ".")), half = (e - s - w) / 2;
+  if (!(w >= 2.5 && 2 * half >= KRAJNICE_MIN)) return [s, e];
+  rightEdge.push({ type: "paved_area", s, e: s + half, source: "estimate" });
+  leftEdge.unshift({ type: "paved_area", s: e - half, e, source: "estimate" });
+  return [s + half, e - half];
+}
 // A main road whose lanes OSM does not count (no lanes, lanes:forward or lanes:backward): as many lanes as the width left for
 // driving holds at about LANE_BY_WIDTH each, rounded (two-way: an even number), at least the default 1 / 2, instead of one
 // or two lanes stretched to the cap with the rest a shoulder (New York's avenues: 1st Avenue 3 lanes + 2 shoulders of
@@ -349,7 +360,7 @@ export function splitRoadway(run, ctx) {
       if (wR) { rightEdge.push({ type: "shoulder", s, e: s + wR, source: "estimate" }); s += wR; }
       if (wL) { leftEdge.unshift({ type: "shoulder", s: e - wL, e, source: "estimate" }); e -= wL; }
     }
-    const lw = (e - s) / lanesTotal;
+    [s, e] = livingWidth(tags, s, e, rightEdge, leftEdge); const lw = (e - s) / lanesTotal;
     // A two-way street of one OSM axis has half its lanes each way, wherever the axis lies (an axis off
     // the middle of the roadway turned both lanes one way; Jihlava, Polenská).
     // Only for an axis running in this roadway: a divided road mapped as one way on its median keeps the

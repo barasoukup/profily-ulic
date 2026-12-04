@@ -103,6 +103,11 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    lanes in OSM, and without a shoulder (Streetmix has no shared space). There is no parking estimate in a residential zone
    (§ 39: parking only at marked places); parking from OSM or town data stays. In a zone closed to cars where public
    transport runs, the lane carries a bus, or a trolleybus under an overhead line.
+   A residential zone whose OSM `width` (at least 2.5 m) is at least 1 m under the roadway (4. 12. 2026, **on**,
+   `?off=livingwidth`, `derive/lanes.js livingWidth`): the zone's lane as wide as OSM says, the rest paved (`paved_area`) at
+   both sides, not a sidewalk, as there is no kerb (Bára; Carrer del Consell de Cent in Barcelona: `width=5` between kerbs
+   estimated 10.8 m apart had a lane of 10.8 m; photos of 2023 show a 5 m lane at one level, bounded by beds, benches and
+   trees). `measure_change.mjs`: 0 changes of 673, the control set unchanged by the switch.
 8. A guard rail from the technical map with a road axis on both sides divides the roadway area and gives a **median** of
    0.6 m. For a street made of two one-way axes with the same name (opposite directions), the centre of the cut shifts to the
    middle between them (e.g. onto a tram belt), the reach is measured from there, and greenery between the roadways does not
