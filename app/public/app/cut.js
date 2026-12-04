@@ -11,6 +11,7 @@ import { drawCut, showCutInfo, drawMtvu, cutLine, selLine, centerMarker, endMark
 import { resetHistory } from "./history.js";
 import { logEdits } from "./logging.js";
 import { map } from "./map.js";
+import { askStreetPhotos } from "./mapillary.js";
 import { cutEnds, cutSpan } from "./reach.js";
 import { state, $, status, streetName, render } from "./state.js";
 import { save } from "./storage.js";
@@ -18,6 +19,7 @@ import { loadUnderground } from "./underground.js";
 
 export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = null, wantName = null, wantWay = null) {
   logEdits(); // what was done with the previous cut, before it is replaced
+  askStreetPhotos(lat, lon); // Mapillary's photos round the point, while the profile is computed
   try {
     const out = await computeCut({ lat, lon, keepWay, bearing, reach, wantName, wantWay, shown: () => state.cut, proposalEdited: () => state.proposalEdited },
       { onStatus: (text) => status(text), onCityChange: loadSprites });

@@ -5,7 +5,7 @@
 // way, with its date, author and a link to Mapillary. The token: config.js (the deploy fills it from the repository
 // variable MAPILLARY_TOKEN), locally config.local.js; empty or ?mapillary=0: no button.
 import { MAPILLARY_TOKEN } from "../config.js";
-import { country } from "../city.js";
+import { country, cityAt, countryOfCity } from "../city.js";
 import { flag } from "../flags.js";
 import { t as tr } from "../i18n.js";
 import { state, $ } from "./state.js";
@@ -34,24 +34,31 @@ function bestPhoto(images, cut) {
   return best;
 }
 
-// Called with every new or moved cut (cutview.js showCutInfo): the button for the cut, or none.
+// The photos round a point: asked as soon as the cut is clicked, while the profile is computed (Bára 4. 12. 2026: the
+// button came long after the profile), in a box a little wider than REACH for the cut the click snaps to.
+let near = null; // { lat, lon, photos: Promise<array> }
+const kxAt = (lat) => 111320 * Math.cos((lat * Math.PI) / 180);
+export function askStreetPhotos(lat, lon) {
+  if (!token || flag("mapillary") === "0" || countryOfCity(cityAt(lat, lon)).panorama) return;
+  const r = REACH + 25, dx = r / kxAt(lat), dy = r / 110574;
+  const bbox = [lon - dx, lat - dy, lon + dx, lat + dy].map((v) => v.toFixed(6)).join(",");
+  near = { lat, lon, photos: fetch(`https://graph.mapillary.com/images?${new URLSearchParams({ access_token: token, bbox, limit: "500", fields: FIELDS })}`)
+    .then((res) => (res.ok ? res.json() : { data: [] })).then((j) => j.data || [], () => []) };
+}
+
+// Called with every new or moved cut (cutview.js showCutInfo): the button for the cut, or none. A cut far from the
+// point asked (moved by dragging) asks again.
 export async function checkStreetPhoto() {
   const btn = $("#mly-btn"), cut = state.cut, mine = ++asked;
   btn.hidden = true;
   photo = null;
   if (!cut || !token || country.panorama || flag("mapillary") === "0") return;
-  // A dragged cut asks once it rests.
-  await new Promise((r) => setTimeout(r, 400));
+  if (!near || Math.hypot((near.lon - cut.lon) * kxAt(cut.lat), (near.lat - cut.lat) * 110574) > 25) askStreetPhotos(cut.lat, cut.lon);
+  const images = near ? await near.photos : [];
   if (mine !== asked) return;
-  const dx = REACH / (111320 * Math.cos((cut.lat * Math.PI) / 180)), dy = REACH / 110574;
-  const bbox = [cut.lon - dx, cut.lat - dy, cut.lon + dx, cut.lat + dy].map((v) => v.toFixed(6)).join(",");
-  try {
-    const r = await fetch(`https://graph.mapillary.com/images?${new URLSearchParams({ access_token: token, bbox, limit: "200", fields: FIELDS })}`);
-    if (!r.ok || mine !== asked) return;
-    photo = bestPhoto((await r.json()).data || [], cut);
-    if (photo) photo.bearing = cut.bearing;
-    btn.hidden = !photo;
-  } catch { /* no photo, no button */ }
+  photo = bestPhoto(images, cut);
+  if (photo) photo.bearing = cut.bearing;
+  btn.hidden = !photo;
 }
 
 $("#mly-btn").onclick = () => {
