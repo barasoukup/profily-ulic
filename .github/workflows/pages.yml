@@ -189,6 +189,7 @@ jobs:
           LOG_URL: ${{ vars.LOG_URL }} # the Worker keeping the log of cuts (logging/README.md); empty → no log
           DK_DATAFORDELER_KEY: ${{ vars.DK_DATAFORDELER_KEY }} # Datafordeler API key (Denmark's orthophoto; public in the page by design); empty → the estimate from OSM
           NZ_LINZ_KEY: ${{ vars.NZ_LINZ_KEY }} # LINZ Basemaps API key (New Zealand's aerial imagery; public in the page by design); empty → the estimate from OSM
+          MAPILLARY_TOKEN: ${{ vars.MAPILLARY_TOKEN }} # Mapillary client token (street photos outside the Czech Republic; public in the page by design); empty → no button
         run: node tools/build_site.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -6,6 +6,7 @@ import { t as tr } from "../i18n.js";
 import { PLOCHY_PANE } from "../maplayers.js";
 import { mtvuLayer } from "./basemaps.js";
 import { map } from "./map.js";
+import { checkStreetPhoto } from "./mapillary.js";
 import { mapyKey } from "./panorama.js";
 import { defaultReach, cutSpan } from "./reach.js";
 import { state, $, current } from "./state.js";
@@ -55,6 +56,7 @@ export function showCutInfo(push = false) {
   // Mapy.com has panoramas of the Czech Republic only (Bára 16. 11. 2026).
   pano.hidden = !!mapyKey || !country.panorama;
   $("#pano-btn").hidden = !mapyKey || !country.panorama;
+  checkStreetPhoto();
 }
 export function drawMtvu(polys) {
   mtvuLayer.clearLayers();

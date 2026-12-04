@@ -1,0 +1,74 @@
+// Street photos of Mapillary at the cut where Mapy.com has no panoramas (outside the Czech Republic; Bára 4. 12. 2026:
+// "mapillary v zahraničí místo Mapy.com panorama", free, the photos CC BY-SA 4.0). The button shows only where Mapillary
+// has a photo within REACH m of the cut (Bára: "odkaz jen v těch místech, kde je pokrytí"): one query of its Graph API
+// per cut. The click shows the photo looking along the profile (A on the left, B on the right), a panorama turned that
+// way, with its date, author and a link to Mapillary. The token: config.js (the deploy fills it from the repository
+// variable MAPILLARY_TOKEN), locally config.local.js; empty or ?mapillary=0: no button.
+import { MAPILLARY_TOKEN } from "../config.js";
+import { country } from "../city.js";
+import { flag } from "../flags.js";
+import { t as tr } from "../i18n.js";
+import { state, $ } from "./state.js";
+
+const REACH = 40; // m
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+const token = MAPILLARY_TOKEN || (local ? await import("../config.local.js").then((m) => m.MAPILLARY_TOKEN || "", () => "") : "");
+const FIELDS = "id,computed_geometry,computed_compass_angle,compass_angle,captured_at,is_pano,thumb_1024_url,thumb_2048_url,creator";
+const turn = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+let asked = 0, photo = null;
+
+// The photo for the cut: near, recent (the profile is the street of today: a year older weighs as 4 m further), a flat
+// one looking along the profile first, then a panorama (it looks every way).
+function bestPhoto(images, cut) {
+  const kx = 111320 * Math.cos((cut.lat * Math.PI) / 180), ky = 110574;
+  let best = null;
+  for (const x of images) {
+    const [lon, lat] = (x.computed_geometry || {}).coordinates || [];
+    if (lon == null) continue;
+    const d = Math.hypot((lon - cut.lon) * kx, (lat - cut.lat) * ky), heading = x.computed_compass_angle ?? x.compass_angle ?? 0;
+    if (d > REACH || (!x.is_pano && turn(heading, cut.bearing) > 45)) continue;
+    const age = (Date.now() - x.captured_at) / 3.156e10;
+    const score = d + 4 * age + (x.is_pano ? 8 : turn(heading, cut.bearing) / 5);
+    if (!best || score < best.score) best = { score, id: x.id, heading, pano: !!x.is_pano, date: new Date(x.captured_at), author: x.creator?.username || "", src: x.is_pano ? x.thumb_2048_url : x.thumb_1024_url };
+  }
+  return best;
+}
+
+// Called with every new or moved cut (cutview.js showCutInfo): the button for the cut, or none.
+export async function checkStreetPhoto() {
+  const btn = $("#mly-btn"), cut = state.cut, mine = ++asked;
+  btn.hidden = true;
+  photo = null;
+  if (!cut || !token || country.panorama || flag("mapillary") === "0") return;
+  // A dragged cut asks once it rests.
+  await new Promise((r) => setTimeout(r, 400));
+  if (mine !== asked) return;
+  const dx = REACH / (111320 * Math.cos((cut.lat * Math.PI) / 180)), dy = REACH / 110574;
+  const bbox = [cut.lon - dx, cut.lat - dy, cut.lon + dx, cut.lat + dy].map((v) => v.toFixed(6)).join(",");
+  try {
+    const r = await fetch(`https://graph.mapillary.com/images?${new URLSearchParams({ access_token: token, bbox, limit: "200", fields: FIELDS })}`);
+    if (!r.ok || mine !== asked) return;
+    photo = bestPhoto((await r.json()).data || [], cut);
+    if (photo) photo.bearing = cut.bearing;
+    btn.hidden = !photo;
+  } catch { /* no photo, no button */ }
+}
+
+$("#mly-btn").onclick = () => {
+  if (!photo) return;
+  const view = $("#mly-view");
+  view.replaceChildren();
+  if (photo.pano) {
+    // An equirectangular panorama: four widths of the box are its 360°, the profile's direction in the middle.
+    const at = ((((photo.bearing - photo.heading) / 360 + 0.5) % 1) + 1) % 1;
+    view.append(Object.assign(document.createElement("div"), { className: "mly-pano" }));
+    view.firstChild.style.backgroundImage = `url("${photo.src}")`;
+    view.firstChild.style.backgroundPositionX = `calc(50cqw - ${(at * 400).toFixed(2)}cqw)`;
+  } else view.append(Object.assign(document.createElement("img"), { src: photo.src, alt: "" }));
+  const d = photo.date;
+  $("#mly-note").textContent = tr("app.takenDMY", { d: d.getDate(), m: d.getMonth() + 1, y: d.getFullYear() });
+  $("#mly-out").href = `https://www.mapillary.com/app/?pKey=${photo.id}`;
+  $("#mly-credit").textContent = tr("app.mapillaryCredit", { author: photo.author });
+  $("#mly-dialog").showModal();
+};
+$("#mly-close").onclick = () => $("#mly-dialog").close();

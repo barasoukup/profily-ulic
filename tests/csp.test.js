@@ -12,7 +12,7 @@ const DIR = PUBLIC;
 // The languages' texts (en.js, fr.js…) only link to the sources, in the footer.
 const FILES = moduleFiles({ noLangs: true });
 // Map tiles and links (not fetched by the code).
-const NOT_FETCHED = new Set(["tile.openstreetmap.org", "www.openstreetmap.org", "tiles.arcgis.com", "mapy.com", "github.com"]);
+const NOT_FETCHED = new Set(["tile.openstreetmap.org", "www.openstreetmap.org", "tiles.arcgis.com", "mapy.com", "github.com", "www.mapillary.com"]);
 
 test("CSP: connect-src má všechny hostitele, na které se ptají moduly zdrojů, měst a států", () => {
   const html = fs.readFileSync(new URL("index.html", DIR), "utf8");

@@ -124,6 +124,13 @@ body.resizing { user-select: none; cursor: col-resize; }
 button.pano-link { width: 100%; text-align: left; background: var(--panel); border: 0; border-top: 1px solid var(--line); border-radius: 0; cursor: pointer; }
 #pano-dialog { width: min(1100px, 94vw); height: min(720px, 86vh); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); flex-direction: column; }
 #pano-dialog[open] { display: flex; }
+#mly-dialog { width: min(1100px, 94vw); height: min(720px, 86vh); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); flex-direction: column; }
+#mly-dialog[open] { display: flex; }
+#mly-dialog::backdrop { background: rgba(29, 29, 27, 0.5); }
+#mly-view { flex: 1; min-height: 0; background: #222; container-type: inline-size; display: flex; }
+#mly-view img { width: 100%; height: 100%; object-fit: contain; }
+/* A panorama: 360° are four widths of the box, repeated round (mapillary.js sets the turn). */
+.mly-pano { flex: 1; background-size: 400cqw auto; background-repeat: repeat-x; background-position-y: 50%; }
 #pano-dialog::backdrop { background: rgba(29, 29, 27, 0.5); }
 .pano-head { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .pano-head .muted { flex: 1; font-size: 13px; }

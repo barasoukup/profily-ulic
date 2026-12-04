@@ -83,7 +83,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
-## Zdroje dat (52)
+## Zdroje dat (53)
 
 Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=1` zapne.
 
@@ -121,6 +121,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?kbhpark=0` | zapnuto | Kodaň: parkovací plochy města. | 2026-11-23 | `evaluation/denmark/ab/REPORT.md` |
 | `?krakow=1` | vypnuto | Kraków: mapa povrchů MSIP (pravidla města chtějí písemný souhlas správce). | 2026-11-21 | `evaluation/archive/licences/REPORT.md` |
 | `?lombardia=0` | zapnuto | Lombardie: mapa povrchů (DBT). | 2026-11-24 | `evaluation/italy/lombardia/REPORT.md` |
+| `?mapillary=0` | zapnuto | Fotka z ulice z Mapillary tam, kde Mapy.com nemají panoramata (mimo Česko); tlačítko jen u řezu, kde je fotka do 40 m (Bára 4. 12. 2026). | 2026-12-04 | – |
 | `?nyc=0` | zapnuto | Mapa povrchů New Yorku (NYC Planimetric Database). | 2026-11-26 | `evaluation/usa/nyc/REPORT.md` |
 | `?nychouse=0` | zapnuto | Budovy New Yorku z obrysů téže služby. | 2026-11-26 | `evaluation/usa/nyc/REPORT.md` |
 | `?paris=0` | zapnuto | Paříž: mapa povrchů (Plan de voirie, ODbL). | 2026-11-22 | `evaluation/france/ab/REPORT.md` |

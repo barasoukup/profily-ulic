@@ -14,6 +14,7 @@
 //   LOG_URL    the Worker keeping the log of cuts (its origin also goes into the CSP, connect-src)
 //   DK_DATAFORDELER_KEY  the Datafordeler API key (Denmark's orthophoto; public in the page by design)
 //   NZ_LINZ_KEY          the LINZ Basemaps API key (New Zealand's aerial imagery; public in the page by design)
+//   MAPILLARY_TOKEN      the Mapillary client token (street photos outside the Czech Republic; public in the page by design)
 // The output folder is made new: an existing one is deleted only when it is empty or holds the mark of an earlier build
 // (.profily-build), anything else stops the build (review 29. 11. 2026: a mistyped folder must not be wiped).
 import fs from "node:fs";
@@ -69,6 +70,7 @@ export function buildSite(out, from = ".", env = process.env, appDir = path.join
   // Denmark's Datafordeler API key (the orthophoto, keys.js), as the Mapy.com key.
   if (setConfig(config, "DK_DATAFORDELER_KEY", env.DK_DATAFORDELER_KEY || "")) warn("no Datafordeler key (repository variable DK_DATAFORDELER_KEY), Denmark falls back to the estimate from OSM");
   if (setConfig(config, "NZ_LINZ_KEY", env.NZ_LINZ_KEY || "")) warn("no LINZ Basemaps key (repository variable NZ_LINZ_KEY), New Zealand falls back to the estimate from OSM");
+  if (setConfig(config, "MAPILLARY_TOKEN", env.MAPILLARY_TOKEN || "")) warn("no Mapillary token (repository variable MAPILLARY_TOKEN), no street photos outside the Czech Republic");
 
   fs.copyFileSync(own("site-zps.json"), path.join(data, "zps.json"));
   if (has("site-built-up-age")) fs.cpSync(own("site-built-up-age"), path.join(data, "built-up-age"), { recursive: true });
