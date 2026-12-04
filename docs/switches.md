@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (76)
+## Opravy (výchozí zapnuto) (77)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -77,6 +77,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=serviceroads` | zapnuto | Obslužné cesty u řezu jako křižovatky. | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?off=slivers` | zapnuto | Pás pod 0,7 m (chodník, stromořadí, zeleň) mezi dvěma díly se připojí k sousedovi, který dává smysl (Karangahape Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=stoopfit` | zapnuto | Schody před americkým domem (brownstone, řadový dům) nechají na chodníku aspoň 1,5 m volných: užší stupně (nejméně 18 cm), a když se ani tak nevejdou, schodiště otočené podél fasády (Bára 2. 12. 2026: v New Yorku zasahovaly skoro přes celý chodník). | 2026-12-02 | `docs/house-types-north-america.md` |
+| `?off=tallnew` | zapnuto | Dům s 8 a více podlažími bez známého roku stavby je novější dům (podle pravidla domů s plochou střechou: poválečný, panelový, moderní), ne činžák: činžák 19. století má nejvýš 6 podlaží, s vestavbou v podkroví 7 (Bára 4. 12. 2026, Vídeň, Praterstraße). Vzorek: 15 z 613 domů na konci řezu, 7podlažní vídeňské (29,5–30,5 m) zůstávají činžáky. | 2026-12-04 | `evaluation/tallnew-count.mjs` |
 | `?off=trackaxis` | zapnuto | Cyklostezka z OSM přes osu mapy povrchů. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=trackgap` | zapnuto | Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=tramsnap` | zapnuto | Koleje tramvaje bez změřených os se přitáhnou k tělesu. | 2026-11-18 | `evaluation/germany/tramsnap/REPORT.md` |

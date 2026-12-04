@@ -58,6 +58,7 @@ export const IPR_ROOF = { 1: "pitched", 3: "panel", 5: "pitched" };
 // Within innerKm of the centre an unknown building is taken for a pitched-roof tenement, from estateKm
 // for a panel house; a town has its own (city.js innerKm, estateKm; Most has no old inner town).
 const innerKm = () => city.innerKm ?? 3;
+const TALL_NEW = 8; // floors: a tenement of the 19th century has at most 6 (Bára), with an attic conversion 7 (Vienna: 7 floors, 29.5–30.5 m)
 
 export const OFFICE_TYPES = new Set(["office", "commercial", "civic", "government", "public", "school", "university", "hospital", "hotel"]);
 
@@ -133,7 +134,9 @@ function derivedStyle(info) {
   if (city.abroad && !city.centre) return abroadStyle(info, n);
   // Nothing known about the building: a tenement in the inner city, a small house elsewhere (least misleading).
   if (!n) return info?.km > innerKm() ? "town_house" : smallHouse(info) ? smallKind(info) : "pitched";
-  return info?.km > innerKm() ? flatKind(info, n) : "pitched";
+  // 8 floors and more were not built in the 19th century (Bára 4. 12. 2026: a ten-floor house on Vienna's Praterstraße
+  // drawn as a tenement): a tall house of no known year is a newer one even in the inner city.
+  return info?.km > innerKm() || (n >= TALL_NEW && !off("tallnew")) ? flatKind(info, n) : "pitched";
 }
 
 // A family house by its age: the year of the house (RÚIAN), else the age of the area (IPR, Prague: the first year
@@ -243,6 +246,8 @@ function abroadStyle(info, n) {
   if (OFFICE_TYPES.has(info?.type)) return "panel";
   // Where panel houses were built, the shape of a block alone (no floors, no kind) tells none (evaluation/archive/all-buildings).
   if ((slabOf(info?.block, info) && (n || info?.type || !socialistLooks())) || (n >= PANEL_FLOORS && !info?.block)) return "panel";
+  // A house in a block of 8+ floors, no year known: not a tenement of the 19th century (Praterstraße, see derivedStyle).
+  if (n >= TALL_NEW && !off("tallnew")) return flatKind(info, n);
   return rs === "flat" ? "functionalist" : "pitched";
 }
 
