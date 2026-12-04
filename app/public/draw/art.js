@@ -3,10 +3,11 @@ import { city, CITY_IDS, cityById, creditLines } from "../city.js";
 import { COUNTRIES } from "../countries/index.js";
 import { GENERIC_VEHICLES } from "../art.js";
 import { el } from "./svg.js";
+import { CAST_FILES } from "./cast.js";
 
 const SPRITE_FILES = [
   "car-inbound", "car-outbound", "streetcar-inbound", "streetcar-outbound", "bus-inbound", "bus-outbound",
-  "biker-01-inbound", "biker-01-outbound", "people-01", "people-05", "people-12", "people-20", "people-27",
+  ...CAST_FILES,
   "people-child-ball", "people-bags", "people-stroller",
   "tree", "bush",
   "car-sideways-left", "car-sideways-right", "car-angled-front-left", "car-angled-front-right",

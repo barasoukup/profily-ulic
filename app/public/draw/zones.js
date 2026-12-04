@@ -5,8 +5,7 @@
 // (streetmix/people-child-ball, people-bags, people-stroller; CC BY-SA 4.0).
 import { sprite } from "./art.js";
 import { ZONE_LANES } from "../zones.js";
-
-const bike = (forward) => (forward ? "biker-01-outbound" : "biker-01-inbound");
+import { rider as bike } from "./cast.js";
 
 // What stands where across the part (f: share of its width), in the order drawn: vehicles behind, people in front.
 // odd: the second lane of a street of two, which shows the people the first one has no room for (no second car).

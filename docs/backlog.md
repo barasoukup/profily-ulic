@@ -501,9 +501,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 - Srovnávat a přepínat normy různých států, aby byly vidět rozdíly přístupů (Bára 20. 11. 2026).
 - Výšky povrchu v profilu (DMR 5G, výškové body), jedna strana ulice výš než druhá (Bára 12. 11. 2026).
-- Pestřejší ilustrace lidí (Bára 4. 12. 2026): cyklista je jen jeden (`biker-01`, tam a zpět) a opakuje se dokola, chodců je
-  pár (`people-01`, `-05`, `-12`, `-20`, `-27`, s taškami, s kočárkem, dítě s míčem). Přidat další cyklisty (žena, dítě,
-  nákladní kolo, koloběžka) a chodce a střídat je tak, aby se v jednom profilu neopakoval stejný.
+- ~~Pestřejší ilustrace lidí (Bára 4. 12. 2026): cyklista je jen jeden (`biker-01`, tam a zpět) a opakuje se dokola, chodců je
+  pár. Přidat další cyklisty a chodce a střídat je tak, aby se v jednom profilu neopakoval stejný.~~ Hotovo 4. 12. 2026
+  (`draw/cast.js`): 35 chodců Streetmixu (děti, senioři s holí a chodítkem, vozíčkáři, se psem, s dítětem, nevidomá s holí),
+  dva cyklisté, dítě na kole, koloběžka; bez plavek z pláže. Zbývá: nákladní kolo a žena na kole nejsou ve Streetmixu
+  (vlastní kresba), cyklisté Streetmixu mají špičatou helmu (Bára: divná, překreslit).
 - Zóny a rychlosti po pruzích z OSM, povrch, názvy zastávek MHD, přechody.
 - **Severní Amerika, druhá recenze (25. 11. 2026, `evaluation/canada/review`):** okolí Washingtonu a Toronta bez mapy 51 % (zúžit, nebo přidat ortofoto: USGS/NAIP,
   Maryland 15 cm, Ontario 16 cm, licence neprověřené); Queen Street West má tři pruhy místo čtyř (koleje OSM asi metr vedle středu vozovky mapy);

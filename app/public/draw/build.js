@@ -11,6 +11,7 @@ import { drawPermeable, drawRailway, drawTramBed, SOIL_PARTS, TOPSOIL } from "./
 import { drawSigns, layoutSigns, signsShown } from "./signs.js";
 import { drawUnder, drawWaterPart, underDepth } from "./water.js";
 import { drawZone } from "./zones.js";
+import { castFor, rider, walker } from "./cast.js";
 import { edgeHeight, facades } from "./buildings/form.js";
 import { edgeInfo } from "./buildings/info.js";
 import { spanPlan, spanWire, tramSprite, WIRE_H, wiredLanes } from "./overhead.js";
@@ -19,7 +20,6 @@ const SIGN_SIZE = 125; // traffic signs under the labels in an export: width of 
 
 const H = 1000;
 
-const PEOPLE = ["people-01", "people-05", "people-12", "people-20", "people-27"];
 
 const TALL_MIN = 2000; // cm: a house of five floors with a roof storey fits whole in a street of ordinary width (Fable 1. 12. 2026: Veveří was cut off at 13 m)
 const TALL_SHARE = 0.45; // the most of the view's width a building may rise above the ground
@@ -35,6 +35,7 @@ export function buildSvg(profile, opts = {}) {
   const hs = {};
   const segs = profile.segments;
   const total = totalWidth(profile) * 100;
+  castFor(segs);
   // The earth under the street, with its metres: for the networks (a trial, Prague) and for a rainwater object
   // under a part, which is drawn at its depth and size (with the networks or alone, also in Porovnat and exports).
   const nets = opts.underground?.items?.length ? opts.underground : null;
@@ -280,14 +281,13 @@ function drawSegmentSprites(hs) {
   if (drawZone(g, segs, i, { x, w, top, forward })) return;
   if (t.sprite === "people" && t.withBike && w >= 140) {
     // Shared with cyclists: a walker and a cyclist side by side (only the cyclist when narrow).
-    const bike = forward ? "biker-01-outbound" : "biker-01-inbound";
     if (w >= 240) {
-      sprite(g, PEOPLE[(i * 2) % PEOPLE.length], x + w * 0.3, top);
-      sprite(g, bike, x + w * 0.7, top);
-    } else sprite(g, bike, cx, top);
+      sprite(g, walker(), x + w * 0.3, top);
+      sprite(g, rider(forward), x + w * 0.7, top);
+    } else sprite(g, rider(forward), cx, top);
   } else if (t.sprite === "people") {
     const n = w >= 300 ? 2 : w >= 140 ? 1 : 0;
-    for (let k = 0; k < n; k++) sprite(g, PEOPLE[(i * 2 + k) % PEOPLE.length], x + (w * (k + 1)) / (n + 1), top, k % 2 === 1);
+    for (let k = 0; k < n; k++) sprite(g, walker(), x + (w * (k + 1)) / (n + 1), top, k % 2 === 1);
   } else if (s.type === "parking" && w >= (s.position ? 150 : 180)) {
     // Parked car drawn by orientation: front view (parallel), side view (perpendicular), angled.
     const right = cx > total / 2;
@@ -314,7 +314,7 @@ function drawSegmentSprites(hs) {
     const trolley = s.trolley && cityArt() && CITY_ART[artKey()]?.["trolleybus-inbound"];
     sprite(g, `${trolley ? "trolleybus" : "bus"}-${forward ? "outbound" : "inbound"}`, cx, top);
   } else if (t.sprite === "biker" && w >= 80) {
-    sprite(g, forward ? "biker-01-outbound" : "biker-01-inbound", cx, top);
+    sprite(g, rider(forward), cx, top);
   } else if (t.sprite === "tree" && w >= 100) {
     sprite(g, "tree", cx, top);
   } else if (t.sprite === "bush" && w >= 100) {
@@ -412,7 +412,7 @@ function drawSegmentCyclist(hs) {
       el("path", { d: [-11, 11].map((o) => `M${bx - 20} ${y + o - 10 * d}L${bx} ${y + o + 10 * d}L${bx + 20} ${y + o - 10 * d}`).join(""),
         fill: "none", stroke: "#fff", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
     }
-    sprite(g, bikeFwd ? "biker-01-outbound" : "biker-01-inbound", bx, top);
+    sprite(g, rider(bikeFwd), bx, top);
   }
 }
 

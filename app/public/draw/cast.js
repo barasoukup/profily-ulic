@@ -1,0 +1,28 @@
+// Who walks and rides in a profile (Bára 4. 12. 2026: one cyclist and five walkers repeated over and over). The people
+// of Streetmix (CC BY-SA 4.0; app/public/streetmix/): walkers of all ages, with a stick, a walker, in a wheelchair, with
+// a dog, a child or a white cane; two cyclists, a child on a bike and a rider of a kick scooter. The beach people
+// (people-32 to -39) and Bernie stay out. Each drawing takes the next of the list from a start given by the profile, so
+// no walker repeats in one profile until the list is used up and the same profile always looks the same.
+export const WALKERS = [
+  "people-01", "people-16", "people-22", "johnny-01", "people-23", "people-05", "people-19", "people-11", "junebug-01",
+  "people-28", "people-07", "people-31", "people-12", "people-24", "people-03", "people-17", "people-21", "johnny-02",
+  "people-27", "people-09", "people-26", "people-14", "junebug-02", "people-20", "people-06", "people-29", "people-08",
+  "people-02", "people-13", "people-30", "people-10", "junebug-03", "people-04", "people-18", "people-15",
+];
+// [riding away from the viewer, towards them]; the child on a bike is drawn only from the front.
+export const RIDERS = [
+  ["biker-01-outbound", "biker-01-inbound"], ["biker-02-outbound", "biker-02-inbound"], ["biker-01-outbound", "people-25"],
+  ["biker-02-outbound", "biker-01-inbound"], ["scooter-outbound", "scooter-inbound"],
+];
+
+let walked = 0, rode = 0;
+// A start of its own for each profile: its widths (the same profile, the same people).
+export function castFor(segments = []) {
+  let h = 0;
+  for (const s of segments) h = (h * 31 + Math.round((s.width || 0) * 100) + (s.type || "").length) % 9973;
+  walked = h % WALKERS.length;
+  rode = h % 2; // the first cyclist is always a grown-up on a bike
+}
+export const walker = () => WALKERS[walked++ % WALKERS.length];
+export const rider = (forward) => RIDERS[rode++ % RIDERS.length][forward ? 0 : 1];
+export const CAST_FILES = [...WALKERS, ...new Set(RIDERS.flat())];

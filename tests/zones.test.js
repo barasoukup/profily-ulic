@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { zoneOf, markZones } from "../app/public/zones.js";
 import { zoneCast } from "../app/public/draw/zones.js";
+import { castFor, CAST_FILES, RIDERS, WALKERS } from "../app/public/draw/cast.js";
 import { streetSigns, signFile } from "../app/public/signs.js";
 import { toStreetmix } from "../app/public/streetmix.js";
 import { cleanProfile } from "../app/public/validate.js";
@@ -45,7 +46,7 @@ test("cyklistická ulice: auto jen tam, kde ho OSM pouští", () => {
   assert.equal(zoneOf({ highway: "residential", cyclestreet: "yes", motor_vehicle: "no" }, "NL"), "cycle");
 });
 
-const names = (zone, o = {}) => zoneCast(zone, { w: 500, forward: true, odd: false, car: true, ...o }).map(([n]) => n);
+const names = (zone, o = {}) => (castFor([]), zoneCast(zone, { w: 500, forward: true, odd: false, car: true, ...o }).map(([n]) => n));
 test("kdo je v pruhu zóny", () => {
   const home = names("home");
   for (const n of ["people-child-ball", "people-stroller", "car-outbound", "biker-01-outbound"]) assert.ok(home.includes(n), n);
@@ -53,7 +54,9 @@ test("kdo je v pruhu zóny", () => {
   assert.ok(shared.includes("people-bags") && shared.includes("car-outbound") && shared.includes("biker-01-outbound"));
   assert.ok(!shared.includes("people-child-ball"), "sdílená zóna bez hrajících si dětí");
   // A cycle street: cyclists in the middle, no people; a car only where OSM lets it in.
-  assert.deepEqual(names("cycle"), ["biker-01-outbound", "biker-01-inbound"]);
+  const cycle = names("cycle");
+  assert.equal(cycle.length, 2);
+  assert.ok(RIDERS.some(([o]) => o === cycle[0]) && RIDERS.some(([, b]) => b === cycle[1]), "jeden tam, druhý proti");
   assert.ok(names("cycleCars").includes("car-outbound"));
   assert.ok(!names("home", { car: false }).some((n) => n.startsWith("car")), "pruh bez aut (noCar) bez auta");
 });
@@ -104,4 +107,15 @@ test("export do Streetmixu: sdílený prostor je jízdní pruh v úrovni vozovky
   const p = cleanProfile({ segments: [{ type: "shared_space", width: 5, zone: "home" }, { type: "lane", width: 3, zone: "nic" }, { type: "sidewalk", width: 2, zone: "home" }] });
   assert.equal(p.segments[0].zone, "home");
   assert.equal(p.segments[1].zone, undefined, "neznámá zóna");
+});
+
+test("pestré postavy: v profilu se chodec neopakuje, soubory existují", async () => {
+  const { existsSync } = await import("node:fs");
+  for (const n of CAST_FILES) assert.ok(existsSync(new URL(`../app/public/streetmix/${n}.svg`, import.meta.url)), n);
+  assert.equal(new Set(WALKERS).size, WALKERS.length);
+  const { walker } = await import("../app/public/draw/cast.js");
+  castFor([{ type: "sidewalk", width: 3 }, { type: "drive_lane", width: 3.5 }]);
+  const seen = Array.from({ length: WALKERS.length }, walker);
+  assert.equal(new Set(seen).size, WALKERS.length);
+  assert.ok(!WALKERS.some((n) => /people-3[2-9]|bernie/.test(n)), "bez plavek a Bernieho");
 });
