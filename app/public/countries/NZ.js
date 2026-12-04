@@ -111,6 +111,7 @@ const nzHouseFloors = (info, look) => (NZ_TALL_LOOKS.has(look) && lowRise(info) 
 export default {
   ...base,
   code: "NZ",
+  oldHouse: "brickblock",
   // The North and South Islands and Stewart Island (states-oceania.json "new_zealand", the OSM pack nz).
   bounds: LATE_BOUNDS.NZ,
   // Traffic keeps left (Land Transport (Road User) Rule 2004, clause 2.1).

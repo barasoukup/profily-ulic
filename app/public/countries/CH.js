@@ -76,6 +76,7 @@ const signLabel = (x, own, label) => {
 export default {
   ...base,
   code: "CH",
+  oldHouse: "pitched",
   bounds: [5.9, 45.8, 10.5, 47.85],
   // VRV Art. 19 Abs. 2 and 3 (SR 741.11): no parking on a main road inside a town where two motor cars could not pass
   // each other, on a narrow street on one side only; no width in the law. The cantons' guidelines (Kanton Bern TBA,

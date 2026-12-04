@@ -89,6 +89,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "SI",
+  oldHouse: "pitched",
   bounds: [13.3, 45.4, 16.7, 46.9],
   // ZPrCP čl. 65 odst. 4 bod 10: no stopping where less than 3 m is left beside the car (NORMS.md B), 3 m a direction as
   // elsewhere. Odst. 4 bod 12: none on the roadway of a two-way street in a town without a centre line; bod 14: none on

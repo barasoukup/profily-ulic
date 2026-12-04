@@ -145,6 +145,7 @@ const SK_ART = { slovakia: { ...skArt(false, false, false), "bus-inbound": "bus-
 export default {
   ...base,
   code: "SK",
+  oldHouse: "pitched",
   // The Slovak name of the cycle street (sign 323, the review of Slovakia).
   cycleNames: () => ({ cycle: t("country.sk.cycleStreet"), cycleCars: t("country.sk.cycleStreetCars") }),
   bounds: [16.8, 47.7, 22.6, 49.7],

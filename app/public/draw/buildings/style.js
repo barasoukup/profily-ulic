@@ -3,9 +3,11 @@ import { AMERICA } from "../../houses-america-spec.js";
 import { city, country } from "../../city.js";
 import { PANEL_SCORE, panelScore, smallHouse, strictSlab } from "../../house-looks.js";
 import { t as tr } from "../../i18n.js";
+import { offOf } from "../../flags.js";
 import { newId } from "../../legacy-ids.js";
 import { buildingHeight, heightFloors } from "./info.js";
 
+const off = offOf("PROFILY_OPTS");
 // Prague buildings are drawn from the side (we look along the street): the outline tells the type.
 // nizky: a smaller town house (lower storeys and windows, mostly a gabled tile roof), with any number of floors
 // (Bára: "nízký" was wrong on 4 floors).
@@ -68,10 +70,11 @@ export function buildingStyle(info, chosen) {
   const look = socialistLooks() ? style : westernLook(style, info, OFFICE_TYPES.has(info?.type) || !!info?.office);
   // The state's regional look of an old house (countries/<ISO>.js houseLook, house-looks.js): after westernLook, it
   // replaces only the old looks its rule names; Czechia has none (Czech output unchanged).
-  if (!country.houseLook) return look;
-  const h = buildingHeight(info);
-  const regional = country.houseLook(look, info, info?.levels || heightFloors(h), city);
-  return BUILDING_STYLES[regional] ? regional : look;
+  const regional = country.houseLook?.(look, info, info?.levels || heightFloors(buildingHeight(info)), city);
+  if (BUILDING_STYLES[regional]) return regional;
+  // An old town house the state's rule names none for: the state's own old house (countries/<ISO>.js oldHouse).
+  const own = typeof country.oldHouse === "function" ? country.oldHouse(info) : country.oldHouse;
+  return look === "pitched" && !off("oldhouse") && BUILDING_STYLES[own] ? own : look;
 }
 // What the state changes in drawing a look (countries/<ISO>.js houseDetails): a terrace or a tile roof, Spain's roller
 // blinds, upright or horizontal boards, its own colours.

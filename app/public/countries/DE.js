@@ -83,6 +83,7 @@ const GDR = new Set(["BE", "BB", "MV", "SN", "ST", "TH"]);
 export default {
   ...base,
   code: "DE",
+  oldHouse: "pitched",
   bounds: [5.8, 47.2, 15.1, 55.1],
   // StVO § 12 Abs. 1 Nr. 1, Abs. 3 Nr. 3: no width in the law; the courts take about 3.05 m for one vehicle to pass
   // (VG Regensburg RO 5 K 16.497, evaluation/germany/NORMS.md), and the lanes the profile keeps beside the cars stay

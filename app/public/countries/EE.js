@@ -78,6 +78,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "EE",
+  oldHouse: "pitched",
   bounds: [21.6, 57.5, 28.3, 59.8],
   // Liiklusseadus § 21 (2) 7: 3 m only beside a continuous line; no general figure: 3 m a direction as elsewhere
   // (NORMS.md B1; for Bára). A car on the sidewalk only where a sign allows it, leaving 1.5 m (§ 20 (4)).

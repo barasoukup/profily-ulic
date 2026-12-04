@@ -70,6 +70,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "NL",
+  oldHouse: "brick",
   bounds: [3.3, 50.7, 7.3, 53.6],
   // RVV 1990 art. 23–26 give no width left beside parked cars (evaluation/netherlands/NORMS.md): the practice is 3.5 m
   // free for the fire brigade (Handreiking Bereikbaarheid Hulpdiensten 2018) on a one-way street and a roadway of 4.5 m

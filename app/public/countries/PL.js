@@ -73,6 +73,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "PL",
+  oldHouse: "pitched",
   bounds: [14.1, 49.0, 24.2, 54.9],
   // Prawo o ruchu drogowym art. 46–49: no free width for traffic beside parked cars in the law (as Luxembourg; Bára
   // 21. 11. 2026 for Luxembourg: then parking is allowed almost everywhere, all the more estimated); the lanes beside

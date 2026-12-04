@@ -170,6 +170,12 @@ export default {
   // A regional look of an old house (house-looks.js; profile.js buildingStyle calls it after westernLook):
   // (style, info, n, city) → a look of profile.js BUILDING_STYLES, or undefined to keep the style. null: none.
   houseLook: null,
+  // The look of an old town house the state's houseLook names none for (Bára 4. 12. 2026: the Central European tenement
+  // is no fallback, La Samaritaine in Paris was one): its own old house (haussmann, brick, mediterranean…), the plain
+  // rendered tenement (stenstad) where nothing is known (also in France, Belgium and Luxembourg, where the Haussmann rule
+  // declined: a low house, no year); the Central European tenement ("pitched") only where it was built. A function (info) → look
+  // where the state decides by the place (Italy: South Tyrol).
+  oldHouse: "stenstad",
   // What the state changes in drawing a look (profile.js): (look, info, city) → { terrace, blinds, boards, palette }.
   houseDetails: null,
   // What OSM's living_street is (Bára 29. 11. 2026, zones.js): "home" an obytná zóna (Wohnstraße, woonerf; its lanes

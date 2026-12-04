@@ -11,6 +11,7 @@ import CH from "./CH.js";
 export default {
   ...CH,
   code: "LI",
+  oldHouse: "pitched",
   bounds: [9.47, 47.04, 9.64, 47.28],
   halfKerbNote: (free, need) => t("country.li.parkingHalfSidewalkOsm", { free, need }),
   parkByCycleLane: CH.parkByCycleLane,

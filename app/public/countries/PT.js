@@ -78,6 +78,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "PT",
+  oldHouse: "mediterranean",
   bounds: [-31.3, 32.6, -6.18, 42.16],
   // Código da Estrada art. 50/1 a): no parking where the others would have to cross into the other direction to pass,
   // art. 49/1 g) 3 m beside a continuous line: read as the Czech 3 m a direction (evaluation/portugal/NORMS.md B1; for

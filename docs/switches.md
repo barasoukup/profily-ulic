@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (71)
+## Opravy (výchozí zapnuto) (72)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -51,6 +51,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=mapgaps` | zapnuto | Mezery mezi vozovkami mapy povrchů (Toronto, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=nzkerbpark` | zapnuto | Nový Zéland: odhad stání z modelu nedává auta na obrubu (stání na chodníku je zakázáno, Road User Rule 6.14); jen ta v jízdní dráze. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=nzlowfloors` | zapnuto | Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=oldhouse` | zapnuto | Starý dům, pro který pravidlo státu nevybralo vzhled, má vzhled svého státu (countries/<ISO>.js oldHouse: Haussmann ve Francii, cihlový v Nizozemsku, středomořský na jihu, americký cihlový v Americe), středoevropský činžák jen ve střední Evropě; jinde prostý omítaný (Bára 4. 12. 2026: La Samaritaine v Paříži). Vypnuto: středoevropský činžák všude. | 2026-12-04 | `docs/buildings.md` |
 | `?off=oldmap` | zapnuto | Pole nebo les mapy tam, kde odhad našel domy a chodníky, jde za odhad (mapa ještě nepřekreslená). | 2026-11-23 | `docs/profile-derivation.md` |
 | `?off=opposite` | zapnuto | Výběr místa řezu mezi křižovatkami: nejbližší volné místo, ne obslužná cesta. | 2026-11-25 | – |
 | `?off=osmhouses` | zapnuto | Budovy z OSM doplňují plochy mapy tam, kde mapa budovy nemá. | 2026-11-27 | `docs/osm.md` |

@@ -75,6 +75,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "FR",
+  oldHouse: "stenstad",
   bounds: [-5.2, 41.3, 9.6, 51.1],
   // Code de la route R417-10 and R417-11: no free width beside parked cars in figures (only "gêner le moins possible"
   // and a continuous line that the others would have to cross); a car on the sidewalk or a cycle lane is "très

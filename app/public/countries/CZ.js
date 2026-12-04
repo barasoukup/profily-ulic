@@ -7,6 +7,7 @@ import { t } from "../i18n.js";
 export default {
   ...base,
   code: "CZ",
+  oldHouse: "pitched",
   // Czechia and the margins of its OSM extract (the box of a saved cut before Slovakia).
   bounds: [12, 48, 19, 52],
   // ČÚZK's orthophoto for a tram bed (ortho.js) and for the lanes (lanes-ortho.js; Prague, Brno and Plzeň their own).

@@ -5,7 +5,7 @@ import { t } from "../i18n.js";
 import { GROUP, turnOnly } from "../norms.js";
 import { czechFurniture, TOWN_ART } from "../art.js";
 import base, { CZ_CODE } from "./default.js";
-import { mediterraneanDetails, mediterraneanLook, italyAfter } from "../house-looks.js";
+import { mediterraneanDetails, mediterraneanLook, italyAfter, italyOldHouse } from "../house-looks.js";
 
 // Norms (evaluation/italy/NORMS.md): the accessibility route 0.9 m binding (D.M. 236/1989 8.2.1 through D.P.R. 503/1996);
 // the rest D.M. 5. 11. 2001 (binding for new roads, so only orange) and D.M. 557/1999 for cycling. No warning for a bus
@@ -88,6 +88,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "IT",
+  oldHouse: italyOldHouse,
   bounds: [6.6, 35.4, 18.6, 47.1],
   // Codice della strada art. 157 c. 4 gives 3 m free only beside a car parked on the left of a one-way street; the law has
   // no figure for a two-way street. 3 m a direction is the app's convention, as in every state (Bára 23. 11. 2026;

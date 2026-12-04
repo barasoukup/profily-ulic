@@ -146,6 +146,7 @@ const boston = { ...bostonmetro, "lamp-post-top": "lamp-acorn-left" };
 export default {
   ...base,
   code: "US",
+  oldHouse: "brickblock",
   // Widths in feet: Americans think in them (a reader on Reddit, 2. 12. 2026: "10' or 3.15 m lanes"); ?units=m for metres.
   units: "ft",
   // The metros of Washington, New York, San Francisco and Boston (states-america.json "usa", the OSM packs us_dc, us_nyc,

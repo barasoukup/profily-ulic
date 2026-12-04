@@ -88,6 +88,8 @@ export const HOUSE_TYPES = new Set(["house", "detached", "semidetached_house", "
 const ES_NORTH = [[-9.4, 41.8, -6.7, 43.8], [-7.2, 42.85, -3.15, 43.7], [-3.45, 42.75, -1.73, 43.45]];
 // The province of Bolzano is alpine, not Mediterranean (its houses stay as they are).
 const BOLZANO = [10.38, 46.22, 12.48, 47.09];
+// Italy's old town house where its rule names none (countries/IT.js oldHouse): Mediterranean, in South Tyrol the tenement.
+export const italyOldHouse = (info) => (inBoxes(placeOf(info), [BOLZANO]) ? "pitched" : "mediterranean");
 // The French departments on the Mediterranean (06, 13, 83, 30, 34, 11, 66, 2A, 2B), as rough boxes.
 export const FR_MED = [[1.7, 42.3, 3.3, 43.45], [2.5, 43.2, 4.9, 44.0], [4.2, 42.9, 7.0, 43.95], [6.6, 43.45, 7.75, 44.0], [8.5, 41.3, 9.6, 43.05]];
 // The old cores of Cyprus (Nicosia within the Venetian walls, Limassol, Larnaca, Paphos).

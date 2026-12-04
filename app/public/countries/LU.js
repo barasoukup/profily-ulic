@@ -50,6 +50,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "LU",
+  oldHouse: "stenstad",
   bounds: [5.73, 49.44, 6.53, 50.19],
   // AGD 23. 11. 1955 art. 166 d: no parking on the sidewalk unless signed; a free width of 3 m only beside a solid line
   // or a reserved part (art. 166 r), no general one: as elsewhere, the lanes beside the cars stay drivable, 3 m at least.

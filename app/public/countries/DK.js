@@ -81,6 +81,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "DK",
+  oldHouse: "danish",
   bounds: [7.9, 54.5, 15.3, 57.8],
   // Færdselsloven (LBK 118/2026) § 29 (1) 8: no stopping beside a solid line leaving less than 3 m; no general free width
   // beside parked cars (§ 28 (1): no danger or nuisance). The app keeps its convention of 3 m a direction (NORMS.md B1,

@@ -58,6 +58,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "BE",
+  oldHouse: "stenstad",
   bounds: [2.5, 49.49, 6.41, 51.51],
   // AR 1975 art. 25.1, 7°: no parking where the free passage on the roadway would be less than 3 m (in all, not per
   // direction); art. 24, 1°: none on the sidewalk unless a local rule allows it. As in Germany the lanes beside the

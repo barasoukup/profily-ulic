@@ -73,6 +73,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "CY",
+  oldHouse: "mediterranean",
   bounds: [32.2, 34.5, 34.65, 35.75],
   // Traffic keeps left.
   leftHand: true,

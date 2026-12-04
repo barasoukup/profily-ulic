@@ -45,6 +45,7 @@ const toronto = { ...northAmericaFurniture, ...NORTH_AMERICA_VEHICLES.toronto, .
 export default {
   ...base,
   code: "CA",
+  oldHouse: "brickblock",
   // Toronto and its surroundings (states.json "canada", the OSM pack ca_on_toronto).
   bounds: LATE_BOUNDS.CA,
   // No width that must stay free beside a parked car was found (Ontario's Highway Traffic Act s. 170 and Toronto's Municipal

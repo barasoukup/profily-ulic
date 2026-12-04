@@ -74,6 +74,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "FI",
+  oldHouse: "stenstad",
   bounds: [19.0, 59.4, 31.7, 70.1],
   // Tieliikennelaki 729/2018 § 37 (2) 9: no stopping where less than 3 m is left to a solid line; no general figure. The
   // app keeps its convention of 3 m a direction (NORMS.md B1, the app's reading, for Bára). § 37 (2) 1: no parking on the

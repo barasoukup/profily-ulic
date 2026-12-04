@@ -74,6 +74,8 @@ test("středomořský dům a varianty podle státu, regionu a roku", () => {
   assert.equal(look("spain", old(PT.madrid, { start: 1965 })), "postwar"); // a postwar house keeps its look
   assert.equal(look("italy", old(PT.torino)), "mediterranean");
   assert.equal(look("italy", old(PT.bolzano)), "pitched"); // South Tyrol is alpine
+  // No Central European tenement outside Central Europe (Bára 4. 12. 2026), unless ?off=oldhouse.
+  assert.equal(look("netherlands", { levels: 4, point: [5.12, 52.09], built: 1900 }), "brick");
   assert.ok(["azulejo", "mediterranean"].includes(look("portugal", old(PT.lisboa))));
   assert.equal(look("malta", { levels: 3, point: PT.valletta }), "malta");
   assert.equal(look("malta", { levels: 3, point: PT.valletta, roofShape: "flat" }), "malta"); // a flat house of no year
@@ -89,8 +91,8 @@ test("haussmannovský dům: mansarda, rok a 5 podlaží, Paříž bez roku; ne n
   assert.equal(look("france", old(PT.paris, { levels: 7 })), "haussmann");
   assert.equal(look("france", { levels: 3, point: PT.liege, roofShape: "mansard" }), "haussmann");
   assert.equal(look("france", { levels: 6, point: PT.paris }), "haussmann"); // no year, a big town
-  assert.equal(look("france", old(PT.paris, { levels: 3 })), "pitched"); // 2–4 floors without a mansard
-  assert.equal(look("luxembourg", { levels: 6, point: [6.13, 49.61] }), "pitched"); // Luxembourg needs a year
+  assert.equal(look("france", old(PT.paris, { levels: 3 })), "stenstad"); // 2–4 floors without a mansard: the plain rendered house (oldHouse)
+  assert.equal(look("luxembourg", { levels: 6, point: [6.13, 49.61] }), "stenstad"); // Luxembourg needs a year (oldHouse)
   assert.equal(look("belgium", { levels: 4, point: PT.bruxelles }), "haussmann"); // the maison bourgeoise
   assert.equal(look("monaco", old([7.4246, 43.7384], { levels: 3 })), "mediterranean");
 });
@@ -106,7 +108,7 @@ test("severomořský cihlový dům; štít výchozí (Bára 23. 11. 2026), ?gabl
   assert.equal(look("estonia", { levels: 3, point: PT.tallinnOld, across: 1 }), "pitched");
   LOOKS.gables = true;
   assert.equal(look("belgium", { levels: 3, point: PT.gent }), "brick"); // Flanders
-  assert.equal(look("belgium", { levels: 3, point: PT.liege }), "pitched"); // Wallonia stays
+  assert.equal(look("belgium", { levels: 3, point: PT.liege }), "stenstad"); // Wallonia: no brick house, the plain rendered one (oldHouse)
 });
 
 test("Estonsko: tallinnský dům, dřevěný dům, sídliště beze změny", () => {

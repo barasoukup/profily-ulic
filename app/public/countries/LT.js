@@ -77,6 +77,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "LT",
+  oldHouse: "pitched",
   bounds: [20.9, 53.85, 26.9, 56.5],
   // KET 150.7 (second hand, NORMS.md B): no stopping where less than 3 m stays beside a solid line; read for both sides
   // of a narrow street by the commentaries: 3 m a direction as elsewhere. 150.5: no parking on the sidewalk unless a

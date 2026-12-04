@@ -91,6 +91,7 @@ const AT_ART = { austria: atArt({}), wien: atArt({ posts: "", tram: true, bus: t
 export default {
   ...base,
   code: "AT",
+  oldHouse: "pitched",
   bounds: [9.5, 46.3, 17.2, 49.1],
   // StVO § 24 Abs. 3 lit. d, e: two lanes stay free on a two-way road, one on a one-way street; the VwGH takes a lane
   // of about 2.6 m (evaluation/austria/NORMS.md, secondary).

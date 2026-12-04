@@ -26,6 +26,7 @@ function signFile(s, seg) {
 export default {
   ...FR,
   code: "MC",
+  oldHouse: "stenstad",
   // The east tip lies at 7.43987 (OSM): a margin beyond it.
   bounds: [7.40, 43.72, 7.445, 43.76],
   // Code de la route of Monaco art. 31: parking only where the road marking shows it, so no estimate by the law (only

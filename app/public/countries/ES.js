@@ -94,6 +94,7 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "ES",
+  oldHouse: "mediterranean",
   bounds: [-18.2, 27.6, 4.4, 43.8],
   // RGC art. 91.2 a): parking is dangerous or seriously obstructive "cuando la distancia entre el vehículo y el borde
   // opuesto de la calzada o una marca longitudinal … sea inferior a tres metros": 3 m to the opposite edge, not 3 m a
