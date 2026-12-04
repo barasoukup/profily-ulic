@@ -11,6 +11,7 @@ import { flag } from "../flags.js";
 import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, lanesFromShoulders, trackAlongRoad, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings } from "../derive.js";
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
+import { parkStrips } from "../derive/park-strip.js";
 import { hatchMatters } from "../derive/lanes.js";
 import { restoreCycleLanes, moveKerbsOut } from "../derive/squeeze.js";
 import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
@@ -427,6 +428,9 @@ function lanesAndParking(cx) {
   }
   // The lanes are squeezed last (derive/squeeze.js; Bára, test of 2. 12. 2026, Christchurch): a tagged cycle lane under its width
   // takes from a shoulder or a wide lane, then an estimated kerb moves out.
+  // A paved strip between the kerb and a sidewalk, after the lanes, the law's parking and the model's cars have their places
+  // (derive/park-strip.js: before them it would be split into lanes with the roadway).
+  parkStrips(result.segments, tags);
   restoreCycleLanes(result.segments);
   moveKerbsOut(result.segments, !!orthoOsm);
   // A cycle track OSM tags on the road (cycleway:<side>=track) beside its roadway (derive.js trackAlongRoad), before the

@@ -34,3 +34,12 @@ délky, nebo záliv kolmého či šikmého stání od 4,4 do 7,5 m hloubky a asp
 `?off=parkbay`; Fable 2. 12. 2026, Michalovce, Okružná: záliv 25 × 6,7 m, dřív odhad 2 m podélně a vymyšlené stání naproti).
 `measure_change.mjs`: 2 řezy ze 673 (Michalovce Okružná: kolmé stání z OSM 7,8 m místo odhadu, protější vymyšlené stání pryč;
 Vilnius Mečetės g.: druhý pás kolmého stání z OSM 5,35 m místo chodníku 6 m), regrese Praha a Brno beze změny.
+
+## Pás stání za obrubou (Bára 4. 12. 2026)
+Zpevněný pás odhadu široký 2,0–2,8 m, který leží mezi vozovkou (pruh, krajnice, cyklopruh) a chodníkem nebo stezkou, je podélné
+stání (`derive/park-strip.js`, `?off=parkstrip`): německý Parkstreifen dlážděný jinak než asfalt, který model obrub dá za obrubu.
+Jen odhad (ne zpevněná plocha mapy povrchů), ne na dálnici, silnici pro motorová vozidla a nad 60 km/h a jen ve státě, kde zákon
+stání u obruby připouští (`parkGuess`). Běží v `cut-core.js` až po pruzích z ortofota, zákonném stání a autech z modelu
+(dřív by se pás s vozovkou rozdělil do pruhů). Podnět: opravy uživatelů (Lüchower Straße v Dannenbergu, 4. 12.).
+`measure_change.mjs`: 2 řezy ze 673 (Haag Nassauplein: stání 2,8 m u chodníku, které ortofoto ukazuje; Zvolen Jozefa Kozáčeka:
+pás u špatně určeného konce B, backlog).

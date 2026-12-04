@@ -89,6 +89,7 @@ export const FLAGS = [
   fix("dualroad", "Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem.", "2026-12-02", "docs/countries/NZ.md"),
   fix("parkrows", "Plocha parkoviště se dělí na řady stání (5 m) a uličky (6 m), podle uliček parking_aisle z OSM, jinak se střídají (Christchurch, Lipsko).", "2026-12-02", "docs/countries/NZ.md"),
   fix("slivers", "Pás pod 0,7 m (chodník, stromořadí, zeleň) mezi dvěma díly se připojí k sousedovi, který dává smysl (Karangahape Road).", "2026-12-02", "docs/countries/NZ.md"),
+  fix("parkstrip", "Zpevněný pás odhadu široký 2,0–2,8 m mezi obrubou vozovky a chodníkem nebo stezkou je podélné stání (německé Parkstreifen, Lüchower Straße), ve městě a kde zákon státu stání u obruby připouští.", "2026-12-04", null),
   fix("indoorway","Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu) není ulice řezu.", "2026-12-02", "docs/countries/NZ.md"),
   fix("platformarea", "Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají.", "2026-12-02", "docs/countries/NZ.md"),
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),

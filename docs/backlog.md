@@ -97,6 +97,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   aut (`ai-kerbs.js stallOf`): hloubka pod 4,4 m je šikmé, pod 3,2 m podélné, ač ortofoto má kolmé (4,2 m: „Parkování na chodníku 4,20“
   se šikmým obrázkem, protože auta stojí za obrubou na dlažbě parkoviště). OSM parkoviště 661279199 (`parking=surface`) a `parking_aisle`
   jsou od řezu daleko; řazení z nich nejde bez nové vazby. Nezměněno, bez měření nebezpečné.
+- Zvolen, Jozefa Kozáčeka (vzorek `sample:137`, `#cut=48.577059020630884,19.12876436235237,-4.89,22,22,24467598`): špatně určený
+  konec B (Bára 4. 12. 2026). Za pruhem je dlažba před budovou s přístřeškem, profil tam končí pásem 2,6 m a chodníkem 2,5 m;
+  od `?off=parkstrip` je ten pás stání. Opravit konec B, pak znovu posoudit pás.
+- Pás stání za obrubou (`derive/park-strip.js`, `?off=parkstrip`, 4. 12. 2026): pravidlo nepozná dlažbu chodníku od stání;
+  kdyby se ukázaly chyby, zkusit podmínku, že model aut (`ai-kerbs.js`) na pásu vidí auto.
 
 ## Mapy povrchů a data měst
 
