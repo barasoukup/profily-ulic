@@ -28,7 +28,7 @@ export const ROOF_PICK = {
 };
 // Streetmix-like colours: saturated pastel walls, dark glass with a diagonal glint, cream frames.
 export const PALETTES = {
-  pitched: ["#e7b96a", "#d99a86", "#8fb79a", "#86a9c6", "#e0c98f"],
+  pitched: ["#e7b96a", "#d99a86", "#8fb79a", "#aec2d1", "#e0c98f"], // the blue paler (Bára 4. 12. 2026: blue tenements exist, less saturated)
   // Panel houses: quiet colours (sand, warm grey, grey-blue, muted terracotta), the wall a lighter shade.
   panel: ["#d2bd97", "#c5bcb0", "#aab6bd", "#c4ab9a"],
   plochaWall: ["#e6dcc4", "#d6e2e6", "#ecd5c7", "#dfe6cf"],
