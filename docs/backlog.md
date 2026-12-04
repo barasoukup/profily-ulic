@@ -99,7 +99,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   jsou od řezu daleko; řazení z nich nejde bez nové vazby. Nezměněno, bez měření nebezpečné.
 - Zvolen, Jozefa Kozáčeka (vzorek `sample:137`, `#cut=48.577059020630884,19.12876436235237,-4.89,22,22,24467598`): špatně určený
   konec B (Bára 4. 12. 2026). Za pruhem je dlažba před budovou s přístřeškem, profil tam končí pásem 2,6 m a chodníkem 2,5 m;
-  od `?off=parkstrip` je ten pás stání. Opravit konec B, pak znovu posoudit pás.
+  od `?off=parkstrip` je ten pás stání. ~~Opravit konec B~~ 4. 12. 2026 `?off=gapfacade`: řez mezerou do 8 m mezi domy končí
+  na jejich uliční čáře (do 20 m, když mezerou vede cesta z OSM); pak znovu posoudit pás.
+- Mezera mezi domy širší než 8 m bez cesty z OSM (zahrada mezi vilami: Salzburg Fürstenallee, St. Pölten Waldstraße, Luzern Wesemlinring):
+  konec zůstává za posledním, co OSM zná. Předzahrádku od veřejného prostoru bez plotu, zdi nebo vrstvy vlastnictví
+  nerozeznáme; nápad: katastr nebo vrstvy veřejného prostranství (RÚIAN parcely, ALKIS) jako hranice.
 - Pás stání za obrubou (`derive/park-strip.js`, `?off=parkstrip`, 4. 12. 2026): pravidlo nepozná dlažbu chodníku od stání;
   kdyby se ukázaly chyby, zkusit podmínku, že model aut (`ai-kerbs.js`) na pásu vidí auto.
 
@@ -497,6 +501,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 - Srovnávat a přepínat normy různých států, aby byly vidět rozdíly přístupů (Bára 20. 11. 2026).
 - Výšky povrchu v profilu (DMR 5G, výškové body), jedna strana ulice výš než druhá (Bára 12. 11. 2026).
+- Pestřejší ilustrace lidí (Bára 4. 12. 2026): cyklista je jen jeden (`biker-01`, tam a zpět) a opakuje se dokola, chodců je
+  pár (`people-01`, `-05`, `-12`, `-20`, `-27`, s taškami, s kočárkem, dítě s míčem). Přidat další cyklisty (žena, dítě,
+  nákladní kolo, koloběžka) a chodce a střídat je tak, aby se v jednom profilu neopakoval stejný.
 - Zóny a rychlosti po pruzích z OSM, povrch, názvy zastávek MHD, přechody.
 - **Severní Amerika, druhá recenze (25. 11. 2026, `evaluation/canada/review`):** okolí Washingtonu a Toronta bez mapy 51 % (zúžit, nebo přidat ortofoto: USGS/NAIP,
   Maryland 15 cm, Ontario 16 cm, licence neprověřené); Queen Street West má tři pruhy místo čtyř (koleje OSM asi metr vedle středu vozovky mapy);

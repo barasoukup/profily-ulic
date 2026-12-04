@@ -122,6 +122,10 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     "car park" edge. A section cut off by the reach is kept whole or dropped when less than 1.5 m of it would remain.
     A fence or wall (technical map: fences and walls above 0.3 m; OSM: fence, wall, hedge) behind the outermost roadway ends
     the profile as a "fence" edge; a fence within 1 m of a building facade, however, leaves the building as the edge.
+    A cut through a gap between two houses whose facades lie within 4 m of one line ends on the nearer of those facades
+    (`ortho/osm-along.js` `gapFacade`; Bára 4. 12. 2026, Zvolen, Jozefa Kozáčeka; `?off=gapfacade`): a gap of at most 8 m
+    (a passage, a lane), or of at most 20 m where a way of OSM runs through it (a side street; a driveway does not count).
+    A wider gap without a way (a garden between villas) keeps its end.
 11. **Lanes from orthophoto** (`public/lanes-ortho.js`, evaluation `evaluation/orthophoto/REPORT.md`): at a click, an
     orthophoto crop of ±25 m around the centre of the cut is downloaded in parallel (aligned to the source pixels, so dragging
     the ends of the cut does not change the result): Prague IPR 10 cm, Brno 2025 (shift 1.06 m east and 3.09 m north), Plzeň

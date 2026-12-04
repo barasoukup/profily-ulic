@@ -2,7 +2,7 @@
 import { AMERICA } from "../../houses-america-spec.js";
 import { city, country } from "../../city.js";
 import { houseHash, LOOKS, unknownFloors } from "../../house-looks.js";
-import { BASE_STYLE, buildingStyle, houseDetails, IPR_ROOF, MED_LOOKS, pitchedLow } from "./style.js";
+import { BASE_STYLE, buildingStyle, houseDetails, IPR_ROOF, MED_LOOKS, pitchedLow, unknownHouseFloors } from "./style.js";
 import { buildingHeight, buildingLevels, edgeInfo, heightFloors } from "./info.js";
 import { cityArt } from "../art.js";
 import { EDGE } from "../svg.js";
@@ -83,7 +83,7 @@ export function buildingForm(info, kind) {
   const style = BASE_STYLE[kind] || kind;
   const lv = buildingLevels(info);
   const h = buildingHeight(info);
-  const n = style === "hall" || kind === "church_house" || kind === "garage_house" ? 1 : Math.max(1, lv?.n || heightFloors(h) || country.houseFloors?.(info, kind) || abroadFloors(info, kind) || DEFAULT_FLOORS[kind]);
+  const n = style === "hall" || kind === "church_house" || kind === "garage_house" ? 1 : Math.max(1, lv?.n || heightFloors(h) || unknownHouseFloors(info) || country.houseFloors?.(info, kind) || abroadFloors(info, kind) || DEFAULT_FLOORS[kind]);
   let roofRows = style !== "hall" && kind !== "church_house" && kind !== "garage_house" && lv?.roof && lv.cornice ? Math.min(lv.roof, n - 1) : 0;
   // A Haussmann house always has its zinc mansard: one floor of its seven, two from seven floors.
   if (kind === "haussmann" && !roofRows && n >= 3) roofRows = n >= 7 ? 2 : 1;

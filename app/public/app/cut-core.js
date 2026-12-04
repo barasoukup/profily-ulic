@@ -534,6 +534,8 @@ async function houseFacts(result, cut) {
     }
     // The age of the area (a default for the building's look, overruled by what is known of the house).
     try { const y = await sources.vyvoj(info.point[1], info.point[0]); if (y) info.period = y; } catch {}
+    // A register told of a house OSM has none of (profile-finish.js describeEdges): it is known.
+    if (info.unknown && (info.levels || info.height || info.type || info.built || info.house || info.office || info.panel || info.garage || info.farm || info.iprKind)) delete info.unknown;
     // The house's place, rounded to a metre, for the regional looks of a state (house-looks.js: Paris, the old towns).
     info.at = info.point.map((v) => +v.toFixed(5));
     delete info.point;

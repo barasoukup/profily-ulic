@@ -18,15 +18,36 @@ export const centreKm = ([lon, lat]) => {
 // 2026; a blind test in 13 states, evaluation/archive/all-buildings): the kind and the block are often all OSM has.
 // ?off=vsedomy: the look reads the tuned ones only.
 export const TUNED_BUILDING = (t) => !!t?.building && (t["building:levels"] !== undefined || t.height !== undefined || t["roof:levels"] !== undefined);
-export function buildingAt(osm, frame, p) {
-  const all = (osm.elements || []).filter((el) => el.type === "area" && (TUNED_BUILDING(el.tags) || (el.tags?.building && el.tags.building !== "roof" && !ORTHO_P.off?.has("allhouses"))))
+const buildingsOf = (osm, frame) => (osm.elements || []).filter((el) => el.type === "area" && (TUNED_BUILDING(el.tags) || (el.tags?.building && el.tags.building !== "roof" && !ORTHO_P.off?.has("allhouses"))))
     .map((el) => {
       const ring = el.geometry.map((g) => frame.toXY(g.lon, g.lat));
       return { el, ring, rings: [ring, ...(el.holes || []).map((r) => r.map((g) => frame.toXY(g.lon, g.lat)))], bbox: bboxOf(ring) };
     });
+export function buildingAt(osm, frame, p) {
+  const all = buildingsOf(osm, frame);
   for (const b of all) {
     const [x0, y0, x1, y1] = b.bbox;
     if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1 || !inside(b.rings, p[0], p[1])) continue;
+    return factsOf(b, all, osm, frame);
+  }
+  return null;
+}
+// The house next to an end OSM has no building at (a gap, a facade from a wall or the map): the nearest building within
+// NEIGHBOUR_R m of the point, not a shed or a garage under SHED_AREA m² (Bára 4. 12. 2026: in a compact town the house is
+// like its neighbours, in a garden city a family house like them). None near: nothing is known (profile-finish.js).
+const NEIGHBOUR_R = 25, SHED_AREA = 30;
+export function buildingNear(osm, frame, p) {
+  const all = buildingsOf(osm, frame);
+  let best = null, bestD = NEIGHBOUR_R;
+  for (const b of all) {
+    const [x0, y0, x1, y1] = b.bbox;
+    if (p[0] < x0 - bestD || p[0] > x1 + bestD || p[1] < y0 - bestD || p[1] > y1 + bestD || ringArea(b.ring) < SHED_AREA) continue;
+    const d = Math.min(...b.ring.map((q, i) => (i ? segDist(p, b.ring[i - 1], q) : Infinity)));
+    if (d < bestD) { best = b; bestD = d; }
+  }
+  return best && factsOf(best, all, osm, frame);
+}
+function factsOf(b, all, osm, frame) {
     const { el } = b;
     const levels = parseInt(el.tags["building:levels"], 10);
     const roof = parseInt(el.tags["roof:levels"], 10);
@@ -41,8 +62,6 @@ export function buildingAt(osm, frame, p) {
       panel: el.tags["building:prefabricated"] === "yes" || /panel|prefab/i.test(el.tags["building:material"] || "") ? true : undefined,
       own: ownShape(b), around: aroundOf(b, all, osm.elements, frame),
       footprint: ringArea(b.ring) - (b.rings.slice(1).reduce((a, r) => a + ringArea(r), 0)) };
-  }
-  return null;
 }
 // The house's own outline: how much of its smallest rectangle it fills (a slab: close to 1) and the rectangle's sides (m).
 function ownShape(b) {
@@ -93,13 +112,14 @@ export const gableToStreet = (axis, normal) => !!axis && axis.width <= GABLE_MAX
 // long slab about 10–14 m wide that fills its rectangle; a city block of tenements is wide,
 // with a courtyard (low fill); a building standing alone is one part.
 const TOUCH = 0.8, BLOCK_MAX = 40;
+// The distance of a point from a segment (m).
+function segDist([px, py], [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
 function blockShape(start, all) {
   const near = (a, b) => a.bbox[0] - TOUCH <= b.bbox[2] && b.bbox[0] - TOUCH <= a.bbox[2] && a.bbox[1] - TOUCH <= b.bbox[3] && b.bbox[1] - TOUCH <= a.bbox[3];
-  const segDist = ([px, py], [ax, ay], [bx, by]) => {
-    const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
-    const t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
-    return Math.hypot(px - ax - t * dx, py - ay - t * dy);
-  };
   const touches = (a, b) => [[a, b], [b, a]].some(([u, v]) => u.ring.some((q) =>
     v.ring.some((r, i) => i && segDist(q, v.ring[i - 1], r) < TOUCH)));
   const group = [start], seen = new Set([start]);

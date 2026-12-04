@@ -5,7 +5,7 @@ import { P as ORTHO_P } from "../ortho-osm.js";
 import { attachItems, insertPlatforms, insertTrees, itemPositions, platformPositions, treePositions } from "./items.js";
 import { inside } from "./geometry.js";
 import { carveKerbParking, markIslands, mergeParking, perpDepth } from "./parking.js";
-import { buildingAt, centreKm, gableToStreet } from "./buildings.js";
+import { buildingAt, buildingNear, centreKm, gableToStreet } from "./buildings.js";
 import { aisleOrient, toSegment } from "./output.js";
 import { mergeSlivers } from "./slivers.js";
 
@@ -40,10 +40,17 @@ export function describeEdges(ctx) {
   const probe = { left: at(kept.at(-1).e + 4), right: at(kept[0].s - 4) };
   for (const side of ["left", "right"]) {
     if (edges[side] !== "building") continue;
-    const b = buildingAt(osm, frame, probe[side]);
+    // No OSM building at the end (a facade from a wall, a fence, a gap): the house is like the one next to it (buildings.js
+    // buildingNear), else nothing is known of it, unless a register tells (cut-core.js houseFacts): a small family house
+    // (draw/buildings/style.js). ?off=unknownhouse: as before (the look's default, a tenement).
+    const own = buildingAt(osm, frame, probe[side]);
+    const near = own || ORTHO_P.off?.has("unknownhouse") ? null : buildingNear(osm, frame, probe[side]);
+    const b = own || near;
     const point = frame.toLonLat(...probe[side]);
     edges[`${side}Info`] = { levels: b?.levels, height: b?.height, point, km: +centreKm(point).toFixed(1), block: b?.block, tint: side === "left" ? 0 : 3 };
     if (b?.roof) Object.assign(edges[`${side}Info`], { cornice: b.cornice, roof: b.roof });
+    if (near) edges[`${side}Info`].neighbour = 1;
+    else if (!b) edges[`${side}Info`].unknown = 1;
     if (b?.type && b.type !== "yes") edges[`${side}Info`].type = b.type;
     if (b?.roofShape) edges[`${side}Info`].roofShape = b.roofShape;
     if (b?.start) edges[`${side}Info`].start = b.start;

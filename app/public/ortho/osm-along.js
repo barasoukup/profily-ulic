@@ -1,4 +1,6 @@
 
+import { P } from "./settings.js";
+
 export const median = (a) => { const b = a.filter((v) => Number.isFinite(v)).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : NaN; };
 // ---------- what OSM says along the cut ----------
 const underground = (tags) => Number(tags.layer) < 0 || Number(tags.level) < 0 || tags.location === "underground" || tags.tunnel === "yes";
@@ -16,6 +18,12 @@ export function crossT(pts, half, u0 = 0) {
 // The buildings are read on lines u = 0, ±1 and ±2 m: OSM's outlines are simpler than the map's, a row of houses
 // may have a gap of a metre exactly at the cut.
 export const BUILDING_U = [0, -1, 1, -2, 2];
+// m: the lines off the cut a house of the gap is looked for on; the gap at most GAP_MAX wide (a passage, a narrow lane), or
+// GAP_ROAD wide where a way of OSM runs through it (a side street; Bára 4. 12. 2026: a wider gap may be just a wider lane);
+// a garden between villas has none (Salzburg, St. Pölten, Luzern). The facades within GAP_ALIGN of one line.
+const GAP_U = Array.from({ length: 18 }, (_, i) => i + 3), GAP_MAX = 8, GAP_ROAD = 20, GAP_ALIGN = 4, GAP_CORNER = 5;
+// A way through the gap: any highway but a driveway (it leads into gardens between villas too).
+const GAP_WAY = (t) => !!t.highway && t.service !== "driveway" && !underground(t);
 // Green areas of OSM (tools/build_osm_tiles.mjs keeps them near the roads, cut by tiles): lawns, parks, gardens, woods.
 // Water, allotments and cemeteries (kept alike): where a profile ends, as MTVU's water (501) and gardens (300).
 export const WATER = (t) => t.natural === "water" || t.water !== undefined || ["reservoir", "basin", "allotments", "cemetery"].includes(t.landuse) || t.waterway === "riverbank";
@@ -32,7 +40,7 @@ export const WALK_AREA = (t) => (["pedestrian", "footway"].includes(t.highway) |
 // buildings' outlines (in [t, u]), the walking areas' stretches (walks).
 export function osmAlong(elements, tu, wayId, half = 45) {
   const toTU = (g) => g.map((p) => tu(p.lon, p.lat));
-  const buildings = [], ways = [], outlines = [], greens = [], walkAreas = [];
+  const buildings = [], ways = [], outlines = [], greens = [], walkAreas = [], houseRings = [], gapWays = [];
   let own = null;
   for (const el of elements || []) {
     const tags = el.tags || {};
@@ -49,14 +57,40 @@ export function osmAlong(elements, tu, wayId, half = 45) {
         for (let i = 0; i + 1 < xs.length; i += 2) { buildings.push({ s: xs[i], e: xs[i + 1], u, from: el.from || "OSM" }); hit = true; }
       }
       if (hit) outlines.push({ rings, el });
+      houseRings.push(rings);
       continue;
     }
     if (el.type !== "way") continue;
+    if (el.id !== wayId && GAP_WAY(tags)) gapWays.push(toTU(el.geometry));
     for (const x of crossT(toTU(el.geometry), half)) {
       const w = { t: x.t, along: Math.sign(x.d[1]) || 1, d: x.d, tags, id: el.id };
       if (el.id === wayId) { if (!own || Math.abs(w.t) < Math.abs(own.t)) own = w; } else ways.push(w);
     }
   }
+  // The cut through a gap between two houses (a passage, a side street; Bára 4. 12. 2026, Zvolen, Jozefa Kozáčeka: "to B dát
+  // v úrovni uliční fronty těch okolních domů", the side ended at the sidewalk's middle): the nearest facade on each side of
+  // the gap (lines GAP_U off the cut, a corner may be cut off), the two within GAP_ALIGN of each other: the side ends on the
+  // nearer one. ?off=gapfacade: the end of a side without a house as before (the last thing OSM maps there).
+  const gapFacade = (side, sg) => {
+    const nearest = (us) => {
+      const xs = us.flatMap((u) => houseRings.flatMap((rings) => rings.flatMap((r) => crossT([...r, r[0]], Infinity, u).map((x) => ({ t: x.t, u })))))
+        .filter((x) => sg * (x.t - own.t) > 0 && Math.abs(x.t - own.t) < 40);
+      return xs.length ? xs.reduce((a, b) => (Math.abs(b.t - own.t) < Math.abs(a.t - own.t) ? b : a)) : null;
+    };
+    // The gap's width: the first line with a house on each side of the cut.
+    const first = (us) => us.find((u) => nearest([u]));
+    const a = first(GAP_U.map((u) => -u)), b = first(GAP_U);
+    if (a === undefined || b === undefined) return;
+    const width = b - a;
+    // The facade of each house: the nearest on its first lines (GAP_CORNER m deep: a corner may be cut off).
+    const lo = nearest(GAP_U.filter((u) => u <= -a + GAP_CORNER).map((u) => -u)), hi = nearest(GAP_U.filter((u) => u <= b + GAP_CORNER));
+    if (Math.abs(lo.t - hi.t) > GAP_ALIGN) return;
+    // A way crossing the line of the facades within the gap (t and u swapped: crossT reads crossings of a line u = const).
+    const road = () => gapWays.some((w) => crossT(w.map(([t, u]) => [u, t]), Infinity, end.t).some((x) => x.t > a && x.t < b));
+    const end = Math.abs(lo.t - own.t) < Math.abs(hi.t - own.t) ? lo : hi;
+    if (width > GAP_ROAD || (width > GAP_MAX && !road())) return;
+    facade[side] = end.t; facadeU[side] = end.u; facadeFrom[side] = "OSM";
+  };
   // facadeFrom: the source of the house each facade belongs to (an element's own "from", RÚIAN or GRPK; else OSM).
   const facade = {}, facadeU = {}, facadeFrom = {};
   if (own) for (const [side, sg] of [["A", -1], ["B", 1]]) {
@@ -70,6 +104,7 @@ export function osmAlong(elements, tu, wayId, half = 45) {
       }
     }
   }
+  if (own && !P.off?.has("gapfacade")) for (const [side, sg] of [["A", -1], ["B", 1]]) if (facade[side] === null) gapFacade(side, sg);
   // The walking areas at the clicked street's level, as their stretches across the cut (on the line u = 0, all the
   // crossings: a plaza reaches far beyond the window) with the area's tags: [{ s, e, tags }].
   const walks = [];

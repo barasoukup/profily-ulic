@@ -47,7 +47,13 @@ domu po 1995 (moderní dům); bez centra města (zbytek ČR, Slovensko) bez roku
 Kód konstrukce 10 („kámen, cihly, tvárnice vč. kombinací“) nic neříká (na Lesné ho má třetina paneláků). Rodinný
 dům (RÚIAN rodinný dům, OSM house, IPR typ 6) podle roku: do 1945 vila, 1946–89 „kostka“, od 1990 nový; štítem do
 ulice (úzký půdorys, delší strana napříč ulicí, `derive.js` `gableToStreet`) a starý mimo vnitřní město venkovský dům,
-stejně zemědělská usedlost RÚIAN (dřív hala); v řadě starší městský dům. Bytový dům 1948–57 (RÚIAN) sorela, 1958–69 bez panelů v RÚIAN zděný bytový dům 50.–60. let se šikmou střechou (Street View 25 domů, `evaluation/archive/panel-buildings/k-foceni.md`).
+stejně zemědělská usedlost RÚIAN (dřív hala); v řadě starší městský dům.
+Konec řezu, kde v OSM žádný dům není (mezera, fasáda ze zdi nebo z mapy), přebírá údaje nejbližšího domu do 25 m
+(kůlny a garáže pod 30 m² ne; `derive/buildings.js` `buildingNear`, `neighbour` v údajích okraje): v sevřeném městě je
+jako sousední činžáky, v zahradní čtvrti jako sousední rodinné domy. Dům, o kterém nic nevíme (ani soused do 25 m, ani
+registr; `unknown`, `derive/profile-finish.js` `describeEdges`, `app/cut-core.js` `houseFacts`), se kreslí jako drobný
+rodinný dům o dvou podlažích podle stáří zástavby, ne jako pětipatrový činžák (Bára 4. 12. 2026: „pokud o domu nic nevíme, tak kresleme
+nějaký drobný. nejčastější domy jdou dvoupatrové rodinné“; St. Pölten, Waldstraße; `?off=unknownhouse`). Bytový dům 1948–57 (RÚIAN) sorela, 1958–69 bez panelů v RÚIAN zděný bytový dům 50.–60. let se šikmou střechou (Street View 25 domů, `evaluation/archive/panel-buildings/k-foceni.md`).
 Socialistické vzhledy (sorela, zděný bytový dům 50.–60. let, panelák) jen tam, kde se stavěly (Bára 23. 11. 2026):
 v Česku, na Slovensku, v Polsku, v Estonsku (sovětská sídliště) a v bývalé NDR (`countries/<ISO>.js` `socialistLooks`,
 v Německu podle `city.panels`). Jinde, i v „cizině“, platí `draw/buildings/style.js` `westernLook`: sorela, zděný dům 50.–60. let,

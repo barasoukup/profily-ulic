@@ -94,6 +94,10 @@ export function westernLook(style, info, office) {
   if (style === "functionalist" && y >= POSTWAR_FROM && y <= POSTWAR_TO) return "postwar";
   return style;
 }
+// A house nothing is known of (floors set in the editor make it known). ?off=unknownhouse: drawn as before.
+const unknownHouse = (info) => !!info?.unknown && !info.levels && !info.height && !off("unknownhouse");
+const UNKNOWN_FLOORS = 2;
+export const unknownHouseFloors = (info) => (unknownHouse(info) ? UNKNOWN_FLOORS : undefined);
 function derivedStyle(info) {
   const h = buildingHeight(info);
   const n = info?.levels || heightFloors(h);
@@ -101,6 +105,9 @@ function derivedStyle(info) {
   const cornice = info?.cornice || info?.levels; // a height alone says nothing about floors in a hall
   // Halls: an OSM shop or works building, or a big low footprint, unless IPR says pitched roof on 3+ floors.
   const big = info?.area >= HALL_AREA && !HOUSE_TYPES.has(info?.type);
+  // Nothing known of the house (no OSM building, no register; profile-finish.js describeEdges): a small family house
+  // (Bára 4. 12. 2026: "pokud o domu nic nevíme, tak kresleme nějaký drobný. nejčastější domy jdou dvoupatrové rodinné").
+  if (unknownHouse(info)) return familyKind(info);
   if (CHURCH_TYPES.has(info?.type)) return "church_house"; // OSM: a church, chapel, synagogue
   if ((HALL_TYPES.has(info?.type) || big || (info?.iprKind === 3 && info?.area >= HALL_AREA / 4)) && !(cornice > 2) && roof !== "pitched") return "hall";
   if (GARAGE_TYPES.has(info?.type) || info?.garage) return "garage_house"; // OSM garages, RÚIAN garáž
