@@ -59,6 +59,7 @@
  "app.deletePart": "Elimina elemento",
  "app.direction": "Senso di marcia",
  "app.done": "Fatto",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Il margine della carreggiata fuori dalle corsie.",
  "app.editProposalDragBorders": "In Progetto la puoi modificare: trascina i bordi, fai clic su un elemento, aggiungine uno nuovo.",
  "app.estimateGuess": "stima: {guess}",

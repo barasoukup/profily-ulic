@@ -59,6 +59,7 @@
  "app.deletePart": "Supprimer l'élément",
  "app.direction": "Sens de circulation",
  "app.done": "Terminé",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Le bord de la chaussée en dehors des voies de circulation.",
  "app.editProposalDragBorders": "Vous le modifiez en mode Projet : faites glisser les limites, cliquez sur un élément, ajoutez-en un nouveau.",
  "app.estimateGuess": "estimation : {guess}",

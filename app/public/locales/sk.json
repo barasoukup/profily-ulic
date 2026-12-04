@@ -59,6 +59,7 @@
  "app.deletePart": "Odstrániť časť",
  "app.direction": "Smer jazdy",
  "app.done": "Hotovo",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Okraj vozovky mimo jazdných pruhov.",
  "app.editProposalDragBorders": "V režime Návrh ho upravíte: ťahajte hranice, kliknite na časť, pridajte novú.",
  "app.estimateGuess": "odhad: {guess}",

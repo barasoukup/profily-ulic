@@ -59,6 +59,7 @@
  "app.deletePart": "Izbriši dio",
  "app.direction": "Smjer vožnje",
  "app.done": "Gotovo",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Rub kolnika izvan prometnih traka.",
  "app.editProposalDragBorders": "Uređuje se u načinu Prijedlog: povucite granice, kliknite na dio, dodajte novi.",
  "app.estimateGuess": "procjena: {guess}",

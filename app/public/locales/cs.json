@@ -59,6 +59,7 @@
  "app.deletePart": "Smazat část",
  "app.direction": "Směr jízdy",
  "app.done": "Hotovo",
+ "app.dragToTurnPanorama": "otočíte tažením do stran",
  "app.edgeCarriagewayOutsideTraffic": "Okraj vozovky mimo jízdní pruhy.",
  "app.editProposalDragBorders": "V režimu Návrh ho upravíte: táhněte hranice, klikněte na část, přidejte novou.",
  "app.estimateGuess": "odhad: {guess}",

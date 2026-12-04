@@ -59,6 +59,7 @@
  "app.deletePart": "Izbriši del",
  "app.direction": "Smer vožnje",
  "app.done": "Končano",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Rob vozišča zunaj voznih pasov.",
  "app.editProposalDragBorders": "Uredite ga v načinu Predlog: povlecite meje, kliknite del, dodajte novega.",
  "app.estimateGuess": "ocena: {guess}",

@@ -59,6 +59,7 @@
  "app.deletePart": "Dzēst elementu",
  "app.direction": "Braukšanas virziens",
  "app.done": "Gatavs",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Brauktuves mala ārpus braukšanas joslām.",
  "app.editProposalDragBorders": "Režīmā „Projekts“ to var mainīt: velciet robežas, noklikšķiniet uz elementa, pievienojiet jaunu.",
  "app.estimateGuess": "aplēse: {guess}",

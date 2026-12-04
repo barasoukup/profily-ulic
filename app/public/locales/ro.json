@@ -59,6 +59,7 @@
  "app.deletePart": "Ștergere element",
  "app.direction": "Sens de circulație",
  "app.done": "Gata",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Marginea carosabilului în afara benzilor de circulație.",
  "app.editProposalDragBorders": "În modul Proiect îl puteți modifica: trageți de limite, faceți clic pe un element, adăugați unul nou.",
  "app.estimateGuess": "estimare: {guess}",

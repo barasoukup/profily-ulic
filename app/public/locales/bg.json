@@ -59,6 +59,7 @@
  "app.deletePart": "Изтриване на част",
  "app.direction": "Посока на движение",
  "app.done": "Готово",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Ивица в края на платното извън пътните ленти.",
  "app.editProposalDragBorders": "Редактира се в „Проект“: плъзнете границите, кликнете върху част, добавете нова.",
  "app.estimateGuess": "приблизително: {guess}",

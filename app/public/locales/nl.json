@@ -59,6 +59,7 @@
  "app.deletePart": "Onderdeel verwijderen",
  "app.direction": "Rijrichting",
  "app.done": "Klaar",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "De rand van de rijbaan buiten de rijstroken.",
  "app.editProposalDragBorders": "In Ontwerp past u het aan: sleep de grenzen, klik op een onderdeel, voeg een nieuw toe.",
  "app.estimateGuess": "schatting: {guess}",

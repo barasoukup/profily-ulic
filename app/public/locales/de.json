@@ -59,6 +59,7 @@
  "app.deletePart": "Element löschen",
  "app.direction": "Fahrtrichtung",
  "app.done": "Fertig",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Der Rand der Fahrbahn außerhalb der Fahrstreifen.",
  "app.editProposalDragBorders": "In der Planung bearbeiten Sie ihn: Grenzen ziehen, auf ein Element klicken, ein neues hinzufügen.",
  "app.estimateGuess": "Schätzung: {guess}",

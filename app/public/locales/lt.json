@@ -59,6 +59,7 @@
  "app.deletePart": "Pašalinti elementą",
  "app.direction": "Eismo kryptis",
  "app.done": "Baigta",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Važiuojamosios dalies kraštas už eismo juostų.",
  "app.editProposalDragBorders": "Keiskite jį Projekto režime: vilkite ribas, spustelėkite elementą, pridėkite naują.",
  "app.estimateGuess": "įvertis: {guess}",

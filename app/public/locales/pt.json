@@ -59,6 +59,7 @@
  "app.deletePart": "Eliminar elemento",
  "app.direction": "Sentido de circulação",
  "app.done": "Concluído",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Bordo da faixa de rodagem, fora das vias de trânsito.",
  "app.editProposalDragBorders": "Edite-o no modo Proposta: arraste os limites, clique num elemento, acrescente um novo.",
  "app.estimateGuess": "estimativa: {guess}",

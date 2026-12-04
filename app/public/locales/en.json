@@ -59,6 +59,7 @@
  "app.deletePart": "Delete part",
  "app.direction": "Direction",
  "app.done": "Done",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "The edge of the carriageway outside the traffic lanes.",
  "app.editProposalDragBorders": "Edit it in Proposal: drag the borders, click a part, add a new one.",
  "app.estimateGuess": "estimate: {guess}",

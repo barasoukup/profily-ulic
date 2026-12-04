@@ -2,6 +2,7 @@
 // "mapillary v zahraničí místo Mapy.com panorama", free, the photos CC BY-SA 4.0). The button shows only where Mapillary
 // has a photo within REACH m of the cut (Bára: "odkaz jen v těch místech, kde je pokrytí"): one query of its Graph API
 // per cut. The click shows the photo looking along the profile (A on the left, B on the right), a panorama turned that
+// way and turned further by dragging,
 // way, with its date, author and a link to Mapillary. The token: config.js (the deploy fills it from the repository
 // variable MAPILLARY_TOKEN), locally config.local.js; empty or ?mapillary=0: no button.
 import { MAPILLARY_TOKEN } from "../config.js";
@@ -18,7 +19,8 @@ const turn = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 let asked = 0, photo = null;
 
 // The photo for the cut: near, recent (the profile is the street of today: a year older weighs as 4 m further), a flat
-// one looking along the profile first, then a panorama (it looks every way).
+// one looking along the profile; a panorama before it (it can be turned: Bára 4. 12. 2026, "dát přednost těm otáčecím
+// fotkám"), as a flat photo 20 m nearer.
 function bestPhoto(images, cut) {
   const kx = 111320 * Math.cos((cut.lat * Math.PI) / 180), ky = 110574;
   let best = null;
@@ -28,7 +30,7 @@ function bestPhoto(images, cut) {
     const d = Math.hypot((lon - cut.lon) * kx, (lat - cut.lat) * ky), heading = x.computed_compass_angle ?? x.compass_angle ?? 0;
     if (d > REACH || (!x.is_pano && turn(heading, cut.bearing) > 45)) continue;
     const age = (Date.now() - x.captured_at) / 3.156e10;
-    const score = d + 4 * age + (x.is_pano ? 8 : turn(heading, cut.bearing) / 5);
+    const score = d + 4 * age + (x.is_pano ? -20 : turn(heading, cut.bearing) / 5);
     if (!best || score < best.score) best = { score, id: x.id, heading, pano: !!x.is_pano, date: new Date(x.captured_at), author: x.creator?.username || "", src: x.is_pano ? x.thumb_2048_url : x.thumb_1024_url };
   }
   return best;
@@ -61,6 +63,21 @@ export async function checkStreetPhoto() {
   btn.hidden = !photo;
 }
 
+// A panorama turned by dragging (a mouse or a finger): the share of its width at the middle of the box.
+function turnable(el, at) {
+  const show = () => { el.style.backgroundPositionX = `calc(50cqw - ${(at * 400).toFixed(3)}cqw)`; };
+  let x0 = null;
+  el.onpointerdown = (e) => { x0 = e.clientX; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = (e) => {
+    if (x0 === null) return;
+    at = (((at - (e.clientX - x0) / (4 * el.clientWidth)) % 1) + 1) % 1;
+    x0 = e.clientX;
+    show();
+  };
+  el.onpointerup = el.onpointercancel = () => { x0 = null; };
+  show();
+}
+
 $("#mly-btn").onclick = () => {
   if (!photo) return;
   const view = $("#mly-view");
@@ -70,10 +87,10 @@ $("#mly-btn").onclick = () => {
     const at = ((((photo.bearing - photo.heading) / 360 + 0.5) % 1) + 1) % 1;
     view.append(Object.assign(document.createElement("div"), { className: "mly-pano" }));
     view.firstChild.style.backgroundImage = `url("${photo.src}")`;
-    view.firstChild.style.backgroundPositionX = `calc(50cqw - ${(at * 400).toFixed(2)}cqw)`;
+    turnable(view.firstChild, at);
   } else view.append(Object.assign(document.createElement("img"), { src: photo.src, alt: "" }));
   const d = photo.date;
-  $("#mly-note").textContent = tr("app.takenDMY", { d: d.getDate(), m: d.getMonth() + 1, y: d.getFullYear() });
+  $("#mly-note").textContent = tr("app.takenDMY", { d: d.getDate(), m: d.getMonth() + 1, y: d.getFullYear() }) + (photo.pano ? ` · ${tr("app.dragToTurnPanorama")}` : "");
   $("#mly-out").href = `https://www.mapillary.com/app/?pKey=${photo.id}`;
   $("#mly-credit").textContent = tr("app.mapillaryCredit", { author: photo.author });
   $("#mly-dialog").showModal();

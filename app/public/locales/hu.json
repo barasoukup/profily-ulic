@@ -59,6 +59,7 @@
  "app.deletePart": "Elem törlése",
  "app.direction": "Haladási irány",
  "app.done": "Kész",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Az úttest széle a forgalmi sávokon kívül.",
  "app.editProposalDragBorders": "Terv módban szerkesztheti: húzza a határokat, kattintson egy elemre, vagy adjon hozzá újat.",
  "app.estimateGuess": "becslés: {guess}",

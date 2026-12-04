@@ -59,6 +59,7 @@
  "app.deletePart": "Usuń element",
  "app.direction": "Kierunek ruchu",
  "app.done": "Gotowe",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Skraj jezdni poza pasami ruchu.",
  "app.editProposalDragBorders": "Można go edytować w trybie Projekt: przeciągnij granice, kliknij element, dodaj nowy.",
  "app.estimateGuess": "szacunek: {guess}",

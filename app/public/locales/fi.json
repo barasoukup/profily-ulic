@@ -59,6 +59,7 @@
  "app.deletePart": "Poista osa",
  "app.direction": "Ajosuunta",
  "app.done": "Valmis",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Ajoradan reuna ajokaistojen ulkopuolella.",
  "app.editProposalDragBorders": "Suunnitelma-tilassa voit muokata sitä: vedä rajoja, napsauta osaa, lisää uusi.",
  "app.estimateGuess": "arvio: {guess}",

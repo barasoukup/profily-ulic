@@ -59,6 +59,7 @@
  "app.deletePart": "Slet element",
  "app.direction": "Kørselsretning",
  "app.done": "Færdig",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Kørebanens kant uden for vognbanerne.",
  "app.editProposalDragBorders": "I Forslag redigerer du det: træk i grænserne, klik på et element, tilføj et nyt.",
  "app.estimateGuess": "skøn: {guess}",

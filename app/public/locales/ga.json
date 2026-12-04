@@ -59,6 +59,7 @@
  "app.deletePart": "Scrios an mhír",
  "app.direction": "Treo taistil",
  "app.done": "Déanta",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Imeall an charrbhealaigh lasmuigh de na lánaí tráchta.",
  "app.editProposalDragBorders": "Cuir in eagar é sa mhód Dearadh: tarraing na teorainneacha, cliceáil ar mhír, cuir mír nua leis.",
  "app.estimateGuess": "meastachán: {guess}",

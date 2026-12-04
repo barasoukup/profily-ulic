@@ -59,6 +59,7 @@
  "app.deletePart": "Kustuta osa",
  "app.direction": "Sõidusuund",
  "app.done": "Valmis",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Sõidutee serv väljaspool sõiduradu.",
  "app.editProposalDragBorders": "Kavandis saate seda muuta: lohistage piire, klõpsake osal, lisage uus.",
  "app.estimateGuess": "hinnang: {guess}",

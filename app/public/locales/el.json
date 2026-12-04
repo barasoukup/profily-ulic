@@ -59,6 +59,7 @@
  "app.deletePart": "Διαγραφή τμήματος",
  "app.direction": "Κατεύθυνση κυκλοφορίας",
  "app.done": "Τέλος",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Το άκρο του οδοστρώματος εκτός των λωρίδων κυκλοφορίας.",
  "app.editProposalDragBorders": "Στη λειτουργία Πρόταση μπορείτε να την επεξεργαστείτε: σύρετε τα όρια, κάντε κλικ σε ένα τμήμα, προσθέστε νέο.",
  "app.estimateGuess": "εκτίμηση: {guess}",

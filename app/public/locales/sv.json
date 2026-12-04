@@ -59,6 +59,7 @@
  "app.deletePart": "Ta bort del",
  "app.direction": "Körriktning",
  "app.done": "Klar",
+ "app.dragToTurnPanorama": "drag sideways to turn",
  "app.edgeCarriagewayOutsideTraffic": "Körbanans kant utanför körfälten.",
  "app.editProposalDragBorders": "I läget Förslag redigerar du den: dra i gränserna, klicka på en del, lägg till en ny.",
  "app.estimateGuess": "uppskattning: {guess}",
