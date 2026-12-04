@@ -78,21 +78,46 @@ function turnable(el, at) {
   show();
 }
 
-$("#mly-btn").onclick = () => {
-  if (!photo) return;
-  const view = $("#mly-view");
+// Mapillary's own viewer (MapillaryJS 4.1.2, MIT, in mapillary-js/; Bára 4. 12. 2026: "otáčecí a chodící ovládání jako
+// na webu Mapillary") in a frame of its own page (viewer.html: it needs 'unsafe-eval', which the app's CSP forbids),
+// loaded on the click only, as the Mapy.com panorama. If it shows no image in TIMEOUT (no WebGL, not loaded), the picture
+// alone, a panorama turned by dragging.
+const TIMEOUT = 12000; // ms
+let shown = 0;
+
+// The header and the credit of the image shown (the first, then each one walked to).
+function describe({ id, date, author, pano }) {
+  $("#mly-note").textContent = tr("app.takenDMY", { d: date.getDate(), m: date.getMonth() + 1, y: date.getFullYear() }) + (pano ? ` · ${tr("app.dragToTurnPanorama")}` : "");
+  $("#mly-out").href = `https://www.mapillary.com/app/?pKey=${id}`;
+  $("#mly-credit").textContent = tr("app.mapillaryCredit", { author });
+}
+addEventListener("message", (e) => {
+  const m = e.origin === location.origin && e.data?.mapillary;
+  if (!m || e.source !== $("#mly-view iframe")?.contentWindow) return;
+  shown++;
+  describe({ id: m.id, date: new Date(m.capturedAt), author: m.author || photo?.author || "", pano: m.pano });
+});
+
+function showPicture(view, at) {
   view.replaceChildren();
   if (photo.pano) {
-    // An equirectangular panorama: four widths of the box are its 360°, the profile's direction in the middle.
-    const at = ((((photo.bearing - photo.heading) / 360 + 0.5) % 1) + 1) % 1;
     view.append(Object.assign(document.createElement("div"), { className: "mly-pano" }));
     view.firstChild.style.backgroundImage = `url("${photo.src}")`;
     turnable(view.firstChild, at);
   } else view.append(Object.assign(document.createElement("img"), { src: photo.src, alt: "" }));
-  const d = photo.date;
-  $("#mly-note").textContent = tr("app.takenDMY", { d: d.getDate(), m: d.getMonth() + 1, y: d.getFullYear() }) + (photo.pano ? ` · ${tr("app.dragToTurnPanorama")}` : "");
-  $("#mly-out").href = `https://www.mapillary.com/app/?pKey=${photo.id}`;
-  $("#mly-credit").textContent = tr("app.mapillaryCredit", { author: photo.author });
+}
+
+$("#mly-btn").onclick = () => {
+  if (!photo) return;
+  const view = $("#mly-view");
+  // An equirectangular panorama: the share of its width that looks along the profile (its middle is the heading).
+  const at = ((((photo.bearing - photo.heading) / 360 + 0.5) % 1) + 1) % 1;
+  const hash = new URLSearchParams({ token, id: photo.id, ...(photo.pano && { at: at.toFixed(4) }) });
+  view.replaceChildren(Object.assign(document.createElement("iframe"), { src: `mapillary-js/viewer.html#${hash}`, title: tr("page.streetPhotoMapillary"), className: "mly-viewer" }));
+  describe(photo);
   $("#mly-dialog").showModal();
+  const mine = ++shown;
+  setTimeout(() => { if (shown === mine && $("#mly-dialog").open) showPicture(view, at); }, TIMEOUT);
 };
+$("#mly-dialog").addEventListener("close", () => { shown++; $("#mly-view").replaceChildren(); });
 $("#mly-close").onclick = () => $("#mly-dialog").close();

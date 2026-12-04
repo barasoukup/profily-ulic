@@ -11,7 +11,7 @@ import { ROOT, PUB, walkScripts } from "./helpers/files.js";
 
 const MAX_FILE = 1000, MAX_FUNCTION = 100;
 const rel = (f) => path.relative(ROOT, f);
-const walk = (dir, out = [], skip = ["leaflet", "fonts", "node_modules", "ort", "data", ".git", ".wrangler"]) => walkScripts(dir, skip, out);
+const walk = (dir, out = [], skip = ["leaflet", "mapillary-js", "fonts", "node_modules", "ort", "data", ".git", ".wrangler"]) => walkScripts(dir, skip, out);
 // The app's scripts. The translations (en.js, sk.js … two letters) are data, not code.
 const appFiles = walk(PUB).filter((f) => !/\/[a-z]{2}\.js$/.test(f) || f.includes("/countries/")).sort();
 const parse = (f) => espree.parse(fs.readFileSync(f, "utf8"), { ecmaVersion: "latest", sourceType: "module", loc: true });
@@ -59,7 +59,7 @@ test("a condition on a state only in countries/ (the exceptions only fewer)", ()
 // and the log Worker counts as an importer; a namespace (import * as, import(), export * from) uses all of a module.
 function usedAndExports() {
   const exports = new Map(), used = new Map(), all = new Map();
-  const consumers = [...appFiles, ...["app", "tools", "tests", "evaluation", "logging"].flatMap((d) => (fs.existsSync(path.join(ROOT, d)) ? walk(path.join(ROOT, d), [], ["node_modules", "data", "leaflet"]) : []))];
+  const consumers = [...appFiles, ...["app", "tools", "tests", "evaluation", "logging"].flatMap((d) => (fs.existsSync(path.join(ROOT, d)) ? walk(path.join(ROOT, d), [], ["node_modules", "data", "leaflet", "mapillary-js"]) : []))];
   const resolve = (from, spec) => {
     if (typeof spec !== "string" || !spec.startsWith(".")) return null;
     const p = path.resolve(path.dirname(from), spec);

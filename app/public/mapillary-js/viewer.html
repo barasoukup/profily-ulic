@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Mapillary's viewer in a page of its own (app/mapillary.js opens it in a frame): MapillaryJS builds its filters with
+     new Function, which the app's own CSP forbids ('unsafe-eval' only here). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.fbcdn.net; connect-src https://graph.mapillary.com https://*.fbcdn.net https://tiles.mapillary.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Mapillary</title>
+<link rel="stylesheet" href="mapillary.css">
+<style>html, body, #viewer { margin: 0; width: 100%; height: 100%; background: #222; }</style>
+</head><body><div id="viewer"></div>
+<script src="mapillary.js"></script>
+<script src="viewer.js"></script>
+</body></html>

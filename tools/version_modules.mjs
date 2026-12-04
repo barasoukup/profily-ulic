@@ -15,8 +15,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-// Classic scripts (not modules): errors.js, Leaflet.
-const SKIP = (rel) => rel === "errors.js" || rel.startsWith("leaflet/");
+// Classic scripts (not modules): errors.js, Leaflet, MapillaryJS.
+const SKIP = (rel) => rel === "errors.js" || rel.startsWith("leaflet/") || rel.startsWith("mapillary-js/");
 
 export function moduleFiles(dir) {
   const out = [];

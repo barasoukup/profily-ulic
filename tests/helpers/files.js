@@ -38,7 +38,7 @@ export function moduleFiles({ dirs = ["towns", "countries", "app", "derive", "dr
 }
 
 // Every .js / .mjs under `dir` (an absolute path), without the folders of other people's code and data.
-export function walkScripts(dir, skip = ["leaflet", "fonts", "node_modules", "ort", "data", "vendor", ".git", ".wrangler"], out = []) {
+export function walkScripts(dir, skip = ["leaflet", "mapillary-js", "fonts", "node_modules", "ort", "data", "vendor", ".git", ".wrangler"], out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory()) { if (!skip.includes(e.name) && !e.name.startsWith(".")) walkScripts(path.join(dir, e.name), skip, out); }
     else if (/\.m?js$/.test(e.name) && isKept(path.join(dir, e.name))) out.push(path.join(dir, e.name));
