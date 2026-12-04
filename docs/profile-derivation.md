@@ -108,6 +108,9 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    both sides, not a sidewalk, as there is no kerb (Bára; Carrer del Consell de Cent in Barcelona: `width=5` between kerbs
    estimated 10.8 m apart had a lane of 10.8 m; photos of 2023 show a 5 m lane at one level, bounded by beds, benches and
    trees). `measure_change.mjs`: 0 changes of 673, the control set unchanged by the switch.
+   The trees of a pedestrian zone stand also in the estimate's lanes and shoulders, which become its sidewalk after
+   (4. 12. 2026, **on**, `?off=pedzonetrees`, `derive/items.js zoneSurface`; boulevard Anspach in Brussels: five OSM trees
+   on the cut were dropped as standing in the roadway). Not in a map's surfaces. `measure_change.mjs`: 0 changes of 673.
 8. A guard rail from the technical map with a road axis on both sides divides the roadway area and gives a **median** of
    0.6 m. For a street made of two one-way axes with the same name (opposite directions), the centre of the cut shifts to the
    middle between them (e.g. onto a tram belt), the reach is measured from there, and greenery between the roadways does not

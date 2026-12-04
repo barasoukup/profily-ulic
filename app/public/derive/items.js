@@ -66,6 +66,12 @@ export function treePositions(osm, frame, center, normal, half, lines = [], reac
 // out of the paved segment holding them. A tree standing in the parking strip (trees between the stalls,
 // Bára) is an item of the parking (parked: given to attachItems).
 const TREE_ROW_MAX = 3; // m (Bára 17. 11. 2026)
+// What a pedestrian zone's trees stand in besides a sidewalk (pedestrianZone makes it the zone's walking surface after):
+// the estimate's unknown, and its lanes and shoulders (Bára 4. 12. 2026, boulevard Anspach in Brussels: five OSM trees on
+// the cut stood in the estimate's roadway and were dropped; ?off=pedzonetrees: the unknown only). Not a map's surface.
+const ZONE_ROAD = new Set(["lane", "sharrow_lane", "shoulder", "access_road"]);
+const zoneSurface = (host) => host.source !== "user" && (host.type === "unknown"
+  || (ZONE_ROAD.has(host.type) && !["dtm", "passport"].includes(host.source) && !ORTHO_P.off?.has("pedzonetrees")));
 export function insertTrees(segs, trees, parked = [], unknownWalk = false) {
   let out = segs;
   for (const { t, src } of trees) {
@@ -87,7 +93,7 @@ export function insertTrees(segs, trees, parked = [], unknownWalk = false) {
       continue;
     }
     if (host?.type === "parking") { parked.push({ kind: "tree", t, along: 0, parked: true }); continue; }
-    if (!host || !(WALK.has(host.type) || (unknownWalk && host.type === "unknown" && host.source !== "user"))) continue;
+    if (!host || !(WALK.has(host.type) || (unknownWalk && zoneSurface(host)))) continue;
     const s = Math.max(host.s, t - TREE_STRIP / 2), e = Math.min(host.e, t + TREE_STRIP / 2);
     // Leftover sidewalk slivers under 0.5 m join the tree strip.
     const strip = { type: "tree_row", s: s - host.s < 0.5 ? host.s : s, e: host.e - e < 0.5 ? host.e : e, source: src };
