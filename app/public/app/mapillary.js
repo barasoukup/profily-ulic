@@ -105,6 +105,9 @@ function showPicture(view, at) {
     view.firstChild.style.backgroundImage = `url("${photo.src}")`;
     turnable(view.firstChild, at);
   } else view.append(Object.assign(document.createElement("img"), { src: photo.src, alt: "" }));
+  // Mapillary's logo with a link to the image, as its terms ask of a picture shown outside its viewer (§ 11); the white
+  // logo of the viewer (mapillary-js/logo.svg) on a dark plate, as the viewer has it.
+  view.append(Object.assign(document.createElement("a"), { className: "mly-logo", href: `https://www.mapillary.com/app/?pKey=${photo.id}`, target: "_blank", rel: "noopener", title: "Mapillary" }));
 }
 
 $("#mly-btn").onclick = () => {

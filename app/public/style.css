@@ -130,6 +130,8 @@ button.pano-link { width: 100%; text-align: left; background: var(--panel); bord
 #mly-view { flex: 1; min-height: 0; background: #222; container-type: inline-size; display: flex; }
 #mly-view img { width: 100%; height: 100%; object-fit: contain; }
 .mly-viewer { flex: 1; border: 0; width: 100%; height: 100%; }
+#mly-view { position: relative; }
+.mly-logo { position: absolute; right: 8px; bottom: 8px; width: 61px; height: 14px; padding: 4px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.55) url("mapillary-js/logo.svg") center / 61px 14px no-repeat; }
 /* A panorama: 360° are four widths of the box, repeated round (mapillary.js sets the turn). */
 .mly-pano { flex: 1; background-size: 400cqw auto; background-repeat: repeat-x; background-position-y: 50%; cursor: grab; touch-action: none; }
 .mly-pano:active { cursor: grabbing; }
