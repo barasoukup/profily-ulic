@@ -4,8 +4,10 @@ Logování řezů, kontaktní formulář a dialog O aplikaci.
 
 ## O aplikaci (Bára 24. 11. 2026, větev estonia, nenasazené)
 
-- Menu Soubor → „O aplikaci“ (`app/public/about.js`, dialog v `index.html`): text o aplikaci, autorka podle státu řezu
-  (`countries/*.js author`: v CZ a SK Bára Soukupová, jinde Bara Soukup), MIT a odkazy na repo a `LICENSES-AND-SOURCES.md`.
+- Menu Soubor → „O aplikaci“ (`app/public/about.js`, dialog v `index.html`): text o aplikaci, autorka podle jazyka
+  stránky (od 26. 11. 2026 `about.authorFullName`: česky a slovensky Bára Soukupová, jinde Bara Soukup), MIT a odkazy na repo
+  a `LICENSES-AND-SOURCES.md`. Od 5. 12. 2026 u autorky odkazy na její LinkedIn a Bluesky, pod tím „Sledujte Profily ulic“:
+  projektové účty `streetspace.eu` na Instagramu, Threads a Facebooku (osobní účty u autorky, projektové u aplikace).
 - Mapa pokrytí `app/public/coverage.json` (309 kB) dělá `node tools/build_coverage.mjs` z modulů: `SURFACE_MAPS` v každém
   `towns/*.js` („all“, id z AREAS, klíč hranic, „-NUTS3“ vynechá), `laneOrtho` států a částečná ortofota z `lanes-ortho.js`.
   Nový zdroj = upravit `SURFACE_MAPS` a přestavět; `tests/coverage.test.js` hlídá aktuálnost, zařazení všech států a modulů
