@@ -517,6 +517,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - Projít i ostatní kresby Streetmixu, které používáme (chodci, auta, stromy, mobiliář), a upravit ty, které působí moc
     hranatě nebo divně (Bára 4. 12. 2026). Upravené zůstávají pod CC BY-SA 4.0 jako originály (zapsat do
     `LICENSES-AND-SOURCES.md`).
+    Bára 6. 12. 2026 nad přehledem (`evaluation/cyclists/streetmix-*.png`): zatím spokojená, neupravovat.
 - Zóny a rychlosti po pruzích z OSM, povrch, názvy zastávek MHD, přechody.
 - **Severní Amerika, druhá recenze (25. 11. 2026, `evaluation/canada/review`):** okolí Washingtonu a Toronta bez mapy 51 % (zúžit, nebo přidat ortofoto: USGS/NAIP,
   Maryland 15 cm, Ontario 16 cm, licence neprověřené); Queen Street West má tři pruhy místo čtyř (koleje OSM asi metr vedle středu vozovky mapy);
