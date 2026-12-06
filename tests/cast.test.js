@@ -26,15 +26,18 @@ test("náklaďák jen v jízdním pruhu od 3,25 m, jinde auto", () => {
 });
 
 test("kresby obsazení a nových předmětů existují", () => {
-  const dir = new URL("../app/public/streetmix/", import.meta.url);
-  for (const n of [...CAST_FILES, ...BLOOMS.filter(Boolean)]) assert.ok(existsSync(new URL(`${n}.svg`, dir)), n);
-  // Every sprite the drawing loads (draw/art.js SPRITE_FILES, read from the source: the module needs a browser).
+  const at = (n, own) => new URL(`../app/public/${own.has(n) ? "own" : "streetmix"}/${n}.svg`, import.meta.url);
+  // Every sprite the drawing loads (draw/art.js SPRITE_FILES and our own pictures OWN_FILES, read from the source: the
+  // module needs a browser).
   const src = readFileSync(new URL("../app/public/draw/art.js", import.meta.url), "utf8");
-  const list = src.slice(src.indexOf("const SPRITE_FILES"), src.indexOf("];", src.indexOf("const SPRITE_FILES")));
-  const names = [...list.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]).filter((n) => !["inbound", "outbound"].includes(n));
-  assert.ok(names.includes("utility-pole-left") && names.includes("foodtruck-right"));
-  for (const n of names) assert.ok(existsSync(new URL(`${n}.svg`, dir)), n);
-  for (const d of ["inbound", "outbound"]) for (const side of ["left", "right"]) assert.ok(existsSync(new URL(`taxi-${d}-door-${side}.svg`, dir)));
+  const quoted = (from) => [...src.slice(src.indexOf(from), src.indexOf("]", src.indexOf(from))).matchAll(/"([a-z0-9-]+)"/g)]
+    .map((m) => m[1]).filter((n) => !["inbound", "outbound"].includes(n));
+  const own = new Set(quoted("const OWN_FILES"));
+  for (const n of [...CAST_FILES, ...BLOOMS.filter(Boolean)]) assert.ok(existsSync(at(n, own)), n);
+  const names = quoted("const SPRITE_FILES");
+  assert.ok(names.includes("utility-pole-left") && own.has("foodtruck-right") && own.has("flowers-red"));
+  for (const n of names) assert.ok(existsSync(at(n, own)), n);
+  for (const d of ["inbound", "outbound"]) for (const side of ["left", "right"]) assert.ok(existsSync(at(`taxi-${d}-door-${side}`, own)));
   for (const k of ["parklet", "vendor", "food_truck", "utility_pole", "lane_divider"]) assert.ok(k in ITEMS, k);
 });
 

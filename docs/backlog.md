@@ -516,6 +516,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
     podle stáří okolní zástavby?); rákosí do zeleně.
     Z recenze 6. 12. 2026: popisky výběrů (výška a vzhled lampy, materiál svodidla) opraveny; přesah nákladního kola v úzkém
     cyklopruhu a dveře taxíku k vnější polovině profilu nejsou chyby (Bára 6. 12. 2026: „jen život“).
+    Bára 6. 12. 2026: dodávka, náklaďák a nové předměty Streetmixu se nehodí do stylu (malované, americké) → vlastní evropské
+    a trochu realističtější kresby (`generic/van-*`, `lorry-*`, `own/`), hotovo 6. 12. 2026; auta a taxíky zůstávají.
   - Projít i ostatní kresby Streetmixu, které používáme (chodci, auta, stromy, mobiliář), a upravit ty, které působí moc
     hranatě nebo divně (Bára 4. 12. 2026). Upravené zůstávají pod CC BY-SA 4.0 jako originály (zapsat do
     `LICENSES-AND-SOURCES.md`).

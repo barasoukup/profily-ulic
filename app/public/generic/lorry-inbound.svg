@@ -1,0 +1,22 @@
+<svg viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
+  <!-- Neutral 12 t box lorry, front: the city distribution lorry (Bára Soukupová, 2026, own drawing, MIT). Not after any one make: a flat cab with a big windscreen and a visor, the plain box body above and behind the roof, large mirrors, a dark bumper. 1 px = 1 cm, cab 2.35 m, box 2.50 m wide, 3.60 m tall. -->
+  <path d="M35 280 V36 Q35 20 51 20 H269 Q285 20 285 36 V280 Z" fill="#e4e6e5" stroke="#c6c9cb" stroke-width="2"/>
+  <rect x="35" y="20" width="250" height="8" rx="4" fill="#d3d6d7"/>
+  <rect x="40" y="22" width="12" height="5" rx="2" fill="#f2a33a"/><g transform="translate(320,0) scale(-1,1)"><rect x="40" y="22" width="12" height="5" rx="2" fill="#f2a33a"/></g>
+  <path d="M45 346 V140 L50 110 Q53 95 68 95 H252 Q267 95 270 110 L275 140 V346 Z" fill="#f1f2f0" stroke="#c6c9cb" stroke-width="2"/>
+  <path d="M56 95 H264 L266 116 H54 Z" fill="#c6c9cb"/><rect x="54" y="116" width="212" height="14" fill="#d3d6d7"/>
+  <rect x="120" y="100" width="80" height="5" rx="2" fill="#f2a33a"/>
+  <path d="M62 133 H258 L262 226 Q160 236 58 226 Z" fill="#2b2f33"/>
+  <path d="M68 139 H252 L256 220 Q160 230 64 220 Z" fill="#2c3944"/>
+  <path d="M80 141 L128 141 L98 218 L72 216 Z" fill="#46596a" opacity=".5"/>
+  <path d="M214 141 L236 141 L230 182 L208 182 Z" fill="#46596a" opacity=".4"/>
+  <path d="M96 214 L152 202" stroke="#0b0c0d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M224 214 L168 202" stroke="#0b0c0d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="54" y="238" width="212" height="42" rx="4" fill="#26292d"/><rect x="60" y="242" width="200" height="6" rx="1" fill="#3f444a"/><rect x="60" y="252" width="200" height="6" rx="1" fill="#3f444a"/><rect x="60" y="262" width="200" height="6" rx="1" fill="#3f444a"/><rect x="60" y="272" width="200" height="6" rx="1" fill="#3f444a"/>
+  <rect x="150" y="246" width="20" height="20" rx="10" fill="#c6c9cb"/>
+  <rect x="45" y="290" width="230" height="34" rx="6" fill="#3c4046"/>
+  <rect x="50" y="294" width="46" height="22" rx="3" fill="#f6f7f4" stroke="#8e9296" stroke-width="2"/><rect x="100" y="298" width="16" height="12" rx="2" fill="#f2a33a"/><g transform="translate(320,0) scale(-1,1)"><rect x="50" y="294" width="46" height="22" rx="3" fill="#f6f7f4" stroke="#8e9296" stroke-width="2"/><rect x="100" y="298" width="16" height="12" rx="2" fill="#f2a33a"/></g>
+  <rect x="134" y="300" width="52" height="11" rx="1" fill="#f8f8f6" stroke="#8e9296" stroke-width="1"/><rect x="134" y="300" width="6" height="11" rx="1" fill="#1f4fa3"/>
+  <rect x="62" y="322" width="40" height="28" rx="12" fill="#26292d"/><path d="M68 380 L66 340 Q66 326 76 326 H88 Q98 326 98 340 L96 380 Z" fill="#141517"/><rect x="69" y="377" width="26" height="3" fill="#2a2d31"/><g transform="translate(320,0) scale(-1,1)"><rect x="62" y="322" width="40" height="28" rx="12" fill="#26292d"/><path d="M68 380 L66 340 Q66 326 76 326 H88 Q98 326 98 340 L96 380 Z" fill="#141517"/><rect x="69" y="377" width="26" height="3" fill="#2a2d31"/></g>
+  <rect x="45" y="321" width="15" height="8" rx="2" fill="#8e9296"/><rect x="45" y="334" width="15" height="8" rx="2" fill="#8e9296"/><g transform="translate(320,0) scale(-1,1)"><rect x="45" y="321" width="15" height="8" rx="2" fill="#8e9296"/><rect x="45" y="334" width="15" height="8" rx="2" fill="#8e9296"/></g>
+  <path d="M47 136 L30 132" stroke="#2b2f33" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="108" width="22" height="48" rx="7" fill="#2b2f33"/><path d="M19 154 V160" stroke="#2b2f33" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="160" width="16" height="18" rx="5" fill="#2b2f33"/><g transform="translate(320,0) scale(-1,1)"><path d="M47 136 L30 132" stroke="#2b2f33" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="108" width="22" height="48" rx="7" fill="#2b2f33"/><path d="M19 154 V160" stroke="#2b2f33" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="160" width="16" height="18" rx="5" fill="#2b2f33"/></g>
+</svg>

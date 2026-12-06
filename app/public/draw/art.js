@@ -14,12 +14,21 @@ const SPRITE_FILES = [
   "bench-center", "cafe-seating-occupied", "bike-rack-perpendicular-left", "bikeshare-left",
   "transit-shelter-01-left", "transit-shelter-01-right", "bollard", "planter-box", "guardrail",
   "lamp-modern-left", "lamp-modern-right",
-  // Streetmix's drawings a design may add (types.js ITEMS) and the look of an item (a historic lamp, a concrete barrier).
+  // Drawings a design may add (types.js ITEMS) and the look of an item (a historic lamp, a concrete barrier): Streetmix's
+  // names, our own pictures (OWN_FILES).
   "lamp-traditional-left", "lamp-traditional-right", "utility-pole-left", "utility-pole-right", "jersey-barrier-concrete", "bike-lane-divider",
   "yerba-buena-parklet-left-v02", "yerba-buena-parklet-right-v02", "foodtruck-left", "foodtruck-right", "vendor-handcart",
   "flowers-red", "flowers-yellow", "flowers-blue", "flowers-white",
   ...["inbound", "outbound"].flatMap((d) => [`taxi-${d}-door-left`, `taxi-${d}-door-right`]),
 ];
+// Our own, a little more realistic pictures (own/, evaluation/street-items/draw.py; Bára 6. 12. 2026) under Streetmix's
+// names: a European food truck on our van, a vendor, a utility pole, a historic lamp, a concrete barrier, a cycle lane
+// post, a parklet and flowers.
+const OWN_FILES = new Set([
+  "lamp-traditional-left", "lamp-traditional-right", "utility-pole-left", "utility-pole-right", "jersey-barrier-concrete", "bike-lane-divider",
+  "yerba-buena-parklet-left-v02", "yerba-buena-parklet-right-v02", "foodtruck-left", "foodtruck-right", "vendor-handcart",
+  "flowers-red", "flowers-yellow", "flowers-blue", "flowers-white",
+]);
 
 // Prague illustrations (prague/) standing in for Streetmix ones; the rest stays Streetmix.
 const PRAHA = {
@@ -100,7 +109,7 @@ async function loadSprite(key, path) {
 const loadedArt = new Set();
 export async function loadSprites() {
   const sets = [];
-  if (!loadedArt.has("streetmix")) { loadedArt.add("streetmix"); sets.push(...SPRITE_FILES.map((name) => loadSprite(name, `streetmix/${name}.svg`))); }
+  if (!loadedArt.has("streetmix")) { loadedArt.add("streetmix"); sets.push(...SPRITE_FILES.map((name) => loadSprite(name, `${OWN_FILES.has(name) ? "own" : "streetmix"}/${name}.svg`))); }
   const a = city.art;
   if (CITY_ART[a] && !loadedArt.has(a)) { loadedArt.add(a); sets.push(...[...new Set(Object.values(CITY_ART[a]))].map((file) => loadSprite(`${a}/${file}`, `${a}/${file}.svg`))); }
   await Promise.all(sets);

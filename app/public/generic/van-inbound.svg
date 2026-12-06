@@ -1,0 +1,20 @@
+<svg viewBox="0 0 260 270" xmlns="http://www.w3.org/2000/svg">
+  <!-- Neutral delivery van, front: the van of every place without one of its own (Bára Soukupová, 2026, own drawing, MIT). The common shape of today's panel vans, not after any one make: white body, a big windscreen over a short bonnet, LED headlights, a grille and a dark bumper, mirrors on arms, no plate of a state. 1 px = 1 cm, 2.05 m wide without mirrors, 2.55 m tall. -->
+  <path d="M33 82 L22 82" stroke="#2b2f33" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="6" y="62" width="17" height="46" rx="6" fill="#2b2f33"/><g transform="translate(260,0) scale(-1,1)"><path d="M33 82 L22 82" stroke="#2b2f33" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="6" y="62" width="17" height="46" rx="6" fill="#2b2f33"/></g>
+  <rect x="29" y="224" width="30" height="30" rx="10" fill="#26292d"/><path d="M34 270 L32 244 Q32 230 42 230 H46 Q56 230 56 244 L54 270 Z" fill="#141517"/><rect x="35" y="267" width="18" height="3" fill="#2a2d31"/><g transform="translate(260,0) scale(-1,1)"><rect x="29" y="224" width="30" height="30" rx="10" fill="#26292d"/><path d="M34 270 L32 244 Q32 230 42 230 H46 Q56 230 56 244 L54 270 Z" fill="#141517"/><rect x="35" y="267" width="18" height="3" fill="#2a2d31"/></g>
+  <path d="M27.5 238 V150 L37.5 52 Q40 16 66 16 H194 Q220 16 222.5 52 L232.5 150 V238 Z" fill="#f1f2f0" stroke="#c6c9cb" stroke-width="2"/>
+  <path d="M46 34 Q46 29 52 29 H208 Q214 29 214 34 L222 118 Q130 132 38 118 Z" fill="#2b2f33"/>
+  <path d="M52 40 H208 L215 114 Q130 126 45 114 Z" fill="#2c3944"/>
+  <path d="M62 42 L112 42 L82 112 L54 110 Z" fill="#46596a" opacity=".5"/>
+  <path d="M168 42 L188 42 L178 76 L160 76 Z" fill="#46596a" opacity=".4"/>
+  <path d="M70 112 L124 100" stroke="#0b0c0d" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M190 112 L136 100" stroke="#0b0c0d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M36 124 Q130 138 224 124 L231 142 Q130 154 29 142 Z" fill="#fbfbfa"/>
+  <path d="M30 142 Q130 154 230 142" stroke="#c6c9cb" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M29 130 Q42 126 60 134 Q80 142 98 148 V166 Q98 172 92 172 H38 Q30 172 30 166 Z" fill="#f6f7f4" stroke="#8e9296" stroke-width="1.5"/><rect x="36" y="160" width="44" height="5" rx="2" fill="#f2a33a"/><g transform="translate(260,0) scale(-1,1)"><path d="M29 130 Q42 126 60 134 Q80 142 98 148 V166 Q98 172 92 172 H38 Q30 172 30 166 Z" fill="#f6f7f4" stroke="#8e9296" stroke-width="1.5"/><rect x="36" y="160" width="44" height="5" rx="2" fill="#f2a33a"/></g>
+  <rect x="102" y="152" width="56" height="8" rx="3" fill="#5b6168"/><rect x="106" y="154" width="48" height="2" rx="1" fill="#a3a7aa"/>
+  <rect x="26" y="174" width="208" height="56" rx="8" fill="#f1f2f0" stroke="#c6c9cb" stroke-width="1.5"/>
+  <rect x="34" y="194" width="26" height="8" rx="3" fill="#6b7075"/><g transform="translate(260,0) scale(-1,1)"><rect x="34" y="194" width="26" height="8" rx="3" fill="#6b7075"/></g>
+  <rect x="104" y="188" width="52" height="11" rx="1" fill="#f8f8f6" stroke="#8e9296" stroke-width="1"/><rect x="104" y="188" width="6" height="11" rx="1" fill="#1f4fa3"/>
+  <path d="M84 207 H176 L170 222 H90 Z" fill="#26292d"/>
+  <rect x="30" y="228" width="200" height="10" rx="4" fill="#26292d"/>
+</svg>

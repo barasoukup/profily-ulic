@@ -44,10 +44,18 @@ Vozidla, mobiliář a ilustrace po městech (pravidla o ilustracích jsou v `CLA
   `evaluation/cyclists/draw.py` (1 jednotka = 1 cm, výřez 80 × 180 jako cyklisté Streetmixu, nákladní kolo 100 × 180), přehled
   `evaluation/cyclists/prehled.png` (`render.sh`). Kreslířka Sonnet, tři kola s kritikou. Pořadí jezdců v `draw/cast.js RIDERS`;
   dítě na kole a koloběžka zůstávají ze Streetmixu, cyklisté Streetmixu (`biker-01`, `biker-02`) se už nekreslí.
-- Dodávka a náklaďák Streetmixu (`microvan-*`, `truck-*`) v jízdních pruzích (`draw/cast.js DRIVERS`): většinou auto, občas
+- Dodávka a náklaďák v jízdních pruzích, od 6. 12. 2026 vlastní evropské (`app/public/generic/van-*`, `lorry-*`; Bára:
+  Streetmixu vypadaly americky a malovaně): dodávka typu Sprinter/Transit, náklaďák s kabinou nad motorem a skříní, evropské
+  SPZ, zezadu reflexní pruhy ECE 70; skript `evaluation/vans/draw.py`, přehled `evaluation/vans/prehled.png`, čtyři kola
+  s kritikou. Pořadí (`draw/cast.js DRIVERS`): většinou auto, občas
   dodávka, náklaďák jen v jízdním pruhu od 3,25 m (ne na obslužné cestě ani v pruhu s piktogramy kol). Vozidla a květiny se řídí druhy dílů, ne šířkami: tažení hranice je nemění. Zaparkovaná auta a zóny beze změny.
 - Další kresby Streetmixu (6. 12. 2026, `draw/items.js`, `types.js ITEMS`): jako předměty Návrhu parklet, stánek, food truck,
   dřevěný sloup vedení a sloupek u cyklopruhu (žádná data je nedávají: značky `power=pole` a `cycleway:separation` nejsou v
   dlaždicích OSM); historická lampa jako volba u lampy (`style: "historic"`); betonové svodidlo (`concrete`) z OSM
   `barrier=jersey_barrier` i jako volba u svodidla; u stanoviště taxi stojí ve stání taxík s otevřenými dveřmi; v předzahrádkách
   se střídá keř a květiny (`draw/cast.js BLOOMS`).
+- Tytéž předměty od 6. 12. 2026 ve vlastních, trochu realističtějších kresbách (Bára: Streetmixu jsou moc malované)
+  v `app/public/own/` pod jmény Streetmixu (`draw/art.js OWN_FILES`): food truck je naše dodávka s okénkem, stánek, sloup
+  vedení, historická lampa, betonové svodidlo, sloupek, parklet a květiny. Skript `evaluation/street-items/draw.py` (food
+  truck staví z `generic/van-inbound.svg`), přehled `evaluation/street-items/prehled.png`. Taxíky a auta zůstávají ze
+  Streetmixu, kopie nahrazených kreseb Streetmixu jsou smazané.

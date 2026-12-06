@@ -18,10 +18,12 @@ export const RIDERS = [
   [own("cyclist-f-helmet")[0], "people-25"], own("cargo-bike"), ["scooter-outbound", "scooter-inbound"],
 ];
 
-// What drives in a traffic lane (Bára 4. 12. 2026: a van and a lorry of Streetmix for livelier lanes): mostly cars, a
-// van now and then, a lorry only in a traffic lane wide enough for one (LORRY_MIN; not on an access road or among the
-// cycle symbols of a narrow street).
-export const DRIVERS = ["car", "car", "microvan", "car", "car", "truck", "car"];
+// What drives in a traffic lane (Bára 4. 12. 2026: a van and a lorry for livelier lanes): mostly cars of Streetmix, now
+// and then our own European van and lorry (generic/, evaluation/vans/draw.py; Bára 6. 12. 2026: Streetmix's looked
+// American and painted), a lorry only in a traffic lane wide enough for one (LORRY_MIN; not on an access road or among
+// the cycle symbols of a narrow street).
+const VAN = "../generic/van", LORRY = "../generic/lorry";
+export const DRIVERS = ["car", "car", VAN, "car", "car", LORRY, "car"];
 
 // What grows in a front garden: a bush (null) or flowers of a colour.
 export const BLOOMS = [null, "flowers-red", null, "flowers-yellow", null, "flowers-white", "flowers-blue"];
@@ -47,6 +49,6 @@ export const bloom = () => BLOOMS[grew++ % BLOOMS.length];
 const LORRY_MIN = 325;
 export function driver(forward, w, type = "lane") {
   const kind = DRIVERS[drove++ % DRIVERS.length];
-  return `${kind === "truck" && (type !== "lane" || w < LORRY_MIN) ? "car" : kind}-${forward ? "outbound" : "inbound"}`;
+  return `${kind === LORRY && (type !== "lane" || w < LORRY_MIN) ? "car" : kind}-${forward ? "outbound" : "inbound"}`;
 }
-export const CAST_FILES = [...WALKERS, ...new Set(RIDERS.flat()), ...["microvan", "truck"].flatMap((v) => [`${v}-inbound`, `${v}-outbound`])];
+export const CAST_FILES = [...WALKERS, ...new Set(RIDERS.flat()), ...[VAN, LORRY].flatMap((v) => [`${v}-inbound`, `${v}-outbound`])];
