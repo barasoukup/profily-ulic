@@ -22,7 +22,10 @@ export const RIDERS = [
 // van now and then, a lorry only where the lane is wide enough for one (3 m).
 export const DRIVERS = ["car", "car", "microvan", "car", "car", "truck", "car"];
 
-let walked = 0, rode = 0, drove = 0;
+// What grows in a front garden: a bush (null) or flowers of a colour.
+export const BLOOMS = [null, "flowers-red", null, "flowers-yellow", null, "flowers-white", "flowers-blue"];
+
+let walked = 0, rode = 0, drove = 0, grew = 0;
 // A start of its own for each profile: its widths (the same profile, the same people).
 export function castFor(segments = []) {
   let h = 0;
@@ -30,9 +33,11 @@ export function castFor(segments = []) {
   walked = h % WALKERS.length;
   rode = h % 2; // the first cyclist is always a grown-up on a bike
   drove = h % DRIVERS.length;
+  grew = h % BLOOMS.length;
 }
 export const walker = () => WALKERS[walked++ % WALKERS.length];
 export const rider = (forward) => RIDERS[rode++ % RIDERS.length][forward ? 0 : 1];
+export const bloom = () => BLOOMS[grew++ % BLOOMS.length];
 // The vehicle of a traffic lane of a width (cm) and a direction.
 export function driver(forward, w) {
   const kind = DRIVERS[drove++ % DRIVERS.length];

@@ -339,15 +339,14 @@ export function renderEditor(p) {
     const pair = items.appendChild(Object.assign(document.createElement("span"), { className: "item-pair" }));
     pair.append(btn(`${ITEMS[it.kind] || it.kind} ×`, () => { s.items.splice(k, 1); spreadItems(s, it.kind); s.source = "user"; done(); }, "tag"));
     // A lamp's height and a bike rack's direction (Magdalena): a small select by its tag.
-    const opts = it.kind === "lamp" ? [["", tr("app.heightUsual")], ...LAMP_HEIGHTS.map((h) => [String(h), tr("app.heightHM", { h })])]
-      : it.kind === "bike_rack" ? [["", tr("app.acrossStreet")], ["along", tr("app.alongStreet")]] : null;
-    if (!opts) return;
+    const opt = itemOption(it);
+    if (!opt) return;
     const sel = Object.assign(document.createElement("select"), { className: "item-opt" });
-    sel.setAttribute("aria-label", it.kind === "lamp" ? tr("app.streetLightHeight") : tr("app.cycleStandOrientation"));
-    for (const [v, t] of opts) sel.add(new Option(t, v, false, v === (it.kind === "lamp" ? String(it.h || "") : it.along ? "along" : "")));
+    sel.setAttribute("aria-label", opt.label);
+    for (const [v, t] of opt.opts) sel.add(new Option(t, v, false, v === opt.value));
     sel.onchange = () => {
-      if (it.kind === "lamp") { if (sel.value) it.h = Number(sel.value); else delete it.h; }
-      else { if (sel.value) it.along = true; else delete it.along; spreadItems(s, it.kind); }
+      opt.set(sel.value);
+      if (it.kind === "bike_rack") spreadItems(s, it.kind);
       s.source = "user";
       done();
     };
@@ -361,6 +360,19 @@ export function renderEditor(p) {
   items.append(add);
   row().append(items, signTags(s.signs, MAX_PER_PART, s.type, (list) => { if (list.length) s.signs = list; else delete s.signs; done(); }));
   ed.append(moreBox);
+}
+// The small select by an item's tag: a lamp's height or its historic look, a bike rack's direction (Magdalena), a crash
+// barrier of steel or of concrete. Its options, the one chosen and how a choice is written to the item.
+function itemOption(it) {
+  const toggle = (key) => (v) => { if (v) it[key] = true; else delete it[key]; };
+  if (it.kind === "lamp") return {
+    label: tr("app.streetLightHeight"), value: it.style === "historic" ? "historic" : String(it.h || ""),
+    opts: [["", tr("app.heightUsual")], ...LAMP_HEIGHTS.map((h) => [String(h), tr("app.heightHM", { h })]), ["historic", tr("app.lampHistoric")]],
+    set: (v) => { delete it.h; delete it.style; if (v === "historic") it.style = v; else if (v) it.h = Number(v); },
+  };
+  if (it.kind === "bike_rack") return { label: tr("app.cycleStandOrientation"), value: it.along ? "along" : "", opts: [["", tr("app.acrossStreet")], ["along", tr("app.alongStreet")]], set: toggle("along") };
+  if (it.kind === "crash_barrier") return { label: tr("types.crashBarrier"), value: it.concrete ? "concrete" : "", opts: [["", tr("app.barrierSteel")], ["concrete", tr("app.barrierConcrete")]], set: toggle("concrete") };
+  return null;
 }
 // "IP 11b Parkoviště (kolmé stání)" as "Parkoviště (kolmé stání) · IP 11b".
 const codeLast = (label) => label.replace(/^((?:[A-Z]{1,2} \d+[a-z]?)(?: [/+] (?:[A-Z]{1,2} \d+[a-z]?))*) (.+)$/, "$2 · $1");

@@ -100,6 +100,8 @@ export const ITEMS = {
   bollard: t("types.bollard"), overhead_pole: t("types.overheadLinePole"), stop_post: t("types.stopFlag"), planter: t("types.planter"), crash_barrier: t("types.crashBarrier"), railing: t("types.railing"), fence: t("types.fenceWall"),
   shelter_green: t("types.stopShelterGreenRoof"),
   retaining_wall: t("types.retainingWall"), hedge: t("types.hedge"), slope: t("types.slopeEdge"), outdoor_seating: t("types.outdoorSeating"),
+  // Streetmix's drawings for a design (Bára 4. 12. 2026): no data gives them, they are added by hand.
+  parklet: t("types.parklet"), vendor: t("types.streetVendor"), food_truck: t("types.foodTruck"), utility_pole: t("types.utilityPole"), lane_divider: t("types.laneDivider"),
 };
 
 // Surfaces of a separate tram bed (segment.bed); the default is panels. Asphalt (beds used by buses) is drawn

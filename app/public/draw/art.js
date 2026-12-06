@@ -14,6 +14,11 @@ const SPRITE_FILES = [
   "bench-center", "cafe-seating-occupied", "bike-rack-perpendicular-left", "bikeshare-left",
   "transit-shelter-01-left", "transit-shelter-01-right", "bollard", "planter-box", "guardrail",
   "lamp-modern-left", "lamp-modern-right",
+  // Streetmix's drawings a design may add (types.js ITEMS) and the look of an item (a historic lamp, a concrete barrier).
+  "lamp-traditional-left", "lamp-traditional-right", "utility-pole-left", "utility-pole-right", "jersey-barrier-concrete", "bike-lane-divider",
+  "yerba-buena-parklet-left-v02", "yerba-buena-parklet-right-v02", "foodtruck-left", "foodtruck-right", "vendor-handcart",
+  "flowers-red", "flowers-yellow", "flowers-blue", "flowers-white",
+  ...["inbound", "outbound"].flatMap((d) => [`taxi-${d}-door-left`, `taxi-${d}-door-right`]),
 ];
 
 // Prague illustrations (prague/) standing in for Streetmix ones; the rest stays Streetmix.

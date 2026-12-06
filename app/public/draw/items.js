@@ -56,6 +56,8 @@ function drawLamp(g, it, x, top, right) {
   // the foot (its bottom 130 cm) at their size, the mast between them stretched. Up to 5 m a post-top lamp: a
   // slim pole with the luminaire on top, as in parks and quiet streets (the set's own picture, lamp-post-top, where
   // it has one).
+  // A historic lamp (it.style; a design's choice): Streetmix's lantern on a bracket, 4.6 m, its foot in the middle.
+  if (it.style === "historic") return sprite(g, `lamp-traditional-${right ? "left" : "right"}`, x, top);
   const name = right ? "lamp-modern-left" : "lamp-modern-right", anchor = right ? 348 : 22;
   if (!it.h) return sprite(g, name, x, top, false, anchor);
   const dark = artKey() === "brno", pole = dark ? "#3d4246" : "#b5b9ba", shade = dark ? "#2c3033" : "#94989a";
@@ -164,7 +166,13 @@ export function drawItem(g, it, x, top, right) {
       el("text", { x, y: top - 256, "text-anchor": "middle", "font-size": 30, "font-weight": "bold", fill: "#1f1f1d" }, g).textContent = "Z";
       return;
     case "planter": return sprite(g, "planter-box", x, top);
-    case "crash_barrier": return sprite(g, "guardrail", x, top);
+    case "crash_barrier": return sprite(g, it.concrete ? "jersey-barrier-concrete" : "guardrail", x, top);
+    // Streetmix's drawings a design adds: a parklet and a food truck open to the sidewalk (away from the roadway).
+    case "parklet": return sprite(g, `yerba-buena-parklet-${right ? "right" : "left"}-v02`, x, top);
+    case "food_truck": return sprite(g, `foodtruck-${right ? "right" : "left"}`, x, top);
+    case "vendor": return sprite(g, "vendor-handcart", x, top, right);
+    case "utility_pole": return sprite(g, `utility-pole-${right ? "left" : "right"}`, x, top);
+    case "lane_divider": return sprite(g, "bike-lane-divider", x, top);
     case "outdoor_seating": return sprite(g, "cafe-seating-occupied", x, top);
     case "hedge": {
       // A hedge seen along the street: a dense green block 1.3 m high and 0.8 m wide with a rounded top, not the small

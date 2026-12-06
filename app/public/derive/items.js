@@ -233,7 +233,7 @@ export function itemPositions(osm, frame, center, normal, half, lines, reach = R
       items.push(item);
     } else if (el.type === "way" && BARRIER_ITEM[el.tags?.barrier]) {
       const pts = el.geometry.map((g) => frame.toXY(g.lon, g.lat));
-      for (const t of lineCrossings([pts], center, normal, half)) items.push({ kind: BARRIER_ITEM[el.tags.barrier], t, along: 0, osm: true });
+      for (const t of lineCrossings([pts], center, normal, half)) items.push({ kind: BARRIER_ITEM[el.tags.barrier], t, along: 0, osm: true, ...(el.tags.barrier === "jersey_barrier" ? { concrete: true } : {}) });
     }
   }
   for (const l of lines) {
@@ -312,6 +312,7 @@ export function attachItems(segs, items) {
     const item = { kind: it.kind, f: (t - host.s) / Math.max(host.e - host.s, 0.01) };
     if (it.tram) item.tram = true;
     if (it.lamp) item.lamp = true;
+    if (it.concrete) item.concrete = true; // a concrete (jersey) barrier of OSM, not a steel guard rail
     if (center) { item.center = true; item.f = 1; }
     (host.items ||= []).push(item);
   }

@@ -509,10 +509,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - **Na týden od 7. 12. 2026, až bude dost tokenů (Bára 4. 12. 2026):**
   - ~~Vlastní cyklisté místo Streetmixu (špičatá helma): cyklista a cyklistka tam i zpět, s kulatou helmou i bez, nákladní
     kolo. Kreslení jako u vozidel (kreslířka a kritička Sonnet, tři kola, náhled jednou montáží).~~ Hotovo 6. 12. 2026 (`docs/illustrations.md`).
-  - Zapojit nepoužité kresby Streetmixu (`vendor/streetmix-src/packages/illustrations/images`, přehled 111 kusů 4. 12.):
-    ~~náklaďák a dodávka pro pestřejší pruhy~~ (6. 12. 2026), dřevěné sloupy vedení (USA, Nový Zéland), historické lampy do starých center,
-    betonové svodidlo do středního pásu, sloupky oddělující cyklopruh, květiny a rákosí do zeleně, parklet, stánky
-    a food truck jako díly Návrhu, taxi na stanoviště.
+  - ~~Zapojit nepoužité kresby Streetmixu~~ Hotovo 6. 12. 2026 (`docs/illustrations.md`): dodávka a náklaďák v pruzích, parklet,
+    stánek, food truck, sloup vedení a sloupek u cyklopruhu jako předměty Návrhu, historická lampa, betonové svodidlo, taxík,
+    květiny v předzahrádkách. Zbývá: sloupy vedení (USA, Nový Zéland), sloupky u cyklopruhů a historické lampy z dat (značky
+    `power=pole`, `cycleway:*:separation`, `lamp_mount` přidat do dlaždic OSM, až se budou stavět znovu; historická lampa
+    podle stáří okolní zástavby?); rákosí do zeleně.
   - Projít i ostatní kresby Streetmixu, které používáme (chodci, auta, stromy, mobiliář), a upravit ty, které působí moc
     hranatě nebo divně (Bára 4. 12. 2026). Upravené zůstávají pod CC BY-SA 4.0 jako originály (zapsat do
     `LICENSES-AND-SOURCES.md`).

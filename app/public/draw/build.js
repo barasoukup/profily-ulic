@@ -11,7 +11,7 @@ import { drawPermeable, drawRailway, drawTramBed, SOIL_PARTS, TOPSOIL } from "./
 import { drawSigns, layoutSigns, signsShown } from "./signs.js";
 import { drawUnder, drawWaterPart, underDepth } from "./water.js";
 import { drawZone } from "./zones.js";
-import { castFor, driver, rider, walker } from "./cast.js";
+import { bloom, castFor, driver, rider, walker } from "./cast.js";
 import { edgeHeight, facades } from "./buildings/form.js";
 import { edgeInfo } from "./buildings/info.js";
 import { spanPlan, spanWire, tramSprite, WIRE_H, wiredLanes } from "./overhead.js";
@@ -291,9 +291,11 @@ function drawSegmentSprites(hs) {
   } else if (s.type === "parking" && w >= (s.position ? 150 : 180)) {
     // Parked car drawn by orientation: front view (parallel), side view (perpendicular), angled.
     const right = cx > total / 2;
+    // At a taxi rank (the part's item) a taxi stands along the kerb, its door open to the sidewalk.
+    const way = laneDir(segs, i, right) === "backward" ? "inbound" : "outbound";
     const name = s.orient === "perpendicular" ? `car-sideways-${right ? "right" : "left"}`
       : s.orient === "angled" ? `car-angled-front-${right ? "right" : "left"}`
-      : laneDir(segs, i, right) === "backward" ? "car-inbound" : "car-outbound";
+      : s.items?.some((it) => it.kind === "taxi") ? `taxi-${way}-door-${right ? "right" : "left"}` : `car-${way}`;
     if (half) {
       // Across the kerb: the car stands half a kerb up, tilted towards the roadway.
       // Higher on the sidewalk side, lower towards the roadway (SVG angles turn clockwise).
@@ -318,7 +320,8 @@ function drawSegmentSprites(hs) {
   } else if (t.sprite === "tree" && w >= 100) {
     sprite(g, "tree", cx, top);
   } else if (t.sprite === "bush" && w >= 100) {
-    sprite(g, "bush", cx, top);
+    // A front garden: a bush or a bed of flowers (Streetmix's, Bára 4. 12. 2026), by the cast of the profile.
+    sprite(g, (s.type === "front_garden" && bloom()) || "bush", cx, top);
   } else if (t.sprite === "cafe" && w >= 150) {
     sprite(g, "cafe-seating-occupied", cx, top);
   }
