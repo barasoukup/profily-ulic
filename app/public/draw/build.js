@@ -49,7 +49,7 @@ export function buildSvg(profile, opts = {}) {
   // Tall lamps and traction poles too (Fable: a 10 m lamp was cut off above a street without houses).
   const tallest = Math.max(0, ...["left", "right"].map((k) =>
     edgeHeight(profile.edges?.[k], profile.edges?.[`${k}Info`], profile.edges?.[`${k}Style`])),
-    ...segs.flatMap((s) => (s.items || []).map((it) => (it.kind === "lamp" ? (it.h || lampLight()) * 100 + 80 : it.kind === "overhead_pole" ? 960 : 0))));
+    ...segs.flatMap((s) => (s.items || []).map((it) => (it.kind === "lamp" && it.style !== "historic" ? (it.h || lampLight()) * 100 + 80 : it.kind === "overhead_pole" ? 960 : it.kind === "utility_pole" ? 940 : it.style === "historic" ? 480 : 0))));
   // A tower beside a narrow street would squash the street into a strip: the view shows at most
   // TALL_SHARE of its width above the ground, and taller buildings are cut with a break line.
   // opts.whole: the buildings whole (the sheets of evaluation/archive/regional-buildings).
@@ -308,7 +308,7 @@ function drawSegmentSprites(hs) {
   } else if (t.sprite === "car" && s.noCar) {
     // A lane private cars may not use (derive.js carsBanned), no public transport allowed: no vehicle.
   } else if (t.sprite === "car" && w >= 180) {
-    sprite(g, driver(forward, w), cx, top);
+    sprite(g, driver(forward, w, s.type), cx, top);
   } else if (t.sprite === "streetcar" && w >= 240) {
     tramSprite(g, forward ? "streetcar-outbound" : "streetcar-inbound", cx, top - 2);
   } else if (t.sprite === "bus" && w >= 250) {

@@ -514,6 +514,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
     květiny v předzahrádkách. Zbývá: sloupy vedení (USA, Nový Zéland), sloupky u cyklopruhů a historické lampy z dat (značky
     `power=pole`, `cycleway:*:separation`, `lamp_mount` přidat do dlaždic OSM, až se budou stavět znovu; historická lampa
     podle stáří okolní zástavby?); rákosí do zeleně.
+    Z recenze 6. 12. 2026 neopraveno: popisek výběru u lampy je dál „výška lampy“, i když nabízí historickou; nákladní kolo
+    (100 cm) přesahuje cyklopruh užší než metr; dveře taxíku se otevírají k vnější polovině profilu, ne k nejbližšímu chodníku;
+    bez testu zůstává taxík ve stání a změna vzhledu předmětu v Porovnat (`view.js hidden`).
   - Projít i ostatní kresby Streetmixu, které používáme (chodci, auta, stromy, mobiliář), a upravit ty, které působí moc
     hranatě nebo divně (Bára 4. 12. 2026). Upravené zůstávají pod CC BY-SA 4.0 jako originály (zapsat do
     `LICENSES-AND-SOURCES.md`).

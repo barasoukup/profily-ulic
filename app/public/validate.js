@@ -63,6 +63,10 @@ export function cleanProfile(p, what = "profil") {
     for (const it of s.items) {
       if ("h" in it && !(it.kind === "lamp" && LAMP_HEIGHTS.includes(it.h))) delete it.h;
       if ("along" in it && !(it.kind === "bike_rack" && it.along === true)) delete it.along;
+      // A historic lamp and a concrete crash barrier (6. 12. 2026); a historic lamp has no height of its own.
+      if ("style" in it && !(it.kind === "lamp" && it.style === "historic")) delete it.style;
+      if (it.style) delete it.h;
+      if ("concrete" in it && !(it.kind === "crash_barrier" && it.concrete === true)) delete it.concrete;
     }
   }
   delete p.zones; // signs for the whole profile were dropped (Bára 10. 11. 2026)

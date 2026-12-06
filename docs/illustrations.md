@@ -45,7 +45,7 @@ Vozidla, mobiliář a ilustrace po městech (pravidla o ilustracích jsou v `CLA
   `evaluation/cyclists/prehled.png` (`render.sh`). Kreslířka Sonnet, tři kola s kritikou. Pořadí jezdců v `draw/cast.js RIDERS`;
   dítě na kole a koloběžka zůstávají ze Streetmixu, cyklisté Streetmixu (`biker-01`, `biker-02`) se už nekreslí.
 - Dodávka a náklaďák Streetmixu (`microvan-*`, `truck-*`) v jízdních pruzích (`draw/cast.js DRIVERS`): většinou auto, občas
-  dodávka, náklaďák jen v pruhu od 3 m. Zaparkovaná auta a zóny beze změny.
+  dodávka, náklaďák jen v jízdním pruhu od 3,25 m (ne na obslužné cestě ani v pruhu s piktogramy kol). Vozidla a květiny se řídí druhy dílů, ne šířkami: tažení hranice je nemění. Zaparkovaná auta a zóny beze změny.
 - Další kresby Streetmixu (6. 12. 2026, `draw/items.js`, `types.js ITEMS`): jako předměty Návrhu parklet, stánek, food truck,
   dřevěný sloup vedení a sloupek u cyklopruhu (žádná data je nedávají: značky `power=pole` a `cycleway:separation` nejsou v
   dlaždicích OSM); historická lampa jako volba u lampy (`style: "historic"`); betonové svodidlo (`concrete`) z OSM

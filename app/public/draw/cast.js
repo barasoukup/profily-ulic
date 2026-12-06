@@ -19,7 +19,8 @@ export const RIDERS = [
 ];
 
 // What drives in a traffic lane (Bára 4. 12. 2026: a van and a lorry of Streetmix for livelier lanes): mostly cars, a
-// van now and then, a lorry only where the lane is wide enough for one (3 m).
+// van now and then, a lorry only in a traffic lane wide enough for one (LORRY_MIN; not on an access road or among the
+// cycle symbols of a narrow street).
 export const DRIVERS = ["car", "car", "microvan", "car", "car", "truck", "car"];
 
 // What grows in a front garden: a bush (null) or flowers of a colour.
@@ -32,15 +33,20 @@ export function castFor(segments = []) {
   for (const s of segments) h = (h * 31 + Math.round((s.width || 0) * 100) + (s.type || "").length) % 9973;
   walked = h % WALKERS.length;
   rode = h % 2; // the first cyclist is always a grown-up on a bike
-  drove = h % DRIVERS.length;
-  grew = h % BLOOMS.length;
+  // Vehicles and flowers start by the kinds of the parts, not their widths: dragging a boundary must not turn the car
+  // of another lane into a lorry (review 6. 12. 2026), nor make the design differ from the state where nothing changed.
+  let k = 0;
+  for (const s of segments) k = (k * 31 + (s.type || "").length) % 9973;
+  drove = k % DRIVERS.length;
+  grew = k % BLOOMS.length;
 }
 export const walker = () => WALKERS[walked++ % WALKERS.length];
 export const rider = (forward) => RIDERS[rode++ % RIDERS.length][forward ? 0 : 1];
 export const bloom = () => BLOOMS[grew++ % BLOOMS.length];
-// The vehicle of a traffic lane of a width (cm) and a direction.
-export function driver(forward, w) {
+// The vehicle of a part of the roadway of a type, a width (cm) and a direction.
+const LORRY_MIN = 325;
+export function driver(forward, w, type = "lane") {
   const kind = DRIVERS[drove++ % DRIVERS.length];
-  return `${kind === "truck" && w < 300 ? "car" : kind}-${forward ? "outbound" : "inbound"}`;
+  return `${kind === "truck" && (type !== "lane" || w < LORRY_MIN) ? "car" : kind}-${forward ? "outbound" : "inbound"}`;
 }
 export const CAST_FILES = [...WALKERS, ...new Set(RIDERS.flat()), ...["microvan", "truck"].flatMap((v) => [`${v}-inbound`, `${v}-outbound`])];

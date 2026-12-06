@@ -379,7 +379,7 @@ const codeLast = (label) => label.replace(/^((?:[A-Z]{1,2} \d+[a-z]?)(?: [/+] (?
 // Items of a kind that stand in a row (racks, benches, planters, bollards) are set side by side across their part,
 // each as wide as it is (Bára: two or three bike racks on top of each other), around where they stood; when they do
 // not fit, closer together.
-const KERB_SET = 0.6, ITEM_W = { bike_rack: 1.9, bench: 2.2, planter: 1.2, bollard: 1.0 };
+const KERB_SET = 0.6, ITEM_W = { bike_rack: 1.9, bench: 2.2, planter: 1.2, bollard: 1.0, parklet: 2.4, food_truck: 3.9, vendor: 1.4 };
 const itemWidth = (it) => (it.kind === "bike_rack" && it.along ? 0.8 : ITEM_W[it.kind]);
 // The zone of a lane or a shared space (zones.js): who is drawn in it (Bára 29. 11. 2026).
 function zoneSelect(s, done) {
