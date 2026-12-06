@@ -36,3 +36,13 @@ Vozidla, mobiliář a ilustrace po městech (pravidla o ilustracích jsou v `CLA
   s LED svítidlem podle Queen Street v Aucklandu; ostatní mobiliář český, označníky rakouské. Zapojení `countries/NZ.js art`
   (sady `new_zealand`, `auckland`, `wellington`, `christchurch`; NZ se načítá pozdě, proto města v `city.js LATE_ART`).
 - Záď aucklandského autobusu bez fotky na Commons (podle čela a známé stavby Enviro200), neověřená.
+
+## Cyklisté a vozidla v pruzích (6. 12. 2026)
+
+- Bára 4. 12. 2026: cyklisté Streetmixu mají špičatou helmu, překreslit. Vlastní kresby `app/public/generic/cyclist-*.svg`
+  (muž a žena, s kulatou helmou i bez, tam i zpět) a `cargo-bike-*.svg` (nákladní kolo s bednou vpředu a dítětem), skript
+  `evaluation/cyclists/draw.py` (1 jednotka = 1 cm, výřez 80 × 180 jako cyklisté Streetmixu, nákladní kolo 100 × 180), přehled
+  `evaluation/cyclists/prehled.png` (`render.sh`). Kreslířka Sonnet, tři kola s kritikou. Pořadí jezdců v `draw/cast.js RIDERS`;
+  dítě na kole a koloběžka zůstávají ze Streetmixu, cyklisté Streetmixu (`biker-01`, `biker-02`) se už nekreslí.
+- Dodávka a náklaďák Streetmixu (`microvan-*`, `truck-*`) v jízdních pruzích (`draw/cast.js DRIVERS`): většinou auto, občas
+  dodávka, náklaďák jen v pruhu od 3 m. Zaparkovaná auta a zóny beze změny.

@@ -49,9 +49,9 @@ test("cyklistická ulice: auto jen tam, kde ho OSM pouští", () => {
 const names = (zone, o = {}) => (castFor([]), zoneCast(zone, { w: 500, forward: true, odd: false, car: true, ...o }).map(([n]) => n));
 test("kdo je v pruhu zóny", () => {
   const home = names("home");
-  for (const n of ["people-child-ball", "people-stroller", "car-outbound", "biker-01-outbound"]) assert.ok(home.includes(n), n);
+  for (const n of ["people-child-ball", "people-stroller", "car-outbound", RIDERS[0][0]]) assert.ok(home.includes(n), n);
   const shared = names("shared");
-  assert.ok(shared.includes("people-bags") && shared.includes("car-outbound") && shared.includes("biker-01-outbound"));
+  assert.ok(shared.includes("people-bags") && shared.includes("car-outbound") && shared.includes(RIDERS[0][0]));
   assert.ok(!shared.includes("people-child-ball"), "sdílená zóna bez hrajících si dětí");
   // A cycle street: cyclists in the middle, no people; a car only where OSM lets it in.
   const cycle = names("cycle");

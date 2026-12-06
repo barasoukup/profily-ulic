@@ -507,10 +507,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   dva cyklisté, dítě na kole, koloběžka; bez plavek z pláže. Zbývá: nákladní kolo a žena na kole nejsou ve Streetmixu
   (vlastní kresba), cyklisté Streetmixu mají špičatou helmu (Bára: divná, překreslit).
 - **Na týden od 7. 12. 2026, až bude dost tokenů (Bára 4. 12. 2026):**
-  - Vlastní cyklisté místo Streetmixu (špičatá helma): cyklista a cyklistka tam i zpět, s kulatou helmou i bez, nákladní
-    kolo. Kreslení jako u vozidel (kreslířka a kritička Sonnet, tři kola, náhled jednou montáží).
+  - ~~Vlastní cyklisté místo Streetmixu (špičatá helma): cyklista a cyklistka tam i zpět, s kulatou helmou i bez, nákladní
+    kolo. Kreslení jako u vozidel (kreslířka a kritička Sonnet, tři kola, náhled jednou montáží).~~ Hotovo 6. 12. 2026 (`docs/illustrations.md`).
   - Zapojit nepoužité kresby Streetmixu (`vendor/streetmix-src/packages/illustrations/images`, přehled 111 kusů 4. 12.):
-    náklaďák a dodávka pro pestřejší pruhy, dřevěné sloupy vedení (USA, Nový Zéland), historické lampy do starých center,
+    ~~náklaďák a dodávka pro pestřejší pruhy~~ (6. 12. 2026), dřevěné sloupy vedení (USA, Nový Zéland), historické lampy do starých center,
     betonové svodidlo do středního pásu, sloupky oddělující cyklopruh, květiny a rákosí do zeleně, parklet, stánky
     a food truck jako díly Návrhu, taxi na stanoviště.
   - Projít i ostatní kresby Streetmixu, které používáme (chodci, auta, stromy, mobiliář), a upravit ty, které působí moc

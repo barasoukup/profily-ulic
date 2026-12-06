@@ -11,7 +11,7 @@ import { drawPermeable, drawRailway, drawTramBed, SOIL_PARTS, TOPSOIL } from "./
 import { drawSigns, layoutSigns, signsShown } from "./signs.js";
 import { drawUnder, drawWaterPart, underDepth } from "./water.js";
 import { drawZone } from "./zones.js";
-import { castFor, rider, walker } from "./cast.js";
+import { castFor, driver, rider, walker } from "./cast.js";
 import { edgeHeight, facades } from "./buildings/form.js";
 import { edgeInfo } from "./buildings/info.js";
 import { spanPlan, spanWire, tramSprite, WIRE_H, wiredLanes } from "./overhead.js";
@@ -306,7 +306,7 @@ function drawSegmentSprites(hs) {
   } else if (t.sprite === "car" && s.noCar) {
     // A lane private cars may not use (derive.js carsBanned), no public transport allowed: no vehicle.
   } else if (t.sprite === "car" && w >= 180) {
-    sprite(g, forward ? "car-outbound" : "car-inbound", cx, top);
+    sprite(g, driver(forward, w), cx, top);
   } else if (t.sprite === "streetcar" && w >= 240) {
     tramSprite(g, forward ? "streetcar-outbound" : "streetcar-inbound", cx, top - 2);
   } else if (t.sprite === "bus" && w >= 250) {
