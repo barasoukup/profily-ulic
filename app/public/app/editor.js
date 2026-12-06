@@ -366,12 +366,12 @@ export function renderEditor(p) {
 function itemOption(it) {
   const toggle = (key) => (v) => { if (v) it[key] = true; else delete it[key]; };
   if (it.kind === "lamp") return {
-    label: tr("app.streetLightHeight"), value: it.style === "historic" ? "historic" : String(it.h || ""),
+    label: tr("app.streetLightKind"), value: it.style === "historic" ? "historic" : String(it.h || ""),
     opts: [["", tr("app.heightUsual")], ...LAMP_HEIGHTS.map((h) => [String(h), tr("app.heightHM", { h })]), ["historic", tr("app.lampHistoric")]],
     set: (v) => { delete it.h; delete it.style; if (v === "historic") it.style = v; else if (v) it.h = Number(v); },
   };
   if (it.kind === "bike_rack") return { label: tr("app.cycleStandOrientation"), value: it.along ? "along" : "", opts: [["", tr("app.acrossStreet")], ["along", tr("app.alongStreet")]], set: toggle("along") };
-  if (it.kind === "crash_barrier") return { label: tr("types.crashBarrier"), value: it.concrete ? "concrete" : "", opts: [["", tr("app.barrierSteel")], ["concrete", tr("app.barrierConcrete")]], set: toggle("concrete") };
+  if (it.kind === "crash_barrier") return { label: tr("app.barrierMaterial"), value: it.concrete ? "concrete" : "", opts: [["", tr("app.barrierSteel")], ["concrete", tr("app.barrierConcrete")]], set: toggle("concrete") };
   return null;
 }
 // "IP 11b Parkoviště (kolmé stání)" as "Parkoviště (kolmé stání) · IP 11b".
