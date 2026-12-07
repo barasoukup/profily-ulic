@@ -96,7 +96,7 @@ export const FLAGS = [
   fix("slivers", "Pás pod 0,7 m (chodník, stromořadí, zeleň) mezi dvěma díly se připojí k sousedovi, který dává smysl (Karangahape Road).", "2026-12-02", "docs/countries/NZ.md"),
   fix("gapfacade", "Řez mezerou mezi dvěma domy končí na jejich uliční čáře, ne za posledním chodníkem (Zvolen, Jozefa Kozáčeka): mezera do 8 m (průchod, ulička), do 20 m, když jí vede cesta z OSM (boční ulice; vjezd k domu ne). Širší mezera bez cesty je zahrada mezi vilami.", "2026-12-04", "docs/profile-derivation.md"),
   fix("parkstrip", "Zpevněný pás odhadu široký 2,0–2,8 m mezi obrubou vozovky a chodníkem nebo stezkou je podélné stání (německé Parkstreifen, Lüchower Straße), ve městě a kde zákon státu stání u obruby připouští.", "2026-12-04", "docs/parking.md"),
-  fix("indoorway","Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu) není ulice řezu.", "2026-12-02", "docs/countries/NZ.md"),
+  fix("indoorway","Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu: layer, u uličky parkoviště i level) není ulice řezu.", "2026-12-02", "docs/countries/NZ.md"),
   fix("platformarea", "Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají.", "2026-12-02", "docs/countries/NZ.md"),
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),
   fix("cyclebase", "Cyklopruh z OSM pod základní šířkou (hranu mu posunula čára z ortofota) si vezme šířku z přilehlého pruhu širšího než 3 m (Riccarton Road v Christchurchi).", "2026-12-02", null),

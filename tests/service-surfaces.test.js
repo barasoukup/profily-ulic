@@ -50,6 +50,11 @@ test("cesta v budově nebo na střeše parkovací budovy není ulice řezu, klik
   const road = way(3, { highway: "residential", name: "Hanover Street" }, [[20, -60], [20, 60]]);
   assert.equal(nearestStreet({ elements: [roof, indoor, road] }, frame, [0, 0]).way.id, 3);
   assert.equal(withOff("indoorway", () => nearestStreet({ elements: [roof, road] }, frame, [0, 0]).way.id), 1);
+  // A parking aisle on an upper floor told only by level (no layer) is no street either; another service way with a level stays.
+  const floor = way(5, { highway: "service", service: "parking_aisle", level: "3" }, [[-2, -20], [-2, 20]]);
+  assert.equal(nearestStreet({ elements: [floor, road] }, frame, [0, 0]).way.id, 3);
+  const deck = way(6, { highway: "service", level: "1" }, [[-2, -20], [-2, 20]]);
+  assert.equal(nearestStreet({ elements: [deck, road] }, frame, [0, 0]).way.id, 6);
   // A service road on a bridge (layer 1, bridge=yes) stays a street.
   const bridge = way(4, { highway: "service", layer: "1", bridge: "yes" }, [[-1, -20], [-1, 20]]);
   assert.equal(nearestStreet({ elements: [bridge, road] }, frame, [0, 0]).way.id, 4);
