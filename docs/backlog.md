@@ -473,9 +473,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   opravy zůstaly zapnuté (`evaluation/canada/losses/FIXES.md`). Výjimka jen s vlastním měřením.
 
 ## Po nasazení (Bára 26. 11. 2026, v tomto pořadí, každé zvlášť a bez jiných změn)
-- Přestavba překladů: klíče jako jména (ne české věty), věty skládané z kousků (výčty míst a kreditů přes
+- ~~Přestavba překladů: klíče jako jména (ne české věty), věty skládané z kousků (výčty míst a kreditů přes
   `Intl.ListFormat` a názvy míst), sloučit téměř shodné texty, tabulka pro lidi generovaná ze souborů (a opravy z ní zpět).
-  Záchranná síť: přehrávka `evaluation/replay` ve 4 jazycích stejná před a po.
+  Záchranná síť: přehrávka `evaluation/replay` ve 4 jazycích stejná před a po.~~ Hotovo 27.–28. 11. 2026 (`tools/i18n_migrate.mjs`,
+  `docs/i18n-simplify.md`, `i18n_export.mjs` a `i18n_import.mjs`). Zbývají drobné skupiny z `docs/i18n-simplify.md`:
+  stání napůl na chodníku (7), velká a malá písmena (9, 10 dvojic), skupina 10, popis stránky `page.streetCrossSections*`.
 - ~~Přejmenovat na logické anglické názvy: `pilot` → `app`, české názvy složek a souborů aplikace a nástrojů~~ (větev
   `english-names`, 27. 11. 2026: `znacky/` → `signs-CZ/`, `towns.json`, `states.json`, `towns/slovakia.js`, ilustrace, testy).
   ~~`evaluation/<česky>/` a `ZPRAVA.md` (spolu s archivací)~~ (27. 11. 2026: `evaluation/archive/`, anglické názvy,
@@ -511,13 +513,16 @@ Co rozhodne Bára, je označeno **(Bára)**.
     kolo. Kreslení jako u vozidel (kreslířka a kritička Sonnet, tři kola, náhled jednou montáží).~~ Hotovo 6. 12. 2026 (`docs/illustrations.md`).
   - ~~Zapojit nepoužité kresby Streetmixu~~ Hotovo 6. 12. 2026 (`docs/illustrations.md`): dodávka a náklaďák v pruzích, parklet,
     stánek, food truck, sloup vedení a sloupek u cyklopruhu jako předměty Návrhu, historická lampa, betonové svodidlo, taxík,
-    květiny v předzahrádkách. Zbývá: sloupy vedení (USA, Nový Zéland), sloupky u cyklopruhů a historické lampy z dat (značky
-    `power=pole`, `cycleway:*:separation`, `lamp_mount` přidat do dlaždic OSM, až se budou stavět znovu; historická lampa
+    květiny v předzahrádkách. Zbývá: sloupy vedení (USA, Nový Zéland) a historické lampy z dat (značky
+    `power=pole`, `lamp_mount` přidat do dlaždic OSM, až se budou stavět znovu; historická lampa
     podle stáří okolní zástavby?); rákosí do zeleně.
     Z recenze 6. 12. 2026: popisky výběrů (výška a vzhled lampy, materiál svodidla) opraveny; přesah nákladního kola v úzkém
     cyklopruhu a dveře taxíku k vnější polovině profilu nejsou chyby (Bára 6. 12. 2026: „jen život“).
     Bára 6. 12. 2026: dodávka, náklaďák a nové předměty Streetmixu se nehodí do stylu (malované, americké) → vlastní evropské
     a trochu realističtější kresby (`generic/van-*`, `lorry-*`, `own/`), hotovo 6. 12. 2026; auta a taxíky zůstávají.
+    ~~Oddělovače cyklopruhů z dat~~ Hotovo 7. 12. 2026 (`docs/illustrations.md`): šest druhů v editoru, z OSM
+    `cycleway:*:separation` (dlaždice ho už mají, klíče `cycleway:*` se drží). Zbývá: odstup (`cycleway:*:buffer`, hlavně
+    USA) kreslit jako šrafovaný pás mezi cyklopruhem a pruhem.
   - Projít i ostatní kresby Streetmixu, které používáme (chodci, auta, stromy, mobiliář), a upravit ty, které působí moc
     hranatě nebo divně (Bára 4. 12. 2026). Upravené zůstávají pod CC BY-SA 4.0 jako originály (zapsat do
     `LICENSES-AND-SOURCES.md`).

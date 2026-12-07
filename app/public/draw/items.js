@@ -172,7 +172,8 @@ export function drawItem(g, it, x, top, right) {
     case "food_truck": return sprite(g, `foodtruck-${right ? "right" : "left"}`, x, top);
     case "vendor": return sprite(g, "vendor-handcart", x, top, right);
     case "utility_pole": return sprite(g, `utility-pole-${right ? "left" : "right"}`, x, top);
-    case "lane_divider": return sprite(g, "bike-lane-divider", x, top);
+    // A cycle lane separator: a flexible post, or the look of it.style (types.js ITEM_STYLES; own/separator-*).
+    case "lane_divider": return sprite(g, it.style ? `separator-${it.style.replace("_", "-")}` : "bike-lane-divider", x, top);
     case "outdoor_seating": return sprite(g, "cafe-seating-occupied", x, top);
     case "hedge": {
       // A hedge seen along the street: a dense green block 1.3 m high and 0.8 m wide with a rounded top, not the small

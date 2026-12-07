@@ -1,0 +1,4 @@
+<svg viewBox="0 0 30 12" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lane separator bump (zebra / armadillo type): low black rubber hump with a yellow reflective band on the top, seen end-on. Own drawing, © Bára Soukupová, 2026, MIT. 1 px = 1 cm, height 9 cm, width 25 cm -->
+<path d="M2.5 12 L3.2 10 L9 5.2 L11.5 3 L16.5 3 L22 5.6 L26.8 10 L27.5 12Z" fill="#2b2e30"/><path d="M2.5 12 L3.2 10 L9 5.2 L11.5 3 L13 3 L7 8.6 L5.5 12Z" fill="#43484b"/><path d="M22 5.6 L26.8 10 L27.5 12 L24 12 L20.5 7Z" fill="#1d2022"/><path d="M6.8 7 L10.4 4 L11.5 3 L16.5 3 L18.6 4 L23.5 7Z" fill="#f0c32c"/><path d="M20 3.6 L16.5 3 L18.6 4 L23.5 7 L21 7Z" fill="#d1a51d"/>
+</svg>

@@ -56,9 +56,33 @@ export function sideTags(tags, side) {
       || (side === drivingLeft(tags) && isOnewayTags(tags) && tags["oneway:bicycle"] === "no" && !!cycle && cycle !== "no"),
     osmSide: side,
     bikeColor: COLOURS[tag(tags, `cycleway:${side}:surface:colour`, "cycleway:both:surface:colour", "cycleway:surface:colour")],
+    // What divides the cycle lane from the traffic: cycleway:<side>:separation (or its traffic-side key :left on the
+    // right side, :right on the left one; :both, or the side-less key where the side-less cycleway counts).
+    separation: separatorItem(tag(tags, `cycleway:${side}:separation`, `cycleway:${side}:separation:${side === "right" ? "left" : "right"}`,
+      "cycleway:both:separation", ...(generic ? ["cycleway:separation"] : []))),
     // Bus lane along this curb: busway:<side>=lane (old scheme: busway=lane for both sides).
     bus: ["lane", "opposite_lane"].includes(generic ? tag(tags, `busway:${side}`, "busway:both", "busway") : tag(tags, `busway:${side}`, "busway:both")),
   };
+}
+
+// The item of an OSM separation value (cycleway:*:separation, Bára 7. 12. 2026), or null: a flexible post (flex_post, the
+// most mapped), a "zebra" hump (bump, armadillo) with or without a post, a low separation kerb, a planter, a vertical
+// panel, a bollard, a concrete or steel barrier. Lines, a buffer, parking (parking_lane) and "no" draw nothing.
+const SEPARATORS = [
+  [/jersey|concrete/, { kind: "crash_barrier", concrete: true }], [/guard_rail/, { kind: "crash_barrier" }],
+  [/planter/, { kind: "lane_divider", style: "planter" }], [/vertical_panel/, { kind: "lane_divider", style: "panel" }],
+  [/(bump|armadillo).*flex_post|flex_post.*(bump|armadillo)/, { kind: "lane_divider", style: "bump_post" }],
+  [/kerb|curb|kurb/, { kind: "lane_divider", style: "kerb" }], [/bump|armadillo/, { kind: "lane_divider", style: "bump" }],
+  [/flex_post/, { kind: "lane_divider" }], [/bollard/, { kind: "bollard" }],
+];
+export function separatorItem(value) {
+  const v = String(value || "").toLowerCase();
+  return (v && SEPARATORS.find(([re]) => re.test(v))?.[1]) || null;
+}
+
+// The separator stands at the cycle lane's edge towards the traffic (the right side's lane lies at the low s).
+function addSeparator(x, item, side) {
+  if (item && !ORTHO_P.off?.has("separation")) (x.items ||= []).push({ ...item, f: side === "R" ? 0.9 : 0.1, along: 0, osm: true });
 }
 
 const BIKE_WIDTH = { cycle_lane: 1.5, advisory_cycle_lane: 1.5 }; // basic widths (Bára: the protective lane too 1.5 m)
@@ -392,7 +416,7 @@ export function splitRoadway(run, ctx) {
     const st = side === "L" ? sideL : sideR;
     const base = curbLane[side]?.dir || "forward";
     x.dir = st.contra ? flip(base) : base;
-    if (st.bikeColor) x.color = st.bikeColor;
+    if (st.bikeColor) x.color = st.bikeColor; addSeparator(x, st.separation, side);
   }
   // Bus lanes along the curb.
   for (const [side, st] of [["R", sideR], ["L", sideL]]) {

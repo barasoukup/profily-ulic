@@ -111,6 +111,9 @@ export const TRAM_BEDS = { panels: { label: t("types.concretePanels"), color: "#
 // The heights a street lamp can be given (item.h, m; Magdalena: 6–8 m usually, 4 m in narrow streets); the picture's
 // luminaire hangs at LAMP_H (m) when none is set.
 export const LAMP_HEIGHTS = [4, 5, 6, 8, 10];
+// The looks an item may have (it.style; none = the usual one): a historic lamp (6. 12. 2026), the separators of a cycle
+// lane besides the flexible post (7. 12. 2026: a "zebra" hump, a hump with a post, a low kerb, a planter, a panel).
+export const ITEM_STYLES = { lamp: ["historic"], lane_divider: ["bump", "bump_post", "kerb", "planter", "panel"] };
 export const LAMP_H = 8.75;
 
 // Turn arrows on a lane (segment.turn; OSM turn:lanes values joined by ";"): the words and their names, and the

@@ -17,6 +17,7 @@ const SPRITE_FILES = [
   // Drawings a design may add (types.js ITEMS) and the look of an item (a historic lamp, a concrete barrier): Streetmix's
   // names, our own pictures (OWN_FILES).
   "lamp-traditional-left", "lamp-traditional-right", "utility-pole-left", "utility-pole-right", "jersey-barrier-concrete", "bike-lane-divider",
+  "separator-bump", "separator-bump-post", "separator-kerb", "separator-planter", "separator-panel",
   "yerba-buena-parklet-left-v02", "yerba-buena-parklet-right-v02", "foodtruck-left", "foodtruck-right", "vendor-handcart",
   "flowers-red", "flowers-yellow", "flowers-blue", "flowers-white",
   ...["inbound", "outbound"].flatMap((d) => [`taxi-${d}-door-left`, `taxi-${d}-door-right`]),
@@ -26,6 +27,7 @@ const SPRITE_FILES = [
 // post, a parklet and flowers.
 const OWN_FILES = new Set([
   "lamp-traditional-left", "lamp-traditional-right", "utility-pole-left", "utility-pole-right", "jersey-barrier-concrete", "bike-lane-divider",
+  "separator-bump", "separator-bump-post", "separator-kerb", "separator-planter", "separator-panel",
   "yerba-buena-parklet-left-v02", "yerba-buena-parklet-right-v02", "foodtruck-left", "foodtruck-right", "vendor-handcart",
   "flowers-red", "flowers-yellow", "flowers-blue", "flowers-white",
 ]);

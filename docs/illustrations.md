@@ -59,3 +59,9 @@ Vozidla, mobiliář a ilustrace po městech (pravidla o ilustracích jsou v `CLA
   vedení, historická lampa, betonové svodidlo, sloupek, parklet a květiny. Skript `evaluation/street-items/draw.py` (food
   truck staví z `generic/van-inbound.svg`), přehled `evaluation/street-items/prehled.png`. Taxíky a auta zůstávají ze
   Streetmixu, kopie nahrazených kreseb Streetmixu jsou smazané.
+- Oddělovače cyklopruhů (Bára 7. 12. 2026): předmět „Oddělovač cyklopruhu“ (`lane_divider`) má kromě sloupku vzhled
+  (`style`, `types.js ITEM_STYLES`): zebra (pryžový práh), zebra se sloupkem, nízký obrubník, truhlík, směrovací deska;
+  kresby `app/public/own/separator-*.svg` (skript `evaluation/separators/draw.py`, přehled `prehled-asfalt.png`). Z OSM
+  (`cycleway:<strana>:separation`, `derive/lanes.js separatorItem`, vypínač `?off=separation`) se oddělovač postaví na okraj
+  cyklopruhu u jízdního pruhu; betonová zábrana a svodidlo jsou svodidlo, `bollard` sloupek (bollard), čáry, odstup
+  (`buffer`) a stání nic. Značek je zatím málo (taginfo 7. 12. 2026: asi 6 000 cest na světě, v Česku žádná).

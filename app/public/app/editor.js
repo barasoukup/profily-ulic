@@ -361,7 +361,7 @@ export function renderEditor(p) {
   row().append(items, signTags(s.signs, MAX_PER_PART, s.type, (list) => { if (list.length) s.signs = list; else delete s.signs; done(); }));
   ed.append(moreBox);
 }
-// The small select by an item's tag: a lamp's height or its historic look, a bike rack's direction (Magdalena), a crash
+// The small select by an item's tag: a lamp's height or its historic look, a cycle lane separator's kind, a bike rack's direction (Magdalena), a crash
 // barrier of steel or of concrete. Its options, the one chosen and how a choice is written to the item.
 function itemOption(it) {
   const toggle = (key) => (v) => { if (v) it[key] = true; else delete it[key]; };
@@ -371,6 +371,12 @@ function itemOption(it) {
     set: (v) => { delete it.h; delete it.style; if (v === "historic") it.style = v; else if (v) it.h = Number(v); },
   };
   if (it.kind === "bike_rack") return { label: tr("app.cycleStandOrientation"), value: it.along ? "along" : "", opts: [["", tr("app.acrossStreet")], ["along", tr("app.alongStreet")]], set: toggle("along") };
+  if (it.kind === "lane_divider") return {
+    label: tr("app.separatorKind"), value: it.style || "",
+    opts: [["", tr("app.separatorPost")], ["bump", tr("app.separatorBump")], ["bump_post", tr("app.separatorBumpPost")],
+      ["kerb", tr("app.separatorKerb")], ["planter", tr("app.separatorPlanter")], ["panel", tr("app.separatorPanel")]],
+    set: (v) => { if (v) it.style = v; else delete it.style; },
+  };
   if (it.kind === "crash_barrier") return { label: tr("app.barrierMaterial"), value: it.concrete ? "concrete" : "", opts: [["", tr("app.barrierSteel")], ["concrete", tr("app.barrierConcrete")]], set: toggle("concrete") };
   return null;
 }

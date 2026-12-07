@@ -29,6 +29,7 @@ export const FLAGS = [
   fix("nzkerbpark", "Nový Zéland: odhad stání z modelu nedává auta na obrubu (stání na chodníku je zakázáno, Road User Rule 6.14); jen ta v jízdní dráze.", "2026-12-02", "docs/countries/NZ.md"),
   fix("trackgap", "Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road).", "2026-12-02", "docs/countries/NZ.md"),
   fix("nzlowfloors", "Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů.", "2026-12-02", "docs/countries/NZ.md"),
+  fix("separation", "Oddělovač cyklopruhu z OSM (cycleway:*:separation): sloupek, zebra, zebra se sloupkem, nízký obrubník, truhlík, směrovací deska, sloupek (bollard) nebo betonové a ocelové svodidlo na okraji cyklopruhu u jízdního pruhu; čáry, odstup a stání nic (Bára 7. 12. 2026).", "2026-12-07", "docs/illustrations.md"),
   fix("busshoulder", "Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby.", "2026-11-23", "evaluation/france/ab/boulevards/REPORT.md"),
   fix("dcarterials", "Washington: tepny podle inventáře DDOT a ostrůvky vedle nich.", "2026-11-25", "evaluation/usa/arterials/REPORT.md"),
   fix("ddotfit", "Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky.", "2026-11-27", "evaluation/usa/ddot-fit/REPORT.md"),

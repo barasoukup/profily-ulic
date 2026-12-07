@@ -1,7 +1,7 @@
 // Checks a saved profile (from the browser's storage or a JSON file) before the app uses it: a broken
 // or edited file must not break the drawing. Unknown types and items are made harmless, numbers
 // that the drawing needs must be numbers, a part without a usable width is an error.
-import { TYPES, SOURCES, ITEMS, PARKING_USE, PARKING_POSITION, TRAM_BEDS, HDV_UNDER, UNDER_TYPES, PERMEABLE_TYPES, LAMP_HEIGHTS, isTurn } from "./types.js";
+import { TYPES, SOURCES, ITEMS, PARKING_USE, PARKING_POSITION, TRAM_BEDS, HDV_UNDER, UNDER_TYPES, PERMEABLE_TYPES, LAMP_HEIGHTS, ITEM_STYLES, isTurn } from "./types.js";
 import { SIGNS, signChoice, MAX_PER_PART } from "./signs.js";
 import { knownSources } from "./credits.js";
 import { COUNTRIES } from "./countries/index.js";
@@ -63,8 +63,9 @@ export function cleanProfile(p, what = "profil") {
     for (const it of s.items) {
       if ("h" in it && !(it.kind === "lamp" && LAMP_HEIGHTS.includes(it.h))) delete it.h;
       if ("along" in it && !(it.kind === "bike_rack" && it.along === true)) delete it.along;
-      // A historic lamp and a concrete crash barrier (6. 12. 2026); a historic lamp has no height of its own.
-      if ("style" in it && !(it.kind === "lamp" && it.style === "historic")) delete it.style;
+      // The look of an item (types.js ITEM_STYLES) and a concrete crash barrier (6. 12. 2026); a historic lamp has no
+      // height of its own.
+      if ("style" in it && !ITEM_STYLES[it.kind]?.includes(it.style)) delete it.style;
       if (it.style) delete it.h;
       if ("concrete" in it && !(it.kind === "crash_barrier" && it.concrete === true)) delete it.concrete;
     }

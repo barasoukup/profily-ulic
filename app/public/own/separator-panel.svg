@@ -1,0 +1,4 @@
+<svg viewBox="0 0 30 110" xmlns="http://www.w3.org/2000/svg">
+  <!-- Vertical red-white delineator panel (Leitbake) on a black rubber foot, seen from the front. Own drawing, © Bára Soukupová, 2026, MIT. 1 px = 1 cm, board 14 cm wide, 99 cm tall, total height 105 cm -->
+<path d="M8 9 L11 6 L19 6 L22 9 L22 105 L8 105Z" fill="#f1f1ec"/><path d="M8 17 L19 6 L19 6 L22 9 L22 15 L8 29Z" fill="#c4292c"/><path d="M8 41 L22 27 L22 39 L8 53Z" fill="#c4292c"/><path d="M8 65 L22 51 L22 63 L8 77Z" fill="#c4292c"/><path d="M8 89 L22 75 L22 87 L8 101Z" fill="#c4292c"/><path d="M16 105 L22 99 L22 105Z" fill="#c4292c"/><path d="M19 6 L22 9 L22 105 L19 105Z" fill="#000" fill-opacity=".14"/><rect x="8" y="9" width="1.2" height="96" fill="#fff" fill-opacity=".5"/><path d="M4 110 Q4 104.5 8.5 104.5 H21.5 Q26 104.5 26 110Z" fill="#3e4346"/><rect x="4" y="107.5" width="22" height="2.5" fill="#2b2e30"/><rect x="8.5" y="104.5" width="13" height="1.4" fill="#5a6064"/>
+</svg>
