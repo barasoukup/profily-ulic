@@ -1054,6 +1054,7 @@
  "types.asphalt": "asfalt",
  "types.bench": "Lavička",
  "types.bollard": "Sloupek",
+ "types.busBay": "Záliv zastávky",
  "types.busCycleLane": "Pruh pro BUS a cyklisty",
  "types.busLane": "Pruh BUS",
  "types.centralReserve": "Dělicí pás",

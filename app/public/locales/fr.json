@@ -1054,6 +1054,7 @@
  "types.asphalt": "enrobé",
  "types.bench": "Banc",
  "types.bollard": "Potelet",
+ "types.busBay": "Bus bay",
  "types.busCycleLane": "Voie bus-vélos",
  "types.busLane": "Voie bus",
  "types.centralReserve": "Terre-plein",

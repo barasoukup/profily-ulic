@@ -86,6 +86,26 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    (Napier) 4 → 2 and shoulders. `measure_change.mjs`: 1 change of 673, Slančíkovej in Nitra (14 m, 4 lanes on the
    orthophoto) back to 2 lanes and shoulders; by its width it is not told from Nezvalova, and the kerb model takes its moving
    cars for parked ones (tried, hence without the model). Control set unchanged. Secondary and above unchanged.
+   **A bus bay** (7. 12. 2026, **on**, `?off=busbay`; a user's report of 6. 12. 2026, Hodžova in Trenčín: two lanes of 3 m
+   and a stop's bay of some 2.7 m came out as two lanes of 4.1 m, on the live site as lanes of 3.27 and 4.73 m). The bay is
+   a part of the kind bus lane with the property `bay` (named "Bus bay", `types.busBay`, without the bus lane's sign; the
+   property is not kept by a shared link, as `hatched`). Two sources:
+   - *the lines on the orthophoto beside a stop of OSM* (`ortho/lanes.js splitBusBays`; a point `highway=bus_stop` within
+     15 m along the street and from 1 m inside to 8 m outside that kerb): a narrow piece (from 1.5 m) behind a line at that
+     kerb is the bay; a piece too wide for a lane (over 4.75 m), or a lane wider than the other lanes found by 1.2 m or
+     more, is a lane as wide as the others (3–4.25 m) and the bay the rest (at most 3.6 m); never a lane more than the rules
+     had. Before, a piece over 4.75 m dropped all the lines. This was why the live site and the local app differed on
+     Hodžova: the same code, but the kerb of the model lay 0.2 m apart on the two devices (the browser draws the model's
+     input on the GPU, `evaluation/replay/README.md`), so the piece beyond the centre line was 4.73 m (a lane, lines kept)
+     on one and 4.93 m (no lane, the rules' two lanes of 4.1 m) on the other. Now both give lane 3.27, lane 3.27, bay.
+   - *OSM's tag* `bus_bay=both|left|right` on the street (`derive/bus-bay.js busBaysByTag`), where the lines made none: a
+     shoulder of the rules at that kerb (1.5–3.6 m) is the bay, else what the kerbside lane has over 3.0 m, then what the
+     lanes beside it have (not lanes measured on the orthophoto), up to 2.5 m; under 1.5 m nothing changes. The OSM tiles
+     do not hold the tag yet (`tools/build_osm_tiles.mjs KEEP` has it since 7. 12. 2026; it applies once the tiles and packs
+     are rebuilt, `docs/osm.md`).
+   `measure_change.mjs`: 1 change of 673 (`sample:106`, Skuteckého in Banská Bystrica: lane 4.92 and shoulder 2.48 → bay
+   1.92, lane 3.00, shoulder 2.48; on the ZBGIS orthophoto a bay at that kerb by the stop of OSM, the zigzag of the opposite
+   stop at the other), the control set 0 changes, the Prague and Brno regression unchanged.
 6. **Estimated parallel parking** 2 m under § 25 of Act 361/2000 Coll.: when parking, a free traffic lane of at least 3 m
    must remain for each direction of travel. A two-way street gets it from 8 m of roadway on one side and from 10 m on both,
    a one-way street from 5 m and from 7 m; the lanes beside stay at least 3 m wide (as many as OSM counts). By a tram,

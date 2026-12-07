@@ -8,7 +8,7 @@ import { t, ucfirst } from "./i18n.js";
 // or sdílená zóna by its zone (Bára 2. 12. 2026: a living street's lane is no "jízdní pruh"; zones.js, the state's livingStreet).
 const ZONE_NAMES = { home: () => t("app.zoneHome"), shared: () => t("app.zoneShared"), pedestrian: () => t("app.zonePedestrian") };
 const ZONE_PARTS = new Set(["lane", "sharrow_lane", "access_road"]);
-export const partLabel = (s) => (s?.hatched ? t("types.hatchedArea")
+export const partLabel = (s) => (s?.hatched ? t("types.hatchedArea") : s?.bay && s.type === "bus" ? t("types.busBay")
   : ZONE_NAMES[s?.zone] && ZONE_PARTS.has(s.type) ? ZONE_NAMES[s.zone]() : TYPES[s?.type]?.label || s?.type);
 export const TYPES = {
   sidewalk: { label: t("common.sidewalk"), color: "#d6d1c4", raised: true, sprite: "people" },
@@ -179,6 +179,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {string} [bed] bed of a separate tram track (TRAM_BEDS)
  * @property {boolean} [withBus] a tram track the buses use too
  * @property {boolean} [hatched] a hatched strip of the roadway (krajnice drawn so)
+ * @property {boolean} [bay] a bus lane that is a stop's bay (derive/bus-bay.js): named so, without the bus lane's sign
  * @property {boolean|string} [permeable] permeable surface (SURFACES)
  * @property {string} [zone] a lane or a shared space in a zone: "home", "shared", "cycle", "cycleCars" (zones.js)
  */

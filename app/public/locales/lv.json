@@ -1054,6 +1054,7 @@
  "types.asphalt": "asfalts",
  "types.bench": "Sols",
  "types.bollard": "Stabiņš",
+ "types.busBay": "Bus bay",
  "types.busCycleLane": "Autobusu un velosipēdu josla",
  "types.busLane": "Autobusu josla",
  "types.centralReserve": "Sadalošā josla",

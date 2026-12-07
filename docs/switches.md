@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (81)
+## Opravy (výchozí zapnuto) (82)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -24,6 +24,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=bridgedeck` | zapnuto | Odhad končí na hraně mostovky. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
 | `?off=bridgewater` | zapnuto | Voda pod mostem a za krajním chodníkem mostu. | 2026-11-26 | `evaluation/archive/bridge-water/REPORT.md` |
 | `?off=busaxes` | zapnuto | Buspruh z bus:lanes cesty jedné vozovky v ploše vozovky se dvěma jednosměrnými cestami (Manchester Street, Christchurch). | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=busbay` | zapnuto | Zastávkový záliv autobusu u obruby jako pruh BUS: ze značky OSM bus_bay=both\|left\|right na ulici, nebo z čar na ortofotu u zastávky z OSM (úzký kus za čárou u obruby, kus širší než pruh nebo pruh o 1,2 m širší než ostatní; Trenčín, Hodžova, hlášení uživatele 6. 12. 2026). | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=busduo` | zapnuto | Vozovka jen pro autobusy je druhá polovina ulice (bulvár v Paříži). | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=busshoulder` | zapnuto | Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby. | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=buswaystreet` | zapnuto | Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue). | 2026-12-01 | `docs/countries/US.md` |

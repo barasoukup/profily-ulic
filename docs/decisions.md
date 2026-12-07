@@ -9,6 +9,14 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
 
 ### Odhad z ortofota a OSM (`ortho-osm.js`)
 
+- `?off=greennear` (7. 12. 2026, smazáno před sloučením, větev `bus-bay`): zeleň nebo zpevněná plocha úseku odhadu
+  (`rest`, `addNearThings`, `addBackground`, dělicí pás) podle podílu zelené jen ±5 m kolem řezu místo podél celého snímku
+  (asi 40 m), po hlášení z Hodžovy v Trenčíně. Regrese Prahy a Brna, složení za obrubami (praha cuzk12 / praha ipr10 / brno
+  cuzk12 / brno brno10): dnes 62 / 63 / 63 / 46 %, ±5 m se stejným prahem 0,1: 63 / 61 / 64 / 47 % (jedna sada o 2 p. b.
+  hůř), s prahem 0,2–0,5 hůř všude (až 56 / 53 / 55 / 41 %). `measure_change.mjs`: 61 z 673 řezů jinak (57 se změnou dílů,
+  33 o metr a víc: 11× víc zeleně, 9× míň, profil 15× delší a 9× kratší, až o 21 m), kontrolní sada 3 změny. Přínos se
+  neprokázal a změna hýbe koncem profilu oběma směry, proto smazáno. Vedlejší nález: nižší práh `GREEN_AREA` s dnešním
+  oknem 40 m vychází v regresi lépe (0,06: 64 / 64 / 63 / 48 %, 0,04: 66 / 64 / 63 / 50 %), viz `docs/backlog.md`.
 - `P.walkSatOn`, `P.walkSat`, `P.walkLight`, `P.walkYellow` (`?off=walksat`): konec chodníku tam, kde barva zesytí jako
   tráva (suchý trávník, ne zelený); světlo nebo žlutost proti stínu domu. Hold-out: +1 [−1, 2] p. b., nic. Vypnuté od
   19. 11. 2026 (`docs/backlog.md`, oddíl Chodník mezi obrubou a domem; `evaluation/ortho-osm/REPORT.md`).

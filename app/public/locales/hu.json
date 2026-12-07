@@ -1054,6 +1054,7 @@
  "types.asphalt": "aszfalt",
  "types.bench": "Pad",
  "types.bollard": "Poller",
+ "types.busBay": "Bus bay",
  "types.busCycleLane": "Busz- és kerékpársáv",
  "types.busLane": "Buszsáv",
  "types.centralReserve": "Elválasztó sáv",

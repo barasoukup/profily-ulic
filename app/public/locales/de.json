@@ -1054,6 +1054,7 @@
  "types.asphalt": "Asphalt",
  "types.bench": "Sitzbank",
  "types.bollard": "Poller",
+ "types.busBay": "Busbucht",
  "types.busCycleLane": "Bus- und Radfahrstreifen",
  "types.busLane": "Busfahrstreifen",
  "types.centralReserve": "Trennstreifen",

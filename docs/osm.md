@@ -22,6 +22,11 @@ dlaždicích.
 Přesné výběry jsou ve skriptu `tools/build_osm_data.sh`: ulice, parkování, stromy, nástupiště, mobiliář, bariéry
 (i obruby `barrier=kerb`), předzahrádky, budovy, zeleň, voda a plochy vozovek (`area:highway`). Overpass se nepoužívá.
 
+**Značka `bus_bay`** (záliv zastávky na ulici, 7. 12. 2026): `tools/build_osm_tiles.mjs` ji od 7. 12. 2026 drží (`KEEP`;
+export cest z `build_osm_data.sh` bere všechny značky v `other_tags`, tam se nic nemění). Dnešní dlaždice a balíky ji nemají:
+platí po přestavbě dlaždic a balíků každého státu (`tools/build_osm_data.sh`, `tools/pack_osm_tiles.mjs`; na webu týdenní
+obnova OSM, workflow OSM tiles). Aplikace ji čte v `derive/bus-bay.js` (`?off=busbay`).
+
 Od 15. 11. 2026 (Bára) jsou v dlaždicích **všechny budovy**, nejen ty s výškou nebo počtem podlaží; ty bez výšky
 jen do 60–90 m od silnice. V Česku zůstává hlavním zdrojem domů RÚIAN a technická mapa, OSM je tam kvůli místům
 bez technické mapy (`ortho-osm.js`) a kvůli zahraničí. U budov se drží i `start_date`, `roof:shape`,

@@ -1,0 +1,92 @@
+// A bus bay at the kerb (a user's report of 6. 12. 2026, Hodžova in Trenčín): from OSM's bus_bay tag (derive/bus-bay.js) and from
+// the orthophoto's lines beside a stop of OSM (ortho/lanes.js). ?off=busbay: neither. No network.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { busBaysByTag, baySides } from "../app/public/derive/bus-bay.js";
+import { P } from "../app/public/ortho-osm.js";
+
+const lanes = (...w) => [{ type: "sidewalk", width: 2 }, ...w.map((width, i) => ({ type: "lane", width, source: "osm", dir: i < w.length / 2 ? "backward" : "forward" })), { type: "sidewalk", width: 2 }];
+const shape = (segs) => segs.map((s) => `${s.type} ${s.width}${s.dir ? " " + s.dir : ""}`);
+
+test("bus_bay=right: dva pruhy po 4,1 m dají pruhy po 3 m a záliv 2,2 m u pravé obruby", () => {
+  const segs = lanes(4.1, 4.1);
+  assert.equal(busBaysByTag(segs, { bus_bay: "right" }, true), 1);
+  assert.deepEqual(shape(segs), ["sidewalk 2", "lane 3 backward", "lane 3 forward", "bus 2.2 forward", "sidewalk 2"]);
+});
+
+test("bus_bay: strana podle směru cesty, both na obou stranách", () => {
+  assert.deepEqual(baySides({ bus_bay: "left" }, true), { L: true, R: false });
+  assert.deepEqual(baySides({ bus_bay: "left" }, false), { L: false, R: true });
+  assert.deepEqual(baySides({ bus_bay: "both" }, false), { L: true, R: true });
+  assert.deepEqual(baySides({}, true), { L: false, R: false });
+  const segs = lanes(4.1, 4.1);
+  busBaysByTag(segs, { bus_bay: "left" }, false);
+  assert.equal(segs.at(-2).type, "bus");
+});
+
+test("bus_bay: pruh změřený z ortofota vedle se nemění, záliv bere jen pruh u obruby", () => {
+  const segs = lanes(3.27, 4.93);
+  segs[1].source = "orthophoto";
+  busBaysByTag(segs, { bus_bay: "right" }, true);
+  assert.deepEqual(shape(segs), ["sidewalk 2", "lane 3.27 backward", "lane 3 forward", "bus 1.93 forward", "sidewalk 2"]);
+});
+
+test("bus_bay: krajnice z pravidel u obruby je záliv; úzká vozovka zůstane bez zálivu; ?off=busbay nic", () => {
+  const sh = [{ type: "lane", width: 3.5, dir: "backward" }, { type: "lane", width: 3.5, dir: "forward" }, { type: "shoulder", width: 2.4, source: "estimate" }];
+  busBaysByTag(sh, { bus_bay: "right" }, true);
+  assert.deepEqual(shape(sh), ["lane 3.5 backward", "lane 3.5 forward", "bus 2.4 forward"]);
+  const narrow = lanes(3.2, 3.2);
+  assert.equal(busBaysByTag(narrow, { bus_bay: "both" }, true), 0);
+  assert.deepEqual(shape(narrow), shape(lanes(3.2, 3.2)));
+  P.off = new Set(["busbay"]);
+  try { const segs = lanes(4.1, 4.1); assert.equal(busBaysByTag(segs, { bus_bay: "right" }, true), 0); assert.equal(segs.length, 4); } finally { P.off = null; }
+});
+
+// ---- the bay read on the orthophoto beside a stop of OSM (ortho/lanes.js) ----
+import { applyLanes } from "../app/public/lanes-ortho.js";
+import { partLabel } from "../app/public/types.js";
+
+// A drawn carriageway [-half, half] (asphalt 100, lighter sidewalks) with dashed lines at the given t (as tests/lanes-ortho.test.js).
+function drawn(half, lines) {
+  const res = 0.1, t0 = -half - 6, nt = Math.round((2 * half + 12) / res), nu = 400, L = new Float32Array(nt * nu);
+  for (let j = 0; j < nu; j++) for (let i = 0; i < nt; i++) {
+    const t = t0 + (i + 0.5) * res, u = 20 - (j + 0.5) * res;
+    let v = Math.abs(t) > half ? 140 : 100;
+    for (const l of lines) if (Math.abs(t - l) < 0.07 && ((u + 40) % 9) < 3) v = 190;
+    L[j * nt + i] = v;
+  }
+  return { source: "ipr", st: { nt, nu, res, t0, L, fine: true } };
+}
+const road = (half) => ({ extent: [-half - 2, half + 2], segments: [{ type: "sidewalk", width: 2, source: "estimate" }, { type: "lane", width: half, source: "osm", dir: "backward" }, { type: "lane", width: half, source: "osm", dir: "forward" }, { type: "sidewalk", width: 2, source: "estimate" }],
+  runs: [{ code: 702, s: -40, e: -half }, { code: 701, s: -half, e: half }, { code: 702, s: half, e: 40 }] });
+const parts = (r) => r.segments.filter((s) => s.type !== "sidewalk");
+const about = (r, widths) => parts(r).every((s, i) => Math.abs(s.width - widths[i]) <= 0.11);
+
+test("ortofoto u zastávky: kus za středovou čárou širší než pruh (4,93 m) je pruh a záliv, ne zahozené čáry", () => {
+  const r = road(4.1);
+  assert.equal(applyLanes(r, drawn(4.1, [0.83]), { stops: [-7.6] }), 1);
+  assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane", "bus"]);
+  assert.ok(about(r, [3.27, 3.27, 1.66]), JSON.stringify(parts(r)));
+  const bay = parts(r).at(-1);
+  assert.equal(bay.dir, "forward");
+  assert.equal(bay.bay, true);
+  assert.equal(partLabel(bay), partLabel({ type: "bus", bay: true }));
+  assert.notEqual(partLabel(bay), partLabel({ type: "bus" }));
+});
+
+test("ortofoto u zastávky: pruh o 1,46 m širší než druhý (obruba modelu o 0,2 m blíž) dá tentýž záliv", () => {
+  const r = road(4);
+  applyLanes(r, drawn(4, [0.73]), { stops: [-7.6] });
+  assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane", "bus"]);
+  assert.ok(about(r, [3.27, 3.27, 1.46]), JSON.stringify(parts(r)));
+});
+
+test("ortofoto bez zastávky, se zastávkou u druhé obruby a s ?off=busbay: jako dřív", () => {
+  const wide = road(4.1), other = road(4), plain = road(4), off = road(4);
+  assert.equal(applyLanes(wide, drawn(4.1, [0.83])), 0); // 4.93 m is no lane: the rules' lanes stay
+  applyLanes(other, drawn(4, [0.73]), { stops: [7.6] });
+  applyLanes(plain, drawn(4, [0.73]));
+  P.off = new Set(["busbay"]);
+  try { applyLanes(off, drawn(4, [0.73]), { stops: [-7.6] }); } finally { P.off = null; }
+  for (const r of [other, plain, off]) { assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane"]); assert.ok(about(r, [3.27, 4.73])); }
+});

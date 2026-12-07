@@ -101,6 +101,7 @@ export const FLAGS = [
   fix("trim", "Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js).", "2026-11-26", null, "?trim=0"),
   fix("cyclebase", "Cyklopruh z OSM pod základní šířkou (hranu mu posunula čára z ortofota) si vezme šířku z přilehlého pruhu širšího než 3 m (Riccarton Road v Christchurchi).", "2026-12-02", null),
   fix("lanesfit", "Odhadnuté obruby (z ortofota nebo modelu) se rozestoupí, když mezi nimi nevycházejí pruhy z lanes=N po 2,75 m a stání či cyklopruhy z OSM; kam to limity dovolí (fasáda, chodník, bez okrajů pěších ploch), k dosahu OSM nebo k obrubě modelu (Eisenhowerstraße ve Welsu, Kent Terrace ve Wellingtonu).", "2026-12-02", null),
+  fix("busbay", "Zastávkový záliv autobusu u obruby jako pruh BUS: ze značky OSM bus_bay=both|left|right na ulici, nebo z čar na ortofotu u zastávky z OSM (úzký kus za čárou u obruby, kus širší než pruh nebo pruh o 1,2 m širší než ostatní; Trenčín, Hodžova, hlášení uživatele 6. 12. 2026).", "2026-12-07", "docs/profile-derivation.md"),
   fix("shelterpaved", "Úsek odhadu mezi obrubou a chodníkem (nebo domem), ve kterém stojí přístřešek zastávky z OSM (do 5 m od řezu podél ulice), je zpevněná plocha, i když je snímek podél ulice zelený (Trenčín, Hodžova; hlášení uživatele 6. 12. 2026).", "2026-12-07", "docs/profile-derivation.md"),
   fix("kerbout","Odhadnutá obruba ustoupí, když pruhy z OSM nevycházejí na 2,5 m a odhadnutý chodník vedle je širší než 3 m (Colombo Street v Christchurchi).", "2026-12-02", null),
 

@@ -1,1 +1,59 @@
-{}
+{
+ "bg": [
+  "types.busBay"
+ ],
+ "da": [
+  "types.busBay"
+ ],
+ "el": [
+  "types.busBay"
+ ],
+ "es": [
+  "types.busBay"
+ ],
+ "et": [
+  "types.busBay"
+ ],
+ "fi": [
+  "types.busBay"
+ ],
+ "fr": [
+  "types.busBay"
+ ],
+ "ga": [
+  "types.busBay"
+ ],
+ "hr": [
+  "types.busBay"
+ ],
+ "hu": [
+  "types.busBay"
+ ],
+ "it": [
+  "types.busBay"
+ ],
+ "lt": [
+  "types.busBay"
+ ],
+ "lv": [
+  "types.busBay"
+ ],
+ "mt": [
+  "types.busBay"
+ ],
+ "nl": [
+  "types.busBay"
+ ],
+ "pt": [
+  "types.busBay"
+ ],
+ "ro": [
+  "types.busBay"
+ ],
+ "sl": [
+  "types.busBay"
+ ],
+ "sv": [
+  "types.busBay"
+ ]
+}
