@@ -176,13 +176,13 @@ function drawPitchedRoof(hs) {
     box(d2 - 22, d2 + 22, top, z(d2) + 90, "#c46a4b");
     box(d2 - 30, d2 + 30, z(d2) + 80, z(d2) + 92, "#8d4a34");
   }
-  if (kind !== "church_house") { // a church has no chimney
+  if (kind !== "church_house" && kind !== "palace_house") { // a church has no chimney, a palace's are out of sight
     box(dc - 24, dc + 24, top, z(dc) + 100, "#c46a4b");
     box(dc - 32, dc + 32, z(dc) + 90, z(dc) + 102, "#8d4a34");
   }
   // A tenement in a row shows its tiled slope, not a bare gable: the neighbours cover it (Bára 2. 12. 2026).
   const rowSlope = kind === "pitched" && !f.roofRows && !tenementGable(kind, f.roofRows, f.flat);
-  poly([[0, top], [Math.min(ridge, EDGE), z(Math.min(ridge, EDGE)) - 12], [EDGE, z(EDGE) - 12], [EDGE, top]], rowSlope || ["cube_house", "villa_house", "socialist_realist", "brick_block", "burgher_house", "school_house", "church_house", "danish"].includes(kind) ? tint(tile[0], 1.08)
+  poly([[0, top], [Math.min(ridge, EDGE), z(Math.min(ridge, EDGE)) - 12], [EDGE, z(EDGE) - 12], [EDGE, top]], rowSlope || ["cube_house", "villa_house", "socialist_realist", "brick_block", "burgher_house", "palace_house", "school_house", "church_house", "danish"].includes(kind) ? tint(tile[0], 1.08)
     : tenementGable(kind, f.roofRows, f.flat) ? tint(wall, 1.04) : shade, outline); // a hipped roof shows its slope; a tenement's gable is its plastered wall
   const slab = (d0, d1) => {
     poly([[d0, z(d0)], [d1, z(d1)], [d1, z(d1) + 30], [d0, z(d0) + 30]], tile[0]);
@@ -210,7 +210,7 @@ function drawPitchedRoof(hs) {
     dot(da, top + 80, 24, "#f6f4ee");
     dot(da, top + 80, 17, GLASS);
   } else if (kind === "cube_house") {} // the low hipped roof of the cube has no gable
-  else if (kind === "school_house" || kind === "church_house") { // rows of tiles (slates on a church), no gable
+  else if (kind === "school_house" || kind === "church_house" || kind === "palace_house") { // rows of tiles (slates on a church and a palace), no gable
     for (let zr = top + 40; zr < z(Math.min(ridge, EDGE)) - 30; zr += 34) box((zr - top - 12) / P + 8, EDGE, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });
   } else if (kind === "brick_block") { // rows of tiles and a second chimney
     for (let zr = top + 40; zr < z(Math.min(ridge, EDGE)) - 30; zr += 34) box((zr - top - 12) / P + 8, EDGE, zr, zr + 4, tile[1], { "fill-opacity": 0.35 });

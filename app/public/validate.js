@@ -14,7 +14,7 @@ const EDGE_KINDS = new Set(["building", "structure", "garden", "green", "water",
 // The looks of profile.js BUILDING_STYLES (tests/buildings.test.js checks they match); the old names of saved files are
 // turned into these first (legacy-ids.js).
 export const EDGE_STYLES = new Set(["pitched", "socialist_realist", "brick_block", "postwar", "functionalist", "panel", "modern", "office_block", "town_house", "villa_house", "cube_house", "new_house",
-  "village_house", "burgher_house", "school_house", "church_house", "garage_house", "hall",
+  "village_house", "burgher_house", "school_house", "church_house", "palace_house", "garage_house", "hall",
   "haussmann", "mediterranean", "azulejo", "galeria", "malta", "cypriot", "brick", "gable", "danish", "stenstad", "wooden", "puukaupunki", "tallinnamaja", "hanseatic",
   "bayrow", "porchrow", "framehouse", "brickblock", "slab", "podium", "glasstower", "mainstreet", "stripmall", "brownstone", "tenement", "tripledecker", "baygable", "victorian"]);
 

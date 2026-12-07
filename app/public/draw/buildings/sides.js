@@ -36,7 +36,7 @@ function drawTenementSide(hs) {
   box(-18, EDGE, f.ground - 30, f.ground - 18, shade);
   // Main cornice in three steps, the wall's colour lightened, with its shadow on the wall.
   const corn = tint(wall, 1.15);
-  if (kind === "pitched" || kind === "burgher_house") {
+  if (kind === "pitched" || kind === "burgher_house" || kind === "palace_house") {
     // Under the cornice the frieze, a shade lighter, over an architrave line; consoles carry the cornice.
     const zf = top - 58 - Math.min(60, f.storey * 0.17);
     box(0, EDGE, zf, top - 58, tint(wall, 1.07));
@@ -47,6 +47,13 @@ function drawTenementSide(hs) {
   box(-14, EDGE, top - 58, top - 44, corn, outline);
   box(-28, EDGE, top - 44, top - 22, corn, outline);
   box(-44, EDGE, top - 22, top, corn, outline);
+  if (kind === "palace_house") {
+    // A palace (the Louvre on Rue de Rivoli): string courses between the upper floors, a balustrade over the cornice.
+    for (let k = 2; k < hs.full; k++) box(-10, EDGE, hs.floorZ(k) - 14, hs.floorZ(k), trim, outline);
+    box(-30, EDGE, top, top + 14, corn, outline);
+    for (let d = -18; d < EDGE; d += 26) box(d, d + 12, top + 14, top + 66, corn, outline);
+    box(-34, EDGE, top + 66, top + 82, corn, outline);
+  }
 }
 
 function drawModernSide(hs) {

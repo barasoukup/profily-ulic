@@ -438,9 +438,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   nechtěla mít viditelný.
 
 ## Ilustrace domů
-- Monumentální stavby (Bára 7. 12. 2026, Rue de Rivoli): Louvre (OSM `building=castle`, 3 podlaží, půdorys 4,7 ha) se kreslí jako
+- ~~Monumentální stavby (Bára 7. 12. 2026, Rue de Rivoli): Louvre (OSM `building=castle`, 3 podlaží, půdorys 4,7 ha) se kreslí jako
   malý dům se sedlovou střechou a komínem, 10,5 m. Chybí vzhled paláce (kamenné průčelí, vysoká okna, mansarda nebo pavilony)
-  a vyšší podlaží velkých veřejných staveb (zámek, palác, muzeum, radnice, kostel); `house-looks.js`, `floors.js`.
+  a vyšší podlaží velkých veřejných staveb (zámek, palác, muzeum, radnice, kostel); `house-looks.js`, `floors.js`.~~ palác a zámek
+  hotové 7. 12. 2026 (`palace_house`, `docs/buildings.md`); muzeum, radnice a jiné velké veřejné stavby zatím ne.
 
 ## Licence ke kontrole
 - **Boston:** Street Edges (`basemap_IPS` 15) nejsou samostatná datová sada Analyze Boston; PDDL je z položky ArcGIS „Basemap“

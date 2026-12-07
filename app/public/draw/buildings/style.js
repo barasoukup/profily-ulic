@@ -5,7 +5,7 @@ import { PANEL_SCORE, panelScore, smallHouse, strictSlab } from "../../house-loo
 import { t as tr } from "../../i18n.js";
 import { offOf } from "../../flags.js";
 import { newId } from "../../legacy-ids.js";
-import { buildingHeight, heightFloors } from "./info.js";
+import { buildingHeight, heightFloors, PALACE_TYPES } from "./info.js";
 
 const off = offOf("PROFILY_OPTS");
 // Prague buildings are drawn from the side (we look along the street): the outline tells the type.
@@ -20,7 +20,7 @@ export const BUILDING_STYLES = {
   panel: tr("profile.prefabPanelBlock"), modern: tr("profile.modernApartmentBuilding"), office_block: tr("profile.officeBuilding"), town_house: tr("profile.townHouse"),
   brick_block: tr("profile.brickBlockFlats1950s"), postwar: tr("profile.postwarBlockFlats"), villa_house: tr("profile.villaOlderFamilyHouse"), cube_house: tr("profile.familyHouse1960s80s"), new_house: tr("profile.newFamilyHouse"),
   village_house: tr("profile.villageHouseGableStreet"), burgher_house: tr("profile.burgherHouseTownSquare"), school_house: tr("profile.school"),
-  church_house: tr("profile.church"), garage_house: tr("profile.garage"), hall: tr("profile.hall"),
+  church_house: tr("profile.church"), palace_house: tr("profile.palace"), garage_house: tr("profile.garage"), hall: tr("profile.hall"),
   // The regional looks of Europe's old houses (house-looks.js, docs/house-types-europe.md; Bára 23. 11. 2026), given by
   // the states' houseLook; by hand anywhere. The gabled ones (stit, hanza) only with ?gable=1 (LOOKS.gables).
   haussmann: tr("profile.haussmannBuilding"), mediterranean: tr("profile.mediterraneanTownHouse"), azulejo: tr("profile.portugueseHouseAzulejoTiles"),
@@ -37,7 +37,7 @@ export const BUILDING_STYLES = {
 };
 // The gabled looks draw a licence Bára has yet to approve: offered by hand only with ?gable=1.
 export const GABLE_LOOKS = new Set(["gable", "hanseatic"]);
-export const BASE_STYLE = { socialist_realist: "pitched", brick_block: "pitched", burgher_house: "pitched", office_block: "panel", villa_house: "town_house", cube_house: "town_house", new_house: "town_house", village_house: "town_house",
+export const BASE_STYLE = { socialist_realist: "pitched", brick_block: "pitched", burgher_house: "pitched", palace_house: "pitched", office_block: "panel", villa_house: "town_house", cube_house: "town_house", new_house: "town_house", village_house: "town_house",
   // The regional looks: four drawings of their own (stredomori, cihla, drevo) and the tenement's (sikma).
   haussmann: "pitched", stenstad: "pitched", mediterranean: "mediterranean", azulejo: "mediterranean", galeria: "mediterranean", malta: "mediterranean", cypriot: "mediterranean",
   brick: "cihla", gable: "cihla", danish: "cihla", hanseatic: "cihla", wooden: "drevo", puukaupunki: "drevo", tallinnamaja: "drevo",
@@ -48,6 +48,8 @@ const HOUSE_TYPES = new Set(["house", "detached", "semidetached_house", "terrace
 const FAMILY_TYPES = new Set(["house", "detached", "semidetached_house", "terrace", "bungalow", "villa"]);
 const FARM_TYPES = new Set(["farm", "farmhouse"]);
 const CHURCH_TYPES = new Set(["church", "cathedral", "chapel", "religious", "synagogue", "mosque", "temple", "monastery"]);
+// A palace or a castle (OSM building=palace, castle, info.js PALACE_TYPES; Bára 7. 12. 2026, the Louvre on Rue de Rivoli
+// drawn as a small house): a stone facade of tall floors under a slate roof. ?off=palace: drawn as before.
 const SCHOOL_TYPES = new Set(["school", "kindergarten"]);
 const GARAGE_TYPES = new Set(["garage", "garages", "carport"]);
 const HALL_TYPES = new Set(["retail", "supermarket", "industrial", "manufacture", "warehouse", "hangar", "sports_hall", "service", "commercial_hall"]);
@@ -110,6 +112,7 @@ function derivedStyle(info) {
   // (Bára 4. 12. 2026: "pokud o domu nic nevíme, tak kresleme nějaký drobný. nejčastější domy jdou dvoupatrové rodinné").
   if (unknownHouse(info)) return familyKind(info);
   if (CHURCH_TYPES.has(info?.type)) return "church_house"; // OSM: a church, chapel, synagogue
+  if (PALACE_TYPES.has(info?.type) && !off("palace")) return "palace_house";
   if ((HALL_TYPES.has(info?.type) || big || (info?.iprKind === 3 && info?.area >= HALL_AREA / 4)) && !(cornice > 2) && roof !== "pitched") return "hall";
   if (GARAGE_TYPES.has(info?.type) || info?.garage) return "garage_house"; // OSM garages, RÚIAN garáž
   if (SCHOOL_TYPES.has(info?.type)) return "school_house";

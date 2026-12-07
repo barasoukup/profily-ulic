@@ -101,7 +101,7 @@ function drawTownGroundFloor(hs) {
   dot(94 + dd, z0 + doorH * 0.4, 5, "#f2d27a");
   }
   if (kind === "haussmann") {}
-  else if (kind === "pitched" || kind === "burgher_house" || kind === "stenstad" || kind === "danish" || kind === "hanseatic" || med) { arch(65 + dd, doorH + 10, 49, kind === "hanseatic" ? "#bdb6a4" : FRAME); arch(65 + dd, doorH + 10, 41, GLASS); } // arched transom
+  else if (kind === "pitched" || kind === "burgher_house" || kind === "palace_house" || kind === "stenstad" || kind === "danish" || kind === "hanseatic" || med) { arch(65 + dd, doorH + 10, 49, kind === "hanseatic" ? "#bdb6a4" : FRAME); arch(65 + dd, doorH + 10, 41, GLASS); } // arched transom
   else if (brick) { box(16 + dd, 114 + dd, z0 + doorH + 10, z0 + doorH + 50, WF); box(24 + dd, 106 + dd, z0 + doorH + 14, z0 + doorH + 46, GLASS); } // a top light
   else if (kind === "wooden") {
     // The little porch (farstukvist): two posts and a gabled roof over the door, seen from the front.

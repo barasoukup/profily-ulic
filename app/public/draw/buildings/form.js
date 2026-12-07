@@ -10,9 +10,9 @@ import { offOf } from "../../flags.js";
 
 const off = offOf("PROFILY_OPTS");
 
-const STOREY = { pitched: 360, socialist_realist: 330, brick_block: 300, postwar: 290, burgher_house: 330, school_house: 380, church_house: 1000, garage_house: 260, functionalist: 310, modern: 300, panel: 280, office_block: 330, town_house: 300, villa_house: 300, cube_house: 280, new_house: 280, village_house: 280, hall: 700,
+const STOREY = { pitched: 360, socialist_realist: 330, brick_block: 300, postwar: 290, burgher_house: 330, palace_house: 560, school_house: 380, church_house: 1000, garage_house: 260, functionalist: 310, modern: 300, panel: 280, office_block: 330, town_house: 300, villa_house: 300, cube_house: 280, new_house: 280, village_house: 280, hall: 700,
   haussmann: 330, mediterranean: 340, azulejo: 320, galeria: 330, malta: 360, cypriot: 380, brick: 310, gable: 310, danish: 300, stenstad: 330, wooden: 270, puukaupunki: 290, tallinnamaja: 290, hanseatic: 320 }; // typical storey (cm); a hall is one tall storey
-const DEFAULT_FLOORS = { pitched: 5, socialist_realist: 5, brick_block: 4, postwar: 5, burgher_house: 3, school_house: 3, church_house: 1, garage_house: 1, functionalist: 6, modern: 6, panel: 8, office_block: 5, town_house: 1, villa_house: 2, cube_house: 2, new_house: 2, village_house: 1, hall: 1,
+const DEFAULT_FLOORS = { pitched: 5, socialist_realist: 5, brick_block: 4, postwar: 5, burgher_house: 3, palace_house: 3, school_house: 3, church_house: 1, garage_house: 1, functionalist: 6, modern: 6, panel: 8, office_block: 5, town_house: 1, villa_house: 2, cube_house: 2, new_house: 2, village_house: 1, hall: 1,
   haussmann: 7, mediterranean: 5, azulejo: 4, galeria: 5, malta: 3, cypriot: 2, brick: 4, gable: 4, danish: 5, stenstad: 5, wooden: 2, puukaupunki: 1, tallinnamaja: 3, hanseatic: 3 };
 const PITCH = Math.tan((40 * Math.PI) / 180);
 export const RIDGE = 260; // ridge of a family house, from its street facade (cm)
@@ -22,10 +22,10 @@ export const ARCADE_D = 260; // how far the drawn arcade reaches from the facade
 // Roof pitch of the family houses: the low hipped roof of the "cube", the steep one of a new house.
 const deg = (a) => Math.tan((a * Math.PI) / 180);
 // A tenement's roof is lower than 40° (Bára 2. 12. 2026, photos of Prague's rows): 33°.
-const ROOF_PITCH = { pitched: deg(off("ridgeoutside") ? 40 : 33), cube_house: deg(18), new_house: deg(38), burgher_house: deg(52), church_house: deg(55),
+const ROOF_PITCH = { pitched: deg(off("ridgeoutside") ? 40 : 33), cube_house: deg(18), new_house: deg(38), burgher_house: deg(52), palace_house: deg(22), church_house: deg(55),
   mediterranean: deg(20), azulejo: deg(22), galeria: deg(28), cypriot: deg(18), danish: deg(45), stenstad: deg(30), wooden: deg(35), puukaupunki: deg(27), tallinnamaja: deg(27) };
 // The ground floor of the regional looks: Haussmann's shop floor with its entresol, the Hanseatic house's hall.
-const GROUND_K = { haussmann: 1.5, stenstad: 1.2, mediterranean: 1.2, azulejo: 1.2, galeria: 1.2, malta: 1.1, cypriot: 1, brick: 1.2, gable: 1.2, danish: 1.1, hanseatic: 1.4, wooden: 1, puukaupunki: 1, tallinnamaja: 1 };
+const GROUND_K = { palace_house: 1.15, haussmann: 1.5, stenstad: 1.2, mediterranean: 1.2, azulejo: 1.2, galeria: 1.2, malta: 1.1, cypriot: 1, brick: 1.2, gable: 1.2, danish: 1.1, hanseatic: 1.4, wooden: 1, puukaupunki: 1, tallinnamaja: 1 };
 // A family house's ridge lies within the 4 m strip (the small wooden houses too); a tenement's deeper.
 export const SMALL_RIDGE = new Set(["wooden", "puukaupunki"]);
 // A canal house's raised ground floor over its stoep (every other house, by its place).
@@ -63,7 +63,7 @@ export const tenementGable = (kind, roofRows, flat) => off("ridgeoutside") && (k
 // windows): the attic's knee wall over the top floor's ceiling, added to the wall's height (cm at the look's own storey,
 // scaled with it). About 1.5 m on a Prague tenement from the window head to the cornice's underside (an architrave line,
 // the frieze, the cornice on its consoles).
-const FRIEZE = { pitched: 145, burgher_house: 130, socialist_realist: 180, brick_block: 25, haussmann: 75, stenstad: 115, mediterranean: 45, azulejo: 45, malta: 20,
+const FRIEZE = { pitched: 145, burgher_house: 130, palace_house: 160, socialist_realist: 180, brick_block: 25, haussmann: 75, stenstad: 115, mediterranean: 45, azulejo: 45, malta: 20,
   cypriot: 20, brick: 65, danish: 80 };
 // A house of North America (houses-america.js): its first floor over its base, the known height setting the storey.
 function americaForm(info, kind) {

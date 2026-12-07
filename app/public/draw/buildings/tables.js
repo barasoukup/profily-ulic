@@ -4,7 +4,7 @@ import { AMERICA_PALETTES } from "../../houses-america-spec.js";
 // Side windows: width and gap (cm), sill and height as a share of the storey.
 export const WINDOWS = { pitched: { w: 85, gap: 60, sill: 0.24, h: 0.56 }, panel: { w: 120, gap: 50, sill: 0.3, h: 0.45 },
   town_house: { w: 85, gap: 70, sill: 0.3, h: 0.45 }, functionalist: { w: 110, gap: 60, sill: 0.3, h: 0.5 }, modern: { w: 120, gap: 40, sill: 0.05, h: 0.8 }, hall: {},
-  socialist_realist: { w: 90, gap: 70, sill: 0.28, h: 0.52 }, brick_block: { w: 100, gap: 80, sill: 0.3, h: 0.47 }, postwar: { w: 130, gap: 50, sill: 0.33, h: 0.45 }, burgher_house: { w: 80, gap: 90, sill: 0.3, h: 0.45 }, villa_house: { w: 90, gap: 70, sill: 0.3, h: 0.47 }, cube_house: { w: 140, gap: 60, sill: 0.32, h: 0.42 },
+  socialist_realist: { w: 90, gap: 70, sill: 0.28, h: 0.52 }, brick_block: { w: 100, gap: 80, sill: 0.3, h: 0.47 }, postwar: { w: 130, gap: 50, sill: 0.33, h: 0.45 }, burgher_house: { w: 80, gap: 90, sill: 0.3, h: 0.45 }, palace_house: { w: 120, gap: 130, sill: 0.2, h: 0.6 }, villa_house: { w: 90, gap: 70, sill: 0.3, h: 0.47 }, cube_house: { w: 140, gap: 60, sill: 0.32, h: 0.42 },
   new_house: { w: 110, gap: 50, sill: 0.1, h: 0.72 }, village_house: { w: 70, gap: 90, sill: 0.32, h: 0.4 },
   // The regional looks (docs/house-types-europe.md): French windows to the floor in Paris and the south, the big sash
   // windows of the North Sea close together, small ones in the Hanseatic and wooden houses.
@@ -14,7 +14,7 @@ export const WINDOWS = { pitched: { w: 85, gap: 60, sill: 0.24, h: 0.56 }, panel
   stenstad: { w: 100, gap: 90, sill: 0.27, h: 0.56 }, wooden: { w: 90, gap: 110, sill: 0.32, h: 0.45 }, puukaupunki: { w: 90, gap: 100, sill: 0.33, h: 0.47 },
   tallinnamaja: { w: 90, gap: 80, sill: 0.3, h: 0.5 }, hanseatic: { w: 80, gap: 80, sill: 0.3, h: 0.48 } };
 // Roof coverings of the family houses: the cube's sheet or fibre-cement, the new house's anthracite concrete tiles.
-export const ROOF_OF = { cube_house: ["#7a7f84", "#5c6065"], new_house: ["#44474b", "#2e3033"], church_house: ["#4f5d6b", "#36414c"], // slate
+export const ROOF_OF = { cube_house: ["#7a7f84", "#5c6065"], new_house: ["#44474b", "#2e3033"], church_house: ["#4f5d6b", "#36414c"], palace_house: ["#55606b", "#3b444d"], // slate
   // The regional looks: Roman tiles of the south, Galicia's slate, the North Sea's black glazed tiles, the Hanseatic
   // red tiles; more by the house (ROOF_PICK).
   haussmann: ["#8d969b", "#6c757a"], mediterranean: ["#c0673f", "#9a4c30"], azulejo: ["#c0673f", "#9a4c30"], cypriot: ["#c0673f", "#9a4c30"],
@@ -51,6 +51,8 @@ export const PALETTES = {
   burgher_house: ["#f0d58f", "#e9b9a6", "#f2ece0", "#b9cfb4", "#e7c7a0"],
   school_house: ["#e8d6a8", "#e2c9b0", "#dfe0d6"],
   church_house: ["#efe9da", "#e9dcbf"],
+  // Palaces and castles: the warm limestone of the Louvre.
+  palace_house: ["#dccba5", "#d8c8a4", "#e3d5b4"],
   garage_house: ["#bdb8ae", "#c9c3b5", "#a9aaa5"],
   villa_house: ["#efd29a", "#ece4d2", "#e6bfa9", "#dfe3d3"],
   // The "cube": brizolit, the rough grey, beige or ochre render of the 1960s–80s.

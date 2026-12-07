@@ -86,3 +86,12 @@ Severní Amerika má 14 vlastních vzhledů (`houses-america.js`, výběr `house
 Vzhled domu čte všechny budovy OSM, i bez podlaží a výšky, ve všech státech (`?off=vsedomy` jen dřívější; `evaluation/archive/all-buildings/REPORT.md`);
 registr budov má přednost. Panelák jen z tvaru bloku bez podlaží a druhu se nedělá, dům v řadě bez podlaží je ve Flandrech cihlový městský.
 Sada mobiliáře smí mít vlastní lampu do 5 m (`lamp-post-top`, světlo `data-light` ve zvolené výšce, `profile.js postTopLamp`): Washington svůj glóbus, Boston je připravený.
+
+## Palác a zámek (7. 12. 2026)
+
+- Bára 7. 12. 2026 (Rue de Rivoli): Louvre (OSM `building=castle`, 3 podlaží) se kreslil jako malý dům se sedlovou střechou
+  a komínem, 10,5 m. Nový vzhled `palace_house` („palác nebo zámek“) pro OSM `building=palace` a `castle` podle fotky průčelí
+  Louvru do Rue de Rivoli (Commons): teplý vápenec, bosované přízemí s okny do oblouku, okna prvního patra s trojúhelníkovými
+  frontony, římsy mezi patry, balustráda nad hlavní římsou, nízká břidlicová střecha bez komínů. Podlaží 5,5 m i ve výšce
+  z počtu podlaží (`draw/buildings/info.js PALACE_TYPES`), Louvre tak má 16,5 m. Vypínač `?off=palace` (dřívější kresba).
+- Neověřeno na českých zámcích a hradech (`building=castle` mají i menší venkovské zámky).

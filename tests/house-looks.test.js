@@ -42,7 +42,7 @@ test("jinde poválečný bytový dům, před 1946 funkcionalistický, po 1990 mo
   at("prague");
   assert.equal(buildingStyle(HOUSES[1975], "postwar"), "postwar");
   assert.ok(BUILDING_STYLES.postwar);
-  assert.equal(Object.keys(BUILDING_STYLES).length, 46);
+  assert.equal(Object.keys(BUILDING_STYLES).length, 47); // with palace_house (7. 12. 2026)
 });
 
 // The regional looks of Europe's old houses (docs/house-types-europe.md, house-looks.js; Bára 23. 11. 2026): a state's
@@ -214,4 +214,17 @@ test("malý dům o samotě bez dalších údajů je rodinný dům", () => {
     assert.notEqual(buildingStyle(alone(120, { type: "office" })), "villa_house", id);
   }
   setCity("prague");
+});
+
+test("palác a zámek (OSM palace, castle): vlastní vzhled s vysokými podlažími; ?off=palace jako dřív (Louvre v Rue de Rivoli)", async () => {
+  const { buildingHeight } = await import("../app/public/draw/buildings/info.js");
+  const louvre = { type: "castle", levels: 3, area: 46679, km: 1 };
+  assert.equal(buildingStyle(louvre), "palace_house");
+  assert.equal(buildingHeight(louvre), 16.5);
+  assert.equal(buildingHeight({ ...louvre, type: "apartments" }), 10.5);
+  globalThis.PROFILY_OPTS = { off: "palace" };
+  try {
+    assert.notEqual(buildingStyle(louvre), "palace_house");
+    assert.equal(buildingHeight(louvre), 10.5);
+  } finally { delete globalThis.PROFILY_OPTS; }
 });

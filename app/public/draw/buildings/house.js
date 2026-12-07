@@ -99,8 +99,13 @@ function addWindowHelpers(hs) {
     if (kind === "villa_house" || kind === "socialist_realist") box(d - 20, d + w + 20, z - 12, z + h + 22, trim, outline); // the window surround (šambrána)
     if (kind === "socialist_realist") box(d - 30, d + w + 30, z + h + 22, z + h + 34, tint(trim, 0.95), outline); // and a little cornice over it
     if (wood) box(d - 16, d + w + 16, z - 12, z + h + 26, "#f6f4ee", outline); // the white boards round a wooden window
-    if (med || kind === "stenstad" || kind === "haussmann") box(d - 14, d + w + 14, z - 10, z + h + 16, tint(wall, 1.08)); // the surround a shade lighter
+    if (med || kind === "stenstad" || kind === "haussmann" || kind === "palace_house") box(d - 14, d + w + 14, z - 10, z + h + 16, tint(wall, 1.08)); // the surround a shade lighter
     if (brick) box(d - 10, d + w + 10, z + h + 7, z + h + 24, "#d8cfb5"); // a sandstone lintel
+    if (kind === "palace_house" && z > f.ground) { // a palace's upper window (the Louvre on Rue de Rivoli): a hood over it,
+      box(d - 26, d + w + 26, z + h + 18, z + h + 30, trim, outline); // a pediment over the first floor's
+      if (z < f.ground + f.storey) poly([[d - 26, z + h + 30], [d + w + 26, z + h + 30], [d + w / 2, z + h + 30 + Math.min(55, w * 0.4)]], trim, outline);
+    }
+    if (kind === "palace_house" && z < f.ground) { hs.arch(d + w / 2, z + h + 7, w / 2 + 7, WF); hs.arch(d + w / 2, z + h + 7, w / 2, GLASS); } // arched, below
     box(d - 7, d + w + 7, z - 7, z + h + 7, WF);
     box(d, d + w, z, z + h, lit ? LIT : GLASS);
     poly([[d + w * 0.5, z + h], [d + w, z + h], [d + w, z + h * 0.55]], lit ? "#f8e7b5" : GLINT);
@@ -114,7 +119,7 @@ function addWindowHelpers(hs) {
       box(d - 4, d + w + 4, z + h * 0.3 - 4, z + h * 0.3, "#2b2d2f");
       box(d - 4, d + w + 4, z + 4, z + 7, "#2b2d2f");
       for (let dd = d; dd <= d + w; dd += 10) box(dd - 1.2, dd + 1.2, z, z + h * 0.3, "#2b2d2f");
-    } else if ((luck === 2 || luck === 9 || luck === 11 || n === 3) && !lit && !hs.noBox) {
+    } else if ((luck === 2 || luck === 9 || luck === 11 || n === 3) && !lit && !hs.noBox && kind !== "palace_house") {
       box(d - 4, d + w + 4, z - 28, z - 12, "#9b6a45");
       for (let i = 0; i < 4; i++) dot(d + 6 + (i * (w - 12)) / 3, z - 6, 9, i % 2 ? "#e2607a" : "#6fae4f");
     } else if (luck === 7) { // a net curtain with a wavy hem

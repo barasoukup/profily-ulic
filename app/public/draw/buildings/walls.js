@@ -47,7 +47,7 @@ export function drawWall(hs) {
     else for (let z = z0 + 15; z < top; z += 15) box(0, EDGE, z - 0.8, z + 0.8, tint(wall, 0.84));
     box(0, 22, z0 + 30, top, "#f6f4ee"); // the white corner board at the street (the house does not turn at the cut)
   }
-  if (kind === "haussmann") { // the rusticated shop floor and entresol: light stone, joints every 40 cm
+  if (kind === "haussmann" || kind === "palace_house") { // the rusticated shop floor (a palace's ground floor) and entresol: light stone, joints every 40 cm
     const RS = tint(wall, 1.04);
     box(0, EDGE, 40, f.ground - 24, RS);
     for (let z = 80; z < f.ground - 24; z += 40) box(0, EDGE, z - 2.5, z + 2.5, tint(wall, 0.84));
@@ -55,7 +55,7 @@ export function drawWall(hs) {
   const plinth = office ? [20, "#8a867d"] : {
     haussmann: [40, "#9a958c"], mediterranean: [90, tint(wall, 0.78)], azulejo: [40, "#9c968c"], galeria: [60, "#8f8a80"], malta: [30, tint(wall, 0.85)],
     cypriot: [30, tint(wall, 0.8)], brick: [50, "#5b5f62"], gable: [50, "#5b5f62"], danish: [50, "#5b5f62"], stenstad: [60, "#8f8b86"],
-    wooden: [40, "#6e6b66"], puukaupunki: [40, "#6e6b66"], tallinnamaja: [40, "#8f8a80"], hanseatic: [50, "#bdb6a4"], church_house: [120, STONE], garage_house: [15, "#8a867d"], school_house: [90, "#a59c88"], burgher_house: [70, STONE], socialist_realist: [100, "#a89a7f"], villa_house: [70, "#a59c88"], cube_house: [110, "#8f8a80"], new_house: [30, "#56585b"], village_house: [55, "#8a8173"] }[kind]
+    wooden: [40, "#6e6b66"], puukaupunki: [40, "#6e6b66"], tallinnamaja: [40, "#8f8a80"], hanseatic: [50, "#bdb6a4"], church_house: [120, STONE], palace_house: [150, STONE], garage_house: [15, "#8a867d"], school_house: [90, "#a59c88"], burgher_house: [70, STONE], socialist_realist: [100, "#a89a7f"], villa_house: [70, "#a59c88"], cube_house: [110, "#8f8a80"], new_house: [30, "#56585b"], village_house: [55, "#8a8173"] }[kind]
     || { pitched: [90, STONE], functionalist: [60, "#8f887c"], postwar: [45, "#8c8a85"], modern: [30, "#56585b"], panel: [100, "#8a867d"], town_house: [60, "#a59c88"] }[style];
   if (plinth) box(-8, EDGE, 0, plinth[0], plinth[1]);
   Object.assign(hs, { plinth });

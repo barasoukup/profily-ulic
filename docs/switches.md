@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (79)
+## Opravy (výchozí zapnuto) (80)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -60,6 +60,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=osmsides` | zapnuto | Odhad jen z OSM (když selže ortofoto i mapa povrchů) skládá každou stranu podle jejích značek (chodník, cyklostezka, stání a cyklopruh: sidewalk:right, parking:right, cycleway:right, i =separate) a sahá až k prvnímu domu z OSM v dosahu řezu (mezera chodník a zpevněná plocha); dřív jen chodník ze sidewalk=* a pruhy, konce otevřené (Bára 4. 12. 2026, Vídeň, Praterstraße u Tegetthoffova sloupu: dva pruhy a nic víc). | 2026-12-04 | – |
 | `?off=osmwalk` | zapnuto | Chodník z OSM za obrubou před domem nad trávníkem mapy. | 2026-11-16 | `docs/profile-derivation.md` |
 | `?off=otherstreet` | zapnuto | Upozornění „řez vede křižovatkou“ u jiné ulice šikmo v profilu. | 2026-11-25 | `docs/decisions.md` |
+| `?off=palace` | zapnuto | Palác a zámek (OSM building=palace, castle) jako vlastní vzhled: kamenné průčelí, podlaží 5,6 m, vysoká okna, břidlicová střecha; dřív malý dům se sedlovou střechou (Louvre v Rue de Rivoli, Bára 7. 12. 2026). | 2026-12-07 | `docs/buildings.md` |
 | `?off=parkbay` | zapnuto | Plocha parkoviště podél ulice do 7,5 m hloubky a aspoň 20 m délky (záliv kolmého stání) je stání ulice, ne samostatné parkoviště (Michalovce, Okružná; Fable 2. 12. 2026). | 2026-12-02 | `docs/parking.md` |
 | `?off=parkrows` | zapnuto | Plocha parkoviště se dělí na řady stání (5 m) a uličky (6 m), podle uliček parking_aisle z OSM, jinak se střídají (Christchurch, Lipsko). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |
