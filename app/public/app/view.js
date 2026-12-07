@@ -181,7 +181,7 @@ function shareBars(box, heading, fn, dark, note) {
 // Parts of the design that differ from the current state: edited by hand, or (same parts in the
 // same order) of another width, or with another rainwater object under them, paving or items (Fable's review:
 // changes a width does not show).
-const hidden = (s) => JSON.stringify([s.under || "", s.under ? underSize(s) : "", s.permeable || "", s.bed || "", (s.items || []).map((it) => [it.kind, it.h || 0, !!it.along, it.style || "", !!it.concrete])]);
+const hidden = (s) => JSON.stringify([s.under || "", s.under ? underSize(s) : "", s.permeable || "", s.bed || "", !!s.bay, (s.items || []).map((it) => [it.kind, it.h || 0, !!it.along, it.style || "", !!it.concrete])]);
 function changedParts(a, b) {
   const same = a.segments.length === b.segments.length && a.segments.every((s, i) => s.type === b.segments[i].type);
   const out = new Set();

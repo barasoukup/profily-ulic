@@ -11,8 +11,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   z čar na ortofotu u zastávky z OSM a ze značky `bus_bay`; Hodžova teď pruh 3,28, pruh 3,27, záliv 1,65 m. Zbývá:
   - dlaždice a balíky OSM značku `bus_bay` ještě nemají (`KEEP` ji drží od 7. 12., platí po přestavbě; `docs/osm.md`);
   - záliv bez čar na ortofotu a bez značky (jen zastávka a široká vozovka) se neodhaduje: zastávka sama záliv neznamená;
-  - vlastnost `bay` se neukládá do sdíleného odkazu (po otevření odkazu je to „Pruh BUS“ se značkou), v Návrhu ji nejde
-    nastavit; `types.busBay` je v 19 jazycích zatím anglicky (`locales/_todo.json`);
+  - ~~vlastnost `bay` se neukládá do sdíleného odkazu, v Návrhu ji nejde nastavit; `types.busBay` v 19 jazycích anglicky.~~
+    Hotovo 7. 12. 2026: odkaz i kontrola souboru `bay` drží, u pruhu BUS je zaškrtávátko „Záliv zastávky“, překlady doplněny
+    (strojové, projít rodilým mluvčím);
   - šířka zálivu je na Hodžově podhodnocená (1,65 m proti asi 2,7 m): obruba modelu je blíž a čára zálivu se nenašla.
 - ~~Rozdíl živého webu a lokální verze na Hodžově (pruhy 3,27 + 4,73 m proti 4,1 + 4,1 m).~~ Vysvětleno a opraveno
   7. 12. 2026: stejný kód, obruba modelu se mezi zařízeními liší o 0,2 m (vstup modelu kreslí prohlížeč na GPU), kus za

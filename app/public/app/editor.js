@@ -300,13 +300,7 @@ export function renderEditor(p) {
       row(moreBox).append(size);
     }
   }
-  if (TYPES[s.type]?.tracks) {
-    // Buses may use the tram part (OSM psv / bus on the tracks).
-    const bus = Object.assign(document.createElement("input"), { type: "checkbox", checked: !!s.withBus });
-    bus.onchange = () => { if (bus.checked) s.withBus = true; else delete s.withBus; s.source = "user"; done(); };
-    r2.append(lab(tr("app.alsoBuses") + " ", bus));
-    if (s.withBus) set.push(tr("app.busesToo"));
-  }
+  busSettings(s, done, r2, set);
   if (["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed"].includes(s.type)) {
     // The usual arrows, and the lane's own from OSM when it is another combination (named as drawn).
     const turn = document.createElement("select");
@@ -394,6 +388,20 @@ function zoneSelect(s, done) {
   for (const [v, label] of [["", tr("app.zoneNone")], ...ZONES.map((k) => [k, names[k]])]) zone.add(new Option(label, v, false, (s.zone || "") === v));
   zone.onchange = () => { if (zone.value) s.zone = zone.value; else delete s.zone; s.source = "user"; done(); };
   return zone;
+}
+// Buses on a part: allowed on the tracks (OSM psv / bus), or a bus lane that is a stop's bay (derive/bus-bay.js),
+// named so and without the bus lane's sign.
+function busSettings(s, done, row2, set) {
+  const box = (key, label, shown) => {
+    const input = Object.assign(document.createElement("input"), { type: "checkbox", checked: !!s[key] });
+    input.onchange = () => { if (input.checked) s[key] = true; else delete s[key]; s.source = "user"; done(); };
+    const wrap = document.createElement("label");
+    wrap.append(label + " ", input);
+    row2.append(wrap);
+    if (s[key]) set.push(shown);
+  };
+  if (TYPES[s.type]?.tracks) box("withBus", tr("app.alsoBuses"), tr("app.busesToo"));
+  if (s.type === "bus") box("bay", tr("types.busBay"), tr("types.busBay"));
 }
 // Trolley wires over the lane (OSM trolley_wire): drawn above it; a bus lane under them carries the trolleybus.
 function wiresBox(s, done) {

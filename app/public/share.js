@@ -8,7 +8,7 @@ import { LEGACY } from "./legacy-ids.js";
 // The link of a cut: #cut=, or #rez= of the links of before.
 export const isCutHash = (h) => /^#(?:cut|rez)=/.test(h);
 const OLD_PARAM = Object.fromEntries(Object.entries(LEGACY.link).map(([old, now]) => [now, old]));
-const SEG_KEYS = ["type", "width", "dir", "bikeDir", "orient", "use", "turn", "items", "source", "bed", "withBus", "roadClass", "position", "signs", "trolley", "wires", "color", "under", "permeable", "underSize", "zone"];
+const SEG_KEYS = ["type", "width", "dir", "bikeDir", "orient", "use", "turn", "items", "source", "bed", "withBus", "roadClass", "position", "signs", "trolley", "wires", "color", "under", "permeable", "underSize", "zone", "bay"];
 const EDGE_KEYS = ["left", "right", "leftStyle", "rightStyle", "leftLevels", "rightLevels"];
 
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o?.[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));

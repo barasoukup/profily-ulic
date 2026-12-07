@@ -43,6 +43,7 @@ export function cleanProfile(p, what = "profil") {
     // A profile saved before the three kinds of tram (11/2026) has no bed on its tram belt: panels.
     if ("bed" in s && !(s.bed in TRAM_BEDS)) delete s.bed;
     if ("narrow" in s && !(s.narrow === true && s.type === "railway")) delete s.narrow;
+    if ("bay" in s && !(s.bay === true && s.type === "bus")) delete s.bay; // a stop's bay (derive/bus-bay.js)
     for (const k of ["withBus", "bedGuess"]) if (k in s && s[k] !== true) delete s[k];
     if ("permeable" in s && s.permeable !== true && s.permeable !== "unpaved") delete s.permeable;
     // A rainwater object under the part (types.js HDV_UNDER), a known one on a part that may have it.

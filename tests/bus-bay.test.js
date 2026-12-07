@@ -90,3 +90,14 @@ test("ortofoto bez zastávky, se zastávkou u druhé obruby a s ?off=busbay: jak
   try { applyLanes(off, drawn(4, [0.73]), { stops: [-7.6] }); } finally { P.off = null; }
   for (const r of [other, plain, off]) { assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane"]); assert.ok(about(r, [3.27, 4.73])); }
 });
+
+test("záliv: sdílený odkaz i kontrola souboru ho drží, u jiného dílu než pruhu BUS ne", async () => {
+  const { packProfile, unpackProfile } = await import("../app/public/share.js");
+  const { cleanProfile } = await import("../app/public/validate.js");
+  const p = { segments: [{ type: "lane", width: 3, source: "user" }, { type: "bus", bay: true, width: 2.5, source: "user" }], edges: {} };
+  const back = cleanProfile(await unpackProfile(await packProfile(p)), "Návrh");
+  assert.equal(back.segments[1].bay, true);
+  assert.equal(partLabel(back.segments[1]), partLabel(p.segments[1]));
+  const other = cleanProfile({ segments: [{ type: "lane", bay: true, width: 3, source: "user" }], edges: {} }, "Návrh");
+  assert.equal("bay" in other.segments[0], false);
+});
