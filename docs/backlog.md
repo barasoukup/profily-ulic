@@ -14,7 +14,12 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - ~~vlastnost `bay` se neukládá do sdíleného odkazu, v Návrhu ji nejde nastavit; `types.busBay` v 19 jazycích anglicky.~~
     Hotovo 7. 12. 2026: odkaz i kontrola souboru `bay` drží, u pruhu BUS je zaškrtávátko „Záliv zastávky“, překlady doplněny
     (strojové, projít rodilým mluvčím);
-  - šířka zálivu je na Hodžově podhodnocená (1,65 m proti asi 2,7 m): obruba modelu je blíž a čára zálivu se nenašla.
+  - ~~šířka zálivu je na Hodžově podhodnocená (1,65 m proti asi 2,7 m): obruba modelu je blíž a čára zálivu se nenašla.~~
+    Hotovo 7. 12. 2026 (`?off=baysurface`, `docs/profile-derivation.md` bod 5): model ukončil vozovku 1,8 m v betonu
+    zálivu, 2 m před skutečnou obrubou (na ortofotu je záliv od pruhu k obrubě asi 3,5 m, ne 2,7); čára zálivu se
+    nenajde, protože bílá na světlém betonu nevyčnívá (podíl 0,14, jen ve 2 z 8 úseků), a šířku by stejně nespravila.
+    Záliv teď sahá na konec vlastního povrchu: 3,35 m. Zbývá: záliv ze stejného asfaltu jako pruhy a záliv celý za
+    obrubou modelu (Dlhé hony v Trenčíně: pruhy 3,87 + 3,53 m, záliv chybí) se z povrchu nepoznají.
 - ~~Rozdíl živého webu a lokální verze na Hodžově (pruhy 3,27 + 4,73 m proti 4,1 + 4,1 m).~~ Vysvětleno a opraveno
   7. 12. 2026: stejný kód, obruba modelu se mezi zařízeními liší o 0,2 m (vstup modelu kreslí prohlížeč na GPU), kus za
   středovou čárou byl jednou 4,73 m (pruh, čáry platí) a jednou 4,93 m (přes 4,75 m, čáry zahozené). Se zálivem dají obě
@@ -683,7 +688,12 @@ Celá zpráva s odkazy: `evaluation/user-testing/2026-12-02-fable.md` (19 nález
 ## Kontrola oprav (Fable, 2. 12. 2026)
 Zpráva: `evaluation/user-testing/2026-12-02-fable-check.md`. Smazány `lanelast` a `nzparkroads` (bez účinku na fotkách).
 - Wels, Eisenhowerstraße: ~~3 pruhy po 2,27 m~~ (7. 12. 2026 pruhy 2,52 / 3,00 / 2,73 m, stání 2,00, cyklopruh 1,95; opraveno pozdějšími změnami); Kent Terrace (Wellington): vozovka v odhadu užší než na fotce (obruby moc dovnitř).
-- Michalovce, Okružná (7. 12. 2026 v prohlížeči jiný profil než v nálezu, bez fotky nejde posoudit): odhad dá podélné stání na obou stranách, na fotce vpravo kolmý záliv a vlevo nic.
+- ~~Michalovce, Okružná: odhad dá podélné stání na obou stranách, na fotce vpravo kolmý záliv a vlevo nic.~~ Opraveno už
+  2. 12. 2026 opravou `?off=parkbay` (`docs/parking.md`), položka jen zůstala neškrtnutá; ověřeno 7. 12. 2026 proti
+  ortofotu ZBGIS: dnes chodník 1,9, kolmé stání 7,8 (plocha `amenity=parking` z OSM, na ortofotu záliv s auty asi 7 m od
+  obruby), cyklopruh 2,0, pruhy 3,22 a 3,47, cyklopruh 1,5, zeleň 4, chodník 2 m; na druhé straně žádné stání, jak je na
+  snímku. S `?off=parkbay` se vrátí nález (podélné stání 2 m na obou stranách). OSM se u řezu od prosince 2025 neměnilo.
+  Drobnost: cyklopruhy jsou ze značky `cycleway=lane` (OSM 30. 11. 2025), na ortofotu jejich čáry nejsou vidět.
 - ~~Bratislava, Panónska cesta: chybí střední svodidlo mezi vozovkami, 6 pruhů v jedné vozovce.~~ 2. 12. 2026 `?off=dualroad`: střední pás se svodidlem, Zvolen a Südosttangente (Vídeň) se změnily taky.
 - ~~`accessroad`: několik řad stání a uliček je jeden díl kolmého stání 19–20 m (Christchurch, Lipsko); rozdělit po řadách (hloubka 5 m, ulička 6 m).~~ 2. 12. 2026 `?off=parkrows` (Lipsko ověřeno v záznamu; Christchurch není v žádném vzorku).
 - ~~Adelaide Road (nález 14; 7. 12. 2026 beze změny: chodník 0,35 m + 1,50 m cyklopruh; OSM má na Adelaide Road `cycleway:left=separate` a `sidewalk=left`, samostatná cesta v dlaždicích u řezu chybí; Mapillary snímek z 5. 8. 2017 ukazuje chodník asi 3 m a žádnou stezku, ale je starší než údaj v OSM; příčina: `estimate.js` dělá z `cycleway=separate` vždy stezku 2 m, i když samostatná cesta v řezu není; oprava by byla změna odvození za vypínačem s měřením, jeden řez to nestojí, vrátit se, až takových bude víc, Bára 7. 12. 2026: nechat v backlogu): levý chodník 0,35 m je mezi domem a stezkou; na fotce chodník asi 3 m a žádná stezka (stezka z OSM nejspíš na druhé straně).~~ 7. 12. 2026 opraveno `?off=roofwalk`, příčina byla jiná: cesta má v dlaždicích `cycleway=share_busway` (ne `separate`), řez jde odhadem z ortofota a OSM (`estimate.js` se tu nepoužije) a cyklostezky jsou v OSM jako dvě vlastní jednosměrné cesty (Newtown to City Cycleway), na ortofotu LINZ jsou vidět po obou stranách za oddělovači; stezka je tedy správně a fotka z roku 2017 je starší. Chybný je obrys domu z OSM, který sahá asi 3 m nad chodník (cesta chodníku z OSM leží 1,7 m uvnitř obrysu), takže profil končil 0,35 m za stezkou. Nově: chodník z OSM 1–5 m uvnitř obrysu prvního domu posune fasádu půl chodníku za svou čáru; Adelaide Road chodník 3,30 m (ortofoto asi 3,5 m). `measure_change`: 0 z 673 řezů, kontrolní sada 0, regrese Prahy a Brna beze změny; vzorky nemají žádný řez z Nového Zélandu, při plném měření projít novozélandské řezy s domem u chodníku (jak často pravidlo zabere a zda správně).

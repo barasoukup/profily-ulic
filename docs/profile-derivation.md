@@ -103,6 +103,22 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
      lanes beside it have (not lanes measured on the orthophoto), up to 2.5 m; under 1.5 m nothing changes. The OSM tiles
      do not hold the tag yet (`tools/build_osm_tiles.mjs KEEP` has it since 7. 12. 2026; it applies once the tiles and packs
      are rebuilt, `docs/osm.md`).
+   - *the bay's own surface* (7. 12. 2026, **on**, `?off=baysurface`, `ortho/lanes.js baySurfaceBeyond`): the kerb model
+     often ends the carriageway inside a bay paved differently from the lanes (concrete or setts beside asphalt), so the bay
+     came out too narrow (Hodžova: 1.65 m where the orthophoto shows about 3.5 m; the model's kerb lay 1.8 m into the
+     concrete, 2 m short of the real kerb, and no image feature is there). At a kerb with a stop: the columns across the cut
+     (their median along the 40 m of the image) from the model's kerb inwards are a band unlike the middle of the
+     carriageway (by 8 % of its brightness, as the parking band on its own surface) at least 1.2 m wide; outwards the
+     columns stay like that band (within 8 %) for at least 0.5 m and then change; the two together are at most 4 m (a
+     surface that runs on is the sidewalk's paving). The roadway then reaches to the end of that surface, the part beside
+     (sidewalk, paved area, green, platform) gives the width and keeps at least 0.7 m, and the change is kept only when a
+     bay comes of it at that kerb. Hodžova: lane 3.28, lane 3.27, bay 3.35, paved area 4.65 m (before bay 1.65, paved area
+     6.55). `measure_change.mjs`: 0 of 673 cuts, control set 0, the Prague and Brno regression unchanged (the samples hold
+     no such bay), so checked live at 200 bus stops of OSM in Trenčín, Žilina, Nitra, Banská Bystrica and Košice (a cut
+     at each stop, on and off): 4 cuts changed, each nearer the orthophoto (Rajecká in Žilina bay 1.74 → 2.94 m, about
+     2.8 m on the image; Dolnočermánska in Nitra 1.77 → 3.17 m and the sidewalk 3.6 → 2.2 m, about 2.8 and 1.9 m;
+     Tajovského in Banská Bystrica 1.88 → 2.58 m, the concrete 3 m or more; Letná in Košice 2.65 → 3.20 m, about 3.1 m).
+     The first try with an inner band from 0.5 m changed 8 of the 200 and was dropped (`docs/decisions.md`).
    `measure_change.mjs`: 1 change of 673 (`sample:106`, Skuteckého in Banská Bystrica: lane 4.92 and shoulder 2.48 → bay
    1.92, lane 3.00, shoulder 2.48; on the ZBGIS orthophoto a bay at that kerb by the stop of OSM, the zigzag of the opposite
    stop at the other), the control set 0 changes, the Prague and Brno regression unchanged.

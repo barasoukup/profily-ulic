@@ -14,6 +14,14 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   posouzeno 15 změněných (ne zcela naslepo): 6 lépe, 3 hůř, 6 nerozhodnutelné. Zlepšení jsou skutečné travnaté pruhy,
   chyby jsou nápadné (zeleň na mostě v Bydhošti, na světlém dělicím pásu v Málaze, 14m zeleň přes zaparkovaná auta
   v Bratislavě). Zůstává 0,1.
+- Záliv na vlastním povrchu s vnitřním pásem už od 0,5 m (7. 12. 2026, první podoba `?off=baysurface`, větev
+  `worktree-agent-a47335c80205144f2`): obruba modelu se u zastávky posouvala na konec povrchu odlišného od pruhů, i když
+  ležela jen 0,5 m v něm. U 200 zastávek pěti slovenských měst 8 řezů jinak: 4 lépe (zůstaly, vnitřní pás 1,2–1,8 m),
+  Istebnícka v Trenčíně hůř (betonový chodník za obrubou posunutou o půl metru se stal zálivem 2,47 m a chodníku zbylo
+  0,7 m), tři nové zálivy (Dlhé hony v Trenčíně, Hálkova v Žilině, Moyzesova v Košicích; vnitřní pás 0,6–0,7 m) s přesahem
+  do nástupiště (Dlhé hony: záliv na ortofotu je, ale vyšel o 0,8–1,4 m širší). Práh zvednut na 1,2 m (nejmenší záliv
+  `BAY_LINE_MIN`), podoba s 0,5 m smazána. Záliv celý za obrubou modelu (Dlhé hony) se tak dál nepozná: jasem ho od
+  betonového chodníku nejde odlišit.
 - `?off=greennear` (7. 12. 2026, smazáno před sloučením, větev `bus-bay`): zeleň nebo zpevněná plocha úseku odhadu
   (`rest`, `addNearThings`, `addBackground`, dělicí pás) podle podílu zelené jen ±5 m kolem řezu místo podél celého snímku
   (asi 40 m), po hlášení z Hodžovy v Trenčíně. Regrese Prahy a Brna, složení za obrubami (praha cuzk12 / praha ipr10 / brno
