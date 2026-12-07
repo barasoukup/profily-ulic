@@ -92,7 +92,8 @@ export function osmAlong(elements, tu, wayId, half = 45) {
     facade[side] = end.t; facadeU[side] = end.u; facadeFrom[side] = "OSM";
   };
   // facadeFrom: the source of the house each facade belongs to (an element's own "from", RÚIAN or GRPK; else OSM).
-  const facade = {}, facadeU = {}, facadeFrom = {};
+  // roofWalk: a side's stretch of sidewalk under the house's outline, from the outline's edge to the facade (walkUnderRoof).
+  const facade = {}, facadeU = {}, facadeFrom = {}, roofWalk = {};
   if (own) for (const [side, sg] of [["A", -1], ["B", 1]]) {
     facade[side] = null;
     for (const u of BUILDING_U) {
@@ -100,6 +101,8 @@ export function osmAlong(elements, tu, wayId, half = 45) {
       if (hits.length) {
         const best = hits.reduce((a, b) => (Math.abs((sg < 0 ? b.e : b.s) - own.t) < Math.abs((sg < 0 ? a.e : a.s) - own.t) ? b : a));
         facade[side] = sg < 0 ? best.e : best.s; facadeU[side] = u; facadeFrom[side] = best.from;
+        const under = P.off?.has("roofwalk") ? null : walkUnderRoof(ways, own, best, facade[side], sg);
+        if (under !== null) { roofWalk[side] = [facade[side], under]; facade[side] = under; }
         break;
       }
     }
@@ -114,7 +117,22 @@ export function osmAlong(elements, tu, wayId, half = 45) {
     const xs = rings.flatMap((r) => crossT([...r, r[0]], Infinity).map((x) => x.t)).sort((a, b) => a - b);
     for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] - xs[i] > 0.05) walks.push({ s: xs[i], e: xs[i + 1], tags: el.tags });
   }
-  return { own, buildings, ways, facade, facadeU, facadeFrom, outlines, greens, walks };
+  return { own, buildings, ways, facade, facadeU, facadeFrom, roofWalk, outlines, greens, walks };
+}
+// A sidewalk OSM maps as its own way under the outline of the first house (Adelaide Road in Wellington, the user test of
+// 2. 12. 2026: a sidewalk of 0.35 m where the street has 3 m): the outline is the roof's with a verandah over the
+// sidewalk (LINZ's building outlines; shops' canopies elsewhere), the wall stands behind the sidewalk. The way's line
+// ROOF_MIN to ROOF_MAX m inside the outline (nearer: the way or the outline drawn roughly; deeper: a passage into the
+// house), at the street's level, no tagged arcade or passage (the house stands over those, derive/profile-finish.js):
+// the facade is half a sidewalk beyond the way's line, never past the house. ?off=roofwalk: the outline's edge.
+const ROOF_MIN = 1, ROOF_MAX = 5, WALK_HALF = 1.25;
+const ROOFED = (t) => t.highway === "footway" && t.footway === "sidewalk" && !underground(t) && t.indoor === undefined && !(t.tunnel && t.tunnel !== "no") && !["arcade", "colonnade", "building_arcade"].includes(t.covered);
+function walkUnderRoof(ways, own, house, facade, sg) {
+  const level = levelOf(own.tags);
+  const inside = ways.filter((w) => ROOFED(w.tags) && levelOf(w.tags) === level && sg * (w.t - facade) >= ROOF_MIN && sg * (w.t - facade) <= ROOF_MAX && w.t > house.s && w.t < house.e);
+  if (!inside.length) return null;
+  const far = inside.reduce((a, b) => (sg * (b.t - a.t) > 0 ? b : a)).t + sg * WALK_HALF;
+  return sg < 0 ? Math.max(far, house.s) : Math.min(far, house.e);
 }
 // The level of a way: its layer, or −1 in a tunnel and 1 on a bridge without one. Ways of another level than the
 // clicked street (a road in a tunnel under it, tracks on a bridge over it) do not limit or widen it.

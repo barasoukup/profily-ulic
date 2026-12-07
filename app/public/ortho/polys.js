@@ -148,6 +148,8 @@ function startPolys(cx) {
   const rect = (code, label, s, e) => { const ring = [xy(s, -ALONG), xy(e, -ALONG), xy(e, ALONG), xy(s, ALONG), xy(s, -ALONG)]; return { code, label, guess: true, orthoOsm: true, rings: [ring], bbox: bboxOf(ring) }; };
   const polys = [rect(701, "vozovka (ortofoto a OSM)", k.A, k.B)];
   if (k2) polys.push(rect(701, "vozovka (ortofoto a OSM)", k2.A, k2.B));
+  // The sidewalk under a roof's outline (osm-along.js walkUnderRoof) comes before the house that covers it.
+  for (const [s, e] of Object.values(o.roofWalk || {})) polys.push(rect(702, "chodník pod přesahem střechy (OSM)", Math.min(s, e), Math.max(s, e)));
   for (const { el } of o.outlines) {
     const rings = [el.geometry, ...(el.holes || [])].map((r) => r.map((g) => frame.toXY(g.lon, g.lat)));
     polys.push({ code: 601, label: "budova (OSM)", rings, bbox: bboxOf(rings[0]) });
