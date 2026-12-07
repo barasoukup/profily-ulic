@@ -22,9 +22,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
   čáry vozovky; mimo zastávky to platí dál.
 - ~~Zeleň odhadu se bere z podílu zelené podél asi 40 m ulice: zkusit podíl jen kolem řezu (±5 m).~~ Změřeno 7. 12. 2026,
   nevyšlo, smazáno (`docs/decisions.md`, `greennear`): regrese smíšená, 61 z 673 řezů jinak oběma směry.
-- Práh zeleně odhadu `GREEN_AREA` (0,1, `ortho/measures.js`): s nižším prahem vychází regrese Prahy a Brna lépe (složení za
-  obrubami dnes 62 / 63 / 63 / 46 %, práh 0,06: 64 / 64 / 63 / 48 %, 0,04: 66 / 64 / 63 / 50 %; 7. 12. 2026). Než se změní:
-  MTVU má zeleně hodně, takže to může být jen posun k zeleni; ověřit A/B na řezech mimo Prahu a Brno (`measure_change.mjs`).
+- ~~Práh zeleně odhadu `GREEN_AREA` 0,1: s nižším prahem vychází regrese Prahy a Brna lépe, ověřit A/B mimo ně.~~ 7. 12. 2026
+  zkoušeno 0,06 a zamítnuto, zůstává 0,1 (`docs/decisions.md`).
 
 - Počet pruhů podle šířky na hlavních silnicích bez `lanes` (`?lanesbywidth=1`, 1. 12. 2026, `docs/profile-derivation.md`
   bod 5): A/B 11 : 8 neprůkazné, vypnuté. Rozhodne Bára. Před zapnutím: kruhové objezdy vynechat, zvážit práh pro úzké pruhy

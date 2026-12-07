@@ -9,6 +9,11 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
 
 ### Odhad z ortofota a OSM (`ortho-osm.js`)
 
+- Práh zeleně `GREEN_AREA` 0,06 místo 0,1 (7. 12. 2026, zkoušeno jen v pokusné kopii, nesloučeno): regrese Prahy a Brna
+  za obrubami o 0–2 body lépe, nikde hůř; `measure_change.mjs` 42 z 673 řezů jinak, kontrolní sada 3 z 47. Na ortofotu
+  posouzeno 15 změněných (ne zcela naslepo): 6 lépe, 3 hůř, 6 nerozhodnutelné. Zlepšení jsou skutečné travnaté pruhy,
+  chyby jsou nápadné (zeleň na mostě v Bydhošti, na světlém dělicím pásu v Málaze, 14m zeleň přes zaparkovaná auta
+  v Bratislavě). Zůstává 0,1.
 - `?off=greennear` (7. 12. 2026, smazáno před sloučením, větev `bus-bay`): zeleň nebo zpevněná plocha úseku odhadu
   (`rest`, `addNearThings`, `addBackground`, dělicí pás) podle podílu zelené jen ±5 m kolem řezu místo podél celého snímku
   (asi 40 m), po hlášení z Hodžovy v Trenčíně. Regrese Prahy a Brna, složení za obrubami (praha cuzk12 / praha ipr10 / brno
