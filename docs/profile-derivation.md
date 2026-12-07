@@ -146,6 +146,11 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     (`ortho/osm-along.js` `gapFacade`; Bára 4. 12. 2026, Zvolen, Jozefa Kozáčeka; `?off=gapfacade`): a gap of at most 8 m
     (a passage, a lane), or of at most 20 m where a way of OSM runs through it (a side street; a driveway does not count).
     A wider gap without a way (a garden between villas) keeps its end.
+    A sidewalk OSM maps as its own way (`footway=sidewalk`) 1 to 5 m inside the outline of the first house (the outline
+    is the roof's, with a verandah or canopy over the sidewalk; `ortho/osm-along.js` `walkUnderRoof`, 7. 12. 2026, Adelaide
+    Road in Wellington: 0.35 m of sidewalk where the orthophoto shows about 3.5 m; `?off=roofwalk`): the facade is half a
+    sidewalk (1.25 m) beyond the way's line and the stretch under the outline is sidewalk. Not for a way nearer the
+    outline than 1 m (rough drawing), deeper than 5 m (a passage), in a tunnel, of another level or tagged as an arcade.
 11. **Lanes from orthophoto** (`public/lanes-ortho.js`, evaluation `evaluation/orthophoto/REPORT.md`): at a click, an
     orthophoto crop of ±25 m around the centre of the cut is downloaded in parallel (aligned to the source pixels, so dragging
     the ends of the cut does not change the result): Prague IPR 10 cm, Brno 2025 (shift 1.06 m east and 3.09 m north), Plzeň
