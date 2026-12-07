@@ -65,7 +65,7 @@ export default {
   // cars stay drivable.
   freeLane: 3,
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
-  halfKerbNote: (free, need) => t("country.be.halfKerbParkingOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.be.halfKerbParkingOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

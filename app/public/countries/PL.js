@@ -80,7 +80,7 @@ export default {
   // the cars stay drivable, 3 m at least. Art. 47: on the sidewalk only where 1.5 m is left for pedestrians.
   freeLane: 3,
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
-  halfKerbNote: (free, need) => t("country.pl.halfKerbParkingOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.pl.halfKerbParkingOsm", { need }),
   parkGuess: true,
   // RMI 2022 § 44 odst. 2: parking beside a cycle lane only parallel and 0.5 m from it (art. 49 forbids stopping on the
   // lane itself, not beside it: the hostile review).

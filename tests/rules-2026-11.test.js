@@ -298,7 +298,7 @@ test("stání napůl na chodníku: jedna část přes obrubu, 1 m z chodníku a 
   // § 25(3) holds here too: a two-way street of 6 m keeps 4 m; the cars stay (the data say so), the notice says it.
   const narrow = road(6, { "parking:both": "half_on_kerb" });
   assert.deepEqual(parts(narrow), ["sidewalk 2", "parking/half_on_kerb 2", "lane 4", "parking/half_on_kerb 2", "sidewalk 2"]);
-  assert.match(narrow.notice, /zůstává 4,00 m, § 25 odst\. 3 .* žádá 6,00 m/);
+  assert.match(narrow.notice, /zůstává 4,00 m\. § 25 odst\. 3 .* žádá 6,00 m/);
 });
 
 test("stání na úzkém chodníku: auto užší, chodníku zůstane 0,5 m; na příliš úzkém žádné", () => {

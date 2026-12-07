@@ -83,7 +83,7 @@ export default {
   // Liiklusseadus § 21 (2) 7: 3 m only beside a continuous line; no general figure: 3 m a direction as elsewhere
   // (NORMS.md B1; for Bára). A car on the sidewalk only where a sign allows it, leaving 1.5 m (§ 20 (4)).
   freeLane: 3,
-  halfKerbNote: (free, need) => t("country.ee.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.ee.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

@@ -79,7 +79,7 @@ export default {
   lawNeed: (oneway, lanes, minLane) => Math.max(oneway ? 3.5 : 4.5, minLane * Math.max(oneway ? 1 : 2, lanes)),
   // Two wheels on the sidewalk only where the sign E8b allows it (RVV 1990 art. 10); else a parked car on the
   // sidewalk is an offence.
-  halfKerbNote: (free, need) => t("country.nl.halfKerbParkingOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.nl.halfKerbParkingOsm", { need }),
   // RVV 1990 art. 23 (1b): no stopping on a cycle lane nor on the roadway beside it.
   parkByCycleLane: false,
   parkGuess: true,

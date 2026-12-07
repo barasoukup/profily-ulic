@@ -103,7 +103,7 @@ export default {
   freeLane: 3,
   livingStreet: esLivingStreet,
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
-  halfKerbNote: (free, need) => t("country.es.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.es.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

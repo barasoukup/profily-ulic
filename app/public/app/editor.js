@@ -6,7 +6,7 @@ import { isHole, buildingStyle, edgeInfo, ROADWAY, nearestRoadway, BUILDING_STYL
 import { retype } from "../validate.js";
 import { country } from "../city.js";
 import { ZONES, ZONE_LANES } from "../zones.js";
-import { t as tr, num, numField, readNum } from "../i18n.js";
+import { t as tr, num, numField, readNum, ucfirst } from "../i18n.js";
 import { feetOn } from "../draw/svg.js";
 import { edited } from "./history.js";
 import { HOLE, keepsPlace, mergeHoles, setWidth } from "./holes.js";
@@ -35,13 +35,13 @@ function renderInfo(ed, s) {
 }
 // What stands at an edge of the street, and the look of a building ("building" alone lets the app guess it).
 const EDGE_KINDS = () => [["structure", tr("common.smallStructure")], ["garden", tr("app.gardenMeadow")], ["green", tr("app.parkGreenery")], ["water", tr("common.water")],
-  ["car_park", tr("app.carPark")], ["fence", tr("app.fence")], ["open", tr("app.openSpace")]];
+  ["car_park", ucfirst(tr("layers.carPark"))], ["fence", tr("app.fence")], ["open", tr("app.openSpace")]];
 // What stands there first, the look of a building in a select of its own (Fable: one list of 13, most of them
 // "Budova – …").
 function edgeKindSelect(p, side) {
   const sel = document.createElement("select");
   const current = p.edges?.[side] || "open";
-  for (const [k, t] of [["building", tr("common.building")], ...EDGE_KINDS()]) sel.add(new Option(t, k, false, current === k));
+  for (const [k, t] of [["building", ucfirst(tr("layers.building"))], ...EDGE_KINDS()]) sel.add(new Option(t, k, false, current === k));
   sel.onchange = () => {
     if (sel.value === current) return;
     p.edges = { ...p.edges, [side]: sel.value };
@@ -225,8 +225,8 @@ export function renderEditor(p) {
     if (s.zone && s.type !== "shared_space") set.push(opt(zone));
   }
   if (["lane", "sharrow_lane", "bus", "bus_bike"].includes(s.type)) {
-    r2.append(lab(tr("app.trolleyWires") + " ", wiresBox(s, done)));
-    if (s.wires) set.push(tr("app.trolleyWires2"));
+    r2.append(lab(ucfirst(tr("app.trolleyWires")) + " ", wiresBox(s, done)));
+    if (s.wires) set.push(tr("app.trolleyWires"));
   }
   if (s.type === "parking") {
     const orient = document.createElement("select");

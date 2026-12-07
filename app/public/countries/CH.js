@@ -89,7 +89,7 @@ export default {
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
   // VRV Art. 19 Abs. 2: no parking on a cycle lane nor on the roadway beside it.
   parkByCycleLane: false,
-  halfKerbNote: (free, need) => t("country.ch.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.ch.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   roadClassFromOsm: true,
   limits: limitsCH,

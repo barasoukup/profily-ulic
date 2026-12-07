@@ -105,7 +105,11 @@ export function carveKerbParking(segs, reqs, notes = []) {
     const rest = L ? { ...host, s: park.e } : { ...host, e: park.s };
     const lo = Math.min(hi, pi < 0 ? hi : pi), up = Math.max(hi, pi < 0 ? hi : pi);
     out = [...out.slice(0, lo), ...(L ? [park, rest] : [rest, park]), ...out.slice(up + 1)];
-    if (park.lawFree !== undefined) say(country.halfKerbNote(fmtM(park.lawFree), fmtM(park.lawNeed)));
+    // The same start in every state (common.parkingHalfHead), then the state's law; New Zealand words its own whole.
+    if (park.lawFree !== undefined) {
+      const free = fmtM(park.lawFree), law = country.halfKerbNote(free, fmtM(park.lawNeed));
+      say(country.halfKerbWhole ? law : `${t("common.parkingHalfHead", { free })} ${law}`);
+    }
   }
   return out;
 }

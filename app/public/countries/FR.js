@@ -85,7 +85,7 @@ export default {
   // A living street is a zone de rencontre (R110-2 of the Code de la route, sign B52): a shared zone (Bára 29. 11. 2026).
   livingStreet: "shared",
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
-  halfKerbNote: (free, need) => t("country.fr.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.fr.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

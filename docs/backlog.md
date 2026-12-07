@@ -476,8 +476,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - ~~Přestavba překladů: klíče jako jména (ne české věty), věty skládané z kousků (výčty míst a kreditů přes
   `Intl.ListFormat` a názvy míst), sloučit téměř shodné texty, tabulka pro lidi generovaná ze souborů (a opravy z ní zpět).
   Záchranná síť: přehrávka `evaluation/replay` ve 4 jazycích stejná před a po.~~ Hotovo 27.–28. 11. 2026 (`tools/i18n_migrate.mjs`,
-  `docs/i18n-simplify.md`, `i18n_export.mjs` a `i18n_import.mjs`). Zbývají drobné skupiny z `docs/i18n-simplify.md`:
-  stání napůl na chodníku (7), velká a malá písmena (9, 10 dvojic), skupina 10, popis stránky `page.streetCrossSections*`.
+  `docs/i18n-simplify.md`, `i18n_export.mjs` a `i18n_import.mjs`); zbylé drobné skupiny (7–10) hotové 7. 12. 2026.
 - ~~Přejmenovat na logické anglické názvy: `pilot` → `app`, české názvy složek a souborů aplikace a nástrojů~~ (větev
   `english-names`, 27. 11. 2026: `znacky/` → `signs-CZ/`, `towns.json`, `states.json`, `towns/slovakia.js`, ilustrace, testy).
   ~~`evaluation/<česky>/` a `ZPRAVA.md` (spolu s archivací)~~ (27. 11. 2026: `evaluation/archive/`, anglické názvy,

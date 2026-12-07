@@ -91,7 +91,7 @@ function plateFile(s, seg) {
 export const CZ_SIGNS = { dir: "signs-CZ", file: signFile, plate: plateFile, label: null, drawable: null };
 
 // The sentence about parking half on the sidewalk under a law of 3 m for each direction (Czechia, Slovakia).
-export const lawNote = (law) => (free, need) => t("country.default.parkingHalfSidewalkOsm", { free, need, law });
+export const lawNote = (law) => (free, need) => t("country.default.parkingHalfSidewalkOsm", { need, law });
 
 // The Czech number at the start of a label ("IP 4c / B 2 + E 12b ", "IP 12 + O 1 ", "B 20a "), for a state that puts
 // its own number in its place.
@@ -119,7 +119,7 @@ export default {
   parkByCycleLane: true,
   // (A place in no state the app knows has no law of its own: the width the app leaves, no Czech paragraph; Czechia's
   // in CZ.js.)
-  halfKerbNote: (free, need) => t("common.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("common.parkingHalfAppLeaves", { need }),
   parkGuess: true,
   // The floors of a house of no known floors or height, by its look (countries/NZ.js: low outside the CBDs); undefined: the look's own.
   houseFloors: () => undefined,

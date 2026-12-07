@@ -56,7 +56,7 @@ export default {
   // or a reserved part (art. 166 r), no general one: as elsewhere, the lanes beside the cars stay drivable, 3 m at least.
   freeLane: 3,
   lawNeed: (oneway, lanes, minLane) => Math.max(3, minLane * Math.max(oneway ? 1 : 2, lanes)),
-  halfKerbNote: (free, need) => t("country.lu.halfKerbParkingOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.lu.halfKerbParkingOsm", { need }),
   // Parking estimated as elsewhere (Bára 21. 11. 2026: with no general free width in the law, parking is allowed almost
   // everywhere, so all the more estimated): only the general duty not to obstruct, kept by the lanes left drivable.
   parkGuess: true,

@@ -94,7 +94,7 @@ export default {
   // no figure for a two-way street. 3 m a direction is the app's convention, as in every state (Bára 23. 11. 2026;
   // NORMS.md B1), not the law's. Parking on the sidewalk banned (art. 158 c. 1 h) but where signs allow it.
   freeLane: 3,
-  halfKerbNote: (free, need) => t("country.it.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.it.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

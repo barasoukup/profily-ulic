@@ -1,6 +1,6 @@
 // The whole picture of a profile: the edges, the parts with their furniture, labels, wires, networks, signs, credits.
 import { HDV_UNDER, PARKING_POSITION, PARKING_USE, partLabel, SOURCES, TYPES } from "../types.js";
-import { t as tr } from "../i18n.js";
+import { t as tr, ucfirst } from "../i18n.js";
 import { artKey, CITY_ART, cityArt, exportCredits, sprite } from "./art.js";
 import { CAR_TRACK, isRaised, KERB_PAVING, laneDir, ORIENT_LABEL, pairedLaneDir, turnLabel } from "./parts.js";
 import { CURB, DROP, EDGE, el, fmt, GROUND, NS, setDrop, totalWidth, twoLines } from "./svg.js";
@@ -372,7 +372,7 @@ function drawSegmentLabels(hs) {
     let label = TYPES[s.type]?.tracks && s.withBus ? `${t.label} + BUS` + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : "")
       : s.type === "parking" && s.use ? tr("profile.parkingWhat", { what: PARKING_USE[s.use] })
       // Under a narrow part "Napůl na chodníku" alone (the long name would not fit on two lines).
-      : s.type === "parking" && s.position ? (s.position === "half_on_kerb" && w < 300 ? tr("profile.halfPavement") : tr("profile.parkingWhat", { what: PARKING_POSITION[s.position] }))
+      : s.type === "parking" && s.position ? (s.position === "half_on_kerb" && w < 300 ? ucfirst(tr("types.halfOnSidewalk")) : tr("profile.parkingWhat", { what: PARKING_POSITION[s.position] }))
       : s.type === "parking" && s.orient ? tr("profile.parkingWhat", { what: ORIENT_LABEL[s.orient] })
       // A lane with a piktokoridor is first a lane (Bára): "Jízdní pruh ↑, piktokoridor ↓" with the cyclists' direction
       // when it differs; cyclists in contraflow in a plain lane likewise.

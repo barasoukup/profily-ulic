@@ -80,7 +80,7 @@ export default {
   // app keeps its convention of 3 m a direction (NORMS.md B1, the app's reading, for Bára). § 37 (2) 1: no parking on the
   // sidewalk; only the plate H13 allows it.
   freeLane: 3,
-  halfKerbNote: (free, need) => t("country.fi.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.fi.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

@@ -12,7 +12,7 @@ import { REACH, reachOf, classGroup, orientFromStalls, nodeItem, POINT_ITEM, TEC
 import { OD_TREE, OD_ROW, OD_SECTION, zpsZones } from "./sources.js";
 import { city } from "./city.js";
 // tr: t is the name of the tags and of a point's place here.
-import { t as tr } from "./i18n.js";
+import { t as tr, ucfirst } from "./i18n.js";
 
 export const PLOCHY_PANE = "rezPlochy"; // the technical map's areas (app.js drawMtvu)
 const PANES = { rezZps: 390, [PLOCHY_PANE]: 391, rezBudovy: 392, rezParkovani: 393, rezLinie: 394, rezBody: 395 }; // under the cut (overlayPane 400)
@@ -232,7 +232,7 @@ export function createDataLayers(map, control) {
     for (const p of polys) {
       if (![600, 601, 604].includes(p.code) || !isFacade(p.rings)) continue;
       tip(L.polygon(p.lonlat, shape({ ...B, color: SOURCES.dtm.color, weight: 2, fill: false })).addTo(groups.buildings),
-        `<b>${tr("common.building")}</b><br>${esc(p.label || tr("layers.building"))} · ${esc(city.dataName || tr("common.surfaceMap"))}${tr("note.facadeProfile")}`);
+        `<b>${ucfirst(tr("layers.building"))}</b><br>${esc(p.label || tr("layers.building"))} · ${esc(city.dataName || tr("common.surfaceMap"))}${tr("note.facadeProfile")}`);
     }
 
     // ---------- the reach of points from the cut ----------

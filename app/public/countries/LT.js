@@ -83,7 +83,7 @@ export default {
   // of a narrow street by the commentaries: 3 m a direction as elsewhere. 150.5: no parking on the sidewalk unless a
   // sign of the way of parking allows it; the width left to pedestrians was not found.
   freeLane: 3,
-  halfKerbNote: (free, need) => t("country.lt.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.lt.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

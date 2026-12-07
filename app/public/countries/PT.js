@@ -84,7 +84,7 @@ export default {
   // art. 49/1 g) 3 m beside a continuous line: read as the Czech 3 m a direction (evaluation/portugal/NORMS.md B1; for
   // Bára). Parking is estimated as in Luxembourg.
   freeLane: 3,
-  halfKerbNote: (free, need) => t("country.pt.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.pt.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

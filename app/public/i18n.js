@@ -118,8 +118,8 @@ export const countryName = (code) => {
 
 // A map layer's credit, written in Czech in the code ("technická mapa © Statutární město Brno"): its common words
 // replaced by the language's (attribution.*), in this order (longest first: "technická mapa" before "mapa ©").
-const ATTRIBUTION = [["přispěvatelé OpenStreetMap", "attribution.openstreetmapContributors"], ["technická mapa", "attribution.technicalMap"],
-  ["účelová mapa", "attribution.thematicMap"], ["objektová mapa", "attribution.objectMap"], ["ortofoto", "attribution.orthophoto"],
+const ATTRIBUTION = [["přispěvatelé OpenStreetMap", "common.openstreetmapContributors"], ["technická mapa", "credits.what.technicalMap"],
+  ["účelová mapa", "attribution.thematicMap"], ["objektová mapa", "attribution.objectMap"], ["ortofoto", "credits.what.orthophoto"],
   ["mapa ©", "attribution.map"], ["© kraje", "attribution.regions"]];
 export const attribution = (text) => ATTRIBUTION.reduce((a, [cs, key]) => a.replaceAll(cs, t(key)), text);
 
@@ -154,6 +154,19 @@ export async function setLang(l) {
 // footer with its links). index.html keeps the Czech for a browser without JavaScript and for link previews
 // (tests/i18n.test.js: the same as cs.json).
 const ATTRS = ["title", "aria-label", "placeholder", "content", "alt", "data-label"];
+// Where the app makes profiles, for the page's description (page.streetCrossSections): states by their names in the
+// language (countryName), Italy only in parts, the cities of the USA and Canada by name; a new state is a code here,
+// not a new sentence in 24 languages (docs/i18n-simplify.md, group 8).
+const COVERAGE = ["CZ", "SK", "AT", "DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "MC", "ES", "PT", "CY", "MT", "IT*", "EE",
+  "SI", "FI", "DK", "LT", "US:washington,newyork,sanfrancisco,boston", "CA:toronto", "NZ"];
+export const coverage = () => list(COVERAGE.map((c) => {
+  const [code, towns] = c.split(":");
+  if (code.endsWith("*")) return t("page.statePart", { state: countryName(code.slice(0, -1)) });
+  return towns ? `${towns.split(",").map((id) => text(place(id))).join(", ")} (${countryName(code)})` : countryName(code);
+}));
+// A text of the page with the values it names (only the description has some).
+const PAGE_VARS = { "page.streetCrossSections": () => ({ places: coverage() }) };
+export const pageText = (key) => t(key, PAGE_VARS[key]?.());
 export function translatePage(root = document) {
   document.documentElement.lang = lang;
   for (const el of root.querySelectorAll("[data-t]")) {
@@ -161,6 +174,6 @@ export function translatePage(root = document) {
     if (n) n.nodeValue = n.nodeValue.replace(/^(\s*)[\s\S]*?(\s*)$/, (m, a, b) => a + t(el.dataset.t) + b);
     else el.textContent = t(el.dataset.t);
   }
-  for (const a of ATTRS) for (const el of root.querySelectorAll(`[data-t-${a}]`)) el.setAttribute(a, t(el.getAttribute(`data-t-${a}`)));
+  for (const a of ATTRS) for (const el of root.querySelectorAll(`[data-t-${a}]`)) el.setAttribute(a, pageText(el.getAttribute(`data-t-${a}`)));
   for (const el of root.querySelectorAll("[data-t-html]")) el.innerHTML = t(el.dataset.tHtml);
 }

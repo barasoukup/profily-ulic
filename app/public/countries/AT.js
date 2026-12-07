@@ -96,7 +96,7 @@ export default {
   // StVO § 24 Abs. 3 lit. d, e: two lanes stay free on a two-way road, one on a one-way street; the VwGH takes a lane
   // of about 2.6 m (evaluation/austria/NORMS.md, secondary).
   freeLane: 2.6,
-  halfKerbNote: (free, need) => t("country.at.parkingHalfPavementOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.at.parkingHalfPavementOsm", { need }),
   // The law's estimate on local streets as in Czechia (the universal judging, 17. 11. 2026: parking was missing in 14 of
   // 33 Austrian cuts; ?lawparking=0 leaves it out).
   parkGuess: true,

@@ -72,7 +72,7 @@ export default {
   // At least DC15's 4.1 m (two-way) or 3 m (one-way), and the lanes OSM counts keep MIN_LANE (2.5 m) each beside it
   // (the review of 23. 11. 2026: 4.1 m left four lanes of 2 m); a two-way street so keeps 5 m.
   lawNeed: (oneway, lanes, minLane) => Math.max(oneway ? 3 : 4.1, minLane * Math.max(oneway ? 1 : 2, lanes)),
-  halfKerbNote: (free, need) => t("country.mt.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.mt.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

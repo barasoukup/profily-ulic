@@ -20,8 +20,9 @@ test("vozidla a květiny se při změně šířky nemění", () => {
 test("náklaďák jen v jízdním pruhu od 3,25 m, jinde auto", () => {
   castFor([]);
   const seen = new Set(DRIVERS.map(() => driver(true, 350, "lane")));
-  for (let k = 0; k < DRIVERS.length; k++) assert.ok(!/truck/.test(driver(true, 300, "lane")), "úzký pruh");
-  for (let k = 0; k < DRIVERS.length; k++) assert.ok(!/truck/.test(driver(false, 400, "access_road")), "obslužná cesta");
+  assert.ok([...seen].some((v) => /lorry/.test(v)), "široký pruh má občas náklaďák");
+  for (let k = 0; k < DRIVERS.length; k++) assert.ok(!/lorry/.test(driver(true, 300, "lane")), "úzký pruh");
+  for (let k = 0; k < DRIVERS.length; k++) assert.ok(!/lorry/.test(driver(false, 400, "access_road")), "obslužná cesta");
   assert.match(driver(false, 400, "lane"), /-inbound$/);
 });
 

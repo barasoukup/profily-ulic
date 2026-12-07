@@ -120,6 +120,7 @@ export default {
   // the app's usual 3 m a direction. Clause 6.14: no stopping or parking on a footpath.
   freeLane: 3,
   halfKerbNote: (free, need) => t("country.nz.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbWhole: true, // its own words (footpath, roadway), not the shared start of the note
   parkGuess: true,
   // No cars on the footpath (Rule 6.14, halfKerbNote above): the model's estimate reads cars standing at a green strip or the
   // sidewalk (Auckland, Picton Street: "half on the sidewalk") as roadway cars only. ?off=nzkerbpark.

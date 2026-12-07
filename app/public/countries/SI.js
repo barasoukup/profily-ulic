@@ -100,7 +100,7 @@ export default {
   // the photo does not say.
   centreLine: { required: true, solid: true },
   parkOnRoadway: (tags, oneway, lanes) => (oneway ? lanes < 2 : Number(tags.lanes) >= 2 && tags.lane_markings !== "no"),
-  halfKerbNote: (free, need) => t("country.si.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.si.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

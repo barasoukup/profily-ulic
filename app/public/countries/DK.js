@@ -88,7 +88,7 @@ export default {
   // the app's reading, for Bára). § 28 (3): no parking on a sidewalk, cycle track or path; partly on the sidewalk only
   // outside built-up areas.
   freeLane: 3,
-  halfKerbNote: (free, need) => t("country.dk.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.dk.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   // A cycle track OSM tags on the road (derive.js trackAlongRoad) without a width of its own: the usual one-way track of
   // the handbook Tværprofiler i byer (2019), 2.25 m (the review of 24. 11. 2026, bod 2; evaluation/denmark/ab/CYCLE-TRACKS.md).

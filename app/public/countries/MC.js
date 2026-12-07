@@ -33,7 +33,7 @@ export default {
   // OSM's parking); art. 32 1°: parking on the sidewalk is "gênant".
   parkGuess: false,
   // The Code de la route is an ordonnance souveraine (n° 1.691 of 1957), not a law (the review of 23. 11. 2026).
-  halfKerbNote: (free) => t("country.mc.parkingHalfSidewalkOsm", { free }),
+  halfKerbNote: () => t("country.mc.parkingHalfSidewalkOsm"),
   // No widths of streets in Monaco's law (its accessibility law is about buildings): no warning; France's numbers do not
   // apply there.
   limits: () => null,

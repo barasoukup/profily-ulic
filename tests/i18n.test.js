@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { LANGS } from "../app/public/i18n.js";
+import { LANGS, pageText } from "../app/public/i18n.js";
 import { PUBLIC, moduleFiles } from "./helpers/files.js";
 
 const DIR = PUBLIC;
@@ -13,6 +13,8 @@ const FILES = moduleFiles();
 const src = (f) => fs.readFileSync(new URL(f, DIR), "utf8");
 const L = Object.fromEntries(Object.keys(LANGS).map((l) => [l, JSON.parse(fs.readFileSync(new URL(`locales/${l}.json`, DIR), "utf8"))]));
 const CS = L.cs, EN = L.en;
+// The page's texts with values (i18n.js PAGE_VARS): index.html has them filled in Czech.
+const PAGE_FILLED = { "page.streetCrossSections": pageText("page.streetCrossSections") };
 const CITY_CREDIT_CS = { czechia: "IS DMVS RÚIAN", brno: "", plzen: "RÚIAN" };
 const LEGACY = JSON.parse(fs.readFileSync(new URL("locales/legacy-cs-keys.json", DIR), "utf8"));
 const names = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -96,7 +98,7 @@ test("index.html: český text a atributy jsou ty z cs.json", () => {
     for (const a of m[0].matchAll(/\sdata-t-([\w-]+)="([^"]+)"/g)) {
       if (a[1] === "html") continue;
       const v = new RegExp(`\\s${a[1]}="([^"]*)"`).exec(m[0]);
-      assert.equal(v?.[1], CS[a[2]], `${a[2]} (${a[1]})`);
+      assert.equal(v?.[1], a[2] in PAGE_FILLED ? PAGE_FILLED[a[2]] : CS[a[2]], `${a[2]} (${a[1]})`);
     }
   }
   const foot = /<div data-t-html="html\.footer">([\s\S]*?)<\/div>\s*<\/details>/.exec(PAGE);

@@ -1,7 +1,7 @@
 // The palette of parts to add in Návrh ("+ Přidat díl") and the hints of the types.
 import { TYPES, DEFAULT_WIDTH } from "../types.js";
 import { isHole } from "../profile.js";
-import { t as tr } from "../i18n.js";
+import { t as tr, ucfirst } from "../i18n.js";
 import { edited } from "./history.js";
 import { placeNew } from "./holes.js";
 import { state, $, status, render } from "./state.js";
@@ -29,7 +29,7 @@ const PALETTE_GROUPS = [
   // The shared path is first a cycling path in the lists (Bára).
   [tr("app.cycling"), ["cycle_lane", "advisory_cycle_lane", "sharrow_lane", "cycle_track", "shared_path"]],
   [tr("app.carsBuses"), ["lane", "parking", "bus", "bus_bike", "access_road", "shoulder", "shared_space"]],
-  [tr("app.tram"), ["tram_mixed", "tram_lane", "tramway"]],
+  [ucfirst(tr("app.tram")), ["tram_mixed", "tram_lane", "tramway"]],
   [tr("common.railway"), ["railway"]],
   [tr("app.greeneryOther"), ["green", "tree_row", "front_garden", "median", "paved_area", "outdoor_seating", "wall"]],
   [tr("app.rainwater"), ["swale", "infiltration_trench", "retention_basin", "water"]],

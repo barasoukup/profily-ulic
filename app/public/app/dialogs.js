@@ -10,7 +10,7 @@ import { state, $, status, streetName } from "./state.js";
 // Reporting a badly built cut (Bára): what is wrong, in the visitor's words, with the cut and its profile as the
 // app built it (and as corrected, if the visitor corrected it), into the log (kind "report", logging/reports.mjs).
 // [value in the log, label]
-const REPORT_WHAT = [["widths", tr("app.widths")], ["lanes", tr("app.lanes")], ["sidewalk", tr("app.pavement")], ["parking", tr("common.parkingLowercase")], ["tram", tr("app.tram2")],
+const REPORT_WHAT = [["widths", tr("app.widths")], ["lanes", tr("app.lanes")], ["sidewalk", tr("rule.sidewalk")], ["parking", tr("common.parkingLowercase")], ["tram", tr("app.tram")],
   ["cyclists", tr("common.cyclists")], ["greenery", tr("app.greeneryTrees")], ["buildings", tr("app.buildings")], ["signs", tr("app.signs")], ["other", tr("common.other")]];
 $("#report-what").append(...REPORT_WHAT.map(([w, label]) => {
   const l = document.createElement("label");

@@ -51,7 +51,7 @@ export default {
   // No width that must stay free beside a parked car was found (Ontario's Highway Traffic Act s. 170 and Toronto's Municipal
   // Code ch. 950 name none; NORMS.md), so the app's usual 3 m a direction and not their law.
   freeLane: 3,
-  halfKerbNote: (free, need) => t("common.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("common.parkingHalfAppLeaves", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

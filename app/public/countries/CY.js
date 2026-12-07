@@ -81,7 +81,7 @@ export default {
   // elsewhere (NORMS.md B1; for Bára). Parking on the sidewalk is banned without exception (reg. 58(4) and 58(9)).
   freeLane: 3,
   // Art. 58(4) read in its text of 1984 (the consolidated one not opened; NORMS.md B2): said so.
-  halfKerbNote: (free, need) => t("country.cy.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.cy.parkingHalfSidewalkOsm", { need }),
   parkGuess: true,
   parkByCycleLane: true,
   roadClassFromOsm: true,

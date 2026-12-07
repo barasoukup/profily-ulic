@@ -178,7 +178,16 @@ Z 683 klíčů ve skupinách 1–8 se asi **380** dnešních textů změní vidi
 4. Kredity v jazyce stránky (`credit-text.js`, `credits.what.*`), držitel, produkt a licence zůstávají vlastním jménem.
 
 Mechanika: `i18n.js` má `ucfirst`, `list` (Intl.ListFormat), `countryName` (Intl.DisplayNames, krátký tvar), `ref`/`text`/`place`; hodnota šablony `{k, v}` se překládá znovu. Poznámka řezu s parametry je `klíč|{json}` (`mark(klíč, vars)`), `legacy-cs-keys.json` vede staré české věty i odstraněné klíče `note.*MapDown` na `note.mapDownOrthoOsm|{…}` (nebo `…Osm`) se jménem. Klíče skládané v kódu hlídá `tests/i18n.test.js` seznamem prefixů `COMPOSED`.
-Nedodělané skupiny z tabulky: 7 (stání napůl na chodníku), 9 (velká/malá písmena, 10 dvojic), 10, popis stránky `page.streetCrossSections*` (meta v `index.html` je statická čeština).
+Zbylé skupiny hotové 7. 12. 2026:
+- 7: začátek věty o stání napůl na chodníku je jeden text `common.parkingHalfHead` („Stání napůl na chodníku z OSM: ve vozovce
+  zůstává {free}.“, `derive/parking.js`), státy mají v `country.<iso>.*` jen svůj právní odstavec; Nový Zéland si nechává
+  celou větu (`halfKerbWhole`, angličtina footpath, roadway); USA, Kanada a ostatní `common.parkingHalfAppLeaves`.
+- 9 a 10: dvojice lišící se jen velkým písmenem a úplné duplikáty sloučené (12 klíčů méně), velké písmeno dává `ucfirst`;
+  nechané: `common.street` a `common.proposal` (stojí v `index.html`), `app.orthophoto` a `app.surfaceMap` (jména vrstev
+  podkladu se ukládají), `credits.what.*` a `data.*` (klíče skládané v kódu).
+- 8: popis stránky je jedna šablona `page.streetCrossSections` „… od fasády k fasádě: {places}. …“, seznam míst skládá
+  `i18n.js coverage()` z kódů států (`Intl.DisplayNames`), `place.*` a `page.statePart` („Itálie (části)“); nový stát je
+  kód v `COVERAGE`. `index.html` má český text vyplněný (`tests/i18n.test.js` ho porovná s `pageText`).
 
 ## Jména měst v jiných jazycích (Bára 28. 11. 2026)
 - Ustálená exonyma zůstávají (Praga, Opawa, Koszyce, Pozsony, Prag, Brünn, Pilsen); jinak jméno v původní podobě (polsky Plzeň, ne Pilzno).

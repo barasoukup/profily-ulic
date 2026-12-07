@@ -1,6 +1,6 @@
 // Slovakia (SK; Bára 15.–16. 11. 2026): what differs from the Czech rules of countries/default.js. Its towns' data are
 // towns/slovakia.js.
-import { t, mark } from "../i18n.js";
+import { t, mark, ucfirst } from "../i18n.js";
 import { norm } from "../norm-text.js";
 import { GROUP, turnOnly } from "../norms.js";
 import { TOWN_ART, TRAM, TROLLEY, czechFurniture } from "../art.js";
@@ -93,12 +93,12 @@ const SK_TITLE = {
   ip11e: t("country.sk.parkingFullyPavement"),
   ip11f: t("country.sk.perpendicularParkingPartlyPavement"),
   ip11g: t("country.sk.parkingPartlyPavement"),
-  ip14a: t("country.sk.motorway"),
+  ip14a: ucfirst(t("layers.motorway")),
   ip15a: t("country.sk.roadMotorVehicles"),
   ip20a: t("country.sk.reservedLanePublicTransport"),
   zone30: t("country.sk.speedLimitZone"),
   ip26a: t("country.sk.residentialZone"),
-  ip27a: t("country.sk.pedestrianZone"),
+  ip27a: t("app.zonePedestrian"),
   cycle_zone: t("country.sk.cycleStreet"),
 };
 const SK_SPEEDS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130];

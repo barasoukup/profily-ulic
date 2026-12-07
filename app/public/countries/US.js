@@ -159,7 +159,7 @@ export default {
   // parking, not this estimate (towns/usa.js), so the 3 m work in Maryland and Virginia, for which NORMS.md has no source
   // of their own: the app's usual width, not their law.
   freeLane: 3,
-  halfKerbNote: (free, need) => t("common.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("common.parkingHalfAppLeaves", { need }),
   parkGuess: true,
   // Kerbside parking is the rule on US city streets, avenues too, where no sign says otherwise (NYC Traffic Rules § 4-08;
   // Bára 1. 12. 2026: New York's avenues drew lanes of the 4 m cap and shoulders where cars park), so the estimate also

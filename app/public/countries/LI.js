@@ -13,7 +13,7 @@ export default {
   code: "LI",
   oldHouse: "pitched",
   bounds: [9.47, 47.04, 9.64, 47.28],
-  halfKerbNote: (free, need) => t("country.li.parkingHalfSidewalkOsm", { free, need }),
+  halfKerbNote: (free, need) => t("country.li.parkingHalfSidewalkOsm", { need }),
   parkByCycleLane: CH.parkByCycleLane,
   // The rest as in Switzerland, named here as the states' test asks (each state says its own).
   parkGuess: CH.parkGuess,

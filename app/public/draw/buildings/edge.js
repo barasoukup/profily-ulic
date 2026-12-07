@@ -1,5 +1,5 @@
 // The edge of the profile: a house or an open edge (a garden, a fence, water) with the floors label.
-import { t as tr } from "../../i18n.js";
+import { t as tr, ucfirst } from "../../i18n.js";
 import { buildingHeight, buildingLevels } from "./info.js";
 import { buildingStyle } from "./style.js";
 import { cityArt, sprite } from "../art.js";
@@ -93,6 +93,6 @@ export function drawEdge(svg, x, kind, side, surface, info, style) {
     el("rect", { x, y: surface, width: EDGE, height: 60 + GROUND - surface, fill: "#e6e3da" }, g);
   }
   el("text", { class: "lbl-t", "data-row": 1, "data-w": EDGE, x: x + EDGE / 2, y: GROUND + DROP + 215, "text-anchor": "middle", "font-size": 30, fill: "#6b6a65" },
-    g).textContent = { building: tr("common.building"), structure: tr("common.smallStructure"), water: tr("profile.waterRiverPond"), garden: tr("profile.gardenMeadowOffStreet"), green: tr("profile.greeneryOffStreet"), car_park: tr("profile.carParkOffStreet"), fence: tr("profile.behindFenceOffStreet") }[kind] || "";
+    g).textContent = { building: ucfirst(tr("layers.building")), structure: tr("common.smallStructure"), water: tr("profile.waterRiverPond"), garden: tr("profile.gardenMeadowOffStreet"), green: tr("profile.greeneryOffStreet"), car_park: tr("profile.carParkOffStreet"), fence: tr("profile.behindFenceOffStreet") }[kind] || "";
   return g;
 }

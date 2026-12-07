@@ -2,7 +2,7 @@
 // label: the one name of the type, in the palette, the editor and under the drawing (Bára: one name
 // everywhere; under a narrow part it shrinks or is left out). raised: on the curb (15 cm above the roadway).
 import { city } from "./city.js";
-import { t } from "./i18n.js";
+import { t, ucfirst } from "./i18n.js";
 
 // A part's name: the hatched strip of a roadway (V 13) is a krajnice drawn so, named by what it is; a lane of an obytná
 // or sdílená zóna by its zone (Bára 2. 12. 2026: a living street's lane is no "jízdní pruh"; zones.js, the state's livingStreet).
@@ -23,7 +23,7 @@ export const TYPES = {
   advisory_cycle_lane: { label: t("types.advisoryCycleLane"), color: "#8a5a50", sprite: "biker", directional: true },
   parking: { label: t("common.parking"), color: "#7b7b78", sprite: "car" },
   lane: { label: t("types.trafficLane"), color: "#5c5c59", sprite: "car", directional: true },
-  sharrow_lane: { label: t("types.cycleSymbols"), color: "#5c5c59", sprite: "car", directional: true, sharrow: true },
+  sharrow_lane: { label: ucfirst(t("profile.cycleSymbols")), color: "#5c5c59", sprite: "car", directional: true, sharrow: true },
   access_road: { label: t("types.accessRoad"), color: "#8a8780", sprite: "car" },
   shoulder: { label: t("types.hardStrip"), color: "#77756f" },
   bus: { label: t("types.busLane"), color: "#9c4038", sprite: "bus", directional: true },
