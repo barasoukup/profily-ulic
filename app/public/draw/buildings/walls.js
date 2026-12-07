@@ -2,6 +2,8 @@
 import { ARCADE_D, gableOn } from "./form.js";
 import { EDGE, el, GROUND, tint } from "../svg.js";
 import { FRAME, GLASS, PALETTES, SKLEP, STONE } from "./tables.js";
+import { sprite } from "../art.js";
+import { walker } from "../cast.js";
 
 export function drawWall(hs) {
   const { X, box, brick, det, dot, f, g, kind, office, outline, style, surface, top, wall, wood, x } = hs;
@@ -72,6 +74,8 @@ export function drawArcade(hs) {
     const [x1, x2] = [X(10), X(a1)].sort((p, q) => p - q);
     el("path", { d: `M${x1} ${surface - ah} A ${rx} ${ry} 0 0 1 ${x2} ${surface - ah} Z`, fill: "#5d564c" }, g);
     box(10, a1, 0, 30, "#7b7266"); // the paving under the arcade, lit
+    // Someone walking under it (Bára 7. 12. 2026, Rue de Rivoli: the arcade is the street's walkway), where it is tall enough.
+    if (ah + ry >= 200) sprite(g, walker(), X(a1 / 2 + 5), surface);
     box(-6, 10, 0, f.ground - 20, tint(wall, 0.92), outline); // the pillar by the street
     box(-16, 20, f.ground - 40, f.ground - 20, tint(STONE, 1.05), outline); // its capital
   }

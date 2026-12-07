@@ -67,3 +67,5 @@ Vozidla, mobiliář a ilustrace po městech (pravidla o ilustracích jsou v `CLA
   (`buffer`) a stání nic. Značek je zatím málo (taginfo 7. 12. 2026: asi 6 000 cest na světě, v Česku žádná).
 - Víc cyklistů vedle sebe (Bára 7. 12. 2026, Rue de Rivoli): v cyklopruhu nebo na stezce od 2,3 m dva, od 3,8 m tři
   (`draw/build.js drawSegmentSprites`); bez směru (obousměrná stezka) jedou vlevo k divákovi, vpravo od něj.
+- V podloubí (OSM `covered=arcade`, `draw/buildings/walls.js drawArcade`) jde chodec, kde je oblouk aspoň 2 m vysoký
+  (Bára 7. 12. 2026, Rue de Rivoli).
