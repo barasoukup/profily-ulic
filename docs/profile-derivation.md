@@ -180,6 +180,16 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
       it before (the `ways` export takes only lines, areas only `area:highway`): the `walkareas` export in
       `tools/build_osm_data.sh`, only near roads (`build_osm_tiles.mjs`); it applies once the packs are rebuilt.
       `?off=osmpedarea` switches it off;
+    - **a stop's shelter stands on paving** (7. 12. 2026, **on**, `?off=shelterpaved`, `ortho/polys-sides.js readyRest`; a
+      user's report of 6. 12. 2026, Hodžova in Trenčín: the paved waiting area of a bus stop between the kerb and the
+      sidewalk was 6.35 m of greenery with the shelter drawn on it). The image's green share is taken along some 40 m of the
+      street, so a lawn that begins a few metres beside the stop made the stretch green. A stretch of the estimate (from
+      the kerb or the sidewalk's end to the house, or to the next thing of the street) of at most 12 m that holds a stop's
+      shelter of OSM (a node `highway=bus_stop`, `public_transport=platform` or `railway=tram_stop` with `shelter=yes`, or
+      `amenity=shelter` + `shelter_type=public_transport`) within 5 m of the cut along the street is a paved area whatever
+      the image says. A stop without a shelter changes nothing (a post in a lawn strip is common). `measure_change.mjs`:
+      0 changes of 673, the control set 0 changes, the Prague and Brno regression unchanged (no cut of the samples has
+      such a shelter in a green stretch; checked on the reported cut only);
     - where the technical map has areas, just not at the axis, its sidewalks and houses limit the kerbs; kerbs are not
       searched for at the edge of the image coverage, and tree crowns above the axis leave the kerbs as in OSM;
     - everything except houses is an "estimate" and the message adds "Kerbs are estimated from the orthophoto and houses from

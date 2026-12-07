@@ -10,6 +10,11 @@ import { AI_RUN, GREEN_AREA, HOUSE, PIECE_GREEN, SIDEWALK, SIDEWALK_MAX, SYMBOL_
 const WALK_MIN = 1.0, WALK_WIN = 1.0; // the narrowest sidewalk the image may end (from the kerb) and the stretch of green that ends it (m)
 const BACK_MIN = 2; // m: the shortest run of green or paving the image may give behind everything else
 const REST_MAX = 12; // m: the paved area a stretch without a sidewalk may be
+const SHELTER_ALONG = 5; // m along the street: a stop's shelter this near the cut stands in the cut's stretch
+
+// A public transport stop's shelter OSM maps as a point (a stop with shelter=yes, a shelter of public transport).
+const isStopShelter = (t) => !!t && ((t.shelter === "yes" && (t.highway === "bus_stop" || t.public_transport === "platform" || t.railway === "tram_stop"))
+  || (t.amenity === "shelter" && t.shelter_type === "public_transport"));
 
 // A stretch without a sidewalk (past SIDEWALK_MAX, or all of it where OSM says there is none): greenery where the image
 // is mostly green, a paved area up to REST_MAX m, else nothing (the profile ends: a yard, a field, a plot of its own).
@@ -22,15 +27,23 @@ export function readyRest(cx) {
     for (const p of symT) if (p.t > a && p.t < b) n.set(p.code, (n.get(p.code) || 0) + 1);
     return n.size ? [...n].sort((x, y) => y[1] - x[1])[0][0] : null;
   };
+  // A stop's shelter stands on paving (Trenčín, Hodžova, a user's report of 6. 12. 2026: the paved waiting area of a bus
+  // stop between the kerb and the sidewalk drawn as 6.35 m of greenery with the shelter on it). The image's green share is
+  // taken along some 40 m of the street, so the lawn that begins a few metres beside the stop made the stretch green.
+  // A stretch holding such a shelter within SHELTER_ALONG of the cut is paved whatever the image says. ?off=shelterpaved.
+  const shelterT = P.off?.has("shelterpaved") ? [] : (cx.osm?.elements || []).filter((el) => el.type === "node" && isStopShelter(el.tags))
+    .map((el) => tu(el.geometry[0].lon, el.geometry[0].lat)).filter(([, u]) => Math.abs(u) <= SHELTER_ALONG).map(([t]) => t);
+  const shelterIn = (a, b) => shelterT.some((t) => t > a && t < b);
   const rest = (a, b) => {
     const sym = symbolAt(a, b);
     if (SYMBOL_LABEL[sym]) { polys.push({ ...rect(sym, SYMBOL_LABEL[sym], a, b), guess: false }); cx.edgeUsed = true; return; }
     const g = greenValues(k.cols, a, b);
-    if (g.length && meanOf(g) >= GREEN_AREA) polys.push(rect(401, "zeleň (ortofoto)", a, b));
+    if (shelterIn(a, b) && b - a <= REST_MAX) polys.push(rect(1003, "zpevněná plocha zastávky (OSM)", a, b));
+    else if (g.length && meanOf(g) >= GREEN_AREA) polys.push(rect(401, "zeleň (ortofoto)", a, b));
     else if (b - a <= REST_MAX) polys.push(rect(1003, "plocha před domem (odhad)", a, b));
   };
   cx.edgeUsed = k.why.A === "mapa" || k.why.B === "mapa" || (k2 && (k2.why.A === "mapa" || k2.why.B === "mapa"));
-  Object.assign(cx, { symbolAt, rest });
+  Object.assign(cx, { symbolAt, rest, shelterIn });
 }
 
 // The sidewalk of each side from the kerb to the house, and the rest of the stretch.
@@ -157,6 +170,8 @@ export function addNearThings(cx) {
     const fill = (x, y) => {
       if (sg * (y - x) < 0.3) return;
       const g = greenValues(k.cols, Math.min(x, y), Math.max(x, y));
+      const [lo, hi] = [Math.min(x, y), Math.max(x, y)];
+      if (cx.shelterIn(lo, hi) && hi - lo <= REST_MAX) { polys.push(rect(1003, "zpevněná plocha zastávky (OSM)", lo, hi)); return; }
       const green = g.length && meanOf(g) >= GREEN_AREA;
       polys.push(green ? rect(401, "zeleň (ortofoto)", ...span(x, y)) : rect(1003, "zpevněná plocha (odhad)", ...span(x, y)));
     };

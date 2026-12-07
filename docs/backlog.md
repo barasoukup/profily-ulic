@@ -6,6 +6,16 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
+- Zastávkový záliv (hlášení uživatele 6. 12. 2026, Trenčín, Hodžova): vozovka 8,2 m se dvěma pruhy po 3 m a zálivem
+  autobusu asi 2,7 m (na ortofotu ZBGIS přerušovaná čára mezi pruhem a zálivem) vyšla jako dva pruhy po 4,1 m. OSM záliv
+  nemá (`bus_bay=*` na ulici chybí, aplikace ho ani nečte, dlaždice ho nedrží). Zkusit: (1) číst `bus_bay=left|right|both`
+  jako díl u obruby (druh dílu: autobusový pruh, nebo nový „záliv zastávky“), (2) pruh mezi přerušovanou čárou z ortofota
+  a obrubou u zastávky z OSM (do 15 m) brát jako záliv, i když je užší než 2,3 m (dnes čáry kvůli němu „nevyjdou“ a platí
+  pravidla). Obojí za vypínačem a s A/B na řezech u zastávek.
+- Zeleň odhadu se bere z podílu zelené podél asi 40 m ulice (`ortho/columns.js`, práh `GREEN_AREA` 0,1): krátká zpevněná
+  plocha u řezu mezi trávníky vyjde jako zeleň (Trenčín, Hodžova; přístřešek zastávky to od 7. 12. 2026 opravuje,
+  `?off=shelterpaved`). Zkusit podíl zelené jen kolem řezu (±5 m) s regresí Prahy a Brna.
+
 - Počet pruhů podle šířky na hlavních silnicích bez `lanes` (`?lanesbywidth=1`, 1. 12. 2026, `docs/profile-derivation.md`
   bod 5): A/B 11 : 8 neprůkazné, vypnuté. Rozhodne Bára. Před zapnutím: kruhové objezdy vynechat, zvážit práh pro úzké pruhy
   (~3 m, kde bývá méně pruhů se šrafami nebo stáním) a A/B na víc řezech (New York a Washington mají třídy většinou s `lanes`;
