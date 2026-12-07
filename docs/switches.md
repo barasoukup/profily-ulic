@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (82)
+## Opravy (výchozí zapnuto) (83)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -19,6 +19,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=axisfix` | zapnuto | Opravy osy OSM v každém městě (jedno pravidlo všude). | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?off=axismedian` | zapnuto | Dlážděný pás pod osou mezi dvěma vozovkami je střední pás, jeho osa je střed ulice (test osy). | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?axisroad=0` | zapnuto | Vlastní vozovka ulice, kterou osa neprotíná (Lippard Avenue). | 2026-11-26 | `evaluation/axisroad-check/REPORT.md` |
+| `?off=baysurface` | zapnuto | Zastávkový záliv na vlastním povrchu (beton nebo dlažba vedle asfaltu pruhů), ve kterém model ukončil vozovku (aspoň 1,2 m za obrubou modelu směrem k pruhům): záliv sahá až na konec toho povrchu, nejvýš 4 m od pruhu, a šířku mu dá chodník nebo plocha vedle (Trenčín, Hodžova: záliv 1,65 → 3,35 m, na ortofotu asi 3,5 m; u 200 zastávek pěti slovenských měst 4 řezy jinak, všechny blíž ortofotu). | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=beside` | zapnuto | Pravidlo „za pasportem“: chodník, zeleň a plochy odhadnuté vedle ploch mapy (besidePassport). | 2026-11-16 | `evaluation/archive/unification/AUDIT.md` |
 | `?off=bikedouble` | zapnuto | Stezka vedle cesty z OSM (cycleway:<strana>=lane) nedělá ještě cyklopruh ve vozovce. | 2026-11-22 | `evaluation/france/REVIEW.md` |
 | `?off=bridgedeck` | zapnuto | Odhad končí na hraně mostovky. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |

@@ -9,15 +9,18 @@ import { BAY_MIN, BAY_MAX } from "../derive/bus-bay.js";
 // a kerb, BAND_MIN–BAND_MAX wide, whose columns differ from the middle of the carriageway in brightness and are far
 // more uneven (the stones, the cars on them), while the middle is smooth asphalt. Returns its width or 0.
 const BAND_MIN = 1.6, BAND_MAX = 2.8, LANE_LEFT = 2.75;
+// The image's column at t (along the street): its median brightness and how uneven it is, null where under half is seen.
+function columnAt({ nt, nu, res, t0, L }, t) {
+  const i = Math.round((t - t0) / res - 0.5), v = [];
+  if (i < 0 || i >= nt) return null;
+  for (let j = 0; j < nu; j++) { const x = L[j * nt + i]; if (!Number.isNaN(x)) v.push(x); }
+  v.sort((a, b) => a - b);
+  return v.length < nu / 2 ? null : { med: v[v.length >> 1], iqr: v[(3 * v.length) >> 2] - v[v.length >> 2] };
+}
 function surfaceBand(st, s, e, side) {
-  const { nt, nu, res, t0, L } = st, col = (t) => {
-    const i = Math.round((t - t0) / res - 0.5), v = [];
-    for (let j = 0; j < nu; j++) { const x = L[j * nt + i]; if (!Number.isNaN(x)) v.push(x); }
-    v.sort((a, b) => a - b);
-    return v.length < nu / 2 ? null : { med: v[v.length >> 1], iqr: v[(3 * v.length) >> 2] - v[v.length >> 2] };
-  };
+  const { res } = st;
   const cols = [];
-  for (let t = s + res / 2; t < e; t += res) cols.push({ t, ...col(t) });
+  for (let t = s + res / 2; t < e; t += res) cols.push({ t, ...columnAt(st, t) });
   if (cols.some((c) => c.med === undefined)) return 0;
   const core = cols.filter((c) => c.t > s + (e - s) / 3 && c.t < e - (e - s) / 3);
   const coreMed = median(core.map((c) => c.med)), coreIqr = median(core.map((c) => c.iqr));
@@ -122,7 +125,8 @@ export function applyLanes(result, img, { stops = [] } = {}) {
     const k = (w.e - w.s) / (c.e - c.s), toProfile = (g) => w.s + (g - c.s) * k;
     // A bus stop of OSM at a kerb of this carriageway (stops: their t across the cut): a bay may lie there (splitBusBays).
     const bays = { s: stops.some((t) => t < c.s + STOP_IN && t > c.s - STOP_OUT), e: stops.some((t) => t > c.e - STOP_IN && t < c.e + STOP_OUT) };
-    const segs = w.parts.every((p) => BLOCK.has(p.seg.type)) ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine);
+    const blocks = w.parts.every((p) => BLOCK.has(p.seg.type));
+    const segs = (blocks && withBaySurface(img.st, H, { w, c, bays, parts })) || (blocks ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine));
     if (segs) { out.push({ w, segs }); changed++; why(c, `změněno, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, lastWhy || "zamítnuto");
     lastWhy = "";
   }
@@ -132,6 +136,19 @@ export function applyLanes(result, img, { stops = [] } = {}) {
     result.segments.splice(i, w.parts.length, ...segs.reverse());
   }
   return changed + bands;
+}
+// The roadway measured out to the end of a bay's own surface (grownToBaySurface), kept only if a bay comes of it at that
+// kerb: its parts (the part beside gives the width), else null and nothing changed.
+function withBaySurface(st, H, { w, c, bays, parts }) {
+  const grown = grownToBaySurface(st, w, c, bays, parts);
+  if (!grown) return null;
+  const lines = laneLines(st, H, grown.c.s, grown.c.e);
+  const segs = lines.length ? measured(grown.w, grown.c, lines, { solid: lines.solid, fine: st.fine, bays }) : null;
+  // The parts are laid from the low kerb (s) up.
+  if (!(grown.side === "s" ? segs?.[0] : segs?.at(-1))?.bay) { lastWhy = ""; return null; }
+  const [beside, by] = grown.give;
+  beside.seg.width = +(beside.seg.width - by).toFixed(2);
+  return segs;
 }
 // A roadway with a hatched strip [band.s, band.e] (map's t): each side between a kerb and the strip is measured as a
 // roadway of its own (the lines in it, the lanes and shoulders by measured()), the strip is a krajnice marked hatched.
@@ -228,6 +245,54 @@ function splitBusBays({ pieces, kinds, had, bays }) {
     pieces.splice(q, 1, ...(side === "s" ? [bay, lane] : [lane, bay]));
     kinds.splice(q, 1, ...(side === "s" ? ["bay", "lane"] : ["lane", "bay"]));
   }
+}
+
+// A bay paved differently from the lanes (concrete or setts beside asphalt) goes on past the kerb the model drew inside it
+// (Hodžova in Trenčín, 7. 12. 2026: the bay's concrete, a fifth brighter than the asphalt, runs 3.7 m from the lane to its
+// kerb; the model ended the carriageway 1.8 m into it, so the bay came out 1.65 m). Columns across the cut by their median
+// along the street: from that kerb inwards a band unlike the middle of the carriageway, at least BAY_SURFACE.inside wide
+// (a bay's least width, BAY_LINE_MIN: with 0.5 m a concrete sidewalk behind a kerb drawn half a metre off became a bay,
+// Istebnícka in Trenčín), outwards the columns like that band, until they change; the two together at most
+// BAY_SURFACE.max (a surface that runs on is the sidewalk's paving or a square, no bay). Returns how far the surface goes
+// beyond the kerb (m), or 0. The part beside keeps BAY_SURFACE.keep. ?off=baysurface: the model's kerb as it is.
+const BAY_SURFACE = { differ: 0.08, inside: 1.2, beyond: 0.5, max: 4, gap: 0.3, keep: 0.7 };
+const BAY_GROUND = new Set(["sidewalk", "paved_area", "green", "tree_row", "platform"]);
+function baySurfaceBeyond(st, c, side) {
+  const { res } = st, { differ, inside, beyond, max, gap } = BAY_SURFACE;
+  const kerb = side === "s" ? c.s : c.e, out = side === "s" ? -1 : 1, third = (c.e - c.s) / 3, core = [];
+  for (let t = c.s + third; t < c.e - third; t += res) core.push(columnAt(st, t)?.med ?? NaN);
+  const road = median(core);
+  if (Number.isNaN(road)) return 0;
+  // The columns from the kerb one way while they are `like`; a break of `gap` ends them.
+  const walk = (way, like, limit) => {
+    const meds = [];
+    let end = 0, miss = 0;
+    for (let x = res / 2; x < limit; x += res) {
+      const m = columnAt(st, kerb + way * x)?.med;
+      if (m !== undefined && like(m)) { miss = 0; end = x + res / 2; meds.push(m); } else if (++miss * res >= gap) break;
+    }
+    return { end, med: median(meds) };
+  };
+  const unlikeRoad = (m) => Math.abs(m - road) >= differ * road;
+  const inner = walk(-out, unlikeRoad, max);
+  if (inner.end < inside) return 0;
+  const outer = walk(out, (m) => unlikeRoad(m) && Math.abs(m - inner.med) <= differ * inner.med, max + gap);
+  return outer.end >= beyond && inner.end + outer.end <= max ? outer.end : 0;
+}
+// The roadway w and the map's carriageway c moved out to the end of a bay's own surface at a kerb with a stop, where the
+// part beside it (a sidewalk, a paved area, green) can give the width: { w, c, give: [part, metres] } or null.
+function grownToBaySurface(st, w, c, bays, parts) {
+  if (P.off?.has("baysurface") || P.off?.has("busbay")) return null;
+  for (const side of ["s", "e"]) {
+    if (!bays[side]) continue;
+    const beside = parts.find((p) => Math.abs((side === "s" ? p.e - w.s : p.s - w.e)) < 0.01);
+    if (!beside || !BAY_GROUND.has(beside.seg.type)) continue;
+    const by = Math.min(baySurfaceBeyond(st, c, side), beside.seg.width - BAY_SURFACE.keep);
+    if (by < BAY_SURFACE.beyond) continue;
+    const move = (x) => (side === "s" ? { ...x, s: x.s - by } : { ...x, e: x.e + by });
+    return { w: move(w), c: move(c), side, give: [beside, by] };
+  }
+  return null;
 }
 
 // A piece of two lanes whose dashed line was not found (a car on it: Olomoucká) is two lanes, while that does not

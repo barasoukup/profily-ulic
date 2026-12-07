@@ -91,6 +91,41 @@ test("ortofoto bez zastávky, se zastávkou u druhé obruby a s ?off=busbay: jak
   for (const r of [other, plain, off]) { assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane"]); assert.ok(about(r, [3.27, 4.73])); }
 });
 
+// ---- the bay's own surface beyond the model's kerb (?off=baysurface) ----
+// The model's kerbs at ±4 m, the centre line at 0.73 m, asphalt (100) from it to `from` (−2.54 m) and then the bay's concrete
+// (130) to its kerb at `kerb`; beyond it the sidewalk (`walk`), 4 m wide in the profile.
+function bayDrawn(kerb, walk, from = -2.54) {
+  const img = drawn(4, [0.73]), { nt, nu, res, t0, L } = img.st;
+  for (let j = 0; j < nu; j++) for (let i = 0; i < nt; i++) {
+    const t = t0 + (i + 0.5) * res;
+    if (t < from) L[j * nt + i] = t > kerb ? 130 : walk;
+  }
+  return img;
+}
+const bayRoad = () => { const r = road(4); r.segments.at(-1).width = 4; r.extent[0] = -8; return r; };
+
+test("záliv na vlastním povrchu: beton zálivu za obrubou modelu patří zálivu, šířku dá chodník vedle", () => {
+  const r = bayRoad();
+  assert.equal(applyLanes(r, bayDrawn(-5.9, 160), { stops: [-7.6] }), 1);
+  assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane", "bus"]);
+  assert.ok(about(r, [3.27, 3.27, 3.36]), JSON.stringify(parts(r)));
+  assert.ok(Math.abs(r.segments.at(-1).width - 2.1) <= 0.11, "the sidewalk beside gave the bay its 1.9 m");
+  assert.ok(Math.abs(r.segments.reduce((a, x) => a + x.width, 0) - 14) < 0.02, "the profile keeps its width");
+});
+
+test("záliv na vlastním povrchu: povrch, který běží dál (dlažba chodníku), obruba modelu jen 0,6 m v něm, bez zastávky a s ?off=baysurface zůstane obruba modelu", () => {
+  const on = bayRoad(), far = bayRoad(), none = bayRoad(), off = bayRoad(), near = bayRoad();
+  applyLanes(near, bayDrawn(-5.9, 160, -3.4), { stops: [-7.6] }); // a concrete sidewalk behind a kerb drawn a little off
+  applyLanes(on, bayDrawn(-12, 160), { stops: [-7.6] }); // the same paving all the way: no bay's kerb within 4 m
+  applyLanes(far, bayDrawn(-5.9, 133), { stops: [-7.6] }); // a sidewalk that looks like the bay
+  applyLanes(none, bayDrawn(-5.9, 160));
+  P.off = new Set(["baysurface"]);
+  try { applyLanes(off, bayDrawn(-5.9, 160), { stops: [-7.6] }); } finally { P.off = null; }
+  for (const r of [on, far, off, near]) { assert.ok(about(r, [3.27, 3.27, 1.46]), JSON.stringify(parts(r))); assert.equal(r.segments.at(-1).width, 4); }
+  assert.deepEqual(parts(none).map((s) => s.type), ["lane", "lane"]);
+  assert.equal(none.segments.at(-1).width, 4);
+});
+
 test("záliv: sdílený odkaz i kontrola souboru ho drží, u jiného dílu než pruhu BUS ne", async () => {
   const { packProfile, unpackProfile } = await import("../app/public/share.js");
   const { cleanProfile } = await import("../app/public/validate.js");
