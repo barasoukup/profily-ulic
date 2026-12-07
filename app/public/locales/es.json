@@ -1054,6 +1054,7 @@
  "types.asphalt": "asfalto",
  "types.bench": "Banco",
  "types.bollard": "Bolardo",
+ "types.busBay": "Bus bay",
  "types.busCycleLane": "Carril bus-bici",
  "types.busLane": "Carril bus",
  "types.centralReserve": "Mediana",

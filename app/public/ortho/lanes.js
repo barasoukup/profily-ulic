@@ -1,6 +1,8 @@
 import { median } from "./image.js";
 import { EDGE_MIN, LANE_MAX, LANE_MIN, OUTER_MAX, brightMap, laneLines } from "./lines.js";
 import { HATCH, hatchBands } from "./hatch.js";
+import { P } from "./settings.js";
+import { BAY_MIN, BAY_MAX } from "../derive/bus-bay.js";
 
 // ---------- parking on its own surface ----------
 // Parking bays paved differently from the roadway (paving stones beside asphalt: Konopná, Plzeň; Bára): a band at
@@ -72,7 +74,7 @@ const ONE_LANE_MAX = 4.25; // a lane wider than this (m) is two where the rules 
 const SHOULDER_MAX = 3.6; // a boundary of other parts (parking, bike lane…) moves to a line this near
 // result: deriveProfile's { segments, runs, extent }; img: laneImage(). Returns the number of carriageways changed
 // (the segments are changed in place).
-export function applyLanes(result, img) {
+export function applyLanes(result, img, { stops = [] } = {}) {
   if (!img || !result?.segments?.length || !result.runs?.length || !result.extent) return 0;
   const H = brightMap(img.st);
   const mapped = [];
@@ -118,7 +120,9 @@ export function applyLanes(result, img) {
     // (its roadway is wider or narrower than the map's) goes to a shoulder. Else the lines are stretched onto the
     // profile and only move its boundaries.
     const k = (w.e - w.s) / (c.e - c.s), toProfile = (g) => w.s + (g - c.s) * k;
-    const segs = w.parts.every((p) => BLOCK.has(p.seg.type)) ? measured(w, c, found, found.solid, img.st.fine) : redraw(w, found.map(toProfile), img.st.fine);
+    // A bus stop of OSM at a kerb of this carriageway (stops: their t across the cut): a bay may lie there (splitBusBays).
+    const bays = { s: stops.some((t) => t < c.s + STOP_IN && t > c.s - STOP_OUT), e: stops.some((t) => t > c.e - STOP_IN && t < c.e + STOP_OUT) };
+    const segs = w.parts.every((p) => BLOCK.has(p.seg.type)) ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine);
     if (segs) { out.push({ w, segs }); changed++; why(c, `změněno, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, lastWhy || "zamítnuto");
     lastWhy = "";
   }
@@ -144,7 +148,7 @@ function hatched(w, c, band, st, H) {
     if (e - s < 2) return null;
     if (!ws.parts.length) { const o = lane(q); ws.parts = [{ seg: { type: "lane", ...(o?.dir ? { dir: o.dir === "forward" ? "backward" : "forward" } : {}) }, s: ws.s, e: ws.e }]; }
     const lines = laneLines(st, H, s, e);
-    const segs = lines.length ? measured(ws, { s, e }, lines, lines.solid, st.fine) : null;
+    const segs = lines.length ? measured(ws, { s, e }, lines, { solid: lines.solid, fine: st.fine }) : null;
     return segs || sideByWidth(ws, e - s, q);
   });
   if (done.some((x) => !x)) return fail("šrafy: strana nevyšla");
@@ -160,9 +164,10 @@ function sideByWidth(ws, width, q) {
   return lanes;
 }
 // A roadway of only lanes and shoulders, laid on the map's carriageway c: pieces between the kerbs and the lines.
-function measured(w, c, lines, solid = [], fine = true) {
-  const m = { w, c, lines, solid, fine };
+function measured(w, c, lines, { solid = [], fine = true, bays = null } = {}) {
+  const m = { w, c, lines, solid, fine, bays };
   classifyPieces(m);
+  splitBusBays(m);
   splitDoublePieces(m);
   splitWideKerbPieces(m);
   const { pieces, kinds, had } = m;
@@ -198,6 +203,31 @@ function classifyPieces(m) {
   }
   if (median.length === 1 && kinds.filter((k) => k === "lane").length > had) kinds[median[0]] = "stred";
   Object.assign(m, { pieces, kinds, had });
+}
+
+// A bus bay at a kerb where OSM has a bus stop (a user's report of 6. 12. 2026, Hodžova in Trenčín: the centre line was found,
+// the piece beyond it of 4.93 m, a lane and the stop's bay, was "no lane" and the lines were dropped; on another device
+// the model's kerb lay 0.2 m nearer and the same piece was a lane of 4.73 m). Three cases: a narrow piece behind a line at
+// that kerb (the bay's own dashed line found) is the bay; a piece too wide for a lane, or a lane wider than the other lanes
+// found here by BAY_LINE_MIN or more, is a lane as wide as the others and the bay the rest. Never a lane more than the
+// rules had. Drawn as a bus lane (buildParts). ?off=busbay: as before.
+const BAY_LINE_MIN = 1.2, STOP_IN = 1, STOP_OUT = 8; // m: the least a bay behind a lane's width; a stop's point this far inside or outside the kerb
+function splitBusBays({ pieces, kinds, had, bays }) {
+  if (!bays || P.off?.has("busbay") || pieces.length < 2) return;
+  for (const side of ["e", "s"]) {
+    if (!bays[side]) continue;
+    const q = side === "s" ? 0 : pieces.length - 1, p = pieces[q];
+    if ((kinds[q] === "join" || kinds[q] === "shoulder") && p.w >= BAY_MIN) { kinds[q] = "bay"; continue; }
+    if (kinds[q] !== null && kinds[q] !== "lane") continue;
+    const others = pieces.filter((x, i) => i !== q && kinds[i] === "lane").map((x) => x.w).sort((x, y) => x - y);
+    if (!others.length || (kinds[q] === null && others.length + 1 > had)) continue;
+    const usual = Math.min(4.25, Math.max(3, others[others.length >> 1])), rest = p.w - usual;
+    if (rest < BAY_LINE_MIN || rest > BAY_MAX) continue;
+    const lane = side === "s" ? { s: p.e - usual, e: p.e, w: usual } : { s: p.s, e: p.s + usual, w: usual };
+    const bay = side === "s" ? { s: p.s, e: p.e - usual, w: rest } : { s: p.s + usual, e: p.e, w: rest };
+    pieces.splice(q, 1, ...(side === "s" ? [bay, lane] : [lane, bay]));
+    kinds.splice(q, 1, ...(side === "s" ? ["bay", "lane"] : ["lane", "bay"]));
+  }
 }
 
 // A piece of two lanes whose dashed line was not found (a car on it: Olomoucká) is two lanes, while that does not
@@ -300,6 +330,7 @@ function buildParts({ w }, list) {
   const oldLanes = w.parts.filter((p) => p.seg.type === "lane"), lanes = list.filter((p) => p.kind === "lane");
   let li = 0;
   const segs = list.map((p) => {
+    if (p.kind === "bay") return { type: "bus", bay: true, width: +p.w.toFixed(2), source: "orthophoto" };
     if (p.kind === "shoulder" || p.kind === "stred") return { type: "shoulder", width: +p.w.toFixed(2), source: p.rules ? "estimate" : "orthophoto" };
     const from = oldLanes.length === lanes.length ? oldLanes[li] : oldLanes[Math.min(oldLanes.length - 1, Math.floor((li * oldLanes.length) / lanes.length))];
     li++;
@@ -307,6 +338,8 @@ function buildParts({ w }, list) {
     if (oldLanes.length !== lanes.length) delete seg.turn;
     return seg;
   });
+  // A bay runs the way the lane beside it runs.
+  list.forEach((p, q) => { const dir = p.kind === "bay" && segs[q === 0 ? 1 : q - 1]?.dir; if (dir) segs[q].dir = dir; });
   // Across a paved median the lanes run the way the rules' outer lanes on that side run (the rules may have made
   // the median a lane of its own direction).
   const mid = list.findIndex((p) => p.kind === "stred");

@@ -1054,6 +1054,7 @@
  "types.asphalt": "asphalt",
  "types.bench": "Bench",
  "types.bollard": "Bollard",
+ "types.busBay": "Bus bay",
  "types.busCycleLane": "Bus and cycle lane",
  "types.busLane": "Bus lane",
  "types.centralReserve": "Central reserve",

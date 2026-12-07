@@ -12,6 +12,7 @@ import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAl
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
 import { parkStrips } from "../derive/park-strip.js";
+import { busBaysByTag, busStopsAcross } from "../derive/bus-bay.js";
 import { hatchMatters } from "../derive/lanes.js";
 import { restoreCycleLanes, moveKerbsOut } from "../derive/squeeze.js";
 import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
@@ -394,12 +395,14 @@ function lanesAndParking(cx) {
   // Lanes, shoulders and parking on its own paving measured on the orthophoto (lanes-ortho.js).
   const lawOneway = isOnewayTags(tags) || tags?.junction === "roundabout", lawNeed = (lanes) => lawNeedFor(lawOneway, lanes);
   const byRules = lawAt.length && lawOneway && !(+tags?.lanes >= 2) ? structuredClone({ segments: result.segments, extent: result.extent }) : null;
-  cx.lanesFromOrtho = laneImg ? applyLanes(result, laneImg) : 0;
+  cx.lanesFromOrtho = laneImg ? applyLanes(result, laneImg, { stops: busStopsAcross(cx.osm, cx.frame, dir) }) : 0;
   lanesFromShoulders(result.segments, tags);
   // A one-way street the lines (or the width, lanesFromShoulders) split, the law's parking known (lawUnsplits).
   if (byRules && lawUnsplits(byRules, result, lawAt, lawPark, lawNeed, lawSkip, !orthoOsm)) { result.segments = byRules.segments; cx.lanesFromOrtho = 0; }
   splitTwoWayLane(result.segments, tags);
   capWideLanes(result.segments, tags);
+  // A bus bay OSM tags on the street (derive/bus-bay.js), where the orthophoto's lines made none.
+  busBaysByTag(result.segments, tags, along);
   // The technical map's own roadway in a pedestrian zone stays a lane; the estimate's does not.
   pedestrianZone(result.segments, tags, { measured: !orthoOsm && !result.estimate });
   if (orthoOsm) widenNarrowTrams(result.segments);

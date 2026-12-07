@@ -203,9 +203,9 @@ export function deriveSigns(profile, tags = {}, ctx = {}) {
   segs.forEach((s, i) => {
     const out = [];
     const t = s.type;
-    // Under the lane only the round bus symbol of IP 20a (Bára).
+    // Under the lane only the round bus symbol of IP 20a (Bára); none under a stop's bay (derive/bus-bay.js), no reserved lane.
     // In a bus and bike lane the blue bike symbol stands under it (Bára).
-    if (t === "bus" || t === "bus_bike") out.push({ k: "ip20a", ...(t === "bus_bike" ? { plate: "cycles_allowed" } : {}) });
+    if ((t === "bus" && !s.bay) || t === "bus_bike") out.push({ k: "ip20a", ...(t === "bus_bike" ? { plate: "cycles_allowed" } : {}) });
     // Road markings (cycle lanes, piktokoridor, tram lane, turn arrows) are in the drawing itself (Bára).
     else if (t === "cycle_track") out.push({ k: "c8a" });
     // A divided path (C 10a) shows its pedestrians on their real side (vyhláška: the symbols as the halves lie):

@@ -6,15 +6,24 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
-- Zastávkový záliv (hlášení uživatele 6. 12. 2026, Trenčín, Hodžova): vozovka 8,2 m se dvěma pruhy po 3 m a zálivem
-  autobusu asi 2,7 m (na ortofotu ZBGIS přerušovaná čára mezi pruhem a zálivem) vyšla jako dva pruhy po 4,1 m. OSM záliv
-  nemá (`bus_bay=*` na ulici chybí, aplikace ho ani nečte, dlaždice ho nedrží). Zkusit: (1) číst `bus_bay=left|right|both`
-  jako díl u obruby (druh dílu: autobusový pruh, nebo nový „záliv zastávky“), (2) pruh mezi přerušovanou čárou z ortofota
-  a obrubou u zastávky z OSM (do 15 m) brát jako záliv, i když je užší než 2,3 m (dnes čáry kvůli němu „nevyjdou“ a platí
-  pravidla). Obojí za vypínačem a s A/B na řezech u zastávek.
-- Zeleň odhadu se bere z podílu zelené podél asi 40 m ulice (`ortho/columns.js`, práh `GREEN_AREA` 0,1): krátká zpevněná
-  plocha u řezu mezi trávníky vyjde jako zeleň (Trenčín, Hodžova; přístřešek zastávky to od 7. 12. 2026 opravuje,
-  `?off=shelterpaved`). Zkusit podíl zelené jen kolem řezu (±5 m) s regresí Prahy a Brna.
+- ~~Zastávkový záliv (hlášení uživatele 6. 12. 2026, Trenčín, Hodžova): vozovka 8,2 m se dvěma pruhy po 3 m a zálivem
+  autobusu vyšla jako dva pruhy po 4,1 m.~~ Hotovo 7. 12. 2026 (`?off=busbay`, `docs/profile-derivation.md` bod 5): záliv
+  z čar na ortofotu u zastávky z OSM a ze značky `bus_bay`; Hodžova teď pruh 3,28, pruh 3,27, záliv 1,65 m. Zbývá:
+  - dlaždice a balíky OSM značku `bus_bay` ještě nemají (`KEEP` ji drží od 7. 12., platí po přestavbě; `docs/osm.md`);
+  - záliv bez čar na ortofotu a bez značky (jen zastávka a široká vozovka) se neodhaduje: zastávka sama záliv neznamená;
+  - vlastnost `bay` se neukládá do sdíleného odkazu (po otevření odkazu je to „Pruh BUS“ se značkou), v Návrhu ji nejde
+    nastavit; `types.busBay` je v 19 jazycích zatím anglicky (`locales/_todo.json`);
+  - šířka zálivu je na Hodžově podhodnocená (1,65 m proti asi 2,7 m): obruba modelu je blíž a čára zálivu se nenašla.
+- ~~Rozdíl živého webu a lokální verze na Hodžově (pruhy 3,27 + 4,73 m proti 4,1 + 4,1 m).~~ Vysvětleno a opraveno
+  7. 12. 2026: stejný kód, obruba modelu se mezi zařízeními liší o 0,2 m (vstup modelu kreslí prohlížeč na GPU), kus za
+  středovou čárou byl jednou 4,73 m (pruh, čáry platí) a jednou 4,93 m (přes 4,75 m, čáry zahozené). Se zálivem dají obě
+  totéž. Obecně zůstává: tvrdé prahy šířky pruhu (2,5 a 4,75 m v `ortho/lines.js`) u kusu těsně za hranou zahodí všechny
+  čáry vozovky; mimo zastávky to platí dál.
+- ~~Zeleň odhadu se bere z podílu zelené podél asi 40 m ulice: zkusit podíl jen kolem řezu (±5 m).~~ Změřeno 7. 12. 2026,
+  nevyšlo, smazáno (`docs/decisions.md`, `greennear`): regrese smíšená, 61 z 673 řezů jinak oběma směry.
+- Práh zeleně odhadu `GREEN_AREA` (0,1, `ortho/measures.js`): s nižším prahem vychází regrese Prahy a Brna lépe (složení za
+  obrubami dnes 62 / 63 / 63 / 46 %, práh 0,06: 64 / 64 / 63 / 48 %, 0,04: 66 / 64 / 63 / 50 %; 7. 12. 2026). Než se změní:
+  MTVU má zeleně hodně, takže to může být jen posun k zeleni; ověřit A/B na řezech mimo Prahu a Brno (`measure_change.mjs`).
 
 - Počet pruhů podle šířky na hlavních silnicích bez `lanes` (`?lanesbywidth=1`, 1. 12. 2026, `docs/profile-derivation.md`
   bod 5): A/B 11 : 8 neprůkazné, vypnuté. Rozhodne Bára. Před zapnutím: kruhové objezdy vynechat, zvážit práh pro úzké pruhy
