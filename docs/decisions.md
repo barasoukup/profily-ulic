@@ -94,6 +94,14 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
 - `?otherstreet=1` (`OTHER_CUT`): profil končí u chodníku nebo zeleně před jinou ulicí, která řez kříží šikmo. Slepé A/B
   25. 11. 2026 remíza: 13 : 10 z 31 změněných řezů, Evropa 9 : 10, Washington a Toronto 4 : 0 (`evaluation/canada/review/`).
   Upozornění „řez vede křižovatkou“ zůstává, vypíná ho `?off=otherstreet`.
+- Terasa (OSM `leisure=outdoor_seating`) na vozovce, nebo na chodníku (prověřeno 7. 12. 2026, nic nezavedeno; po smazaných
+  `seatpark` a `seatbay` z 2. 12.): z dat to spolehlivě rozhodnout nejde. Značky: z 92 tisíc teras na světě má klíč
+  `outdoor_seating` (parklet, street, sidewalk…) asi 4 %, `surface` 2 % (taginfo); v balících Berlína a Nizozemska
+  (1 243 teras) má `surface` 17, `layer` 11, `parking:*` žádná a klíč `outdoor_seating` dlaždice nenesou (`KEEP`
+  v `tools/build_osm_tiles.mjs`). Mapa povrchů by řekla jen, zda plocha terasy leží nad vozovkou, ne výšku: parklet bývá
+  na podiu ve výšce chodníku, takže vyvýšená kresba sedí i pro něj, a poloha teras v OSM má chybu kolem metru. V měřicích
+  vzorcích není terasa v žádném z 673 řezů, pravidlo by nebylo čím změřit. Kdyby se k tomu někdo vracel: nechat v
+  dlaždicích klíč `outdoor_seating` a číst jen `street` (stoly přímo na vozovce) jako terasu v úrovni vozovky.
 
 ## Vypínače `?off=…` zapnutých oprav, které se smazaly (Bára 27. 11. 2026)
 

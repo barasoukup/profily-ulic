@@ -18,7 +18,10 @@ export const MINOR = new Set(["footway", "path", "steps", "cycleway", "pedestria
 // Nor is a way inside a building or on its roof (Dunedin, Meridian Mall, user test 2. 12. 2026: a click on the roof car park
 // cut its parking aisle, layer 3, as "Pavement 22.85 m"): any indoor tag but "no", or a service way (aisle, driveway) on a
 // layer above the ground that is no bridge. A click there takes the nearest street outdoors. ?off=indoorway: as before.
-const inBuilding = (t) => (!!t.indoor && t.indoor !== "no") || (t.highway === "service" && Number(t.layer) > 0 && (!t.bridge || t.bridge === "no") && !t.embankment);
+// A parking aisle on an upper floor told only by level (7. 12. 2026: 31 aisles of Berlin's pack have level 1–4 and no
+// layer, all of them floors and roofs of car parks) is one too; other service ways with a level stay (a bus deck).
+const upperFloor = (t) => Number(t.layer) > 0 || (t.service === "parking_aisle" && parseFloat(t.level) > 0);
+const inBuilding = (t) => (!!t.indoor && t.indoor !== "no") || (t.highway === "service" && upperFloor(t) &&(!t.bridge || t.bridge === "no") && !t.embankment);
 export const isStreet = (el) => el.type === "way" && !!el.tags?.highway && !!el.geometry && el.tags.highway !== "corridor" && el.tags.indoor !== "yes" && el.tags.tunnel !== "building_passage" && !isUnderground(el.tags) &&
   (ORTHO_P.off?.has("indoorway") || !inBuilding(el.tags));
 
