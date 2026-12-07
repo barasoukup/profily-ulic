@@ -129,13 +129,19 @@ export const photonWorldService = {
   label: "Photon",
   merge: 17,
   looksLike: () => false,
-  find: (query, ctx) => findPhotonWorld(query, ctx.getJSON, ctx.signal, ctx.near()),
+  find: async (query, ctx) => {
+    const found = await findPhotonWorld(query, ctx.getJSON, ctx.signal, ctx.near());
+    return norm(query).includes(" ") ? found : found.filter((it) => it.type === "Obec");
+  },
   recover: () => [],
   lastResort: {
     order: 3,
     when: (query, ctx) => {
       const all = norm(query).split(" ").filter((w) => w.length >= 2 && !/\d/.test(w));
       const words = all.filter((w) => !STREET_WORDS.has(w));
+      // One word (user testing: "Berlin" from Vienna found only Berliner Hof): asked where no item has it as a whole
+      // word, from 4 letters (a word being typed asks at most once a pause, search.js); only its towns are kept (find).
+      if (!norm(query).includes(" ")) return words.length === 1 && words[0].length >= 4 && !ctx.allItems().some((it) => ` ${norm(it.text)} `.includes(` ${words[0]} `));
       return all.length >= 2 && words.length > 0 && !ctx.allItems().some((it) => answers(it, words));
     },
   },

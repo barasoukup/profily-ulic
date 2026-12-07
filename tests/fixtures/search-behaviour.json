@@ -142,7 +142,8 @@
   "requests": [
    "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/suggest?text=xyzxyzxyz&maxSuggestions=15&f=json",
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Uzemnospravne_clenenie/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=xyzxyzxyz&layers=3&searchFields=NM4",
-   "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ulice_MVSR/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=xyzxyzxyz&layers=0&searchFields=STRT_NAME"
+   "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ulice_MVSR/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=xyzxyzxyz&layers=0&searchFields=STRT_NAME",
+   "https://photon.komoot.io/api/?q=xyzxyzxyz&limit=20&lang=default&lat=50.0800&lon=14.4300"
   ],
   "items": [],
   "note": "Nic jsem nenašla.",
@@ -403,7 +404,8 @@
   "requests": [
    "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/suggest?text=qwertzuiop&maxSuggestions=15&f=json",
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Uzemnospravne_clenenie/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=qwertzuiop&layers=3&searchFields=NM4",
-   "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ulice_MVSR/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=qwertzuiop&layers=0&searchFields=STRT_NAME"
+   "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ulice_MVSR/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=qwertzuiop&layers=0&searchFields=STRT_NAME",
+   "https://photon.komoot.io/api/?q=qwertzuiop&limit=20&lang=default&lat=50.0800&lon=14.4300"
   ],
   "items": [],
   "note": "Nic jsem nenašla.",
@@ -520,7 +522,8 @@
   "requests": [
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Uzemnospravne_clenenie/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=xyzxyzxyz&layers=3&searchFields=NM4",
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ulice_MVSR/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=xyzxyzxyz&layers=0&searchFields=STRT_NAME",
-   "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/suggest?text=xyzxyzxyz&maxSuggestions=15&f=json"
+   "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/suggest?text=xyzxyzxyz&maxSuggestions=15&f=json",
+   "https://photon.komoot.io/api/?q=xyzxyzxyz&limit=20&lang=default&lat=48.1500&lon=17.1100"
   ],
   "items": [],
   "note": "Nic jsem nenašla.",
@@ -530,7 +533,8 @@
   "requests": [
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Uzemnospravne_clenenie/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=Hlavn%C3%A1&layers=3&searchFields=NM4",
    "https://zbgis.skgeodesy.sk/zbgis/rest/services/Ulice_MVSR/MapServer/find?contains=true&returnGeometry=false&f=json&searchText=Hlavn%C3%A1&layers=0&searchFields=STRT_NAME",
-   "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/suggest?text=Hlavn%C3%A1&maxSuggestions=15&f=json"
+   "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/suggest?text=Hlavn%C3%A1&maxSuggestions=15&f=json",
+   "https://photon.komoot.io/api/?q=Hlavn%C3%A1&limit=20&lang=default&lat=48.1500&lon=17.1100"
   ],
   "items": [],
   "note": "Nic jsem nenašla.",

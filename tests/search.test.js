@@ -315,6 +315,31 @@ test("hledání: co služby státu mapy nenašly, hledá Photon ve všech státe
   } finally { page.done(); }
 });
 
+test("hledání: samotné jméno města z jiného státu najde Photon ve všech státech (Berlin z Vídně, ne Berliner Hof)", async () => {
+  const page = installPage({ replies: [["lang=default", { features: [photonTown("Berlin", 13.39, 52.52, "DE"), photonStreet("Berliner Straße", 13.3, 52.5, "DE", "Berlin")] }],
+    ["photon.komoot.io", { features: [photonStreet("Berliner Hof", 16.37, 48.2, "AT", "Wien")] }]], center: VIENNA });
+  try {
+    mountSearch(page.map, { status() {}, onPick() {}, services: () => ["photon"], inVienna: () => true, inCzechia: () => false });
+    page.input.value = "Berlin"; page.input.fire("keydown", { key: "Enter" });
+    await settle();
+    const world = page.requests.filter((u) => u.includes("lang=default"));
+    assert.equal(world.length, 1, page.requests.join("\n"));
+    const items = shown(page.list).items.map((x) => x[0]);
+    assert.ok(items.some((x) => /^Berlin\b(?!er)/.test(x)), items.join(" | "));
+    assert.ok(!items.some((x) => x.startsWith("Berliner Straße")), items.join(" | "));
+  } finally { page.done(); }
+});
+
+test("hledání: jedno slovo, které místní výsledek má celé, se světa neptá (Mariahilfer z Vídně)", async () => {
+  const page = installPage({ replies: [["photon.komoot.io", { features: [photonStreet("Mariahilfer Straße", 16.35, 48.2, "AT", "Wien")] }]], center: VIENNA });
+  try {
+    mountSearch(page.map, { status() {}, onPick() {}, services: () => ["photon"], inVienna: () => true, inCzechia: () => false });
+    page.input.value = "Mariahilfer"; page.input.fire("keydown", { key: "Enter" });
+    await settle();
+    assert.equal(page.requests.filter((u) => u.includes("lang=default")).length, 0, page.requests.join("\n"));
+  } finally { page.done(); }
+});
+
 test("střed ulice je uprostřed dlouhého úseku, ne v lomu, kde bývá křižovatka", () => {
   const paths = [[[14.0, 50.0], [14.0005, 50.0], [14.001, 50.0], [14.0015, 50.0001], [14.003, 50.0001]]];
   const m = streetMiddle(paths);
