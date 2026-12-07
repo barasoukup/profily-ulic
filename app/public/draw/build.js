@@ -316,7 +316,10 @@ function drawSegmentSprites(hs) {
     const trolley = s.trolley && cityArt() && CITY_ART[artKey()]?.["trolleybus-inbound"];
     sprite(g, `${trolley ? "trolleybus" : "bus"}-${forward ? "outbound" : "inbound"}`, cx, top);
   } else if (t.sprite === "biker" && w >= 80) {
-    sprite(g, rider(forward), cx, top);
+    // A wide cycle lane or track: cyclists side by side (Bára 7. 12. 2026, Rue de Rivoli), two from 2.3 m, three
+    // from 3.8 m. Both ways where the part has no direction: towards the viewer on the left, away on the right.
+    const n = w >= 380 ? 3 : w >= 230 ? 2 : 1;
+    for (let k = 0; k < n; k++) sprite(g, rider(s.dir || n === 1 ? forward : k >= n / 2), x + (w * (k + 1)) / (n + 1), top);
   } else if (t.sprite === "tree" && w >= 100) {
     sprite(g, "tree", cx, top);
   } else if (t.sprite === "bush" && w >= 100) {
