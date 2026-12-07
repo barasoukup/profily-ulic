@@ -437,6 +437,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   i v Tampere, Oulu a menších městech. S proxy i mapa povrchů Tampere (bez CORS). Totéž by šlo pro Švédsko (Lantmäteriet, jen po žádosti) a Dánsko, kdyby token
   nechtěla mít viditelný.
 
+## Ilustrace domů
+- Monumentální stavby (Bára 7. 12. 2026, Rue de Rivoli): Louvre (OSM `building=castle`, 3 podlaží, půdorys 4,7 ha) se kreslí jako
+  malý dům se sedlovou střechou a komínem, 10,5 m. Chybí vzhled paláce (kamenné průčelí, vysoká okna, mansarda nebo pavilony)
+  a vyšší podlaží velkých veřejných staveb (zámek, palác, muzeum, radnice, kostel); `house-looks.js`, `floors.js`.
+
 ## Licence ke kontrole
 - **Boston:** Street Edges (`basemap_IPS` 15) nejsou samostatná datová sada Analyze Boston; PDDL je z položky ArcGIS „Basemap“
   (3c77136ac2204662b9287050fefc67de). Pravidlo Massachusetts o volném pruhu při stání nenalezeno (platí 3 m jako DC). ~~**(Bára)**~~ (Bára 27. 11. 2026: nechat 3 m, „odhad“)
@@ -622,7 +627,7 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
 - ~~Nepokrytý stát (Londýn): hláška radí kliknout na silnici a vpravo zůstane starý profil pod novou adresou.~~ opraveno 1. 12. 2026.
 - ~~Sdílený odkaz nese `?lang=` a příjemci natrvalo přepíše jazyk~~ (opraveno 1. 12. 2026: `?lang=` platí pro návštěvu); ~~texty o zdroji dat si u jednoho profilu odporují (New York, Kolín)~~ opraveno 1. 12. 2026 (`cut.sources.estimate`).
 - ~~Ručně zadaná poloha s jiným azimutem (Mirošovice, Paříž), „ulice 156236047“, Zpět přeskočí řezy klikem, klik při malém přiblížení, konec řezu za fasádou bez vysvětlení, řez z odkazu na mobilu pod polem hledání~~ opraveno 1. 12. 2026.
-- Hledání v jiném státě funguje jen u dotazu o dvou a více slovech („Schönhauser Allee Berlin“ z Vídně ano, samotné „Berlin“ dá Berliner Hof ve Vídni), aby se Photon neptal dvakrát při každém psaní.
+- ~~Hledání v jiném státě funguje jen u dotazu o dvou a více slovech („Schönhauser Allee Berlin“ z Vídně ano, samotné „Berlin“ dá Berliner Hof ve Vídni), aby se Photon neptal dvakrát při každém psaní.~~ opraveno 7. 12. 2026: jedno slovo, které žádný místní výsledek nemá celé, se zeptá Photonu ve všech státech (jen města).
 - Holé „links“ pod úzkým pruhem v němčině (nález 18) zůstává, kde není místo na „Richtung: links“; střed Schönhauser Allee (nadzemní U2) je „Befestigte Fläche“.
 - Popisek podlaží „5 + 1 NP“ přes roh domu a značku A na mobilu u Dlouhé (nález 16) neověřeno.
 - (1. 12. 2026, nálezy 27, 35, 36 z uživatelského testování, neopraveno)
