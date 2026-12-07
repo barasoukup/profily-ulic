@@ -74,6 +74,11 @@ chybou (překlep v cestě nesmaže cizí složku).
 - Naposledy nasazeno 10. 11. 2026: celá ČR (dlaždice OSM ČR, WFS krajů), nová města, značky, vrstvy, hledání,
   záznam řezů (zapisuje se, ověřeno). Nasazení Pages potřebuje delší timeout (245 000 souborů, `timeout` v pages.yml).
 
+**Spadlé balíky OSM (7. 12. 2026):** z 12 spadlých úloh od 1. 12. jich 9 skončilo na stahování z Geofabriku (odmítnuté
+spojení, u téhož stroje při všech pokusech; ostatní úlohy běhu stahovaly) a 3 na instalaci GDAL přes limit 8 minut.
+Stahování teď zkusí jen třikrát po minutě a úloha `retry` spadlé balíky postaví znovu v novém běhu na čerstvých strojích,
+nejvýš dvakrát; instalace GDAL se při pomalém zrcadle zopakuje. Balík, který nevyjde ani tak, si nechá předchozí soubor.
+
 ## Před nasazením: workflow OSM tiles ručně pro nové státy
 
 Jeden seznam místo poznámek u každého státu (dřív rozeseté v `CLAUDE.md`). Push na `main` balíky OSM nepřestavuje; po nasazení nových států spustit workflow OSM tiles ručně se `states: …` a ověřit `data.streetspace.eu/osm/index.json`.
