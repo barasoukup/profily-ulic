@@ -451,7 +451,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - ~~Monumentální stavby (Bára 7. 12. 2026, Rue de Rivoli): Louvre (OSM `building=castle`, 3 podlaží, půdorys 4,7 ha) se kreslí jako
   malý dům se sedlovou střechou a komínem, 10,5 m. Chybí vzhled paláce (kamenné průčelí, vysoká okna, mansarda nebo pavilony)
   a vyšší podlaží velkých veřejných staveb (zámek, palác, muzeum, radnice, kostel); `house-looks.js`, `floors.js`.~~ palác a zámek
-  hotové 7. 12. 2026 (`palace_house`, `docs/buildings.md`); muzeum, radnice a jiné velké veřejné stavby zatím ne.
+  hotové 7. 12. 2026 (`palace_house`, `docs/buildings.md`); muzeum, radnice a jiné velké veřejné stavby zatím ne. 7. 12. 2026 zkoušeno: typ z `amenity=townhall` a `tourism=museum` na obecné budově nefunguje, protože OSM dlaždice (`tools/build_osm_tiles.mjs BUILDING_KEYS`) nesou u budov jen `building`, podlaží, výšku, střechu, rok a materiál; Rudá radnice v Berlíně je tam `building=public`, 4 podlaží, cihla, 1871, bez `amenity`. Cesty: přidat `amenity` a `tourism` do dlaždic (přestavba a nahrání do R2 pro všechny státy, rozhodnutí Báry), nebo brát `building=civic|government` (Rudá radnice `public` by zůstala malý dům) jako palác; neprovedeno.
 
 ## Licence ke kontrole
 - **Boston:** Street Edges (`basemap_IPS` 15) nejsou samostatná datová sada Analyze Boston; PDDL je z položky ArcGIS „Basemap“
