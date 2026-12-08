@@ -285,3 +285,14 @@ nejsou (0 změn ze 673).
 ve svém směru. Stání zapsané v OSM dostane místo vedle dvojice; pruh pro oba směry s různou rychlostí ukáže obě. Dvojice ustoupí, kde ortofoto ukazuje středovou čáru (Trnava, Ferka Urbánka: na snímku nejsou dva ochranné
 pruhy, ale čáry mezi pruhy). Zároveň opraveno, že ulice s jediným jízdním pruhem neměla značku rychlosti (`?off=onelanespeed`).
 
+
+**Protisměrné stezky a pruhy (8. 12. 2026, hlášení Databáze řešení; `?off=contradir`):** `cycleway:<strana>:oneway=yes|-1`
+platí po směru kreslení cesty, ne vůči straně (dřív `-1` obracelo výchozí směr strany a protisměrná stezka vlevo jela s auty:
+Kodaň, Kronprinsessegade). Obecné `cycleway=track|lane` u jednosměrky s `cycleway:<levá>:oneway=-1` je na obou stranách
+(Bremerholm); nevešla-li by se druhá stezka bez ztráty chodníku, vezme šířku širokým pruhům (nechá jim 3 m). Pás stezky
+z mapy bez směru, užší než 2,5 m, na protisměrné straně jednosměrky s `oneway:bicycle=no` jede proti autům (Roudnice n. L.,
+Budovatelů).
+
+**Zbytek vozovky pod 1,5 m (8. 12. 2026, hlášení Databáze řešení; `?off=narrowlane`, `derive/slivers.js`):** na hotových dílech
+není jízdní pruh. Kde jeho směr jiný pruh nemá, jede se po kolejích vedle (tramvaj v pruhu: Brno, Merhautova, Údolní, Cejl);
+jinak je od 1 m krajnice a užší se přidá k sousedovi (koleje, pruh, dělicí pás, zeleň).

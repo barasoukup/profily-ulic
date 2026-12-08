@@ -6,6 +6,14 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
+- **Hlášení Databáze řešení 8. 12. 2026, otevřené** (podklady v `~/Street database/docs/profily-bug*.md`):
+  - Souběžná obslužná vozovka se stáním v řezu (Plzeň, Klatovská třída 49.72663, 13.366184; Praha, Podolské nábřeží
+    50.059092, 14.419428): Databáze chce konec na uliční čáře; my kreslíme od fasády k fasádě. Rozhodne Bára.
+  - Kaplířova u Klatovské (49.726351, 13.365622): krajnice 12,74 m po obou stranách dvou pruhů, nesmysl.
+  - Řez umístěný podél stezky, která ulici kříží (Amsterdam, Prinses Irenestraat 52.341890, 4.877131: pásy stezky 7,7 m;
+    Berlín, Skalitzer Straße, 5,7 m); první klik vrací řez do křižovatky.
+  - Odhad z OSM rozpůlí zbylý prostor mezi chodník a stezku (tř. Osvobození 49.861088, 18.539723: po 7 m).
+
 - ~~Zastávkový záliv (hlášení uživatele 6. 12. 2026, Trenčín, Hodžova): vozovka 8,2 m se dvěma pruhy po 3 m a zálivem
   autobusu vyšla jako dva pruhy po 4,1 m.~~ Hotovo 7. 12. 2026 (`?off=busbay`, `docs/profile-derivation.md` bod 5): záliv
   z čar na ortofotu u zastávky z OSM a ze značky `bus_bay`; Hodžova teď pruh 3,28, pruh 3,27, záliv 1,65 m. Zbývá:
