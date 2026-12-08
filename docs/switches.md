@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (92)
+## Opravy (výchozí zapnuto) (94)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -30,6 +30,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=busduo` | zapnuto | Vozovka jen pro autobusy je druhá polovina ulice (bulvár v Paříži). | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=busshoulder` | zapnuto | Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby. | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=buswaystreet` | zapnuto | Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=contradir` | zapnuto | Protisměrná stezka nebo pruh pro kola jede proti autům: cycleway:<strana>:oneway=yes\|-1 platí po směru kreslení cesty; obecné cycleway=track\|lane s vlastním protisměrem vlevo je na obou stranách (Kodaň, Bremerholm); pás stezky z mapy bez směru na protisměrné straně jednosměrky dostane protisměr (Roudnice n. L., Budovatelů). | 2026-12-08 | `docs/profile-derivation.md` |
 | `?off=cyclebase` | zapnuto | Cyklopruh z OSM pod základní šířkou (hranu mu posunula čára z ortofota) si vezme šířku z přilehlého pruhu širšího než 3 m (Riccarton Road v Christchurchi). | 2026-12-02 | – |
 | `?off=dcarterials` | zapnuto | Washington: tepny podle inventáře DDOT a ostrůvky vedle nich. | 2026-11-25 | `evaluation/usa/arterials/REPORT.md` |
 | `?off=ddotfit` | zapnuto | Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky. | 2026-11-27 | `evaluation/usa/ddot-fit/REPORT.md` |
@@ -54,6 +55,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=livingwidth` | zapnuto | Obytná zóna (living_street) s šířkou z OSM (width) aspoň o 1 m menší než vozovka: pruh zóny podle width, zbytek po stranách dlažba, ne chodník (Bára 4. 12. 2026, Barcelona, Consell de Cent). | 2026-12-04 | `docs/profile-derivation.md` |
 | `?off=mapfill` | zapnuto | Doplnění kolem mapy povrchů: zeleň, chodníky a stání z modelu za koncem mapy. | 2026-11-24 | `evaluation/archive/mapfill-cz/REPORT.md` |
 | `?off=mapgaps` | zapnuto | Mezery mezi vozovkami mapy povrchů (Toronto, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
+| `?off=narrowlane` | zapnuto | Zbytek vozovky pod 1,5 m není jízdní pruh: u kolejí, po kterých se v tom směru jinak nejede, se jede po nich (tramvaj v pruhu), jinak je od 1 m krajnice a užší se přidá k sousedovi (Brno, Merhautova; Berlín, Julie-Wolfthorn-Straße). | 2026-12-08 | `docs/profile-derivation.md` |
 | `?off=nzkerbpark` | zapnuto | Nový Zéland: odhad stání z modelu nedává auta na obrubu (stání na chodníku je zakázáno, Road User Rule 6.14); jen ta v jízdní dráze. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=nzlowfloors` | zapnuto | Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=oldhouse` | zapnuto | Starý dům, pro který pravidlo státu nevybralo vzhled, má vzhled svého státu (countries/<ISO>.js oldHouse: Haussmann ve Francii, cihlový v Nizozemsku, středomořský na jihu, americký cihlový v Americe), středoevropský činžák jen ve střední Evropě; jinde prostý omítaný (Bára 4. 12. 2026: La Samaritaine v Paříži). Vypnuto: středoevropský činžák všude. | 2026-12-04 | `docs/buildings.md` |

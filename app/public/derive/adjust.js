@@ -1,7 +1,7 @@
 // Adjustments of the finished parts: splitting two-way lanes, capping wide lanes, cycleways, tracks, shoulders.
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { isOnewayTags } from "./tags.js";
+import { cycleOwnDir, isOnewayTags } from "./tags.js";
 import { round } from "./geometry.js";
 import { KRAJNICE_MIN, LANE_CAP, LANE_CAP_DEFAULT, sideTags } from "./lanes.js";
 
@@ -138,6 +138,49 @@ export function carveCycleways(segments, cross = []) {
 // never out of a map's own surfaces (source dtm, pasport), not where a bicycle part lies already at that edge. Its
 // direction: the side's traffic, against it for opposite_track or cycleway:<side>:oneway=-1, none for oneway=no.
 // along: the profile looks along the way's geometry (the way's left is the profile's left).
+// The side's own direction (cycleOwnDir), else on a one-way street the cars', against it for a contraflow side, and on a
+// two-way street the side's traffic, against it for opposite_track.
+function trackDir(tags, st, pSide, along) {
+  const own = cycleOwnDir(tags, st.osmSide, along);
+  if (own) return own;
+  const oneway = isOnewayTags(tags) && !ORTHO_P.off?.has("contradir");
+  const base = oneway ? (tags.oneway !== "-1") === !!along : (pSide === "R") !== !!country.leftHand;
+  const against = oneway ? st.contra : tags[`cycleway:${st.osmSide}`] === "opposite_track" || st.trackOneway === "-1";
+  return base !== against ? "forward" : "backward";
+}
+// A strip of the map for cyclists with no direction, narrower than a two-way one, on the contraflow side of a one-way
+// street open to cyclists both ways (Budovatelů in Roudnice nad Labem): it is ridden against the cars. ?off=contradir.
+const TWO_WAY_TRACK = 2.5;
+export function contraStrips(segments, tags = {}, along = true) {
+  if (!isOnewayTags(tags) || tags["oneway:bicycle"] !== "no" || ORTHO_P.off?.has("contradir")) return 0;
+  const cars = segments.findIndex((s) => OUTER_ROAD.has(s.type) && s.type !== "parking");
+  if (cars < 0) return 0;
+  // The contraflow side is the cars' left: the profile's left (low index) when they drive forward.
+  const forward = (tags.oneway !== "-1") === !!along, step = forward !== !!country.leftHand ? -1 : 1;
+  let q = step < 0 ? cars : segments.findLastIndex((s) => OUTER_ROAD.has(s.type) && s.type !== "parking");
+  q += step;
+  const strip = segments[q];
+  if (!strip || !["cycle_track", "cycle_lane"].includes(strip.type) || strip.dir || strip.width >= TWO_WAY_TRACK) return 0;
+  strip.dir = forward ? "backward" : "forward";
+  return 1;
+}
+
+// A track beside the roadway's edge part, taken from what the lanes have over LANE_KEEPS; false where they have too little.
+const LANE_KEEPS = 3, TRACK_LEAST = 1.5;
+function trackFromLanes(segments, edge, step, want, dir) {
+  const wide = segments.filter((s) => s.type === "lane" && s.width > LANE_KEEPS);
+  const spare = wide.reduce((a, s) => a + s.width - LANE_KEEPS, 0);
+  if (spare < TRACK_LEAST) return false;
+  const width = round(Math.min(want, spare));
+  let left = width;
+  wide.forEach((s, i) => {
+    const give = i === wide.length - 1 ? round(left) : round(width * (s.width - LANE_KEEPS) / spare);
+    s.width = round(s.width - give); left -= give;
+  });
+  segments.splice(step > 0 ? edge + 1 : edge, 0, { type: "cycle_track", width, source: "estimate", dir });
+  return true;
+}
+
 const TRACK_FROM = new Set(["shoulder", "sidewalk", "paved_area", "unknown", "green"]);
 const OUTER_ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "access_road", "parking"]);
 export function trackAlongRoad(segments, tags = {}, along = true) {
@@ -163,10 +206,10 @@ export function trackAlongRoad(segments, tags = {}, along = true) {
     // Nordre Fasanvej): where no other sidewalk lies beyond, it keeps 1 m when the track still gets 0.8 m.
     const walkBeyond = segments.some((x, r) => (step > 0 ? r > taken.at(-1) : r < taken.at(-1)) && x.type === "sidewalk");
     const reserve = taken.some((r) => segments[r].type === "sidewalk") && !walkBeyond && got - 1 >= 0.8 ? 1 : 0;
+    // The second track of a side-less tag (st.twin) would leave no sidewalk: it comes out of wide lanes instead (Bremerholm).
+    if (st.twin && !reserve && taken.some((r) => segments[r].type === "sidewalk") && trackFromLanes(segments, edge, step, want, trackDir(tags, st, pSide, along))) { n++; continue; }
     const width = round(Math.min(want, got - reserve));
-    const rightTraffic = (pSide === "R") !== !!country.leftHand;
-    const contra = tags[`cycleway:${pSide === "L" ? (along ? "left" : "right") : along ? "right" : "left"}`] === "opposite_track" || st.trackOneway === "-1";
-    const dir = st.trackOneway === "no" ? undefined : (rightTraffic !== contra ? "forward" : "backward");
+    const dir = st.trackOneway === "no" ? undefined : trackDir(tags, st, pSide, along);
     const track = { type: "cycle_track", width, source: st.trackWidth ? "osm" : "estimate", ...(dir && { dir }) };
     // What stays of the last part taken (scraps under 0.3 m go to the track).
     const lastQ = taken.at(-1), rest = round(got - width);

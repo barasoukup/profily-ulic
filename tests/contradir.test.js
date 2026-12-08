@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { trackAlongRoad, contraStrips } from "../app/public/derive/adjust.js";
+import { cycleOwnDir } from "../app/public/derive/tags.js";
+
+const road = () => [{ type: "sidewalk", width: 4, source: "estimate" }, { type: "lane", width: 4, dir: "forward" }, { type: "sidewalk", width: 4, source: "estimate" }];
+
+test("cycleway:<side>:oneway counts along the way's geometry", () => {
+  assert.equal(cycleOwnDir({ "cycleway:left:oneway": "-1" }, "left", true), "backward");
+  assert.equal(cycleOwnDir({ "cycleway:left:oneway": "-1" }, "left", false), "forward");
+  assert.equal(cycleOwnDir({ "cycleway:right:oneway": "yes" }, "right", true), "forward");
+  assert.equal(cycleOwnDir({}, "left", true), null);
+});
+
+test("a contraflow track of a one-way street rides against the cars (Kronprinsessegade)", () => {
+  const s = road();
+  trackAlongRoad(s, { highway: "residential", oneway: "yes", "oneway:bicycle": "no", "cycleway:left": "track", "cycleway:left:oneway": "-1" });
+  assert.equal(s.find((x) => x.type === "cycle_track").dir, "backward");
+});
+
+test("a side-less track with a contraflow on the left is on both sides (Bremerholm)", () => {
+  const s = road();
+  trackAlongRoad(s, { highway: "tertiary", oneway: "yes", "oneway:bicycle": "no", cycleway: "track", "cycleway:left:oneway": "-1" });
+  assert.deepEqual(s.filter((x) => x.type === "cycle_track").map((x) => x.dir), ["backward", "forward"]);
+});
+
+test("a left track on a two-way street keeps its own direction with oneway=-1", () => {
+  const s = road();
+  trackAlongRoad(s, { highway: "tertiary", "cycleway:left": "track", "cycleway:left:oneway": "-1" });
+  assert.equal(s.find((x) => x.type === "cycle_track").dir, "backward");
+});
+
+test("a map's strip with no direction on the contraflow side is ridden against the cars (Budovatelu)", () => {
+  const s = [{ type: "parking", width: 3 }, { type: "sharrow_lane", width: 3.2, dir: "backward" }, { type: "cycle_track", width: 1.45, source: "dtm" }, { type: "parking", width: 2 }];
+  assert.equal(contraStrips(s, { oneway: "yes", "oneway:bicycle": "no" }, false), 1);
+  assert.equal(s[2].dir, "forward");
+});
+
+test("the second track comes out of wide lanes where it would leave no sidewalk (Bremerholm)", () => {
+  const s = [{ type: "sidewalk", width: 4, source: "estimate" }, { type: "lane", width: 3.93, dir: "backward" }, { type: "lane", width: 3.93, dir: "backward" }, { type: "sidewalk", width: 1.75, source: "estimate" }];
+  trackAlongRoad(s, { oneway: "yes", "oneway:bicycle": "no", cycleway: "track", "cycleway:left:oneway": "-1" }, false);
+  assert.equal(s.filter((x) => x.type === "cycle_track").length, 2);
+  assert.ok(s.filter((x) => x.type === "lane").every((x) => x.width >= 3));
+  assert.equal(s.filter((x) => x.type === "sidewalk").length, 2);
+});

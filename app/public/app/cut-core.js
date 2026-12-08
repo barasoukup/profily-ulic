@@ -8,7 +8,7 @@
 // city of the point became another: the page loads its drawings), wait (the timer of the model's first download).
 import { refloor } from "../floors.js";
 import { flag } from "../flags.js";
-import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, lanesFromShoulders, trackAlongRoad, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings } from "../derive.js";
+import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, lanesFromShoulders, trackAlongRoad, contraStrips, narrowLanes, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings } from "../derive.js";
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
 import { parkStrips } from "../derive/park-strip.js";
@@ -445,6 +445,8 @@ function lanesAndParking(cx) {
     carveCycleways(result.segments, crossA);
     carveTramTracks(result.segments, crossA);
   }
+  narrowLanes(result.segments);
+  contraStrips(result.segments, tags, along);
 }
 
 // The row of traffic signs from the street's OSM tags and the parts (signs.js), the bridge's walks and railings.

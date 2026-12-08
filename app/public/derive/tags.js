@@ -65,6 +65,15 @@ export const isOnewayTags = (t) => ["yes", "1", "true", "-1"].includes(t?.oneway
 // left, countries/<ISO>.js leftHand: Cyprus).
 export const drivingLeft = (t) => ((t?.oneway === "-1") !== !!country.leftHand ? "right" : "left");
 
+// The direction of a side's own one-way cycle lane or track (cycleway:<side>:oneway=yes|-1) in the profile, or null:
+// OSM counts it along the way's geometry, whatever the side and the street's traffic (Kronprinsessegade in Copenhagen,
+// report of the street database 8. 12. 2026). along: the profile looks along the way. ?off=contradir: as before.
+export function cycleOwnDir(tags, osmSide, along) {
+  const own = tags?.[`cycleway:${osmSide}:oneway`];
+  if ((own !== "yes" && own !== "-1") || ORTHO_P.off?.has("contradir")) return null;
+  return (own === "yes") === !!along ? "forward" : "backward";
+}
+
 // Dot product of the driving directions of two crossing ways (oneway=-1 runs against the geometry).
 export const drivingDot = (a, b) => (a.d[0] * b.d[0] + a.d[1] * b.d[1]) * (a.way.tags?.oneway === "-1" ? -1 : 1) * (b.way.tags?.oneway === "-1" ? -1 : 1);
 

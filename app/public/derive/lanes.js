@@ -5,7 +5,7 @@ import { P as ORTHO_P } from "../ortho-osm.js";
 import { flagsOf, offOf } from "../flags.js";
 import { centreLine } from "../lanes-ortho.js";
 import { ORIENT } from "./parking.js";
-import { drivingLeft, isOnewayTags } from "./tags.js";
+import { cycleOwnDir, drivingLeft, isOnewayTags } from "./tags.js";
 import { CAR_MIN, RAIL_HALF, TRAM_HALF, TRAM_LANE_HALF, lanesByDirection, tramLanes } from "./tram.js";
 import { TRAM_KINDS } from "./part-types.js";
 import { dualCarriageways } from "./dual-roadway.js";
@@ -29,9 +29,12 @@ export function sideTags(tags, side) {
   const generic = !(isOnewayTags(tags) && side === drivingLeft(tags));
   // …except opposite_* values, which describe the contraflow on its left.
   const opposite = String(tags.cycleway || "").startsWith("opposite");
+  // A side-less lane or track of a one-way street with the left side's own contraflow is on both sides (Bremerholm).
+  const twin = !generic && tags[`cycleway:${side}:oneway`] === "-1" && ["lane", "track"].includes(tags.cycleway) && !ORTHO_P.off?.has("contradir");
   const cycle = tag(tags, `cycleway:${side}`, "cycleway:both") ??
-    (generic ? (opposite ? undefined : tags.cycleway) : opposite ? tags.cycleway : undefined);
+    (generic || twin ? (opposite ? undefined : tags.cycleway) : opposite ? tags.cycleway : undefined);
   return {
+    twin,
     parking: !kerbPos && ["lane", "street_side", "yes", "parallel", "diagonal", "perpendicular"].includes(parking),
     // Tagged as no parking here, or mapped as separate areas (which then would have crossed the cut); cars on
     // the sidewalk are no parking in the roadway either (no estimate there).
@@ -410,7 +413,7 @@ export function splitRoadway(run, ctx) {
     const lane = curbLane[side];
     if (st.sharrow && lane?.type === "lane") {
       lane.type = "sharrow_lane";
-      lane.bikeDir = st.contra ? flip(lane.dir) : lane.dir;
+      lane.bikeDir = cycleOwnDir(tags, st.osmSide, along) ?? (st.contra ? flip(lane.dir) : lane.dir);
     }
   }
   for (const x of [...rightEdge, ...leftEdge]) {
@@ -418,7 +421,7 @@ export function splitRoadway(run, ctx) {
     const side = x.s >= e - 1e-6 ? "L" : "R";
     const st = side === "L" ? sideL : sideR;
     const base = curbLane[side]?.dir || ((pair || (!off("advisory") && !isOnewayTags(tags))) && (side === "L") !== !!country.leftHand ? "backward" : "forward"); // a lane of both directions has none
-    x.dir = st.contra ? flip(base) : base;
+    x.dir = cycleOwnDir(tags, st.osmSide, along) ?? (st.contra ? flip(base) : base);
     if (st.bikeColor) x.color = st.bikeColor; addSeparator(x, st.separation, side);
   }
   // Bus lanes along the curb.
