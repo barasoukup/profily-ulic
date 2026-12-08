@@ -1,0 +1,23 @@
+// Protective (advisory) cycle lanes from OSM (Bára 8. 12. 2026, Maliesingel in Utrecht: cycleway:both=lane with
+// cycleway:both:lane=advisory, drawn as one marked lane and two lanes of cars). A cycle lane tagged advisory (or soft_lane)
+// is a protective lane; where there is one on both sides of a two-way roadway and two lanes of cars do not fit between
+// them, the middle is one lane for both directions. ?off=advisory: read as before.
+import { P as ORTHO_P } from "../ortho/settings.js";
+
+const WIDTH = 1.5, WIDTH_MIN = 1.2;
+const off = () => !!ORTHO_P.off?.has("advisory");
+
+// The kind of a side's cycle lane: cycle its cycleway value, lane the value of cycleway:<side>:lane.
+export function bikeKind(cycle, lane) {
+  if (cycle === "soft_lane") return "advisory_cycle_lane";
+  if (cycle !== "lane" && cycle !== "opposite_lane") return null;
+  return !off() && (lane === "advisory" || lane === "soft_lane") ? "advisory_cycle_lane" : "cycle_lane";
+}
+
+// The width of each of the two protective lanes with one shared lane between them, or null where they are not such a pair
+// (or two lanes of minLane fit between them, or not even one beside lanes of WIDTH_MIN).
+export function advisoryPair(sides, inner, oneway, minLane) {
+  if (off() || oneway || !sides.every((st) => st.bike === "advisory_cycle_lane")) return null;
+  if (inner - 2 * WIDTH >= 2 * minLane - 1e-6 || inner - 2 * WIDTH_MIN < minLane - 1e-6) return null;
+  return Math.min(WIDTH, (inner - minLane) / 2);
+}

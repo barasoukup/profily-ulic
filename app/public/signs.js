@@ -4,6 +4,7 @@
 // view (oneway: IP 4b when the traffic goes away from the viewer, B 2 when it comes towards them), so that
 // "Otočit" needs no change of the data. Every sign stands under the part it belongs to (seg.signs), at most
 // MAX_PER_PART per part; rules of the whole street (speed, one-way, zones) under its driving lanes (Bára).
+import { offOf } from "./flags.js";
 import { t } from "./i18n.js";
 import { countryOf } from "./countries/index.js";
 import { zoneOf } from "./zones.js";
@@ -92,6 +93,7 @@ export const signDir = (country = "CZ") => countryOf(country).signs.dir;
 // C55: Denmark's C 55 (signs-DK/, the red ring of C 21 with the number); 329: Lithuania's (signs-LT/, the ring of 302).
 export const SPEED_TEMPLATES = new Set(["B20a", "253", "10a", "274", "2.30", "C55", "329"]);
 
+const off = offOf("PROFILY_OPTS");
 const ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "access_road", "shared_space"]);
 const CARRIAGEWAY = new Set([...ROAD, "parking", "cycle_lane", "advisory_cycle_lane", "shoulder", "tramway"]);
 const WALK_TYPES = new Set(["sidewalk", "sidewalk_bikes", "shared_path"]);
@@ -193,8 +195,8 @@ export function deriveSigns(profile, tags = {}, ctx = {}) {
       if (oneway) out.push({ k: "oneway", ...(contra ? { plate: "contraflow" } : {}) });
       // Speed per lane (maxspeed:lanes counts the lanes from the left in the way's direction), per direction,
       // or of the street; a zone sign says its own speed.
-      const v = lanesSpeed.length === ls.length && forward.length === ls.length ? lanesSpeed[ls.indexOf(i)]
-        : num(tg[(segs[i].dir || "forward") === "forward" ? "maxspeed:forward" : "maxspeed:backward"]) ?? speed;
+      const perLane = (tg["maxspeed:lanes"] || off("onelanespeed")) && lanesSpeed.length === ls.length && forward.length === ls.length; // an absent tag is no value of one lane
+      const v = perLane ? lanesSpeed[ls.indexOf(i)] : num(tg[(segs[i].dir || "forward") === "forward" ? "maxspeed:forward" : "maxspeed:backward"]) ?? speed;
       if (v) out.push({ k: "b20a", v });
       out.push(...rules);
       ruleOf.set(i, out);

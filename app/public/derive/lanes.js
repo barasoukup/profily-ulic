@@ -1,4 +1,5 @@
 // Lanes of a roadway: the tags of a kerb side, the split into lanes with directions, parking and the law, the lane tags.
+import { advisoryPair, bikeKind } from "./advisory.js";
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
 import { flagsOf, offOf } from "../flags.js";
@@ -41,7 +42,7 @@ export function sideTags(tags, side) {
     // (half_on_kerb, half the car on the sidewalk, half in the roadway). kerbDepth: the car's depth.
     kerbPos,
     kerbDepth: kerbPos ? depth : 0,
-    bike: ["lane", "opposite_lane"].includes(cycle) ? "cycle_lane" : cycle === "soft_lane" ? "advisory_cycle_lane" : null,
+    bike: bikeKind(cycle, tag(tags, `cycleway:${side}:lane`, "cycleway:both:lane", ...(generic ? ["cycleway:lane"] : []))),
     // A cycle track along the road, mapped on the road itself (cycleway:<side>=track; Denmark's usual way: the review of
     // 24. 11. 2026, 24 % of Copenhagen's streets), with its width where OSM has one (trackAlongRoad).
     track: cycle === "track" || cycle === "opposite_track",
@@ -247,16 +248,16 @@ export function splitRoadway(run, ctx) {
     edge.push({ side, type: "parking", w, orient: st.parkingOrient, source: "osm", position: "half_on_kerb" });
     room -= w; clear[side] -= w;
   }
-  const inner = width - edge.reduce((a, x) => a + x.w, 0);
+  const inner = width - edge.reduce((a, x) => a + x.w, 0), pair = trams.length ? null : advisoryPair([sideL, sideR], inner, isOnewayTags(tags) || tags.junction === "roundabout", MIN_LANE);
   // A roadway too narrow for the tagged (or default) lanes holds as many as fit, at least one.
-  let lanesTotal = Math.max(1, Math.min(ctx.lanesTotal, Math.floor(inner / MIN_LANE + 1e-9)));
+  let lanesTotal = pair ? 1 : Math.max(1, Math.min(ctx.lanesTotal, Math.floor(inner / MIN_LANE + 1e-9)));
   // Curb strips are added while the driving lanes keep at least MIN_LANE each.
   let left = inner - lanesTotal * MIN_LANE;
   const fits = (side, w) => left >= w - 1e-9 && clear[side] >= w - 0.1;
   const take = (side, w) => { left -= w; clear[side] -= w; };
   for (const [side, st] of [["L", sideL], ["R", sideR]]) {
     if (!st.bike) continue;
-    const w = bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
+    const w = pair ?? bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
     if (fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); }
   }
   // Parking the data put there (OSM) stays when a little room is missing in an estimated roadway (the universal
@@ -280,7 +281,7 @@ export function splitRoadway(run, ctx) {
   // nearest rail (§ 25(2), from 5 to 19 h). A sidewalk at the curb does not decide; only an outer curb counts
   // (not one at a median, a tram bed or another roadway, ctx.kerbOpen).
   // Only outside the paid parking zones (Bára): inside them TSK has surveyed every stall.
-  if (!ctx.inZps && (ctx.guessPark ?? parkGuessRoads().has(tags.highway))) {
+  if (!pair && !ctx.inZps && (ctx.guessPark ?? parkGuessRoads().has(tags.highway))) {
     const oneway = isOnewayTags(tags) || tags.junction === "roundabout";
     const need = lawNeedFor(oneway, lanesTotal);
     // A state whose law keeps cars off some roadways altogether (countries/<ISO>.js parkOnRoadway; Slovenia: none on a
@@ -364,7 +365,7 @@ export function splitRoadway(run, ctx) {
     }
   }
   if (!trams.length && !layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid })) {
-    lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx, [s, e], parkRoomOf(ctx, sideL, sideR, leftEdge, rightEdge)) ?? 0); // main roads OSM does not count
+    if (!pair) lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx, [s, e], parkRoomOf(ctx, sideL, sideR, leftEdge, rightEdge)) ?? 0); // main roads OSM does not count
     // One lane on a two-way street carries both directions (no arrow).
     const twoWaySingle = lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
     // Lanes wider than the cap leave the rest as a shoulder / hatched area at the curbs (estimate):
@@ -414,7 +415,7 @@ export function splitRoadway(run, ctx) {
     if (x.type !== "cycle_lane" && x.type !== "advisory_cycle_lane") continue;
     const side = x.s >= e - 1e-6 ? "L" : "R";
     const st = side === "L" ? sideL : sideR;
-    const base = curbLane[side]?.dir || "forward";
+    const base = curbLane[side]?.dir || (pair && (side === "L") !== !!country.leftHand ? "backward" : "forward"); // the shared lane has no direction
     x.dir = st.contra ? flip(base) : base;
     if (st.bikeColor) x.color = st.bikeColor; addSeparator(x, st.separation, side);
   }

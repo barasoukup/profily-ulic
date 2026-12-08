@@ -3,13 +3,14 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (84)
+## Opravy (výchozí zapnuto) (86)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
 | Vypínač | Výchozí | Co dělá | Od | Měření nebo zpráva |
 |---|---|---|---|---|
 | `?off=accessroad` | zapnuto | Obslužná komunikace na široké ploše (parkoviště) má jen rozumnou šířku (nejvýš 5,5 m, ulička parkoviště 6 m), zbytek jsou stání nebo zpevněná plocha. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=advisory` | zapnuto | Ochranný cyklopruh podle OSM (cycleway:*:lane=advisory) a po obou stranách obousměrné vozovky, kde se mezi ně nevejdou dva jízdní pruhy, jeden pruh pro oba směry uprostřed (Utrecht, Maliesingel). | 2026-12-08 | `docs/profile-derivation.md` |
 | `?ai=0` | zapnuto | Obruby vozovky odhadu čte natrénovaný model (ai-kerbs.js). | 2026-11-19 | – |
 | `?aiareas=0` | zapnuto | Model rozhoduje i chodník, zeleň a ostatní mezi obrubou a domem. | 2026-11-19 | `evaluation/holdout` |
 | `?off=alleys` | zapnuto | Ústí uličky je křižovatka (plocha uličky jen pro ulici, do které ústí). | 2026-11-24 | `evaluation/usa/REPORT.md` |
@@ -56,6 +57,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=nzlowfloors` | zapnuto | Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=oldhouse` | zapnuto | Starý dům, pro který pravidlo státu nevybralo vzhled, má vzhled svého státu (countries/<ISO>.js oldHouse: Haussmann ve Francii, cihlový v Nizozemsku, středomořský na jihu, americký cihlový v Americe), středoevropský činžák jen ve střední Evropě; jinde prostý omítaný (Bára 4. 12. 2026: La Samaritaine v Paříži). Vypnuto: středoevropský činžák všude. | 2026-12-04 | `docs/buildings.md` |
 | `?off=oldmap` | zapnuto | Pole nebo les mapy tam, kde odhad našel domy a chodníky, jde za odhad (mapa ještě nepřekreslená). | 2026-11-23 | `docs/profile-derivation.md` |
+| `?off=onelanespeed` | zapnuto | Značka rychlosti i u ulice s jediným jízdním pruhem: chybějící maxspeed:lanes se nepočítá jako hodnota jednoho pruhu. | 2026-12-08 | `docs/profile-derivation.md` |
 | `?off=opposite` | zapnuto | Výběr místa řezu mezi křižovatkami: nejbližší volné místo, ne obslužná cesta. | 2026-11-25 | – |
 | `?off=osmhouses` | zapnuto | Budovy z OSM doplňují plochy mapy tam, kde mapa budovy nemá. | 2026-11-27 | `docs/osm.md` |
 | `?off=osmpedarea` | zapnuto | Pěší plocha z OSM (highway=pedestrian jako plocha, chodník jako plocha, dlážděné náměstí) je v odhadu chodník a omezuje vozovku; ulice obytná zóna se s ní neslévá do jednoho pruhu. | 2026-12-02 | `docs/orthophoto.md` |

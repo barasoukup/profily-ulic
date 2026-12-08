@@ -264,3 +264,9 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     edges of the profile, so in the Proposal adding or deleting a pole or a different edge changes it (13. 11. 2026).
 14. The local server does not cache IPR error responses and gives up IPR queries after 20 s; the IPR server often returns 503,
     and the application repeats the query.
+
+**Ochranné cyklopruhy (8. 12. 2026, Utrecht, Maliesingel; `?off=advisory`, `derive/advisory.js`):** `cycleway:*:lane=advisory`
+(i `soft_lane`) je ochranný cyklopruh. Jsou-li po obou stranách obousměrné vozovky a nevejdou se mezi ně dva jízdní pruhy po
+2,5 m, je uprostřed jeden pruh pro oba směry (bez šipky) a odhadované stání se do vozovky nepřidává; cyklopruhy jedou každý
+ve svém směru. Zároveň opraveno, že ulice s jediným jízdním pruhem neměla značku rychlosti (`?off=onelanespeed`).
+
