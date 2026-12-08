@@ -130,6 +130,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   nerozeznáme; nápad: katastr nebo vrstvy veřejného prostranství (RÚIAN parcely, ALKIS) jako hranice.
 - Pás stání za obrubou (`derive/park-strip.js`, `?off=parkstrip`, 4. 12. 2026): pravidlo nepozná dlažbu chodníku od stání;
   kdyby se ukázaly chyby, zkusit podmínku, že model aut (`ai-kerbs.js`) na pásu vidí auto.
+- Odhadnuté podélné stání v oblouku průjezdní ulice (oprava uživatele 7. 12. 2026, Palackého u Metelkova náměstí
+  v Teplicích, `#cut=50.648463,13.837343,20.6,22,55,23337590`): jednosměrka široká 6,7 m bez značek `parking:*` v OSM
+  dostane 2 m stání z pravidla o volné šířce, na ortofotu tam žádné auto nestojí a uživatel ho prakticky zrušil(a).
+  Jeden případ, pravidlo se nemění.
 
 ## Mapy povrchů a data měst
 
@@ -319,6 +323,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (`gebaeude_geschosse`), cyklostezky Mnichova (`mor_wfs`), BAYSIS (jen silnice státu a okresů, bez CORS), šířky Freiburgu
   (služba zrušená); plochy ulic dalších 20 velkých měst ani LoD2 jinde jako služba nenalezeny, úřední mapa Kolína (ABK) je
   jen rastr.
+- Týdenní kontrola zdrojů (8. 12. 2026): Vídeň (FMZK, `ORA-04063` v databázi města) a Cáchy (`could not access file
+  "$libdir/postgis-3"`) vracejí HTTP 400, chyba je na jejich straně; přeověřit při další kontrole.
 
 ## Státy a pravidla
 
