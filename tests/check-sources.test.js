@@ -86,3 +86,12 @@ test("kontrola zdrojů: config.js jen čte, STATIC v něm jde přepnout", () => 
   const src = fs.readFileSync(new URL("../app/public/config.js", import.meta.url), "utf8");
   assert.equal(src.match(/export const STATIC = [^;]*;/g)?.length, 1);
 });
+
+// A late region the check does not load would be asked the Czech sources (New Zealand, until 8. 12. 2026).
+test("kontrola zdrojů: načítá všechny části z late.js", () => {
+  const text = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8");
+  const check = text("../tools/check_sources.mjs"), late = text("../app/public/late.js");
+  const parts = [...late.matchAll(/import\("\.\/([a-z-]+\.js)"\)|"(states-[a-z]+\.json)"/g)].map((m) => m[1] || m[2]);
+  assert.ok(parts.includes("oceania.js") && parts.includes("states-oceania.json"));
+  for (const f of parts) assert.ok(check.includes(f), f);
+});
