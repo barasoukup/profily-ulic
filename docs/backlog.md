@@ -134,6 +134,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   v Teplicích, `#cut=50.648463,13.837343,20.6,22,55,23337590`): jednosměrka široká 6,7 m bez značek `parking:*` v OSM
   dostane 2 m stání z pravidla o volné šířce, na ortofotu tam žádné auto nestojí a uživatel ho prakticky zrušil(a).
   Jeden případ, pravidlo se nemění.
+- Ochranné cyklopruhy (recenze 8. 12. 2026, `derive/advisory.js`): (1) dvojice nebere v úvahu stání zapsané v OSM, rozložení
+  se kolem 8,0 m překlopí (na 8,4 m stání zmizí a rozšířený cyklopruh zůstane); (2) bez dvojice mají na 9,0 m s `lanes=1` oba
+  cyklopruhy směr „forward“; (3) `derive/estimate.js` (`sideParts`) hodnoty advisory a soft_lane nečte; (4) neověřeno, zda
+  `ortho/lanes.js` nedá oběma polovinám sdíleného pruhu žádný směr; (5) obousměrný jeden pruh s různým `maxspeed:forward` a
+  `:backward` ukazuje jen jeden směr; (6) změněné řezy (11 z 673) nejsou kromě Trnavy zkontrolované na ortofotu.
 
 ## Mapy povrchů a data měst
 

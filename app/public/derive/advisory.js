@@ -1,7 +1,8 @@
 // Protective (advisory) cycle lanes from OSM (Bára 8. 12. 2026, Maliesingel in Utrecht: cycleway:both=lane with
 // cycleway:both:lane=advisory, drawn as one marked lane and two lanes of cars). A cycle lane tagged advisory (or soft_lane)
 // is a protective lane; where there is one on both sides of a two-way roadway and two lanes of cars do not fit between
-// them, the middle is one lane for both directions. ?off=advisory: read as before.
+// them, the middle is one lane for both directions, unless the orthophoto shows a centre line (Trnava, Ferka Urbánka;
+// derive/lanes.js). ?off=advisory: read as before.
 import { P as ORTHO_P } from "../ortho/settings.js";
 
 const WIDTH = 1.5, WIDTH_MIN = 1.2;
