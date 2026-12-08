@@ -2,6 +2,7 @@
 import { DEFAULT_WIDTH } from "../types.js";
 import { country } from "../city.js";
 import { crossings } from "./crossings.js";
+import { bikeKind } from "./advisory.js";
 import { round, inside } from "./geometry.js";
 import { isOnewayTags } from "./tags.js";
 import { offOf } from "../flags.js";
@@ -42,7 +43,8 @@ const PARKED = new Set(["lane", "street_side", "half_on_kerb", "on_kerb", "paral
 function sideParts(tags, side) {
   const out = [];
   const cycle = sideTag(tags, "cycleway", side);
-  if (["lane", "opposite_lane"].includes(cycle)) out.push({ type: "cycle_lane", width: DEFAULT_WIDTH.cycle_lane, source: "estimate" });
+  const bike = bikeKind(cycle, tags[`cycleway:${side}:lane`] ?? tags["cycleway:both:lane"] ?? tags["cycleway:lane"]);
+  if (bike) out.push({ type: bike, width: DEFAULT_WIDTH[bike], source: "estimate" });
   const parking = sideTag(tags, "parking", side) ?? tags[`parking:lane:${side}`] ?? tags["parking:lane:both"];
   if (PARKED.has(parking)) {
     const across = ["diagonal", "perpendicular"].includes(tags[`parking:${side}:orientation`] ?? tags["parking:both:orientation"] ?? parking);

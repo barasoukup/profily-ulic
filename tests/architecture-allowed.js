@@ -32,6 +32,6 @@ export const LONG_FUNCTIONS = {
   "app/public/houses-america.js:drawAmerican": 566,
   "app/public/maplayers.js:createDataLayers": 199,
   "app/public/maplayers.js:draw": 167,
-  "app/public/signs.js:deriveSigns": 105,
+  "app/public/signs.js:deriveSigns": 104,
   "app/public/towns/plzen.js:parking": 110
 };

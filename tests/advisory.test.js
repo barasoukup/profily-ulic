@@ -31,3 +31,16 @@ test("ulice s jedním jízdním pruhem má značku rychlosti", async () => {
   deriveSigns(p, { highway: "tertiary", maxspeed: "30" }, { country: "NL" });
   assert.deepEqual(p.segments[0].signs, [{ k: "b20a", v: 30 }]);
 });
+
+test("dvojice počítá se stáním z OSM; kde se k němu nevejde ani pruh, rozhoduje celá šířka", () => {
+  assert.equal(advisoryPair(both, 8.4 - 2, false, 2.5, 8.4), 1.5);
+  assert.equal(advisoryPair(both, 8.4 - 4, false, 2.5, 8.4), null);
+  assert.equal(advisoryPair(both, 7 - 4, false, 2.5, 7), 1.5);
+});
+
+test("pruh pro oba směry s různou rychlostí ukáže obě", async () => {
+  const { deriveSigns } = await import("../app/public/signs.js");
+  const p = { segments: [{ type: "lane", width: 3.2 }] };
+  deriveSigns(p, { highway: "tertiary", "maxspeed:forward": "30", "maxspeed:backward": "40" }, { country: "CZ" });
+  assert.deepEqual(p.segments[0].signs.map((s) => s.v), [30, 40]);
+});

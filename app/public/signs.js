@@ -157,6 +157,13 @@ function streetSpeed(tags, zones, showDefault = false, country = "CZ") {
   if (speed === townSpeedOf(tags, country) && !showDefault && !/sign/.test(String(tags["source:maxspeed"] || "")) && !tags.traffic_sign) return undefined;
   return speed;
 }
+// The speeds a lane without a speed of its own shows: of its direction; a lane of both directions (no direction on a
+// two-way street) both, where they differ (?off=onelanespeed).
+function laneSpeeds(tg, dir, oneway, speed) {
+  const of = (d) => num(tg[`maxspeed:${d}`]) ?? speed;
+  if (dir || oneway || off("onelanespeed") || ["yes", "1", "true", "-1"].includes(tg.oneway)) return [of(dir || "forward")];
+  return [...new Set([of("forward"), of("backward")])];
+}
 // Signs of the parts of a derived profile (segments from the viewer's left to right), at most MAX_PER_PART each.
 export function deriveSigns(profile, tags = {}, ctx = {}) {
   const segs = profile.segments;
@@ -196,8 +203,7 @@ export function deriveSigns(profile, tags = {}, ctx = {}) {
       // Speed per lane (maxspeed:lanes counts the lanes from the left in the way's direction), per direction,
       // or of the street; a zone sign says its own speed.
       const perLane = (tg["maxspeed:lanes"] || off("onelanespeed")) && lanesSpeed.length === ls.length && forward.length === ls.length; // an absent tag is no value of one lane
-      const v = perLane ? lanesSpeed[ls.indexOf(i)] : num(tg[(segs[i].dir || "forward") === "forward" ? "maxspeed:forward" : "maxspeed:backward"]) ?? speed;
-      if (v) out.push({ k: "b20a", v });
+      for (const v of perLane ? [lanesSpeed[ls.indexOf(i)]] : laneSpeeds(tg, segs[i].dir, oneway, speed)) if (v) out.push({ k: "b20a", v });
       out.push(...rules);
       ruleOf.set(i, out);
     }

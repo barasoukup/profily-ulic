@@ -268,6 +268,6 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
 **Ochranné cyklopruhy (8. 12. 2026, Utrecht, Maliesingel; `?off=advisory`, `derive/advisory.js`):** `cycleway:*:lane=advisory`
 (i `soft_lane`) je ochranný cyklopruh. Jsou-li po obou stranách obousměrné vozovky a nevejdou se mezi ně dva jízdní pruhy po
 2,5 m, je uprostřed jeden pruh pro oba směry (bez šipky) a odhadované stání se do vozovky nepřidává; cyklopruhy jedou každý
-ve svém směru. Dvojice ustoupí, kde ortofoto ukazuje středovou čáru (Trnava, Ferka Urbánka: na snímku nejsou dva ochranné
+ve svém směru. Stání zapsané v OSM dostane místo vedle dvojice; pruh pro oba směry s různou rychlostí ukáže obě. Dvojice ustoupí, kde ortofoto ukazuje středovou čáru (Trnava, Ferka Urbánka: na snímku nejsou dva ochranné
 pruhy, ale čáry mezi pruhy). Zároveň opraveno, že ulice s jediným jízdním pruhem neměla značku rychlosti (`?off=onelanespeed`).
 

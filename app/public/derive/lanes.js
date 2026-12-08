@@ -223,6 +223,8 @@ function layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid }) {
   return true;
 }
 
+// The width of the parking OSM puts in the roadway: a protective lane's pair leaves room for it.
+const parkedByOsm = (sideL, sideR, parked) => [["L", sideL], ["R", sideR]].reduce((n, [side, st]) => n + (st.parking && !parked.includes(side) ? st.parkingWidth : 0), 0);
 export function splitRoadway(run, ctx) {
   const { tags, trams, dirAt, along, single, parked, sides } = ctx;
   let s = run.s, e = run.e;
@@ -248,7 +250,7 @@ export function splitRoadway(run, ctx) {
     edge.push({ side, type: "parking", w, orient: st.parkingOrient, source: "osm", position: "half_on_kerb" });
     room -= w; clear[side] -= w;
   }
-  const inner = width - edge.reduce((a, x) => a + x.w, 0), pair = trams.length || (ctx.lanesImage && centreLine(ctx.lanesImage, run.s, run.e)?.found) ? null : advisoryPair([sideL, sideR], inner, isOnewayTags(tags) || tags.junction === "roundabout", MIN_LANE); // a centre line seen on the photo: two lanes
+  const inner = width - edge.reduce((a, x) => a + x.w, 0), pair = trams.length || (ctx.lanesImage && centreLine(ctx.lanesImage, run.s, run.e)?.found) ? null : advisoryPair([sideL, sideR], inner - parkedByOsm(sideL, sideR, parked), isOnewayTags(tags) || tags.junction === "roundabout", MIN_LANE, inner); // a centre line seen on the photo: two lanes
   // A roadway too narrow for the tagged (or default) lanes holds as many as fit, at least one.
   let lanesTotal = pair ? 1 : Math.max(1, Math.min(ctx.lanesTotal, Math.floor(inner / MIN_LANE + 1e-9)));
   // Curb strips are added while the driving lanes keep at least MIN_LANE each.
@@ -415,7 +417,7 @@ export function splitRoadway(run, ctx) {
     if (x.type !== "cycle_lane" && x.type !== "advisory_cycle_lane") continue;
     const side = x.s >= e - 1e-6 ? "L" : "R";
     const st = side === "L" ? sideL : sideR;
-    const base = curbLane[side]?.dir || (pair && (side === "L") !== !!country.leftHand ? "backward" : "forward"); // the shared lane has no direction
+    const base = curbLane[side]?.dir || ((pair || (!off("advisory") && !isOnewayTags(tags))) && (side === "L") !== !!country.leftHand ? "backward" : "forward"); // a lane of both directions has none
     x.dir = st.contra ? flip(base) : base;
     if (st.bikeColor) x.color = st.bikeColor; addSeparator(x, st.separation, side);
   }

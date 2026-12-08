@@ -17,8 +17,11 @@ export function bikeKind(cycle, lane) {
 
 // The width of each of the two protective lanes with one shared lane between them, or null where they are not such a pair
 // (or two lanes of minLane fit between them, or not even one beside lanes of WIDTH_MIN).
-export function advisoryPair(sides, inner, oneway, minLane) {
+// inner is the width left for the lanes beside the tagged parking; where not even one lane fits beside that, the parking
+// does not stay and the whole width (all) decides.
+export function advisoryPair(sides, inner, oneway, minLane, all = inner) {
   if (off() || oneway || !sides.every((st) => st.bike === "advisory_cycle_lane")) return null;
-  if (inner - 2 * WIDTH >= 2 * minLane - 1e-6 || inner - 2 * WIDTH_MIN < minLane - 1e-6) return null;
-  return Math.min(WIDTH, (inner - minLane) / 2);
+  const room = inner - 2 * WIDTH_MIN < minLane - 1e-6 ? all : inner;
+  if (room - 2 * WIDTH >= 2 * minLane - 1e-6 || room - 2 * WIDTH_MIN < minLane - 1e-6) return null;
+  return Math.min(WIDTH, (room - minLane) / 2);
 }
