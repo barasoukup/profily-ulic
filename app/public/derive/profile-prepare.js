@@ -5,7 +5,7 @@ import { P as ORTHO_P } from "../ortho-osm.js";
 import { CAR_ROADS, STREETS } from "./tags.js";
 import { crossings, lineCrossings } from "./crossings.js";
 import { absorbParkingSlivers, capParallelBay, classify, linePieces, mergeTiny } from "./classify.js";
-import { mapTramBeds, mergeTrackAxes, snapTracksToBeds } from "./tram.js";
+import { mapTramBeds, mergeTrackAxes, snapTracksToBeds, splitPairAxes, withoutBranches } from "./tram.js";
 import { inside } from "./geometry.js";
 import { estimateFromOsm } from "./estimate.js";
 import { OSM_PARKING, TSK_CODES, TSK_PARKING, osmOutdoorPolygons, osmParkingPolygons, osmPlatformPolygons } from "./polygons.js";
@@ -51,7 +51,8 @@ export function prepareCut(ctx) {
   // A road tagged as the tram line itself (highway + railway=tram, the tracks not mapped apart: Smetanovo nábřeží in OSM
   // until 2017) carries a track each way, 3 m apart (Manuál C.2), unless it is one-way or says one track.
   const roadTram = (c) => c.way.tags?.highway && c.way.tags.oneway !== "yes" && !["1", 1].includes(c.way.tags["railway:tracks"] ?? c.way.tags.tracks);
-  const tramTs = mergeTrackAxes(measured.length ? measured : cross.filter((c) => c.way.tags?.railway === "tram").flatMap((c) => (roadTram(c) ? [c.t - 1.5, c.t + 1.5] : [c.t])));
+  const mapped = mergeTrackAxes(withoutBranches(cross.filter((c) => c.way.tags?.railway === "tram"), dir).flatMap((c) => (roadTram(c) ? [c.t - 1.5, c.t + 1.5] : [c.t])));
+  const tramTs = measured.length ? splitPairAxes(mergeTrackAxes(measured), mapped) : mapped;
   tramTs.measured = measured.length > 0;
   if (!tramTs.measured && !ORTHO_P.off?.has("tramsnap")) snapTracksToBeds(tramTs, beds);
 

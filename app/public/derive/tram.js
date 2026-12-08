@@ -1,6 +1,7 @@
 // Tram and rail: track axes, beds, surfaces of beds, tram lanes, widening and carving of tram parts.
 import { city } from "../city.js";
 import { inside, round } from "./geometry.js";
+import { P as ORTHO_P } from "../ortho/settings.js";
 
 // Outer half-width of a tram track lane from its axis (m). IPR Manuál tvorby veřejných
 // prostranství C.2: double-track belt 6.5 m at 3.0 m track spacing, 7 m at 3.5 m,
@@ -58,6 +59,15 @@ export const RAIL_HALF = 0.7175; // half the track gauge of 1435 mm: rail from t
 // a junction (Smetanovo nábřeží at Národní, four axes 1.6, 1.6 and 3.1 m apart drew three trams side by side: report
 // of 16. 11. 2026). Such a group is one track at the mean of its axes.
 const TRACK_SPACING_MIN = 2.5;
+// A track turning away (BRANCH_ANGLE off the street) beside one running along it (ALONG_ANGLE) is a turnout's branch and
+// does not count: merged with the straight ones it chained the two of a double track into one (Ostrava, 28. října at
+// 1. máje: branches 11–15° off between tracks 3 m apart). ts: [{ t, d }], dir: the street's. ?off=trambranch: as before.
+const ALONG_ANGLE = Math.cos((5 * Math.PI) / 180), BRANCH_ANGLE = Math.cos((8 * Math.PI) / 180);
+export function withoutBranches(hits, dir) {
+  const cos = (c) => Math.abs(c.d[0] * dir[0] + c.d[1] * dir[1]), along = hits.filter((c) => cos(c) >= ALONG_ANGLE);
+  if (ORTHO_P.off?.has("trambranch")) return hits;
+  return hits.filter((c) => cos(c) >= BRANCH_ANGLE || !along.some((a) => Math.abs(a.t - c.t) < TRACK_SPACING_MIN));
+}
 export function mergeTrackAxes(ts) {
   const sorted = [...ts].sort((a, b) => a - b), groups = [];
   for (const t of sorted) {
@@ -65,6 +75,15 @@ export function mergeTrackAxes(ts) {
     if (g && t - g[g.length - 1] < TRACK_SPACING_MIN) g.push(t); else groups.push([t]);
   }
   return groups.map((g) => g.reduce((a, b) => a + b, 0) / g.length);
+}
+// Ostrava's technical map draws one axis down the middle of a double track, not one per track (28. října: −0.34 m,
+// OSM's tracks at −1.91 and 1.24). An axis midway between two OSM tracks a double track apart, with no axis on either,
+// stands for both. ?off=trampairaxis: as before.
+const PAIR_SPACING = [2.5, 4.5], ON_MIDDLE = 0.8, ON_TRACK = 0.8; // 0.8: the mean with a branch axis lies off the middle (1. máje: 0.61)
+export function splitPairAxes(measured, mapped) {
+  if (ORTHO_P.off?.has("trampairaxis")) return measured;
+  const pairs = mapped.slice(1).map((b, i) => [mapped[i], b]).filter(([a, b]) => b - a >= PAIR_SPACING[0] && b - a <= PAIR_SPACING[1] && !measured.some((m) => Math.abs(m - a) < ON_TRACK || Math.abs(m - b) < ON_TRACK));
+  return measured.flatMap((m) => pairs.find(([a, b]) => Math.abs(m - (a + b) / 2) <= ON_MIDDLE) ?? [m]);
 }
 
 // A town's map that draws the tram bed (MTVU 705: Berlin's Gleiskörper, Vienna's FMZK, a passport) puts the tracks

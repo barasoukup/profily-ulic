@@ -22,7 +22,7 @@ export function addFurniture(ctx) {
   const { segs, kerbReqs, lawAt, osm, frame, center, normal, half, axisT, way, lines, reachItems } = ctx;
   // Roadway outer edges are measured; only the internal split comes from OSM.
   const kerbNotes = [];
-  const withKerb = carveKerbParking(markIslands(segs, lawAt), kerbReqs, kerbNotes);
+  const withKerb = carveKerbParking(markIslands(segs, lawAt, ctx.tramTs), kerbReqs, kerbNotes);
   const withPlatforms = insertPlatforms(withKerb, platformPositions(osm, frame, center, normal, half), axisT);
   const parkedTrees = [];
   // In a pedestrian zone the estimate's unknown is the zone's walking surface (pedestrianZone below makes it a

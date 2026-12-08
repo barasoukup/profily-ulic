@@ -137,6 +137,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - ~~Ochranné cyklopruhy (recenze 8. 12. 2026): stání z OSM, směry bez dvojice, odhad z OSM, dvě rychlosti obousměrného
   pruhu.~~ Opraveno 8. 12. 2026; směry polovin sdíleného pruhu řešit netřeba (pruh užší než 5 m, na dva se nerozdělí).
 - Ochranné cyklopruhy: ze změněných řezů jsou na ortofotu zkontrolované jen Trnava a Vídeň (way 4583315, v pořádku).
+- Ostrava, 28. října × 1. máje (8. 12. 2026), po opravě tramvají zbývá počet pruhů proti OSM: ENE 2+2 (OSM 2+1, w59432678),
+  SSE 2+2 a krajnice 1,6 m (`lanes=2`, w26362389), WSW 2+1 (`lanes=2`, w102211653). Na WSW navíc cyklopruh na obou polovinách,
+  ač OSM má jen `cycleway:left=soft_lane`, pravá polovina má cyklopruh se směrem „backward“ a pruh bez směru.
 
 ## Mapy povrchů a data měst
 

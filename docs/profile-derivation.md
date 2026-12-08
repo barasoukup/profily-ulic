@@ -265,6 +265,12 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
 14. The local server does not cache IPR error responses and gives up IPR queries after 20 s; the IPR server often returns 503,
     and the application repeats the query.
 
+**Tramvaj u křižovatek (8. 12. 2026, Ostrava, 28. října × 1. máje):** (1) technická mapa Ostravy má jednu osu uprostřed
+dvoukolejky: osa v polovině mezi dvěma kolejemi OSM (2,5–4,5 m od sebe), bez osy na kterékoli z nich, znamená obě
+(`?off=trampairaxis`); (2) odbočující koleje (přes 8° od ulice) vedle přímých se nepočítají, jinak se dvě přímé slily do jedné
+(`?off=trambranch`); (3) zpevněný pruh mezi vozovkami se dvěma kolejemi je tramvajové těleso, ne dělicí pás
+(`?off=islandtram`). V 673 nahraných řezech se nic nemění.
+
 **Tunely pod ulicí (8. 12. 2026, `?off=tunnelroads`, `derive/crossings.js`):** silnice a cesty v tunelu pod úrovní ulice řezu do
 řezu nepatří (dřív jen koleje, `?off=tunneltracks`): jejich osy se počítaly do pruhů vozovky nad nimi a vytlačily například
 cyklopruhy (Praha, Patočkova a Milady Horákové nad Blankou). Řez vedený tunelem je nechává. V nahraných řezech taková místa

@@ -2,6 +2,7 @@
 import { country } from "../city.js";
 import { t, num } from "../i18n.js";
 import { ROADWAY, WALK } from "./part-types.js";
+import { P as ORTHO_P } from "../ortho/settings.js";
 
 export const ORIENT = { parallel: "parallel", diagonal: "angled", perpendicular: "perpendicular" };
 
@@ -35,15 +36,24 @@ const ISLAND_MAX = 6; // widest paved strip between carriageways still taken as 
 
 // keep: the kerbs of the law's parking strips left out of this profile (deriveProfile lawAt): the sidewalk behind such a
 // kerb is one as it was with the strip (Calle de Yolanda de Bar and Avenida Sáinz de Varanda in Zaragoza, 25. 11. 2026).
-export function markIslands(segs, keep = []) {
+export function markIslands(segs, keep = [], rails = []) {
+  const beds = [];
   segs.forEach((x, i) => {
     if (!WALK.has(x.type) || x.e - x.s > ISLAND_MAX) return;
     if (keep.some(({ t, sg }) => Math.abs((sg < 0 ? x.s : x.e) - t) < 0.3)) return;
     // Between two carriageways: a parking strip (e.g. a small car park beyond the sidewalk) does not count.
     const lane = (y) => ROADWAY.has(y?.type) && y.type !== "parking";
-    if (lane(segs[i - 1]) && lane(segs[i + 1])) x.type = "median";
+    if (!lane(segs[i - 1]) || !lane(segs[i + 1])) return;
+    // Two tracks in the strip: no island, the tram's bed (Ostrava, 28. října west of 1. máje; ?off=islandtram).
+    if (rails.filter((t) => t > x.s && t < x.e).length >= 2 && !ORTHO_P.off?.has("islandtram")) beds.push(x);
+    else x.type = "median";
   });
-  return segs;
+  return beds.length ? segs.flatMap((x) => (beds.includes(x) ? tramBed(x) : [x])) : segs;
+}
+// A track each way, half the strip each.
+function tramBed(x) {
+  const m = (x.s + x.e) / 2;
+  return [[x.s, m, "forward"], [m, x.e, "backward"]].map(([s, e, dir]) => ({ type: "tramway", s, e, dir, bed: "panels", bedSource: "estimate", source: x.source }));
 }
 
 // Parking on the sidewalk (on_kerb / half_on_kerb in OSM; Bára 10. 11. 2026). The technical map draws a sidewalk
