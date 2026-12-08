@@ -138,6 +138,23 @@ export function snapTracksToBeds(ts, beds) {
   ts.sort((x, y) => x - y);
 }
 
+// Beside tracks the lanes are laid by width alone; where OSM counts a direction's lanes (lanes:forward / :backward), no
+// more are drawn (Ostrava, 28. října east of 1. máje: 7.9 m of roadway beside the tracks is one lane and hatching, not
+// two). along: the cut runs with the way. ?off=tramlanecount: as before.
+export function lanesByDirection(mid, tags, along) {
+  if (ORTHO_P.off?.has("tramlanecount")) return mid;
+  let out = [...mid].sort((a, b) => a.s - b.s);
+  for (const dir of ["forward", "backward"]) {
+    const n = parseInt(tags[`lanes:${(dir === "forward") === along ? "forward" : "backward"}`], 10);
+    const cars = out.filter((x) => x.type === "lane" && x.dir === dir);
+    // Only lanes side by side: a direction's lanes on both sides of the tracks are left as they are.
+    if (!n || cars.length <= n || cars.some((x, i) => i && x.s - cars[i - 1].e > 0.1)) continue;
+    const s = cars[0].s, w = (cars.at(-1).e - s) / n, at = out.indexOf(cars[0]);
+    out.splice(at, cars.length, ...Array.from({ length: n }, (_, k) => ({ ...cars[0], s: s + k * w, e: s + (k + 1) * w })));
+  }
+  return out;
+}
+
 export function tramLanes(s, e, trams, dirAt, half = TRAM_HALF) {
   const ts = [...trams].sort((a, b) => a - b);
   const src = trams.measured ? "dtm" : "osm";

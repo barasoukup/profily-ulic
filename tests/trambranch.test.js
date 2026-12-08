@@ -1,7 +1,7 @@
 // Turnout branches and a tram bed between two roadways (Ostrava, 28. října at 1. máje; 8. 12. 2026).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mergeTrackAxes, splitPairAxes, withoutBranches } from "../app/public/derive/tram.js";
+import { lanesByDirection, mergeTrackAxes, splitPairAxes, withoutBranches } from "../app/public/derive/tram.js";
 import { markIslands } from "../app/public/derive/parking.js";
 import { P } from "../app/public/ortho-osm.js";
 
@@ -31,4 +31,11 @@ test("osa uprostřed dvoukolejky jsou obě koleje; osy po kolejích zůstanou", 
   assert.deepEqual(splitPairAxes([-1.9, 1.2], [-1.91, 1.24]), [-1.9, 1.2]);
   assert.deepEqual(splitPairAxes([-1.9], [-1.91, 1.24]), [-1.9]);
   assert.deepEqual(splitPairAxes([4], [-1.91, 1.24]), [4]);
+});
+
+test("vedle kolejí nejvýš tolik pruhů směru, kolik počítá OSM", () => {
+  const mid = [{ type: "lane", s: 0, e: 4, dir: "forward" }, { type: "lane", s: 4, e: 8, dir: "forward" }, { type: "tram_lane", s: 8, e: 11 }, { type: "lane", s: 11, e: 14, dir: "backward" }, { type: "lane", s: 14, e: 17, dir: "backward" }];
+  const out = lanesByDirection(mid, { "lanes:forward": "1", "lanes:backward": "2" }, true);
+  assert.deepEqual(out.map((x) => [x.type, x.s, x.e]), [["lane", 0, 8], ["tram_lane", 8, 11], ["lane", 11, 14], ["lane", 14, 17]]);
+  assert.equal(lanesByDirection(mid, {}, true).length, 5);
 });

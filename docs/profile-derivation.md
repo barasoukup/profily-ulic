@@ -269,7 +269,10 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
 dvoukolejky: osa v polovině mezi dvěma kolejemi OSM (2,5–4,5 m od sebe), bez osy na kterékoli z nich, znamená obě
 (`?off=trampairaxis`); (2) odbočující koleje (přes 8° od ulice) vedle přímých se nepočítají, jinak se dvě přímé slily do jedné
 (`?off=trambranch`); (3) zpevněný pruh mezi vozovkami se dvěma kolejemi je tramvajové těleso, ne dělicí pás
-(`?off=islandtram`). V 673 nahraných řezech se nic nemění.
+(`?off=islandtram`). (4) Vozovky po obou stranách tramvajového tělesa, v němž leží osa obousměrné ulice, dostanou jen pruhy svého směru a
+značky vnější strany, zbytek šířky je u tělesa (`?off=tramhalves`). (5) Vedle kolejí ve vozovce se nekreslí víc pruhů směru,
+než počítá OSM v `lanes:forward` / `:backward` (`?off=tramlanecount`). V 673 nahraných řezech se mění dva (Brno, Kounicova a
+Hybešova: pruhy u tělesa dostaly směr).
 
 **Tunely pod ulicí (8. 12. 2026, `?off=tunnelroads`, `derive/crossings.js`):** silnice a cesty v tunelu pod úrovní ulice řezu do
 řezu nepatří (dřív jen koleje, `?off=tunneltracks`): jejich osy se počítaly do pruhů vozovky nad nimi a vytlačily například

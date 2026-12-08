@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (90)
+## Opravy (výchozí zapnuto) (92)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -91,6 +91,8 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=trackaxis` | zapnuto | Cyklostezka z OSM přes osu mapy povrchů. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=trackgap` | zapnuto | Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=trambranch` | zapnuto | Odbočující koleje u přímé dvojkolejky se nepočítají (dřív se slily do jedné). | 2026-12-08 | – |
+| `?off=tramhalves` | zapnuto | Vozovky po obou stranách tramvajového tělesa dostanou jen pruhy svého směru a značky vnější strany. | 2026-12-08 | – |
+| `?off=tramlanecount` | zapnuto | Vedle kolejí ve vozovce se nekreslí víc pruhů směru, než počítá OSM (lanes:forward / backward). | 2026-12-08 | – |
 | `?off=trampairaxis` | zapnuto | Jedna osa mapy uprostřed dvoukolejky (Ostrava) znamená obě koleje z OSM. | 2026-12-08 | – |
 | `?off=tramsnap` | zapnuto | Koleje tramvaje bez změřených os se přitáhnou k tělesu. | 2026-11-18 | `evaluation/germany/tramsnap/REPORT.md` |
 | `?trim=0` | zapnuto | Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js). | 2026-11-26 | – |

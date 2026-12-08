@@ -3,7 +3,7 @@
 import { isBuilding } from "../types.js";
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { MINOR, carsBanned, classGroup, isOnewayTags, osmGroup, transitAllowed, transitOnly } from "./tags.js";
+import { CAR_ROADS, MINOR, carsBanned, classGroup, isOnewayTags, osmGroup, transitAllowed, transitOnly } from "./tags.js";
 import { OD_SECTION } from "./crossings.js";
 import { MEDIAN } from "./classify.js";
 import { OSM_PARKING, isTskParking } from "./polygons.js";
@@ -171,7 +171,22 @@ function roadwayAxes(ctx, r) {
   };
   const lanesTotal = [...new Map(axes.map((a) => [a.id, a.lanes])).values()].reduce((x, y) => x + y, 0);
   const ownAxis = own ? axes.find((a) => a.id === own.way.id) : null;
-  return { here, inside, tags, axes, dirAt, lanesTotal, ownAxis };
+  const half = here.length ? null : halfBesideTrams(ctx, r, way, dirAt);
+  if (!half) return { here, inside, tags, axes, dirAt, lanesTotal, ownAxis };
+  const n = parseInt(tags[`lanes:${(half === "forward") === axes[0].along ? "forward" : "backward"}`], 10) || Math.max(1, Math.floor(axes[0].lanes / 2));
+  axes[0].lanes = n;
+  return { here, inside, tags, axes, dirAt, lanesTotal: n, ownAxis, half };
+}
+
+// A two-way street mapped as one way down a tram bed, a roadway on each side of it (Ostrava, 28. října west of 1. máje):
+// each roadway is one direction's, with that direction's lanes and the tags of its outer side only. Returns the
+// roadway's direction, else null. ?off=tramhalves: each takes all the street's lanes and both sides' tags, as before.
+const BED_AXIS = 5; // a track this near the street's axis (m)
+function halfBesideTrams(ctx, r, way, dirAt) {
+  const { tramTs, axisT, runs } = ctx, t = way.tags || {};
+  if (ORTHO_P.off?.has("tramhalves") || isOnewayTags(t) || !CAR_ROADS.has(t.highway) || (axisT > r.s && axisT < r.e)) return null;
+  const above = r.s >= axisT, other = runs.some((x) => (x.code === 700 || x.code === 701) && (above ? x.e <= axisT : x.s >= axisT));
+  return other && tramTs.some((x) => Math.abs(x - axisT) < BED_AXIS) ? dirAt((r.s + r.e) / 2) : null;
 }
 
 // The side tags of the two kerbs (L: larger t) and the parking bays the neighbours stand for.
@@ -193,6 +208,9 @@ function roadwaySides(ctx, r, rw) {
     return sideTags(a.tags || tags, osmSide);
   };
   const sideTagsLR = { L: edgeTags("L"), R: edgeTags("R") };
+  // The kerb of a half roadway at the tram bed has none of the street's side tags.
+  const bed = rw.half && (r.s >= ctx.axisT ? "R" : "L");
+  if (bed) sideTagsLR[bed] = { ...sideTagsLR[bed], bike: null, track: false, sharrow: false, bus: false, shareBus: false, parking: false, parkingNo: true, kerbPos: null, kerbDepth: 0 };
   // A cycle track a map measured right beside the kerb (Paris's Plan de voirie, 703) is the cycle way OSM tags on that
   // side (cycleway:<side>=lane on the road for a track beside it): no cycle lane in the roadway as well (the hostile
   // review of France: Rue de Cléry had a cycle lane 1.5 m and the map's track 1.35 m side by side). ?off=kolodvakrat.
@@ -218,7 +236,7 @@ function roadwaySides(ctx, r, rw) {
         : { ...sideTagsLR[side], parking: false, parkingNo: true, kerbPos: null, kerbDepth: 0 };
     }
   }
-  return { parked, edgeTags, sideTagsLR };
+  return { parked, edgeTags, sideTagsLR, bed };
 }
 
 // The outer kerbs (where cars may park), the kerbs without a sidewalk in the open land and whether the street is
@@ -283,7 +301,7 @@ function roadwayLanes(ctx, r, rw) {
   // A lane over the town's bus lane (classify.js busSpans: Paris's Couloir bus) is the buses' (2: buses and bikes).
   const busOf = (x) => x.type === "lane" && r.busSpans?.find((b) => (x.s + x.e) / 2 > b.s && (x.s + x.e) / 2 < b.e)?.bus;
   const ownBus = (x) => ({ 1: { type: "bus" }, 2: { type: "bus_bike" } })[busOf(x)];
-  const parts = splitRoadway(r, { guessPark, osmParkGive, hatchAt, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass });
+  const parts = splitRoadway(r, { guessPark, osmParkGive, hatchAt, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass, bed: rw.bed });
   const lanes = parts.filter((x) => x.type === "lane").sort((x, y) => x.s - y.s);
   segs.push(...parts.map((x) => ({ ...x, ...(x.type === "lane" && bannedOf(x, lanes)), ...ownBus(x) })).map((x) => ({ ...x, mtvu: r.code,
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport

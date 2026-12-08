@@ -79,6 +79,8 @@ export const FLAGS = [
   fix("tramsnap", "Koleje tramvaje bez změřených os se přitáhnou k tělesu.", "2026-11-18", "evaluation/germany/tramsnap/REPORT.md"),
   fix("tunneltracks", "Koleje v tunelu pod ulicí se nekreslí.", "2026-11-25", "evaluation/canada/review/results/score.md"),
   fix("tunnelroads", "Silnice a cesty v tunelu pod ulicí se do řezu nepočítají.", "2026-12-08", null),
+  fix("tramlanecount", "Vedle kolejí ve vozovce se nekreslí víc pruhů směru, než počítá OSM (lanes:forward / backward).", "2026-12-08", null),
+  fix("tramhalves", "Vozovky po obou stranách tramvajového tělesa dostanou jen pruhy svého směru a značky vnější strany.", "2026-12-08", null),
   fix("trampairaxis", "Jedna osa mapy uprostřed dvoukolejky (Ostrava) znamená obě koleje z OSM.", "2026-12-08", null),
   fix("trambranch", "Odbočující koleje u přímé dvojkolejky se nepočítají (dřív se slily do jedné).", "2026-12-08", null),
   fix("islandtram", "Zpevněný pruh mezi vozovkami se dvěma kolejemi je tramvajové těleso, ne dělicí pás.", "2026-12-08", null),

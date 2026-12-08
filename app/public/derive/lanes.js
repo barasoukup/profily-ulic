@@ -6,7 +6,7 @@ import { flagsOf, offOf } from "../flags.js";
 import { centreLine } from "../lanes-ortho.js";
 import { ORIENT } from "./parking.js";
 import { drivingLeft, isOnewayTags } from "./tags.js";
-import { CAR_MIN, RAIL_HALF, TRAM_HALF, TRAM_LANE_HALF, tramLanes } from "./tram.js";
+import { CAR_MIN, RAIL_HALF, TRAM_HALF, TRAM_LANE_HALF, lanesByDirection, tramLanes } from "./tram.js";
 import { TRAM_KINDS } from "./part-types.js";
 import { dualCarriageways } from "./dual-roadway.js";
 
@@ -343,9 +343,9 @@ export function splitRoadway(run, ctx) {
       const bothSides = cars.some((x) => x.e <= lo) && cars.some((x) => x.s >= hi);
       return cars.length >= Math.max(1, ctx.lanesTotal - railLanes) && (bothSides || isOnewayTags(tags));
     };
-    const narrow = !fitsBeside(mid) && tramLanes(s, e, trams, dirAt, TRAM_LANE_HALF);
-    if (narrow && fitsBeside(narrow)) mid = narrow;
+    const narrow = !fitsBeside(mid) && tramLanes(s, e, trams, dirAt, TRAM_LANE_HALF); if (narrow && fitsBeside(narrow)) mid = narrow;
     if (fitsBeside(mid)) for (const x of mid) if (x.type === "tram_mixed") x.type = "tram_lane";
+    mid = lanesByDirection(mid, tags, along); // OSM's count per direction
   }
   // Tracks between the two carriageways of a dual road, which OSM maps as two one-way ways with the rails apart
   // (no embedded_rails), lie on a separate bed even where the map draws one roadway over all of it (Střelničná:
@@ -369,7 +369,7 @@ export function splitRoadway(run, ctx) {
   if (!trams.length && !layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid })) {
     if (!pair) lanesTotal = Math.max(lanesTotal, lanesByWidth(e - s, isOnewayTags(tags) || tags.junction === "roundabout", ctx, [s, e], parkRoomOf(ctx, sideL, sideR, leftEdge, rightEdge)) ?? 0); // main roads OSM does not count
     // One lane on a two-way street carries both directions (no arrow).
-    const twoWaySingle = lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
+    const twoWaySingle = !ctx.bed && lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
     // Lanes wider than the cap leave the rest as a shoulder / hatched area at the curbs (estimate):
     // the technical map has no lane markings, so an even split would make 5–8 m lanes.
     const cap = LANE_CAP_CLASS[ctx.roadClass] ?? LANE_CAP[tags.highway] ?? LANE_CAP_DEFAULT;
@@ -381,8 +381,8 @@ export function splitRoadway(run, ctx) {
       // the median; other roadways, one-way town streets too, at both curbs (Bára). One-way by the OSM
       // axis in this roadway, not the clicked street (a divided road's other half).
       const oneway = single && ctx.axesOneway && ctx.divided;
-      const both = !oneway && excess >= 2 * KRAJNICE_MIN;
-      const outerL = oneway && dirAt((s + e) / 2) === (country.leftHand ? "forward" : "backward");
+      const both = !ctx.bed && !oneway && excess >= 2 * KRAJNICE_MIN; // a half beside a tram bed: its rest at the bed (ctx.bed)
+      const outerL = ctx.bed ? ctx.bed === "L" : oneway && dirAt((s + e) / 2) === (country.leftHand ? "forward" : "backward");
       const wR = both ? excess / 2 : outerL ? 0 : excess, wL = both ? excess / 2 : outerL ? excess : 0;
       if (wR) { rightEdge.push({ type: "shoulder", s, e: s + wR, source: "estimate" }); s += wR; }
       if (wL) { leftEdge.unshift({ type: "shoulder", s: e - wL, e, source: "estimate" }); e -= wL; }
