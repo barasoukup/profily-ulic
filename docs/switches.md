@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (86)
+## Opravy (výchozí zapnuto) (87)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -91,6 +91,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=trackgap` | zapnuto | Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=tramsnap` | zapnuto | Koleje tramvaje bez změřených os se přitáhnou k tělesu. | 2026-11-18 | `evaluation/germany/tramsnap/REPORT.md` |
 | `?trim=0` | zapnuto | Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js). | 2026-11-26 | – |
+| `?off=tunnelroads` | zapnuto | Silnice a cesty v tunelu pod ulicí se do řezu nepočítají. | 2026-12-08 | – |
 | `?off=tunneltracks` | zapnuto | Koleje v tunelu pod ulicí se nekreslí. | 2026-11-25 | `evaluation/canada/review/results/score.md` |
 | `?off=unknownhouse` | zapnuto | Konec řezu bez domu v OSM přebírá údaje nejbližšího domu do 25 m (v sevřeném městě činžák jako sousedé, v zahradní čtvrti rodinný dům); dům, o kterém nic nevíme (ani soused, ani registr), se kreslí jako drobný dvoupatrový rodinný dům, ne pětipatrový činžák (Bára 4. 12. 2026; St. Pölten, Waldstraße; Villach, Kaigasse). | 2026-12-04 | `docs/buildings.md` |
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |

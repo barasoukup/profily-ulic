@@ -78,6 +78,7 @@ export const FLAGS = [
   fix("trackaxis", "Cyklostezka z OSM přes osu mapy povrchů.", "2026-11-27", "evaluation/canada/losses/FIXES.md"),
   fix("tramsnap", "Koleje tramvaje bez změřených os se přitáhnou k tělesu.", "2026-11-18", "evaluation/germany/tramsnap/REPORT.md"),
   fix("tunneltracks", "Koleje v tunelu pod ulicí se nekreslí.", "2026-11-25", "evaluation/canada/review/results/score.md"),
+  fix("tunnelroads", "Silnice a cesty v tunelu pod ulicí se do řezu nepočítají.", "2026-12-08", null),
   fix("alleys", "Ústí uličky je křižovatka (plocha uličky jen pro ulici, do které ústí).", "2026-11-24", "evaluation/usa/REPORT.md"),
   fix("alleyshapes", "Ústí uliček podle obrysů ploch uliček podél ulice (ALLEY_REACH, ALLEY_MOUTH).", "2026-11-25"),
   fix("allhouses", "Vzhled domu čte všechny budovy OSM, i bez podlaží a výšky.", "2026-11-25", "evaluation/archive/all-buildings/REPORT.md"),

@@ -1,16 +1,19 @@
 // What the cut line crosses: OSM ways, technical-map lines and tracks; the other carriageway of a divided street.
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { MINOR, busOnly, drivingDot, inTunnel, isOnewayTags } from "./tags.js";
+import { MINOR, busOnly, drivingDot, inTunnel, isOnewayTags, levelTag } from "./tags.js";
 import { segIntersect } from "./geometry.js";
 
 const tunnelTrack = (t, way) => !!t?.railway && !t.highway && inTunnel(t) && !inTunnel(way?.tags) && !ORTHO_P.off?.has("tunneltracks");
+// A road or path in a tunnel below the cut's street (a motorway under it, a pedestrian subway) is no part of it either
+// (Bára 8. 12. 2026). ?off=tunnelroads: as before.
+const tunnelRoad = (t, way) => !!t?.highway && inTunnel(t) && levelTag(t) < levelTag(way?.tags) && !ORTHO_P.off?.has("tunnelroads");
 // Where OSM ways cross the cut, as offsets along the normal. way: the cut's street.
 export function crossings(osm, frame, center, normal, half, way = null) {
   const a = [center[0] - normal[0] * half, center[1] - normal[1] * half];
   const b = [center[0] + normal[0] * half, center[1] + normal[1] * half];
   const out = [];
   for (const el of osm.elements || []) {
-    if (el.type !== "way" || !el.geometry || tunnelTrack(el.tags, way)) continue;
+    if (el.type !== "way" || !el.geometry || tunnelTrack(el.tags, way) || tunnelRoad(el.tags, way)) continue;
     const pts = el.geometry.map((g) => frame.toXY(g.lon, g.lat));
     for (let i = 0; i < pts.length - 1; i++) {
       const hit = segIntersect(a, b, pts[i], pts[i + 1]);

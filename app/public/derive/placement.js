@@ -299,7 +299,7 @@ function partnerJunctions(osm, frame, near) {
 // street (the tram belt or median between the two), so the cut shows the whole street.
 export function centerOnStreet(osm, frame, near, half = 40) {
   const normal = [-near.dir[1], near.dir[0]];
-  const cross = crossings(osm, frame, near.point, normal, half);
+  const cross = crossings(osm, frame, near.point, normal, half, near.way);
   const partner = dualPartner(cross, near.way, half);
   if (!partner) return near;
   const own = cross.find((c) => c.way.id === near.way.id)?.t ?? 0;

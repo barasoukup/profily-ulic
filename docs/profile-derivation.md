@@ -265,6 +265,11 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
 14. The local server does not cache IPR error responses and gives up IPR queries after 20 s; the IPR server often returns 503,
     and the application repeats the query.
 
+**Tunely pod ulicí (8. 12. 2026, `?off=tunnelroads`, `derive/crossings.js`):** silnice a cesty v tunelu pod úrovní ulice řezu do
+řezu nepatří (dřív jen koleje, `?off=tunneltracks`): jejich osy se počítaly do pruhů vozovky nad nimi a vytlačily například
+cyklopruhy (Praha, Patočkova a Milady Horákové nad Blankou). Řez vedený tunelem je nechává. V nahraných řezech taková místa
+nejsou (0 změn ze 673).
+
 **Ochranné cyklopruhy (8. 12. 2026, Utrecht, Maliesingel; `?off=advisory`, `derive/advisory.js`):** `cycleway:*:lane=advisory`
 (i `soft_lane`) je ochranný cyklopruh. Jsou-li po obou stranách obousměrné vozovky a nevejdou se mezi ně dva jízdní pruhy po
 2,5 m, je uprostřed jeden pruh pro oba směry (bez šipky) a odhadované stání se do vozovky nepřidává; cyklopruhy jedou každý
