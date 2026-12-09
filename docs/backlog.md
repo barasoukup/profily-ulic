@@ -148,6 +148,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - Ostrava, 1. máje jižně od 28. října (w26362389, 8. 12. 2026): jižní směr má podle ortofota jeden pruh, my kreslíme dva;
   severní směr (2 pruhy) sedí. OSM má jen `lanes=2` (ve skutečnosti 3 pruhy), takže se podle něj řídit nedá; opravit v OSM,
   nebo číst čáry vedle kolejí z ortofota. Ostatní dvě ramena opravena 8. 12. 2026.
+- Chodník bez značky v OSM jako „krajnice“ (opravy uživatele 9. 12. 2026, Dorfstraße v Wendlandu, K 18, 
+  `#cut=53.038652544522336,11.061632978256352,-90.6,14,14,1365723986`): vozovka 7,5 m s přerušovanou čarou, OSM bez
+  `sidewalk`; na Mapillary snímku (13. 8. 2025) je u obruby dlážděný chodník, odhad ho nakreslil jako krajnici 1,14 m
+  a pruhy 4,0 + 3,46 m (uživatel: chodník 1,4–1,6 m, pruhy 3 + 3 m, druhý chodník 1,85 m). Kus u okraje pod `LANE_MIN`
+  je podle `ortho/lanes.js` krajnice a chodník se z ortofota bez čáry obruby nepozná. Z 22 oprav v logu se krajnice
+  týkají jen těchto dvou (stejné místo), jako systematickou chybu to nevidím; ověřit na vzorku německých vesnic, než se
+  sáhne na pravidlo.
 
 ## Mapy povrchů a data měst
 
