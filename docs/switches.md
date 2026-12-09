@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (94)
+## Opravy (výchozí zapnuto) (96)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -72,6 +72,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=parkrows` | zapnuto | Plocha parkoviště se dělí na řady stání (5 m) a uličky (6 m), podle uliček parking_aisle z OSM, jinak se střídají (Christchurch, Lipsko). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |
 | `?off=parkstrip` | zapnuto | Zpevněný pás odhadu široký 2,0–2,8 m mezi obrubou vozovky a chodníkem nebo stezkou je podélné stání (německé Parkstreifen, Lüchower Straße), ve městě a kde zákon státu stání u obruby připouští. | 2026-12-04 | `docs/parking.md` |
+| `?off=pathjoin` | zapnuto | Cyklostezka, která se k ulici připojuje nebo ji kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod (Amsterdam, Prinses Irenestraat: řez vedl podél stezky, pásy 7,7 m). | 2026-12-09 | `docs/profile-derivation.md` |
 | `?off=pedzone` | zapnuto | Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník). | 2026-11-17 | – |
 | `?off=pedzonelane` | zapnuto | Pruh v pěší zóně (highway=pedestrian) se jmenuje Pěší zóna a kreslí se v něm lidé, ne auto (Fable 2. 12. 2026, Brno, Květinářská). | 2026-12-02 | `docs/decisions.md` |
 | `?off=pedzonetrees` | zapnuto | Stromy v pěší zóně (highway=pedestrian) stojí i v pruzích a krajnicích odhadu, z nichž se pak stane chodník zóny; dřív se zahodily (Bára 4. 12. 2026, Brusel, boulevard Anspach). | 2026-12-04 | `docs/profile-derivation.md` |
@@ -84,6 +85,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=roofwalk` | zapnuto | Chodník, který OSM vede jako vlastní cestu 1–5 m uvnitř obrysu prvního domu (obrys střechy s přesahem nad chodníkem; Adelaide Road ve Wellingtonu, chodník 0,35 m místo 3 m): fasáda je až půl chodníku za jeho čarou a úsek pod obrysem je chodník. Ne u podloubí a průchodů z OSM. | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=rowfloors` | zapnuto | Dům v zahraničí, o kterém OSM neví nic (bez podlaží, výšky, roku, střechy, druhu): 2 podlaží pod okapem v řídké zástavbě, jinak 3, a střecha nad nimi, ne 5 (house-looks.js unknownFloors). | 2026-11-30 | `evaluation/row-houses/REPORT.md` |
 | `?off=ruianhouses` | zapnuto | Budovy odhadu z RÚIAN, z OSM jen tam, kde RÚIAN žádnou nemá. | 2026-11-23 | `docs/profile-derivation.md` |
+| `?off=segwide` | zapnuto | Dělená stezka (segregated=yes) bez šířky v pásu širším než 6 m: část pro kola 2 m (jednosměrná) nebo 2,5 m, zbytek chodník; dřív půlka celého pásu (Havířov, tř. Osvobození: 7 + 7 m). | 2026-12-09 | `docs/profile-derivation.md` |
 | `?off=separation` | zapnuto | Oddělovač cyklopruhu z OSM (cycleway:*:separation): sloupek, zebra, zebra se sloupkem, nízký obrubník, truhlík, směrovací deska, sloupek (bollard) nebo betonové a ocelové svodidlo na okraji cyklopruhu u jízdního pruhu; čáry, odstup a stání nic (Bára 7. 12. 2026). | 2026-12-07 | `docs/illustrations.md` |
 | `?off=serviceroads` | zapnuto | Obslužné cesty u řezu jako křižovatky. | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?off=shelterpaved` | zapnuto | Úsek odhadu mezi obrubou a chodníkem (nebo domem), ve kterém stojí přístřešek zastávky z OSM (do 5 m od řezu podél ulice), je zpevněná plocha, i když je snímek podél ulice zelený (Trenčín, Hodžova; hlášení uživatele 6. 12. 2026). | 2026-12-07 | `docs/profile-derivation.md` |

@@ -43,3 +43,12 @@ test("the second track comes out of wide lanes where it would leave no sidewalk 
   assert.ok(s.filter((x) => x.type === "lane").every((x) => x.width >= 3));
   assert.equal(s.filter((x) => x.type === "sidewalk").length, 2);
 });
+
+test("a segregated path with no width in a wide run: the cycle half as wide as a track (tr. Osvobozeni)", async () => {
+  const { sidewalkUse } = await import("../app/public/derive/walkways.js");
+  const path = { t: 5, d: [0, 1], way: { id: 2, tags: { highway: "cycleway", segregated: "yes", foot: "designated" } } };
+  const parts = sidewalkUse({ s: 0, e: 14 }, [path], { id: 1, tags: {} }, -5, [0, 1]);
+  assert.deepEqual(parts.map((p) => [p.type, Math.round((p.e - p.s) * 100) / 100]), [["cycle_track", 2.5], ["sidewalk", 11.5]]);
+  const narrow = sidewalkUse({ s: 0, e: 5 }, [{ ...path, t: 2 }], { id: 1, tags: {} }, -5, [0, 1]);
+  assert.deepEqual(narrow.map((p) => p.e - p.s), [2.5, 2.5]);
+});

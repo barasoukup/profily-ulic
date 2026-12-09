@@ -6,13 +6,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
-- **Hlášení Databáze řešení 8. 12. 2026, otevřené** (podklady v `~/Street database/docs/profily-bug*.md`):
-  - Souběžná obslužná vozovka se stáním v řezu (Plzeň, Klatovská třída 49.72663, 13.366184; Praha, Podolské nábřeží
-    50.059092, 14.419428): Databáze chce konec na uliční čáře; my kreslíme od fasády k fasádě. Rozhodne Bára.
-  - Kaplířova u Klatovské (49.726351, 13.365622): krajnice 12,74 m po obou stranách dvou pruhů, nesmysl.
-  - Řez umístěný podél stezky, která ulici kříží (Amsterdam, Prinses Irenestraat 52.341890, 4.877131: pásy stezky 7,7 m;
-    Berlín, Skalitzer Straße, 5,7 m); první klik vrací řez do křižovatky.
-  - Odhad z OSM rozpůlí zbylý prostor mezi chodník a stezku (tř. Osvobození 49.861088, 18.539723: po 7 m).
+- **Hlášení Databáze řešení 8. 12. 2026** (podklady v `~/Street database/docs/profily-bug*.md`):
+  - ~~Souběžná obslužná vozovka se stáním v řezu~~ (Bára 9. 12. 2026: zůstává, kreslíme od fasády k fasádě; Databáze si ji odřízne sama).
+  - Kaplířova u Klatovské (49.726351, 13.365622): řez v ploše křižovatky, krajnice 12,74 m; aplikace hlásí „Řez nejspíš vede
+    křižovatkou“, Databáze vezme bod dál od křižovatky. Nechat.
+  - ~~Řez umístěný podél stezky, která ulici kříží (Amsterdam)~~ 9. 12. 2026 (`?off=pathjoin`). Berlín, Skalitzer Straße (bod
+    Databáze u stopčáry, stezka 8° od řezu) neověřeno: uložený bod se neposouvá.
+  - ~~Odhad z OSM rozpůlí prostor mezi chodník a dělenou stezku (tř. Osvobození)~~ 9. 12. 2026 (`?off=segwide`).
 
 - ~~Zastávkový záliv (hlášení uživatele 6. 12. 2026, Trenčín, Hodžova): vozovka 8,2 m se dvěma pruhy po 3 m a zálivem
   autobusu vyšla jako dva pruhy po 4,1 m.~~ Hotovo 7. 12. 2026 (`?off=busbay`, `docs/profile-derivation.md` bod 5): záliv

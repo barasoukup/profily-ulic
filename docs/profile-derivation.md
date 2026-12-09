@@ -296,3 +296,9 @@ Budovatelů).
 **Zbytek vozovky pod 1,5 m (8. 12. 2026, hlášení Databáze řešení; `?off=narrowlane`, `derive/slivers.js`):** na hotových dílech
 není jízdní pruh. Kde jeho směr jiný pruh nemá, jede se po kolejích vedle (tramvaj v pruhu: Brno, Merhautova, Údolní, Cejl);
 jinak je od 1 m krajnice a užší se přidá k sousedovi (koleje, pruh, dělicí pás, zeleň).
+
+**Stezky přes ulici a dělené stezky (9. 12. 2026, hlášení Databáze řešení):** cyklostezka, která se k ulici připojuje nebo ji
+kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod; kde na ulici volné místo není (krátký úsek mezi křižovatkami),
+klik na přechod nebo stezku se posune jen na nejbližší místo mimo ně, ne na „nejvolnější“ (Amsterdam, Prinses Irenestraat:
+řez vedl podél stezky, pásy 7,7 m; `?off=pathjoin`). Dělená stezka (`segregated=yes`) bez šířky v pásu širším než 6 m: část pro
+kola 2 m (jednosměrná) nebo 2,5 m, zbytek chodník; dřív půlka celého pásu (Havířov, tř. Osvobození: 7 + 7 m; `?off=segwide`).

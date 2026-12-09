@@ -1,5 +1,6 @@
 // Sidewalks and cycle tracks: use of a walking surface, a cycle track, the direction of cycling.
 import { country } from "../city.js";
+import { P as ORTHO_P } from "../ortho/settings.js";
 
 const BIKE_OK = new Set(["yes", "permissive", "designated"]);
 
@@ -17,6 +18,10 @@ function bikeDir(t, d, dir) {
 // bicycle=designated → shared foot and cycle path (C9), bicycle=yes → sidewalk open to cyclists.
 // Without a way of its own, the street's sidewalk:<side>:bicycle tag tells.
 const SEG_MIN = 0.9; // m: the narrowest half of a segregated path told by its width tags
+// A run wider than this with a segregated path in it and no width told is more than the path (the estimate's sidewalk out
+// to the end of the cut: Havířov, tř. Osvobození, 7 + 7 m; report of the street database 8. 12. 2026): its cycle half gets
+// the width of a cycle track (TP 179: 2 m one way, 2.5 m both ways), the sidewalk the rest. ?off=segwide: halves.
+const SEG_WIDE = 6;
 export function sidewalkUse(r, cross, way, axisT, dir) {
   const plain = [{ type: "sidewalk", s: r.s, e: r.e, source: "dtm" }];
   const c = cross.find((x) => x.t > r.s && x.t < r.e && ["footway", "path", "cycleway", "pedestrian"].includes(x.way.tags?.highway));
@@ -39,7 +44,9 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
     const total = r.e - r.s, num = (v) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return n > 0 && n < 10 ? n : null; };
     const cw = num(t["cycleway:width"]), fw = num(t["footway:width"]);
     const told = cw !== null ? cw : fw !== null ? total - fw : null;
-    const bikeW = told !== null && told >= SEG_MIN && total - told >= SEG_MIN ? told : total / 2;
+    const usual = c && bikeDir(t, c.d, dir) ? 2 : 2.5;
+    const half = total > SEG_WIDE && !ORTHO_P.off?.has("segwide") ? usual : total / 2;
+    const bikeW = told !== null && told >= SEG_MIN && total - told >= SEG_MIN ? told : half;
     // The cycle half lies on the roadway side (the side nearer the street axis).
     const bikeLow = Math.abs(r.s - axisT) < Math.abs(r.e - axisT);
     const m = bikeLow ? r.s + bikeW : r.e - bikeW;

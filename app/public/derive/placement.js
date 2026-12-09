@@ -217,7 +217,10 @@ export function junctionHits(osm, frame, near) {
     if (el.tags.junction === "roundabout" || el.tags.junction === "circular") {
       for (const g of el.geometry) hits.push({ p: frame.toXY(g.lon, g.lat), clear: LOOP_CLEARANCE, kind: "loop" });
     }
-    const crossing = el.tags.footway === "crossing" || el.tags.cycleway === "crossing";
+    // A cycleway meeting the street at a node of its axis is crossed there like a crossing (report of the street database
+    // 8. 12. 2026, Amsterdam, Prinses Irenestraat: a click on the node of Beethovenstraat's track ran the cut along the
+    // track, cycle tracks of 7.7 m). ?off=pathjoin: it does not count.
+    const crossing = el.tags.footway === "crossing" || el.tags.cycleway === "crossing" || (el.tags.highway === "cycleway" && !ORTHO_P.off?.has("pathjoin"));
     // A service road joins like a street (NOT_JUNCTION_SERVICE above), an alley always.
     const sideService = el.tags.highway === "service" && ((services && !NOT_JUNCTION_SERVICE.has(el.tags.service)) || (alleys && el.tags.service === "alley"));
     if (MINOR.has(el.tags.highway) && !crossing && !sideService) continue;
@@ -254,11 +257,16 @@ export function awayFromJunctions(osm, frame, near) {
   const start = lens.slice(0, near.index).reduce((a, b) => a + b, 0) +
     Math.hypot(near.point[0] - pts[near.index][0], near.point[1] - pts[near.index][1]);
   if (slack(start, near.point) >= 0) return near;
+  // With no free spot, a click on a crossing or a path across goes to the nearest spot clear of them, not to the freest
+  // (the cut ran along the path: Amsterdam, Prinses Irenestraat, 28 m between junctions; ?off=pathjoin: the freest).
+  const across = ORTHO_P.off?.has("pathjoin") ? [] : hits.filter((h) => h.kind === "crossing");
+  const clearOf = (p) => across.every((h) => Math.hypot(p[0] - h.p[0], p[1] - h.p[1]) >= h.clear);
+  const onPath = !clearOf(near.point);
   let best = null;
   for (let d = 0; d <= total; d += 1) {
     const c = at(d);
     const sl = slack(d, c.point);
-    const score = sl >= 0 ? Math.abs(d - start) : 1e6 - sl; // closest free spot, else the freest
+    const score = sl >= 0 ? Math.abs(d - start) : onPath ? (clearOf(c.point) ? 1e6 : 2e6) + Math.abs(d - start) : 1e6 - sl; // closest free spot, else the freest
     if (!best || score < best.score) best = { ...c, score };
   }
   if (best && !ORTHO_P.off?.has("opposite") && hits.some((h) => h.service) && slack(start, near.point, hits.filter((h) => !h.service)) >= 0
