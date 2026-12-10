@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (96)
+## Opravy (výchozí zapnuto) (98)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -35,6 +35,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dcarterials` | zapnuto | Washington: tepny podle inventáře DDOT a ostrůvky vedle nich. | 2026-11-25 | `evaluation/usa/arterials/REPORT.md` |
 | `?off=ddotfit` | zapnuto | Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky. | 2026-11-27 | `evaluation/usa/ddot-fit/REPORT.md` |
 | `?off=ddotside` | zapnuto | Washington: jediné stání z inventáře DDOT bez strany jde k druhé obrubě, když u první leží jiná cesta ulice (L Street NW). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=demedian` | zapnuto | Dělicí pás Berlína (Trennstreifen) je střední pás, trávu na něm pozná ortofoto; dřív zpevněná plocha (Müllerstraße: trávník s keři 5,2 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=floorsh` | zapnuto | Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5. | 2026-11-27 | `evaluation/archive/floors-height/REPORT.md` |
@@ -50,6 +51,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=lanesbywidth` | zapnuto | Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 4 m na pruh), ne jeden nebo dva roztažené s krajnicí; kruhové objezdy ne. Test se schovanými pruhy (193 vozovek, kde OSM pruhy počítá): přesně 71 % proti 30 % dosud. | 2026-12-01 | `docs/profile-derivation.md` |
 | `?off=lanesfit` | zapnuto | Odhadnuté obruby (z ortofota nebo modelu) se rozestoupí, když mezi nimi nevycházejí pruhy z lanes=N po 2,75 m a stání či cyklopruhy z OSM; kam to limity dovolí (fasáda, chodník, bez okrajů pěších ploch), k dosahu OSM nebo k obrubě modelu (Eisenhowerstraße ve Welsu, Kent Terrace ve Wellingtonu). | 2026-12-02 | – |
 | `?off=lanesparkfirst` | zapnuto | Počet pruhů podle šířky na silnici tertiary: nejdřív se odečte místo na neznačené stání (2 m u každé obruby, kde ho zákonný odhad zkouší), pruhy se počítají ze zbytku (Fable 2. 12. 2026: Nezvalova, Picton Street, Dalton Street). | 2026-12-02 | `docs/profile-derivation.md` |
+| `?off=lanetrack` | zapnuto | Samostatná cyklostezka OSM přes odhadnutý pruh na kraji vozovky se vyřízne na kraj, krajnice a pruhy (do 3 m) ustoupí (Berlín, Müllerstraße: levá vozovka měla místo chráněného cyklopruhu dva pruhy po 4 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=lawlanes` | zapnuto | Zákonné stání čeká na pruhy a auta modelu (lawKerbs, layLaw). | 2026-11-25 | `evaluation/archive/unification/measure2/REPORT.md` |
 | `?lawparking=0` | zapnuto | Zákonný odhad stání (podle zákona o provozu státu). | 2026-11-17 | – |
 | `?off=livingwidth` | zapnuto | Obytná zóna (living_street) s šířkou z OSM (width) aspoň o 1 m menší než vozovka: pruh zóny podle width, zbytek po stranách dlažba, ne chodník (Bára 4. 12. 2026, Barcelona, Consell de Cent). | 2026-12-04 | `docs/profile-derivation.md` |

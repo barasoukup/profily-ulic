@@ -52,3 +52,26 @@ test("a segregated path with no width in a wide run: the cycle half as wide as a
   const narrow = sidewalkUse({ s: 0, e: 5 }, [{ ...path, t: 2 }], { id: 1, tags: {} }, -5, [0, 1]);
   assert.deepEqual(narrow.map((p) => p.e - p.s), [2.5, 2.5]);
 });
+
+test("a separate cycle track over an estimated edge lane goes to the edge (Berlin, Müllerstraße)", async () => {
+  const { carveCycleways } = await import("../app/public/derive/adjust.js");
+  const seg = (type, width, source) => ({ type, width, source });
+  const s = [seg("sidewalk", 6.35, "passport"), seg("lane", 4, "osm"), seg("lane", 4, "osm"), seg("shoulder", 1.8, "estimate"), seg("paved_area", 5.2, "passport")];
+  assert.equal(carveCycleways(s, [{ at: 7.7, tags: { highway: "cycleway", oneway: "yes", width: "2" } }]), 1);
+  assert.deepEqual(s.map((x) => [x.type, x.width]), [["sidewalk", 6.35], ["cycle_track", 2], ["lane", 3.9], ["lane", 3.9], ["paved_area", 5.2]]);
+  // Lanes the orthophoto read stay.
+  const read = [seg("sidewalk", 6, "passport"), seg("lane", 4, "orthophoto"), seg("lane", 4, "orthophoto")];
+  assert.equal(carveCycleways(read, [{ at: 7, tags: { highway: "cycleway" } }]), 0);
+});
+
+test("a Berlin median under an OSM lawn is green, without the image (Müllerstraße)", async () => {
+  const { medianGapsByImage } = await import("../app/public/ortho/estimate-info.js");
+  const rect = (y0, y1) => [[[-20, y0], [20, y0], [20, y1], [-20, y1], [-20, y0]]];
+  const median = { code: 9950, medianGap: true, rings: rect(2, 6) };
+  const polys = [median, { code: 401, rings: rect(1, 7) }];
+  assert.equal(medianGapsByImage(polys, [1, 0], null), 1);
+  assert.equal(median.code, 401);
+  // A lawn of the map itself does not tell (it is no OSM lawn), nor no lawn at all.
+  const bare = { code: 9950, medianGap: true, rings: rect(2, 6) };
+  assert.equal(medianGapsByImage([bare, { code: 401, passport: true, rings: rect(1, 7) }], [1, 0], null), 0);
+});

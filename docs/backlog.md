@@ -13,6 +13,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - ~~Řez umístěný podél stezky, která ulici kříží (Amsterdam)~~ 9. 12. 2026 (`?off=pathjoin`). Berlín, Skalitzer Straße (bod
     Databáze u stopčáry, stezka 8° od řezu) neověřeno: uložený bod se neposouvá.
   - ~~Odhad z OSM rozpůlí prostor mezi chodník a dělenou stezku (tř. Osvobození)~~ 9. 12. 2026 (`?off=segwide`).
+  - ~~Dvě vozovky, levé chybí stezka (Berlín, Müllerstraße, 10. 12. 2026)~~ 10. 12. 2026 (`?off=lanetrack`): stezka OSM přes
+    odhadnutý pruh na kraji vozovky. Střední pás (Trennstreifen) byl zpevněná plocha, je to trávník: `?off=demedian`.
+    Levou vozovku ortofoto nepřečetlo, pruhy jsou z OSM po 4 m.
 
 - ~~Zastávkový záliv (hlášení uživatele 6. 12. 2026, Trenčín, Hodžova): vozovka 8,2 m se dvěma pruhy po 3 m a zálivem
   autobusu vyšla jako dva pruhy po 4,1 m.~~ Hotovo 7. 12. 2026 (`?off=busbay`, `docs/profile-derivation.md` bod 5): záliv

@@ -19,6 +19,7 @@ import { MTVU_LABELS } from "../city.js";
 import { inArea, inside } from "../places.js";
 import { osmAreas } from "./slovakia.js";
 import { ringsOf } from "./shared.js";
+import { P as ORTHO_P } from "../ortho/settings.js";
 
 const flag = flagsOf("PROFILY_DE");
 // The territories of the cities' maps (places.js inArea; the services are empty outside the city anyway).
@@ -26,7 +27,7 @@ export const AREAS = { berlin: { box: [13.08, 52.33, 13.77, 52.68] }, hamburg: {
 
 // Berlin: the area layers of the Straßenbefahrung → MTVU codes (city.js MTVU_LABELS). Tree pits, driveway crossings,
 // stairs and ramps belong to the sidewalk they lie in; a median (Trennstreifen) is paved or green, its material code
-// has no public legend: other paved area, the orthophoto tells grass (derive.js surfaceLook).
+// has no public legend: a median, the orthophoto tells grass (geoRings).
 export const BERLIN_WFS = "https://gdi.berlin.de/services/wfs/strassenbefahrung";
 export const BERLIN_LAYERS = { cm_fahrbahn: 701, ca_haltebereich_bus: 701, cl_gehweg: 702, cj_fussgaengerzone: 702, cb_haltestellenwartebereich: 702,
   by_gehwegueberfahrt: 702, cc_treppe: 702, cd_rampe: 702, bn_baumscheibe: 702, ch_radweg: 703, ck_parkflaeche: 704, bz_gleiskoerper_strab: 705,
@@ -78,14 +79,18 @@ function geoRings(json, code) {
     features: (json?.features || []).map((f) => {
       const g = f.geometry;
       const rings = ringsOf(g);
-      const c = code(f);
+      let c = code(f);
+      // Berlin's Trennstreifen is a median, grass or paving: the orthophoto tells (ortho/estimate-info.js medianGapsByImage;
+      // Müllerstraße: a 5.2 m lawn with shrubs was a paved area; the street database, 10. 12. 2026). ?off=demedian: a paved area.
+      const median = String(f.id).startsWith("cf_trennstreifen.") && !ORTHO_P.off?.has("demedian");
+      if (median) c = 9950;
       // Berlin's Gleiskörper takes in tracks in the asphalt too (its art 0 and 1 both): derive.js asks OSM.
-      return rings && c ? { attributes: { code: c, ...(String(f.id).startsWith("bz_gleiskoerper_strab.") ? { ANY_TRAM: 1 } : {}) }, geometry: { rings } } : null;
+      return rings && c ? { attributes: { code: c, ...(String(f.id).startsWith("bz_gleiskoerper_strab.") ? { ANY_TRAM: 1 } : {}), ...(median && { MEDIAN_GAP: 1 }) }, geometry: { rings } } : null;
     }).filter(Boolean),
   };
 }
 
-const STREET = new Set([701, 702, 703, 704, 705, 1003]);
+const STREET = new Set([701, 702, 703, 704, 705, 1003, 9950]);
 export const DE_TOWNS = { berlin, hamburg, aachen };
 export const deTownAt = (lon, lat) => Object.keys(DE_TOWNS).find((id) => flag(id) !== "0" && inArea(AREAS[id], lon, lat)) ?? null;
 

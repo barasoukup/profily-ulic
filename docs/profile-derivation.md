@@ -302,3 +302,9 @@ kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod; kde na u
 klik na přechod nebo stezku se posune jen na nejbližší místo mimo ně, ne na „nejvolnější“ (Amsterdam, Prinses Irenestraat:
 řez vedl podél stezky, pásy 7,7 m; `?off=pathjoin`). Dělená stezka (`segregated=yes`) bez šířky v pásu širším než 6 m: část pro
 kola 2 m (jednosměrná) nebo 2,5 m, zbytek chodník; dřív půlka celého pásu (Havířov, tř. Osvobození: 7 + 7 m; `?off=segwide`).
+Samostatná cyklostezka OSM přes odhadnutý pruh na kraji vozovky (10. 12. 2026, Berlín, Müllerstraße: levá vozovka měla místo
+chráněného cyklopruhu dva pruhy po 4 m, pravou přečetlo ortofoto): stezka se vyřízne na kraj vozovky, ustoupí odhadnuté krajnice
+a pak pruhy nejvýš na 3 m; pruhy změřené ortofotem nebo mapou zůstanou (`?off=lanetrack`).
+Dělicí pás Berlína (Trennstreifen, mapa ulic ho vede bez materiálu) je střední pás; zeleň z něj udělá ortofoto (jako mezery
+mapy Toronta) nebo trávník OSM přes jeho střed na řezu (Müllerstraße: trávník s keři 5,2 m byl zpevněná plocha, na zimním
+orthofotu je tráva hnědá; `?off=demedian`).

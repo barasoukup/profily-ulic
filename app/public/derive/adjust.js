@@ -105,6 +105,50 @@ export function capWideLanes(segments, tags = {}) {
 const CARVE_BIKE = new Set(["paved_area", "shoulder", "unknown", "green"]);
 const BIKE_PARTS = new Set(["cycle_track", "cycle_lane", "advisory_cycle_lane", "sidewalk_bikes", "shared_path", "bus_bike"]);
 const isCycleWay = (t) => t.highway === "cycleway" || (["path", "footway"].includes(t.highway) && t.bicycle === "designated");
+// A separate cycle track of OSM across an estimated lane at the roadway's outer edge (a sidewalk or another raised part beyond
+// it): a protected cycle lane the estimate gave to the cars (Berlin, Müllerstraße: the left carriageway's two lanes of 4 m
+// over its track, the right one's read by the orthophoto had it; the street database, 10. 12. 2026). The track goes to the
+// edge, the roadway's estimated shoulders give way first, then its lanes down to LANE_KEEPS. Not over lanes the orthophoto
+// or a map measured, nor where the roadway has no room. ?off=lanetrack: as before.
+const LANE_EST = new Set(["osm", "estimate"]);
+function laneTrack(segments, i, x, c) {
+  if (ORTHO_P.off?.has("lanetrack") || !LANE_EST.has(segments[i].source)) return false;
+  // The roadway around the lane and the side of it that is the outer edge.
+  let lo = i, hi = i;
+  while (segments[lo - 1] && DRIVE.has(segments[lo - 1].type)) lo--;
+  while (segments[hi + 1] && DRIVE.has(segments[hi + 1].type)) hi++;
+  const block = segments.slice(lo, hi + 1);
+  if (!block.every((s) => (s.type === "lane" || s.type === "shoulder") && LANE_EST.has(s.source))) return false;
+  // The lane is the outermost one (only shoulders between it and the edge).
+  const shouldersTo = (a, b) => segments.slice(a, b).every((x) => x.type === "shoulder");
+  const edge = segments[lo - 1] && shouldersTo(lo, i) ? -1 : segments[hi + 1] && shouldersTo(i + 1, hi + 1) ? 1 : 0;
+  if (!edge) return false;
+  const w = parseFloat(String(c.tags.width || "").replace(",", ".")) || (c.tags.oneway === "yes" ? 2 : 2.5);
+  const lanes = block.filter((s) => s.type === "lane");
+  const total = block.reduce((a, s) => a + s.width, 0);
+  if (total - w < lanes.length * LANE_KEEPS) return false;
+  // The track's line must lie in the outer part of the roadway, within its width and a metre of the edge.
+  const x0 = x - segments.slice(lo, i).reduce((a, s) => a + s.width, 0), from = edge < 0 ? c.at - x0 : x0 + total - c.at;
+  if (from > w + 1) return false;
+  let need = w;
+  for (const s of block.filter((b) => b.type === "shoulder")) { const g = Math.min(s.width, need); s.width = round(s.width - g); need -= g; }
+  const spare = lanes.reduce((a, s) => a + s.width - LANE_KEEPS, 0);
+  let left = need;
+  lanes.forEach((s, k) => {
+    const give = k === lanes.length - 1 ? round(left) : round((need * (s.width - LANE_KEEPS)) / spare);
+    s.width = round(s.width - give); left -= give;
+  });
+  // A shoulder too narrow to draw goes to the lanes beside it.
+  for (const s of block.filter((b) => b.type === "shoulder" && b.width < KRAJNICE_MIN)) {
+    const to = block[block.indexOf(s) + 1]?.type === "lane" ? block[block.indexOf(s) + 1] : block[block.indexOf(s) - 1];
+    if (to?.type === "lane") to.width = round(to.width + s.width);
+    s.width = 0;
+  }
+  const kept = block.filter((s) => s.width > 0);
+  const track = { type: "cycle_track", width: round(w), source: "osm" };
+  segments.splice(lo, hi - lo + 1, ...(edge < 0 ? [track, ...kept] : [...kept, track]));
+  return true;
+}
 export function carveCycleways(segments, cross = []) {
   let n = 0;
   for (const c of cross.filter((x) => isCycleWay(x.tags || {}))) {
@@ -112,6 +156,7 @@ export function carveCycleways(segments, cross = []) {
     for (let q = 0; q < segments.length; q++) { if (c.at > x && c.at < x + segments[q].width) { i = q; break; } x += segments[q].width; }
     if (i < 0) continue;
     const part = segments[i];
+    if (part.type === "lane" && laneTrack(segments, i, x, c)) { n++; continue; }
     // Green a map measured stays green (Ostrava, Na Jízdárně: the technical map's 2.15 m strip); a measured paved area
     // may hold the cycle track (Wolkerova: the passport's "other" area).
     if (!CARVE_BIKE.has(part.type) || (part.type === "green" && ["dtm", "passport"].includes(part.source))) continue;
