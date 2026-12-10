@@ -28,6 +28,7 @@ export const AREAS = { berlin: { box: [13.08, 52.33, 13.77, 52.68] }, hamburg: {
 // Berlin: the area layers of the Straßenbefahrung → MTVU codes (city.js MTVU_LABELS). Tree pits, driveway crossings,
 // stairs and ramps belong to the sidewalk they lie in; a median (Trennstreifen) is paved or green, its material code
 // has no public legend: a median, the orthophoto tells grass (geoRings).
+const BERLIN_GREEN = 15; // the Straßenbefahrung's material "Grün"
 export const BERLIN_WFS = "https://gdi.berlin.de/services/wfs/strassenbefahrung";
 export const BERLIN_LAYERS = { cm_fahrbahn: 701, ca_haltebereich_bus: 701, cl_gehweg: 702, cj_fussgaengerzone: 702, cb_haltestellenwartebereich: 702,
   by_gehwegueberfahrt: 702, cc_treppe: 702, cd_rampe: 702, bn_baumscheibe: 702, ch_radweg: 703, ck_parkflaeche: 704, bz_gleiskoerper_strab: 705,
@@ -80,12 +81,16 @@ function geoRings(json, code) {
       const g = f.geometry;
       const rings = ringsOf(g);
       let c = code(f);
-      // Berlin's Trennstreifen is a median, grass or paving: the orthophoto tells (ortho/estimate-info.js medianGapsByImage;
-      // Müllerstraße: a 5.2 m lawn with shrubs was a paved area; the street database, 10. 12. 2026). ?off=demedian: a paved area.
-      const median = String(f.id).startsWith("cf_trennstreifen.") && !ORTHO_P.off?.has("demedian");
-      if (median) c = 9950;
+      // Berlin's Trennstreifen is a median; its material (Datenformatbeschreibung Straßenbefahrung 2014: 15 Grün, 17 other,
+      // the rest paving) tells grass, the orthophoto or an OSM lawn where it is "other" (ortho/estimate-info.js
+      // medianGapsByImage; Müllerstraße: a 5.2 m lawn with shrubs was a paved area; the street database, 10. 12. 2026).
+      // ?off=demedian: a paved area.
+      const trenn = String(f.id).startsWith("cf_trennstreifen.") && !ORTHO_P.off?.has("demedian");
+      const mat = trenn ? parseInt(f.properties?.material, 10) : NaN;
+      if (trenn) c = mat === BERLIN_GREEN ? 401 : 9950;
+      const median = trenn && c === 9950 && !(mat >= 1 && mat <= 16);
       // Berlin's Gleiskörper takes in tracks in the asphalt too (its art 0 and 1 both): derive.js asks OSM.
-      return rings && c ? { attributes: { code: c, ...(String(f.id).startsWith("bz_gleiskoerper_strab.") ? { ANY_TRAM: 1 } : {}), ...(median && { MEDIAN_GAP: 1 }) }, geometry: { rings } } : null;
+      return rings && c ? { attributes: { code: c, ...(String(f.id).startsWith("bz_gleiskoerper_strab.") ? { ANY_TRAM: 1 } : {}), ...(median && { MEDIAN_GAP: 1 }), ...(trenn && { street: 1 }) }, geometry: { rings } } : null;
     }).filter(Boolean),
   };
 }
@@ -99,15 +104,17 @@ async function surfaces(bbox) {
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const id = deTownAt(cx, cy);
   if (!id) return { features: [], abroad: true };
-  let own;
+  let own, raw;
   try {
-    own = asMtvu([[await DE_TOWNS[id](bbox), (a) => a.code]], MTVU_LABELS);
+    raw = await DE_TOWNS[id](bbox);
+    own = asMtvu([[raw, (a) => a.code]], MTVU_LABELS);
   } catch {
     return { features: [], abroad: true, deFailed: id };
   }
   // Only where the city has a surface of the street at the cut's centre or 1.5 m around it.
   const dy = 1.5 / 110574, dx = 1.5 / (111320 * Math.cos((cy * Math.PI) / 180));
-  const at = own.features.some((f) => STREET.has(f.attributes.CTVUK_KOD) && [[0, 0], [dx, 0], [-dx, 0], [0, dy], [0, -dy]].some(([ox, oy]) => inside(f.geometry.rings, cx + ox, cy + oy)));
+  // A median of the street (Berlin's Trennstreifen, green or not) is the street too.
+  const at = raw.features.some((f) => (STREET.has(f.attributes.code) || f.attributes.street) && [[0, 0], [dx, 0], [-dx, 0], [0, dy], [0, -dy]].some(([ox, oy]) => inside(f.geometry.rings, cx + ox, cy + oy)));
   if (!at) return { features: [], abroad: true, ...(own.features.length && { noStreet: true }) };
   const o = await osmAreas(bbox);
   return { features: [...o.buildings, ...asPassport(own).features, ...o.rest], deTown: id, passport: true };

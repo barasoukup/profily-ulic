@@ -305,6 +305,6 @@ kola 2 m (jednosměrná) nebo 2,5 m, zbytek chodník; dřív půlka celého pás
 Samostatná cyklostezka OSM přes odhadnutý pruh na kraji vozovky (10. 12. 2026, Berlín, Müllerstraße: levá vozovka měla místo
 chráněného cyklopruhu dva pruhy po 4 m, pravou přečetlo ortofoto): stezka se vyřízne na kraj vozovky, ustoupí odhadnuté krajnice
 a pak pruhy nejvýš na 3 m; pruhy změřené ortofotem nebo mapou zůstanou (`?off=lanetrack`).
-Dělicí pás Berlína (Trennstreifen, mapa ulic ho vede bez materiálu) je střední pás; zeleň z něj udělá ortofoto (jako mezery
-mapy Toronta) nebo trávník OSM přes jeho střed na řezu (Müllerstraße: trávník s keři 5,2 m byl zpevněná plocha, na zimním
-orthofotu je tráva hnědá; `?off=demedian`).
+Dělicí pás Berlína (Trennstreifen) podle materiálu Straßenbefahrung (Datenformatbeschreibung 2014: 15 Grün → zeleň, 1–14
+a 16 zpevněné → dělicí pás); u 17 „sonstiges Material“ zeleň pozná ortofoto (jako mezery mapy Toronta) nebo trávník OSM přes
+jeho střed na řezu. Dřív zpevněná plocha (Müllerstraße: trávník s keři 5,2 m, materiál 15; `?off=demedian`).

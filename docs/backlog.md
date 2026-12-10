@@ -6,6 +6,20 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
+- **Berlín, co dalšího má Straßenbefahrung 2014** (10. 12. 2026; legenda: gdi.berlin.de/data/strassenbefahrung/docs/
+  Datenformatbeschreibung_Straßenbefahrung_2014.pdf, všechny vrstvy jsou ve WFS; data z roku 2014, okres Mitte jako pilot bez
+  části atributů). Použité: plochy a od 10. 12. materiál dělicího pásu (15 = zeleň). Nevyužité:
+  - `be_fahrbahnmarkierunglinie`: čáry na vozovce (vodicí čára, hranice pruhu, cyklistická čára 8, autobusový pruh 9–10,
+    parkovací 11), tedy šířky pruhů z mapy místo z ortofota (pozor: stav 2014, Müllerstraße má cyklopruhy novější; Mitte chybí).
+    Kreuzbergstraße teď pruhy 4,42 m z OSM.
+  - `cl_gehweg` atribut `gws`: Oberstreifen / Gehbahn / Unterstreifen / Nebenanlagentrennstreifen: chodník rozdělený na pás
+    u domu, pochozí část a pás u obruby.
+  - `bd_bordstein` typ obruby (vysoká, nízká 3 cm, sklopená): sdílený prostor, výška obrub.
+  - `bk_strassenbegrenzung`: hranice veřejného uličního prostoru (fasády, ploty, živé ploty), konec profilu.
+  - `ck_parkflaeche` `art_p`: 1 stavebně oddělené, 2 vyznačené na vozovce (překryv); ověřit, jak se kreslí.
+  - Předměty: svodidla `bg_leitplanke`, zábradlí `bf_gelaender`, zábrany `bb_verkehrsschutzgitter`, sloupky `av_poller`,
+    lavičky, stojany na kola, přístřešky, lampy, sloupy reklam.
+  - `aa_verkehrszeichen` se značkami StVO (237/240/241 povinná stezka, 314/315 parkování) pro řádek značek; `al_durchfahrtshoehe`.
 - **Hlášení Databáze řešení 8. 12. 2026** (podklady v `~/Street database/docs/profily-bug*.md`):
   - ~~Souběžná obslužná vozovka se stáním v řezu~~ (Bára 9. 12. 2026: zůstává, kreslíme od fasády k fasádě; Databáze si ji odřízne sama).
   - Kaplířova u Klatovské (49.726351, 13.365622): řez v ploše křižovatky, krajnice 12,74 m; aplikace hlásí „Řez nejspíš vede
