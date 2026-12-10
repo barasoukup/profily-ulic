@@ -9,9 +9,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - **Berlín, co dalšího má Straßenbefahrung 2014** (10. 12. 2026; legenda: gdi.berlin.de/data/strassenbefahrung/docs/
   Datenformatbeschreibung_Straßenbefahrung_2014.pdf, všechny vrstvy jsou ve WFS; data z roku 2014, okres Mitte jako pilot bez
   části atributů). Použité: plochy a od 10. 12. materiál dělicího pásu (15 = zeleň). Nevyužité:
-  - `be_fahrbahnmarkierunglinie`: čáry na vozovce (vodicí čára, hranice pruhu, cyklistická čára 8, autobusový pruh 9–10,
-    parkovací 11), tedy šířky pruhů z mapy místo z ortofota (pozor: stav 2014, Müllerstraße má cyklopruhy novější; Mitte chybí).
-    Kreuzbergstraße teď pruhy 4,42 m z OSM.
+  - ~~`be_fahrbahnmarkierunglinie`: čáry na vozovce~~ 10. 12. 2026 jako druhá vrstva vedle ortofota (`?off=demarks`,
+    `docs/orthophoto.md`). Živě 8 ulic: Kreuzbergstraße lépe, Danziger a Schloßstraße posun do 0,5 m, Stuttgarter Platz zamítnuto
+    (autobusové pruhy 2014). Měření přehrávkou to neumí (uložené řezy dotaz nemají): do plného měření před nasazením.
   - `cl_gehweg` atribut `gws`: Oberstreifen / Gehbahn / Unterstreifen / Nebenanlagentrennstreifen: chodník rozdělený na pás
     u domu, pochozí část a pás u obruby.
   - `bd_bordstein` typ obruby (vysoká, nízká 3 cm, sklopená): sdílený prostor, výška obrub.

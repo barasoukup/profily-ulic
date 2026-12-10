@@ -23,5 +23,5 @@ export { SI_RETRY } from "./ortho/si-retry.js";
 export { landAt, landsAt, beRegionsAt } from "./ortho/regions.js";
 export { RETRY_429_MS, askImage, laneImage, orthoPatch } from "./ortho/image.js";
 export { brightMap, strongLines, laneLines, CENTRE, centreLine } from "./ortho/lines.js";
-export { applyLanes } from "./ortho/lanes.js";
+export { applyLanes, marksAcross } from "./ortho/lanes.js";
 export { HATCH_PARAMS, hatchCells, hatchBands } from "./ortho/hatch.js";

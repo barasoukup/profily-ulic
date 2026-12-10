@@ -120,6 +120,26 @@ async function surfaces(bbox) {
   return { features: [...o.buildings, ...asPassport(own).features, ...o.rest], deTown: id, passport: true };
 }
 
+// Berlin's road markings along the street (Fahrbahnmarkierung_Linie: 1 lane line, 2 lane or roadway edge, 8 cycle lane
+// line, 9–10 bus lane lines; stop lines, the junctions' guide lines and the parking markings 11 left out: these end the
+// stalls, no lane, Stuttgarter Platz: two rows of perpendicular stalls came out as lanes of 5 m), for the lanes as a
+// second layer beside the orthophoto (ortho/lanes.js mapMarks): of 2014, used only where they agree with what is read now.
+// ?off=demarks: none.
+const BERLIN_MARKS = { 1: "dashed", 2: "solid", 8: "solid", 9: "solid", 10: "dashed" };
+async function lines(bbox) {
+  const none = { features: [], edges: [], widths: [], areas: [] };
+  const [x0, y0, x1, y1] = bbox.split(",").map(Number);
+  if (deTownAt((x0 + x1) / 2, (y0 + y1) / 2) !== "berlin" || ORTHO_P.off?.has("demarks")) return none;
+  // A second layer only: when the service does not answer, the cut goes on without it (no error shown).
+  const json = await getJSON(`${BERLIN_WFS}?${new URLSearchParams({ service: "WFS", version: "1.1.0", request: "GetFeature",
+    typeName: "strassenbefahrung:be_fahrbahnmarkierunglinie", outputFormat: "application/json", srsName: "EPSG:4326", bbox: `${bbox},EPSG:4326` })}`).catch(() => null);
+  const marks = (json?.features || []).filter((f) => BERLIN_MARKS[f.properties?.fbl]).map((f) => ({
+    kind: Number(f.properties.fbl), solid: BERLIN_MARKS[f.properties.fbl] === "solid",
+    lines: f.geometry?.type === "MultiLineString" ? f.geometry.coordinates : f.geometry?.type === "LineString" ? [f.geometry.coordinates] : [],
+  }));
+  return { ...none, marks };
+}
+
 async function osm(lat, lon, radius) {
   return osmTiles(lat, lon, radius);
 }
@@ -127,7 +147,7 @@ async function osm(lat, lon, radius) {
 export const sources = {
   osm,
   surfaces,
-  lines: async () => ({ features: [], edges: [], widths: [], areas: [] }),
+  lines,
   parking: async () => ({ features: [] }),
   podlaznost: async () => ({}),
 };

@@ -75,9 +75,61 @@ const SNAP = 0.6;
 // ?off=<switch>,<switch>: a rule of this file off for the comparison (the same parameter as app.js ORTHO_P.off).
 const ONE_LANE_MAX = 4.25; // a lane wider than this (m) is two where the rules had two
 const SHOULDER_MAX = 3.6; // a boundary of other parts (parking, bike lane…) moves to a line this near
+// ---------- a city's own road markings, a second layer ----------
+// A map's lines on the roadway (towns/germany.js: Berlin's Fahrbahnmarkierung_Linie of 2014) where the cut crosses them,
+// as { t, solid } across the cut (frame XY, t along the normal as the runs). Only lines along the street (at most
+// MARK_SLANT off its direction: no stop lines, no crossings' guides); lines within MARK_SAME of each other are one.
+const MARK_SLANT = Math.cos((50 * Math.PI) / 180), MARK_SAME = 0.5;
+export function marksAcross(marks, frame, dir, half) {
+  const normal = [-dir[1], dir[0]], out = [];
+  for (const m of marks || []) {
+    for (const line of m.lines || []) {
+      const pts = line.map(([lon, lat]) => frame.toXY(lon, lat));
+      for (let i = 1; i < pts.length; i++) {
+        const p = pts[i - 1], q = pts[i], d = [q[0] - p[0], q[1] - p[1]], len = Math.hypot(d[0], d[1]);
+        const along = d[0] * dir[0] + d[1] * dir[1];
+        if (!len || Math.abs(along) / len < MARK_SLANT) continue;
+        const u = -(p[0] * dir[0] + p[1] * dir[1]) / along;
+        if (u < 0 || u > 1) continue;
+        const t = (p[0] + u * d[0]) * normal[0] + (p[1] + u * d[1]) * normal[1];
+        if (Math.abs(t) <= half) out.push({ t, solid: m.solid, kind: m.kind });
+      }
+    }
+  }
+  out.sort((x, y) => x.t - y.t);
+  // Lines side by side (a cycle lane's line beside a lane's edge line, Kreuzbergstraße: 0.36 m apart) are one boundary.
+  const one = [];
+  for (const x of out) {
+    const last = one.at(-1);
+    if (last && x.t - last.hi <= MARK_SAME) { last.hi = x.t; last.n++; last.sum += x.t; last.solid ||= x.solid; } else one.push({ hi: x.t, n: 1, sum: x.t, solid: x.solid, kind: x.kind });
+  }
+  return one.map((x) => ({ t: x.sum / x.n, solid: x.solid, kind: x.kind }));
+}
+// The lines of a carriageway c: the orthophoto's (read), the map's (marks) where they agree with them. With lines read, the
+// map's take their place only when each line read has one of the map within MARK_AGREE (the map's are drawn exactly, the
+// image's are within its pixels; the map may have more, the image misses lines under cars and shade: Kreuzbergstraße, 2
+// read of 3, but only one per boundary of the profile's parts there); else the image's alone. With none read (shade, cars, a worn
+// image), the map's go on as lines read, and the rules' checks of what they give (measured: lanes and shoulders, their
+// widths, the lanes the rules had) keep them or drop them. ?off=demarks: the image's alone.
+const MARK_AGREE = 0.5, MARK_KERB = 0.4;
+export function withMapMarks(read, marks, c, boundaries = Infinity) {
+  if (!marks?.length || P.off?.has("demarks")) return read;
+  const mine = marks.filter((m) => m.t > c.s + MARK_KERB && m.t < c.e - MARK_KERB);
+  if (!mine.length) return read;
+  if (read.length && read.some((r) => !mine.some((m) => Math.abs(m.t - r) <= MARK_AGREE))) return read;
+  // More lines than read: only as many as the profile's roadway has boundaries between its parts (OSM's and the rules'
+  // composition; Stuttgarter Platz: the map's two bus lanes of 2014 where the image has parked cars today).
+  if (read.length && mine.length > read.length && mine.length !== boundaries) return read;
+  const out = mine.map((m) => m.t);
+  out.solid = mine.map((m) => m.solid);
+  out.fromMap = true;
+  if (!read.length) out.onlyMap = true;
+  return out;
+}
+
 // result: deriveProfile's { segments, runs, extent }; img: laneImage(). Returns the number of carriageways changed
 // (the segments are changed in place).
-export function applyLanes(result, img, { stops = [] } = {}) {
+export function applyLanes(result, img, { stops = [], marks = [] } = {}) {
   if (!img || !result?.segments?.length || !result.runs?.length || !result.extent) return 0;
   const H = brightMap(img.st);
   const mapped = [];
@@ -117,7 +169,8 @@ export function applyLanes(result, img, { stops = [] } = {}) {
       const segs = hatched(w, c, band, img.st, H);
       if (segs) { out.push({ w, segs }); changed++; why(c, `změněno, šrafy ${band.s.toFixed(1)}–${band.e.toFixed(1)}, vozovka profilu ${w.s.toFixed(1)}–${w.e.toFixed(1)}: ${w.parts.map((p) => p.seg.type + p.seg.width).join(' ')}`); continue; }
     }
-    const found = laneLines(img.st, H, c.s, c.e);
+    const read = laneLines(img.st, H, c.s, c.e);
+    const found = withMapMarks(read, marks, c, w.parts.length - 1);
     if (!found.length) { why(c, "žádné čáry"); continue; }
     // Only lanes and shoulders: the lanes as measured on the map's carriageway, what the profile has more or less
     // (its roadway is wider or narrower than the map's) goes to a shoulder. Else the lines are stretched onto the
@@ -127,7 +180,7 @@ export function applyLanes(result, img, { stops = [] } = {}) {
     const bays = { s: stops.some((t) => t < c.s + STOP_IN && t > c.s - STOP_OUT), e: stops.some((t) => t > c.e - STOP_IN && t < c.e + STOP_OUT) };
     const blocks = w.parts.every((p) => BLOCK.has(p.seg.type));
     const segs = (blocks && withBaySurface(img.st, H, { w, c, bays, parts })) || (blocks ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine));
-    if (segs) { out.push({ w, segs }); changed++; why(c, `změněno, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, lastWhy || "zamítnuto");
+    if (segs) { out.push({ w, segs }); changed++; why(c, `změněno${found.fromMap ? (found.onlyMap ? " (mapa sama)" : " (mapa souhlasí)") : ""}, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, `${found.fromMap ? `mapa ${found.onlyMap ? "sama" : "souhlasí"}, ` : marks.length ? `mapa nesouhlasí (${marks.filter((m) => m.t > c.s && m.t < c.e).map((m) => m.t.toFixed(2) + (m.solid ? "=" : "-")).join(" ")}), ` : ""}${lastWhy || "zamítnuto"} [${found.map((l) => l.toFixed(2)).join(" ")}]`);
     lastWhy = "";
   }
   // Put the new parts in place of the roadways' old ones (back in screen order).
@@ -391,15 +444,17 @@ function checkLanes({ w, had }, list) {
 }
 
 // The roadway's parts from the pieces: each lane keeps what the rules' lane under it had (direction, kind).
-function buildParts({ w }, list) {
+function buildParts({ w, lines }, list) {
+  // Lines of the city's map alone (none read on the image): the parts are the map's.
+  const src = lines?.onlyMap ? "passport" : "orthophoto";
   const oldLanes = w.parts.filter((p) => p.seg.type === "lane"), lanes = list.filter((p) => p.kind === "lane");
   let li = 0;
   const segs = list.map((p) => {
-    if (p.kind === "bay") return { type: "bus", bay: true, width: +p.w.toFixed(2), source: "orthophoto" };
-    if (p.kind === "shoulder" || p.kind === "stred") return { type: "shoulder", width: +p.w.toFixed(2), source: p.rules ? "estimate" : "orthophoto" };
+    if (p.kind === "bay") return { type: "bus", bay: true, width: +p.w.toFixed(2), source: src };
+    if (p.kind === "shoulder" || p.kind === "stred") return { type: "shoulder", width: +p.w.toFixed(2), source: p.rules ? "estimate" : src };
     const from = oldLanes.length === lanes.length ? oldLanes[li] : oldLanes[Math.min(oldLanes.length - 1, Math.floor((li * oldLanes.length) / lanes.length))];
     li++;
-    const seg = { ...(from?.seg || { type: "lane" }), type: "lane", width: +p.w.toFixed(2), source: "orthophoto" };
+    const seg = { ...(from?.seg || { type: "lane" }), type: "lane", width: +p.w.toFixed(2), source: src };
     if (oldLanes.length !== lanes.length) delete seg.turn;
     return seg;
   });

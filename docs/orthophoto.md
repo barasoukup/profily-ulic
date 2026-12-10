@@ -13,6 +13,19 @@ Pruhy z ortofota a záložní odhad z ortofota a OSM.
   směrem, ulice na mostě končí za krajním chodníkem, `slight_right/left` jako vpravo/vlevo, výběr části profilu
   vyznačený v mapě, Plzeň: „stavba pro zpevnění povrchu“ je zpevněná plocha.
 
+## Čáry na vozovce z mapy města jako druhá vrstva (Bára 10. 12. 2026)
+
+- Berlín: `be_fahrbahnmarkierunglinie` Straßenbefahrung 2014 (vodicí čára 1, hranice pruhu 2, cyklistická 8, autobusové 9–10;
+  ne parkovací 11, ty ohraničují stání, ne pruh; ne stopčáry a vodicí čáry křižovatek, jen čáry do 50° od směru ulice; čáry do
+  0,5 m od sebe jsou jedna).
+  Okres Mitte (i Wedding, Moabit) je nemá. Načítá `towns/germany.js` (`lines`), průsečíky s řezem `ortho/lanes.js marksAcross`.
+- Bára: data jsou z roku 2014, proto jen jako druhá vrstva. Když ortofoto čáry najde, mapa je zpřesní, jen pokud každá čára
+  z ortofota má v mapě protějšek do 0,5 m. Mapa smí mít čáry navíc, které snímek pod auty a stínem nevidí, ale jen tolik, kolik
+  má vozovka profilu hranic mezi částmi podle OSM a pravidel (Stuttgarter Platz: autobusové pruhy z roku 2014, dnes tam stojí
+  auta). Jinak platí ortofoto. Když je nenajde, čáry z mapy projdou stejnými kontrolami jako čáry ortofota (pruh nebo krajnice, šířky, počet
+  pruhů podle pravidel); co neprojde, zahodí se. Části pak mají zdroj `passport`. Výpadek služby nic nehlásí.
+- Kreuzbergstraße: cyklopruhy 1,5 → 1,83 a 1,85 m, pruhy 4,42 + 4,42 → 3,56 + 3,99 m. `?off=demarks`.
+
 ## Bez technické mapy: ortofoto a OSM (Bára 15. 11. 2026)
 
 - Pokus `evaluation/ortho-osm/REPORT.md` (profil jen z ortofota a OSM proti MTVU, Praha a Brno): kombinace je

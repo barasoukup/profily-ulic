@@ -10,7 +10,7 @@ import { refloor } from "../floors.js";
 import { flag } from "../flags.js";
 import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, lanesFromShoulders, trackAlongRoad, contraStrips, narrowLanes, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings } from "../derive.js";
 import { bedOrtho } from "../ortho.js";
-import { laneImage, applyLanes, orthoHereAt } from "../lanes-ortho.js";
+import { laneImage, applyLanes, marksAcross, orthoHereAt } from "../lanes-ortho.js";
 import { parkStrips } from "../derive/park-strip.js";
 import { busBaysByTag, busStopsAcross } from "../derive/bus-bay.js";
 import { hatchMatters } from "../derive/lanes.js";
@@ -395,7 +395,9 @@ function lanesAndParking(cx) {
   // Lanes, shoulders and parking on its own paving measured on the orthophoto (lanes-ortho.js).
   const lawOneway = isOnewayTags(tags) || tags?.junction === "roundabout", lawNeed = (lanes) => lawNeedFor(lawOneway, lanes);
   const byRules = lawAt.length && lawOneway && !(+tags?.lanes >= 2) ? structuredClone({ segments: result.segments, extent: result.extent }) : null;
-  cx.lanesFromOrtho = laneImg ? applyLanes(result, laneImg, { stops: busStopsAcross(cx.osm, cx.frame, dir) }) : 0;
+  // A city's own road markings (towns/germany.js Berlin) as a second layer beside the image's lines.
+  const marks = cx.k?.status === "fulfilled" && cx.k.value?.marks?.length ? marksAcross(cx.k.value.marks, cx.frame, dir, cx.half) : [];
+  cx.lanesFromOrtho = laneImg ? applyLanes(result, laneImg, { stops: busStopsAcross(cx.osm, cx.frame, dir), marks }) : 0;
   lanesFromShoulders(result.segments, tags);
   // A one-way street the lines (or the width, lanesFromShoulders) split, the law's parking known (lawUnsplits).
   if (byRules && lawUnsplits(byRules, result, lawAt, lawPark, lawNeed, lawSkip, !orthoOsm)) { result.segments = byRules.segments; cx.lanesFromOrtho = 0; }

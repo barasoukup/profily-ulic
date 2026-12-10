@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (98)
+## Opravy (výchozí zapnuto) (99)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -35,6 +35,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dcarterials` | zapnuto | Washington: tepny podle inventáře DDOT a ostrůvky vedle nich. | 2026-11-25 | `evaluation/usa/arterials/REPORT.md` |
 | `?off=ddotfit` | zapnuto | Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky. | 2026-11-27 | `evaluation/usa/ddot-fit/REPORT.md` |
 | `?off=ddotside` | zapnuto | Washington: jediné stání z inventáře DDOT bez strany jde k druhé obrubě, když u první leží jiná cesta ulice (L Street NW). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=demarks` | zapnuto | Čáry na vozovce z mapy Berlína (Fahrbahnmarkierung_Linie 2014) jako druhá vrstva: zpřesní čáry ortofota, když každá z nich má v mapě protějšek do 0,5 m (čáry navíc jen podle složení vozovky z OSM); kde ortofoto žádné nenajde, projdou stejnými kontrolami jako čáry ortofota. | 2026-12-10 | `docs/orthophoto.md` |
 | `?off=demedian` | zapnuto | Dělicí pás Berlína (Trennstreifen) podle materiálu z mapy (15 = zeleň, jinak dělicí pás); u „jiného materiálu“ rozhodne ortofoto nebo trávník OSM. Dřív zpevněná plocha (Müllerstraße: trávník s keři 5,2 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
