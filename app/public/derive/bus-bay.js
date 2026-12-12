@@ -55,13 +55,19 @@ export function busBaysByTag(segments, tags = {}, along = true) {
 }
 
 // The bus stops of OSM by the cut (points highway=bus_stop within reach m along the street): where each lies across the cut
-// (t of the profile's runs), for the bay read on the orthophoto.
-export function busStopsAcross(osm, frame, dir, reach = 15) {
+// (t of the profile's runs) and how far along the street (d), for the bay read on the orthophoto. A stop beyond STOP_NEAR is
+// a far one: its bay or stop lane may reach the cut (Bubenečská in Prague: a stop lane with its zigzag over 50 m, the stop's
+// point 16 m from the cut; the street database, 12. 12. 2026), taken only where the orthophoto agrees (ortho/lanes.js
+// splitBusBays). ?off=stopfar: only the near ones.
+export const STOP_NEAR = 15;
+const STOP_FAR = 50;
+export function busStopsAcross(osm, frame, dir, reach = ORTHO_P.off?.has("stopfar") ? STOP_NEAR : STOP_FAR) {
   const out = [];
   for (const el of osm?.elements || []) {
     if (el.type !== "node" || el.tags?.highway !== "bus_stop") continue;
     const [x, y] = frame.toXY(el.geometry[0].lon, el.geometry[0].lat);
-    if (Math.abs(x * dir[0] + y * dir[1]) <= reach) out.push(-x * dir[1] + y * dir[0]);
+    const d = Math.abs(x * dir[0] + y * dir[1]);
+    if (d <= reach) out.push({ t: -x * dir[1] + y * dir[0], d });
   }
   return out;
 }

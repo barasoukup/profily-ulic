@@ -20,7 +20,10 @@ export function splitTwoWayLane(segments, tags = {}) {
   // OSM lanes=1 on a two-way road is a single-lane road (passing places): kept.
   if (isOnewayTags(tags) || tags.junction === "roundabout" || tags.lanes === "1" || ["living_street", "pedestrian", "service", "track"].includes(tags.highway)) return 0;
   const lanes = segments.filter((s) => s.type === "lane");
-  if (lanes.length !== 1 || segments.some((s) => /^tram|^bus/.test(s.type))) return 0;
+  // A bus bay at the kerb is no lane of the roadway: the lane beside it is split as without it (Bubenečská in Prague, a stop
+  // lane read with the lanes; ?off=baysplit: a bay keeps the lane whole).
+  const bayOk = !ORTHO_P.off?.has("baysplit");
+  if (lanes.length !== 1 || segments.some((s) => /^tram|^bus/.test(s.type) && !(bayOk && s.bay))) return 0;
   const lane = lanes[0];
   let i = segments.indexOf(lane), n = 1;
   // Where OSM counts two lanes or more, a shoulder of 1.5 m or more beside the single lane is the other lane: the
@@ -41,6 +44,8 @@ export function splitTwoWayLane(segments, tags = {}) {
   const { turn, ...rest } = lane;
   const [d0, d1] = country.leftHand ? ["forward", "backward"] : ["backward", "forward"];
   segments.splice(i, n, { ...rest, width: half, dir: d0 }, { ...rest, width: round(width - half), dir: d1 });
+  // A bay beside runs the way the lane next to it runs.
+  for (const [b, l] of [[i - 1, i], [i + 2, i + 1]]) if (segments[b]?.bay) segments[b].dir = segments[l].dir;
   return 1;
 }
 

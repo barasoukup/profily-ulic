@@ -11,6 +11,13 @@ Pruhy z ortofota a záložní odhad z ortofota a OSM.
 - Posune-li čára vnější hranici skupiny jízdních pruhů (třeba hranu stání) a uvnitř skupiny žádnou čáru nevidí, pruhy si
   posun rozdělí poměrně, místo aby ho celý vzal krajní pruh (12. 12. 2026, podnět databáze ulic: Vídeň, Czartoryskigasse,
   dřív 2,2 + 2,77 m, teď 2,48 + 2,48; `?off=lanespread`). Měření: 9 řezů z 664 se změnilo, všude jen srovnané šířky pruhů.
+- Zastávka z OSM se hledá do 50 m podél ulice (dřív 15 m). Zastávka dál než 15 m jen potvrzuje: krajnici, kterou čáry
+  z ortofota změřily u její obruby a je široká jako záliv (2,5–4 m), kreslí jako záliv; pruhy zůstávají, jak je ortofoto
+  přečetlo (12. 12. 2026, podnět databáze ulic: Praha, Bubenečská, zastávkový pruh s klikatou čarou přes 50 m, bod zastávky
+  16 m od řezu; `?off=stopfar`). Záliv u obruby už nebrání rozdělit jediný široký pruh obousměrné ulice na dva
+  (`?off=baysplit`). Měření: z 664 řezů jeden jiný, Trenčín, Martina Rázusa: krajnice 2,63 m je záliv s přístřeškem.
+  Mapy povrchů, které záliv rozlišují (Berlín `ca_haltebereich_bus`, bratislavská Dúbravka „autobusová nika“,
+  Frýdek-Místek „záliv“), ho zatím berou jako vozovku.
 - Proti ručnímu značení 117 vozovek: hranice pruhů do 0,3 m 25 → 39 %, počet pruhů 52 → 52 %, lépe 32, hůře 9.
 - Zároveň: lampy svítí na nejbližší vozovku (ve středovém pásu na obě strany), troleje jen nad jedním pruhem každým
   směrem, ulice na mostě končí za krajním chodníkem, `slight_right/left` jako vpravo/vlevo, výběr části profilu

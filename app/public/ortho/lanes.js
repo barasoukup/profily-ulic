@@ -2,7 +2,7 @@ import { median } from "./image.js";
 import { EDGE_MIN, LANE_MAX, LANE_MIN, OUTER_MAX, brightMap, laneLines } from "./lines.js";
 import { HATCH, hatchBands } from "./hatch.js";
 import { P } from "./settings.js";
-import { BAY_MIN, BAY_MAX } from "../derive/bus-bay.js";
+import { BAY_MIN, BAY_MAX, STOP_NEAR } from "../derive/bus-bay.js";
 
 // ---------- parking on its own surface ----------
 // Parking bays paved differently from the roadway (paving stones beside asphalt: Konopná, Plzeň; Bára): a band at
@@ -177,10 +177,12 @@ export function applyLanes(result, img, { stops = [], marks = [] } = {}) {
     // profile and only move its boundaries.
     const k = (w.e - w.s) / (c.e - c.s), toProfile = (g) => w.s + (g - c.s) * k;
     // A bus stop of OSM at a kerb of this carriageway (stops: their t across the cut): a bay may lie there (splitBusBays).
-    const bays = { s: stops.some((t) => t < c.s + STOP_IN && t > c.s - STOP_OUT), e: stops.some((t) => t > c.e - STOP_IN && t < c.e + STOP_OUT) };
+    // A near stop: true, a far one (beyond STOP_NEAR along the street): "far".
+    const atKerb = (inK) => { const by = stops.filter(inK); return by.some((x) => x.d <= STOP_NEAR) || (by.length ? "far" : false); };
+    const bays = { s: atKerb(({ t }) => t < c.s + STOP_IN && t > c.s - STOP_OUT), e: atKerb(({ t }) => t > c.e - STOP_IN && t < c.e + STOP_OUT) };
     const blocks = w.parts.every((p) => BLOCK.has(p.seg.type));
-    const segs = (blocks && withBaySurface(img.st, H, { w, c, bays, parts })) || (blocks ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine));
-    if (segs) { out.push({ w, segs }); changed++; why(c, `změněno${found.fromMap ? (found.onlyMap ? " (mapa sama)" : " (mapa souhlasí)") : ""}, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, `${found.fromMap ? `mapa ${found.onlyMap ? "sama" : "souhlasí"}, ` : marks.length ? `mapa nesouhlasí (${marks.filter((m) => m.t > c.s && m.t < c.e).map((m) => m.t.toFixed(2) + (m.solid ? "=" : "-")).join(" ")}), ` : ""}${lastWhy || "zamítnuto"} [${found.map((l) => l.toFixed(2)).join(" ")}]`);
+    const segs = (blocks && withBaySurface(img.st, H, { w, c, bays: { s: bays.s === true, e: bays.e === true }, parts })) || (blocks ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine));
+    if (segs) { farBays(segs, bays); out.push({ w, segs }); changed++; why(c, `změněno${found.fromMap ? (found.onlyMap ? " (mapa sama)" : " (mapa souhlasí)") : ""}, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, `${found.fromMap ? `mapa ${found.onlyMap ? "sama" : "souhlasí"}, ` : marks.length ? `mapa nesouhlasí (${marks.filter((m) => m.t > c.s && m.t < c.e).map((m) => m.t.toFixed(2) + (m.solid ? "=" : "-")).join(" ")}), ` : ""}${lastWhy || "zamítnuto"} [${found.map((l) => l.toFixed(2)).join(" ")}]`);
     lastWhy = "";
   }
   // Put the new parts in place of the roadways' old ones (back in screen order).
@@ -281,12 +283,13 @@ function classifyPieces(m) {
 // that kerb (the bay's own dashed line found) is the bay; a piece too wide for a lane, or a lane wider than the other lanes
 // found here by BAY_LINE_MIN or more, is a lane as wide as the others and the bay the rest. Never a lane more than the
 // rules had. Drawn as a bus lane (buildParts). ?off=busbay: as before.
-const BAY_LINE_MIN = 1.2, STOP_IN = 1, STOP_OUT = 8; // m: the least a bay behind a lane's width; a stop's point this far inside or outside the kerb
+const BAY_LINE_MIN = 1.2, STOP_IN = 1, STOP_OUT = 8, FAR_BAY = [2.5, 4]; // m: the least a bay behind a lane's width; a stop's point this far inside or outside the kerb
 function splitBusBays({ pieces, kinds, had, bays }) {
   if (!bays || P.off?.has("busbay") || pieces.length < 2) return;
   for (const side of ["e", "s"]) {
     if (!bays[side]) continue;
     const q = side === "s" ? 0 : pieces.length - 1, p = pieces[q];
+    if (bays[side] === "far") continue; // farBays below
     if ((kinds[q] === "join" || kinds[q] === "shoulder") && p.w >= BAY_MIN) { kinds[q] = "bay"; continue; }
     if (kinds[q] !== null && kinds[q] !== "lane") continue;
     const others = pieces.filter((x, i) => i !== q && kinds[i] === "lane").map((x) => x.w).sort((x, y) => x - y);
@@ -297,6 +300,19 @@ function splitBusBays({ pieces, kinds, had, bays }) {
     const bay = side === "s" ? { s: p.s, e: p.e - usual, w: rest } : { s: p.s + usual, e: p.e, w: rest };
     pieces.splice(q, 1, ...(side === "s" ? [bay, lane] : [lane, bay]));
     kinds.splice(q, 1, ...(side === "s" ? ["bay", "lane"] : ["lane", "bay"]));
+  }
+}
+
+// A far stop's bay or stop lane (bays[side] "far": a stop of OSM beyond STOP_NEAR along the street): a shoulder the lines
+// measured at that kerb, of a bay's width (FAR_BAY), is the bay; the lanes stay as read (Bubenečská in Prague, the street
+// database 12. 12. 2026: a stop lane with its zigzag over 50 m, the stop's point 16 m from the cut, drawn as a shoulder of
+// 3.87 m). segs: the roadway's parts from c.s to c.e. ?off=stopfar: none.
+function farBays(segs, bays) {
+  if (P.off?.has("busbay")) return;
+  for (const [side, x] of [["s", segs[0]], ["e", segs.at(-1)]]) {
+    if (bays[side] !== "far" || x?.type !== "shoulder" || x.source !== "orthophoto" || x.hatched || x.width < FAR_BAY[0] || x.width > FAR_BAY[1]) continue;
+    const lane = side === "s" ? segs[1] : segs.at(-2);
+    Object.assign(x, { type: "bus", bay: true, ...(lane?.dir && { dir: lane.dir }) });
   }
 }
 

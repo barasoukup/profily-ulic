@@ -64,7 +64,7 @@ const about = (r, widths) => parts(r).every((s, i) => Math.abs(s.width - widths[
 
 test("ortofoto u zastávky: kus za středovou čárou širší než pruh (4,93 m) je pruh a záliv, ne zahozené čáry", () => {
   const r = road(4.1);
-  assert.equal(applyLanes(r, drawn(4.1, [0.83]), { stops: [-7.6] }), 1);
+  assert.equal(applyLanes(r, drawn(4.1, [0.83]), { stops: [{ t: -7.6, d: 0 }] }), 1);
   assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane", "bus"]);
   assert.ok(about(r, [3.27, 3.27, 1.66]), JSON.stringify(parts(r)));
   const bay = parts(r).at(-1);
@@ -76,7 +76,7 @@ test("ortofoto u zastávky: kus za středovou čárou širší než pruh (4,93 m
 
 test("ortofoto u zastávky: pruh o 1,46 m širší než druhý (obruba modelu o 0,2 m blíž) dá tentýž záliv", () => {
   const r = road(4);
-  applyLanes(r, drawn(4, [0.73]), { stops: [-7.6] });
+  applyLanes(r, drawn(4, [0.73]), { stops: [{ t: -7.6, d: 0 }] });
   assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane", "bus"]);
   assert.ok(about(r, [3.27, 3.27, 1.46]), JSON.stringify(parts(r)));
 });
@@ -84,10 +84,10 @@ test("ortofoto u zastávky: pruh o 1,46 m širší než druhý (obruba modelu o 
 test("ortofoto bez zastávky, se zastávkou u druhé obruby a s ?off=busbay: jako dřív", () => {
   const wide = road(4.1), other = road(4), plain = road(4), off = road(4);
   assert.equal(applyLanes(wide, drawn(4.1, [0.83])), 0); // 4.93 m is no lane: the rules' lanes stay
-  applyLanes(other, drawn(4, [0.73]), { stops: [7.6] });
+  applyLanes(other, drawn(4, [0.73]), { stops: [{ t: 7.6, d: 0 }] });
   applyLanes(plain, drawn(4, [0.73]));
   P.off = new Set(["busbay"]);
-  try { applyLanes(off, drawn(4, [0.73]), { stops: [-7.6] }); } finally { P.off = null; }
+  try { applyLanes(off, drawn(4, [0.73]), { stops: [{ t: -7.6, d: 0 }] }); } finally { P.off = null; }
   for (const r of [other, plain, off]) { assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane"]); assert.ok(about(r, [3.27, 4.73])); }
 });
 
@@ -106,7 +106,7 @@ const bayRoad = () => { const r = road(4); r.segments.at(-1).width = 4; r.extent
 
 test("záliv na vlastním povrchu: beton zálivu za obrubou modelu patří zálivu, šířku dá chodník vedle", () => {
   const r = bayRoad();
-  assert.equal(applyLanes(r, bayDrawn(-5.9, 160), { stops: [-7.6] }), 1);
+  assert.equal(applyLanes(r, bayDrawn(-5.9, 160), { stops: [{ t: -7.6, d: 0 }] }), 1);
   assert.deepEqual(parts(r).map((s) => s.type), ["lane", "lane", "bus"]);
   assert.ok(about(r, [3.27, 3.27, 3.36]), JSON.stringify(parts(r)));
   assert.ok(Math.abs(r.segments.at(-1).width - 2.1) <= 0.11, "the sidewalk beside gave the bay its 1.9 m");
@@ -115,12 +115,12 @@ test("záliv na vlastním povrchu: beton zálivu za obrubou modelu patří záli
 
 test("záliv na vlastním povrchu: povrch, který běží dál (dlažba chodníku), obruba modelu jen 0,6 m v něm, bez zastávky a s ?off=baysurface zůstane obruba modelu", () => {
   const on = bayRoad(), far = bayRoad(), none = bayRoad(), off = bayRoad(), near = bayRoad();
-  applyLanes(near, bayDrawn(-5.9, 160, -3.4), { stops: [-7.6] }); // a concrete sidewalk behind a kerb drawn a little off
-  applyLanes(on, bayDrawn(-12, 160), { stops: [-7.6] }); // the same paving all the way: no bay's kerb within 4 m
-  applyLanes(far, bayDrawn(-5.9, 133), { stops: [-7.6] }); // a sidewalk that looks like the bay
+  applyLanes(near, bayDrawn(-5.9, 160, -3.4), { stops: [{ t: -7.6, d: 0 }] }); // a concrete sidewalk behind a kerb drawn a little off
+  applyLanes(on, bayDrawn(-12, 160), { stops: [{ t: -7.6, d: 0 }] }); // the same paving all the way: no bay's kerb within 4 m
+  applyLanes(far, bayDrawn(-5.9, 133), { stops: [{ t: -7.6, d: 0 }] }); // a sidewalk that looks like the bay
   applyLanes(none, bayDrawn(-5.9, 160));
   P.off = new Set(["baysurface"]);
-  try { applyLanes(off, bayDrawn(-5.9, 160), { stops: [-7.6] }); } finally { P.off = null; }
+  try { applyLanes(off, bayDrawn(-5.9, 160), { stops: [{ t: -7.6, d: 0 }] }); } finally { P.off = null; }
   for (const r of [on, far, off, near]) { assert.ok(about(r, [3.27, 3.27, 1.46]), JSON.stringify(parts(r))); assert.equal(r.segments.at(-1).width, 4); }
   assert.deepEqual(parts(none).map((s) => s.type), ["lane", "lane"]);
   assert.equal(none.segments.at(-1).width, 4);
@@ -135,4 +135,23 @@ test("záliv: sdílený odkaz i kontrola souboru ho drží, u jiného dílu než
   assert.equal(partLabel(back.segments[1]), partLabel(p.segments[1]));
   const other = cleanProfile({ segments: [{ type: "lane", bay: true, width: 3, source: "user" }], edges: {} }, "Návrh");
   assert.equal("bay" in other.segments[0], false);
+});
+
+test("zastávka do 50 m podél ulice, dál ne; vzdálenost podél ulice d (Bubenečská)", async () => {
+  const { busStopsAcross } = await import("../app/public/derive/bus-bay.js");
+  const frame = { toXY: (lon, lat) => [lon, lat] }, stop = (x, y) => ({ type: "node", tags: { highway: "bus_stop" }, geometry: [{ lon: x, lat: y }] });
+  const osm = { elements: [stop(4.5, 16), stop(-4, 70)] };
+  assert.deepEqual(busStopsAcross(osm, frame, [0, 1]).map((s) => [s.t, s.d]), [[-4.5, 16]]);
+  P.off = new Set(["stopfar"]);
+  try { assert.equal(busStopsAcross(osm, frame, [0, 1]).length, 0); } finally { P.off = null; }
+});
+
+test("záliv u obruby nebrání rozdělit jediný pruh obousměrné ulice; záliv jede jako pruh vedle (Bubenečská)", async () => {
+  const { splitTwoWayLane } = await import("../app/public/derive/adjust.js");
+  const segs = [{ type: "sidewalk", width: 2 }, { type: "bus", bay: true, width: 3.87, dir: "forward" }, { type: "lane", width: 6.43, source: "orthophoto" }, { type: "sidewalk", width: 2 }];
+  assert.equal(splitTwoWayLane(segs, { highway: "secondary", lanes: "2" }), 1);
+  assert.deepEqual(shape(segs), ["sidewalk 2", "bus 3.87 backward", "lane 3.22 backward", "lane 3.21 forward", "sidewalk 2"]);
+  const off = [{ type: "bus", bay: true, width: 3.87 }, { type: "lane", width: 6.43 }];
+  P.off = new Set(["baysplit"]);
+  try { assert.equal(splitTwoWayLane(off, { highway: "secondary" }), 0); } finally { P.off = null; }
 });
