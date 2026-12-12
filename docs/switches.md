@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (103)
+## Opravy (výchozí zapnuto) (104)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -45,6 +45,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=gapfacade` | zapnuto | Řez mezerou mezi dvěma domy končí na jejich uliční čáře, ne za posledním chodníkem (Zvolen, Jozefa Kozáčeka): mezera do 8 m (průchod, ulička), do 20 m, když jí vede cesta z OSM (boční ulice; vjezd k domu ne). Širší mezera bez cesty je zahrada mezi vilami. | 2026-12-04 | `docs/profile-derivation.md` |
 | `?off=gapsortho` | zapnuto | Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené). | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=gapswide` | zapnuto | Mezera nad 10 m mezi vozovkami s jiným jménem jsou dvě ulice. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
+| `?off=greenfence` | zapnuto | Zeleň za ulicí, přes kterou v dosahu vede plot nebo zeď (technická mapa, OSM barrier): profil jde přes zeleň k plotu a okraj je plot, ne zeleň (Praha, Jičínská u vodárny). | 2026-12-13 | `docs/profile-derivation.md` |
 | `?off=hatching` | zapnuto | Šrafy (pruhy mezi plnými čarami) v pruzích z ortofota. | 2026-11-27 | `evaluation/orthophoto/REPORT.md` |
 | `?off=indoorway` | zapnuto | Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu: layer, u uličky parkoviště i level) není ulice řezu. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=islandtram` | zapnuto | Zpevněný pruh mezi vozovkami se dvěma kolejemi je tramvajové těleso, ne dělicí pás. | 2026-12-08 | – |

@@ -150,6 +150,11 @@ export function walkToEdges(ctx) {
   // Revoluční: an end dragged from 16 m to 20 m sprang back to the grass where the profile had stopped).
   const byHand = { L: (reach?.left ?? 0) > MAX_REACH + 0.5, R: (reach?.right ?? 0) > MAX_REACH + 0.5 };
   const onBridgeWay = way.tags?.bridge && way.tags.bridge !== "no", SIDEWALKS = new Set([702, 703]);
+  const fences = ORTHO_P.off?.has("greenfence") ? [] : fenceCrossings(ctx);
+  // The fence within GREEN_FENCE of where the open land begins (Bedľová in Bratislava: a wood beyond the verge, its fence 10.8 m in,
+  // is no lawn of the street).
+  const GREEN_FENCE = 5;
+  const fenceIn = (r, limit, step) => fences.some((t) => t > r.s + 0.3 && t < r.e - 0.3 && (step > 0 ? t - r.s : r.e - t) <= GREEN_FENCE && Math.abs(t - ref) <= limit);
   const stopAt = (r, limit, k, step) => {
     if (isBuilding(r.code)) return "building";
     if (byHand[step > 0 ? "L" : "R"]) return Math.min(Math.abs(r.s - ref), Math.abs(r.e - ref)) > limit ? "open" : null;
@@ -161,7 +166,10 @@ export function walkToEdges(ctx) {
     if (onBridgeWay && SIDEWALKS.has(runs[k - step]?.code) && !SIDEWALKS.has(r.code) && !carriage(r.code)) return "open";
     if (r.code >= 500 && r.code < 600 && r.e - r.s >= OPEN_LAND) return "water";
     if (r.code === 300) return "garden";
-    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) return "green";
+    // Open land with a fence or wall across it within the reach (a lawn before the fence of an area): the street ends at the
+    // fence, the lawn up to it is the street's (the street database, 13. 12. 2026: Jičínská in Prague, the lawn before the fence
+    // of PVK's waterworks ended as "green"; Bára: "ta zeď nebo plot ohraničuje profil"). ?off=greenfence: the lawn ends it.
+    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) return fenceIn(r, limit, step) ? null : "green";
     // A large parking area beside the street is the edge of the profile, not a parking lane.
     if (r.code === 704 && r.e - r.s >= OPEN_LAND) return "car_park";
     // No technical-map surface over a wide stretch: nothing more to measure on this side.
@@ -203,15 +211,17 @@ export function walkToEdges(ctx) {
 
 // Phase 5: the runs inside the reach, cut at a fence or wall; sets ctx.kept and the edges of the profile ("open",
 // "fence"). Returns a finished profile (the estimate from OSM) when nothing is left.
+// A fence or wall beyond the outermost carriageway is the edge of the street (Bára: what is behind
+// the fence is not part of the street profile). Technical-map fences and walls taller than 0.3 m,
+// and OSM fences, walls and hedges. Where the cut crosses them (t).
+const fenceCrossings = ({ center, normal, half, cross, lines }) => [
+  ...lineCrossings(lines.filter((l) => isLine(l) && FENCE_LINES.has(l.code)).map((l) => l.pts), center, normal, half),
+  ...cross.filter((c) => FENCE_BARRIERS.has(c.way.tags?.barrier)).map((c) => c.t),
+];
+
 export function keepRuns(ctx) {
   const { center, normal, half, way, cross, runs, lines, reach, lo, hi, ref, edges, byHand, reachL, reachR } = ctx;
-  // A fence or wall beyond the outermost carriageway is the edge of the street (Bára: what is behind
-  // the fence is not part of the street profile). Technical-map fences and walls taller than 0.3 m,
-  // and OSM fences, walls and hedges.
-  const fenceTs = [
-    ...lineCrossings(lines.filter((l) => isLine(l) && FENCE_LINES.has(l.code)).map((l) => l.pts), center, normal, half),
-    ...cross.filter((c) => FENCE_BARRIERS.has(c.way.tags?.barrier)).map((c) => c.t),
-  ];
+  const fenceTs = fenceCrossings(ctx);
   const isCarriage = (r) => r.code === 700 || r.code === 701 || r.code === 705;
   const road = runs.slice(lo, hi + 1).filter(isCarriage);
   const roadMin = Math.min(ref, ...road.map((r) => r.s)), roadMax = Math.max(ref, ...road.map((r) => r.e));

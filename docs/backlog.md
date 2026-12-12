@@ -200,6 +200,12 @@ Co rozhodne Bára, je označeno **(Bára)**.
   má dva tramvajové pásy po 8,1–8,3 m: green 1,2 | lane 2,77 | tram_lane 8,1 | lane 3,74 | lane 4,38 | tram_lane 8,29 | …
   Ring má ale samostatný tramvajový pás a vedlejší vozovku, tramvaj ve vozovce tu být nemá. Nerozebráno.
 
+- **Okraj „uzavřený pozemek“ (databáze ulic 13. 12. 2026):** řez by měl hlásit `closed`, když za okrajem začíná
+  uzavřený areál (`access` = private | no, `landuse` = industrial | military | railway, `man_made` = water_works |
+  wastewater_plant | reservoir_covered). Dlaždice OSM tyhle plochy nemají (`tools/build_osm_data.sh`, jen `allotments`
+  ve vrstvě water), takže by se musela přidat vrstva a přestavět dlaždice všech států. Databáze zatím používá vlastní
+  zálohu `lib/edge-land.mjs`.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).
