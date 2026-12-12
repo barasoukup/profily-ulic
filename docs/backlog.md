@@ -184,6 +184,17 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - Bubenečská: zastávka autobusu (klikatá čára, „BUS“). Pruh zastávky ze značení zatím nečteme.
   Stání podle sousedních řezů proto nezavádět. Otevřené: počet pruhů na Milady Horákové, zastávka ze značení, řez
   u rozšíření křižovatky. Databáze by krajnici z odhadu (`source: estimate`) neměla brát jako volnou vozovku.
+  Rozbor 12. 12. 2026:
+  - Milady Horákové: řez je tam, kde se připojuje Holická (secondary, jednosměrná, `lanes=4`). Vozovka technické mapy
+    (20,5 m) obsahuje obě, pravidla znají jen `lanes=2` Milady Horákové. Ortofoto přečetlo 4 pruhy (2,50 | 3,38 | 2,88 | 3,04)
+    a kus 8,71 m ve stínu stromu, pojistka „ne víc pruhů, než mají pravidla“ to celé zahodila. Oprava: k počtu pruhů
+    přičíst cesty, které řez protíná ve stejné vozovce, nebo pojistku povolit, když se vozovka slévá s jinou cestou.
+  - Bubenečská: zastávkový pruh s klikatou čarou (V 11a) je dlouhý přes 50 m a bod zastávky v OSM je 66 m od řezu.
+    Hledání zastávky sahá 15 m (`busStopsAcross`), prodloužení na 70 m by z krajnic u zastávek dělalo zálivy.
+    Oprava: číst klikatou čáru z ortofota.
+  - Purkyňova: řez 15,2 m od napojení obslužné cesty, přesně na hraně `JUNCTION_CLEARANCE` 15 m. Vozovka je tam ještě
+    rozšířená do vjezdu. Oprava: po umístění porovnat šířku vozovky s místem o 10–20 m dál a řez posunout, kde je
+    o hodně širší (potřebuje mapu povrchů už při umisťování).
 
 ## Mapy povrchů a data měst
 
