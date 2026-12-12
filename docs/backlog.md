@@ -173,6 +173,18 @@ Co rozhodne Bára, je označeno **(Bára)**.
   týkají jen těchto dvou (stejné místo), jako systematickou chybu to nevidím; ověřit na vzorku německých vesnic, než se
   sáhne na pravidlo.
 
+- **Široká krajnice z odhadu (databáze ulic 12. 12. 2026, 46 z 250 českých ulic, `profily-bug-wide-shoulders.md` v databázi).**
+  Návrh databáze: krajnici ≥ 2 m dát stání, když ho má sousední řez téže cesty. Ověřeno na ortofotu 8 řezů a stání je jen
+  v jednom: Roentgenova (auta za vodicí čárou nahoře). Jinak:
+  - Purkyňova (Brno), Sušická (Plzeň), Hvožďanská: řez v rozšíření u křižovatky, vjezdu nebo ve dvoře, tedy umístění řezu
+    a vozovka technické mapy;
+  - Milady Horákové (Hradec Králové): 4–5 vyznačených pruhů, profil 4,5 + 4,5 a krajnice 5,75 po stranách. Čáry z ortofota
+    se nepoužily: proč?
+  - Lovosická: šrafy, krajnice je správně;
+  - Bubenečská: zastávka autobusu (klikatá čára, „BUS“). Pruh zastávky ze značení zatím nečteme.
+  Stání podle sousedních řezů proto nezavádět. Otevřené: počet pruhů na Milady Horákové, zastávka ze značení, řez
+  u rozšíření křižovatky. Databáze by krajnici z odhadu (`source: estimate`) neměla brát jako volnou vozovku.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).
