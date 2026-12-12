@@ -196,6 +196,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
     rozšířená do vjezdu. Oprava: po umístění porovnat šířku vozovky s místem o 10–20 m dál a řez posunout, kde je
     o hodně širší (potřebuje mapu povrchů už při umisťování).
 
+- **Vídeň, Burgring (databáze ulic 12. 12. 2026, AT-0007, 48.20370, 16.36387):** řez hlavní vozovky (cesta 29065863)
+  má dva tramvajové pásy po 8,1–8,3 m: green 1,2 | lane 2,77 | tram_lane 8,1 | lane 3,74 | lane 4,38 | tram_lane 8,29 | …
+  Ring má ale samostatný tramvajový pás a vedlejší vozovku, tramvaj ve vozovce tu být nemá. Nerozebráno.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).
