@@ -25,3 +25,14 @@ export function advisoryPair(sides, inner, oneway, minLane, all = inner) {
   if (room - 2 * WIDTH >= 2 * minLane - 1e-6 || room - 2 * WIDTH_MIN < minLane - 1e-6) return null;
   return Math.min(WIDTH, (room - minLane) / 2);
 }
+
+// Two protective lanes with two lanes of cars between them (a centre line seen on the orthophoto, or two lanes that fit): where
+// both do not fit at their usual widths beside lanes of minLane, they share what is left, down to WIDTH_MIN each, rather than one
+// of them going (street database 11. 12. 2026: Hardtgasse in Vienna, 7.75 m between the parked cars, a centre line and a dashed
+// line on each side; one lane of 1.75 m and lanes of 3 + 3 m were drawn). Null where they fit or do not share. ?off=advisoryshare.
+export function advisoryShare(sides, left, oneway, widths) {
+  if (off() || ORTHO_P.off?.has("advisoryshare") || oneway || !sides.every((st) => st.bike === "advisory_cycle_lane")) return null;
+  if (left >= widths[0] + widths[1] - 1e-9) return null;
+  const w = left / 2;
+  return w >= WIDTH_MIN - 1e-9 ? w : null;
+}

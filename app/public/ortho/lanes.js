@@ -492,7 +492,12 @@ function redraw(w, lines, fine = true) {
   let changed = false;
   for (const [g, list] of groups.entries()) {
     const s = edges[g], e = edges[g + 1];
-    const keep = () => list.forEach((p, q) => segs.push({ ...p.seg, width: +((q === list.length - 1 ? e : p.e) - (q === 0 ? s : p.s)).toFixed(2) }));
+    // A block of lanes whose outer boundary moved to a line keeps the rules' proportions, so the move is shared by
+    // all of it (street database 11. 12. 2026: Czartoryskigasse in Vienna, the parked cars' edge 0.57 m from the rules' took it
+    // all from the lane beside, 2.2 + 2.77 m). ?off=lanespread: only the outer parts change.
+    const spread = list.length > 1 && list.every((p) => p.seg.type === "lane") && !P.off?.has("lanespread");
+    const k = spread ? (e - s) / (list.at(-1).e - list[0].s) : 1;
+    const keep = () => list.forEach((p, q) => segs.push({ ...p.seg, width: +(spread ? (p.e - p.s) * k : (q === list.length - 1 ? e : p.e) - (q === 0 ? s : p.s)).toFixed(2) }));
     if (!list.every((p) => BLOCK.has(p.seg.type))) { keep(); if (Math.abs(s - list[0].s) > 0.01 || Math.abs(e - list.at(-1).e) > 0.01) changed = true; continue; }
     const inside = lines.filter((l) => !used.has(l) && l > s + 0.3 && l < e - 0.3);
     if (!inside.length) { lastWhy ||= "jiné části, čáry jen na hranách"; keep(); continue; }

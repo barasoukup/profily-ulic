@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (99)
+## Opravy (výchozí zapnuto) (101)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -11,6 +11,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 |---|---|---|---|---|
 | `?off=accessroad` | zapnuto | Obslužná komunikace na široké ploše (parkoviště) má jen rozumnou šířku (nejvýš 5,5 m, ulička parkoviště 6 m), zbytek jsou stání nebo zpevněná plocha. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=advisory` | zapnuto | Ochranný cyklopruh podle OSM (cycleway:*:lane=advisory) a po obou stranách obousměrné vozovky, kde se mezi ně nevejdou dva jízdní pruhy, jeden pruh pro oba směry uprostřed (Utrecht, Maliesingel). | 2026-12-08 | `docs/profile-derivation.md` |
+| `?off=advisoryshare` | zapnuto | Dva ochranné cyklopruhy po stranách dvou jízdních pruhů (středová čára na ortofotu), které se nevejdou v plné šířce, si rozdělí zbylé místo (aspoň 1,2 m každý) místo toho, aby jeden zmizel (Vídeň, Hardtgasse). | 2026-12-12 | `docs/profile-derivation.md` |
 | `?ai=0` | zapnuto | Obruby vozovky odhadu čte natrénovaný model (ai-kerbs.js). | 2026-11-19 | – |
 | `?aiareas=0` | zapnuto | Model rozhoduje i chodník, zeleň a ostatní mezi obrubou a domem. | 2026-11-19 | `evaluation/holdout` |
 | `?off=alleys` | zapnuto | Ústí uličky je křižovatka (plocha uličky jen pro ulici, do které ústí). | 2026-11-24 | `evaluation/usa/REPORT.md` |
@@ -52,6 +53,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=lanesbywidth` | zapnuto | Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 4 m na pruh), ne jeden nebo dva roztažené s krajnicí; kruhové objezdy ne. Test se schovanými pruhy (193 vozovek, kde OSM pruhy počítá): přesně 71 % proti 30 % dosud. | 2026-12-01 | `docs/profile-derivation.md` |
 | `?off=lanesfit` | zapnuto | Odhadnuté obruby (z ortofota nebo modelu) se rozestoupí, když mezi nimi nevycházejí pruhy z lanes=N po 2,75 m a stání či cyklopruhy z OSM; kam to limity dovolí (fasáda, chodník, bez okrajů pěších ploch), k dosahu OSM nebo k obrubě modelu (Eisenhowerstraße ve Welsu, Kent Terrace ve Wellingtonu). | 2026-12-02 | – |
 | `?off=lanesparkfirst` | zapnuto | Počet pruhů podle šířky na silnici tertiary: nejdřív se odečte místo na neznačené stání (2 m u každé obruby, kde ho zákonný odhad zkouší), pruhy se počítají ze zbytku (Fable 2. 12. 2026: Nezvalova, Picton Street, Dalton Street). | 2026-12-02 | `docs/profile-derivation.md` |
+| `?off=lanespread` | zapnuto | Když čára z ortofota posune vnější hranici skupiny jízdních pruhů (třeba k parkování), posun si pruhy rozdělí poměrně, místo aby ho celý vzal pruh vedle (Vídeň, Czartoryskigasse). | 2026-12-12 | `docs/orthophoto.md` |
 | `?off=lanetrack` | zapnuto | Samostatná cyklostezka OSM přes odhadnutý pruh na kraji vozovky se vyřízne na kraj, krajnice a pruhy (do 3 m) ustoupí (Berlín, Müllerstraße: levá vozovka měla místo chráněného cyklopruhu dva pruhy po 4 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=lawlanes` | zapnuto | Zákonné stání čeká na pruhy a auta modelu (lawKerbs, layLaw). | 2026-11-25 | `evaluation/archive/unification/measure2/REPORT.md` |
 | `?lawparking=0` | zapnuto | Zákonný odhad stání (podle zákona o provozu státu). | 2026-11-17 | – |

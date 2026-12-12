@@ -1,5 +1,5 @@
 // Lanes of a roadway: the tags of a kerb side, the split into lanes with directions, parking and the law, the lane tags.
-import { advisoryPair, bikeKind } from "./advisory.js";
+import { advisoryPair, advisoryShare, bikeKind } from "./advisory.js";
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
 import { flagsOf, offOf } from "../flags.js";
@@ -228,6 +228,8 @@ function layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid }) {
 
 // The width of the parking OSM puts in the roadway: a protective lane's pair leaves room for it.
 const parkedByOsm = (sideL, sideR, parked) => [["L", sideL], ["R", sideR]].reduce((n, [side, st]) => n + (st.parking && !parked.includes(side) ? st.parkingWidth : 0), 0);
+// The width of a side's cycle lane, beside the parking there (tagged or measured).
+const bikeAt = (st, side, parked) => bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
 export function splitRoadway(run, ctx) {
   const { tags, trams, dirAt, along, single, parked, sides } = ctx;
   let s = run.s, e = run.e;
@@ -260,9 +262,9 @@ export function splitRoadway(run, ctx) {
   let left = inner - lanesTotal * MIN_LANE;
   const fits = (side, w) => left >= w - 1e-9 && clear[side] >= w - 0.1;
   const take = (side, w) => { left -= w; clear[side] -= w; };
-  for (const [side, st] of [["L", sideL], ["R", sideR]]) {
-    if (!st.bike) continue;
-    const w = pair ?? bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
+  const shared = pair ? null : advisoryShare([sideL, sideR], left, isOnewayTags(tags) || tags.junction === "roundabout", [bikeAt(sideL, "L", parked), bikeAt(sideR, "R", parked)]);
+  for (const [side, st] of [["L", sideL], ["R", sideR]].filter(([, x]) => x.bike)) {
+    const w = pair ?? shared ?? bikeAt(st, side, parked);
     if (fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); }
   }
   // Parking the data put there (OSM) stays when a little room is missing in an estimated roadway (the universal

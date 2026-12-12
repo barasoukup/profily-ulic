@@ -8,6 +8,9 @@ Pruhy z ortofota a záložní odhad z ortofota a OSM.
   Brno 2025 s posunem, Plzeň 2024, jinde ČÚZK 12,5 cm. Pravidla v `docs/profile-derivation.md` (Jak se profil skládá, bod 11),
   vyhodnocení a co nevyšlo v `evaluation/orthophoto/REPORT.md`, odkazy na zkoušení `evaluation/orthophoto/LINKS.md`.
 - Krajnice z vodicí čáry může být i hodně úzká (Bára); pravidlo „krajnice od 1 m“ platí pro odhad podle pravidel.
+- Posune-li čára vnější hranici skupiny jízdních pruhů (třeba hranu stání) a uvnitř skupiny žádnou čáru nevidí, pruhy si
+  posun rozdělí poměrně, místo aby ho celý vzal krajní pruh (12. 12. 2026, podnět databáze ulic: Vídeň, Czartoryskigasse,
+  dřív 2,2 + 2,77 m, teď 2,48 + 2,48; `?off=lanespread`). Měření: 9 řezů z 664 se změnilo, všude jen srovnané šířky pruhů.
 - Proti ručnímu značení 117 vozovek: hranice pruhů do 0,3 m 25 → 39 %, počet pruhů 52 → 52 %, lépe 32, hůře 9.
 - Zároveň: lampy svítí na nejbližší vozovku (ve středovém pásu na obě strany), troleje jen nad jedním pruhem každým
   směrem, ulice na mostě končí za krajním chodníkem, `slight_right/left` jako vpravo/vlevo, výběr části profilu

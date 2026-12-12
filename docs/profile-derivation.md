@@ -284,6 +284,9 @@ nejsou (0 změn ze 673).
 2,5 m, je uprostřed jeden pruh pro oba směry (bez šipky) a odhadované stání se do vozovky nepřidává; cyklopruhy jedou každý
 ve svém směru. Stání zapsané v OSM dostane místo vedle dvojice; pruh pro oba směry s různou rychlostí ukáže obě. Dvojice ustoupí, kde ortofoto ukazuje středovou čáru (Trnava, Ferka Urbánka: na snímku nejsou dva ochranné
 pruhy, ale čáry mezi pruhy). Zároveň opraveno, že ulice s jediným jízdním pruhem neměla značku rychlosti (`?off=onelanespeed`).
+Kde jsou mezi dvěma ochrannými cyklopruhy dva jízdní pruhy (středová čára na ortofotu) a oba cyklopruhy se v plné šířce
+nevejdou vedle pruhů po 2,5 m, rozdělí si zbylé místo (aspoň 1,2 m každý), místo aby jeden zmizel (12. 12. 2026, podnět
+databáze ulic: Vídeň, Hardtgasse, 7,75 m mezi stáním, dřív jen jeden cyklopruh 1,75 a pruhy 3 + 3; `?off=advisoryshare`).
 
 
 **Protisměrné stezky a pruhy (8. 12. 2026, hlášení Databáze řešení; `?off=contradir`):** `cycleway:<strana>:oneway=yes|-1`
