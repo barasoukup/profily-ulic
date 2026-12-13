@@ -2,7 +2,7 @@
 // at hand): for each cut whose profile differs between two replay runs (tools/measure_change.mjs), the orthophoto of the
 // cut's own source (ortho/registry.js) with the old and the new extent of the profile drawn on it, and both profiles, go
 // to Claude, which says whether the new one is better, worse, the same or unsure, and why.
-//   node evaluation/ortho-judge/judge.mjs --old=<run> --new=<run> --sample=<sample> [--limit=20] [--only=1,7] [--out=file]
+//   node evaluation/ortho-judge/judge.mjs --old=<run> --new=<run> [--limit=20] [--only=1,7] [--out=file]
 // The key: ANTHROPIC_API_KEY in .env at the root (git ignores it). Images and answers are kept in data/ortho-judge/<new run>/,
 // so a second run asks only what is missing. Prints the verdicts and the tokens spent.
 import fs from "node:fs";
@@ -12,12 +12,13 @@ import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { OUT, DATA } from "../replay/paths.mjs";
 import { sourcesAt } from "../../app/public/ortho/registry.js";
 import { urlOf, tileUrlOf } from "../../app/public/ortho/service.js";
+import { inside } from "../../app/public/derive/geometry.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const opt = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
-const OLD = opt("old"), NEW = opt("new"), SAMPLE = opt("sample"), LIMIT = +(opt("limit") || 20);
+const OLD = opt("old"), NEW = opt("new"), LIMIT = +(opt("limit") || 20);
 const ONLY = opt("only")?.split(",");
-if (!OLD || !NEW || !SAMPLE) { console.error("Usage: node evaluation/ortho-judge/judge.mjs --old=<run> --new=<run> --sample=<sample> [--limit=20] [--only=ids] [--out=file]"); process.exit(2); }
+if (!OLD || !NEW) { console.error("Usage: node evaluation/ortho-judge/judge.mjs --old=<run> --new=<run> [--limit=20] [--only=ids] [--out=file]"); process.exit(2); }
 
 // The key from .env, never printed.
 for (const line of fs.readFileSync(new URL(".env", ROOT), "utf8").split("\n")) {
@@ -30,8 +31,10 @@ const CACHE = path.join(DATA, "..", "ortho-judge", NEW);
 fs.mkdirSync(CACHE, { recursive: true });
 
 // The orthophoto of a state where the cut kept none of its own (a map's profile): the state's usual source.
-const BY_STATE = { CZ: "cuzk", SK: "sk", AT: "at", DE: "de", CH: "ch", NL: "nl", LU: "lu", BE: "be", PL: "pl", FR: "fr", CY: "cy", IT: "it", EE: "ee", SI: "si", FI: "fi", MT: "mt", ES: "es", PT: "pt", US: "us", CA: "ca" };
-const sample = JSON.parse(fs.readFileSync(new URL(`../replay/${SAMPLE}.json`, import.meta.url), "utf8"));
+// The state of a cut by its point (states.json), and for the US and Canada the city id the cut keeps.
+const BY_STATE = { czechia: "cuzk", slovakia: "sk", austria: "at", germany: "de", switzerland: "ch", liechtenstein: "ch", netherlands: "nl", luxembourg: "lu", belgium: "be", poland: "pl", france: "fr", cyprus: "cy", italy: "it", estonia: "ee", slovenia: "si", finland: "fi", denmark: "dk", malta: "mt", spain: "es", portugal: "pt" };
+const STATES = JSON.parse(fs.readFileSync(new URL("app/public/states.json", ROOT), "utf8"));
+const stateOf = (cut) => Object.keys(BY_STATE).find((k) => inside(STATES[k] || [], cut.lon, cut.lat)) || cut.city;
 const read = (run, id) => JSON.parse(fs.readFileSync(path.join(OUT, run, `${id}.json`), "utf8"));
 const parts = (o) => (o.existing?.segments || []).map((s) => `${s.type} ${s.width} m`).join(", ");
 const edges = (o) => `end A: ${o.existing?.edges?.left}, end B: ${o.existing?.edges?.right}`;
@@ -108,7 +111,7 @@ const changed = fs.readdirSync(path.join(OUT, NEW)).filter((f) => /^\d+\.json$/.
   .sort((a, b) => a - b).slice(0, LIMIT);
 const rows = [], tokens = { input: 0, output: 0 };
 for (const id of changed) {
-  const o = read(OLD, id), n = read(NEW, id), p = sample.find((x) => String(x.id) === id) || {}, country = p.country || "?";
+  const o = read(OLD, id), n = read(NEW, id), country = stateOf(n.cut);
   const png = await image(id, o, n, country).catch(() => null);
   if (!png) { rows.push(`#${id} ${country} ${n.title}: no orthophoto`); continue; }
   const v = await judge(id, o, n, country, png);

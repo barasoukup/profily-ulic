@@ -55,7 +55,11 @@ Verification according to the size of the change; no more than the change needs.
    (about 10 s). No agent, done by the main session.
 2. **A fix of an estimate or data:** the change behind a switch and one command `node tools/measure_change.mjs --old='off=<switch>'`
    (replay of three samples in Node, new against old, the control set; about 5 min, no network; for an orthophoto estimate also
-   `--regression`). A small A/B only on the cuts the command lists as changed (at most 20), Sonnet, orthophoto. No own replay
+   `--regression`). A small A/B only on the cuts the command lists as changed (at most 20) on the orthophoto: `--judge` sends
+  them to the API judge (`evaluation/ortho-judge/judge.mjs`, Claude Opus 5.5, about a cent a cut, the key `ANTHROPIC_API_KEY`
+  in `.env`; Bára 13. 12. 2026) and lists the cuts it found worse or could not tell, which are then looked at by eye; without
+  the key a Sonnet agent as before. The judge decides doubtful cases too (trial of 19 cuts: 13 better, 3 worse, 2 same,
+  1 unsure; of 2 disagreements with an agent it was right once), so its "worse" is a cut to look at, not a verdict. No own replay
    scripts, no browser, no further samples. A change abroad that the 12 cuts a state of `sample-states` hardly touch is
    measured on `sample-more` too (807 cuts, 40 a state, 80 of the Netherlands; `--samples=sample-more`; Bára 13. 12. 2026).
 3. **A new function or drawing:** plus a replay in the browser and a blind A/B with street photos.
