@@ -56,3 +56,6 @@ evaluation/orthophoto/hatch-labels/data/
 
 # Notes that stay off GitHub (business research, promotion, side analyses): on disk only.
 private/
+
+# Local secrets for tools (Anthropic API key etc.), never committed
+.env
