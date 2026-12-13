@@ -12,14 +12,14 @@
 // As in Switzerland: the BGT's surfaces with OSM's green and water after them, the BGT's buildings (the BAG's
 // footprints) among them, only where the BGT has a surface of the street at the cut's centre (elsewhere the estimate);
 // a BGT that does not answer: the estimate, with a note.
-import { flagsOf } from "../flags.js";
+import { flagsOf, offOf } from "../flags.js";
 import { osmTiles, getJSON, asMtvu, asPassport } from "../gis.js";
 import { MTVU_LABELS } from "../city.js";
 import { osmAreas } from "./slovakia.js";
 import { inside } from "../places.js";
 import { ringsOf, pathsOf, cachedBy, boxKey } from "./shared.js";
 
-const flag = flagsOf("PROFILY_NL");
+const flag = flagsOf("PROFILY_NL"), offNl = offOf("PROFILY_NL");
 
 export const BGT_API = "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections";
 // The layers of the BGT asked for a cut, each its own request (the API takes one collection at a time).
@@ -40,8 +40,10 @@ const KIND = {
   wegdeel: (p) => WEG[p.functie] ?? null,
   ondersteunendwegdeel: (p) => (GREEN_LOOK.has(p.fysiek_voorkomen) ? 401 : 1003),
   begroeidterreindeel: () => 401,
-  // Unvegetated land: a yard (erf) is a courtyard, anything else paved.
-  onbegroeidterreindeel: (p) => (p.fysiek_voorkomen === "erf" ? 603 : 1003),
+  // Unvegetated land: a yard (erf) is the private plot of a house, its garden or yard, which ends the street like a garden
+  // (a user's correction of Terschelling in Utrecht, 13. 12. 2026: the front gardens behind the sidewalk drawn as paving;
+  // ?off=nlerf: a courtyard, as before); anything else paved.
+  onbegroeidterreindeel: (p) => (p.fysiek_voorkomen === "erf" ? (offNl("nlerf") ? 603 : 300) : 1003),
   waterdeel: () => 501,
   pand: () => 601,
 };
