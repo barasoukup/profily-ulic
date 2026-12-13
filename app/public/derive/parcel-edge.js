@@ -9,6 +9,10 @@
 // has a parcel of its own as often as not; the roadway's parcel alone cut the sidewalks off).
 // ?off=parcelend: as before.
 import { bboxOf, inside } from "./geometry.js";
+import { isBuilding } from "../types.js";
+import { offOf } from "../flags.js";
+
+const off = offOf("PROFILY_OPTS");
 
 // A stream or a pond along the street stays in the profile (the measurement of 13. 12. 2026: Prague's brooks beside the
 // street have parcels of their own, V Šáreckém údolí behind a wall): water within WATER_NEAR beyond the edge ends nothing.
@@ -30,6 +34,8 @@ const STREET_CODES = new Set([700, 701, 702, 703, 704, 705, 9704, 9705, 9706, 97
 // on most of it: the edge of a sidewalk a few decimetres over a yard's parcel is the two maps' misfit.
 const SURFACE_MIN = 1; // m
 const VERGE = 4; // m
+// A house's plot: this much of a building on the parcel across the cut.
+const HOUSE_MIN = 2; // m
 
 /**
  * Parcels with their rings in lon/lat (features of { attributes: { street, garden }, geometry: { rings } }; street null where
@@ -76,20 +82,23 @@ export function parcelEnd(ctx, { from, to, step }) {
     for (let t = Math.min(...runs.map((r) => r.s)); t <= Math.max(...runs.map((r) => r.e)); t += STEP) {
       const p = at(t);
       if (p?.street !== null || !p) continue;
-      const n = surface.get(p) || [0, 0];
+      const n = surface.get(p) || [0, 0, 0];
       n[0] += STEP;
       if (STREET_CODES.has(runAt(t)?.code)) n[1] += STEP;
+      if (isBuilding(runAt(t)?.code)) n[2] += STEP;
       surface.set(p, n);
     }
   }
   const isStreet = (p) => p.street ?? ((n) => !!n && (n[1] >= SURFACE_MIN || n[1] > n[0] / 2))(surface.get(p));
+  // Without uses, a parcel with a house on it across the cut is the house's plot, a garden (?off=parcelhouse: not).
+  const isGarden = (p) => p.garden || (p.street === null && !off("parcelhouse") && (surface.get(p)?.[2] || 0) >= HOUSE_MIN);
   // Land of another parcel; none where the cadastre has no parcel (a gap is no evidence).
   // Green on it ends the street only where the parcel is a garden or a house's plot: a lawn or a row of trees beyond
   // the sidewalk on the town's or the railway's land is the street's verge (the measurement of 13. 12. 2026: Prague,
   // Podbabská by the railway; Bratislava, Ondreja Štefanka, a lawn parked on; Košice, Jelšová).
   const other = (t) => {
     const p = at(t);
-    return p && !isStreet(p) && (p.garden || !isGreen(runAt(t)?.code)) ? p : null;
+    return p && !isStreet(p) && (isGarden(p) || !isGreen(runAt(t)?.code)) ? p : null;
   };
   let start = null, beyond = null;
   for (let t = keep; step * (to - t) > 0; t += step * STEP) {
@@ -106,5 +115,5 @@ export function parcelEnd(ctx, { from, to, step }) {
   if (step * (to - t) < OTHER_MIN) return null;
   const next = runAt(t + step * 0.05)?.code;
   if (runs.some((r) => isWater(r.code) && (step > 0 ? r.s < t + WATER_NEAR && r.e > t : r.e > t - WATER_NEAR && r.s < t))) return null;
-  return { t, edge: beyond.garden ? "garden" : isGreen(next) ? "green" : "open" };
+  return { t, edge: isGarden(beyond) ? "garden" : isGreen(next) ? "green" : "open" };
 }

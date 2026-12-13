@@ -173,7 +173,9 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     `towns/slovakia-parcels.js`); likewise without a use Berlin's and Brandenburg's ALKIS parcels, France's cadastre (IGN's API
     carto), Spain's Catastro and the Netherlands' Kadaster (`towns/parcels.js`), and Washington's tax lots; New York's
     MapPLUTO lots with their use (homes as gardens; `towns/usa-parcels.js`). Where the road has no parcel (France, Spain,
-    the USA), the first parcel beyond the sidewalk is a house's or a yard's. The cadastre is credited where its edge ended
+    the USA), the first parcel beyond the sidewalk is a house's or a yard's. Without a use, a parcel with at least 2 m of
+    a house across the cut is the house's plot, a garden (`?off=parcelhouse`; measured 13. 12. 2026: 23 of 369 cuts
+    changed, all in Slovakia, family houses' gardens and front gardens, checked on the orthophoto). The cadastre is credited where its edge ended
     the profile (`sources.parcels`). The street's own surfaces (roadway, sidewalk, cycle track, parking) stay whole, with
     whatever lies between them and the roadway, and so does a verge of up to 4 m at the roadway's edge. Beyond them the
     profile ends where the cut leaves the street's parcels for at least 1.5 m of another one, on the nearest end of a

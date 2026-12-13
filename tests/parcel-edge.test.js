@@ -76,3 +76,9 @@ test("a lawn beyond the sidewalk on land that is no garden stays", () => {
   const ctx = cut([parcel(-20, 4.5, STREET), parcel(4.5, 20, { druhpozemkukod: 14, zpusobyvyuzitipozemku: 26 })], runs);
   assert.deepEqual(parcelEnd(ctx, { from: 2.5, to: 19, step: 1 }), { t: 12, edge: "open" });
 });
+
+test("without uses, a lawn on a parcel with a house is the house's garden", () => {
+  const runs = [{ code: 701, s: -2.5, e: 2.5 }, { code: 702, s: 2.5, e: 4.5 }, { code: 300, s: 4.5, e: 10 }, { code: 601, s: 10, e: 20 }];
+  const ctx = cut([parcel(-20, 2.5), parcel(2.5, 4.5), parcel(4.5, 20)], runs);
+  assert.deepEqual(parcelEnd(ctx, { from: 2.5, to: 9.5, step: 1 }), { t: 4.5, edge: "garden" });
+});

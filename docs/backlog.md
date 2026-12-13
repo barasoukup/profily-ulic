@@ -152,6 +152,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   na jejich uliční čáře (do 20 m, když mezerou vede cesta z OSM); pak znovu posoudit pás.
 - Avenue de Sceaux (Antony, oprava uživatele 13. 12. 2026): stromořadí 2,79 m a chodník 0,94 m vlevo zúžené na 0,2 m,
   stání rozšířené. Z ortofota nerozhodnutelné (koruny zahrad nad okrajem ulice), spíš zkoušení editoru; ověřit fotkou z ulice.
+- Úpravy uživatelů z týdenního přehledu (`node logging/weekly.mjs`, 13. 12. 2026, zatím neopravené): Trenčín Hodžova
+  (zastávka: zeleň místo nástupiště, chybí pruh pro autobus; `#cut=48.896796181327595,18.059074076158442,-81.9`),
+  Dorfstraße u 53.0387, 11.0616 (pruh 4 m místo 3 m, chybí chodníky), Ústí n. L. Metelkovo náměstí (vozovka 6,5 m, stání
+  navíc), Utrecht Graadt van Roggenweg (zeleň je stromořadí). 198 přetažených konců bez uložené úpravy je v přehledu jako
+  seznam stop.
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
   v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington
   bez druhu; New York MapPLUTO): hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný

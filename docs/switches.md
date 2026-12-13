@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (106)
+## Opravy (výchozí zapnuto) (107)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -77,6 +77,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=otherstreet` | zapnuto | Upozornění „řez vede křižovatkou“ u jiné ulice šikmo v profilu. | 2026-11-25 | `docs/decisions.md` |
 | `?off=palace` | zapnuto | Palác a zámek (OSM building=palace, castle) jako vlastní vzhled: kamenné průčelí, podlaží 5,6 m, vysoká okna, břidlicová střecha; dřív malý dům se sedlovou střechou (Louvre v Rue de Rivoli, Bára 7. 12. 2026). | 2026-12-07 | `docs/buildings.md` |
 | `?off=parcelend` | zapnuto | Profil skončí, kde řez opustí parcely ulice a plot v mapě není. Plochy ulice (vozovka, chodník, stání, cyklostezka) a co leží mezi nimi a vozovkou zůstanou celé, pás zeleně do 4 m u vozovky taky; zeleň se odřízne jen na zahradě nebo pozemku domu; voda do 3 m za hranicí profil neukončí. Parcely ulice: Česko RÚIAN (silnice, ostatní komunikace, dopravní plocha, zeleň), Německo ALKIS (Straßenverkehr, Weg, Platz; Hamburk, Dolní Sasko, Severní Porýní-Vestfálsko), bez druhu (parcely, na kterých leží plochy ulice) Slovensko ÚGKK, Berlín, Braniborsko, Francie, Španělsko, Nizozemsko, Washington; New York MapPLUTO s druhem. Praha, Vilová: předzahrádka vily na vlastní parcele. | 2026-12-13 | `docs/profile-derivation.md` |
+| `?off=parcelhouse` | zapnuto | Kde katastr nemá druh pozemku (Slovensko, Berlín, Braniborsko, Francie, Španělsko, Nizozemsko, Washington), je parcela s domem (aspoň 2 m domu podél řezu) pozemek domu: zeleň na ní se odřízne jako zahrada. | 2026-12-13 | `docs/profile-derivation.md` |
 | `?off=parkbay` | zapnuto | Plocha parkoviště podél ulice do 7,5 m hloubky a aspoň 20 m délky (záliv kolmého stání) je stání ulice, ne samostatné parkoviště (Michalovce, Okružná; Fable 2. 12. 2026). | 2026-12-02 | `docs/parking.md` |
 | `?off=parkrows` | zapnuto | Plocha parkoviště se dělí na řady stání (5 m) a uličky (6 m), podle uliček parking_aisle z OSM, jinak se střídají (Christchurch, Lipsko). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |
