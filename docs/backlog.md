@@ -168,8 +168,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (placené), Slovinsko, Belgie, Lucembursko, Itálie, Portugalsko, pobaltí a malé státy (neověřeno), Dánsko, Finsko,
   Nový Zéland (s klíčem, nezkoušeno); `evaluation/parcels/*.md`.
   Velký vzorek (`sample-more`, 13. 12. 2026): Valladolid Calle de la Salud odřízne veřejný zpevněný pás podél železnice
-  (parcela drah); nejisté dvory a zpevněné plochy ve Francii a Španělsku (Štrasburk Cour des Bœufs, Palma Carrer de Catany,
+  (parcela drah; soudce z ortofota přes API tam vidí koleje a štěrk, tedy lépe: ověřit okem, pak škrtnout); nejisté dvory a zpevněné plochy ve Francii a Španělsku (Štrasburk Cour des Bœufs, Palma Carrer de Catany,
   Valencie Carrer de la Creu). Kdyby se ozvali uživatelé: bez druhu pozemku odříznout zpevněné plochy jen na parcele s domem.
+  Dům na parcele = zahrada (`parcelhouse`, soudce z ortofota 13. 12. 2026, 20 řezů: 13 lépe, 1 hůř): Prešov Bulharská
+  dostane na konci A „zahradu“ vedle stavební plochy a pásu zeleně (mění se jen popis konce); Trenčín K výstavisku nejisté.
 - Mezera mezi domy širší než 8 m bez cesty z OSM (zahrada mezi vilami: Salzburg Fürstenallee, St. Pölten Waldstraße, Luzern Wesemlinring):
   konec zůstává za posledním, co OSM zná. Předzahrádku od veřejného prostoru bez plotu, zdi nebo vrstvy vlastnictví
   nerozeznáme; nápad: katastr nebo vrstvy veřejného prostranství (RÚIAN parcely, ALKIS) jako hranice.
