@@ -76,15 +76,21 @@ if (process.argv[2] === "cz") {
 // towns, only those whose answers the common recording has (data/replay/index.jsonl, imported by import.mjs): no new
 // request to a service. Each cut keeps the name it has in that recording (`rec`).
 //   node evaluation/replay/sample.mjs states   → sample-states.json
-if (process.argv[2] === "states") {
+// A larger one besides (13. 12. 2026: 12 cuts a state miss a change of 1 in 50): up to 40 more of each, 80 of the
+// Netherlands (the most visited abroad), none of those in sample-states.
+//   node evaluation/replay/sample.mjs states-more   → sample-more.json
+if (process.argv[2] === "states" || process.argv[2] === "states-more") {
+  const MORE = process.argv[2] === "states-more";
   const { DATA } = await import("./paths.mjs");
   const recorded = new Set(fs.readFileSync(path.join(DATA, "index.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).cut));
   const AX = new URL("../axisroad-check/", import.meta.url);
   const rows = [];
   for (const f of fs.readdirSync(AX).filter((f) => /^ax-.*\.json$/.test(f)).sort())
     for (const p of JSON.parse(fs.readFileSync(new URL(f, AX)))) { const rec = `${f.slice(0, -5)}:${p.id}`; if (recorded.has(rec)) rows.push({ ...p, rec }); }
-  const STATES = ["DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "MC", "ES", "PT", "CY", "MT", "IT", "EE", "SI", "FI", "DK", "LT", "US", "CA"], N = 12, out = [], seen = new Set();
+  const STATES = ["DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "MC", "ES", "PT", "CY", "MT", "IT", "EE", "SI", "FI", "DK", "LT", "US", "CA"], out = [], seen = new Set();
+  if (MORE) for (const p of JSON.parse(fs.readFileSync(new URL("sample-states.json", HERE)))) seen.add(`${p.lat},${p.lon}`);
   for (const c of STATES) {
+    const N = !MORE ? 12 : c === "NL" ? 80 : 40;
     const towns = {};
     for (const p of rows.filter((p) => p.country === c && p.src !== "ctl")) { const k = `${p.lat},${p.lon}`; if (seen.has(k)) continue; seen.add(k); (towns[p.town || "-"] ||= []).push(p); }
     const lists = Object.keys(towns).sort().map((t) => towns[t]), pick = [];
@@ -93,7 +99,7 @@ if (process.argv[2] === "states") {
     out.push(...pick.map((p) => ({ country: c, town: p.town, lat: p.lat, lon: p.lon, street: p.src, rec: p.rec })));
   }
   out.forEach((p, i) => (p.id = i + 1));
-  fs.writeFileSync(new URL("sample-states.json", HERE), JSON.stringify(out, null, 0).replace(/\},\{/g, "},\n{"));
+  fs.writeFileSync(new URL(MORE ? "sample-more.json" : "sample-states.json", HERE), JSON.stringify(out, null, 0).replace(/\},\{/g, "},\n{"));
   console.log(out.length, "řezů", JSON.stringify(out.reduce((a, p) => ((a[p.country] = (a[p.country] || 0) + 1), a), {})));
   process.exit(0);
 }

@@ -56,7 +56,8 @@ Verification according to the size of the change; no more than the change needs.
 2. **A fix of an estimate or data:** the change behind a switch and one command `node tools/measure_change.mjs --old='off=<switch>'`
    (replay of three samples in Node, new against old, the control set; about 5 min, no network; for an orthophoto estimate also
    `--regression`). A small A/B only on the cuts the command lists as changed (at most 20), Sonnet, orthophoto. No own replay
-   scripts, no browser, no further samples.
+   scripts, no browser, no further samples. A change abroad that the 12 cuts a state of `sample-states` hardly touch is
+   measured on `sample-more` too (807 cuts, 40 a state, 80 of the Netherlands; `--samples=sample-more`; Bára 13. 12. 2026).
 3. **A new function or drawing:** plus a replay in the browser and a blind A/B with street photos.
 
 **One comprehensive verification at the end of a series** (29. 11. 2026): when several changes are planned in a row, each gets

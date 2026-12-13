@@ -187,7 +187,10 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     worse ones (a public lawn or tree row cut off) led to the garden-only rule for green; the estimate's regression
     against MTVU unchanged. The other states (13. 12. 2026): 3 of the 55 cuts of FR, ES, NL, Berlin, New York and
     Washington changed, all in New York (a housing estate's lawn, front gardens); without a use green is never cut and
-    profiles there mostly end at a house.
+    profiles there mostly end at a house. On the larger sample `sample-more` (807 cuts abroad): 20 changed (FR 7, ES 3,
+    NL 3, DE 3, US 3); 10 checked on the orthophoto: 4 better (yards, front gardens, a private slope in Nice), 1 worse
+    (Valladolid, Calle de la Salud: a paved strip along the railway, public), 5 unsure (courtyards and open paving in
+    France and Spain).
     A cut through a gap between two houses whose facades lie within 4 m of one line ends on the nearer of those facades
     (`ortho/osm-along.js` `gapFacade`; Bára 4. 12. 2026, Zvolen, Jozefa Kozáčeka; `?off=gapfacade`): a gap of at most 8 m
     (a passage, a lane), or of at most 20 m where a way of OSM runs through it (a side street; a driveway does not count).

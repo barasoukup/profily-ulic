@@ -92,6 +92,7 @@ není rychlejší než prohlížeč, výhoda je v procesech vedle sebe a v tom, 
 | `sample.json` (`sample.mjs`) | 369 | SK (13 měst, dálnice), AT (Vídeň, Graz, Linz, Salcburk, Innsbruck, Klagenfurt, menší města, dálnice), Praha, Brno, okraje za hranicemi | `sample:<id>` |
 | `sample-cz.json` (`sample.mjs cz`) | 56 | české kraje mimo Prahu a Brno (DTM ČÚZK, WFS krajů), Vysoké Mýto, Jihlava, pasporty měst | `sample-cz:<id>` |
 | `sample-states.json` (`sample.mjs states`) | 248 | DE, CH, LI, NL, BE, LU, PL, FR, MC (8), ES, PT, CY, MT, IT, EE, SI, FI, DK, LT, US, CA: 12 řezů na stát, kolo po městech | jména z nahrávek `ax-*:<id>` (pole `rec`) |
+| `sample-more.json` (`sample.mjs states-more`, 13. 12. 2026) | 807 | stejné státy jako `sample-states` mimo jeho řezy: 40 na stát, 80 Nizozemsko (méně, kde bodů není víc: LI, CY, MT). Pro změny, které se ve 12 řezech na stát neukážou; měří se schválně (`--samples=sample-more`), ne ve výchozí sadě | jména z nahrávek `ax-*:<id>` |
 
 Dohromady 673 řezů ve 24 státech (CZ, SK, AT a 21 nových; k tomu 5 bodů na okrajích sousedních států). Vzorek států je z bodů, které už existovaly (univerzální měření
 a A/B vzorky států v `evaluation/axisroad-check/ax-*.json`), a **nenahrával se znovu**: odpovědi jsou z nahrávky kontroly `?axisroad=1`
