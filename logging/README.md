@@ -98,6 +98,12 @@ Potřebuješ účet na cloudflare.com (stačí bezplatný) a Node. Všechny př�
   (nebo `node reports.mjs 200`) s textem, odkazem na řez a profilem, jak ho aplikace sestavila.
 - **Co lidé opravují a navrhují:** `node edits.mjs` (nebo `node edits.mjs correction`, `node edits.mjs proposal`) vypíše
   každý záznam úprav jako seznam změn (i s odkazem `#cut=`) a nakonec nejčastější změny.
+- **Týdenní přehled oprav** (13. 12. 2026): `node weekly.mjs` (ve složce `logging/`) vypíše Markdown za posledních 7 dní, `--since=2026-12-01`
+  od dne, `--out=soubor.md` ho uloží, `--from=dump.json` jede bez sítě z výpisu (`{cuts, edits}`). Obsah: řezy a opravy podle státu a podíl
+  opravených, opravy podle druhu změny (konec posunutý dovnitř či ven, pruh jiné šířky, přidaný, odebraný, jiného druhu, druh okraje),
+  u každé stát, město, ulice, změna a odkaz `#cut=`; nakonec řezy s ručně přetaženým koncem bez uložené úpravy (`move`, dosah jiný než
+  první řez téže cesty v téže návštěvě). Wrangler spouští `d1.mjs` přes `node` (ne `npx`, který pod Node 26 končí kódem 194);
+  jiný wrangler nastaví `WRANGLER_JS`. Jen čtení (SELECT).
 - Přehled dotazů a spotřeby je i v nástěnce Cloudflare (Workers & Pages, D1).
 
 Stát řezu (`country`, ISO: CZ, SK, AT) vedle města (od 16. 11. 2026 má i Bratislava, Vídeň a další města své id, zbytek

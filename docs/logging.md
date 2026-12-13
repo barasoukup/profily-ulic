@@ -29,3 +29,5 @@ a cookies. Dál úpravy (jak návštěvník opravil data a co navrhl, zkrácené
 „Nahlásit chybu“ ve Stavu a v menu Soubor pošle kategorie, text návštěvníka, řez a profil a počká na odpověď
 Workeru (při chybě text v okně zůstane). Adresa Workeru je v proměnné repozitáře `LOG_URL`; bez ní (i lokálně) se
 nic neposílá a tlačítko hlášení se neukáže. Krátké upozornění je v patičce aplikace.
+
+Týdenní přehled oprav (13. 12. 2026): `node logging/weekly.mjs [--since=YYYY-MM-DD] [--out=soubor.md]` sestaví z řezů a úprav Markdown s opravami podle státu a druhu změny a s odkazy na řezy (konec posunutý dovnitř či ven, pruh jiné šířky, přidaný, odebraný, jiného druhu, druh okraje) a s řezy, u nichž návštěvník přetáhl konec bez uložené úpravy; podrobně `logging/README.md`.
