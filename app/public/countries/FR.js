@@ -75,6 +75,9 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "FR",
+  // IGN's cadastre (API carto) without a use: the street ends at the edge of the parcels under its own surfaces (towns/parcels.js;
+  // derive/parcel-edge.js, ?off=parcelend; Bára 13. 12. 2026).
+  streetParcels: "fr",
   oldHouse: "stenstad",
   bounds: [-5.2, 41.3, 9.6, 51.1],
   // Code de la route R417-10 and R417-11: no free width beside parked cars in figures (only "gêner le moins possible"

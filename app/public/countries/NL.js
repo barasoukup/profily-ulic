@@ -70,6 +70,9 @@ const atPosts = Object.fromEntries(["stop-post-left", "stop-post-right", "stop-p
 export default {
   ...base,
   code: "NL",
+  // the Kadaster's parcels (PDOK) without a use: the street ends at the edge of the parcels under its own surfaces (towns/parcels.js;
+  // derive/parcel-edge.js, ?off=parcelend; Bára 13. 12. 2026).
+  streetParcels: "nl",
   oldHouse: "brick",
   bounds: [3.3, 50.7, 7.3, 53.6],
   // RVV 1990 art. 23–26 give no width left beside parked cars (evaluation/netherlands/NORMS.md): the practice is 3.5 m

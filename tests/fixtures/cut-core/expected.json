@@ -212,7 +212,9 @@
      "left": 5.77,
      "right": 6.18
     },
-    "sources": {},
+    "sources": {
+     "parcels": "cuzk"
+    },
     "note": ""
    },
    "existing": {
@@ -295,7 +297,7 @@
     }
    },
    "credits": [
-    "Data: © Statutární město Jihlava (pasport komunikací, parkování CC BY-SA, mobiliář), RÚIAN a katastr © ČÚZK, 2026 (CC BY 4.0, upraveno) · © přispěvatelé OpenStreetMap (ODbL)",
+    "Data: © Statutární město Jihlava (pasport komunikací, parkování CC BY-SA, mobiliář), RÚIAN a katastr © ČÚZK, 2026 (CC BY 4.0, upraveno) · RÚIAN © ČÚZK, 2026 (CC BY 4.0, upraveno) · © přispěvatelé OpenStreetMap (ODbL)",
     "Ilustrace © Streetmix, streetmix.net (CC BY-SA 4.0) a Bára Soukupová (MIT) · obrázek CC BY-SA 4.0 · licence: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-sa/4.0"
    ],
    "errors": [],

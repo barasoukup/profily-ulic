@@ -6,7 +6,7 @@
 // state.cut.sources (and, for the footer's short line, app.js cutData).
 // No import of city.js (it imports this).
 import { t } from "./i18n.js";
-import { CR, W, cr, lead, quoted } from "./credit-text.js";
+import { CR, W, cr, lead, quoted, ruianCredit } from "./credit-text.js";
 import { PASSPORT_NAMES, GREEN_PASSPORTS } from "./towns/passport-names.js";
 import { SOURCES } from "./lanes-ortho.js";
 import { orthoCredit } from "./ortho/credit.js";
@@ -108,6 +108,21 @@ export const SOURCE_CREDITS = {
   usDdot: { true: () => CR["credits.lanesParkingRoadwaySubblock"]() },
   // New York's building footprints, where they told of a house (towns/newyork.js).
   nycHouse: { true: () => lead(W("buildings"), "© NYC Office of Technology and Innovation (NYCmaps, NYC Open Data)") },
+  // The cadastre's parcels where their edge ended the profile (derive/parcel-edge.js).
+  parcels: {
+    cuzk: () => ruianCredit(),
+    hh: () => cr(W("cadastre"), "Landesbetrieb Geoinformation und Vermessung Hamburg (ALKIS)"),
+    ni: () => cr(W("cadastre"), "LGLN (ALKIS)"),
+    nw: () => cr(W("cadastre"), "Geobasis NRW (ALKIS)"),
+    be: () => cr(W("cadastre"), "Geoportal Berlin (ALKIS)"),
+    bb: () => cr(W("cadastre"), "GeoBasis-DE/LGB (ALKIS)"),
+    ugkk: () => cr(W("cadastre"), "ÚGKK SR"),
+    ign: () => cr(W("cadastre"), "IGN, DGFiP"),
+    catastro: () => cr(W("cadastre"), "Dirección General del Catastro"),
+    kadaster: () => cr(W("cadastre"), "Kadaster"),
+    nyc: () => cr(W("cadastre"), "NYC Department of City Planning (MapPLUTO)"),
+    dc: () => cr(W("cadastre"), "Office of the Chief Technology Officer, DC"),
+  },
   // Helsinki's register of public areas (towns/finland.js).
   fiTown: { helsinki: () => CR["credits.surfaceMapYleistenAlueiden"]() },
   // The buildings of Helsinki's register or of Ryhti (towns/finland.js), where they told of a house.

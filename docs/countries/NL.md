@@ -47,3 +47,6 @@ Ortofoto PDOK Luchtfoto `Actueel_orthoHR` (8 cm, WMTS z21 `{z}/{x}/{y}`, `lanes-
   `towns-eu.json`) s vlastní tramvají GVB 15G (CAF Urbos 100) a autobusem GVB VDL Citea SLF-120 Electric
   (`app/public/amsterdam/`, `countries/NL.js` art `amsterdam`; `evaluation/city-art-paris-amsterdam/`,
   `docs/illustrations.md`). Data, texty a normy po státu; řezy se logují s městem `amsterdam` (dřív `netherlands`).
+
+## Konec ulice na hranici parcely (13. 12. 2026)
+Parcely bez druhu pozemku (`towns/parcels.js` / `towns/usa-parcels.js`, `?off=parcelend`): profil skončí na první cizí parcele za plochami ulice; zeleň zůstává. Podrobně `docs/profile-derivation.md`.

@@ -24,6 +24,7 @@ import { ruianBuilding, ruianOutlines, ruianParcels, withBuildings } from "../gi
 import { streetParcels } from "../derive/parcel-edge.js";
 import { alkisParcels } from "../towns/germany-alkis.js";
 import { skParcels } from "../towns/slovakia-parcels.js";
+import { frParcels, esParcels, nlParcels } from "../towns/parcels.js";
 import { city, country, setCity, cityAt, closedAt, countryOfCity } from "../city.js";
 import { ensurePlace } from "../late.js";
 import { t as tr, mark, lang } from "../i18n.js";
@@ -239,7 +240,9 @@ async function readSources(cx) {
   const zone = sources.zps(cx.clat, cx.clon).catch(() => undefined);
   // The state's parcels along the cut, whose edge ends the street (countries/<ISO>.js streetParcels).
   const cutEnds = [-half, half].map((t) => frame.toLonLat(-dir[1] * t, dir[0] * t));
-  const parcelSource = { ruian: ruianParcels, alkis: alkisParcels, ugkk: skParcels }[country.streetParcels];
+  // A late state's own function (USA), else a source by its name.
+  const parcelSource = typeof country.streetParcels === "function" ? country.streetParcels
+    : { ruian: ruianParcels, alkis: alkisParcels, ugkk: skParcels, fr: frParcels, es: esParcels, nl: nlParcels }[country.streetParcels];
   const parcelsAsked = parcelSource && !cx.layersOnly && !ORTHO_P.off?.has("parcelend") ? parcelSource(cutEnds) : null;
   const [m, k, pk, z, o, li, pc] = await Promise.allSettled([
     // The zone file is local (and loaded once), so knowing the zone first costs nothing.
@@ -254,6 +257,7 @@ async function readSources(cx) {
   ]);
   if (pc.status === "rejected") console.warn("RÚIAN parcels", pc.reason);
   const parcels = pc.status === "fulfilled" && pc.value && !NO_MAP ? streetParcels(pc.value, frame) : [];
+  cx.parcels = Object.assign(parcels, { credit: pc.value?.credit });
   const ortho = o.status === "fulfilled" ? o.value : null;
   // A surface map's inventory of the street may correct the way's tags (towns/usa.js: DDOT's lane count and bike lanes),
   // on the cut's way and on its OSM element, so the rules and the roadway's split read the same.
@@ -506,6 +510,7 @@ function cutRecord(cx) {
   cut.sources = creditedSources(cx);
   // No orthophoto of the state at the cut (Madeira, the Azores, most of Italy): the short data line says OSM alone (cutData).
   if (!cx.orthoHere) cut.sources.noOrtho = true;
+  if (cx.parcels?.ended && cx.parcels.credit) cut.sources.parcels = cx.parcels.credit;
   // The profile is the estimate (no map surface at the axis): the three lines of data (the note, the Stav's, the footer's)
   // name its sources, not the city's map that stands beside it (Fable 1. 12. 2026: New York, Kolín).
   if (cx.orthoOsm) cut.sources.estimate = { image: !!cx.orthoOsm.image, houses: cx.orthoOsm.houses?.length ? cx.orthoOsm.houses : ["OSM"] };

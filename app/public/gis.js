@@ -228,7 +228,7 @@ export async function ruianParcels(path) {
     geometry: JSON.stringify({ paths: [path] }), geometryType: "esriGeometryPolyline", inSR: "4326", outSR: "4326",
     spatialRel: "esriSpatialRelIntersects", outFields: "druhpozemkukod,zpusobyvyuzitipozemku", returnGeometry: "true", f: "json",
   });
-  return { features: (json.features || []).map((f) => {
+  return { credit: "cuzk", features: (json.features || []).map((f) => {
     const kind = Number(f.attributes?.druhpozemkukod), use = Number(f.attributes?.zpusobyvyuzitipozemku);
     return { geometry: f.geometry, attributes: { street: RUIAN_STREET_USES.has(use), garden: RUIAN_GARDEN_KINDS.has(kind) || RUIAN_GARDEN_USES.has(use) } };
   }) };

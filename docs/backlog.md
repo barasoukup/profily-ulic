@@ -153,12 +153,15 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - Avenue de Sceaux (Antony, oprava uživatele 13. 12. 2026): stromořadí 2,79 m a chodník 0,94 m vlevo zúžené na 0,2 m,
   stání rozšířené. Z ortofota nerozhodnutelné (koruny zahrad nad okrajem ulice), spíš zkoušení editoru; ověřit fotkou z ulice.
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
-  v Hamburku, Dolním Sasku a NRW, Slovensko ÚGKK bez druhu pozemku): hraniční řezy z měření, kde profil končí dřív, než by
-  člověk čekal: Brno Střední (dlážděný vstup před domem), Praha Železničářů (dvůr se stromy za stromořadím). Na Slovensku
-  bez druhu pozemku se zeleň neodřízne nikdy (předzahrádky panelových domů zůstanou). Další zdroje: Braniborsko (ALKIS
-  s třídami AAA), Berlín, Polsko (ULDK), Švýcarsko, Nizozemsko, Španělsko, Francie mají parcely bez využití
-  (`evaluation/parcels/*.md`); Rakousko (DKM BEV) jen ke stažení, chtělo by vlastní dlaždice; Vídeň a Nizozemsko mají
-  hranici pozemku v mapě.
+  v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington
+  bez druhu; New York MapPLUTO): hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný
+  vstup před domem), Praha Železničářů (dvůr se stromy za stromořadím). Bez druhu pozemku se zeleň neodřízne nikdy
+  (předzahrádky panelových domů zůstanou); kde by šel druh doplnit: Braniborsko (třídy AAA, ale jedna třída na dotaz),
+  Francie (MAJIC ne, otevřené není). Nenalezeno nebo nefunkční: Boston (služba nebere výřez, vrací 18 MB), Meklenbursko
+  (prázdná odpověď), Hesensko (chyba serveru), Bavorsko (placené), Polsko (ULDK jen parcela pod bodem), Švýcarsko
+  (geo.admin identify pod bodem), Rakousko (DKM BEV jen ke stažení, chtělo by vlastní dlaždice), Lichtenštejnsko
+  (placené), Slovinsko, Belgie, Lucembursko, Itálie, Portugalsko, pobaltí a malé státy (neověřeno), Dánsko, Finsko,
+  Nový Zéland (s klíčem, nezkoušeno); `evaluation/parcels/*.md`.
 - Mezera mezi domy širší než 8 m bez cesty z OSM (zahrada mezi vilami: Salzburg Fürstenallee, St. Pölten Waldstraße, Luzern Wesemlinring):
   konec zůstává za posledním, co OSM zná. Předzahrádku od veřejného prostoru bez plotu, zdi nebo vrstvy vlastnictví
   nerozeznáme; nápad: katastr nebo vrstvy veřejného prostranství (RÚIAN parcely, ALKIS) jako hranice.

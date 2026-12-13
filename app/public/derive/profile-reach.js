@@ -266,6 +266,8 @@ export function keepRuns(ctx) {
   if (Math.abs(kept.at(-1).e - fenceL) < 0.06) edges.left = "fence";
   if (parcelR && Math.abs(kept[0].s - parcelR.t) < 0.06) edges.right = parcelR.edge;
   if (parcelL && Math.abs(kept.at(-1).e - parcelL.t) < 0.06) edges.left = parcelL.edge;
+  // The parcels that ended the profile are credited (app/cut-core.js).
+  if (ctx.parcels && (parcelR || parcelL)) ctx.parcels.ended = true;
   // A strip under FENCE_SLIVER between the sidewalk and the fence (the fence base, a kerb) joins its neighbour.
   if (edges.left === "fence" && kept.length > 1 && kept.at(-1).e - kept.at(-1).s < FENCE_SLIVER) { kept.at(-2).e = kept.at(-1).e; kept.pop(); }
   if (edges.right === "fence" && kept.length > 1 && kept[0].e - kept[0].s < FENCE_SLIVER) { kept[1].s = kept[0].s; kept.shift(); }

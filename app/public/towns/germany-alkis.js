@@ -3,13 +3,17 @@
 // simplified schema (AdV "ALKIS vereinfacht", feature type Nutzung with nutzart), with CORS and in WGS84 on request
 // (evaluation/parcels/sources-central.md, checked by hand 13. 12. 2026): Hamburg, Lower Saxony, North Rhine-Westphalia.
 // Their boxes overlap along the borders: every state whose box holds the cut is asked, each answers only its own land.
-// Brandenburg and Mecklenburg-Vorpommern serve the full AAA schema only, Bavaria for a fee, others nothing found.
+// Berlin and Brandenburg serve their parcels without a use (Berlin's own WFS; Brandenburg's full AAA schema answers one
+// class a request): there the street's parcels are those under its own surfaces (parcel-edge.js). Mecklenburg-Vorpommern
+// answered nothing, Bavaria for a fee, others nothing found.
 import { askText, gmlMembers, gmlValue, gmlRings } from "./shared.js";
 
 const STATES = [
   { id: "HH", box: [9.7, 53.39, 10.33, 53.75], url: "https://geodienste.hamburg.de/WFS_HH_ALKIS_vereinfacht" },
   { id: "NI", box: [6.6, 51.29, 11.6, 53.9], url: "https://opendata.lgln.niedersachsen.de/doorman/noauth/alkis_wfs_einfach" },
   { id: "NW", box: [5.86, 50.32, 9.47, 52.54], url: "https://www.wfs.nrw.de/geobasis/wfs_nw_alkis_vereinfacht" },
+  { id: "BE", box: [13.08, 52.33, 13.77, 52.68], url: "https://gdi.berlin.de/services/wfs/alkis_flurstuecke", type: "alkis_flurstuecke:flurstuecke", srs: "EPSG:4326", lonLat: true },
+  { id: "BB", box: [11.26, 51.36, 14.77, 53.56], url: "https://isk.geobasis-bb.de/ows/alkis_sf_wfs", type: "adv:AX_Flurstueck" },
 ];
 // The street's land (Straßenverkehr, Weg, Platz) and the plots drawn as a garden beyond it (Wohnbaufläche, Fläche
 // gemischter Nutzung: houses with their gardens and yards); written with or without umlauts by the states.
@@ -23,11 +27,13 @@ export async function alkisParcels(path) {
   const box = [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)];
   const asked = STATES.filter((s) => box[2] >= s.box[0] && box[0] <= s.box[2] && box[3] >= s.box[1] && box[1] <= s.box[3]);
   const answers = await Promise.all(asked.map((s) => askText(`${s.url}?${new URLSearchParams({
-    service: "WFS", version: "2.0.0", request: "GetFeature", typeNames: "ave:Nutzung", count: "200",
-    bbox: `${box[1]},${box[0]},${box[3]},${box[2]},urn:ogc:def:crs:EPSG::4326`, srsName: "urn:ogc:def:crs:EPSG::4326",
+    service: "WFS", version: "2.0.0", request: "GetFeature", typeNames: s.type || "ave:Nutzung", count: "200",
+    bbox: `${box[1]},${box[0]},${box[3]},${box[2]},urn:ogc:def:crs:EPSG::4326`, srsName: s.srs || "urn:ogc:def:crs:EPSG::4326",
   })}`, 8000, `ALKIS ${s.id}`).catch((err) => { console.warn(err.message); return ""; })));
-  return { features: answers.flatMap((gml) => gmlMembers(gml).map((m) => {
-    const use = plain(gmlValue(m, "nutzart"));
-    return { attributes: { street: STREET.has(use), garden: GARDEN.has(use) }, geometry: { rings: gmlRings(m, false) } };
+  const credit = asked.find((s, i) => gmlMembers(answers[i]).length)?.id.toLowerCase();
+  return { credit, features: answers.flatMap((gml, i) => gmlMembers(gml).map((m) => {
+    const use = asked[i].type ? null : plain(gmlValue(m, "nutzart"));
+    const attributes = use === null ? { street: null } : { street: STREET.has(use), garden: GARDEN.has(use) };
+    return { attributes, geometry: { rings: gmlRings(m, !!asked[i].lonLat) } };
   })) };
 }

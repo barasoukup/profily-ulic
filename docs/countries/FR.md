@@ -59,3 +59,6 @@ WMS-Raster v Web Mercatoru, `lanes-ortho.js` zdroj `fr`; mimo Francii bílé, pr
 - Vlastní autobus: RATP Heuliez GX 337 ELEC v nátěru IDFM (`app/public/paris/`, `countries/FR.js` art `paris`);
   tramvaj neutrální. Kresba a předlohy `evaluation/city-art-paris-amsterdam/`, popis v `docs/illustrations.md`.
 - Řezy v Paříži se od té doby logují s městem `paris` (dřív `france`).
+
+## Konec ulice na hranici parcely (13. 12. 2026)
+Parcely bez druhu pozemku (`towns/parcels.js` / `towns/usa-parcels.js`, `?off=parcelend`): profil skončí na první cizí parcele za plochami ulice; zeleň zůstává. Podrobně `docs/profile-derivation.md`.

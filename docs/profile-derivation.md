@@ -170,7 +170,11 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     ALKIS where a state serves it openly (Hamburg, Lower Saxony, North Rhine-Westphalia: Straßenverkehr, Weg, Platz;
     `towns/germany-alkis.js`), Slovakia ÚGKK's INSPIRE parcels without a use: there a parcel is the street's with 1 m of
     the street's own surfaces on it across the cut, or with them on most of it (a sidewalk often has a parcel of its own;
-    `towns/slovakia-parcels.js`). The street's own surfaces (roadway, sidewalk, cycle track, parking) stay whole, with
+    `towns/slovakia-parcels.js`); likewise without a use Berlin's and Brandenburg's ALKIS parcels, France's cadastre (IGN's API
+    carto), Spain's Catastro and the Netherlands' Kadaster (`towns/parcels.js`), and Washington's tax lots; New York's
+    MapPLUTO lots with their use (homes as gardens; `towns/usa-parcels.js`). Where the road has no parcel (France, Spain,
+    the USA), the first parcel beyond the sidewalk is a house's or a yard's. The cadastre is credited where its edge ended
+    the profile (`sources.parcels`). The street's own surfaces (roadway, sidewalk, cycle track, parking) stay whole, with
     whatever lies between them and the roadway, and so does a verge of up to 4 m at the roadway's edge. Beyond them the
     profile ends where the cut leaves the street's parcels for at least 1.5 m of another one, on the nearest end of a
     map's area within 1 m. Green ends the street only on a garden or a house's plot (zahrada, zastavěná plocha a
@@ -179,7 +183,9 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     for a garden or a house's plot, else green or open by the map. A dragged end is the user's. Measured: 51 of 673
     cuts changed (CZ 20, SK 31, the other states' sample none); 24 changed cuts checked on the orthophoto, the three
     worse ones (a public lawn or tree row cut off) led to the garden-only rule for green; the estimate's regression
-    against MTVU unchanged.
+    against MTVU unchanged. The other states (13. 12. 2026): 3 of the 55 cuts of FR, ES, NL, Berlin, New York and
+    Washington changed, all in New York (a housing estate's lawn, front gardens); without a use green is never cut and
+    profiles there mostly end at a house.
     A cut through a gap between two houses whose facades lie within 4 m of one line ends on the nearer of those facades
     (`ortho/osm-along.js` `gapFacade`; Bára 4. 12. 2026, Zvolen, Jozefa Kozáčeka; `?off=gapfacade`): a gap of at most 8 m
     (a passage, a lane), or of at most 20 m where a way of OSM runs through it (a side street; a driveway does not count).

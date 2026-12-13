@@ -14,5 +14,5 @@ export async function skParcels(path) {
   const bbox = [Math.min(...lats), Math.min(...lons), Math.max(...lats), Math.max(...lons)].join(",") + ",urn:ogc:def:crs:EPSG::4326";
   const q = new URLSearchParams({ service: "WFS", version: "2.0.0", request: "GetFeature", typeNames: "cp:CP.CadastralParcel", count: "200", bbox, outputFormat: "application/json", srsName: "EPSG:4326" });
   const json = await askJson(`${WFS}?${q}`, 8000);
-  return { features: (json?.features || []).map((f) => ({ attributes: { street: null }, geometry: { rings: ringsOf(f.geometry) || [] } })) };
+  return { credit: "ugkk", features: (json?.features || []).map((f) => ({ attributes: { street: null }, geometry: { rings: ringsOf(f.geometry) || [] } })) };
 }

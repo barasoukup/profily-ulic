@@ -5,7 +5,7 @@
 import { getJSON } from "../gis.js";
 
 // The members of a GML answer (wfs:member of WFS 2.0, gml:featureMember of the older form).
-export const gmlMembers = (gml) => String(gml || "").split(/<(?:wfs:member|gml:featureMember)\b[^>]*>/).slice(1);
+export const gmlMembers = (gml) => String(gml || "").split(/<(?:wfs:member|gml:featureMember|member)\b[^>]*>/).slice(1);
 // The text of the first element of a local name, also with XML attributes (not an empty one, <x xsi:nil="true"/>).
 export const gmlValue = (m, tag) => {
   const v = m.match(new RegExp(`<(?:[\\w.-]+:)?${tag}(?:\\s[^>]*?)?(?<!/)>([^<]*)<`))?.[1]?.trim();

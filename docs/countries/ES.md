@@ -53,3 +53,6 @@ z PNOA nečtou (snímek Airbus, licence nevyjasněná).
   je S-47 (zóna 20 km/h), S-28 jen s maxspeed=10; výchozí rychlost bez značky podle čl. 50 RGC (20 / 30 / 50 km/h podle
   pruhů na směr) se nekreslí; dálnice S-1 / S-1a jen podle ref AP- / A-. **Hledání** CartoCiudad.
   Bez paneláků, univerzální vozidla. Rešerše `evaluation/spain/` (ZDROJE, NORMY).
+
+## Konec ulice na hranici parcely (13. 12. 2026)
+Parcely bez druhu pozemku (`towns/parcels.js` / `towns/usa-parcels.js`, `?off=parcelend`): profil skončí na první cizí parcele za plochami ulice; zeleň zůstává. Podrobně `docs/profile-derivation.md`.

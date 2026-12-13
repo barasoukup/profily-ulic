@@ -15,6 +15,7 @@ import base, { CZ_CODE } from "./default.js";
 import { cycleTrackLimits } from "./cycletrack.js";
 import { city } from "../city.js";
 import { turnOnly } from "../norms.js";
+import { usaParcels } from "../towns/usa-parcels.js";
 
 // Norms (evaluation/usa/NORMS.md): DDOT's Design and Engineering Manual (DEM, December 2023), its Bicycle Facility Design
 // Guide (v2, 2020) and NACTO's guides. The DEM is binding for new streets in DC, but DDOT may keep existing conditions
@@ -146,6 +147,9 @@ const boston = { ...bostonmetro, "lamp-post-top": "lamp-acorn-left" };
 export default {
   ...base,
   code: "US",
+  // New York's and Washington's lots: the street ends at the edge of its right of way (towns/usa-parcels.js;
+  // derive/parcel-edge.js, ?off=parcelend; Bára 13. 12. 2026).
+  streetParcels: usaParcels,
   oldHouse: "brickblock",
   // Widths in feet: Americans think in them (a reader on Reddit, 2. 12. 2026: "10' or 3.15 m lanes"); ?units=m for metres.
   units: "ft",

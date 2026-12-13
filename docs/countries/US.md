@@ -207,3 +207,6 @@ autobus a tramvaj MBTA, ortofoto MassGIS, texty a normy Bostonu) a `cambridge` (
 - normy Boston Complete Streets Guidelines 2013 jen oranžově (`evaluation/usa/boston/NORMS.md`), stání 3 m na směr jako DC.
 - smazané pokusy (mezery za vnějším chodníkem, stání ze značek NYC DOT): `docs/decisions.md`.
 Měření `evaluation/usa/boston/REPORT.md`.
+
+## Konec ulice na hranici parcely (13. 12. 2026)
+Pozemky New Yorku (MapPLUTO, s druhem: domy jako zahrada) a Washingtonu (bez druhu; `towns/usa-parcels.js`, `?off=parcelend`): profil skončí na první cizí parcele za plochami ulice; zeleň zůstává. Podrobně `docs/profile-derivation.md`.
