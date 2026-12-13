@@ -19,7 +19,7 @@ import { osmAreas } from "./slovakia.js";
 import { inside } from "../places.js";
 import { ringsOf, pathsOf, cachedBy, boxKey } from "./shared.js";
 
-const flag = flagsOf("PROFILY_NL"), offNl = offOf("PROFILY_NL");
+const flag = flagsOf("PROFILY_NL"), off = offOf("PROFILY_NL");
 
 export const BGT_API = "https://api.pdok.nl/kadaster/bgt/ogc/v1/collections";
 // The layers of the BGT asked for a cut, each its own request (the API takes one collection at a time).
@@ -43,7 +43,7 @@ const KIND = {
   // Unvegetated land: a yard (erf) is the private plot of a house, its garden or yard, which ends the street like a garden
   // (a user's correction of Terschelling in Utrecht, 13. 12. 2026: the front gardens behind the sidewalk drawn as paving;
   // ?off=nlerf: a courtyard, as before); anything else paved.
-  onbegroeidterreindeel: (p) => (p.fysiek_voorkomen === "erf" ? (offNl("nlerf") ? 603 : 300) : 1003),
+  onbegroeidterreindeel: (p) => (p.fysiek_voorkomen === "erf" ? (off("nlerf") ? 603 : 300) : 1003),
   waterdeel: () => 501,
   pand: () => 601,
 };
