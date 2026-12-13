@@ -104,6 +104,11 @@ Potřebuješ účet na cloudflare.com (stačí bezplatný) a Node. Všechny př�
   u každé stát, město, ulice, změna a odkaz `#cut=`; nakonec řezy s ručně přetaženým koncem bez uložené úpravy (`move`, dosah jiný než
   první řez téže cesty v téže návštěvě). Wrangler spouští `d1.mjs` přes `node` (ne `npx`, který pod Node 26 končí kódem 194);
   jiný wrangler nastaví `WRANGLER_JS`. Jen čtení (SELECT).
+  `--judge` (13. 12. 2026) pošle opravy přes Batch API Claudu (Opus 5.5, poloviční cena, asi půl centu za opravu; klíč
+  `ANTHROPIC_API_KEY` v `.env` v kořeni) s ortofotem řezu (`weekly-judge.mjs`, `evaluation/ortho-judge/ortho-image.mjs`). Ten řekne, kdo má
+  pravdu (návštěvník, částečně, aplikace, nejisté), co aplikaci nejspíš svedlo a navrhne řádek do `docs/backlog.md`; v přehledu je to
+  oddíl „Judged on the orthophoto“. Čeká na dávku nejvýš 60 min (`--judge=120` déle); nedoběhlou dávku si vyzvedne další spuštění
+  (`data/ortho-judge/weekly/batch.json`), posouzené opravy se znovu neposílají. Verdikt je tip, kam se podívat, ne rozsudek.
 - Přehled dotazů a spotřeby je i v nástěnce Cloudflare (Workers & Pages, D1).
 
 Stát řezu (`country`, ISO: CZ, SK, AT) vedle města (od 16. 11. 2026 má i Bratislava, Vídeň a další města své id, zbytek

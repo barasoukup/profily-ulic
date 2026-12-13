@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildReport, classifyChanges, cutLink, draggedCuts } from "../logging/weekly-report.js";
+import { buildReport, classifyChanges, cutLink, draggedCuts, editKey, judgedLines } from "../logging/weekly-report.js";
 
 const sidewalk = { t: "sidewalk", w: 2 }, lane = { t: "lane", w: 3 };
 const before = { l: "fence", r: "fence", s: [{ t: "green", w: 4 }, sidewalk, lane, sidewalk] };
@@ -40,4 +40,20 @@ test("the report counts per state and lists a correction under its kind of chang
   const report = buildReport({ since: "2026-12-06", cuts: [{ country: "CZ", session: "s" }, { country: "CZ", session: "t" }], edits: [edit, edit] });
   assert.match(report, /\| CZ \| 2 \| 1 \| 50\.0 % \|/);
   assert.match(report, /## An end moved[^\n]*\(1\)\n\n- CZ \| prague, Vilová/);
+});
+
+test("judged corrections: the visitor's first, the backlog drafts after them, the unjudged left out", () => {
+  const row = (session, street) => ({ session, lat: 50, lon: 14, bearing: 0, detail: "correction", country: "CZ", city: "prague", street, profile: { before, after: before } });
+  const a = row("s1", "Vilová"), b = row("s2", "Hodžova"), c = row("s3", "Unjudged");
+  const judged = new Map([
+    [editKey(a), { verdict: "app", reason: "a verge", cause: "", backlog: "" }],
+    [editKey(b), { verdict: "visitor", reason: "a platform", cause: "the platform is mapped as green", backlog: "Hodžova: nástupiště jako zeleň" }],
+  ]);
+  const lines = judgedLines([a, b, c], judged);
+  assert.match(lines[1], /\(2 of 3\)/);
+  const items = lines.filter((l) => l.startsWith("- **"));
+  assert.match(items[0], /visitor is right.*Hodžova.*Cause: the platform/);
+  assert.match(items[1], /app was right.*Vilová/);
+  assert.ok(lines.some((l) => l.startsWith("- Hodžova: nástupiště jako zeleň (https://")));
+  assert.ok(!lines.some((l) => l.includes("Unjudged")));
 });

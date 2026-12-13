@@ -157,6 +157,12 @@ Co rozhodne Bára, je označeno **(Bára)**.
   Dorfstraße u 53.0387, 11.0616 (pruh 4 m místo 3 m, chybí chodníky), Ústí n. L. Metelkovo náměstí (vozovka 6,5 m, stání
   navíc), Utrecht Graadt van Roggenweg (zeleň je stromořadí). 198 přetažených konců bez uložené úpravy je v přehledu jako
   seznam stop.
+  Soudce z ortofota (`weekly.mjs --judge`, 13. 12. 2026, 11 oprav): návštěvník má pravdu u Hodžovy (nástupiště a záliv
+  zastávky nejsou v datech jako plochy, mezera se doplní zelení) a u Vilové (předzahrádka jako zpevněná plocha; opraveno
+  koncem na hranici parcely), částečně u Metelkova náměstí (stání podle tagu, na fotce žádná auta) a u Utrecht Terschelling
+  (mezi chodníkem a domy 4,2 m `paved_area`, na fotce zeleň se stromy: zbytková mezera se vyplní zpevněnou plochou místo
+  zeleně); aplikace měla pravdu u Dorfstraße (chodníky na fotce nejsou), Avenue de Sceaux, Ferdinand Bolstraat (Amsterdam)
+  a Avenida Francisco de Goya (Zaragoza); Graadt van Roggenweg nejisté (keře, nebo stromořadí).
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
   v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington
   bez druhu; New York MapPLUTO): hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný

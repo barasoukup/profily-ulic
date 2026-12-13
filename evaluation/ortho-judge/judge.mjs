@@ -8,11 +8,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { OUT, DATA } from "../replay/paths.mjs";
-import { sourcesAt } from "../../app/public/ortho/registry.js";
-import { urlOf, tileUrlOf } from "../../app/public/ortho/service.js";
-import { inside } from "../../app/public/derive/geometry.js";
+import { loadEnv, stateOf, orthoImage, HALF } from "./ortho-image.mjs";
 
 const ROOT = new URL("../../", import.meta.url);
 const opt = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
@@ -20,69 +17,26 @@ const OLD = opt("old"), NEW = opt("new"), LIMIT = +(opt("limit") || 20);
 const ONLY = opt("only")?.split(",");
 if (!OLD || !NEW) { console.error("Usage: node evaluation/ortho-judge/judge.mjs --old=<run> --new=<run> [--limit=20] [--only=ids] [--out=file]"); process.exit(2); }
 
-// The key from .env, never printed.
-for (const line of fs.readFileSync(new URL(".env", ROOT), "utf8").split("\n")) {
-  const m = line.match(/^\s*([A-Z_]+)\s*=\s*(\S+)\s*$/);
-  if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
-}
+loadEnv();
 const MODEL = "claude-opus-5-5";
 const client = new Anthropic();
 const CACHE = path.join(DATA, "..", "ortho-judge", NEW);
 fs.mkdirSync(CACHE, { recursive: true });
 
-// The orthophoto of a state where the cut kept none of its own (a map's profile): the state's usual source.
-// The state of a cut by its point (states.json), and for the US and Canada the city id the cut keeps.
-const BY_STATE = { czechia: "cuzk", slovakia: "sk", austria: "at", germany: "de", switzerland: "ch", liechtenstein: "ch", netherlands: "nl", luxembourg: "lu", belgium: "be", poland: "pl", france: "fr", cyprus: "cy", italy: "it", estonia: "ee", slovenia: "si", finland: "fi", denmark: "dk", malta: "mt", spain: "es", portugal: "pt" };
-const STATES = JSON.parse(fs.readFileSync(new URL("app/public/states.json", ROOT), "utf8"));
-const stateOf = (cut) => Object.keys(BY_STATE).find((k) => inside(STATES[k] || [], cut.lon, cut.lat)) || cut.city;
 const read = (run, id) => JSON.parse(fs.readFileSync(path.join(OUT, run, `${id}.json`), "utf8"));
 const parts = (o) => (o.existing?.segments || []).map((s) => `${s.type} ${s.width} m`).join(", ");
 const edges = (o) => `end A: ${o.existing?.edges?.left}, end B: ${o.existing?.edges?.right}`;
+const span = (cut) => cut.span || cut.reach || { left: 22, right: 22 };
 
-const R = 6378137, HALF = 40, PX = 640; // m of the image's half side, pixels
-const merc = (lon, lat) => [R * lon * Math.PI / 180, R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
-// The ends of a profile on the image: A to the left of the street's bearing (app/app/reach.js cutEnds), each as far as the span.
-function ends(cut, scale) {
-  const b = cut.bearing * Math.PI / 180, k = 1 / Math.cos(cut.lat * Math.PI / 180); // Mercator metres a ground metre
-  const span = cut.span || cut.reach || { left: 22, right: 22 };
-  const toPx = (dx, dy) => [PX / 2 + dx * k * scale, PX / 2 - dy * k * scale];
-  return { A: toPx(-Math.cos(b) * span.left, Math.sin(b) * span.left), B: toPx(Math.cos(b) * span.right, -Math.sin(b) * span.right) };
-}
-async function image(id, o, n, country) {
+// The old extent of the profile thick red, the new one thin cyan with its ends A and B.
+async function image(id, o, n) {
   const file = path.join(CACHE, `${id}.png`);
   if (fs.existsSync(file)) return fs.readFileSync(file);
-  const { lat, lon } = n.cut;
-  const sources = await sourcesAt(n.cut.sources?.orthoCity || BY_STATE[country], lon, lat);
-  const s = sources[0];
-  if (!s) return null;
-  const [x, y] = merc(lon, lat), m = HALF / Math.cos(lat * Math.PI / 180);
-  const cv = createCanvas(PX, PX), g = cv.getContext("2d");
-  const get = async (url) => {
-    const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
-    if (!res.ok || !/^image\//.test(res.headers.get("content-type") || "")) throw new Error(`no image ${res.status}`);
-    return loadImage(Buffer.from(await res.arrayBuffer()));
-  };
-  if (s.service.type === "xyz") {
-    // Tiles of Web Mercator stitched over the box: a tile's side in metres at the source's zoom, then each tile's place on the image.
-    const W = Math.PI * R, side = 2 * W / 2 ** s.service.z, k = PX / (2 * m);
-    for (let tx = Math.floor((x - m + W) / side); tx <= Math.floor((x + m + W) / side); tx++)
-      for (let ty = Math.floor((W - y - m) / side); ty <= Math.floor((W - y + m) / side); ty++) {
-        const tile = await get(tileUrlOf(s.service, tx, ty));
-        g.drawImage(tile, (tx * side - W - (x - m)) * k, (y + m - (W - ty * side)) * k, side * k, side * k);
-      }
-  } else g.drawImage(await get(urlOf(s.service, [x - m, y - m, x + m, y + m], PX, PX)), 0, 0, PX, PX);
-  const scale = PX / (2 * m);
-  const line = (cut, color, w) => {
-    const e = ends(cut, scale);
-    g.strokeStyle = color; g.lineWidth = w; g.beginPath(); g.moveTo(...e.A); g.lineTo(...e.B); g.stroke();
-    return e;
-  };
-  line(o.cut, "rgba(255,40,40,0.9)", 7);
-  const e = line(n.cut, "rgba(0,230,255,1)", 3);
-  g.font = "bold 22px sans-serif"; g.fillStyle = "yellow"; g.strokeStyle = "black"; g.lineWidth = 3;
-  for (const [t, p] of [["A", e.A], ["B", e.B]]) { g.strokeText(t, p[0] + 6, p[1] - 6); g.fillText(t, p[0] + 6, p[1] - 6); }
-  const png = cv.toBuffer("image/png");
-  fs.writeFileSync(file, png);
+  const png = await orthoImage({ ...n.cut, source: n.cut.sources?.orthoCity }, [
+    { ...span(o.cut), color: "rgba(255,40,40,0.9)", width: 7 },
+    { ...span(n.cut), color: "rgba(0,230,255,1)", width: 3, letters: true },
+  ]);
+  if (png) fs.writeFileSync(file, png);
   return png;
 }
 
@@ -112,7 +66,7 @@ const changed = fs.readdirSync(path.join(OUT, NEW)).filter((f) => /^\d+\.json$/.
 const rows = [], tokens = { input: 0, output: 0 };
 for (const id of changed) {
   const o = read(OLD, id), n = read(NEW, id), country = stateOf(n.cut);
-  const png = await image(id, o, n, country).catch(() => null);
+  const png = await image(id, o, n).catch(() => null);
   if (!png) { rows.push(`#${id} ${country} ${n.title}: no orthophoto`); continue; }
   const v = await judge(id, o, n, country, png);
   tokens.input += v.usage?.input || 0; tokens.output += v.usage?.output || 0;

@@ -58,9 +58,10 @@ export function cutLink(r) {
 }
 
 // The same edit is sent at "Done", at the next cut and at closing the page: one per visit and place, the last one.
+export const editKey = (r) => `${r.session}|${r.lat}|${r.lon}|${r.detail}`;
 export function dedupeEdits(rows) {
   const last = new Map();
-  for (const r of rows) last.set(`${r.session}|${r.lat}|${r.lon}|${r.detail}`, r);
+  for (const r of rows) last.set(editKey(r), r);
   return [...last.values()];
 }
 
@@ -89,8 +90,24 @@ export function draggedCuts(cuts) {
 const place = (r) => `${r.city || "?"}, ${r.street || "?"}${r.highway ? ` (${r.highway})` : ""}`;
 const byState = (a, b) => (a.country || "~").localeCompare(b.country || "~") || (a.city || "").localeCompare(b.city || "");
 
-// The Markdown report. cuts: the rows of kind cut of the period, edits: the rows of kind edits (profile parsed, names of now).
-export function buildReport({ since, cuts, edits }) {
+const VERDICT = { visitor: "the visitor is right", partly: "the visitor is partly right", app: "the app was right", unsure: "unsure" };
+// The corrections judged on the orthophoto (weekly-judge.mjs): Map editKey → { verdict, reason, cause, backlog }, the visitor's
+// first, then the lines for the backlog to copy.
+export function judgedLines(corrections, judged) {
+  const rows = corrections.filter((e) => judged.has(editKey(e))).map((e) => ({ e, v: judged.get(editKey(e)) }));
+  const order = Object.keys(VERDICT);
+  const lines = ["", `## Judged on the orthophoto (${rows.length} of ${corrections.length})`, "", "Claude by the API on the orthophoto of the cut: a hint where to look, not a verdict.", ""];
+  if (!rows.length) lines.push("None.");
+  for (const { e, v } of rows.sort((a, b) => order.indexOf(a.v.verdict) - order.indexOf(b.v.verdict) || byState(a.e, b.e)))
+    lines.push(`- **${VERDICT[v.verdict] || v.verdict}** | ${e.country || "?"} | ${place(e)} | ${v.reason}${v.cause ? ` Cause: ${v.cause}` : ""} | ${cutLink(e)}`);
+  const backlog = rows.filter(({ v }) => v.backlog).map(({ e, v }) => `- ${v.backlog} (${cutLink(e)})`);
+  if (backlog.length) lines.push("", "Drafts for docs/backlog.md:", "", ...backlog);
+  return lines;
+}
+
+// The Markdown report. cuts: the rows of kind cut of the period, edits: the rows of kind edits (profile parsed, names of now),
+// judged: the corrections judged on the orthophoto (optional, see judgedLines).
+export function buildReport({ since, cuts, edits, judged }) {
   const corrections = dedupeEdits(edits.filter((r) => r.detail === "correction"));
   const proposals = dedupeEdits(edits.filter((r) => r.detail === "proposal"));
   const state = (r) => r.country || "?";
@@ -116,5 +133,6 @@ export function buildReport({ since, cuts, edits }) {
   lines.push("", `## Ends dragged without a saved edit (${dragged.length})`, "", "A cut of detail \"move\" whose reach differs from the first cut of the same way in the same visit (the click). Only visits with a session and a way can be followed.", "");
   if (!dragged.length) lines.push("None.");
   for (const m of dragged.sort(byState)) lines.push(`- ${state(m)} | ${place(m)} | reach ${m.text} | ${cutLink(m)}`);
+  if (judged) lines.push(...judgedLines(corrections, judged));
   return `${lines.join("\n")}\n`;
 }

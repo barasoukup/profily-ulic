@@ -2,11 +2,13 @@
 //   node weekly.mjs                       the last 7 days
 //   node weekly.mjs --since=2026-12-01    from a day
 //   node weekly.mjs --out=report.md       also into a file
+//   node weekly.mjs --judge[=60]         the corrections judged on the orthophoto by the Batch API (weekly-judge.mjs; the key in
+//                                         .env at the root; waits up to 60 min for the batch, the next run collects a late one)
 //   node weekly.mjs --from=dump.json      no network: { cuts: [rows], edits: [rows] } of the same SELECTs, or the two answers of wrangler --json as an array
 import fs from "node:fs";
 import { queryD1, sqlNames } from "./d1.mjs";
 import { eventNow } from "./events.js";
-import { buildReport } from "./weekly-report.js";
+import { buildReport, dedupeEdits } from "./weekly-report.js";
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const since = arg("since") || new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
@@ -33,6 +35,10 @@ const rows = edits.flatMap((r) => {
   try { const c = r.reach_left == null ? cutOfEdit(r) : null;
   return [{ ...r, ...(c && { reach_left: c.reach_left, reach_right: c.reach_right, way_id: c.way_id, highway: c.highway }), country: r.country || stateOfVisit.get(r.session) || "", ...eventNow({ kind: "edits", detail: r.detail, city: r.city, profile: JSON.parse(r.profile) }) }]; } catch { return []; }
 });
-const report = buildReport({ since, cuts: cuts.map((c) => ({ ...c, ...eventNow({ kind: "cut", detail: c.detail, city: c.city }) })), edits: rows.filter((r) => r.profile?.before?.s && r.profile?.after?.s) });
+const editsOk = rows.filter((r) => r.profile?.before?.s && r.profile?.after?.s);
+const judgeArg = process.argv.find((a) => a === "--judge" || a.startsWith("--judge="));
+// The judge is loaded only when asked: it needs the SDK and the canvas, the report itself does not.
+const judged = judgeArg ? await (await import("./weekly-judge.mjs")).judgeCorrections(dedupeEdits(editsOk.filter((r) => r.detail === "correction")), { wait: +(arg("judge") || 60) }) : undefined;
+const report = buildReport({ since, cuts: cuts.map((c) => ({ ...c, ...eventNow({ kind: "cut", detail: c.detail, city: c.city }) })), edits: editsOk, judged });
 if (arg("out")) fs.writeFileSync(arg("out"), report);
 process.stdout.write(report);
