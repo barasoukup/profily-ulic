@@ -23,6 +23,9 @@ export default {
   // The buildings of the estimate from the orthophoto and OSM where no surface map covers the cut: RÚIAN's first
   // (gis.js ruianOutlines, app.js).
   estimateBuildings: "ruian",
+  // RÚIAN's parcels: the street ends where the cut leaves the street's parcels and no fence is mapped (Bára
+  // 13. 12. 2026, Vilová in Prague; derive/parcel-edge.js, ?off=parcelend).
+  streetParcels: "ruian",
   // A shared zone only by its sign IZ 10a in traffic_sign (Bára 29. 11. 2026: OSM has no other tag for it here).
   sharedZone: (tags) => /\bIZ ?10a\b/i.test(String(tags.traffic_sign || "")),
   // The zóna pro cyklisty (IZ 9a), not a cycle street (Bára 30. 11. 2026: a zone is signed on every entry and holds on

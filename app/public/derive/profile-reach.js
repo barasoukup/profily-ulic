@@ -8,6 +8,7 @@ import { dualPartner, lineCrossings } from "./crossings.js";
 import { splitMedians } from "./classify.js";
 import { estimateFromOsm } from "./estimate.js";
 import { runUnder } from "./profile-prepare.js";
+import { parcelEnd } from "./parcel-edge.js";
 
 export const MAX_REACH = 22; // default reach of the profile from the street axis on each side (m)
 const WALL_MAX = 2; // "ostatní stavby" narrower than this are walls / parapets, not a structure ending the street (m)
@@ -239,6 +240,9 @@ export function keepRuns(ctx) {
   const fenceAway = (side) => handSet(reach?.[side]);
   const fenceL = byHand.L || fenceAway("left") ? Infinity : Math.min(Infinity, ...fenceTs.filter((t) => t > roadMax + 0.3 && t < runs[hi].e - nearL && !railing(t, 1)));
   const fenceR = byHand.R || fenceAway("right") ? -Infinity : Math.max(-Infinity, ...fenceTs.filter((t) => t < roadMin - 0.3 && t > runs[lo].s + nearR && !railing(t, -1)));
+  // The edge of the street's parcels nearer than the fence ends the side (derive/parcel-edge.js).
+  const parcelL = byHand.L || fenceAway("left") ? null : parcelEnd(ctx, { from: roadMax, to: Math.min(fenceL, runs[hi].e - nearL), step: 1 });
+  const parcelR = byHand.R || fenceAway("right") ? null : parcelEnd(ctx, { from: roadMin, to: Math.max(fenceR, runs[lo].s + nearR), step: -1 });
 
   // A run cut by the reach is kept whole when little of it is left out, and dropped when
   // little of it is inside, so the profile does not end in a sliver.
@@ -251,8 +255,8 @@ export function keepRuns(ctx) {
   };
   const kept = splitMedians(runs.slice(lo, hi + 1).map((r) => ({
     ...r,
-    s: Math.max(clip(r, ref - reachR, false), fenceR),
-    e: Math.min(clip(r, ref + reachL, true), fenceL),
+    s: Math.max(clip(r, ref - reachR, false), fenceR, parcelR?.t ?? -Infinity),
+    e: Math.min(clip(r, ref + reachL, true), fenceL, parcelL?.t ?? Infinity),
   })).filter((r) => r.e - r.s > 0.05), cross, lineCrossings(lines.filter((l) => isLine(l) && GUARD_RAILS.has(l.code)).map((l) => l.pts), center, normal, half));
   // A profile cut short by the user ends in open space, not at the building behind.
   if (!kept.length) return { ...estimateFromOsm(way, ctx), runs };
@@ -260,6 +264,8 @@ export function keepRuns(ctx) {
   if (kept.at(-1).e < runs[hi].e - 0.05) edges.left = "open";
   if (Math.abs(kept[0].s - fenceR) < 0.06) edges.right = "fence";
   if (Math.abs(kept.at(-1).e - fenceL) < 0.06) edges.left = "fence";
+  if (parcelR && Math.abs(kept[0].s - parcelR.t) < 0.06) edges.right = parcelR.edge;
+  if (parcelL && Math.abs(kept.at(-1).e - parcelL.t) < 0.06) edges.left = parcelL.edge;
   // A strip under FENCE_SLIVER between the sidewalk and the fence (the fence base, a kerb) joins its neighbour.
   if (edges.left === "fence" && kept.length > 1 && kept.at(-1).e - kept.at(-1).s < FENCE_SLIVER) { kept.at(-2).e = kept.at(-1).e; kept.pop(); }
   if (edges.right === "fence" && kept.length > 1 && kept[0].e - kept[0].s < FENCE_SLIVER) { kept[1].s = kept[0].s; kept.shift(); }

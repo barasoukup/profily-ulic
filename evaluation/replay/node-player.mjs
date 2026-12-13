@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+import crypto from "node:crypto";
 import { keyOf, readIndex, answerFor, toError } from "./recording.js";
 import { useAddress, useCanvas, canvasStats } from "./node-browser.mjs";
 import { useCorrectMath } from "./cr-math.mjs";
@@ -12,6 +13,22 @@ import { useCorrectMath } from "./cr-math.mjs";
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PUBLIC = path.join(HERE, "..", "..", "app", "public");
 const ORIGIN = "http://localhost:5190"; // the recording keys the app's own server by its path (SELF), any port will do
+// REPLAY_FILL=<regexp>: a request the recording lacks whose key matches is asked live once and added to the recording
+// (fill: 1, as the page's ?replay=fill), so a change that asks a new source (RÚIAN's parcels, 13. 12. 2026) can be
+// measured; the next runs are offline again. Only for a source named on purpose, never everything.
+const FILL = process.env.REPLAY_FILL ? new RegExp(process.env.REPLAY_FILL) : null;
+const liveFetch = globalThis.fetch;
+async function fillLive(data, index, key, href, cut) {
+  const r = await liveFetch(href);
+  const buf = Buffer.from(await r.arrayBuffer());
+  const sha = crypto.createHash("sha1").update(buf).digest("hex");
+  fs.mkdirSync(path.join(data, "bodies", sha.slice(0, 2)), { recursive: true });
+  fs.writeFileSync(path.join(data, "bodies", sha.slice(0, 2), sha), buf);
+  const e = { key, cut, status: r.status, statusText: r.statusText, headers: { "content-type": r.headers.get("content-type") || "" }, sha, fill: 1 };
+  fs.appendFileSync(path.join(data, "index.jsonl"), JSON.stringify(e) + "\n");
+  if (!index.has(key)) index.set(key, []);
+  index.get(key).push(e);
+}
 // The fields this player writes (compare.mjs compares only these against a run in the page).
 export const FIELDS = ["status", "statusClass", "title", "city", "cut", "existing", "credits", "misses", "failed", "errors"];
 
@@ -37,7 +54,9 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     // The app's own files from the disk (code, boundaries, texts, the model), the data from the recording.
     if (u.protocol === "file:") return own(decodeURIComponent(u.pathname));
     if (!isData(u)) return own(path.join(PUBLIC, decodeURIComponent(u.pathname)));
-    const key = keyOf(u, init, ORIGIN), e = answerFor(index, served, cutId, key);
+    const key = keyOf(u, init, ORIGIN);
+    if (FILL && !index.has(key) && FILL.test(key) && (!init.method || init.method === "GET")) await fillLive(data, index, key, u.href, cutId);
+    const e = answerFor(index, served, cutId, key);
     if (!e) { misses.push(key); throw new TypeError("replay: not recorded"); }
     onServe(e);
     if (e.error) throw toError(e.error);

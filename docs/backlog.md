@@ -150,6 +150,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
   konec B (Bára 4. 12. 2026). Za pruhem je dlažba před budovou s přístřeškem, profil tam končí pásem 2,6 m a chodníkem 2,5 m;
   od `?off=parkstrip` je ten pás stání. ~~Opravit konec B~~ 4. 12. 2026 `?off=gapfacade`: řez mezerou do 8 m mezi domy končí
   na jejich uliční čáře (do 20 m, když mezerou vede cesta z OSM); pak znovu posoudit pás.
+- Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026, zatím jen Česko s RÚIAN):
+  hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný vstup před domem),
+  Praha Železničářů (dvůr se stromy za stromořadím), Karlovy Vary Konečná (pás stromů a parkoviště sídliště za vozovkou,
+  „jiná plocha“). Kdyby se ozvali uživatelé, zúžit na zahrady a pozemky domů. Obdoba pro další státy: Rakousko (DKM BEV),
+  Německo (ALKIS, kde je otevřený), Slovensko (katastr ZBGIS) zjistit; Vídeň a Nizozemsko mají hranici pozemku v mapě.
 - Mezera mezi domy širší než 8 m bez cesty z OSM (zahrada mezi vilami: Salzburg Fürstenallee, St. Pölten Waldstraße, Luzern Wesemlinring):
   konec zůstává za posledním, co OSM zná. Předzahrádku od veřejného prostoru bez plotu, zdi nebo vrstvy vlastnictví
   nerozeznáme; nápad: katastr nebo vrstvy veřejného prostranství (RÚIAN parcely, ALKIS) jako hranice.

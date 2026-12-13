@@ -20,7 +20,8 @@ import { aiCut, hatchMetres, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
 import { markZones } from "../zones.js";
 import * as sources from "../sources.js";
-import { ruianBuilding, ruianOutlines, withBuildings } from "../gis.js";
+import { ruianBuilding, ruianOutlines, ruianParcels, withBuildings } from "../gis.js";
+import { streetParcels } from "../derive/parcel-edge.js";
 import { city, country, setCity, cityAt, closedAt, countryOfCity } from "../city.js";
 import { ensurePlace } from "../late.js";
 import { t as tr, mark, lang } from "../i18n.js";
@@ -234,7 +235,10 @@ async function readSources(cx) {
   let { osm, near } = cx;
   let polys = [], tracks = [];
   const zone = sources.zps(cx.clat, cx.clon).catch(() => undefined);
-  const [m, k, pk, z, o, li] = await Promise.allSettled([
+  // The state's parcels along the cut, whose edge ends the street (countries/<ISO>.js streetParcels).
+  const cutEnds = [-half, half].map((t) => frame.toLonLat(-dir[1] * t, dir[0] * t));
+  const parcelsAsked = country.streetParcels === "ruian" && !cx.layersOnly && !ORTHO_P.off?.has("parcelend") ? ruianParcels(cutEnds) : null;
+  const [m, k, pk, z, o, li, pc] = await Promise.allSettled([
     // The zone file is local (and loaded once), so knowing the zone first costs nothing.
     sources.mtvu(bbox, near.way.tags, near.way), sources.linie(bbox), zone.then((inZone) => sources.parkovani(bbox, inZone)), zone,
     // Where OSM has tram tracks across the cut: one small image of the orthophoto for the surface of the bed
@@ -243,7 +247,10 @@ async function readSources(cx) {
     cx.layersOnly ? null : bedOrtho({ osm, frame, dir, half, source: country.bedOrtho }),
     // One image of the orthophoto across the whole cut for the road markings (lanes-ortho.js).
     LANES_ORTHO && !cx.layersOnly ? laneImage({ frame, dir, t0: -Math.min(half, ORTHO_HALF), t1: Math.min(half, ORTHO_HALF), source: city.laneOrtho || country.laneOrtho }) : null,
+    parcelsAsked,
   ]);
+  if (pc.status === "rejected") console.warn("RÚIAN parcels", pc.reason);
+  const parcels = pc.status === "fulfilled" && pc.value && !NO_MAP ? streetParcels(pc.value, frame) : [];
   const ortho = o.status === "fulfilled" ? o.value : null;
   // A surface map's inventory of the street may correct the way's tags (towns/usa.js: DDOT's lane count and bike lanes),
   // on the cut's way and on its OSM element, so the rules and the roadway's split read the same.
@@ -269,7 +276,7 @@ async function readSources(cx) {
   // A map's gaps between two roadways, a median or a lawn by the orthophoto (towns/planimetrics.js gapsBetweenRoads; Toronto).
   const medianGreen = medianGapsByImage(polys, dir, laneImg?.st);
   // The same image tells grass from paving beside a roadway read from the DTM's lines (derive.js linePieces).
-  const args = { center: [0, 0], dir, half, polys, osm, frame, way: near.way, tracks, parking, lines, reach: cx.reach, inZps, ortho, lanesImage: laneImg?.st, roadOnPath: !!city.roadOnPath, noParkGuess: !country.parkGuess || flag("lawparking") === "0" || (m.status === "fulfilled" && !!m.value?.noParkGuess && !NO_MAP),
+  const args = { center: [0, 0], dir, half, polys, osm, frame, way: near.way, tracks, parking, lines, parcels, reach: cx.reach, inZps, ortho, lanesImage: laneImg?.st, roadOnPath: !!city.roadOnPath, noParkGuess: !country.parkGuess || flag("lawparking") === "0" || (m.status === "fulfilled" && !!m.value?.noParkGuess && !NO_MAP),
     osmParkGive: !ORTHO_P.off?.has("mapfill"),
     kerbParking: pk.status === "fulfilled" && pk.value?.kerbParking && !NO_MAP ? pk.value.kerbParking.map((p) => ({ ...p, xy: frame.toXY(p.lon, p.lat) })) : null };
   // The map's own lines and areas (Slovakia's town maps, ZBGIS) for the estimate and beside a passport.

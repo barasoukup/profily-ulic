@@ -216,6 +216,13 @@ export async function ruianOutlines(bbox) {
     return { type: "area", id: `ruian-${f.attributes?.objectid ?? i}`, from: "RÚIAN", tags: { building: "yes", source: "RÚIAN" }, geometry: outer, holes };
   });
 }
+// RÚIAN's parcels the cut crosses, with their kind of land and use (druh pozemku, způsob využití), for the end of the street at a private parcel
+// (derive/parcel-edge.js). path: the cut's ends as [lon, lat]; asked along the line, so only the parcels on it come back.
+const RUIAN_PARCELS = "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Prohlizeci_sluzba_nad_daty_RUIAN/MapServer/5/query";
+export const ruianParcels = (path) => query(RUIAN_PARCELS, {
+  geometry: JSON.stringify({ paths: [path] }), geometryType: "esriGeometryPolyline", inSR: "4326", outSR: "4326",
+  spatialRel: "esriSpatialRelIntersects", outFields: "druhpozemkukod,zpusobyvyuzitipozemku", returnGeometry: "true", f: "json",
+});
 // OSM's elements with RÚIAN's buildings: "first" (the app) RÚIAN's outlines and OSM's buildings only where none of
 // RÚIAN's lies under them (their middle in none); "fill" only the RÚIAN outlines no OSM building overlaps.
 export function withBuildings(osm, outlines, mode = "fill") {

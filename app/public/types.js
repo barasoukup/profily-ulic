@@ -213,6 +213,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {Object<string, number>} [itemReach] reach of the street furniture (m) by kind
  * @property {any} [ortho] the orthophoto's reading of the tram bed
  * @property {((s: number, e: number) => number)|null} [hatchAt] metres of hatching the hatch model sees between two t (lanesbywidth)
+ * @property {Array<{rings: number[][][], bbox: number[], street: boolean, garden: boolean}>} [parcels] the cadastre's parcels in the cut's frame, whose street edge ends the profile (derive/parcel-edge.js)
  * @property {any} [lanesImage] the orthophoto's reading of the lanes (lanes-ortho.js)
  * @property {boolean} [roadOnPath] the road's polygon lies on a path (a town's property)
  * @property {boolean} [noParkGuess] no parking estimated by the law (the measured profile, Monaco)

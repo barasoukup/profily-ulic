@@ -44,6 +44,7 @@ node evaluation/replay/compare.mjs cc-a cc-b                                # A/
 node evaluation/replay/compare.mjs <běh v prohlížeči> cc-a                   # kontrola proti prohlížeči
 ```
 
+- Nový zdroj dat: `REPLAY_FILL=<regexp>` (proměnná prostředí, i pro `tools/measure_change.mjs`) se na dotaz, který nahrávka nemá a jehož klíč odpovídá, jednou zeptá živě a odpověď přidá do nahrávky (`fill: 1`); další běhy jsou zase offline. Jen pro zdroj jmenovaný schválně (13. 12. 2026 parcely RÚIAN).
 - `--jobs=N` rozdělí vzorek mezi N procesů (každý nejdřív udělá řez před svým úsekem, kvůli `AGAIN_M`; výsledek je stejný
   jako v jednom procesu), `--from/--to` (i bez `--jobs` nejdřív řez před `--from`), `--lang`, `--switches` (adresa jako
   v prohlížeči, čte ji `flags.js`). Složka běhu se při startu smaže; `--keep` pokračuje řezy, které ještě nejsou, jen se
