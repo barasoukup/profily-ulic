@@ -145,6 +145,9 @@ const SK_ART = { slovakia: { ...skArt(false, false, false), "bus-inbound": "bus-
 export default {
   ...base,
   code: "SK",
+  // ÚGKK's cadastral parcels: the street ends at the edge of the parcels under its own surfaces (towns/slovakia-parcels.js;
+  // derive/parcel-edge.js, ?off=parcelend; Bára 13. 12. 2026).
+  streetParcels: "ugkk",
   oldHouse: "pitched",
   // The Slovak name of the cycle street (sign 323, the review of Slovakia).
   cycleNames: () => ({ cycle: t("country.sk.cycleStreet"), cycleCars: t("country.sk.cycleStreetCars") }),

@@ -68,3 +68,9 @@ názvem (nadpis je jen ulice).
   za poslední plochou. Kus dělí čáry mapy města; druh dá značka mapy, trávník nebo parkoviště ZBGIS, jinak snímek
   (zelený od 0,22). Chodník jen na straně, kde pasport chodník nemá; za chodníkem pasportu je to „plocha před domem“.
   U dálnic a rychlostních silnic nic. Vše je odhad. A/B v `evaluation/slovakia/ab/REPORT.md`; `?off=beside` vypne.
+
+## Konec ulice na hranici parcely (13. 12. 2026)
+Parcely ÚGKK (INSPIRE WFS `inspirews.skgeodesy.sk/geoserver/cp/ows`, `cp:CP.CadastralParcel`, GeoJSON, CORS) nemají druh
+pozemku: parcelou ulice je ta, na které leží aspoň 1 m ploch ulice nebo jich většina (chodník mívá vlastní parcelu). Za nimi
+profil skončí na cizí parcele, zeleň ale zůstane (nepoznáme zahradu). `towns/slovakia-parcels.js`, `?off=parcelend`,
+podrobně `docs/profile-derivation.md`. Změřeno 31 slovenských řezů z hlavního vzorku, hlavně dvory a parkoviště za chodníkem.

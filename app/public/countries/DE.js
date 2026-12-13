@@ -83,6 +83,9 @@ const GDR = new Set(["BE", "BB", "MV", "SN", "ST", "TH"]);
 export default {
   ...base,
   code: "DE",
+  // The land use of the cadastre (ALKIS) where a state serves it openly: the street ends at the edge of its land
+  // (towns/germany-alkis.js; derive/parcel-edge.js, ?off=parcelend; Bára 13. 12. 2026).
+  streetParcels: "alkis",
   oldHouse: "pitched",
   bounds: [5.8, 47.2, 15.1, 55.1],
   // StVO § 12 Abs. 1 Nr. 1, Abs. 3 Nr. 3: no width in the law; the courts take about 3.05 m for one vehicle to pass

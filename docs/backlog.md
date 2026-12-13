@@ -152,11 +152,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
   na jejich uliční čáře (do 20 m, když mezerou vede cesta z OSM); pak znovu posoudit pás.
 - Avenue de Sceaux (Antony, oprava uživatele 13. 12. 2026): stromořadí 2,79 m a chodník 0,94 m vlevo zúžené na 0,2 m,
   stání rozšířené. Z ortofota nerozhodnutelné (koruny zahrad nad okrajem ulice), spíš zkoušení editoru; ověřit fotkou z ulice.
-- Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026, zatím jen Česko s RÚIAN):
-  hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný vstup před domem),
-  Praha Železničářů (dvůr se stromy za stromořadím), Karlovy Vary Konečná (pás stromů a parkoviště sídliště za vozovkou,
-  „jiná plocha“). Kdyby se ozvali uživatelé, zúžit na zahrady a pozemky domů. Obdoba pro další státy: Rakousko (DKM BEV),
-  Německo (ALKIS, kde je otevřený), Slovensko (katastr ZBGIS) zjistit; Vídeň a Nizozemsko mají hranici pozemku v mapě.
+- Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
+  v Hamburku, Dolním Sasku a NRW, Slovensko ÚGKK bez druhu pozemku): hraniční řezy z měření, kde profil končí dřív, než by
+  člověk čekal: Brno Střední (dlážděný vstup před domem), Praha Železničářů (dvůr se stromy za stromořadím). Na Slovensku
+  bez druhu pozemku se zeleň neodřízne nikdy (předzahrádky panelových domů zůstanou). Další zdroje: Braniborsko (ALKIS
+  s třídami AAA), Berlín, Polsko (ULDK), Švýcarsko, Nizozemsko, Španělsko, Francie mají parcely bez využití
+  (`evaluation/parcels/*.md`); Rakousko (DKM BEV) jen ke stažení, chtělo by vlastní dlaždice; Vídeň a Nizozemsko mají
+  hranici pozemku v mapě.
 - Mezera mezi domy širší než 8 m bez cesty z OSM (zahrada mezi vilami: Salzburg Fürstenallee, St. Pölten Waldstraße, Luzern Wesemlinring):
   konec zůstává za posledním, co OSM zná. Předzahrádku od veřejného prostoru bez plotu, zdi nebo vrstvy vlastnictví
   nerozeznáme; nápad: katastr nebo vrstvy veřejného prostranství (RÚIAN parcely, ALKIS) jako hranice.

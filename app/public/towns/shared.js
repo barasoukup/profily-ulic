@@ -4,6 +4,20 @@
 // The point in rings test is places.js inside.
 import { getJSON } from "../gis.js";
 
+// The members of a GML answer (wfs:member of WFS 2.0, gml:featureMember of the older form).
+export const gmlMembers = (gml) => String(gml || "").split(/<(?:wfs:member|gml:featureMember)\b[^>]*>/).slice(1);
+// The text of the first element of a local name, also with XML attributes (not an empty one, <x xsi:nil="true"/>).
+export const gmlValue = (m, tag) => {
+  const v = m.match(new RegExp(`<(?:[\\w.-]+:)?${tag}(?:\\s[^>]*?)?(?<!/)>([^<]*)<`))?.[1]?.trim();
+  return v || null;
+};
+// The rings of a GML member's gml:posList, as [lon, lat] (lonLat: the list's own order is lon lat, else lat lon).
+export const gmlRings = (m, lonLat) => [...m.matchAll(/<gml:posList[^>]*>([^<]*)<\/gml:posList>/g)].map((x) => {
+  const v = x[1].trim().split(/\s+/).map(Number), r = [];
+  for (let i = 0; i + 1 < v.length; i += 2) r.push(lonLat ? [v[i], v[i + 1]] : [v[i + 1], v[i]]);
+  return r;
+});
+
 // The polygons of a GeoJSON geometry, each an array of rings (the outer ring and its holes); none for any other kind.
 export const polygonsOf = (g) => (g?.type === "Polygon" ? [g.coordinates] : g?.type === "MultiPolygon" ? g.coordinates : []);
 // All the rings of a Polygon or MultiPolygon in one array (holes and parts alike, as the even-odd test takes them), or

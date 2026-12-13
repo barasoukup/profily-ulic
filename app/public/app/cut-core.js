@@ -22,6 +22,8 @@ import { markZones } from "../zones.js";
 import * as sources from "../sources.js";
 import { ruianBuilding, ruianOutlines, ruianParcels, withBuildings } from "../gis.js";
 import { streetParcels } from "../derive/parcel-edge.js";
+import { alkisParcels } from "../towns/germany-alkis.js";
+import { skParcels } from "../towns/slovakia-parcels.js";
 import { city, country, setCity, cityAt, closedAt, countryOfCity } from "../city.js";
 import { ensurePlace } from "../late.js";
 import { t as tr, mark, lang } from "../i18n.js";
@@ -237,7 +239,8 @@ async function readSources(cx) {
   const zone = sources.zps(cx.clat, cx.clon).catch(() => undefined);
   // The state's parcels along the cut, whose edge ends the street (countries/<ISO>.js streetParcels).
   const cutEnds = [-half, half].map((t) => frame.toLonLat(-dir[1] * t, dir[0] * t));
-  const parcelsAsked = country.streetParcels === "ruian" && !cx.layersOnly && !ORTHO_P.off?.has("parcelend") ? ruianParcels(cutEnds) : null;
+  const parcelSource = { ruian: ruianParcels, alkis: alkisParcels, ugkk: skParcels }[country.streetParcels];
+  const parcelsAsked = parcelSource && !cx.layersOnly && !ORTHO_P.off?.has("parcelend") ? parcelSource(cutEnds) : null;
   const [m, k, pk, z, o, li, pc] = await Promise.allSettled([
     // The zone file is local (and loaded once), so knowing the zone first costs nothing.
     sources.mtvu(bbox, near.way.tags, near.way), sources.linie(bbox), zone.then((inZone) => sources.parkovani(bbox, inZone)), zone,

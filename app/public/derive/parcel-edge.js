@@ -3,16 +3,13 @@
 // the front yard in; a user cut it back to the sidewalk). The cadastre tells which land is the street's where no fence
 // is mapped: Vilová's parcel (943, ostatní komunikace) ends at the sidewalk, the front yard is a parcel of its own
 // (1106/2, jiná plocha, the stem of the house's 1106/1). Beyond the street's own surfaces the cut ends where it leaves the
-// street's parcels for another one. The source of the parcels is the state's (countries/<ISO>.js streetParcels).
+// street's parcels for another one. The source of the parcels is the state's (countries/<ISO>.js streetParcels), each
+// parcel marked as the street's land or not, and as a garden's or a house's plot. A cadastre without uses (Slovakia)
+// marks none: there a parcel is the street's where the street's own surfaces lie on it (Bára 13. 12. 2026: a sidewalk
+// has a parcel of its own as often as not; the roadway's parcel alone cut the sidewalks off).
 // ?off=parcelend: as before.
 import { bboxOf, inside } from "./geometry.js";
 
-// RÚIAN's uses (způsob využití) of the street's land: dálnice, silnice, ostatní komunikace, ostatní dopravní plocha, zeleň.
-const STREET_USES = new Set([15, 16, 17, 18, 19]);
-// Kinds (druh pozemku) and uses beyond the street drawn as a garden: zahrada, zastavěná plocha a nádvoří, společný dvůr;
-// the rest by what the map has there (green, else open land): "jiná plocha" is a front yard in Vilová but a housing
-// estate's car park in Karlovy Vary (Konečná, the measurement of 13. 12. 2026).
-const GARDEN_KINDS = new Set([5, 13]), GARDEN_USES = new Set([12]);
 // A stream or a pond along the street stays in the profile (the measurement of 13. 12. 2026: Prague's brooks beside the
 // street have parcels of their own, V Šáreckém údolí behind a wall): water within WATER_NEAR beyond the edge ends nothing.
 const WATER_NEAR = 3; // m
@@ -24,22 +21,27 @@ const SNAP = 1; // m
 // Less land of another parcel than this inside the cut is a misfit of the two maps, not a yard.
 const OTHER_MIN = 1.5; // m
 const STEP = 0.25; // m
-// The street's own surfaces from the roadway out (roadways, sidewalks, cycle tracks, parking, a verge): the profile keeps
-// them whole, even where a sidewalk lies on a house's parcel.
-const STREET_CODES = new Set([700, 701, 702, 703, 704, 705, 401, 9704, 9705, 9706, 9707, 9708]);
+// The street's own surfaces from the roadway out (roadways, sidewalks, cycle tracks, parking): the profile keeps them
+// whole, even where a sidewalk lies on a house's parcel. Not green: a front garden is drawn as green by the estimate and
+// by maps without gardens (Hamburg, Klein Flottbeker Weg: 9.4 m of lawn before the villas); a verge on the street's
+// parcel stays anyway.
+const STREET_CODES = new Set([700, 701, 702, 703, 704, 705, 9704, 9705, 9706, 9707, 9708]);
+// A parcel without a use is the street's with this much of the street's own surfaces on it across the cut, or with them
+// on most of it: the edge of a sidewalk a few decimetres over a yard's parcel is the two maps' misfit.
+const SURFACE_MIN = 1; // m
+const VERGE = 4; // m
 
 /**
- * RÚIAN's parcels (an ArcGIS JSON response, rings in lon/lat) in the cut's frame: whether each is the street's land and
- * how the land beyond the street is drawn.
- * @param {object} json
+ * Parcels with their rings in lon/lat (features of { attributes: { street, garden }, geometry: { rings } }; street null where
+ * the cadastre does not say) in the cut's frame.
+ * @param {{ features: Array<object> }} json
  * @param {{ toXY: function }} frame
- * @returns {Array<{ rings: number[][][], bbox: number[], street: boolean, garden: boolean }>}
+ * @returns {Array<{ rings: number[][][], bbox: number[], street: boolean|null, garden: boolean }>}
  */
 export function streetParcels(json, frame) {
   return (json?.features || []).filter((f) => f.geometry?.rings?.length).map((f) => {
-    const kind = Number(f.attributes?.druhpozemkukod), use = Number(f.attributes?.zpusobyvyuzitipozemku);
     const rings = f.geometry.rings.map((r) => r.map(([lon, lat]) => frame.toXY(lon, lat)));
-    return { rings, bbox: bboxOf(rings.flat()), street: STREET_USES.has(use), garden: GARDEN_KINDS.has(kind) || GARDEN_USES.has(use) };
+    return { rings, bbox: bboxOf(rings.flat()), street: f.attributes?.street ?? null, garden: !!f.attributes?.garden };
   });
 }
 
@@ -56,16 +58,41 @@ export function parcelEnd(ctx, { from, to, step }) {
   const { center, normal, runs, parcels } = ctx;
   if (!parcels?.length || step * (to - from) <= 0) return null;
   const runAt = (t) => runs.find((r) => r.s <= t && r.e >= t);
-  // The street's own surfaces next to the roadway stay whole.
+  // The street's own surfaces stay whole, and so does what lies between them and the roadway (a row of trees or a verge
+  // before the sidewalk, on a parcel of its own: Košice, Jelšová and Bardejovská, the measurement of 13. 12. 2026).
   let keep = from;
-  for (let r = runAt(from + step * 0.05); r && STREET_CODES.has(r.code); r = runAt(keep + step * 0.05)) keep = step > 0 ? r.e : r.s;
+  // A verge at the roadway's edge is the street's too, wherever its parcel (Košice, Jelšová: a row of trees by the lane).
+  const verge = runAt(from + step * 0.05);
+  if (verge && isGreen(verge.code) && verge.e - verge.s <= VERGE) keep = step > 0 ? verge.e : verge.s;
+  for (const r of runs) {
+    if (!STREET_CODES.has(r.code)) continue;
+    const far = step > 0 ? r.e : r.s;
+    if (step * (far - keep) > 0 && step * (to - (step > 0 ? r.s : r.e)) > 0) keep = step > 0 ? Math.min(far, to) : Math.max(far, to);
+  }
+  // Without uses, the street's parcels are those under its own surfaces.
+  const at = (t) => parcelAt(parcels, center[0] + normal[0] * t, center[1] + normal[1] * t);
+  const surface = new Map();
+  if (parcels.some((p) => p.street === null) && runs.length) {
+    for (let t = Math.min(...runs.map((r) => r.s)); t <= Math.max(...runs.map((r) => r.e)); t += STEP) {
+      const p = at(t);
+      if (p?.street !== null || !p) continue;
+      const n = surface.get(p) || [0, 0];
+      n[0] += STEP;
+      if (STREET_CODES.has(runAt(t)?.code)) n[1] += STEP;
+      surface.set(p, n);
+    }
+  }
+  const isStreet = (p) => p.street ?? ((n) => !!n && (n[1] >= SURFACE_MIN || n[1] > n[0] / 2))(surface.get(p));
   // Land of another parcel; none where the cadastre has no parcel (a gap is no evidence).
+  // Green on it ends the street only where the parcel is a garden or a house's plot: a lawn or a row of trees beyond
+  // the sidewalk on the town's or the railway's land is the street's verge (the measurement of 13. 12. 2026: Prague,
+  // Podbabská by the railway; Bratislava, Ondreja Štefanka, a lawn parked on; Košice, Jelšová).
   const other = (t) => {
-    const p = parcelAt(parcels, center[0] + normal[0] * t, center[1] + normal[1] * t);
-    return p && !p.street ? p : null;
+    const p = at(t);
+    return p && !isStreet(p) && (p.garden || !isGreen(runAt(t)?.code)) ? p : null;
   };
   let start = null, beyond = null;
-  for (let t = from; step * (to - t) > 0; t += step * STEP) {
+  for (let t = keep; step * (to - t) > 0; t += step * STEP) {
     const p = other(t);
     if (!p) { start = null; continue; }
     if (start === null) { start = t; beyond = p; }

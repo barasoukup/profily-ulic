@@ -10,6 +10,7 @@
 // INSPIRE code in xlink:href, xlink:title (Bizkaia, with trailing spaces) or as text (Álava).
 
 import { inside } from "../places.js";
+import { gmlMembers, gmlValue, gmlRings } from "./shared.js";
 import { askText } from "./shared.js";
 const URI4258 = "http://www.opengis.net/def/crs/EPSG/0/4258";
 // The province codes as in regions-es.json (tools/build_boundaries.mjs, NUTS 3).
@@ -39,19 +40,7 @@ export function foralUrl(code, lat, lon, d) {
     ...(s.srs && { srsName: s.srs }), bbox: `${box.map((v) => +v.toFixed(7)).join(",")},${s.bboxCrs}` })}`;
 }
 
-// The members of a GML answer (wfs:member of WFS 2.0, gml:featureMember of the older form).
-const members = (gml) => String(gml || "").split(/<(?:wfs:member|gml:featureMember)\b[^>]*>/).slice(1);
-// The text of the first element of a local name, also with XML attributes (not an empty one, <x xsi:nil="true"/>).
-const value = (m, tag) => {
-  const v = m.match(new RegExp(`<(?:[\\w.-]+:)?${tag}(?:\\s[^>]*?)?(?<!/)>([^<]*)<`))?.[1]?.trim();
-  return v || null;
-};
 const block = (m, tag) => m.match(new RegExp(`<(?:[\\w.-]+:)?${tag}(?:\\s[^>]*?)?(?<!/)>([\\s\\S]*?)</(?:[\\w.-]+:)?${tag}>`))?.[1] ?? null;
-const ringsGml = (m, lonLat) => [...m.matchAll(/<gml:posList[^>]*>([^<]*)<\/gml:posList>/g)].map((x) => {
-  const v = x[1].trim().split(/\s+/).map(Number), r = [];
-  for (let i = 0; i + 1 < v.length; i += 2) r.push(lonLat ? [v[i], v[i + 1]] : [v[i + 1], v[i]]);
-  return r;
-});
 // The distance in metres from a point to the nearest edge of the rings.
 function edgeDist(rings, lon, lat) {
   const mx = 111320 * Math.cos((lat * Math.PI) / 180), my = 110574;
@@ -69,7 +58,7 @@ function edgeDist(rings, lon, lat) {
 function yearOf(m) {
   const b = block(m, "dateOfConstruction");
   if (b === null) return undefined;
-  const raw = value(b, "beginning") || value(b, "end") || (b.includes("<") ? null : b.trim());
+  const raw = gmlValue(b, "beginning") || gmlValue(b, "end") || (b.includes("<") ? null : b.trim());
   const y = parseInt(String(raw || "").slice(0, 4), 10);
   return y > 1005 && y <= new Date().getFullYear() + 2 ? y : undefined;
 }
@@ -94,17 +83,17 @@ function usesOf(m) {
 // towns/spain.js catastroBuilding, with the cadastre's code for the credit.
 export function foralBuilding(code, gml, lat, lon) {
   const lonLat = !!FORAL[code]?.lonLat;
-  const all = members(gml).map((m) => ({ m, rings: ringsGml(m, lonLat) }));
+  const all = gmlMembers(gml).map((m) => ({ m, rings: gmlRings(m, lonLat) }));
   if (!all.length) return {};
   const here = all.find((b) => b.rings.length && inside(b.rings, lon, lat));
   const b = here || all.slice().sort((p, q) => edgeDist(p.rings, lon, lat) - edgeDist(q.rings, lon, lat))[0];
   const m = b.m;
-  const floors = Number(value(m, "numberOfFloorsAboveGround")) || undefined;
+  const floors = Number(gmlValue(m, "numberOfFloorsAboveGround")) || undefined;
   const built = yearOf(m);
   const uses = usesOf(m);
   // A house with shops below its flats (Gipuzkoa lists commerce first): flats.
   const use = uses.includes("living") ? "living" : uses[0];
-  const dwellings = Number(value(m, "numberOfDwellings") ?? NaN);
+  const dwellings = Number(gmlValue(m, "numberOfDwellings") ?? NaN);
   const living = use === "living";
   const office = use === "office" ? true : undefined;
   const type = use === "industrial" ? "industrial" : living ? (dwellings > 1 ? "apartments" : dwellings === 1 ? "house" : undefined) : office ? "office" : undefined;

@@ -163,16 +163,23 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     the street database: Jičínská in Prague, the fence of PVK's waterworks; `?off=greenfence`). A fence deeper in (a wood
     beyond the verge, Bedľová in Bratislava) leaves "green". Measured: 13 of 673 cuts changed, each a lawn of 0.75–4.9 m
     before a fence.
-    Where no fence is mapped, the cadastre's parcels end the street (countries/<ISO>.js `streetParcels`, so far Czechia with
-    RÚIAN; `derive/parcel-edge.js`; 13. 12. 2026, a user's correction of Vilová in Prague: the street's parcel, ostatní
-    komunikace, ends at the sidewalk, the paving in front of the villa is a parcel of its own; `?off=parcelend`). Beyond
-    the street's own surfaces next to the roadway (roadway, sidewalk, cycle track, parking, a verge, kept whole even where
-    a sidewalk lies on a house's parcel), the profile ends where the cut leaves the street's parcels (silnice, dálnice,
-    ostatní komunikace, ostatní dopravní plocha, zeleň) for at least 1.5 m of another one, on the nearest end of a map's
-    area within 1 m. Water within 3 m beyond that edge ends nothing (a brook on its own parcel). The edge is "garden" for
-    a garden or a house's plot (zahrada, zastavěná plocha a nádvoří, společný dvůr), else green or open by the map.
-    A dragged end is the user's. Measured: 19 of 425 Czech cuts changed, mostly front gardens and yards before houses
-    and courtyards or car parks beyond the street; the estimate's regression against MTVU unchanged.
+    Where no fence is mapped, the cadastre's parcels end the street (countries/<ISO>.js `streetParcels`;
+    `derive/parcel-edge.js`; 13. 12. 2026, a user's correction of Vilová in Prague: the street's parcel, ostatní
+    komunikace, ends at the sidewalk, the paving in front of the villa is a parcel of its own; `?off=parcelend`).
+    The street's parcels: Czechia RÚIAN (silnice, dálnice, ostatní komunikace, ostatní dopravní plocha, zeleň), Germany
+    ALKIS where a state serves it openly (Hamburg, Lower Saxony, North Rhine-Westphalia: Straßenverkehr, Weg, Platz;
+    `towns/germany-alkis.js`), Slovakia ÚGKK's INSPIRE parcels without a use: there a parcel is the street's with 1 m of
+    the street's own surfaces on it across the cut, or with them on most of it (a sidewalk often has a parcel of its own;
+    `towns/slovakia-parcels.js`). The street's own surfaces (roadway, sidewalk, cycle track, parking) stay whole, with
+    whatever lies between them and the roadway, and so does a verge of up to 4 m at the roadway's edge. Beyond them the
+    profile ends where the cut leaves the street's parcels for at least 1.5 m of another one, on the nearest end of a
+    map's area within 1 m. Green ends the street only on a garden or a house's plot (zahrada, zastavěná plocha a
+    nádvoří, společný dvůr; Wohnbaufläche, Fläche gemischter Nutzung): a lawn on the town's or the railway's land is
+    the street's verge. Water within 3 m beyond the edge ends nothing (a brook on its own parcel). The edge is "garden"
+    for a garden or a house's plot, else green or open by the map. A dragged end is the user's. Measured: 51 of 673
+    cuts changed (CZ 20, SK 31, the other states' sample none); 24 changed cuts checked on the orthophoto, the three
+    worse ones (a public lawn or tree row cut off) led to the garden-only rule for green; the estimate's regression
+    against MTVU unchanged.
     A cut through a gap between two houses whose facades lie within 4 m of one line ends on the nearer of those facades
     (`ortho/osm-along.js` `gapFacade`; Bára 4. 12. 2026, Zvolen, Jozefa Kozáčeka; `?off=gapfacade`): a gap of at most 8 m
     (a passage, a lane), or of at most 20 m where a way of OSM runs through it (a side street; a driveway does not count).

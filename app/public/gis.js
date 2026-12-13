@@ -216,13 +216,23 @@ export async function ruianOutlines(bbox) {
     return { type: "area", id: `ruian-${f.attributes?.objectid ?? i}`, from: "RÚIAN", tags: { building: "yes", source: "RÚIAN" }, geometry: outer, holes };
   });
 }
-// RÚIAN's parcels the cut crosses, with their kind of land and use (druh pozemku, způsob využití), for the end of the street at a private parcel
-// (derive/parcel-edge.js). path: the cut's ends as [lon, lat]; asked along the line, so only the parcels on it come back.
+// RÚIAN's parcels the cut crosses, for the end of the street at the edge of its parcels (derive/parcel-edge.js): the
+// street's land by its use (způsob využití: dálnice, silnice, ostatní komunikace, ostatní dopravní plocha, zeleň), a
+// garden or a house's plot by its kind or use (zahrada, zastavěná plocha a nádvoří, společný dvůr; "jiná plocha" is a
+// front yard in Vilová but a housing estate's car park in Karlovy Vary, Konečná: the measurement of 13. 12. 2026).
+// path: the cut's ends as [lon, lat]; asked along the line, so only the parcels on it come back.
 const RUIAN_PARCELS = "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Prohlizeci_sluzba_nad_daty_RUIAN/MapServer/5/query";
-export const ruianParcels = (path) => query(RUIAN_PARCELS, {
-  geometry: JSON.stringify({ paths: [path] }), geometryType: "esriGeometryPolyline", inSR: "4326", outSR: "4326",
-  spatialRel: "esriSpatialRelIntersects", outFields: "druhpozemkukod,zpusobyvyuzitipozemku", returnGeometry: "true", f: "json",
-});
+const RUIAN_STREET_USES = new Set([15, 16, 17, 18, 19]), RUIAN_GARDEN_KINDS = new Set([5, 13]), RUIAN_GARDEN_USES = new Set([12]);
+export async function ruianParcels(path) {
+  const json = await query(RUIAN_PARCELS, {
+    geometry: JSON.stringify({ paths: [path] }), geometryType: "esriGeometryPolyline", inSR: "4326", outSR: "4326",
+    spatialRel: "esriSpatialRelIntersects", outFields: "druhpozemkukod,zpusobyvyuzitipozemku", returnGeometry: "true", f: "json",
+  });
+  return { features: (json.features || []).map((f) => {
+    const kind = Number(f.attributes?.druhpozemkukod), use = Number(f.attributes?.zpusobyvyuzitipozemku);
+    return { geometry: f.geometry, attributes: { street: RUIAN_STREET_USES.has(use), garden: RUIAN_GARDEN_KINDS.has(kind) || RUIAN_GARDEN_USES.has(use) } };
+  }) };
+}
 // OSM's elements with RÚIAN's buildings: "first" (the app) RÚIAN's outlines and OSM's buildings only where none of
 // RÚIAN's lies under them (their middle in none); "fill" only the RÚIAN outlines no OSM building overlaps.
 export function withBuildings(osm, outlines, mode = "fill") {
