@@ -262,7 +262,7 @@ export function splitRoadway(run, ctx) {
   let left = inner - lanesTotal * MIN_LANE;
   const fits = (side, w) => left >= w - 1e-9 && clear[side] >= w - 0.1;
   const take = (side, w) => { left -= w; clear[side] -= w; };
-  const shared = pair ? null : advisoryShare([sideL, sideR], left, isOnewayTags(tags) || tags.junction === "roundabout", [bikeAt(sideL, "L", parked), bikeAt(sideR, "R", parked)]);
+  const shared = pair ? null : advisoryShare([sideL, sideR], left - parkedByOsm(sideL, sideR, parked), isOnewayTags(tags) || tags.junction === "roundabout", [bikeAt(sideL, "L", parked), bikeAt(sideR, "R", parked)]);
   for (const [side, st] of [["L", sideL], ["R", sideR]].filter(([, x]) => x.bike)) {
     const w = pair ?? shared ?? bikeAt(st, side, parked);
     if (fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); }

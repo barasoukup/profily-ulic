@@ -264,10 +264,10 @@ export function keepRuns(ctx) {
   if (kept.at(-1).e < runs[hi].e - 0.05) edges.left = "open";
   if (Math.abs(kept[0].s - fenceR) < 0.06) edges.right = "fence";
   if (Math.abs(kept.at(-1).e - fenceL) < 0.06) edges.left = "fence";
-  if (parcelR && Math.abs(kept[0].s - parcelR.t) < 0.06) edges.right = parcelR.edge;
-  if (parcelL && Math.abs(kept.at(-1).e - parcelL.t) < 0.06) edges.left = parcelL.edge;
-  // The parcels that ended the profile are credited (app/cut-core.js).
-  if (ctx.parcels && (parcelR || parcelL)) ctx.parcels.ended = true;
+  // The parcels are credited (app/cut-core.js) only where they ended the profile, not where the reach or a fence came first
+  // (the review of 14. 12. 2026).
+  if (parcelR && Math.abs(kept[0].s - parcelR.t) < 0.06) { edges.right = parcelR.edge; if (ctx.parcels) ctx.parcels.ended = true; }
+  if (parcelL && Math.abs(kept.at(-1).e - parcelL.t) < 0.06) { edges.left = parcelL.edge; if (ctx.parcels) ctx.parcels.ended = true; }
   // A strip under FENCE_SLIVER between the sidewalk and the fence (the fence base, a kerb) joins its neighbour.
   if (edges.left === "fence" && kept.length > 1 && kept.at(-1).e - kept.at(-1).s < FENCE_SLIVER) { kept.at(-2).e = kept.at(-1).e; kept.pop(); }
   if (edges.right === "fence" && kept.length > 1 && kept[0].e - kept[0].s < FENCE_SLIVER) { kept[1].s = kept[0].s; kept.shift(); }

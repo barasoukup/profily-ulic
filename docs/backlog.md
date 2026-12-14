@@ -234,6 +234,25 @@ Co rozhodne Bára, je označeno **(Bára)**.
   ve vrstvě water), takže by se musela přidat vrstva a přestavět dlaždice všech států. Databáze zatím používá vlastní
   zálohu `lib/edge-land.mjs`.
 
+- **Hlášení návštěvníků 13.–14. 12. 2026 (posouzená přes API, `node logging/reports.mjs 20 --judge`):**
+  - *Washington, L Street NW* (`#cut=38.903736,-77.042550,-89.7,22.0,22.0,696737929`): chráněný cyklopruh s bufferem
+    u severní obruby chybí. V OSM je `cycleway:left=separate` a samostatná `highway=cycleway` (1328182424) leží asi 7,7 m
+    od osy, tedy uvnitř vozovky z mapy povrchů; profil ji nevezme a ukazuje 3 pruhy, parkování a chodník. Samostatná
+    cyklostezka uvnitř změřené vozovky by měla být pruhem pro kola (s bufferem), ne zahozena.
+  - *Washington, 16th Street NW* (`…,367152826`): západní pruh je ráno autobusový (`lanes:psv:backward:conditional=1 @
+    (Mo-Fr 07:00-09:30)`, `cycleway:left=share_busway`), mimo špičku se tam parkuje. Aplikace kreslí jen parkování;
+    časově omezený bus pruh (a sdílení s koly) by měl být aspoň poznámkou nebo pruhem „bus / parkování“.
+  - *Washington, Connecticut Ave NW* (`…,382852845`): zeleň 2,1 m mezi parkováním a chodníkem je podle návštěvníka
+    mnohem užší; parkování je ve špičce zakázané (časové podmínky nemodelujeme). Šířku zeleně ověřit proti mapě povrchů.
+  - *Nice, Rue Parmentier* (`#cut=43.713775,7.258069,87.4,22.0,22.0,38150954`): vpravo není chodník. OSM má
+    `sidewalk=left`, `oneway=yes`, přesto profil kreslí chodník 2,95 m i vpravo; zjistit, odkud se vzal (zbytek do fasády?).
+  - *Stuttgart, Mozartstraße* a *Magdeburg, Lassallestraße*: výšky domů špatně (terén nemodelujeme); *Utrecht, Bertha von
+    Suttnerlaan*: `roof:levels` se zřejmě přičítá k `building:levels` jako plná podlaží (1 + 2 v podkroví nakresleno jako
+    3 + střecha). Ověřit v kresbě domů.
+  - Starší hlášení (listopad) posouzená tamtéž: „wall“ místo vozovky (Rybova v HK, Plumlovská, „230“), nadchod jako zeď
+    (Na Klaudiánce), 4 tramvajové pásy u výhybek (Smetanovo nábř.), Devětsilová bez dat. Přehrát současným kódem, co
+    z toho ještě platí.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).

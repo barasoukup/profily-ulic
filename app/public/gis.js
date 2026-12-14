@@ -223,11 +223,17 @@ export async function ruianOutlines(bbox) {
 // path: the cut's ends as [lon, lat]; asked along the line, so only the parcels on it come back.
 const RUIAN_PARCELS = "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Prohlizeci_sluzba_nad_daty_RUIAN/MapServer/5/query";
 const RUIAN_STREET_USES = new Set([15, 16, 17, 18, 19]), RUIAN_GARDEN_KINDS = new Set([5, 13]), RUIAN_GARDEN_USES = new Set([12]);
+// One request of 8 s and no retry, like the other states' parcels (towns/shared.js askJson; the review of 14. 12. 2026: the
+// retries of getJSON held every Czech click up to 25 s when ČÚZK hangs, for a refinement).
 export async function ruianParcels(path) {
-  const json = await query(RUIAN_PARCELS, {
+  const params = new URLSearchParams({
     geometry: JSON.stringify({ paths: [path] }), geometryType: "esriGeometryPolyline", inSR: "4326", outSR: "4326",
     spatialRel: "esriSpatialRelIntersects", outFields: "druhpozemkukod,zpusobyvyuzitipozemku", returnGeometry: "true", f: "json",
   });
+  const res = await fetch(`${RUIAN_PARCELS}?${params}`, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error(`cuzk ${res.status}`);
+  const json = await res.json();
+  if (json.error) throw new Error(`cuzk ${json.error.code}`);
   return { credit: "cuzk", features: (json.features || []).map((f) => {
     const kind = Number(f.attributes?.druhpozemkukod), use = Number(f.attributes?.zpusobyvyuzitipozemku);
     return { geometry: f.geometry, attributes: { street: RUIAN_STREET_USES.has(use), garden: RUIAN_GARDEN_KINDS.has(kind) || RUIAN_GARDEN_USES.has(use) } };

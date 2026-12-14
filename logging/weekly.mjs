@@ -28,12 +28,13 @@ function loadRows() {
 }
 
 const { cuts, edits } = loadRows();
-// The rows of edits carry no state, reach or way (the page logs them with the cut): taken from the cut of the same visit.
+// The rows of edits carry no state, reach or way (the page logs them with the cut): taken from the matching cut of the same
+// visit, the visit's last state only when no cut matches (the review of 14. 12. 2026: a visit through two states).
 const stateOfVisit = new Map(cuts.filter((c) => c.session && c.country).map((c) => [c.session, c.country]));
 const cutOfEdit = (r) => cuts.find((c) => c.session === r.session && Math.abs(c.lat - r.lat) < 2e-5 && Math.abs(c.lon - r.lon) < 2e-5 && c.reach_left != null);
 const rows = edits.flatMap((r) => {
   try { const c = r.reach_left == null ? cutOfEdit(r) : null;
-  return [{ ...r, ...(c && { reach_left: c.reach_left, reach_right: c.reach_right, way_id: c.way_id, highway: c.highway }), country: r.country || stateOfVisit.get(r.session) || "", ...eventNow({ kind: "edits", detail: r.detail, city: r.city, profile: JSON.parse(r.profile) }) }]; } catch { return []; }
+  return [{ ...r, ...(c && { reach_left: c.reach_left, reach_right: c.reach_right, way_id: c.way_id, highway: c.highway }), country: r.country || c?.country || cutOfEdit(r)?.country || stateOfVisit.get(r.session) || "", ...eventNow({ kind: "edits", detail: r.detail, city: r.city, profile: JSON.parse(r.profile) }) }]; } catch { return []; }
 });
 const editsOk = rows.filter((r) => r.profile?.before?.s && r.profile?.after?.s);
 const judgeArg = process.argv.find((a) => a === "--judge" || a.startsWith("--judge="));
