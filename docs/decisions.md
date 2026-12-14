@@ -93,6 +93,12 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   v Utrechtu). Na sample-more se změnilo 17 řezů, soudce z ortofota (Claude přes API) 14 z nich posoudil: hůř 11, lépe 1,
   stejně 1, nejisté 1. Erf je většinou úzký dlážděný pás u fasády, ne zahrada. Erf je zase dvůr, přes který profil jde
   k domu; Terschelling zůstává v backlogu.
+- `?off=aiwalkno` (14. 12. 2026): strana, kde podle OSM chodník není (`sidewalk=left` na druhé straně), nedostala
+  chodník ani od modelu povrchů, jen zpevněnou plochu (hlášení návštěvníka, Nice, Rue Parmentier). Změnilo se 10 řezů,
+  soudce z ortofota: hůř 2 (Trnava, Špačinská cesta, a Zvolen, Lučenecká cesta: chodník tam je, OSM ho jen nemá u ulice),
+  lépe 1, stejně 7. OSM „bez chodníku“ často znamená chodník zakreslený zvlášť. Rue Parmentier zůstává v backlogu.
+- `?off=parcelstrip` (14. 12. 2026): zpevněný pás užší než 3 m mezi hranicí parcely a domem zůstal ulici, nebyl zahradou.
+  Na žádném vzorku nic nezměnil; Rue Parmentier končila zahradou jen spolu s `aiwalkno`.
 
 ### Odvození profilu (`derive.js`)
 
