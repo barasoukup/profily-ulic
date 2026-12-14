@@ -64,6 +64,24 @@ test("a separate cycle track over an estimated edge lane goes to the edge (Berli
   assert.equal(carveCycleways(read, [{ at: 7, tags: { highway: "cycleway" } }]), 0);
 });
 
+test("a map's narrow parking with a separate OSM cycle track in it is that track (L Street, parktrack)", async () => {
+  const { carveCycleways } = await import("../app/public/derive/adjust.js");
+  const seg = (type, width, source) => ({ type, width, source });
+  const s = [seg("sidewalk", 4, "dtm"), seg("parking", 3.53, "dtm"), seg("lane", 3.3, "dtm"), seg("lane", 3.3, "dtm")];
+  assert.equal(carveCycleways(s, [{ at: 5.5, tags: { highway: "cycleway" } }]), 1);
+  assert.deepEqual(s.map((x) => x.type), ["sidewalk", "cycle_track", "lane", "lane"]);
+  // Wider than 4 m, a path open to bicycles, or a track the map has a metre off: the parking stays.
+  const wide = [seg("sidewalk", 4, "dtm"), seg("parking", 5, "dtm"), seg("lane", 3.3, "dtm")];
+  carveCycleways(wide, [{ at: 6, tags: { highway: "cycleway" } }]);
+  assert.equal(wide[1].type, "parking");
+  const path = [seg("sidewalk", 4, "dtm"), seg("parking", 3, "dtm"), seg("lane", 3.3, "dtm")];
+  carveCycleways(path, [{ at: 5.5, tags: { highway: "footway", bicycle: "designated" } }]);
+  assert.equal(path[1].type, "parking");
+  const had = [seg("sidewalk", 4, "dtm"), seg("cycle_track", 2, "dtm"), seg("parking", 2.5, "dtm"), seg("lane", 3.3, "dtm")];
+  carveCycleways(had, [{ at: 6.5, tags: { highway: "cycleway" } }]);
+  assert.deepEqual(had.map((x) => x.type), ["sidewalk", "cycle_track", "parking", "lane"]);
+});
+
 test("a Berlin median under an OSM lawn is green, without the image (Müllerstraße)", async () => {
   const { medianGapsByImage } = await import("../app/public/ortho/estimate-info.js");
   const rect = (y0, y1) => [[[-20, y0], [20, y0], [20, y1], [-20, y1], [-20, y0]]];

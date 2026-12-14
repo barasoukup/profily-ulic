@@ -38,9 +38,11 @@ export async function alkisParcels(path) {
   const answers = await Promise.all(asked.map((s) => askText(`${s.url}?${new URLSearchParams({
     service: "WFS", version: "2.0.0", request: "GetFeature", typeNames: s.type || "ave:Nutzung", count: "200",
     bbox: `${box[1]},${box[0]},${box[3]},${box[2]},urn:ogc:def:crs:EPSG::4326`, srsName: s.srs || "urn:ogc:def:crs:EPSG::4326",
-  })}`, 8000, `ALKIS ${s.id}`).catch((err) => { console.warn(err.message); return ""; })));
-  const credit = asked.find((s, i) => gmlMembers(answers[i]).length)?.id.toLowerCase();
-  return { credit, features: answers.flatMap((gml, i) => gmlMembers(gml).map((m) => {
+  })}`, 8000, `ALKIS ${s.id}`).catch((err) => { console.warn(err.message); return null; })));
+  const credit = asked.find((s, i) => answers[i] && gmlMembers(answers[i]).length)?.id.toLowerCase();
+  // failed: a Land did not answer; the parcels of the others still serve this cut, but the session does not keep them
+  // (cut-core.js parcelsOf; Fable's review of 14. 12. 2026: one timeout left the cut without parcels until a reload).
+  return { credit, failed: answers.includes(null) || undefined, features: answers.flatMap((gml, i) => gmlMembers(gml || "").map((m) => {
     const use = asked[i].type ? null : plain(gmlValue(m, "nutzart"));
     const attributes = use === null ? { street: null } : { street: STREET.has(use), garden: GARDEN.has(use) };
     return { attributes, geometry: { rings: gmlRings(m, !!asked[i].lonLat) } };

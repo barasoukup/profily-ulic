@@ -166,16 +166,18 @@ export function carveCycleways(segments, cross = []) {
     // A strip a map calls parking at the kerb, with a separate cycle track of OSM running in it, is that track with its
     // buffer (a visitor's report of 14. 12. 2026, L Street in Washington: the planimetrics' 3 m of parking at the north kerb
     // are the protected cycle lane with its posts; OSM's highway=cycleway lies in it, the street tags cycleway:left=separate).
-    // Only up to PARK_TRACK wide (a wider one holds the parking too). ?off=parktrack: the parking, as before.
-    if (part.type === "parking" && part.width <= PARK_TRACK && part.source !== "osm" && !ORTHO_P.off?.has("parktrack")) {
+    // Only up to PARK_TRACK wide (a wider one holds the parking too), only for a highway=cycleway (not a path or footway
+    // open to bicycles), and not where a bicycle part lies within 2 m already (a track the map has, the OSM line a metre off
+    // it: Fable's review of 14. 12. 2026). ?off=parktrack: the parking, as before.
+    let y = 0;
+    const near = segments.some((s) => { const s0 = y; y += s.width; return BIKE_PARTS.has(s.type) && s0 - 2 < c.at && c.at < y + 2; });
+    if (part.type === "parking" && part.width <= PARK_TRACK && part.source !== "osm" && c.tags?.highway === "cycleway" && !near && !ORTHO_P.off?.has("parktrack")) {
       segments.splice(i, 1, { type: "cycle_track", width: part.width, source: "osm" });
       n++; continue;
     }
     // Green a map measured stays green (Ostrava, Na Jízdárně: the technical map's 2.15 m strip); a measured paved area
     // may hold the cycle track (Wolkerova: the passport's "other" area).
     if (!CARVE_BIKE.has(part.type) || (part.type === "green" && ["dtm", "passport"].includes(part.source))) continue;
-    let y = 0;
-    const near = segments.some((s) => { const s0 = y; y += s.width; return BIKE_PARTS.has(s.type) && s0 - 2 < c.at && c.at < y + 2; });
     if (near) continue;
     const w = Math.min(part.width, parseFloat(String(c.tags.width || "").replace(",", ".")) || (c.tags.oneway === "yes" ? 2 : 2.5));
     let a = Math.max(x, Math.min(c.at - w / 2, x + part.width - w)), b = a + w;

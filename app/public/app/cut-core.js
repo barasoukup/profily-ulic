@@ -24,6 +24,7 @@ import { ruianBuilding, ruianOutlines, ruianParcels, withBuildings } from "../gi
 import { streetParcels } from "../derive/parcel-edge.js";
 import { alkisParcels } from "../towns/germany-alkis.js";
 import { skParcels } from "../towns/slovakia-parcels.js";
+import { cachedBy } from "../towns/shared.js";
 import { frParcels, esParcels, nlParcels } from "../towns/parcels.js";
 import { city, country, setCity, cityAt, closedAt, countryOfCity } from "../city.js";
 import { ensurePlace } from "../late.js";
@@ -234,15 +235,15 @@ export async function cutLayers(cut) {
 // The sources of the cut at once (the surface map, its lines, the parking, the paid zone, the tram bed's and the lanes'
 // orthophoto) and what is read from them in the cut's frame.
 // The parcels of a cut kept for the session (at most 30 cuts): the same cut drawn again (a reload of the profile, Stav after
-// Návrh, a language switch) does not ask the cadastre again (the review of 14. 12. 2026). A failed answer is not kept.
+// Návrh, a language switch) does not ask the cadastre again (the review of 14. 12. 2026). A failed answer is not kept: one
+// that threw, or one marked failed (ALKIS: a Land that did not answer, the others' parcels still used for this cut).
 const parcelMemo = new Map();
 function parcelsOf(source, ends) {
   const key = `${source.name}|${ends.flat().map((v) => v.toFixed(7)).join(",")}`;
-  if (!parcelMemo.has(key)) {
-    if (parcelMemo.size >= 30) parcelMemo.delete(parcelMemo.keys().next().value);
-    parcelMemo.set(key, source(ends).catch((err) => { parcelMemo.delete(key); throw err; }));
-  }
-  return parcelMemo.get(key);
+  return cachedBy(parcelMemo, key, () => source(ends).then((r) => {
+    if (r?.failed) parcelMemo.delete(key);
+    return r;
+  }));
 }
 async function readSources(cx) {
   const { bbox, frame, dir, half } = cx;
