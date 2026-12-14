@@ -257,6 +257,16 @@ Co rozhodne Bára, je označeno **(Bára)**.
     a předzahrádky), *Plumlovská* (`…,147370036`: jen zeleň a pruhy, chybí parkování, stromořadí a chodníky).
     Smetanovo nábř. (4 tramvajové pásy u výhybek) se v přehrávce nenačetlo, ověřit.
 
+- **Kontrola Fable 14. 12. 2026 (neblokující):**
+  - `parktrack` (`derive/adjust.js`, `carveCycleways`): stání do 4 m se změní na stezku, i když stezka vedle už je
+    (linie OSM o metr vedle by z pražského stání udělala druhou stezku). Doplnit podmínku „žádný cyklistický pás do 2 m“,
+    unit test a bod v `docs/profile-derivation.md`. Na vzorcích se zatím nic nezměnilo.
+  - Paměť parcel (`app/cut-core.js`): ALKIS chybu WFS spolkne a vrátí prázdno, které se zapamatuje. Po timeoutu je řez
+    do obnovení stránky bez parcel. Rozlišit chybu od prázdného výsledku.
+  - `germany-alkis.js`: řez se středem v Berlíně, Hamburku nebo Brémách se ptá jen městského státu, vnější strana přes
+    hranici zůstane bez parcel (vědomý kompromis).
+  - `evaluation/ortho-judge/street-photos.mjs`: nepovedené stažení fotky se zapamatuje jako „bez fotky“.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).

@@ -32,13 +32,16 @@ const items = [];
 for (const id of ids) {
   const o = JSON.parse(fs.readFileSync(path.join(dir, `${id}.json`), "utf8")), segs = o.existing?.segments;
   if (!segs?.length || !o.cut) continue;
-  const span = o.cut.span || o.cut.reach || { left: 22, right: 22 };
+  const reach = o.cut.span || o.cut.reach || { left: 22, right: 22 };
   const total = segs.reduce((a, s) => a + s.width, 0);
-  // The strips are laid from A over the span (their sum is the span less rounding); the ticks are their inner boundaries.
-  const ticks = segs.slice(0, -1).reduce((a, s) => [...a, (a.at(-1) || 0) + s.width], []).map((d) => d * (span.left + span.right) / (total || 1));
+  // The line is the profile itself: its strips' sum, split about the clicked point as the cut's reach is (a footpath of 1.5 m
+  // in a reach of 43 m was drawn 43 m long, and the judge took the gardens under it for the profile; 127 of 806 cuts differ by
+  // more than 2 m). The ticks are the strips' inner boundaries from A.
+  const k = total / (reach.left + reach.right || 1), span = { left: reach.left * k, right: reach.right * k };
+  const ticks = segs.slice(0, -1).reduce((a, s) => [...a, (a.at(-1) || 0) + s.width], []);
   const text = `Place: ${stateOf(o.cut)}, ${o.cut.city || "?"}, ${o.title || "unnamed"} (${o.cut.kind || "?"}).\nProfile A→B: ${segs.map((s) => `${s.type}${s.dir ? ` ${s.dir}` : ""} ${s.width} m`).join(", ")}; end A: ${o.existing.edges?.left ?? "–"}, end B: ${o.existing.edges?.right ?? "–"}; ${total.toFixed(2)} m in all.`;
   const photos = PHOTOS ? async () => (await streetPhotos(o.cut)).map((p) => ({ caption: `Street photo looking ${p.way === "along" ? "along the street direction (end A on the left)" : "back against it (end A on the right)"}, ${p.year}${p.pano ? ", panorama" : ""}, ${p.d} m from the cut:`, type: "image/jpeg", data: p.jpg })) : null;
-  items.push({ key: `${id}|${JSON.stringify(o.existing.segments)}|${o.existing.edges?.left}|${o.existing.edges?.right}${PHOTOS ? "|photos" : ""}`, id, o, extra: photos,
+  items.push({ key: `${id}|${JSON.stringify(o.existing.segments)}|${o.existing.edges?.left}|${o.existing.edges?.right}${PHOTOS ? "|photos" : ""}${Math.abs(reach.left + reach.right - total) > 2 ? "|line2" : ""}`, id, o, extra: photos,
     cut: { lat: o.cut.lat, lon: o.cut.lon, bearing: o.cut.bearing, city: o.cut.city, source: o.cut.sources?.orthoCity },
     lines: [{ left: Math.min(span.left, HALF - 1), right: Math.min(span.right, HALF - 1), color: "rgba(0,230,255,1)", width: 3, letters: true, ticks: span.left <= HALF - 1 && span.right <= HALF - 1 ? ticks : [] }], text });
 }
