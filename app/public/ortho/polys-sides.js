@@ -72,7 +72,7 @@ function addSidewalkOf(cx, side, sg) {
   // the kerb) or by the map's symbol in it. Without such lines a sidewalk from the kerb as before.
   const roadGreen = (() => { if (!k.cols) return 0; const g = []; for (let i = k.cols.ti(o.own.t - 1.5); i <= k.cols.ti(o.own.t + 1.5); i++) if (i >= 0 && i < k.cols.nt && Number.isFinite(k.cols.green[i])) g.push(k.cols.green[i]); return g.length ? g.reduce((x, y) => x + y, 0) / g.length : 0; })();
   const cuts = says === "no" ? [] : edgeT.filter((t) => sg * (t - kerb) >= 1 && sg * (far - t) > 0.5).sort((x, y) => sg * (x - y));
-  const sc = { side, sg, kerb, far, span, swEnd, roadGreen, cuts, says };
+  const sc = { side, sg, kerb, far, span, swEnd, roadGreen, cuts };
   if (cuts.length) addPiecesByMapLines(cx, sc);
   else if (aiSurf && P.aiWalk) addPiecesByModel(cx, sc);
   else addPiecesByImage(cx, sc);
@@ -120,13 +120,8 @@ function addPiecesByModel(cx, sc) {
   // area (German maps: forecourts and yards of 8–12 m between the sidewalk and the house, the model's "sidewalk"
   // up to the house; the hold-out, Rudolf-Reusch-Straße, Pestalozzistraße).
   const lim = kerb + sg * SIDEWALK_MAX;
-  // A side OSM says has no sidewalk (sidewalk=left on the other one, sidewalk:right=no) gets none from the model either: its
-  // paving is a paved area (a visitor's report of 13. 12. 2026, Rue Parmentier in Nice: cars park at the facades on the side
-  // without one, the model drew a sidewalk of 2.9 m). ?off=aiwalkno: the model's sidewalk, as before.
-  const noWalk = sc.says === "no" && !P.off?.has("aiwalkno");
   const out = [];
   for (const r of runs) {
-    if (r.c === 702 && noWalk) { out.push({ ...r, c: 1003 }); continue; }
     if (r.c !== 702 || sg * (r.e - lim) <= 0) { out.push(r); continue; }
     if (sg * (r.s - lim) >= 0) { out.push({ ...r, c: 1003 }); continue; }
     out.push({ ...r, e: lim }, { c: 1003, s: lim, e: r.e });
