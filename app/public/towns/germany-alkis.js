@@ -7,7 +7,9 @@
 // class a request): there the street's parcels are those under its own surfaces (parcel-edge.js). Mecklenburg-Vorpommern
 // answered nothing, Bavaria for a fee, others nothing found.
 import { askText, gmlMembers, gmlValue, gmlRings } from "./shared.js";
+import { landsAt, landAt } from "../ortho/regions.js";
 
+const CITY_STATES = new Set(["BE", "HH", "HB"]);
 const STATES = [
   { id: "HH", box: [9.7, 53.39, 10.33, 53.75], url: "https://geodienste.hamburg.de/WFS_HH_ALKIS_vereinfacht" },
   { id: "NI", box: [6.6, 51.29, 11.6, 53.9], url: "https://opendata.lgln.niedersachsen.de/doorman/noauth/alkis_wfs_einfach" },
@@ -25,7 +27,14 @@ const GARDEN = new Set(["wohnbauflaeche", "flaeche gemischter nutzung"]);
 export async function alkisParcels(path) {
   const [[x0, y0], [x1, y1]] = path;
   const box = [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)];
-  const asked = STATES.filter((s) => box[2] >= s.box[0] && box[0] <= s.box[2] && box[3] >= s.box[1] && box[1] <= s.box[3]);
+  // Only the Länder the cut lies in or within about 2 km of (laender.json): the boxes overlap, so Hamburg, Berlin and the
+  // north of NRW asked two states a click, Bremen a neighbour with nothing for it (the review of 14. 12. 2026).
+  // A city state the cut's middle lies in is asked alone (Brandenburg's ring in laender.json has no hole for Berlin).
+  const [mx, my] = [(x0 + x1) / 2, (y0 + y1) / 2];
+  const lands = await landsAt(mx, my).catch(() => null), own = lands && (await landAt(mx, my).catch(() => null));
+  const near = own && CITY_STATES.has(own) ? [own] : lands;
+  const asked = STATES.filter((s) => box[2] >= s.box[0] && box[0] <= s.box[2] && box[3] >= s.box[1] && box[1] <= s.box[3] && (!near || near.includes(s.id)));
+  if (!asked.length) return { credit: undefined, features: [] };
   const answers = await Promise.all(asked.map((s) => askText(`${s.url}?${new URLSearchParams({
     service: "WFS", version: "2.0.0", request: "GetFeature", typeNames: s.type || "ave:Nutzung", count: "200",
     bbox: `${box[1]},${box[0]},${box[3]},${box[2]},urn:ogc:def:crs:EPSG::4326`, srsName: s.srs || "urn:ogc:def:crs:EPSG::4326",
