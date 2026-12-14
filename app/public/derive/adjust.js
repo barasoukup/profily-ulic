@@ -116,6 +116,7 @@ const isCycleWay = (t) => t.highway === "cycleway" || (["path", "footway"].inclu
 // edge, the roadway's estimated shoulders give way first, then its lanes down to LANE_KEEPS. Not over lanes the orthophoto
 // or a map measured, nor where the roadway has no room. ?off=lanetrack: as before.
 const LANE_EST = new Set(["osm", "estimate"]);
+const PARK_TRACK = 4; // m: a map's parking strip at most this wide with an OSM cycle track in it is the track
 function laneTrack(segments, i, x, c) {
   if (ORTHO_P.off?.has("lanetrack") || !LANE_EST.has(segments[i].source)) return false;
   // The roadway around the lane and the side of it that is the outer edge.
@@ -162,6 +163,14 @@ export function carveCycleways(segments, cross = []) {
     if (i < 0) continue;
     const part = segments[i];
     if (part.type === "lane" && laneTrack(segments, i, x, c)) { n++; continue; }
+    // A strip a map calls parking at the kerb, with a separate cycle track of OSM running in it, is that track with its
+    // buffer (a visitor's report of 14. 12. 2026, L Street in Washington: the planimetrics' 3 m of parking at the north kerb
+    // are the protected cycle lane with its posts; OSM's highway=cycleway lies in it, the street tags cycleway:left=separate).
+    // Only up to PARK_TRACK wide (a wider one holds the parking too). ?off=parktrack: the parking, as before.
+    if (part.type === "parking" && part.width <= PARK_TRACK && part.source !== "osm" && !ORTHO_P.off?.has("parktrack")) {
+      segments.splice(i, 1, { type: "cycle_track", width: part.width, source: "osm" });
+      n++; continue;
+    }
     // Green a map measured stays green (Ostrava, Na Jízdárně: the technical map's 2.15 m strip); a measured paved area
     // may hold the cycle track (Wolkerova: the passport's "other" area).
     if (!CARVE_BIKE.has(part.type) || (part.type === "green" && ["dtm", "passport"].includes(part.source))) continue;

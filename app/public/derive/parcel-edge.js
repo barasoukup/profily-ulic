@@ -36,6 +36,10 @@ const SURFACE_MIN = 1; // m
 const VERGE = 4; // m
 // A house's plot: this much of a building on the parcel across the cut.
 const HOUSE_MIN = 2; // m
+// A paved strip narrower than this between the edge and the house's face stays the street's: a forecourt or the paving at a
+// facade on the house's parcel, not a garden (the orthophoto judge, 14. 12. 2026: Dutch strips of 0.9–2.25 m at facades cut
+// off as gardens, 11 of 14 worse; Nice, Rue Parmentier: cars park on it). Vilová's front yard of about 4 m is still cut.
+const FRONT_PAVED = 3; // m
 
 /**
  * Parcels with their rings in lon/lat (features of { attributes: { street, garden }, geometry: { rings } }; street null where
@@ -114,6 +118,9 @@ export function parcelEnd(ctx, { from, to, step }) {
   if (step * (keep - t) > 0) t = keep;
   if (step * (to - t) < OTHER_MIN) return null;
   const next = runAt(t + step * 0.05)?.code;
+  // ?off=parcelstrip: as before.
+  if (!off("parcelstrip") && step * (to - t) < FRONT_PAVED && isBuilding(runAt(to + step * 0.5)?.code)
+    && runs.every((r) => (step > 0 ? r.e <= t || r.s >= to : r.s >= t || r.e <= to) || !isGreen(r.code))) return null;
   if (runs.some((r) => isWater(r.code) && (step > 0 ? r.s < t + WATER_NEAR && r.e > t : r.e > t - WATER_NEAR && r.s < t))) return null;
   return { t, edge: isGarden(beyond) ? "garden" : isGreen(next) ? "green" : "open" };
 }
