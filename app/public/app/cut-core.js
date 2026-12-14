@@ -233,6 +233,17 @@ export async function cutLayers(cut) {
 
 // The sources of the cut at once (the surface map, its lines, the parking, the paid zone, the tram bed's and the lanes'
 // orthophoto) and what is read from them in the cut's frame.
+// The parcels of a cut kept for the session (at most 30 cuts): the same cut drawn again (a reload of the profile, Stav after
+// Návrh, a language switch) does not ask the cadastre again (the review of 14. 12. 2026). A failed answer is not kept.
+const parcelMemo = new Map();
+function parcelsOf(source, ends) {
+  const key = `${source.name}|${ends.flat().map((v) => v.toFixed(7)).join(",")}`;
+  if (!parcelMemo.has(key)) {
+    if (parcelMemo.size >= 30) parcelMemo.delete(parcelMemo.keys().next().value);
+    parcelMemo.set(key, source(ends).catch((err) => { parcelMemo.delete(key); throw err; }));
+  }
+  return parcelMemo.get(key);
+}
 async function readSources(cx) {
   const { bbox, frame, dir, half } = cx;
   let { osm, near } = cx;
@@ -243,7 +254,7 @@ async function readSources(cx) {
   // A late state's own function (USA), else a source by its name.
   const parcelSource = typeof country.streetParcels === "function" ? country.streetParcels
     : { ruian: ruianParcels, alkis: alkisParcels, ugkk: skParcels, fr: frParcels, es: esParcels, nl: nlParcels }[country.streetParcels];
-  const parcelsAsked = parcelSource && !cx.layersOnly && !ORTHO_P.off?.has("parcelend") ? parcelSource(cutEnds) : null;
+  const parcelsAsked = parcelSource && !cx.layersOnly && !NO_MAP && !ORTHO_P.off?.has("parcelend") ? parcelsOf(parcelSource, cutEnds) : null;
   const [m, k, pk, z, o, li, pc] = await Promise.allSettled([
     // The zone file is local (and loaded once), so knowing the zone first costs nothing.
     sources.mtvu(bbox, near.way.tags, near.way), sources.linie(bbox), zone.then((inZone) => sources.parkovani(bbox, inZone)), zone,
@@ -255,7 +266,7 @@ async function readSources(cx) {
     LANES_ORTHO && !cx.layersOnly ? laneImage({ frame, dir, t0: -Math.min(half, ORTHO_HALF), t1: Math.min(half, ORTHO_HALF), source: city.laneOrtho || country.laneOrtho }) : null,
     parcelsAsked,
   ]);
-  if (pc.status === "rejected") console.warn("RÚIAN parcels", pc.reason);
+  if (pc.status === "rejected") console.warn("parcels", pc.reason);
   const parcels = pc.status === "fulfilled" && pc.value && !NO_MAP ? streetParcels(pc.value, frame) : [];
   cx.parcels = Object.assign(parcels, { credit: pc.value?.credit });
   const ortho = o.status === "fulfilled" ? o.value : null;
