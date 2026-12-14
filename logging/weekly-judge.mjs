@@ -43,7 +43,8 @@ async function collect(client, dir, pending) {
   return true;
 }
 
-// The shared run of a judge by the Batch API: items [{ key, cut: { lat, lon, bearing, city }, lines, text }] (key: what makes an
+// The shared run of a judge by the Batch API: items [{ key, cut: { lat, lon, bearing, city }, lines, text, extra? }] (extra: an
+// async function giving more pictures [{ caption, type, data }] put after the orthophoto; key: what makes an
 // answer stale when it changes); a batch at a time in `dir`, waited for up to `wait` minutes. Returns Map key → answer so far.
 // At most 150 images a batch (about 0.8 MB each in base64; the limit of a batch is 256 MB), the rest go with the next run.
 export async function judgeBatch(items, { dir, system, schema, wait = 60, maxTokens = 8000 }) {
@@ -61,9 +62,13 @@ export async function judgeBatch(items, { dir, system, schema, wait = 60, maxTok
     const png = await orthoImage(it.cut, it.lines).catch((e) => console.error(`judge: no orthophoto at ${it.cut.city}: ${e.message}`));
     if (!png) continue;
     fs.writeFileSync(path.join(dir, `${id}.png`), png);
+    // More pictures after the orthophoto (street-level photos: evaluation/ortho-judge/street-photos.mjs), each with its caption.
+    const extra = it.extra ? await it.extra().catch((e) => { console.error(`judge: no photos at ${it.cut.city}: ${e.message}`); return []; }) : [];
     keys[id] = it.key;
     requests.push({ custom_id: id, params: { model: MODEL, max_tokens: maxTokens, system, output_config: { format: { type: "json_schema", schema } },
-      messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/png", data: png.toString("base64") } }, { type: "text", text: it.text }] }] } });
+      messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/png", data: png.toString("base64") } },
+        ...extra.flatMap((x) => [{ type: "text", text: x.caption }, { type: "image", source: { type: "base64", media_type: x.type, data: x.data.toString("base64") } }]),
+        { type: "text", text: it.text }] }] } });
   }
   if (requests.length) {
     const batch = await client.messages.batches.create({ requests });
@@ -98,15 +103,18 @@ export async function judgeCorrections(corrections, { wait = 60 } = {}) {
 // The visitors' reports (the button "Nahlásit chybu", reports.mjs --judge; Bára 14. 12. 2026): the visitor's own words, the
 // profile the app showed and the cut on its orthophoto; Claude says whether the report holds, what in the data or the derivation
 // probably causes it and what to check in OSM, in Czech for Bára.
-const REPORT_SYSTEM = `You help the developer of a web app that derives street cross-sections from open data (OpenStreetMap, cadastre, building footprints, an aerial orthophoto). A profile lists the strips of a street from end A to end B, each a type and a width in metres (lane, parking, sidewalk, cycle_lane, cycle_track, bus_lane, tram, green, tree_row, paved_area, …), and what ends it at each end (building, fence, garden, green, open, car_park, water). A visitor reported a problem with the profile at a cut, in their own words and language. On the image (north up, ${2 * HALF} m across) the cyan line is the cut through the clicked point (the yellow dot), drawn as far as the app searched for the street's ends; A is its end to the left of the street's direction. Things the photo cannot show (time-limited bus lanes, parking bans at rush hour, building heights) are judged by whether the report is plausible and what data the app would need. Answer in Czech: verdict "visitor" (the report points at a real error of the app), "partly", "app" (the profile is right, or the report asks for something the app does not model), or "unsure" (neither the photo nor the text tells). reason: one or two sentences on what the photo shows at the reported part. cause: what in the data or derivation probably causes it (e.g. "the buffer of cycleway:left:buffer is not read", "a busway:right=lane with a time condition is drawn as a car lane"). check: what to look at in OSM or the app to confirm (tags of the way, a layer); empty if nothing. backlog: one line for the developer's backlog: the place, what the app does wrong, the likely cause; empty when the app was right.`;
+const REPORT_SYSTEM = `You help the developer of a web app that derives street cross-sections from open data (OpenStreetMap, cadastre, building footprints, an aerial orthophoto). A profile lists the strips of a street from end A to end B, each a type and a width in metres (lane, parking, sidewalk, cycle_lane, cycle_track, bus_lane, tram, green, tree_row, paved_area, …), and what ends it at each end (building, fence, garden, green, open, car_park, water). A visitor reported a problem with the profile at a cut, in their own words and language. On the image (north up, ${2 * HALF} m across) the cyan line is the cut through the clicked point (the yellow dot), drawn as far as the app searched for the street's ends; A is its end to the left of the street's direction. Things the photo cannot show (time-limited bus lanes, parking bans at rush hour, building heights) are judged by whether the report is plausible and what data the app would need. Street-level photos may follow the orthophoto, captioned with their direction and year: use them for what cannot be seen from above. Answer in Czech: verdict "visitor" (the report points at a real error of the app), "partly", "app" (the profile is right, or the report asks for something the app does not model), or "unsure" (neither the photo nor the text tells). reason: one or two sentences on what the photo shows at the reported part. cause: what in the data or derivation probably causes it (e.g. "the buffer of cycleway:left:buffer is not read", "a busway:right=lane with a time condition is drawn as a car lane"). check: what to look at in OSM or the app to confirm (tags of the way, a layer); empty if nothing. backlog: one line for the developer's backlog: the place, what the app does wrong, the likely cause; empty when the app was right.`;
 const REPORT_SCHEMA = { type: "object", properties: { verdict: { type: "string", enum: ["visitor", "app", "partly", "unsure"] }, reason: { type: "string" }, cause: { type: "string" }, check: { type: "string" }, backlog: { type: "string" } }, required: ["verdict", "reason", "cause", "check", "backlog"], additionalProperties: false };
 
 // rows: the report rows as reports.mjs reads them, with p = the report's profile ({ text, topics, computed, existing, corrected }).
 // Returns Map row key (ts|lat|lon) → answer so far.
 export async function judgeReports(rows, { wait = 60 } = {}) {
   const items = rows.filter((r) => r.lat != null && r.p?.existing?.s).map((r) => ({
-    key: `${r.ts}|${r.lat}|${r.lon}|${r.p.text || ""}`, row: r,
+    key: `${r.ts}|${r.lat}|${r.lon}|${r.p.text || ""}|photos`, row: r,
     cut: { lat: +r.lat, lon: +r.lon, bearing: +r.bearing, city: r.city }, lines: reachLine(r),
+    // Street photos where Mapillary has them (lanes, bus lanes, sidewalks: what the reports are mostly about).
+    extra: async () => (await (await import("../evaluation/ortho-judge/street-photos.mjs")).streetPhotos({ lat: +r.lat, lon: +r.lon, bearing: +r.bearing }))
+      .map((p) => ({ caption: `Street photo looking ${p.way === "along" ? "along the street direction (end A on the left)" : "back against it (end A on the right)"}, ${p.year}${p.pano ? ", panorama" : ""}, ${p.d} m from the cut:`, type: "image/jpeg", data: p.jpg })),
     text: `Place: ${stateOf({ lat: +r.lat, lon: +r.lon, city: r.city })}, ${r.city || "?"}, ${r.street || "unnamed"}.\nThe visitor's topics: ${(r.p.topics || []).join(", ") || "none"}.\nThe visitor wrote: "${r.p.text || ""}"\nProfile ${r.p.corrected ? "after the visitor's own correction" : "the app showed"} A→B: ${profile(r.p.existing)}.${r.p.computed && JSON.stringify(r.p.computed) !== JSON.stringify(r.p.existing) ? `\nProfile the app built A→B: ${profile(r.p.computed)}.` : ""}`,
   }));
   const got = await judgeBatch(items, { dir: path.join(ROOT, "reports"), system: REPORT_SYSTEM, schema: REPORT_SCHEMA, wait });

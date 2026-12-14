@@ -249,9 +249,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - *Stuttgart, Mozartstraße* a *Magdeburg, Lassallestraße*: výšky domů špatně (terén nemodelujeme); *Utrecht, Bertha von
     Suttnerlaan*: `roof:levels` se zřejmě přičítá k `building:levels` jako plná podlaží (1 + 2 v podkroví nakresleno jako
     3 + střecha). Ověřit v kresbě domů.
-  - Starší hlášení (listopad) posouzená tamtéž: „wall“ místo vozovky (Rybova v HK, Plumlovská, „230“), nadchod jako zeď
-    (Na Klaudiánce), 4 tramvajové pásy u výhybek (Smetanovo nábř.), Devětsilová bez dat. Přehrát současným kódem, co
-    z toho ještě platí.
+  - Starší hlášení (listopad) přehraná současným kódem 14. 12.: opravené jsou Střelničná (2 + 2 pruhy), „wall“ místo
+    vozovky (Rybova v HK, Plumlovská, „230“), nadchod Na Klaudiánce a Devětsilová. Dál platí: *Strossmayerovo nám.*
+    (`#cut=50.098778,14.433932,-82.7,22.0,22.0,1070135639`: na jižní straně u tramvaje přístupová cesta 2,75 m, zásobování
+    a stromořadí, které tam podle hlášení a ortofota nejsou), *Libocká* (`…,580415705`: přístupová cesta 4,05 m a k ní
+    chodník 2 m, ve skutečnosti jeden pás asi 3–4 m), *V Zeleni* (`…,32915832`: chodníky 3,3 a 3,5 m, na fotce zeleň
+    a předzahrádky), *Plumlovská* (`…,147370036`: jen zeleň a pruhy, chybí parkování, stromořadí a chodníky).
+    Smetanovo nábř. (4 tramvajové pásy u výhybek) se v přehrávce nenačetlo, ověřit.
 
 ## Mapy povrchů a data měst
 
