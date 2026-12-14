@@ -62,6 +62,12 @@ export async function orthoImage({ lat, lon, bearing, source, city }, lines) {
       const f = d / (l.left + l.right), P = [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f], n = [-Math.sin(b) * 9, Math.cos(b) * 9];
       g.strokeStyle = "white"; g.lineWidth = 2; g.beginPath(); g.moveTo(P[0] - n[0], P[1] - n[1]); g.lineTo(P[0] + n[0], P[1] + n[1]); g.stroke();
     }
+    // label: a number at the line's middle (the parking check, 14. 12. 2026: which strip a question is about).
+    if (l.label) {
+      const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+      g.font = "bold 20px sans-serif"; g.fillStyle = "white"; g.strokeStyle = "black"; g.lineWidth = 3;
+      g.strokeText(l.label, M[0] + 8, M[1] + 22); g.fillText(l.label, M[0] + 8, M[1] + 22);
+    }
     if (!l.letters) continue;
     g.font = "bold 22px sans-serif"; g.fillStyle = "yellow"; g.strokeStyle = "black"; g.lineWidth = 3;
     for (const [t, p] of [["A", A], ["B", B]]) { g.strokeText(t, p[0] + 6, p[1] - 6); g.fillText(t, p[0] + 6, p[1] - 6); }
