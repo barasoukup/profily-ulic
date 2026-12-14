@@ -100,3 +100,15 @@ Soudce (Claude claude-opus-5-5, Batch API) viděl ortofoto a fotky z ulice; pás
 - law | estonia, Pronksi (secondary, main_road) | sidewalk; piece_not_in_roadway, main_road_traffic; vozovka ok | Pás leží za obrubníkem a je součástí červeně dlážděné plochy chodníku a cyklostezky podél budovy. Na fotkách jdou po této ploše chodci a žádná auta tu nestojí. U křižovatky jsou na ortofotu přechody. Na hlavní silnici se nestaví. | https://streetspace.eu/profiles/#cut=59.434777,24.764373,12.7
 - law | newyork, Bronxdale Avenue (tertiary, main_road) | sidewalk; piece_not_in_roadway; vozovka narrower | Pás 3,2–5,2 m od A leží na ortofotu na světlé zpevněné ploše u okraje (chodník / předprostor u parkoviště). Zaparkovaná auta stojí až asi 9–11 m od A v pásu označeném jako krajnice. Vozovka tedy začíná dál od A, než udávají pásy. Fotka je asi 33 m daleko pod estakádou a místo přímo neukazuje. | https://streetspace.eu/profiles/#cut=40.850426,-73.865833,-63
 - law | toronto, Moriyama Drive (tertiary, new_development) | green_verge; piece_not_in_roadway, construction; vozovka ok | Pás mezi tmavou asfaltovou stezkou a betonovou vozovkou v nové zástavbě se staveništěm; na ortofotu splývá s okrajem stezky, nejspíš budoucí zelený pás. Žádná auta tu nestojí. | https://streetspace.eu/profiles/#cut=43.722519,-79.342443,76.6
+
+## Kontrola okem (Bára, 14. 12. 2026)
+
+11 řezů s mapou povrchů, kde pokusy `lawwalk`, `aimain` a `aitertiary` stání smazaly a soudce to při měření hodnotil hůř,
+přestože naslepo v pásu auta neviděl (`parking-review.mjs`, stránka `parking-review.html`, negeneruje se do gitu). Bára:
+stojí se v 7, „kus vedle“ v 1, nestojí ve 2 (Boterstraat: řadicí pruh asi 50 m před křižovatkou, OSM ho nemá; Corso
+Palermo: model na hlavní silnici). U Březinovy (Praha) a Via Sabbatini (Itálie) se stojí jen u jedné obruby, u druhé je
+zákaz stání (Březinova: značka).
+
+Závěr: odhad stání v řezech s mapou povrchů většinou platí. Údaj „bez aut“ z kontroly naslepo výš přeceňuje chyby: soudce
+na ortofotu 80 m často nepozná, zda v jednom úzkém pásu stojí auta (stín, stromy, malá auta), a jeho odpověď se mění podle
+otázky. Na otázku „stojí se tu?“ je potřeba oko nebo fotka z místa, ne soudce z ortofota.
