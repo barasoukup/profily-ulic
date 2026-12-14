@@ -7,9 +7,10 @@
 // so a second run asks only what is missing. Prints the verdicts and the tokens spent.
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { OUT, DATA } from "../replay/paths.mjs";
-import { loadEnv, stateOf, orthoImage, HALF } from "./ortho-image.mjs";
+import { loadEnv, stateOf, orthoImage, answerOf, HALF } from "./ortho-image.mjs";
 
 const ROOT = new URL("../../", import.meta.url);
 const opt = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
@@ -27,10 +28,13 @@ const read = (run, id) => JSON.parse(fs.readFileSync(path.join(OUT, run, `${id}.
 const parts = (o) => (o.existing?.segments || []).map((s) => `${s.type} ${s.width} m`).join(", ");
 const edges = (o) => `end A: ${o.existing?.edges?.left}, end B: ${o.existing?.edges?.right}`;
 const span = (cut) => cut.span || cut.reach || { left: 22, right: 22 };
+// The cache of a cut is keyed by both profiles and spans too: measure_change names its run the same each time, and a changed
+// derivation must not get the verdict of the profile before (review 14. 12. 2026).
+const keyOf = (id, o, n) => `${id}-${createHash("sha256").update(JSON.stringify([o.existing, n.existing, span(o.cut), span(n.cut), n.cut.lat, n.cut.lon, n.cut.bearing])).digest("hex").slice(0, 12)}`;
 
 // The old extent of the profile thick red, the new one thin cyan with its ends A and B.
 async function image(id, o, n) {
-  const file = path.join(CACHE, `${id}.png`);
+  const file = path.join(CACHE, `${keyOf(id, o, n)}.png`);
   if (fs.existsSync(file)) return fs.readFileSync(file);
   const png = await orthoImage({ ...n.cut, source: n.cut.sources?.orthoCity }, [
     { ...span(o.cut), color: "rgba(255,40,40,0.9)", width: 7 },
@@ -44,17 +48,18 @@ const SYSTEM = `You judge street cross-sections against an aerial orthophoto. A 
 const SCHEMA = { type: "object", properties: { verdict: { type: "string", enum: ["better", "worse", "same", "unsure"] }, reason: { type: "string" } }, required: ["verdict", "reason"], additionalProperties: false };
 
 async function judge(id, o, n, country, png) {
-  const file = path.join(CACHE, `${id}.json`);
+  const file = path.join(CACHE, `${keyOf(id, o, n)}.json`);
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, "utf8"));
   const text = `Street: ${n.title || "unnamed"} (${country}, ${n.cut.kind || "?"}).\nOLD profile A→B: ${parts(o)}; ${edges(o)}.\nNEW profile A→B: ${parts(n)}; ${edges(n)}.`;
   const res = await client.beta.messages.create({
-    model: MODEL, max_tokens: 2000, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
+    model: MODEL, max_tokens: 8000, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
     system: SYSTEM,
     output_config: { format: { type: "json_schema", schema: SCHEMA } },
     messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/png", data: png.toString("base64") } }, { type: "text", text }] }],
   });
-  if (res.stop_reason === "refusal") return { verdict: "unsure", reason: "refused", usage: res.usage };
-  const out = { ...JSON.parse(res.content.find((b) => b.type === "text")?.text || "{}"), usage: { input: res.usage.input_tokens, output: res.usage.output_tokens } };
+  const usage = { input: res.usage.input_tokens, output: res.usage.output_tokens }, v = answerOf(res);
+  if (!v) return { verdict: "unsure", reason: `no usable answer (${res.stop_reason}); asked again next run`, usage };
+  const out = { ...v, usage };
   fs.writeFileSync(file, JSON.stringify(out));
   return out;
 }
@@ -66,8 +71,9 @@ const changed = fs.readdirSync(path.join(OUT, NEW)).filter((f) => /^\d+\.json$/.
 const rows = [], tokens = { input: 0, output: 0 };
 for (const id of changed) {
   const o = read(OLD, id), n = read(NEW, id), country = stateOf(n.cut);
-  const png = await image(id, o, n).catch(() => null);
-  if (!png) { rows.push(`#${id} ${country} ${n.title}: no orthophoto`); continue; }
+  let png = null, why = "";
+  try { png = await image(id, o, n); } catch (e) { why = ` (${e.message})`; }
+  if (!png) { rows.push(`#${id} ${country} ${n.title}: no orthophoto${why}`); continue; }
   const v = await judge(id, o, n, country, png);
   tokens.input += v.usage?.input || 0; tokens.output += v.usage?.output || 0;
   rows.push(`#${id} ${country} ${n.cut.city} ${n.title || "-"}: ${v.verdict.toUpperCase()} – ${v.reason}`);

@@ -38,7 +38,9 @@ const rows = edits.flatMap((r) => {
 const editsOk = rows.filter((r) => r.profile?.before?.s && r.profile?.after?.s);
 const judgeArg = process.argv.find((a) => a === "--judge" || a.startsWith("--judge="));
 // The judge is loaded only when asked: it needs the SDK and the canvas, the report itself does not.
-const judged = judgeArg ? await (await import("./weekly-judge.mjs")).judgeCorrections(dedupeEdits(editsOk.filter((r) => r.detail === "correction")), { wait: +(arg("judge") || 60) }) : undefined;
+// A judge that fails (no key, the API down) costs its section, not the report.
+const judged = judgeArg ? await import("./weekly-judge.mjs").then((m) => m.judgeCorrections(dedupeEdits(editsOk.filter((r) => r.detail === "correction")), { wait: +(arg("judge") || 60) }))
+  .catch((e) => { console.error(`judge failed: ${e.message}`); return new Map(); }) : undefined;
 const report = buildReport({ since, cuts: cuts.map((c) => ({ ...c, ...eventNow({ kind: "cut", detail: c.detail, city: c.city }) })), edits: editsOk, judged });
 if (arg("out")) fs.writeFileSync(arg("out"), report);
 process.stdout.write(report);

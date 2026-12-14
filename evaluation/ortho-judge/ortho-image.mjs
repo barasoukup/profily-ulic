@@ -3,7 +3,7 @@
 // with lines along the cut drawn on it, and the key of the API from .env.
 import fs from "node:fs";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
-import { sourcesAt } from "../../app/public/ortho/registry.js";
+import { sourcesAt, orthoHereAt } from "../../app/public/ortho/registry.js";
 import { urlOf, tileUrlOf } from "../../app/public/ortho/service.js";
 import { inside } from "../../app/public/derive/geometry.js";
 
@@ -17,13 +17,14 @@ export function loadEnv() {
   const file = new URL(".env", ROOT);
   if (!fs.existsSync(file)) return;
   for (const line of fs.readFileSync(file, "utf8").split("\n")) {
-    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(\S+)\s*$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+    const m = line.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(["']?)(\S+?)\2\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[3];
   }
 }
 
 // The orthophoto of a state where the cut kept none of its own (a map's profile, a logged cut): the state's usual source.
 const BY_STATE = { czechia: "cuzk", slovakia: "sk", austria: "at", germany: "de", switzerland: "ch", liechtenstein: "ch", netherlands: "nl", luxembourg: "lu", belgium: "be", poland: "pl", france: "fr", cyprus: "cy", italy: "it", estonia: "ee", slovenia: "si", finland: "fi", denmark: "dk", malta: "mt", spain: "es", portugal: "pt" };
+const LATE = ["us", "ca", "nz"];
 const STATES = JSON.parse(fs.readFileSync(new URL("app/public/states.json", ROOT), "utf8"));
 // The state of a point (states.json); elsewhere (the US, Canada, New Zealand) the city id the cut keeps.
 export const stateOf = ({ lon, lat, city }) => Object.keys(BY_STATE).find((k) => inside(STATES[k] || [], lon, lat)) || city;
@@ -31,9 +32,11 @@ export const stateOf = ({ lon, lat, city }) => Object.keys(BY_STATE).find((k) =>
 // The image: cut { lat, lon, bearing }, source the registry id (null: the state's usual one), lines [{ left, right, color, width,
 // letters }] each from `left` m to the left of the bearing (end A) to `right` m to its right (end B); a PNG buffer or null.
 export async function orthoImage({ lat, lon, bearing, source, city }, lines) {
-  const sources = await sourcesAt(source || BY_STATE[stateOf({ lon, lat, city })], lon, lat);
+  // The late states (the US, Canada, New Zealand) are no key of BY_STATE: the chain whose area holds the point (review 14. 12.).
+  const id = source || BY_STATE[stateOf({ lon, lat, city })] || LATE.find((c) => orthoHereAt(c, lon, lat));
+  const sources = id ? await sourcesAt(id, lon, lat) : [];
   const s = sources[0];
-  if (!s) return null;
+  if (!s) throw new Error(`no orthophoto source${id ? ` of ${id}` : ""} here`);
   const [x, y] = merc(lon, lat), m = HALF / Math.cos(lat * Math.PI / 180);
   const cv = createCanvas(PX, PX), g = cv.getContext("2d");
   const get = async (url) => {
@@ -60,4 +63,12 @@ export async function orthoImage({ lat, lon, bearing, source, city }, lines) {
   }
   g.fillStyle = "yellow"; g.beginPath(); g.arc(PX / 2, PX / 2, 4, 0, 2 * Math.PI); g.fill();
   return cv.toBuffer("image/png");
+}
+
+// The answer of a judge's message as an object, or null when it is no usable answer (cut off at max_tokens, no text, not JSON,
+// no verdict): such an answer is not kept, so the next run asks again (review 14. 12. 2026).
+export function answerOf(m) {
+  if (m.stop_reason === "refusal") return { verdict: "unsure", reason: "refused", cause: "", backlog: "" };
+  if (m.stop_reason === "max_tokens") return null;
+  try { const v = JSON.parse(m.content.find((b) => b.type === "text")?.text || ""); return v?.verdict ? v : null; } catch { return null; }
 }
