@@ -108,6 +108,12 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   počítá (`lanes`; oprava návštěvníka, Zlín, třída Tomáše Bati: dodávka u obruby čtyřpruhové silnice). Změnilo se 11 řezů,
   soudce z ortofota: lépe 3, hůř 3 (Švermova v Bystrici, dvakrát Corso Palermo v Turíně: auta tam stojí, `lanes` v OSM
   počítá i pruh, kde se parkuje), stejně 2, nejisté 3. Třída Tomáše Bati zůstává v backlogu.
+- `lawwalk`, `aimain`, `aitertiary` (14. 12. 2026, smazáno týž den) podle kontroly odhadnutého stání naslepo
+  (`evaluation/ortho-judge/parking-check.md`: zákonný odhad vedle zeleně nebo na kraji profilu bez aut v 19 ze 40 úseků, model na
+  primary/secondary/trunk v 8 ze 14). `lawwalk` (zákonné stání jen vedle chodníku): 47 změněných řezů, lépe 6, hůř 11;
+  `aimain` (model nekreslí stání na primary, secondary, trunk): lépe 1, hůř 7; `aitertiary` (ani na tertiary): lépe 2, hůř 5.
+  Soudce u změn auta u té obruby vidí, i kde je u úseku naslepo neviděl: stání tam většinou je, jen pás leží o kus jinde
+  (obruba, šířka vozovky). Chyba je v poloze obruby, ne v tom, zda se stojí.
 
 ### Odvození profilu (`derive.js`)
 
