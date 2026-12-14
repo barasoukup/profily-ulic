@@ -256,6 +256,21 @@ Co rozhodne Bára, je označeno **(Bára)**.
     chodník 2 m, ve skutečnosti jeden pás asi 3–4 m), *V Zeleni* (`…,32915832`: chodníky 3,3 a 3,5 m, na fotce zeleň
     a předzahrádky), *Plumlovská* (`…,147370036`: jen zeleň a pruhy, chybí parkování, stromořadí a chodníky).
     Smetanovo nábř. (4 tramvajové pásy u výhybek) se v přehrávce nenačetlo, ověřit.
+  - Další hlášení a opravy 14. 12. (posouzené přes API, `reports.mjs 3 --judge`, `weekly.mjs --since=2026-12-14 --judge`):
+    - *Groningen, Van Lenneplaan* (`#cut=53.194114,6.569288,-4.4,22.0,22.0,772684747`): na straně B u vody se neparkuje
+      (soudce: návštěvník má pravdu, auta jen na straně A u domů). OSM nemá tagy parkování; vpravo je odhad podle zákona
+      (vozovka dost široká), vlevo záliv z mapy povrchů. Pokus `baysonly` (záliv u jedné obruby = žádný odhad u druhé)
+      zhoršil 5 řezů z 11, smazán (`docs/decisions.md`). Zbývá zákaz stání, který data nemají (případně tag v OSM).
+    - *Praha, Bryksova* (`#cut=50.102204,14.582529,-83.9,22.0,22.0,16489259`): návštěvník přepsal levý pás 18,38 m
+      „chodník“ na „neznámé“ a vpravo zúžil zeleň (3,64 → 0,2 m) ve prospěch stromořadí (3,41 → 6,85 m). Soudce: zčásti
+      pravda; vlevo je trávník, kolmá stání a úzká pěšina sloučené do jednoho chodníku, vpravo je zeleň pod souvislými
+      korunami. Chodník 18 m je jedna plocha technické mapy ČÚZK (`dtm`), aplikace ji jen převzala; IPR v Node
+      neodpovídal, ověřit s technickou mapou IPR.
+    - *Zlín, třída Tomáše Bati* (`#cut=49.225224,17.687561,-85,22.0,22.0,299242070`): návštěvník přepsal parkování 2,4 m na
+      jízdní pruh. Soudce nejistý (na ortofotu u obruby jedna dodávka; pruh 2,4 m na silnici I. třídy je nepravděpodobný).
+      OSM má `lanes=4`; parkování nakreslil model aut z ortofota a vzal tím jeden pruh (zbylé musí mít 2,75 m). Pokus
+      `aikeeplanes` (model nesmí ubrat pruh, který OSM počítá) lépe 3, hůř 3 (Corso Palermo: `lanes` počítá i pruh se
+      stáním), smazán (`docs/decisions.md`).
 
 - **Kontrola Fable 14. 12. 2026 (neblokující):**
   - ~~`parktrack`: stání do 4 m se změní na stezku, i když stezka vedle už je~~ (14. 12.: jen `highway=cycleway` a ne do

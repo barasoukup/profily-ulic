@@ -99,6 +99,15 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   lépe 1, stejně 8. OSM „bez chodníku“ často znamená chodník zakreslený zvlášť. Rue Parmentier zůstává v backlogu.
 - `?off=parcelstrip` (14. 12. 2026): zpevněný pás užší než 3 m mezi hranicí parcely a domem zůstal ulici, nebyl zahradou.
   Na žádném vzorku nic nezměnil; Rue Parmentier končila zahradou jen spolu s `aiwalkno`.
+- `baysonly` (14. 12. 2026, smazáno týž den): kde mapa změřila parkovací záliv u jedné obruby, parkování podle zákona se
+  u druhé obruby neodhadovalo (hlášení návštěvníka, Groningen, Van Lenneplaan: u vody se neparkuje). Změnilo se 11 řezů,
+  soudce z ortofota: hůř 5 (Rozvodná v Bratislavě, Švermova v Bystrici, Antona Bernoláka, Hanswijkstraat v Mechelenu,
+  Jacka Kuronia: auta u druhé obruby stojí), lépe 2, stejně 4. Záliv u jedné strany neříká nic o druhé; Van Lenneplaan
+  zůstává v backlogu.
+- `aikeeplanes` (14. 12. 2026, smazáno týž den): auta, která model vidí u obruby, nesměla ubrat jízdní pruh, který OSM
+  počítá (`lanes`; oprava návštěvníka, Zlín, třída Tomáše Bati: dodávka u obruby čtyřpruhové silnice). Změnilo se 11 řezů,
+  soudce z ortofota: lépe 3, hůř 3 (Švermova v Bystrici, dvakrát Corso Palermo v Turíně: auta tam stojí, `lanes` v OSM
+  počítá i pruh, kde se parkuje), stejně 2, nejisté 3. Třída Tomáše Bati zůstává v backlogu.
 
 ### Odvození profilu (`derive.js`)
 
