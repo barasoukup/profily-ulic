@@ -89,6 +89,10 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   neuvedena (`evaluation/netherlands/ab/PARKING.md`).
 - `?floorsosm=1` (výška z OSM bez `building:levels` přes `floors.js` místo výška / 3,5): slepé A/B na fotkách 11 : 8,
   p = 0,65, bez výhry (`evaluation/archive/floors-height/REPORT.md`). Výška z jiných zdrojů dál přes `floors.js`.
+- `?off=nlerf` (Nizozemsko, 13.–14. 12. 2026): „erf“ z BGT ukončilo ulici jako zahrada (oprava návštěvníka, Terschelling
+  v Utrechtu). Na sample-more se změnilo 17 řezů, soudce z ortofota (Claude přes API) 14 z nich posoudil: hůř 11, lépe 1,
+  stejně 1, nejisté 1. Erf je většinou úzký dlážděný pás u fasády, ne zahrada. Erf je zase dvůr, přes který profil jde
+  k domu; Terschelling zůstává v backlogu.
 
 ### Odvození profilu (`derive.js`)
 

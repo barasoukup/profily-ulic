@@ -15,7 +15,7 @@ test("Nizozemsko: funkce BGT na kódy MTVU, vypínač ?bgt=0", async () => {
   assert.equal(N.bgtCode("ondersteunendwegdeel", { functie: "verkeerseiland", fysiek_voorkomen: "open verharding" }), 1003);
   assert.equal(N.bgtCode("ondersteunendwegdeel", { functie: "verkeerseiland", fysiek_voorkomen: "groenvoorziening" }), 401, "zelený ostrůvek (recenze)");
   assert.equal(N.bgtCode("ondersteunendwegdeel", { functie: "berm", fysiek_voorkomen: "groenvoorziening" }), 401);
-  assert.equal(N.bgtCode("onbegroeidterreindeel", { fysiek_voorkomen: "erf" }), 300, "erf: soukromý pozemek domu, okraj ulice (Terschelling)");
+  assert.equal(N.bgtCode("onbegroeidterreindeel", { fysiek_voorkomen: "erf" }), 603, "erf: dvůr k domu (zahrada jako okraj změřena hůř, 14. 12. 2026)");
   assert.equal(N.bgtCode("pand", {}), 601);
   globalThis.PROFILY_NL = { bgt: "0" };
   try {

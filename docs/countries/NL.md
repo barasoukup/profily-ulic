@@ -32,9 +32,9 @@ Ortofoto PDOK Luchtfoto `Actueel_orthoHR` (8 cm, WMTS z21 `{z}/{x}/{y}`, `lanes-
   chodník, cyklostezka, parkovací plocha, OV-baan (s tramvajovou kolejí BGT tramvajové těleso), krajnice a ostrůvky,
   zeleň, voda, dvory, budovy. Jen platné verze (`datetime`), jen úroveň ulice (most a tunel ne). Neodpoví-li, odhad
   s poznámkou. `?bgt=0` vypne. A/B v `evaluation/netherlands/ab/` (lépe 12, stejně 12, hůř nebo sporně 4 z 30).
-  „Erf“ (soukromý pozemek domu, zahrada nebo dvůr) ukončí ulici jako zahrada (13. 12. 2026, oprava uživatele v Utrechtu,
-  Terschelling: předzahrádky za chodníkem byly zpevněná plocha až k domu; `?off=nlerf`). Změřeno: 1 z 248 řezů ostatních
-  států (Haarlem, Rozenhagenstraat: předzahrádky 2 m, správně).
+  „Erf“ (soukromý pozemek domu) je dvůr, přes který profil jde k domu. Jako okraj „zahrada“ (13. 12. 2026, Terschelling
+  v Utrechtu) to bylo na vzorku sample-more posouzeném z ortofota hůř u 11 ze 14 řezů (úzké dlážděné pásy u fasád),
+  smazáno 14. 12. 2026.
 - **Budovy** z BAG (rok, využití) a 3D BAG (podlaží, střecha) podle bodu fasády; bez paneláků.
 - **Sítě pod zemí** v Amsterdamu (`site.js`): stoky Waternetu s průměrem (obvyklá hloubka) a kabely veřejného
   osvětlení s hloubkou.
