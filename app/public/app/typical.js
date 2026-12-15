@@ -5,6 +5,7 @@ import { $, fmtM } from "./state.js";
 import { typicalAround } from "./typical-core.js";
 
 const SAY_FROM = 3; // cuts alike: fewer is no typical street to tell of (a street that keeps changing)
+const SAY_WIDER = 1; // the roadway here wider or narrower than the typical one by more than this (m), as the cuts are alike
 let job = 0;
 
 function hide() {
@@ -22,10 +23,15 @@ export function startTypical(out, show) {
   hide();
   if (!out?.cut) return;
   const signal = { get aborted() { return mine !== job; } };
+  const t0 = performance.now();
   typicalAround(out, { signal }).then((res) => {
+    // For the evaluation (the time and the cuts of the typical cut, as __profilyEval).
+    if (mine === job) globalThis.__profilyTypical = { start: Math.round(t0), ms: Math.round(performance.now() - t0), cuts: res?.cuts.length ?? 0, typical: res?.pick?.typical ?? null, alike: res?.pick?.alike ?? 0 };
     if (mine !== job || !res?.pick) return;
     const { pick, cuts } = res;
-    if (pick.typical === 0 || pick.alike < SAY_FROM) return;
+    // Said only where the roadway here is not as wide (a flare, a bay, an island): another count of lanes on as wide a
+    // roadway is the reading of its lines, not the cut's place (Bubenečská: 12.3 m here, 12.5 m elsewhere).
+    if (pick.typical === 0 || pick.alike < SAY_FROM || Math.abs(pick.widths[pick.typical] - pick.widths[0]) <= SAY_WIDER) return;
     const other = cuts[pick.typical].done.cut;
     const box = $("#typical");
     $("#typical-text").textContent = tr("app.typicalCutDiffers", { n: pick.alike, all: pick.kept.length, typical: fmtM(pick.widths[pick.typical]), here: fmtM(pick.widths[0]) });
