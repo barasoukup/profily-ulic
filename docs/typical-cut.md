@@ -1,7 +1,8 @@
 # Typický řez ulice
 
-Bára 15. 12. 2026: typický řez ulice je jeden skutečný řez jejího úseku, ne profil složený z mediánů. Počítá se vždy po
-novém řezu (kliknutí, hledání, odkaz), na pozadí. Přetažený řez ho nepočítá. Postup převzal jádro z Databáze řešení
+Bára 15. 12. 2026: typický řez ulice je jeden skutečný řez jejího úseku, ne profil složený z mediánů. Na stránce je
+zatím vypnutý (Bára týž den), zapne ho `?typical=1`: pak se počítá po novém řezu (kliknutí, hledání, odkaz), na pozadí.
+Jádro (`typical-core.js` `typicalAround`) má sloužit Databázi řešení cyklodopravy. Přetažený řez ho nepočítá. Postup převzal jádro z Databáze řešení
 cyklodopravy (`lib/osm-arms.mjs`, `lib/typical-cut.mjs`, 9. 12. 2026).
 
 ## Úsek a řezy (`app/public/derive/section.js`)
