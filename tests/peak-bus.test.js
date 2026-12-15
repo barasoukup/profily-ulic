@@ -38,3 +38,15 @@ test("a saved profile keeps the hours on parking only", () => {
   cleanProfile(p);
   assert.deepEqual(p.segments.map((s) => s.peakBus), ["Mo-Fr 07:00-09:30", undefined, undefined]);
 });
+
+test("a one-way street: marked only where one kerb has parking; hours a saved profile drops are not marked", () => {
+  const P = (w) => ({ type: "parking", width: w });
+  const L = { type: "lane", width: 3, dir: "forward" };
+  const tags = { "lanes:psv:forward:conditional": "1 @ (Mo-Fr 07:00-09:30)" };
+  const both = [P(2), L, L, P(2)];
+  assert.equal(markPeakBus(both, tags), 0);
+  const one = [P(2), L, L, { type: "sidewalk", width: 2 }];
+  assert.equal(markPeakBus(one, tags), 1);
+  assert.equal(one[0].peakBus, "Mo-Fr 07:00-09:30");
+  assert.equal(peakHours({ "lanes:bus:forward:conditional": "1 @ (Mo-Fr 07:00-09:30 \"peak\")" }, "forward"), null);
+});

@@ -1,7 +1,7 @@
 // Checks a saved profile (from the browser's storage or a JSON file) before the app uses it: a broken
 // or edited file must not break the drawing. Unknown types and items are made harmless, numbers
 // that the drawing needs must be numbers, a part without a usable width is an error.
-import { TYPES, SOURCES, ITEMS, PARKING_USE, PARKING_POSITION, TRAM_BEDS, HDV_UNDER, UNDER_TYPES, PERMEABLE_TYPES, LAMP_HEIGHTS, ITEM_STYLES, isTurn } from "./types.js";
+import { TYPES, SOURCES, ITEMS, PARKING_USE, PARKING_POSITION, TRAM_BEDS, HDV_UNDER, UNDER_TYPES, PERMEABLE_TYPES, LAMP_HEIGHTS, ITEM_STYLES, PEAK_HOURS, isTurn } from "./types.js";
 import { SIGNS, signChoice, MAX_PER_PART } from "./signs.js";
 import { knownSources } from "./credits.js";
 import { COUNTRIES } from "./countries/index.js";
@@ -35,7 +35,7 @@ export function cleanProfile(p, what = "profil") {
     if ("orient" in s && !["parallel", "angled", "perpendicular"].includes(s.orient)) delete s.orient;
     if ("use" in s && !(s.use in PARKING_USE)) delete s.use;
     // OSM's hours of a bus lane at peak (derive/peak-bus.js): a short plain text, only on parking.
-    if ("peakBus" in s && !(s.type === "parking" && typeof s.peakBus === "string" && /^[\w :,;.\-+]{1,60}$/.test(s.peakBus))) delete s.peakBus;
+    if ("peakBus" in s && !(s.type === "parking" && typeof s.peakBus === "string" && PEAK_HOURS.test(s.peakBus))) delete s.peakBus;
     if ("position" in s && !(s.type === "parking" && Object.hasOwn(PARKING_POSITION, s.position))) delete s.position;
     if ("turn" in s && !isTurn(s.turn)) delete s.turn; // only words the drawing can name (TURNS)
     // The surface colour of a cycle lane (OSM, derive.js COLOURS) goes into the SVG as it is: a hex colour only.

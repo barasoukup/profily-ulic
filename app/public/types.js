@@ -270,3 +270,6 @@ export const isMinorStructure = (code) => code === 602;
  * @property {(tags: object) => boolean} sharedZone a shared zone besides living_street (zones.js)
  * @property {() => ({ cycle: string, cycleCars: string })} cycleNames the names of the cycle zone kinds (the Zone menu, the sign)
  */
+
+// The hours of a bus lane at peak a parking strip keeps (derive/peak-bus.js, validate.js): a short plain text.
+export const PEAK_HOURS = /^[\w :,;.\-+]{1,60}$/;

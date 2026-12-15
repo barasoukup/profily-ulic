@@ -3,6 +3,7 @@
 // direction's kerb is marked so (peakBus: the hours as OSM writes them), drawn "Parking, bus lane at peak". In every state,
 // from OSM's tags alone. ?off=peakbus: not marked.
 import { P as ORTHO_P } from "../ortho-osm.js";
+import { PEAK_HOURS as HOURS } from "../types.js";
 
 const ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "shoulder", "cycle_lane", "advisory_cycle_lane", "parking", "tram_lane"]);
 const LANES = new Set(["lane", "sharrow_lane"]);
@@ -11,7 +12,8 @@ const LANES = new Set(["lane", "sharrow_lane"]);
 export function peakHours(tags = {}, dir) {
   for (const k of [`lanes:psv:${dir}:conditional`, `lanes:bus:${dir}:conditional`]) {
     const m = /^\s*[1-9]\d*\s*@\s*\(?([^)]+)\)?\s*$/.exec(tags[k] || "");
-    if (m) return m[1].trim();
+    // Only hours a saved profile keeps (validate.js): the label must not vanish after a link or a file is opened.
+    if (m && HOURS.test(m[1].trim())) return m[1].trim();
   }
   return null;
 }
@@ -33,12 +35,16 @@ export function markPeakBus(segs, tags) {
     // The direction's lanes lie on one side of the roadway: its kerb is beyond the one farther from the other direction.
     const other = segs.findIndex((s) => LANES.has(s.type) && s.dir && s.dir !== dir);
     const step = other < 0 ? null : other < at[0] ? 1 : -1;
-    for (const st of step ? [step] : [-1, 1]) {
+    // The parking strip at a kerb beyond the direction's lanes. A one-way street has a kerb each side: the bus lane is at
+    // one, which OSM does not say, so it is marked only where one of them has parking.
+    const kerbs = (step ? [step] : [-1, 1]).map((st) => {
       for (let i = st > 0 ? at.at(-1) + 1 : at[0] - 1; i >= 0 && i < segs.length && ROAD.has(segs[i].type); i += st) {
-        if (segs[i].type === "bus" || segs[i].type === "bus_bike") break; // a bus lane drawn already
-        if (segs[i].type === "parking") { segs[i].peakBus = hours; n++; break; }
+        if (segs[i].type === "bus" || segs[i].type === "bus_bike") return -1; // a bus lane drawn already
+        if (segs[i].type === "parking") return i;
       }
-    }
+      return -1;
+    }).filter((i) => i >= 0);
+    if (kerbs.length === 1) { segs[kerbs[0]].peakBus = hours; n++; }
   }
   return n;
 }

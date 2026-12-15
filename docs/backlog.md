@@ -308,6 +308,17 @@ Co rozhodne Bára, je označeno **(Bára)**.
     hranici zůstane bez parcel (vědomý kompromis).
   - `evaluation/ortho-judge/street-photos.mjs`: nepovedené stažení fotky se zapamatuje jako „bez fotky“.
 
+- **Kontrola Fable 15. 12. 2026 před pushem (neblokující):**
+  - Typický řez (jen `?typical=1`, než se zapne pro všechny): řez úseku v jiném městě nebo státě přepne globální
+    `city`/`country` (`useCity` v `cut-core.js`) bez `onCityChange`, a běžící řezy úseku se nezastaví novým `cutAt`, jen v
+    `showCut`/`hideCut`. Stránka pak může kreslit podle pravidel souseda.
+  - ~~`peakbus` na jednosměrce označil stání u obou obrub~~ (15. 12.: jen když stání má jedna obruba, test)
+  - ~~`peakbus`: hodiny, které uložený profil zahodí (`validate.js`), se na čerstvém řezu ukázaly~~ (15. 12.: jeden vzor
+    `PEAK_HOURS` v `types.js` pro odvození i kontrolu)
+  - `parcelgreen`: díra v katastru pod vozovkou (nebo nedostupná země ALKIS) udělá ze zeleně na cizí parcele zahradu i u
+    obecního pásu; sledovat při plném měření před nasazením.
+  - `evaluation/ortho-judge/parking-check.mjs` čte běhy smazaného vypínače `aikeeplanes`.
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).
