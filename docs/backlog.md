@@ -10,8 +10,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
   1. ~~Hranice veřejného prostoru z parcel~~ 15. 12. 2026: `parcelgreen` (vozovka bez parcely, 1 řez stejně) a `parcelplot`
      (krátká parcela u malého domu, 11 lépe : 1 hůř, Bojnická), `docs/profile-derivation.md`. Zbývá: Státy bez parcel (Rakousko, Švýcarsko, Polsko): hledání otevřeného katastru (Haiku; geodienste.ch,
      DKM jako dlaždice, ULDK po řezu).
-  2. Drobné chyby v tagách OSM, každá s testem: Nice `sidewalk=left` a chodník i vpravo; L Street samostatná stezka
-     uvnitř vozovky zahozena; `:conditional` (BUS ve špičce, jindy stání) aspoň jako poznámka; Utrecht `roof:levels`
+  2. Drobné chyby v tagách OSM, každá s testem: ~~Nice `sidewalk=left` a chodník i vpravo~~ (15. 12. pokus `walktagno`
+     hůř 2 : lépe 1, smazán, `docs/decisions.md`); ~~L Street samostatná stezka uvnitř vozovky zahozena~~ (už opravené); `:conditional` (BUS ve špičce, jindy stání) aspoň jako poznámka; Utrecht `roof:levels`
      jako plná podlaží.
   3. Stání podle aut podél ulice: model aut na pásu u obruby ±50 m místo řezu; auta na více místech = stání v jakékoli
      třídě silnice, žádné auto na 100 m = žádné. Nahradilo by `PARK_GUESS` podle třídy (Montreuil, 1st Avenue, Brusel,

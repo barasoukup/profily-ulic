@@ -117,6 +117,11 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
 
 ### Odvození profilu (`derive.js`)
 
+- `walktagno` (15. 12. 2026, smazáno týž den): kde OSM říká, že strana chodník nemá (`sidewalk=left`), model povrchů
+  nenazve dlažbu u domu chodníkem (Nice, Rue Parmentier). 12 změněných řezů: lépe 1, hůř 2, stejně 8, nejisté 1. Hůř
+  na Slovensku (Špačinská cesta, Lučenecká cesta): tag `sidewalk` tam neodpovídá skutečnosti a zpevněná plocha místo
+  chodníku navíc skončí na hranici parcely (plochy ulice se drží celé, zpevněná plocha ne). Tag stranu bez chodníku
+  spolehlivě neurčí.
 - `?off=usparkwidth` (USA: odhadnuté podélné stání 2,44 m, 8 ft podle NYC Street Design Manual, místo 2 m; i se zpětným
   pádem na 2 m, kde 8 ft nevyjde): slepé A/B 1. 12. 2026 na místních ulicích New Yorku 7 : 13 (ztrácely se celé pásy stání
   a pruh vedle se zúžil pod skutečnost), smazáno týž den (`docs/countries/US.md`, větev fix-us-lanes).
