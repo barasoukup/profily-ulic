@@ -19,7 +19,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
      třídě silnice, žádné auto na 100 m = žádné. Nahradilo by `PARK_GUESS` podle třídy (Montreuil, 1st Avenue, Brusel,
      Groningen, Teplice, Zlín; kontrola naslepo 14. 12.: jeden pás na jednom místě nerozhodne). Měření + kontrola okem.
   4. Šířka ze souběžných řezů (±15 m, medián: rozšíření u vjezdu, křižovatka, záliv zastávky; Purkyňova, Kaplířova,
-     Bubenečská) a počet pruhů jako součet `lanes` cest ve stejné vozovce (Milady Horákové).
+     Bubenečská) a ~~počet pruhů jako součet `lanes` cest ve stejné vozovce (Milady Horákové)~~ (15. 12. 2026: pravidla už sčítají
+     cesty, které řez ve vozovce protíná (`profile-roadway.js` lanesTotal); Holická řez neprotíná, začíná v uzlu kousek
+     od něj a vozovky se slévají asi 30 m. Ortofoto čáry zahodilo kvůli kusu 8,71 m ve stínu stromu („kus není pruh ani
+     krajnice“), ne kvůli počtu pruhů. Patří to k řezům v rozšíření u křižovatky, tedy k první části tohoto bodu).
 
 - **Berlín, co dalšího má Straßenbefahrung 2014** (10. 12. 2026; legenda: gdi.berlin.de/data/strassenbefahrung/docs/
   Datenformatbeschreibung_Straßenbefahrung_2014.pdf, všechny vrstvy jsou ve WFS; data z roku 2014, okres Mitte jako pilot bez
