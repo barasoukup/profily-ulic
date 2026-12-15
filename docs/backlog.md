@@ -271,6 +271,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
       OSM má `lanes=4`; parkování nakreslil model aut z ortofota a vzal tím jeden pruh (zbylé musí mít 2,75 m). Pokus
       `aikeeplanes` (model nesmí ubrat pruh, který OSM počítá) lépe 3, hůř 3 (Corso Palermo: `lanes` počítá i pruh se
       stáním), smazán (`docs/decisions.md`).
+    - *Montreuil, Avenue de la République* (`#cut=48.851585,2.456387`, way 48360325, `secondary`, `lanes=2`,
+      `sidewalk:both=separate`): návštěvník přepsal zeleň 6,3 m na předzahrádky (5,1 m) a zúžil chodník (2,4 → 1,85 m);
+      druhé hlášení: zeleň tam není a dva autobusy se nevyhnou bez najetí na chodník. Na ortofotu (oko, 15. 12.) má
+      pravdu: na straně A jsou zahrádky domů za plotem, ne veřejná zeleň, a podél západní obruby stojí řada aut, kterou
+      profil nemá (na `secondary` odhad podle zákona stání nekreslí, model aut ho nevzal). Profil je odhad z ortofota a OSM
+      bez mapy povrchů; obruby asi sedí o 1–2 m vedle. Otevřené: zahrádky před domem poznat od veřejné zeleně (oplocení,
+      `garden` v OSM) a stání u obruby na `secondary` (soudce na to nestačí, viz `parking-check.md`).
 
 - **Kontrola Fable 14. 12. 2026 (neblokující):**
   - ~~`parktrack`: stání do 4 m se změní na stezku, i když stezka vedle už je~~ (14. 12.: jen `highway=cycleway` a ne do
