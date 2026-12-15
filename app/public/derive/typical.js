@@ -24,17 +24,21 @@ const dirs = (segs) => new Set(motor(segs).map((s) => s.dir).filter((d) => d ===
 /**
  * Picks the typical cut of a section.
  * @param {{m: number, segments: object[]}[]} cuts the point's cut first (m 0), then those along the section.
- * @param {{oneway?: boolean}} [opts] the street is one-way for motor traffic.
+ * @param {{oneway?: boolean}} [opts] OSM tags the street one-way (decides a tie of the cuts).
  * @returns {{typical: number, narrowest: number, widths: number[], kept: number[], alike: number}|null} indices into
  *   cuts; widths: their roadways; null with fewer than 3 cuts of the street. alike: how many cuts are like the typical
  *   one (itself included).
  */
 export function typicalCut(cuts, { oneway = false } = {}) {
   if (!cuts?.[0]?.segments?.length) return null;
-  const both = !oneway && dirs(cuts[0].segments).size === 2;
-  // A cut whose motor lanes all go one way where the point's go both ways caught one carriageway of two (Bojnická), one
-  // with lanes both ways in a one-way street a two-way part of it (Haanova): no cut of this street.
-  const lost = (c, i) => i > 0 && (both ? dirs(c.segments).size === 1 : oneway && dirs(c.segments).size === 2);
+  // Lanes both ways or one way: as most cuts of the section have them (the point may be the odd one: at a flare it caught
+  // one carriageway of two, Kaplířova in Plzeň; OSM's oneway tells a one-way street from one carriageway of two no better:
+  // both are oneway=yes), the point's own and then OSM's tag deciding a tie.
+  const n2 = cuts.filter((c) => dirs(c.segments).size === 2).length, n1 = cuts.filter((c) => dirs(c.segments).size === 1).length;
+  const both = n2 !== n1 ? n2 > n1 : dirs(cuts[0].segments).size === 2 || (!dirs(cuts[0].segments).size && !oneway);
+  // A cut whose motor lanes go one way where the street's go both caught one carriageway of two (Bojnická), one with lanes
+  // both ways in a one-way street a two-way part of it (Haanova): no cut of this street. The point stays, as asked.
+  const lost = (c, i) => i > 0 && dirs(c.segments).size === (both ? 1 : 2);
   const widths = cuts.map((c) => roadWidth(c.segments));
   const kept = cuts.map((c, i) => i).filter((i) => cuts[i].segments?.length && !lost(cuts[i], i));
   if (kept.length < 3) return null;

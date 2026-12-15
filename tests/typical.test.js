@@ -60,7 +60,16 @@ test("the point stays where it is typical", () => {
 
 test("a cut of one carriageway of two is no cut of the street; too few cuts give none", () => {
   const half = [seg("sidewalk", 2), seg("lane", 3.5, "forward"), seg("lane", 3.5, "forward"), seg("green", 3)];
-  assert.equal(typicalCut([{ m: 0, segments: usual() }, { m: 50, segments: half }, { m: 100, segments: half }]), null);
+  const p = typicalCut([{ m: 0, segments: usual() }, { m: 50, segments: half }, { m: 100, segments: usual() }, { m: -50, segments: usual() }]);
+  assert.ok(!p.kept.includes(1));
+  assert.equal(typicalCut([{ m: 0, segments: usual() }, { m: 50, segments: half }]), null);
+});
+
+test("the point caught one carriageway of two, most cuts both (Kaplířova): the cuts of both are the street", () => {
+  const half = [seg("shoulder", 9), seg("lane", 4, "backward"), seg("lane", 4, "backward"), seg("tramway", 6.4, "backward")];
+  const p = typicalCut([{ m: 0, segments: half }, { m: -50, segments: usual() }, { m: -100, segments: usual() }, { m: -150, segments: usual(2.3) }], { oneway: true });
+  assert.deepEqual(p.kept, [0, 1, 2, 3]);
+  assert.equal(p.typical, 1);
 });
 
 test("no two cuts alike: the narrowest stands in", () => {
