@@ -175,7 +175,15 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     MapPLUTO lots with their use (homes as gardens; `towns/usa-parcels.js`). Where the road has no parcel (France, Spain,
     the USA), the first parcel beyond the sidewalk is a house's or a yard's. Without a use, a parcel with at least 2 m of
     a house across the cut is the house's plot, a garden (`?off=parcelhouse`; measured 13. 12. 2026: 23 of 369 cuts
-    changed, all in Slovakia, family houses' gardens and front gardens, checked on the orthophoto). The cadastre is credited where its edge ended
+    changed, all in Slovakia, family houses' gardens and front gardens, checked on the orthophoto). Where the roadway lies on no parcel
+    (the cadastre leaves the public domain out: France, Spain, New York; read on the cut itself, not by the state), a
+    parcel beyond the street's own surfaces is someone's land, green on it too (`?off=parcelgreen`; 15. 12. 2026, a
+    visitor's report on Avenue de la République in Montreuil: 6 m of the houses' gardens drawn as the street's green;
+    measured: 1 of 1480 cuts changed, the same). In every state, green on another parcel at most 40 m long along the
+    street with a small house on it or within 3 m (OSM buildings wall to wall together up to 1200 m², none of them flats
+    or over 3 floors: a row of terraced houses, not a block of flats mapped an entrance a building) is that house's
+    front garden (`?off=parcelplot`; measured 15. 12. 2026: 13 cuts changed, 11 better, 1 worse (Bojnická, a strip by
+    the gable of row houses), 1 the same; without the house the estates' green and the railway's verges went too, 8 worse). The cadastre is credited where its edge ended
     the profile (`sources.parcels`). The street's own surfaces (roadway, sidewalk, cycle track, parking) stay whole, with
     whatever lies between them and the roadway, and so does a verge of up to 4 m at the roadway's edge. Beyond them the
     profile ends where the cut leaves the street's parcels for at least 1.5 m of another one, on the nearest end of a

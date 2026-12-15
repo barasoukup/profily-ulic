@@ -7,9 +7,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
 - **Obecná řešení místo pravidel na míru (Bára 15. 12. 2026: „co možná nejobecněji“, platit všude; pořadí schválené):**
-  1. Hranice veřejného prostoru z parcel: vozovka bez parcely = parcela za plochami ulice je cizí (`parcelgreen`, měří se),
-     tvar parcely: zeleň na cizí parcele do ~40 m podél ulice je pozemek, ne veřejný pás (`parcelplot`, ve všech státech,
-     s druhem i bez). Státy bez parcel (Rakousko, Švýcarsko, Polsko): hledání otevřeného katastru (Haiku; geodienste.ch,
+  1. ~~Hranice veřejného prostoru z parcel~~ 15. 12. 2026: `parcelgreen` (vozovka bez parcely, 1 řez stejně) a `parcelplot`
+     (krátká parcela u malého domu, 11 lépe : 1 hůř, Bojnická), `docs/profile-derivation.md`. Zbývá: Státy bez parcel (Rakousko, Švýcarsko, Polsko): hledání otevřeného katastru (Haiku; geodienste.ch,
      DKM jako dlaždice, ULDK po řezu).
   2. Drobné chyby v tagách OSM, každá s testem: Nice `sidewalk=left` a chodník i vpravo; L Street samostatná stezka
      uvnitř vozovky zahozena; `:conditional` (BUS ve špičce, jindy stání) aspoň jako poznámka; Utrecht `roof:levels`
@@ -249,7 +248,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
   zálohu `lib/edge-land.mjs`.
 
 - **Hlášení návštěvníků 13.–14. 12. 2026 (posouzená přes API, `node logging/reports.mjs 20 --judge`):**
-  - *Washington, L Street NW* (`#cut=38.903736,-77.042550,-89.7,22.0,22.0,696737929`): chráněný cyklopruh s bufferem
+  - ~~*Washington, L Street NW*~~ (15. 12. 2026: od `parktrack` stezka 3,53 m u severní obruby) (`#cut=38.903736,-77.042550,-89.7,22.0,22.0,696737929`): chráněný cyklopruh s bufferem
     u severní obruby chybí. V OSM je `cycleway:left=separate` a samostatná `highway=cycleway` (1328182424) leží asi 7,7 m
     od osy, tedy uvnitř vozovky z mapy povrchů; profil ji nevezme a ukazuje 3 pruhy, parkování a chodník. Samostatná
     cyklostezka uvnitř změřené vozovky by měla být pruhem pro kola (s bufferem), ne zahozena.
@@ -285,7 +284,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
       OSM má `lanes=4`; parkování nakreslil model aut z ortofota a vzal tím jeden pruh (zbylé musí mít 2,75 m). Pokus
       `aikeeplanes` (model nesmí ubrat pruh, který OSM počítá) lépe 3, hůř 3 (Corso Palermo: `lanes` počítá i pruh se
       stáním), smazán (`docs/decisions.md`).
-    - *Montreuil, Avenue de la République* (`#cut=48.851585,2.456387`, way 48360325, `secondary`, `lanes=2`,
+    - ~~*Montreuil, Avenue de la République*~~ (15. 12. 2026 zahrádky `parcelgreen`; stání u západní obruby zůstává pro bod 3 nahoře) (`#cut=48.851585,2.456387`, way 48360325, `secondary`, `lanes=2`,
       `sidewalk:both=separate`): návštěvník přepsal zeleň 6,3 m na předzahrádky (5,1 m) a zúžil chodník (2,4 → 1,85 m);
       druhé hlášení: zeleň tam není a dva autobusy se nevyhnou bez najetí na chodník. Na ortofotu (oko, 15. 12.) má
       pravdu: na straně A jsou zahrádky domů za plotem, ne veřejná zeleň, a podél západní obruby stojí řada aut, kterou
