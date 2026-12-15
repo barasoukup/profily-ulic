@@ -47,8 +47,14 @@ const n0 = [...asked.values()].reduce((a, b) => a + b, 0), t1 = Date.now();
 const out = await typicalAround(done, { wait });
 const n1 = [...asked.values()].reduce((a, b) => a + b, 0) - n0;
 say(`${done.cut?.name} · point ${((t1 - t0) / 1000).toFixed(1)} s, ${n0} requests; section ${out ? `−${out.section.back}/+${out.section.ahead} m, ${out.cuts.length - 1} cuts` : "none"} ${((Date.now() - t1) / 1000).toFixed(1)} s, ${n1} requests (${[...asked].map(([h, n]) => `${h} ${n}`).join(", ")})`);
+if (out?.pick) {
+  const { parkingVote, withParkingVote } = await import("../app/public/derive/park-vote.js");
+  const vote = parkingVote(out.pick.kept.filter((i) => Math.abs(out.cuts[i].m) <= 100).map((i) => ({ segments: out.cuts[i].segments, bearing: out.cuts[i].done.cut.bearing })));
+  const w = withParkingVote(out.cuts[0].segments, vote);
+  say(`parking vote ${JSON.stringify(vote)}${w.changed.length ? ` → ${w.segments.map((s) => `${s.type} ${(+s.width).toFixed(2)}`).join(" | ")}` : ""}`);
+}
 for (const [i, c] of (out?.cuts || []).entries()) {
   const mark = [out.pick?.typical === i && "TYPICAL", out.pick?.narrowest === i && "narrowest", out.pick && !out.pick.kept.includes(i) && "dropped"].filter(Boolean).join(" ");
-  say(`${String(c.m).padStart(5)} m ${roadWidth(c.segments).toFixed(2).padStart(6)} ${streetWidth(c.segments).toFixed(2).padStart(6)} ${mark.padEnd(18)} ${c.done.cut.lat.toFixed(6)},${c.done.cut.lon.toFixed(6)} ${c.segments.map((s) => `${s.type} ${(+s.width).toFixed(2)}`).join(" | ")}`);
+  say(`${String(c.m).padStart(5)} m ${roadWidth(c.segments).toFixed(2).padStart(6)} ${streetWidth(c.segments).toFixed(2).padStart(6)} ${mark.padEnd(18)} ${c.done.cut.lat.toFixed(6)},${c.done.cut.lon.toFixed(6)} ${c.segments.map((s) => `${s.type}${s.type === "parking" ? "/" + s.source : ""} ${(+s.width).toFixed(2)}`).join(" | ")}`);
 }
 process.exit(0);

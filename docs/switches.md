@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (110)
+## Opravy (výchozí zapnuto) (111)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -84,6 +84,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |
 | `?off=parkstrip` | zapnuto | Zpevněný pás odhadu široký 2,0–2,8 m mezi obrubou vozovky a chodníkem nebo stezkou je podélné stání (německé Parkstreifen, Lüchower Straße), ve městě a kde zákon státu stání u obruby připouští. | 2026-12-04 | `docs/parking.md` |
 | `?off=parktrack` | zapnuto | Pás parkování z mapy povrchů (nejvýš 4 m), kterým vede samostatná cyklostezka OSM (highway=cycleway) a do 2 m od ní není jiný cyklistický pás, je ta stezka i s odstupem (Washington, L Street: chráněný cyklopruh u severní obruby; hlášení návštěvníka 14. 12. 2026). | 2026-12-14 | `docs/profile-derivation.md` |
+| `?off=parkvote` | zapnuto | Odhad stání u obruby (pravidla nebo model z ortofota) se po dopočítání typického řezu doplní nebo ubere podle řezů úseku ulice: aspoň 3 řezy a 2/3 z nich. Stání z mapy nebo dat zůstane; kde ho má kterýkoli řez úseku, nehlasuje se. Bára 15. 12. 2026. | 2026-12-15 | `docs/typical-cut.md` |
 | `?off=pathjoin` | zapnuto | Cyklostezka, která se k ulici připojuje nebo ji kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod (Amsterdam, Prinses Irenestraat: řez vedl podél stezky, pásy 7,7 m). | 2026-12-09 | `docs/profile-derivation.md` |
 | `?off=peakbus` | zapnuto | Stání u obruby, které je podle OSM v některých hodinách pruhem BUS (lanes:psv\|bus:<směr>:conditional), má popisek „Parkování, ve špičce BUS“ a hodiny v datech řezu. Washington, 16th Street NW. | 2026-12-15 | `docs/profile-derivation.md` |
 | `?off=pedzone` | zapnuto | Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník). | 2026-11-17 | – |

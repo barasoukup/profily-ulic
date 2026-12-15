@@ -121,11 +121,17 @@ export function streetSection(osm, point, way, { step = 10, off = 12, max = 1000
 
 // Where to cut a section along its length: every `every` metres, wider apart on a long one so there are at most `most`
 // cuts, none within `clear` metres of the section's ends (a cut there runs through the junction), none at the point.
-export function sectionOffsets({ back, ahead }, { every = 50, most = 12, clear = 15 } = {}) {
+// Within `near` metres of the point every `nearEvery` (Bára 15. 12. 2026: the parking at a cut is told by its near
+// surroundings, 50 m is far for that); the nearest first when there are more than `most`.
+export function sectionOffsets({ back, ahead }, { every = 50, most = 12, clear = 15, near = 0, nearEvery = 25 } = {}) {
   const span = back + ahead - 2 * clear;
   if (span <= 0) return [];
   const gap = Math.max(every, Math.ceil(span / most / 10) * 10);
-  const out = [];
-  for (const sign of [-1, 1]) for (let m = gap; m <= (sign < 0 ? back : ahead) - clear; m += gap) out.push(sign * m);
-  return out.sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, most).sort((a, b) => a - b);
+  const out = new Set();
+  for (const sign of [-1, 1]) {
+    const end = (sign < 0 ? back : ahead) - clear;
+    for (let m = nearEvery; near && m <= Math.min(near, end); m += nearEvery) out.add(sign * m);
+    for (let m = gap; m <= end; m += gap) if (m > near) out.add(sign * m);
+  }
+  return [...out].sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, most).sort((a, b) => a - b);
 }
