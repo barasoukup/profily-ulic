@@ -7,7 +7,6 @@ import * as sources from "../sources.js";
 import { computeCut } from "./cut-core.js";
 
 const SECTION_MAX = 300; // the section walked each way at most (m; Bára 15. 12. 2026: the street round the cut, half the requests of the database's 1000 m)
-export const PARK_NEAR = 100; // the cuts this near the point (m) vote on its parking (derive/park-vote.js), cut every 25 m
 const SECTION_OSM = SECTION_MAX + 100; // OSM read round the point for it (m)
 const AREA_PAD = 90; // the box of the sources reaches this far beyond the cuts' points (m): a cut's own box (cut-core.js dataBox, 40 m and 0.0004°) and its move off a junction
 const M_LAT = 111320;
@@ -26,7 +25,7 @@ export async function typicalAround(done, deps = {}) {
   const way = osm?.elements?.find((e) => e.id === view.way.id) || view.way;
   const section = streetSection(osm, { lat: cut.lat, lon: cut.lon }, way, { max: SECTION_MAX });
   if (!section) return null;
-  const points = sectionOffsets(section, { near: PARK_NEAR }).map((m) => ({ m, ...section.at(m) })).filter((p) => p.lat !== undefined);
+  const points = sectionOffsets(section).map((m) => ({ m, ...section.at(m) })).filter((p) => p.lat !== undefined);
   if (points.length < 2) return null;
   // The sources' boxes: round runs of the cuts' points along the street, each at most AREA_MAX in size (a street running
   // diagonally would make one box of the whole section a square of mostly houses: rasters of DMVS by the square metre).

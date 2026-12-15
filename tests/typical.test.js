@@ -77,6 +77,3 @@ test("as wide but with another number of lanes is another street", () => {
   assert.equal(p.typical, 1);
 });
 
-test("near the point every 25 m, then every 50 m, at most 12, the nearest kept", () => {
-  assert.deepEqual(sectionOffsets({ back: 300, ahead: 300 }, { near: 100 }), [-200, -150, -100, -75, -50, -25, 25, 50, 75, 100, 150, 200]);
-});

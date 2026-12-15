@@ -122,6 +122,10 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   na Slovensku (Špačinská cesta, Lučenecká cesta): tag `sidewalk` tam neodpovídá skutečnosti a zpevněná plocha místo
   chodníku navíc skončí na hranici parcely (plochy ulice se drží celé, zpevněná plocha ne). Tag stranu bez chodníku
   spolehlivě neurčí.
+- `parkvote` (15. 12. 2026, smazáno týž den): odhad stání u obruby (pravidla, model z ortofota) se po dopočítání typického
+  řezu doplnil nebo ubral podle řezů úseku do 100 m (víc než polovina z aspoň 3, řezy po 25 m); stání z mapy a dat zůstalo
+  a zastavilo hlasování. Ze 107 řezů vzorků změnil 6, Bára okem: hůř 5. Okolní řezy mají stejné chyby odhadu jako bod
+  (stín stromů, Zlín) a stání se mění po kratších úsecích, než hlasování pozná.
 - `parkrun` (15. 12. 2026, smazáno týž den): model aut z ortofota měl brát jen úseky podél obruby, kde si je jistý
   (pravděpodobnost aspoň 0,7), sečtené na ±38 m (stání od 8 m jistých aut), místo průměru pravděpodobnosti na ±20 m.
   Zlín (stín stromů) a Montreuil (řada aut) vyšly správně, ale na vzorcích 173 změněných řezů, soudce na 82: lépe 17,

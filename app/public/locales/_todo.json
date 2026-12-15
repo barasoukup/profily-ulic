@@ -1,176 +1,110 @@
 {
  "bg": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "da": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "de": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "el": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "es": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "et": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "fi": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "fr": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "ga": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "hr": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "hu": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "it": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "lt": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "lv": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "mt": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "nl": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "pl": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "pt": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "ro": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "sk": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "sl": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"
  ],
  "sv": [
-  "app.parkingAdded",
-  "app.parkingByStreet",
-  "app.parkingDropped",
   "app.showTypicalCut",
   "app.typicalCutDiffers",
   "profile.parkingPeakBus"

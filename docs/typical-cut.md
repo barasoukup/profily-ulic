@@ -33,17 +33,5 @@ cyklodopravy (`lib/osm-arms.mjs`, `lib/typical-cut.mjs`, 9. 12. 2026).
 - Milady Horákové (Hradec Králové): úsek přes křižovatku s Holickou, severní část se stáním 15,1 m (3 řezy).
 - Kaplířova (Plzeň, tramvaj): většina řezů vyřazena jako jedna vozovka; slabé, zatím neřešeno.
 
-## Stání podle hlasování řezů (`app/public/derive/park-vote.js`, vypínač `?off=parkvote`)
-- Bára 15. 12. 2026: odhad stání u obruby se po dopočítání typického řezu sám upraví podle okolí; profil se změní
-  s poznámkou „Stání u strany A doplněno podle n z m okolních řezů úseku ulice (odhad)“. Jen dokud řez nikdo neupravil.
-- Hlasují řezy do ±100 m od bodu. Do této vzdálenosti se řezy dělají po 25 m, dál po 50 m (Bára: 50 m je na stání
-  daleko); nejvýš 12 řezů, bližší přednost.
-- Mění se jen odhad (pravidla, model z ortofota) nebo chybějící stání. Stání z mapy povrchů nebo dat města (parkovací úseky,
-  pasport) zůstane, i když je v ulici jediné (Bubenečská, záliv na východní straně), a kde ho má kterýkoli řez úseku,
-  nehlasuje se vůbec. Stání podle značek OSM hlasuje jako ostatní.
-- Změna: víc než polovina z aspoň 3 hlasujících řezů. Přidané podélné stání 2–2,5 m (medián hlasujících) se vezme z krajnice
-  a z pruhů vozovky rovnoměrně, každý pruh si nechá 2,75 m; jinak se nepřidá. Ubrané stání přejde do sousedního pruhu do 4 m,
-  zbytek je krajnice od 1 m.
-- 15. 12.: Montreuil, Avenue de la République: stání u západní obruby doplněno (5 z 8), dva pruhy 2,80 m. Zlín, třída Tomáše
-  Bati: beze změny, stín stromů bere model za auta i v okolních řezech. Měření na vzorcích zatím nebylo (běží na stránce, ne
-  v `measure_change`); soudce z ortofota auta v pásu spolehlivě nepozná, ověřit okem.
+## Stání podle hlasování řezů: smazáno
+Pokus `parkvote` (15. 12. 2026) měnil odhad stání podle řezů do 100 m; Bára okem: hůř 5 z 6, smazán (`docs/decisions.md`).
