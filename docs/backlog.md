@@ -6,6 +6,20 @@ Co rozhodne Bára, je označeno **(Bára)**.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
+- **Obecná řešení místo pravidel na míru (Bára 15. 12. 2026: „co možná nejobecněji“, platit všude; pořadí schválené):**
+  1. Hranice veřejného prostoru z parcel: vozovka bez parcely = parcela za plochami ulice je cizí (`parcelgreen`, měří se),
+     tvar parcely: zeleň na cizí parcele do ~40 m podél ulice je pozemek, ne veřejný pás (`parcelplot`, ve všech státech,
+     s druhem i bez). Státy bez parcel (Rakousko, Švýcarsko, Polsko): hledání otevřeného katastru (Haiku; geodienste.ch,
+     DKM jako dlaždice, ULDK po řezu).
+  2. Drobné chyby v tagách OSM, každá s testem: Nice `sidewalk=left` a chodník i vpravo; L Street samostatná stezka
+     uvnitř vozovky zahozena; `:conditional` (BUS ve špičce, jindy stání) aspoň jako poznámka; Utrecht `roof:levels`
+     jako plná podlaží.
+  3. Stání podle aut podél ulice: model aut na pásu u obruby ±50 m místo řezu; auta na více místech = stání v jakékoli
+     třídě silnice, žádné auto na 100 m = žádné. Nahradilo by `PARK_GUESS` podle třídy (Montreuil, 1st Avenue, Brusel,
+     Groningen, Teplice, Zlín; kontrola naslepo 14. 12.: jeden pás na jednom místě nerozhodne). Měření + kontrola okem.
+  4. Šířka ze souběžných řezů (±15 m, medián: rozšíření u vjezdu, křižovatka, záliv zastávky; Purkyňova, Kaplířova,
+     Bubenečská) a počet pruhů jako součet `lanes` cest ve stejné vozovce (Milady Horákové).
+
 - **Berlín, co dalšího má Straßenbefahrung 2014** (10. 12. 2026; legenda: gdi.berlin.de/data/strassenbefahrung/docs/
   Datenformatbeschreibung_Straßenbefahrung_2014.pdf, všechny vrstvy jsou ve WFS; data z roku 2014, okres Mitte jako pilot bez
   části atributů). Použité: plochy a od 10. 12. materiál dělicího pásu (15 = zeleň). Nevyužité:
