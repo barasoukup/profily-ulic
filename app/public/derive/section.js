@@ -58,6 +58,15 @@ function nearestOn(ways, approx) {
 const RANK = { motorway: 6, trunk: 5, primary: 4, secondary: 3, tertiary: 2, unclassified: 1, residential: 1, living_street: 1, pedestrian: 1 };
 const rankOf = (h) => RANK[h?.replace(/_link$/, "")] ?? 0;
 const CHARACTER = ["lanes", "maxspeed", "oneway"];
+// Lanes added for turning at a junction (a piece with turn:lanes that turn off) are the junction's flare, not another
+// street: Prague's Milady Horákové or Plzeňská ended 40 m from a point near a junction.
+const TURNS = /(^|[|;])(left|right|slight_left|slight_right|sharp_left|sharp_right|merge_to_left|merge_to_right|reverse)/;
+const flare = (w) => TURNS.test(w.tags?.["turn:lanes"] || w.tags?.["turn:lanes:forward"] || w.tags?.["turn:lanes:backward"] || "");
+function differs(a, b, k) {
+  const x = a.tags?.[k], y = b.tags?.[k];
+  if (x === undefined || y === undefined || x === y) return false;
+  return !(k === "lanes" && (flare(a) || flare(b)));
+}
 const SIGNALS_NEAR = 20; // signals this near where a road meets the street are the junction's (m)
 
 /**
@@ -94,7 +103,7 @@ export function streetSection(osm, point, way, { step = 10, off = 12, max = 1000
       const f = frameAt(at.point);
       const next = nearestOn(mine, f.toLatLon([step * Math.sin(rad(heading)), step * Math.cos(rad(heading))]));
       if (!next || next.d > off) break;
-      if (CHARACTER.some((k) => start.way.tags?.[k] !== undefined && next.way.tags?.[k] !== undefined && start.way.tags[k] !== next.way.tags[k])) break;
+      if (CHARACTER.some((k) => differs(start.way, next.way, k))) break;
       // At the street's end the nearest point stays put.
       if (dist(f.toXY(next.point), [0, 0]) < step / 2) break;
       const turn = ((next.bearing - heading) % 360 + 540) % 360 - 180;

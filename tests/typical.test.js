@@ -31,6 +31,16 @@ test("a change of lanes ends the section", () => {
   assert.ok(s.ahead <= 110, `ahead ${s.ahead}`);
 });
 
+test("turning lanes at a junction do not end the section; another lane count does", () => {
+  const flared = (turn) => ({ elements: [
+    line(1, [[-300, 0], [0, 0]], { ...street, lanes: "2" }),
+    line(2, [[0, 0], [60, 0]], { ...street, lanes: "3", ...(turn && { "turn:lanes": "left|through|through" }) }),
+    line(3, [[60, 0], [300, 0]], { ...street, lanes: "2" }),
+  ] });
+  assert.ok(streetSection(flared(true), at(-40, 0), flared(true).elements[0], { max: 200 }).ahead >= 190);
+  assert.ok(streetSection(flared(false), at(-40, 0), flared(false).elements[0], { max: 200 }).ahead < 60);
+});
+
 test("cuts every 50 m, none within 15 m of the ends, at most 12", () => {
   assert.deepEqual(sectionOffsets({ back: 120, ahead: 60 }), [-100, -50]);
   const long = sectionOffsets({ back: 1000, ahead: 1000 });

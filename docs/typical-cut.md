@@ -36,3 +36,5 @@ cyklodopravy (`lib/osm-arms.mjs`, `lib/typical-cut.mjs`, 9. 12. 2026).
 
 ## Stání podle hlasování řezů: smazáno
 Pokus `parkvote` (15. 12. 2026) měnil odhad stání podle řezů do 100 m; Bára okem: hůř 5 z 6, smazán (`docs/decisions.md`).
+
+Konec úseku (15. 12. 2026): změna počtu pruhů neukončí úsek, když má jeden z kusů `turn:lanes` s odbočením (rozšíření u křižovatky; Milady Horákové a Plzeňská u křižovatky končily po 40 m). Směry: jeden nebo oba podle většiny řezů úseku, ne podle bodu a `oneway` (rozdělené vozovky jsou v OSM po kusech jednosměrné).
