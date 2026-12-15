@@ -6,7 +6,7 @@ import { typicalCut, streetWidth, roadWidth } from "../derive/typical.js";
 import * as sources from "../sources.js";
 import { computeCut } from "./cut-core.js";
 
-const SECTION_MAX = 1000; // the section walked each way at most (m), as in the database
+const SECTION_MAX = 300; // the section walked each way at most (m; Bára 15. 12. 2026: the street round the cut, half the requests of the database's 1000 m)
 const SECTION_OSM = SECTION_MAX + 100; // OSM read round the point for it (m)
 const AREA_PAD = 90; // the box of the sources reaches this far beyond the cuts' points (m): a cut's own box (cut-core.js dataBox, 40 m and 0.0004°) and its move off a junction
 const M_LAT = 111320;

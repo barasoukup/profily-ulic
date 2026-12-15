@@ -7,7 +7,7 @@ cyklodopravy (`lib/osm-arms.mjs`, `lib/typical-cut.mjs`, 9. 12. 2026).
 ## Úsek a řezy (`app/public/derive/section.js`)
 - Od bodu oběma směry po 10 m po cestách OSM se stejným jménem (bez jména jen po té cestě). Konec úseku: křižovatka se
   silnicí stejné nebo vyšší třídy, kruhový objezd, světla do 20 m od místa, kde do ulice ústí silnice, změna `lanes`,
-  `maxspeed` nebo `oneway`, konec ulice, nejvýš 1000 m. Křižovatka do 15 m od bodu úsek neukončí.
+  `maxspeed` nebo `oneway`, konec ulice, nejvýš 300 m každým směrem (Bára 15. 12. 2026; Databáze 1000 m). Křižovatka do 15 m od bodu úsek neukončí.
 - Řezy po 50 m (na dlouhém úseku řidčeji), nejvýš 12, ne blíž než 15 m od konců úseku. Každý se umístí jako kliknutí
   (posune se od křižovatek a přechodů).
 
