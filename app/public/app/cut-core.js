@@ -81,7 +81,8 @@ export async function computeCut(input, deps = {}) {
   lanesAndParking(cx);
   signsOf(cx);
   const cut = cutRecord(cx);
-  await houseFacts(cx.result, cut);
+  // A cut along the section (typical-core.js) asks of its houses only once it is shown (asideFacts).
+  if (!input.aside) await houseFacts(cx.result, cut);
   // A design belongs to its cut: dragging the cut (its middle or an end) keeps it, a new cut (a click, even on the same
   // street, or a link) starts the design from the new Stav, as its widths would not add up (Bára). Asked last, after every
   // wait of the core: the page takes the cut in the same task (cut.js showCut), no edit can come between.
@@ -117,7 +118,9 @@ async function findStreet(cx) {
     const more = await sources.osm(lat, lon, radius);
     osmCache = { osm: more, way: more.elements?.find((e) => e.id === osmCache.way.id) || osmCache.way, radius };
   }
-  const osm = keepWay && osmCache ? osmCache.osm : await sources.osm(lat, lon, radius);
+  // The cuts along a section (typical-core.js) take the section's OSM, read once (Brno's adds the city's lamps, trees
+  // and cycling measures by two requests a read).
+  const osm = keepWay && osmCache ? osmCache.osm : cx.input.osm || (await sources.osm(lat, lon, radius));
   // The cut on the page now, after the wait (another cut may have come meanwhile).
   const shown = cx.input.shown?.() ?? null;
   let near;
@@ -161,7 +164,8 @@ async function findStreet(cx) {
     const r = (bearing * Math.PI) / 180;
     dir = [Math.sin(r), Math.cos(r)];
   }
-  osmCache = { osm, way: near.way, radius: keepWay && osmCache ? osmCache.radius : radius };
+  // A cut along the section for the typical cut (typical-core.js) leaves the street the page drags alone.
+  if (!cx.input.aside) osmCache = { osm, way: near.way, radius: keepWay && osmCache ? osmCache.radius : radius };
   // The usual reach for a new cut; a motorway, an expressway or a main street may reach WIDE_REACH on a side where the
   // street goes on beyond it (widerSides below; Bára: R1 in Banská Bystrica, the boulevards of Paris). A reach given or
   // kept stays as it is.
@@ -246,8 +250,16 @@ function parcelsOf(source, ends) {
     return r;
   }));
 }
+// The cuts along a section for its typical cut (typical-core.js) read the sources once for the whole section (input.area:
+// its box and what was read in it), not once a cut: one request where twelve would be (IPR and the other services kindly,
+// CLAUDE.md). The derivation reads only what the cut crosses, so more of the map round it changes nothing.
+function inArea(cx, name, ask, more = "") {
+  const area = cx.input.area;
+  if (!area) return ask(cx.bbox);
+  return cachedBy(area.memo, `${name}|${more}`, () => ask(area.bbox));
+}
 async function readSources(cx) {
-  const { bbox, frame, dir, half } = cx;
+  const { frame, dir, half } = cx;
   let { osm, near } = cx;
   let polys = [], tracks = [];
   const zone = sources.zps(cx.clat, cx.clon).catch(() => undefined);
@@ -256,10 +268,12 @@ async function readSources(cx) {
   // A late state's own function (USA), else a source by its name.
   const parcelSource = typeof country.streetParcels === "function" ? country.streetParcels
     : { ruian: ruianParcels, alkis: alkisParcels, ugkk: skParcels, fr: frParcels, es: esParcels, nl: nlParcels }[country.streetParcels];
-  const parcelsAsked = parcelSource && !cx.layersOnly && !NO_MAP && !ORTHO_P.off?.has("parcelend") ? parcelsOf(parcelSource, cutEnds) : null;
+  // Not for a cut along a section (typical-core.js): the parcels end the street, its roadway is what the cuts are compared by.
+  const parcelsAsked = parcelSource && !cx.layersOnly && !cx.input.aside && !NO_MAP && !ORTHO_P.off?.has("parcelend") ? parcelsOf(parcelSource, cutEnds) : null;
   const [m, k, pk, z, o, li, pc] = await Promise.allSettled([
     // The zone file is local (and loaded once), so knowing the zone first costs nothing.
-    sources.mtvu(bbox, near.way.tags, near.way), sources.linie(bbox), zone.then((inZone) => sources.parkovani(bbox, inZone)), zone,
+    inArea(cx, "surfaces", (b) => sources.mtvu(b, near.way.tags, near.way), JSON.stringify(near.way.tags || {}) + near.way.id),
+    inArea(cx, "lines", (b) => sources.linie(b)), zone.then((inZone) => inArea(cx, "parking", (b) => sources.parkovani(b, inZone), String(inZone))), zone,
     // Where OSM has tram tracks across the cut: one small image of the orthophoto for the surface of the bed
     // (ortho.js, a short timeout; without it the rules decide).
     // The state's orthophoto (countries/<ISO>.js bedOrtho; Slovakia its own, elsewhere abroad none: ČÚZK's is blank there).
@@ -369,7 +383,7 @@ async function estimate(cx) {
   // estimateBuildings; Bára 23. 11. 2026: "RÚIAN by měl mít nejlepší data"). Regression against MTVU: more metres of
   // the composition right in all four (Prague +13 and +12 m, Brno +2 and +18 m), the sidewalk metre by metre −1 pp
   // (sidewalks drawn up to the found house over green, a parking lane or a wrong kerb: the estimate's, not RÚIAN's).
-  const houses = country.estimateBuildings === "ruian" && !ORTHO_P.off?.has("ruianhouses") ? await ruianOutlines(cx.bbox).catch((err) => { console.warn("RÚIAN", err.message); return []; }) : [];
+  const houses = country.estimateBuildings === "ruian" && !ORTHO_P.off?.has("ruianhouses") ? await inArea(cx, "ruian", (b) => ruianOutlines(b)).catch((err) => { console.warn("RÚIAN", err.message); return []; }) : [];
   const fb = orthoOsmPolys({ ai, aiSurf, decks: cx.decks, osm: withBuildings(osm, houses, "first"), frame, dir, way: near.way, st: cx.laneImg?.st, mapRuns: cx.result.runs || [], ...cx.mapLines, stretch: cx.freshReach ? null : { A: reach.right > MAX_REACH + 0.5, B: reach.left > MAX_REACH + 0.5 } });
   if (!fb) return;
   // A field or a forest of the map (100, 200) where the estimate finds houses and sidewalks is a map not yet
