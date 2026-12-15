@@ -122,6 +122,12 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   na Slovensku (Špačinská cesta, Lučenecká cesta): tag `sidewalk` tam neodpovídá skutečnosti a zpevněná plocha místo
   chodníku navíc skončí na hranici parcely (plochy ulice se drží celé, zpevněná plocha ne). Tag stranu bez chodníku
   spolehlivě neurčí.
+- `parkrun` (15. 12. 2026, smazáno týž den): model aut z ortofota měl brát jen úseky podél obruby, kde si je jistý
+  (pravděpodobnost aspoň 0,7), sečtené na ±38 m (stání od 8 m jistých aut), místo průměru pravděpodobnosti na ±20 m.
+  Zlín (stín stromů) a Montreuil (řada aut) vyšly správně, ale na vzorcích 173 změněných řezů, soudce na 82: lépe 17,
+  hůř 11, stejně 44, nejisté 10. Hůř hlavně řady aut pod stromy (Švýcarsko, Belgie, Itálie: model si jimi není jistý,
+  stejně jako stínem), strana stání v Lucemburku a auta na souběžné obslužné cestě za stromořadím. Stín a auta pod
+  korunami mají v pravděpodobnostech modelu stejný otisk; rozliší je jen model douučený na stíny (backlog).
 - `?off=usparkwidth` (USA: odhadnuté podélné stání 2,44 m, 8 ft podle NYC Street Design Manual, místo 2 m; i se zpětným
   pádem na 2 m, kde 8 ft nevyjde): slepé A/B 1. 12. 2026 na místních ulicích New Yorku 7 : 13 (ztrácely se celé pásy stání
   a pruh vedle se zúžil pod skutečnost), smazáno týž den (`docs/countries/US.md`, větev fix-us-lanes).

@@ -13,7 +13,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   2. Drobné chyby v tagách OSM, každá s testem: ~~Nice `sidewalk=left` a chodník i vpravo~~ (15. 12. pokus `walktagno`
      hůř 2 : lépe 1, smazán, `docs/decisions.md`); ~~L Street samostatná stezka uvnitř vozovky zahozena~~ (už opravené); ~~`:conditional` (BUS ve špičce, jindy stání) aspoň jako poznámka~~ (15. 12. `peakbus`: popisek „Parkování, ve špičce BUS“, hodiny v datech řezu; zákazy stání v čase zatím ne); Utrecht `roof:levels`
      jako plná podlaží.
-  3. Stání podle aut podél ulice: model aut na pásu u obruby ±50 m místo řezu; auta na více místech = stání v jakékoli
+  3. Stání podle aut podél ulice (15. 12. 2026: model už průměruje ±20 m a stání přidává na všech třídách silnic; pokus
+     `parkrun` s jistými auty na ±38 m smazán, lépe 17 : hůř 11, `docs/decisions.md`: stín a auta pod stromy mají stejný
+     otisk; další krok jen douučení modelu se stíny jako vlastní třídou, jako u šraf). Původní záměr: model aut na pásu u obruby ±50 m místo řezu; auta na více místech = stání v jakékoli
      třídě silnice, žádné auto na 100 m = žádné. Nahradilo by `PARK_GUESS` podle třídy (Montreuil, 1st Avenue, Brusel,
      Groningen, Teplice, Zlín; kontrola naslepo 14. 12.: jeden pás na jednom místě nerozhodne). Měření + kontrola okem.
   4. Šířka ze souběžných řezů (±15 m, medián: rozšíření u vjezdu, křižovatka, záliv zastávky; Purkyňova, Kaplířova,
