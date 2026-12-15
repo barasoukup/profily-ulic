@@ -15,6 +15,7 @@ import { askStreetPhotos } from "./mapillary.js";
 import { cutEnds, cutSpan } from "./reach.js";
 import { state, $, status, streetName, render } from "./state.js";
 import { save } from "./storage.js";
+import { startTypical, stopTypical } from "./typical.js";
 import { loadUnderground } from "./underground.js";
 
 export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = null, wantName = null, wantWay = null) {
@@ -45,6 +46,7 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
 }
 
 function hideCut() {
+  stopTypical();
   Object.assign(state, { cut: null, existing: null, proposal: null, computed: null, proposalEdited: false, selected: null, underground: null });
   cutLine.setLatLngs([]);
   selLine.setLatLngs([]);
@@ -114,6 +116,9 @@ function showCut(out, keepWay) {
   state.underground = null;
   loadUnderground();
   render();
+  // The street's typical cut, in the background: said where this cut is not like it (typical.js). A dragged cut stays as put.
+  if (keepWay) stopTypical();
+  else startTypical(out, (c) => cutAt(c.lat, c.lon, false, c.bearing, null, c.name || null, c.wayId));
   // On a phone the profile is under the map: bring it into view.
   if (matchMedia("(max-width: 760px)").matches) $("#profile-head").scrollIntoView({ behavior: "smooth", block: "start" });
 }

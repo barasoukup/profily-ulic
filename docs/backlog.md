@@ -18,8 +18,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
      otisk; další krok jen douučení modelu se stíny jako vlastní třídou, jako u šraf). Původní záměr: model aut na pásu u obruby ±50 m místo řezu; auta na více místech = stání v jakékoli
      třídě silnice, žádné auto na 100 m = žádné. Nahradilo by `PARK_GUESS` podle třídy (Montreuil, 1st Avenue, Brusel,
      Groningen, Teplice, Zlín; kontrola naslepo 14. 12.: jeden pás na jednom místě nerozhodne). Měření + kontrola okem.
-  4. Šířka ze souběžných řezů (±15 m, medián: rozšíření u vjezdu, křižovatka, záliv zastávky; Purkyňova, Kaplířova,
-     Bubenečská) a ~~počet pruhů jako součet `lanes` cest ve stejné vozovce (Milady Horákové)~~ (15. 12. 2026: pravidla už sčítají
+  4. ~~Šířka ze souběžných řezů (±15 m, medián: rozšíření u vjezdu, křižovatka, záliv zastávky; Purkyňova, Kaplířova,
+     Bubenečská)~~ (15. 12. 2026: typický řez ulice, jeden skutečný řez úseku podle šířky vozovky a počtu pruhů, počítá se
+     po každém novém řezu na pozadí; kde se řez liší, stránka to řekne a nabídne typický, `docs/typical-cut.md`. Zbývá:
+     stání a další části podle hlasování řezů úseku, Kaplířova s tramvají, Databáze přejde na jádro) a ~~počet pruhů jako součet `lanes` cest ve stejné vozovce (Milady Horákové)~~ (15. 12. 2026: pravidla už sčítají
      cesty, které řez ve vozovce protíná (`profile-roadway.js` lanesTotal); Holická řez neprotíná, začíná v uzlu kousek
      od něj a vozovky se slévají asi 30 m. Ortofoto čáry zahodilo kvůli kusu 8,71 m ve stínu stromu („kus není pruh ani
      krajnice“), ne kvůli počtu pruhů. Patří to k řezům v rozšíření u křižovatky, tedy k první části tohoto bodu).
