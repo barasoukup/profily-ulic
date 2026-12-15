@@ -373,6 +373,7 @@ function drawSegmentLabels(hs) {
   if (w >= 80) {
     const contra = s.bikeDir && s.bikeDir !== (s.dir || "forward");
     let label = TYPES[s.type]?.tracks && s.withBus ? `${t.label} + BUS` + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : "")
+      : s.type === "parking" && s.peakBus ? tr("profile.parkingPeakBus")
       : s.type === "parking" && s.use ? tr("profile.parkingWhat", { what: PARKING_USE[s.use] })
       // Under a narrow part "Napůl na chodníku" alone (the long name would not fit on two lines).
       : s.type === "parking" && s.position ? (s.position === "half_on_kerb" && w < 300 ? ucfirst(tr("types.halfOnSidewalk")) : tr("profile.parkingWhat", { what: PARKING_POSITION[s.position] }))

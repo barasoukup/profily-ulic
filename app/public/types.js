@@ -174,6 +174,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {string} [orient] parking: "parallel", "perpendicular" or "angled"
  * @property {string} [position] parking: "on_kerb" or "half_on_kerb" (PARKING_POSITION)
  * @property {string} [use] parking: "disabled", "loading" or "reserved" (PARKING_USE)
+ * @property {string} [peakBus] parking: a bus lane at these hours (OSM's conditional, "Mo-Fr 07:00-09:30"; derive/peak-bus.js)
  * @property {string} [turn] turn lane: OSM turn:lanes value ("left;through"; TURNS)
  * @property {string} [roadClass] the street's class of the city (TSK, MK I…) or of OSM, for the width rules
  * @property {string} [bed] bed of a separate tram track (TRAM_BEDS)

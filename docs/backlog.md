@@ -11,7 +11,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
      (krátká parcela u malého domu, 11 lépe : 1 hůř, Bojnická), `docs/profile-derivation.md`. Zbývá: Státy bez parcel (Rakousko, Švýcarsko, Polsko): hledání otevřeného katastru (Haiku; geodienste.ch,
      DKM jako dlaždice, ULDK po řezu).
   2. Drobné chyby v tagách OSM, každá s testem: ~~Nice `sidewalk=left` a chodník i vpravo~~ (15. 12. pokus `walktagno`
-     hůř 2 : lépe 1, smazán, `docs/decisions.md`); ~~L Street samostatná stezka uvnitř vozovky zahozena~~ (už opravené); `:conditional` (BUS ve špičce, jindy stání) aspoň jako poznámka; Utrecht `roof:levels`
+     hůř 2 : lépe 1, smazán, `docs/decisions.md`); ~~L Street samostatná stezka uvnitř vozovky zahozena~~ (už opravené); ~~`:conditional` (BUS ve špičce, jindy stání) aspoň jako poznámka~~ (15. 12. `peakbus`: popisek „Parkování, ve špičce BUS“, hodiny v datech řezu; zákazy stání v čase zatím ne); Utrecht `roof:levels`
      jako plná podlaží.
   3. Stání podle aut podél ulice: model aut na pásu u obruby ±50 m místo řezu; auta na více místech = stání v jakékoli
      třídě silnice, žádné auto na 100 m = žádné. Nahradilo by `PARK_GUESS` podle třídy (Montreuil, 1st Avenue, Brusel,
@@ -252,7 +252,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
     u severní obruby chybí. V OSM je `cycleway:left=separate` a samostatná `highway=cycleway` (1328182424) leží asi 7,7 m
     od osy, tedy uvnitř vozovky z mapy povrchů; profil ji nevezme a ukazuje 3 pruhy, parkování a chodník. Samostatná
     cyklostezka uvnitř změřené vozovky by měla být pruhem pro kola (s bufferem), ne zahozena.
-  - *Washington, 16th Street NW* (`…,367152826`): západní pruh je ráno autobusový (`lanes:psv:backward:conditional=1 @
+  - ~~*Washington, 16th Street NW*~~ (15. 12. `peakbus`) (`…,367152826`): západní pruh je ráno autobusový (`lanes:psv:backward:conditional=1 @
     (Mo-Fr 07:00-09:30)`, `cycleway:left=share_busway`), mimo špičku se tam parkuje. Aplikace kreslí jen parkování;
     časově omezený bus pruh (a sdílení s koly) by měl být aspoň poznámkou nebo pruhem „bus / parkování“.
   - *Washington, Connecticut Ave NW* (`…,382852845`): zeleň 2,1 m mezi parkováním a chodníkem je podle návštěvníka

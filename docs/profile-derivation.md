@@ -353,6 +353,10 @@ Pás parkování z mapy povrchů nejvýš 4 m široký, kterým vede samostatná
 pěší s koly), je ta stezka i s odstupem (14. 12. 2026, Washington, L Street: chráněný cyklopruh se sloupky u severní obruby
 měl v mapě parkování 3,5 m). Ne tam, kde je do 2 m od linie už cyklistický pás (stezka v mapě, linie OSM o metr vedle ve
 stání; kontrola Fable 14. 12.). `?off=parktrack`, `derive/adjust.js` `carveCycleways`.
+Pruh u obruby, který je jen v některých hodinách pro autobusy (`lanes:psv|bus:<směr>:conditional`, „1 @ (Mo-Fr
+07:00-09:30)“; 15. 12. 2026, hlášení návštěvníka, 16th Street NW ve Washingtonu): stání u obruby toho směru dostane hodiny
+(`peakBus`) a popisek „Parkování, ve špičce BUS“, ve všech státech (`derive/peak-bus.js`, `?off=peakbus`). Ne tam, kde
+pruh BUS už nakreslený je. Zákazy stání v hodinách (`parking:<side>:restriction:conditional`) zatím nečteme.
 Dělicí pás Berlína (Trennstreifen) podle materiálu Straßenbefahrung (Datenformatbeschreibung 2014: 15 Grün → zeleň, 1–14
 a 16 zpevněné → dělicí pás); u 17 „sonstiges Material“ zeleň pozná ortofoto (jako mezery mapy Toronta) nebo trávník OSM přes
 jeho střed na řezu. Dřív zpevněná plocha (Müllerstraße: trávník s keři 5,2 m, materiál 15; `?off=demedian`).

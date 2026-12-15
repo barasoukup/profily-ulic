@@ -34,6 +34,8 @@ export function cleanProfile(p, what = "profil") {
     for (const k of ["dir", "bikeDir"]) if (k in s && !["forward", "backward"].includes(s[k])) delete s[k];
     if ("orient" in s && !["parallel", "angled", "perpendicular"].includes(s.orient)) delete s.orient;
     if ("use" in s && !(s.use in PARKING_USE)) delete s.use;
+    // OSM's hours of a bus lane at peak (derive/peak-bus.js): a short plain text, only on parking.
+    if ("peakBus" in s && !(s.type === "parking" && typeof s.peakBus === "string" && /^[\w :,;.\-+]{1,60}$/.test(s.peakBus))) delete s.peakBus;
     if ("position" in s && !(s.type === "parking" && Object.hasOwn(PARKING_POSITION, s.position))) delete s.position;
     if ("turn" in s && !isTurn(s.turn)) delete s.turn; // only words the drawing can name (TURNS)
     // The surface colour of a cycle lane (OSM, derive.js COLOURS) goes into the SVG as it is: a hex colour only.

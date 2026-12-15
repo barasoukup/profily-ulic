@@ -12,6 +12,7 @@ import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAl
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, marksAcross, orthoHereAt } from "../lanes-ortho.js";
 import { parkStrips } from "../derive/park-strip.js";
+import { markPeakBus } from "../derive/peak-bus.js";
 import { busBaysByTag, busStopsAcross } from "../derive/bus-bay.js";
 import { hatchMatters } from "../derive/lanes.js";
 import { restoreCycleLanes, moveKerbsOut } from "../derive/squeeze.js";
@@ -462,6 +463,7 @@ function lanesAndParking(cx) {
   // A paved strip between the kerb and a sidewalk, after the lanes, the law's parking and the model's cars have their places
   // (derive/park-strip.js: before them it would be split into lanes with the roadway).
   parkStrips(result.segments, tags);
+  markPeakBus(result.segments, tags);
   restoreCycleLanes(result.segments);
   moveKerbsOut(result.segments, !!orthoOsm);
   // A cycle track OSM tags on the road (cycleway:<side>=track) beside its roadway (derive.js trackAlongRoad), before the
