@@ -2,7 +2,6 @@
 // what the page does with it: the cut on the map, the state of the page, the log, the browser's storage, the drawing.
 import { loadSprites } from "../profile.js";
 import { parseCutHash } from "../share.js";
-import { flag } from "../flags.js";
 import { log } from "../log.js";
 import { reportStale } from "../stale.js";
 import { t as tr, num } from "../i18n.js";
@@ -16,7 +15,6 @@ import { askStreetPhotos } from "./mapillary.js";
 import { cutEnds, cutSpan } from "./reach.js";
 import { state, $, status, streetName, render } from "./state.js";
 import { save } from "./storage.js";
-import { startTypical, stopTypical } from "./typical.js";
 import { loadUnderground } from "./underground.js";
 
 export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = null, wantName = null, wantWay = null) {
@@ -47,7 +45,6 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
 }
 
 function hideCut() {
-  stopTypical();
   Object.assign(state, { cut: null, existing: null, proposal: null, computed: null, proposalEdited: false, selected: null, underground: null });
   cutLine.setLatLngs([]);
   selLine.setLatLngs([]);
@@ -117,10 +114,6 @@ function showCut(out, keepWay) {
   state.underground = null;
   loadUnderground();
   render();
-  // The street's typical cut, in the background: said where this cut is not like it (typical.js). A dragged cut stays as put.
-  // Only with ?typical=1 (Bára 15. 12. 2026: off for the visitors for now; the street database uses the core).
-  if (keepWay || flag("typical") !== "1") stopTypical();
-  else startTypical(out, (c) => cutAt(c.lat, c.lon, false, c.bearing, null, c.name || null, c.wayId));
   // On a phone the profile is under the map: bring it into view.
   if (matchMedia("(max-width: 760px)").matches) $("#profile-head").scrollIntoView({ behavior: "smooth", block: "start" });
 }

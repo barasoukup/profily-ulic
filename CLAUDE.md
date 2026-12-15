@@ -115,7 +115,7 @@ Pokyny k novému státu: skill `add-state`. Zásady profilu, obecná rozhodnutí
 Společné věci států: `docs/countries/README.md`.
 
 ### Témata
-- Odvození profilu (pravidla, číslované body): `docs/profile-derivation.md`; typický řez ulice: `docs/typical-cut.md`; úpravy a Návrh: `docs/editing.md`; voda: `docs/water.md`; sítě: `docs/networks.md`; železnice: `docs/rail.md`; mapa: `docs/map.md`.
+- Odvození profilu (pravidla, číslované body): `docs/profile-derivation.md`; úpravy a Návrh: `docs/editing.md`; voda: `docs/water.md`; sítě: `docs/networks.md`; železnice: `docs/rail.md`; mapa: `docs/map.md`.
 - Ortofoto a odhad z OSM: `docs/orthophoto.md`; dlaždice OSM: `docs/osm.md`; parkování: `docs/parking.md`; budovy: `docs/buildings.md`; značky: `docs/signs.md`; ilustrace: `docs/illustrations.md`.
 - Měření a A/B: `docs/measuring.md`; jazyky: `docs/languages.md`; export: `docs/export.md`; záznam řezů, kontakt a O aplikaci: `docs/logging.md`.
 - Nasazení, balíky OSM před nasazením: `docs/deployment.md`; licence: `docs/licences.md`; struktura repa: `docs/repo-structure.md`; pravidla psaní kódu: `docs/coding-guidelines.md`.

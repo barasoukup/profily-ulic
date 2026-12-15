@@ -19,9 +19,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
      třídě silnice, žádné auto na 100 m = žádné. Nahradilo by `PARK_GUESS` podle třídy (Montreuil, 1st Avenue, Brusel,
      Groningen, Teplice, Zlín; kontrola naslepo 14. 12.: jeden pás na jednom místě nerozhodne). Měření + kontrola okem.
   4. ~~Šířka ze souběžných řezů (±15 m, medián: rozšíření u vjezdu, křižovatka, záliv zastávky; Purkyňova, Kaplířova,
-     Bubenečská)~~ (15. 12. 2026: typický řez ulice, jeden skutečný řez úseku podle šířky vozovky a počtu pruhů, počítá se
-     po každém novém řezu na pozadí; kde se řez liší, stránka to řekne a nabídne typický, `docs/typical-cut.md`. Zbývá:
-     stání a další části podle hlasování řezů úseku, Kaplířova s tramvají, Databáze přejde na jádro) a ~~počet pruhů jako součet `lanes` cest ve stejné vozovce (Milady Horákové)~~ (15. 12. 2026: pravidla už sčítají
+     Bubenečská)~~ (15. 12. 2026: typický řez ulice zkoušen a týž den smazán, `docs/decisions.md`) a ~~počet pruhů jako součet `lanes` cest ve stejné vozovce (Milady Horákové)~~ (15. 12. 2026: pravidla už sčítají
      cesty, které řez ve vozovce protíná (`profile-roadway.js` lanesTotal); Holická řez neprotíná, začíná v uzlu kousek
      od něj a vozovky se slévají asi 30 m. Ortofoto čáry zahodilo kvůli kusu 8,71 m ve stínu stromu („kus není pruh ani
      krajnice“), ne kvůli počtu pruhů. Patří to k řezům v rozšíření u křižovatky, tedy k první části tohoto bodu).
@@ -309,9 +307,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - `evaluation/ortho-judge/street-photos.mjs`: nepovedené stažení fotky se zapamatuje jako „bez fotky“.
 
 - **Kontrola Fable 15. 12. 2026 před pushem (neblokující):**
-  - Typický řez (jen `?typical=1`, než se zapne pro všechny): řez úseku v jiném městě nebo státě přepne globální
-    `city`/`country` (`useCity` v `cut-core.js`) bez `onCityChange`, a běžící řezy úseku se nezastaví novým `cutAt`, jen v
-    `showCut`/`hideCut`. Stránka pak může kreslit podle pravidel souseda.
+  - ~~Typický řez přepíná globální město řezem za hranicí~~ (15. 12.: typický řez smazán)
   - ~~`peakbus` na jednosměrce označil stání u obou obrub~~ (15. 12.: jen když stání má jedna obruba, test)
   - ~~`peakbus`: hodiny, které uložený profil zahodí (`validate.js`), se na čerstvém řezu ukázaly~~ (15. 12.: jeden vzor
     `PEAK_HOURS` v `types.js` pro odvození i kontrolu)

@@ -122,6 +122,16 @@ Zapnuté opravy s vypínačem `?off=…`, které se tím jen zbavily vypínače,
   na Slovensku (Špačinská cesta, Lučenecká cesta): tag `sidewalk` tam neodpovídá skutečnosti a zpevněná plocha místo
   chodníku navíc skončí na hranici parcely (plochy ulice se drží celé, zpevněná plocha ne). Tag stranu bez chodníku
   spolehlivě neurčí.
+- Typický řez ulice (15. 12. 2026, smazán týž den): jeden skutečný řez úseku ulice (do 300 m na obě strany, řezy po 50 m,
+  nejvýš 12) vybraný podle šířky vozovky obruba–obruba (±1 m) a počtu pruhů, obousměrnost podle většiny řezů; na stránce
+  na pozadí s upozorněním „jinde v úseku má vozovka…“. Vzniklo z výpočtu Databáze řešení cyklodopravy, aby ho používala z
+  jádra. Databáze ho zkusila na 81 místech: shoda 88 %, ve sporných ulicích jádro správně 2, její výpočet 4; o 2 chyby
+  víc na Bářině sadě; slabiny: bez shody vybere nejužší (bývá odlehlý), nevyřadí řezy bez pruhů, krajnice a zálivy
+  rozbijí skupinu ±1 m. Pomalejší asi 2× (2,7 s proti 1,3 s na řez), protože jádro počítá řezy jeden po druhém v jednom
+  okně, kdežto Databáze tímtéž `computeCut` ve třech oknech souběžně; navíc za studena stahovalo data celého úseku najednou
+  (Milady Horákové bez cache přes 100 dotazů, 75–94 s). Bára: Databáze zůstává u svého, u nás smazat. Ve `cut-core.js`
+  zůstaly vstupy `aside`, `area` a `osm` (řez bez zápisu do paměti stránky, sdílené zdroje oblasti, předané OSM). Databáze si
+  vzala srovnání vozovky s počtem pruhů a obousměrnost podle většiny řezů.
 - `parkvote` (15. 12. 2026, smazáno týž den): odhad stání u obruby (pravidla, model z ortofota) se po dopočítání typického
   řezu doplnil nebo ubral podle řezů úseku do 100 m (víc než polovina z aspoň 3, řezy po 25 m); stání z mapy a dat zůstalo
   a zastavilo hlasování. Ze 107 řezů vzorků změnil 6, Bára okem: hůř 5. Okolní řezy mají stejné chyby odhadu jako bod

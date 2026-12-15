@@ -81,7 +81,7 @@ export async function computeCut(input, deps = {}) {
   lanesAndParking(cx);
   signsOf(cx);
   const cut = cutRecord(cx);
-  // A cut along the section (typical-core.js) asks of its houses only once it is shown (asideFacts).
+  // A cut along the section (input.aside) asks of its houses only once it is shown (asideFacts).
   if (!input.aside) await houseFacts(cx.result, cut);
   // A design belongs to its cut: dragging the cut (its middle or an end) keeps it, a new cut (a click, even on the same
   // street, or a link) starts the design from the new Stav, as its widths would not add up (Bára). Asked last, after every
@@ -118,7 +118,7 @@ async function findStreet(cx) {
     const more = await sources.osm(lat, lon, radius);
     osmCache = { osm: more, way: more.elements?.find((e) => e.id === osmCache.way.id) || osmCache.way, radius };
   }
-  // The cuts along a section (typical-core.js) take the section's OSM, read once (Brno's adds the city's lamps, trees
+  // The cuts along a section (input.aside) take the section's OSM, read once (Brno's adds the city's lamps, trees
   // and cycling measures by two requests a read).
   const osm = keepWay && osmCache ? osmCache.osm : cx.input.osm || (await sources.osm(lat, lon, radius));
   // The cut on the page now, after the wait (another cut may have come meanwhile).
@@ -164,7 +164,7 @@ async function findStreet(cx) {
     const r = (bearing * Math.PI) / 180;
     dir = [Math.sin(r), Math.cos(r)];
   }
-  // A cut along the section for the typical cut (typical-core.js) leaves the street the page drags alone.
+  // A cut along the section (input.aside) leaves the street the page drags alone.
   if (!cx.input.aside) osmCache = { osm, way: near.way, radius: keepWay && osmCache ? osmCache.radius : radius };
   // The usual reach for a new cut; a motorway, an expressway or a main street may reach WIDE_REACH on a side where the
   // street goes on beyond it (widerSides below; Bára: R1 in Banská Bystrica, the boulevards of Paris). A reach given or
@@ -250,7 +250,7 @@ function parcelsOf(source, ends) {
     return r;
   }));
 }
-// The cuts along a section for its typical cut (typical-core.js) read the sources once for the whole section (input.area:
+// The cuts along a section for its typical cut (input.aside) read the sources once for the whole section (input.area:
 // its box and what was read in it), not once a cut: one request where twelve would be (IPR and the other services kindly,
 // CLAUDE.md). The derivation reads only what the cut crosses, so more of the map round it changes nothing.
 function inArea(cx, name, ask, more = "") {
@@ -268,7 +268,7 @@ async function readSources(cx) {
   // A late state's own function (USA), else a source by its name.
   const parcelSource = typeof country.streetParcels === "function" ? country.streetParcels
     : { ruian: ruianParcels, alkis: alkisParcels, ugkk: skParcels, fr: frParcels, es: esParcels, nl: nlParcels }[country.streetParcels];
-  // Not for a cut along a section (typical-core.js): the parcels end the street, its roadway is what the cuts are compared by.
+  // Not for a cut along a section (input.aside): the parcels end the street, its roadway is what the cuts are compared by.
   const parcelsAsked = parcelSource && !cx.layersOnly && !cx.input.aside && !NO_MAP && !ORTHO_P.off?.has("parcelend") ? parcelsOf(parcelSource, cutEnds) : null;
   const [m, k, pk, z, o, li, pc] = await Promise.allSettled([
     // The zone file is local (and loaded once), so knowing the zone first costs nothing.
