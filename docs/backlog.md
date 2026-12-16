@@ -181,6 +181,36 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (mezi chodníkem a domy 4,2 m `paved_area`, na fotce zeleň se stromy: zbytková mezera se vyplní zpevněnou plochou místo
   zeleně); aplikace měla pravdu u Dorfstraße (chodníky na fotce nejsou), Avenue de Sceaux, Ferdinand Bolstraat (Amsterdam)
   a Avenida Francisco de Goya (Zaragoza); Graadt van Roggenweg nejisté (keře, nebo stromořadí).
+- Úpravy návštěvníků 15.–16. 12. 2026 (D1, `detail` correction), posouzené okem na ortofotu 16. 12. 2026, zatím neopravené.
+  - **A. Pás u fasády v Nizozemsku (BGT `erf`) jako zpevněná plocha, návštěvník ho přepsal na zeleň.** Dillenburgstraat
+    (51.6872, 5.13992; 4,48 a 2,3 m) a Vermeerstraat (52.14626, 5.39194; 5,95 m) jsou v BGT „erf“. Vermeerstraat: má pravdu,
+    je to zahrada s keři. Dillenburgstraat: pás 2,3 m je ve stínu domu, nerozhodnuto (na druhé straně ulice je za živým plotem
+    zahrada). Patří k nim Terschelling v Utrechtu (4,2 m). **Není to protimluv se smazaným `nlerf`:** v 10 řezech, kde soudce
+    dal „hůř“ a zmizel zpevněný pás, měl pás 0,7 až 2,25 m (jednou i 3,43 m, tam ale zmizela i ulice), jediné „lépe“ mělo
+    5,85 m. Návrh k pokusu za vypínačem: `erf` mezi chodníkem a domem široký aspoň asi 3 m kreslit jako předzahrádku a
+    profil nechat dojít k domu (`nlerf` ho uřízl i u úzkých). Hranice 3 m je odhad z těchto pár řezů. Vzorky na to nestačí:
+    v 79 + 12 nizozemských řezech `sample-more` a `sample-states` není u domu žádný takový pás přes 2,2 m, chce to cílený
+    vzorek ulic s rodinnými domy.
+  - Rijsenbergstraat, Gent (51.04113, 3.70393): pásy „neznámé“ 5,85 a 6,1 m u domů, návštěvník předzahrádky. Vpravo má spíš
+    pravdu (oplocené pozemky s přístřešky před domem), vlevo je stín. V Belgii je to jiný případ než `erf` (zbytek bez dat).
+  - Dordtsestraatweg, Rotterdam (51.88791, 4.49647): zkrácené konce, aplikace má pravdu aspoň vpravo (dlážděný chodník se
+    stromy až k domům, BGT `voetpad` na obou stranách); vlevo je stín. Neopravovat.
+  - Hogeweg (51.68745, 5.14118): vpravo za vozovkou pokračuje dlážděný dvůr, profil končí 0,75 m za ní; drobnost.
+  - **B. „Úzká vozovka“ není jeden vzorec.** Ve třech z pěti řezů chybí v profilu řada zaparkovaných aut:
+    - *Calle Punto Industrial*, Málaga (36.66159, -4.56601): návštěvník má pravdu, pruh 2,5 m je málo. Vozovka vede od
+      oplocení až zhruba ke konci B (asi 6,5 m) a u oplocení stojí řada aut; profil má místo toho zpevněné plochy 1,98
+      a 2,35 m a chodník u haly už v něm není.
+    - *Rue André Laurent*, Montreuil (48.85082, 2.45718): návštěvník má z větší části pravdu. Vlevo stojí auta u obruby,
+      vozovka i s nimi má asi 6 až 6,5 m, a „zeleň“ 2 m vpravo neexistuje (úzký chodník a hned dům nebo zeď).
+    - *Van Halewijnlaan*, Haag (52.07599, 4.34622): auta stojí po obou stranách, zčásti nejspíš přes obrubu, profil stání
+      nemá. Rozšířený pruh 4,89 m to jen obchází.
+    - *Calle Laurel* (42.05878, -1.5958): aplikace má pravdu, mezi obrubami je asi 4,9 m (profil 5,0). Chodník 5,4 m vpravo
+      je ale moc široký, za obrubou je chodník a pak předsazené vstupy a dvorky domů.
+    - *Van Naeltwijckstraat*, Haag (52.07708, 4.34442): šikmé stání 4,5 m sedí, zúžení na 2 m ne; šířka pruhu je ve stínu.
+    Souvisí se stáním tam, kde ho odhad ani BGT nemá (bod 3 nahoře); stání z ortofota soudce nepozná, ověřovat okem nebo
+    fotkou z ulice.
+  - Neposouzené drobnosti: Nobelberg (BE), Calle Mayor (Madrid), Laurens Costerplein, Avinguda de la Independència, Untzaga
+    plaza, San Agustin kalea, Vierlinghstraat, De Klap, Haarstraat, Gedempte Zuiderdiep.
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
   v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington
   bez druhu; New York MapPLUTO): hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný
