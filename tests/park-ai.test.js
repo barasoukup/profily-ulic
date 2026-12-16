@@ -89,3 +89,21 @@ test("a one-way street's split by a line gives way to the law's strip, not where
   assert.equal(lawUnsplits(wideRules, wide, at, () => 0.3, need), false);
   assert.equal(lawUnsplits(rules, rules, at, () => 0.3, need), false);
 });
+
+// A row of cars over the measured kerb of a surface map (Van Halewijnlaan in The Hague, 16. 12. 2026): the roadway from
+// t = 5 to -3 and a sidewalk of `walk` m beyond it, cars from 1 m inside the kerb to 1.2 m beyond.
+const overKerb = (walk) => ({ extent: [-3 - walk, 5], segments: [{ type: "lane", width: 4 }, { type: "lane", width: 4 }, { type: "sidewalk", width: walk }] });
+const cars = (t) => (t > -4.2 && t < -2 ? 0.9 : 0);
+test("in a map's roadway a row seen on both sides of the kerb stands half on the sidewalk", () => {
+  const r = overKerb(3);
+  assert.equal(parkFromAi(r, cars, { inside: true, straddle: true }), 1);
+  const p = r.segments.find((s) => s.type === "parking");
+  assert.equal(p.position, "half_on_kerb");
+  assert.ok(r.segments.at(-1).type === "sidewalk" && r.segments.at(-1).width >= 0.9);
+  assert.ok(Math.abs(r.segments.reduce((a, s) => a + s.width, 0) - 11) < 0.02);
+});
+test("no such row without a way to walk, where parking on the footpath is banned, or with ?off=kerbrow", () => {
+  for (const [walk, skip] of [[1.5, { straddle: true }], [3, { straddle: true, noKerb: true }], [3, {}]]) {
+    assert.equal(parkFromAi(overKerb(walk), cars, { inside: true, ...skip }), 0);
+  }
+});

@@ -34,7 +34,10 @@ Ortofoto PDOK Luchtfoto `Actueel_orthoHR` (8 cm, WMTS z21 `{z}/{x}/{y}`, `lanes-
   s poznámkou. `?bgt=0` vypne. A/B v `evaluation/netherlands/ab/` (lépe 12, stejně 12, hůř nebo sporně 4 z 30).
   „Erf“ (soukromý pozemek domu) je dvůr, přes který profil jde k domu. Jako okraj „zahrada“ (13. 12. 2026, Terschelling
   v Utrechtu) to bylo na vzorku sample-more posouzeném z ortofota hůř u 11 ze 14 řezů (úzké dlážděné pásy u fasád),
-  smazáno 14. 12. 2026.
+  smazáno 14. 12. 2026. Od 16. 12. 2026 je `erf` na konci profilu předzahrádka jen u malého domu (půdorys do 150 m²) a od 3 m
+  šířky, profil dál končí u domu (`?off=plotgarden`, opravy návštěvníků, Vermeerstraat v Amersfoortu): 600 bodů ve 54 městech
+  (`evaluation/netherlands/front-gardens/`), 540 řezů, změněných 17, soudce z ortofota lépe 14, hůř 2, nejisté 1. Bez
+  podmínky malého domu hůř i u bytových domů (lépe 1, hůř 3 z 5).
 - **Budovy** z BAG (rok, využití) a 3D BAG (podlaží, střecha) podle bodu fasády; bez paneláků.
 - **Sítě pod zemí** v Amsterdamu (`site.js`): stoky Waternetu s průměrem (obvyklá hloubka) a kabely veřejného
   osvětlení s hloubkou.

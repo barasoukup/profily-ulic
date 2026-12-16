@@ -252,6 +252,7 @@ export function hatchMetres(cut, s, e) {
 // skip.old (?off=parkshare): the strip back to the lane beside it only, and the law's strip kept where the model sees
 // other cars (before 25. 11. 2026).
 export const PARK = { on: 0.4, off: 0.2, minW: 1.6, laneLeft: 2.75, road: 3 };
+const STRADDLE = { beyond: 2, walk: 0.9 }; // m: the most of a row beyond a measured kerb, the least sidewalk left beside it
 const ROADISH = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "shoulder", "cycle_lane", "advisory_cycle_lane", "access_road", "parking"]);
 const KERBSIDE = new Set(["sidewalk", "paved_area", "green"]);
 const MEDIAN_GREEN = new Set(["green", "tree_row", "median"]);
@@ -270,6 +271,9 @@ export function parkSkip(tags = {}, alongWay = true, data = false) {
   const tagged = (side) => PARK_KEYS(side).some((k) => tags[k] !== undefined);
   return { all: !!data, hi: tagged(alongWay ? "left" : "right"), lo: tagged(alongWay ? "right" : "left") };
 }
+// In a surface map's roadway (skip.straddle): a row the model sees on both sides of the map's kerb stands half on the sidewalk,
+// when it leaves a way to walk there (Van Halewijnlaan in The Hague, a visitor's correction of 15. 12. 2026; ?off=kerbrow).
+const straddles = (skip, a, b, N) => !!skip.straddle && a >= 0.6 && b >= 0.6 && b <= STRADDLE.beyond && N?.type === "sidewalk" && N.width - b >= STRADDLE.walk;
 export function parkFromAi(result, pAt, skip = {}) {
   if (!pAt || skip.all || !result?.segments?.length || !result.extent) return 0;
   const segs = result.segments;
@@ -330,7 +334,7 @@ export function parkFromAi(result, pAt, skip = {}) {
     // a little off; Charbulova in Brno).
     // skip.inside (a surface map's roadway, app.js mapFill): the map measured what lies beyond its kerb, only the cars in
     // the roadway count.
-    if (skip.inside || skip.noKerb) b = 0; // noKerb: a state that bans parking on the footpath (countries/<ISO>.js parkOnKerb)
+    if ((skip.inside && !straddles(skip, a, b, N)) || skip.noKerb) b = 0; // noKerb: a state that bans parking on the footpath (countries/<ISO>.js parkOnKerb)
     else if (!KERBSIDE.has(N?.type)) { a += b; b = 0; }
     if (a < 0.6 && b < 0.6) {
       // No cars at this kerb: a strip the law estimated goes back to the lane. In a surface map's roadway (inside) none

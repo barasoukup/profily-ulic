@@ -103,7 +103,7 @@ export function bgtFeatures(got, cx, cy, tags) {
       // in it is a tram's bed.
       const tram = name === "wegdeel" && (p.functie === "OV-baan" || p.functie === "spoorbaan") && trams.some((line) => line.some(([x, y]) => inside(rings, x, y)));
       if (tram) code = 705;
-      features.push({ attributes: { code, ...(tram ? { ANY_TRAM: 1 } : {}) }, geometry: { rings } });
+      features.push({ attributes: { code, ...(tram ? { ANY_TRAM: 1 } : {}), ...(p.fysiek_voorkomen === "erf" ? { PLOT: 1 } : {}) }, geometry: { rings } });
     }
   }
   return { features };

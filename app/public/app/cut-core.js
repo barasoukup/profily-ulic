@@ -463,7 +463,7 @@ function lanesAndParking(cx) {
   const mapPark = mapCut && aiParking(mapCut);
   cx.mapParked = false;
   if (mapPark) {
-    cx.mapParked = parkFromAi(result, mapPark, { ...parkSkip(tags, along, inZps === true || parking.length > 0), inside: true, old: ORTHO_P.off?.has("parkshare") }) > 0;
+    cx.mapParked = parkFromAi(result, mapPark, { ...parkSkip(tags, along, inZps === true || parking.length > 0), inside: true, straddle: !ORTHO_P.off?.has("kerbrow"), noKerb: country.parkOnKerb === false, old: ORTHO_P.off?.has("parkshare") }) > 0;
     // A strip the law estimated, gone back to its lane where no car stands, keeps the lane's cap (capWideLanes above;
     // evaluation/archive/mapfill-cz: Rosická in Brno 6.67 m lanes, Šatrova in Prague 5.62 m).
     if (cx.mapParked) capWideLanes(result.segments, tags);

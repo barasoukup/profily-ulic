@@ -181,8 +181,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (mezi chodníkem a domy 4,2 m `paved_area`, na fotce zeleň se stromy: zbytková mezera se vyplní zpevněnou plochou místo
   zeleně); aplikace měla pravdu u Dorfstraße (chodníky na fotce nejsou), Avenue de Sceaux, Ferdinand Bolstraat (Amsterdam)
   a Avenida Francisco de Goya (Zaragoza); Graadt van Roggenweg nejisté (keře, nebo stromořadí).
-- Úpravy návštěvníků 15.–16. 12. 2026 (D1, `detail` correction), posouzené okem na ortofotu 16. 12. 2026, zatím neopravené.
-  - **A. Pás u fasády v Nizozemsku (BGT `erf`) jako zpevněná plocha, návštěvník ho přepsal na zeleň.** Dillenburgstraat
+- Úpravy návštěvníků 15.–16. 12. 2026 (D1, `detail` correction), posouzené okem na ortofotu 16. 12. 2026. Opraveno týž den: A (`plotgarden`)
+  a Van Halewijnlaan (`kerbrow`); Punto Industrial zkoušeno a smazáno (`roadmin`, `docs/decisions.md`), zbytek otevřený.
+  - ~~**A. Pás u fasády v Nizozemsku (BGT `erf`) jako zpevněná plocha, návštěvník ho přepsal na zeleň.**~~ (16. 12. 2026
+    `plotgarden`: od 3 m u malého domu; pás 2,3 m v Dillenburgstraat zůstává dlažba.) Dillenburgstraat
     (51.6872, 5.13992; 4,48 a 2,3 m) a Vermeerstraat (52.14626, 5.39194; 5,95 m) jsou v BGT „erf“. Vermeerstraat: má pravdu,
     je to zahrada s keři. Dillenburgstraat: pás 2,3 m je ve stínu domu, nerozhodnuto (na druhé straně ulice je za živým plotem
     zahrada). Patří k nim Terschelling v Utrechtu (4,2 m). **Není to protimluv se smazaným `nlerf`:** v 10 řezech, kde soudce
@@ -202,7 +204,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
       a 2,35 m a chodník u haly už v něm není.
     - *Rue André Laurent*, Montreuil (48.85082, 2.45718): návštěvník má z větší části pravdu. Vlevo stojí auta u obruby,
       vozovka i s nimi má asi 6 až 6,5 m, a „zeleň“ 2 m vpravo neexistuje (úzký chodník a hned dům nebo zeď).
-    - *Van Halewijnlaan*, Haag (52.07599, 4.34622): auta stojí po obou stranách, zčásti nejspíš přes obrubu, profil stání
+    - ~~*Van Halewijnlaan*~~ (16. 12. 2026 `kerbrow`: stání na jedné straně; na druhé ne, je tam stromořadí), Haag (52.07599, 4.34622): auta stojí po obou stranách, zčásti nejspíš přes obrubu, profil stání
       nemá. Rozšířený pruh 4,89 m to jen obchází.
     - *Calle Laurel* (42.05878, -1.5958): aplikace má pravdu, mezi obrubami je asi 4,9 m (profil 5,0). Chodník 5,4 m vpravo
       je ale moc široký, za obrubou je chodník a pak předsazené vstupy a dvorky domů.

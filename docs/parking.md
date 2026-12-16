@@ -43,3 +43,7 @@ stání u obruby připouští (`parkGuess`). Běží v `cut-core.js` až po pruz
 (dřív by se pás s vozovkou rozdělil do pruhů). Podnět: opravy uživatelů (Lüchower Straße v Dannenbergu, 4. 12.).
 `measure_change.mjs`: 2 řezy ze 673 (Haag Nassauplein: stání 2,8 m u chodníku, které ortofoto ukazuje; Zvolen Jozefa Kozáčeka:
 pás u špatně určeného konce B, backlog).
+- Řada aut přes obrubu z mapy povrchů (16. 12. 2026, `?off=kerbrow`, `ai-kerbs.js` straddles): když model vidí auta na obou
+  stranách změřené obruby (aspoň 0,6 m na každé, nejvýš 2 m za ní) a na chodníku zbude 0,9 m, stojí napůl na chodníku; dřív se
+  zahodila (Haag, Van Halewijnlaan, oprava návštěvníka). Ne tam, kde stát stání na chodníku zakazuje (`parkOnKerb`). Změněných 6
+  řezů z 1480 ve vzorcích a 540 nizozemských: soudce z ortofota lépe 2, stejně 3, nejisté 1, hůř 0.

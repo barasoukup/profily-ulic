@@ -15,6 +15,8 @@ const PAVERS = new Set(["grass_paver"]); // OSM surfaces of permeable paving
 // OSM surfaces of no paving (Bára: unpaved cycle paths and footways soak the rain in too).
 const UNPAVED = new Set(["unpaved", "compacted", "fine_gravel", "gravel", "pebblestone", "ground", "dirt", "earth", "mud", "sand", "woodchips", "grass"]);
 const APRON = 1; // a paved strip narrower than this at a building's wall is its apron, not a sidewalk (m)
+const PLOT_GARDEN = 3; // a private plot at least this wide between the street and a house is its front garden, a narrower one paving (m)
+const PLOT_HOUSE = 150; // m²: the largest footprint of a family or a row house
 const APRON_BEYOND = new Set(["green", "front_garden", "tree_row"]);
 
 // Phase 7: the parts with cars on the kerb, islands, platforms, trees and the items attached; sets ctx.withItems and ctx.kerbNotes.
@@ -98,6 +100,14 @@ export function markSurfaces(ctx) {
   for (const [k, side, step] of [[0, "right", 1], [withItems.length - 1, "left", -1]]) {
     const x = withItems[k], beyond = withItems[k + step];
     if (edges[side] === "building" && x?.type === "sidewalk" && x.e - x.s < APRON && APRON_BEYOND.has(beyond?.type)) x.type = "paved_area";
+  }
+  // The map's private plot of a house (a Dutch erf) at the end of the profile: a wide one is a small house's front garden, a narrow
+  // one the paved strip at the facade, one at a block of flats the estate's green or paving (visitors' corrections of 15. 12. 2026, Vermeerstraat; ending the street at every erf was
+  // measured worse, docs/decisions.md nlerf). ?off=plotgarden: paving.
+  if (!ORTHO_P.off?.has("plotgarden")) for (const [x, side] of [[withItems[0], "right"], [withItems.at(-1), "left"]]) {
+    if (edges[side] !== "building" || x?.type !== "paved_area" || x.e - x.s < PLOT_GARDEN || !(edges[`${side}Info`]?.footprint <= PLOT_HOUSE)) continue;
+    const [px, py] = at((x.s + x.e) / 2);
+    if (polys.some((p) => p.plot && inside(p.rings, px, py))) x.type = "front_garden";
   }
   // A part lying mostly on an area the technical map leaves open (completed along OSM), or on parking
   // stalls of a paid zone (Plzeň), is an estimate.
