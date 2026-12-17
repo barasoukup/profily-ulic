@@ -1,6 +1,6 @@
 # Austrálie (AU): Melbourne
 
-Stav nasazení: větev `australia`, 17. 12. 2026, nenasazené. Přehled všech států: [docs/countries/README.md](README.md). Pravidla od Báry platí všude, jsou v `CLAUDE.md`.
+Stav nasazení: nasazené 17. 12. 2026 (ověřeno na webu, balík OSM `au_mel` na R2). Přehled všech států: [docs/countries/README.md](README.md). Pravidla od Báry platí všude, jsou v `CLAUDE.md`.
 
 ## Stav a rozhodnutí
 
