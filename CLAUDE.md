@@ -81,6 +81,7 @@ a exportovat (PNG, SVG, JSON). Lehká samostatná aplikace s ilustracemi Streetm
   (IPR Manuál tvorby veřejných prostranství, kap. C.2; PDF v `data/zdroje`).
 - Strop šířky pruhu 4 m (3,75 dálnice, 4,5 místní); zbytek vozovky jako krajnice/šrafy, označený
   „odhad“. Krajnice se kreslí až od 1 m.
+  Vozovka se 2 a více pruhy, kde i při tomto stropu zbývá krajnice aspoň 1 m, má pruhy 3,75 m (`roomylane`, Bára 17. 12. 2026).
 - Varování v Návrhu: minima z Manuálu C.2 červeně, základní šířky oranžově.
 - Srovnání norem: https://claude.ai/artifact/7rkssF8z7y6zhEDBfEhbG8
 
