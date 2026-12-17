@@ -38,6 +38,10 @@ Ortofoto PDOK Luchtfoto `Actueel_orthoHR` (8 cm, WMTS z21 `{z}/{x}/{y}`, `lanes-
   šířky, profil dál končí u domu (`?off=plotgarden`, opravy návštěvníků, Vermeerstraat v Amersfoortu): 600 bodů ve 54 městech
   (`evaluation/netherlands/front-gardens/`), 540 řezů, změněných 17, soudce z ortofota lépe 14, hůř 2, nejisté 1. Bez
   podmínky malého domu hůř i u bytových domů (lépe 1, hůř 3 z 5).
+  Nezpevněný písek (`onbegroeid terreindeel` „onverhard“, druh „zand“) je od 17. 12. 2026 zeleň, ne zpevněná plocha
+  (`?off=bareland`, oprava návštěvníka, Binnenhof): 271 cílených bodů (`evaluation/netherlands/bare-land/`), 257 řezů,
+  změněných 62, soudce z ortofota lépe 37, hůř 14, stejně 6, nejisté 5; z toho řezy, na kterých se pravidlo nevybíralo,
+  lépe 14, hůř 5, nejisté 2. Ostatní druhy „onverhard“ zůstávají zpevněné (lépe 7, hůř 8).
 - **Budovy** z BAG (rok, využití) a 3D BAG (podlaží, střecha) podle bodu fasády; bez paneláků.
 - **Sítě pod zemí** v Amsterdamu (`site.js`): stoky Waternetu s průměrem (obvyklá hloubka) a kabely veřejného
   osvětlení s hloubkou.

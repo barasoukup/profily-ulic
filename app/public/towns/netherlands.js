@@ -13,6 +13,7 @@
 // footprints) among them, only where the BGT has a surface of the street at the cut's centre (elsewhere the estimate);
 // a BGT that does not answer: the estimate, with a note.
 import { flagsOf } from "../flags.js";
+import { P as ORTHO_P } from "../ortho/settings.js";
 import { osmTiles, getJSON, asMtvu, asPassport } from "../gis.js";
 import { MTVU_LABELS } from "../city.js";
 import { osmAreas } from "./slovakia.js";
@@ -43,7 +44,11 @@ const KIND = {
   // Unvegetated land: a yard (erf), the private plot of a house, is a courtyard the profile crosses to the house; anything else
   // paved. An erf ending the street as a garden (13. 12. 2026, Terschelling in Utrecht) was measured worse on 11 of 14 Dutch
   // cuts and deleted (docs/decisions.md, 14. 12. 2026): most erven are narrow paved strips at the facade, not gardens.
-  onbegroeidterreindeel: (p) => (p.fysiek_voorkomen === "erf" ? 603 : 1003),
+  // Unpaved sand (onverhard, zand) is green as beside a road, not paving (a visitor's correction of 17. 12. 2026, Binnenhof: a
+  // lawn with trees between the parking and the sidewalk); unpaved land without the kind stays paving (the orthophoto judge:
+  // no better as green). ?off=bareland: paving.
+  onbegroeidterreindeel: (p) => (p.fysiek_voorkomen === "erf" ? 603
+    : p.fysiek_voorkomen === "onverhard" && p.plus_fysiek_voorkomen === "zand" && !ORTHO_P.off?.has("bareland") ? 401 : 1003),
   waterdeel: () => 501,
   pand: () => 601,
 };

@@ -17,6 +17,15 @@ test("Nizozemsko: funkce BGT na kódy MTVU, vypínač ?bgt=0", async () => {
   assert.equal(N.bgtCode("ondersteunendwegdeel", { functie: "berm", fysiek_voorkomen: "groenvoorziening" }), 401);
   assert.equal(N.bgtCode("onbegroeidterreindeel", { fysiek_voorkomen: "erf" }), 603, "erf: dvůr k domu (zahrada jako okraj změřena hůř, 14. 12. 2026)");
   assert.equal(N.bgtCode("pand", {}), 601);
+  const { P } = await import("../app/public/ortho/settings.js"), was = P.off;
+  const land = (kind) => N.bgtCode("onbegroeidterreindeel", { fysiek_voorkomen: "onverhard", plus_fysiek_voorkomen: kind });
+  P.off = null;
+  try {
+    assert.equal(land("zand"), 401, "nezpevněný písek je zeleň (Binnenhof, 17. 12. 2026)");
+    assert.equal(land("niet-bgt"), 1003, "nezpevněná plocha jiného druhu zůstává");
+    P.off = new Set(["bareland"]);
+    assert.equal(land("zand"), 1003);
+  } finally { P.off = was; }
   globalThis.PROFILY_NL = { bgt: "0" };
   try {
     assert.deepEqual(await N.sources.surfaces("4.906,52.360,4.907,52.361"), { features: [], abroad: true }, "bez dotazu na službu");

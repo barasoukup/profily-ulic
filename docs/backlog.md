@@ -220,6 +220,10 @@ Co rozhodne Bára, je označeno **(Bára)**.
   - Varšava, Marszałkowska (52.23333, 21.00964): ortofoto z 27. 4. 2025 ukazuje 3 pruhy, OSM má od 7. 10. 2025 dva a podle
     něj kreslíme; nové rozdělení vozovky z fotky nejde zjistit. Pruhy 4 m zúžené na 3,75 m (`roomylane`), návštěvník má
     u kraje 3 m a krajnici 2,23 m. Ověřit, až bude novější snímek.
+  - ~~Binnenhof (NL): pás trávníku se stromky mezi stáním a chodníkem byl zpevněná plocha~~ (17. 12. 2026 `bareland`).
+    Zbývá: písčité hřiště nebo dlážděné náměstí, které BGT vede jako písek, je teď celé zeleň (Sloetmarke, Kymmellstraat,
+    Van Galenstraat), a někde profil nově skončí u vozovky před takovou plochou (Lindehof, De Jerden, Tuinkers,
+    Wagensveldstraat). Pás 0,85 m u pravé fasády Binnenhofu je ve stínu, nerozhodnuto.
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
   v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington
   bez druhu; New York MapPLUTO): hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný
