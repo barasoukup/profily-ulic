@@ -342,8 +342,12 @@ function firstProfile(cx) {
 async function modelCut(cx) {
   if (aiReady() || (await aiCachedAlready())) cx.say(tr("app.loadingOrthophoto"));
   else { cx.say(tr("app.loadingKerbModelFirst")); onAiProgress((p) => cx.say(tr("app.loadingKerbModelFirstTime", { p: Math.round(100 * p) }))); }
-  const job = aiCut({ osm: cx.osm, frame: cx.frame, dir: cx.dir, source: city.laneOrtho || country.laneOrtho }).catch((err) => { console.warn("AI", err); return null; });
+  // How it ended, for the log of cuts (kerbModelOf): it read the photo, there was none, an error, the wait was over.
+  let end = "late";
+  const job = aiCut({ osm: cx.osm, frame: cx.frame, dir: cx.dir, source: city.laneOrtho || country.laneOrtho })
+    .then((c) => { end = c ? "ran" : "no_image"; return c; }, (err) => { console.warn("AI", err); end = "failed"; return null; });
   const cut = aiReady() ? await job : await Promise.race([job, cx.wait(AI_WAIT).then(() => null)]);
+  cx.modelEnd = end;
   onAiProgress(null);
   return cut;
 }
@@ -356,6 +360,16 @@ async function hatchOnMap(cx) {
   if (!cut?.hat) return;
   cx.hatchAt = (s, e) => hatchMetres(cut, s, e);
   cx.result = deriveProfile({ ...cx.args, hatchAt: cx.hatchAt });
+}
+
+// Whether the kerb model read this cut, for the log (log.js; Bára 17. 12. 2026): "used" a kerb of the estimate is its,
+// "ran" it read the photo but no kerb is its (a surface map has the kerbs, or OSM's limits held), else why not: "late"
+// (past AI_WAIT at the first download), "no_image" (no photo came), "failed" (an error), "no_ortho" (no orthophoto of the
+// place), "off" (?ai=0); null where nobody asked it.
+function kerbModelOf(cx, sources) {
+  if (sources.aiKerbs) return "used";
+  if (cx.modelEnd) return cx.modelEnd;
+  return !AI_KERBS ? "off" : !cx.orthoHere ? "no_ortho" : null;
 }
 
 // No surface of the street from the technical map (no answer, nothing here, nothing at the axis): the carriageway
@@ -547,6 +561,7 @@ function cutRecord(cx) {
   cx.logCut = {
     detail: keepWay ? "move" : bearing !== null ? "link" : "click", city: city.id, country: city.country, street: name, highway: near.way.tags.highway,
     wayId: near.way.id, lat: +clat.toFixed(7), lon: +clon.toFixed(7), bearing: +cut.bearing.toFixed(1), reachLeft: reach.left, reachRight: reach.right,
+    kerbModel: kerbModelOf(cx, cut.sources),
   };
   cx.facades = ["left", "right"].map((side) => result.edges[`${side}Info`]?.point).filter(Boolean); // for the map (maplayers.js)
   return cut;

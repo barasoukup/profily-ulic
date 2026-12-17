@@ -11,6 +11,8 @@ import { eventNow } from "./events.js";
 // names (rez, upravy, hlaseni …): they are taken and stored under the new ones (app/public/legacy-ids.js), so the table
 // holds one name for each kind from the deploy on; the rows of before keep their old names (edits.mjs and reports.mjs read both).
 const KINDS = new Set(["cut", "export", "save", "share", "proposal", "compare", "correction", "search", "edits", "report", "no_street"]);
+// Whether the kerb model read the cut, or why not (app/cut-core.js kerbModelOf).
+const KERB_MODEL = new Set(["used", "ran", "late", "no_image", "failed", "no_ortho", "off"]);
 // An edit record carries two short profiles (log.js shortProfile), a report a visitor's text and the profile.
 const MAX_BODY = 16384;
 // Per address, a few events a second at most (one isolate's memory: a guard against a loop, not a wall).
@@ -133,12 +135,20 @@ export default {
       ];
       const country = typeof e.country === "string" && /^[A-Z]{2}$/.test(e.country) ? e.country : null;
       const COLS = "kind, detail, city, street, highway, way_id, lat, lon, bearing, reach_left, reach_right, session, profile";
-      try {
-        await env.DB.prepare(`INSERT INTO events (${COLS}, country) VALUES (${values.map(() => "?").join(", ")}, ?)`).bind(...values, country).run();
-      } catch (err) {
-        // A database without the column yet (README: ALTER TABLE … ADD COLUMN country): the row without it.
-        if (!/country/.test(String(err?.message))) throw err;
-        await env.DB.prepare(`INSERT INTO events (${COLS}) VALUES (${values.map(() => "?").join(", ")})`).bind(...values).run();
+      // The columns added later, each only when the page sent it (lang, kerb_model: Bára 17. 12. 2026).
+      const more = [["country", country]];
+      if (typeof e.lang === "string" && /^[a-z]{2}$/.test(e.lang)) more.push(["lang", e.lang]);
+      if (KERB_MODEL.has(e.kerbModel)) more.push(["kerb_model", e.kerbModel]);
+      for (;;) {
+        try {
+          await env.DB.prepare(`INSERT INTO events (${[COLS, ...more.map(([c]) => c)].join(", ")}) VALUES (${[...values, ...more].map(() => "?").join(", ")})`).bind(...values, ...more.map(([, v]) => v)).run();
+          break;
+        } catch (err) {
+          // A database without the column yet (README: ALTER TABLE … ADD COLUMN): the row without it.
+          const missing = /no column named (\w+)/.exec(String(err?.message))?.[1], at = more.findIndex(([c]) => c === missing);
+          if (at < 0) throw err;
+          more.splice(at, 1);
+        }
       }
       return new Response(null, { status: 204, headers: cors });
     }
@@ -150,7 +160,7 @@ export default {
       if (!env.EXPORT_TOKEN || req.headers.get("Authorization") !== `Bearer ${env.EXPORT_TOKEN}`) return new Response("token", { status: 401 });
       const since = url.searchParams.get("since") || "0000";
       const { results } = await env.DB.prepare("SELECT * FROM events WHERE ts >= ? ORDER BY id").bind(since).all();
-      const cols = ["id", "ts", "kind", "detail", "city", "country", "street", "highway", "way_id", "lat", "lon", "bearing", "reach_left", "reach_right", "session", "profile"];
+      const cols = ["id", "ts", "kind", "detail", "city", "country", "street", "highway", "way_id", "lat", "lon", "bearing", "reach_left", "reach_right", "session", "profile", "lang", "kerb_model"];
       const cell = (v) => (v === null || v === undefined ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
       const csv = [cols.join(","), ...results.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\n");
       return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": "attachment; filename=profily-ulic.csv" } });

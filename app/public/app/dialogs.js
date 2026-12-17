@@ -4,7 +4,7 @@ import { logOn, sendReport, shortProfile } from "../log.js";
 import { setupAbout } from "../about.js";
 import { isCutHash } from "../share.js";
 import { t as tr, lang } from "../i18n.js";
-import { cutLog } from "./logging.js";
+import { cutLog, kerbModelLog } from "./logging.js";
 import { state, $, status, streetName } from "./state.js";
 
 // Reporting a badly built cut (Bára): what is wrong, in the visitor's words, with the cut and its profile as the
@@ -39,7 +39,7 @@ $("#report-send").onclick = async () => {
   // The Stav as it is now always goes along; what the app built, when this page built it (a restored or loaded
   // profile has no such record).
   const ok = await sendReport("report", {
-    ...cutLog(), bearing: +state.cut.bearing.toFixed(1), reachLeft: state.cut.reach?.left, reachRight: state.cut.reach?.right,
+    ...cutLog(), ...kerbModelLog(), bearing: +state.cut.bearing.toFixed(1), reachLeft: state.cut.reach?.left, reachRight: state.cut.reach?.right,
     profile: { topics, text, existing: shortProfile(state.existing), ...(state.computed && { computed: shortProfile(state.computed) }), corrected: !!state.existingEdited },
   });
   if (!ok) {

@@ -6,7 +6,8 @@ kliknutí na nic nečeká, a když Worker neodpoví, nic se nestane.
 
 **Co se ukládá:**
 - **řez** přesně, tedy střed, azimut a dosah jako v odkazu `#cut=` (dřív `#rez=`), dále město, ulice, typ ulice, OSM cesta,
-  čas a způsob vzniku (`click`, `move`, `link`),
+  čas a způsob vzniku (`click`, `move`, `link`), jazyk stránky (`lang`, ISO 639-1) a zda řez četl model obrubníků
+  (`kerb_model`, i u úprav a hlášení; obojí od 17. 12. 2026, viz níž),
 - **akce:** export PNG a SVG, uložení souboru, sdílení odkazu, přepnutí do Návrhu a do Porovnání, oprava dat, použití hledání adres (jen druh nalezeného místa: adresa, ulice, jiné místo; nikdy hledaný text).
 - **úpravy** (od 11. 11. 2026): jak návštěvník opravil data (vypočtený Stav → opravený Stav) a jak ulici navrhl
   (Stav → Návrh). Uloží se jen zkrácený profil: druh a šířka každé části, směr, cyklisté, způsob stání, těleso
@@ -36,7 +37,7 @@ kliknutí na nic nečeká, a když Worker neodpoví, nic se nestane.
 
 ## Soukromí
 
-Zaznamenáváme řezy (místo, směr, dosah, ulici, čas), úpravy profilu v opravě dat a v Návrhu (druhy a šířky částí), kliknutí, u kterých se ulice nenašla (místo zhruba na kilometr), použité funkce, hlášení chyb a zprávy, které návštěvník sám napíše (s nepovinným e-mailem pro odpověď, jazykem stránky a státem řezu), abychom aplikaci zlepšili. IP adresy ani
+Zaznamenáváme řezy (místo, směr, dosah, ulici, čas, jazyk stránky), úpravy profilu v opravě dat a v Návrhu (druhy a šířky částí), kliknutí, u kterých se ulice nenašla (místo zhruba na kilometr), použité funkce, hlášení chyb a zprávy, které návštěvník sám napíše (s nepovinným e-mailem pro odpověď, jazykem stránky a státem řezu), abychom aplikaci zlepšili. IP adresy ani
 cookies neukládáme; `session` je náhodné číslo jednoho načtení stránky (neukládá se v prohlížeči), aby šlo
 spočítat řezy jedné návštěvy. Nastavení a poslední profil zůstávají jen v prohlížeči (localStorage) a nikam se neodesílají. Záznam běží na Cloudflare (Worker a D1), který adresu požadavku vidí; Worker ji drží
 jen 10 s v paměti proti zahlcení a do databáze ji nezapisuje (u zpráv z formuláře jen otisk se solí na počítání limitu, smazaný nejvýš asi po dvou hodinách). Stránku hostí GitHub Pages, dlaždice OSM Cloudflare (R2).
@@ -125,6 +126,33 @@ npx wrangler d1 execute profily-ulic-log --remote --command "ALTER TABLE events 
 ```bash
 npx wrangler deploy
 ```
+
+Jazyk stránky a model obrubníků (Bára 17. 12. 2026): dva sloupce. Hodnoty `kerb_model`:
+
+| hodnota | význam |
+|---|---|
+| `used` | aspoň jeden obrubník odhadu je z modelu |
+| `ran` | model běžel, ale obrubníky jsou odjinud (z mapy povrchů nebo z mezí OSM); mohl určit stání a okolí |
+| `late` | model se poprvé stahoval déle než 12 s, profil vznikl bez něj |
+| `no_image` | ortofoto nepřišlo nebo tu není |
+| `failed` | chyba modelu nebo serveru s ortofotem |
+| `no_ortho` | v místě nemáme ortofoto, model se neptal |
+| `off` | vypnutý adresou (`?ai=0`) |
+| prázdné | starší záznam, nebo se model neptal z jiného důvodu |
+
+Pořadí: sloupce, Worker, web. Nic se neztratí ani v jiném pořadí: starý Worker nové údaje nečte a nové sloupce mu nevadí,
+nový Worker bere zprávy staré stránky a řádek bez chybějícího sloupce zapíše bez něj. Ve složce `logging/`:
+```bash
+node <cesta k wrangleru>/bin/wrangler.js d1 execute profily-ulic-log --remote --command "ALTER TABLE events ADD COLUMN lang TEXT"
+```
+```bash
+node <cesta k wrangleru>/bin/wrangler.js d1 execute profily-ulic-log --remote --command "ALTER TABLE events ADD COLUMN kerb_model TEXT"
+```
+```bash
+node <cesta k wrangleru>/bin/wrangler.js deploy
+```
+Pak push webu. Kontrola po prvních řezech:
+`SELECT lang, kerb_model, count(*) FROM events WHERE kind = 'cut' AND lang IS NOT NULL GROUP BY 1, 2`.
 
 Lokálně (`node app/server.mjs`) se nic nezaznamenává, `LOG_URL` je tam prázdné.
 

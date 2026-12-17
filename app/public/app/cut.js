@@ -9,7 +9,7 @@ import { dataLayers, mtvuLayer } from "./basemaps.js";
 import { computeCut, cutLayers } from "./cut-core.js";
 import { drawCut, showCutInfo, drawMtvu, cutLine, selLine, centerMarker, endMarkers } from "./cutview.js";
 import { resetHistory } from "./history.js";
-import { logEdits } from "./logging.js";
+import { logEdits, logShownCut } from "./logging.js";
 import { map } from "./map.js";
 import { askStreetPhotos } from "./mapillary.js";
 import { cutEnds, cutSpan } from "./reach.js";
@@ -88,7 +88,7 @@ function showCut(out, keepWay) {
   if (!keepWay) state.proposalEdited = false;
   state.cut = out.cut;
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
-  log("cut", out.logCut);
+  logShownCut(out.logCut);
   state.existing = out.existing;
   // For the evaluation (evaluation/holdout, the replay's light capture): the surfaces along the cut and how the profile came.
   globalThis.__profilyEval = out.eval;

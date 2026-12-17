@@ -109,6 +109,28 @@ test("záznam řezu: stát vedle města, poloha v celém Slovensku a Rakousku", 
   assert.equal(old.rows[0].length, 13);
 });
 
+// The page's language and the kerb model (Bára 17. 12. 2026), over a real SQLite with schema.sql: kept in their columns,
+// a bad value dropped; a database without the columns, or with one of them, still takes the row.
+test("záznam řezu: jazyk a model obrubníků, i do databáze bez nových sloupců", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const schema = (await import("node:fs")).readFileSync(new URL("../logging/schema.sql", import.meta.url), "utf8");
+  const d1 = (...dropped) => {
+    const d = new DatabaseSync(":memory:");
+    d.exec(schema);
+    for (const c of dropped) d.exec(`ALTER TABLE events DROP COLUMN ${c}`);
+    return { last: () => ({ ...d.prepare("SELECT * FROM events ORDER BY id DESC LIMIT 1").get() }), prepare: (sql) => ({ bind: (...v) => ({ run: async () => d.prepare(sql).run(...v) }) }) };
+  };
+  const cut = { kind: "cut", detail: "click", city: "prague", country: "CZ", lat: 50.1, lon: 14.4, lang: "en", kerbModel: "late", session: "s1" };
+  const kept = async (db, e) => { assert.equal((await worker.fetch(post(e), env(db))).status, 204); const r = db.last(); return [r.country, r.lang, r.kerb_model]; };
+  const now = d1();
+  assert.deepEqual(await kept(now, cut), ["CZ", "en", "late"]);
+  assert.deepEqual(await kept(now, { ...cut, lang: "EN'", kerbModel: "x" }), ["CZ", null, null]);
+  assert.deepEqual(await kept(now, { ...cut, lang: undefined, kerbModel: undefined }), ["CZ", null, null], "stará stránka");
+  assert.deepEqual(await kept(d1("kerb_model"), cut), ["CZ", "en", undefined]);
+  assert.deepEqual(await kept(d1("lang", "kerb_model"), cut), ["CZ", undefined, undefined]);
+  assert.deepEqual(await kept(d1("lang", "kerb_model", "country"), cut), [undefined, undefined, undefined]);
+});
+
 // The review of 23. 11. 2026: the position of cuts in the south, Estonia and Cyprus was dropped.
 // Any valid position since 25. 11. 2026 (Washington DC, Toronto, Auckland), nothing that is no position.
 test("záznam řezu: každá platná poloha (Kanáry, Kypr, Estonsko, Washington, Auckland), neplatná ne", async () => {

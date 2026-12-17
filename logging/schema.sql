@@ -17,10 +17,13 @@ CREATE TABLE IF NOT EXISTS events (
   bearing REAL,              -- degrees, as in #cut=
   reach_left REAL, reach_right REAL,
   session TEXT,
-  profile TEXT               -- edits: {before, after} short profiles (log.js shortProfile); report: {topics, text, computed, existing, corrected}
+  profile TEXT,              -- edits: {before, after} short profiles (log.js shortProfile); report: {topics, text, computed, existing, corrected}
+  lang TEXT,                 -- cut: the page's language, ISO 639-1 (cs, en …)
+  kerb_model TEXT            -- cut, edits, report: the kerb model at the cut: used | ran (no kerb is its) | late | no_image | failed | no_ortho | off; empty: not asked
 );
 -- Added 11. 11. 2026 to the existing database: ALTER TABLE events ADD COLUMN profile TEXT;
 -- Added 16. 11. 2026 (cities of every state, the state apart): ALTER TABLE events ADD COLUMN country TEXT;
+-- Added 17. 12. 2026 (two commands): ALTER TABLE events ADD COLUMN lang TEXT; ALTER TABLE events ADD COLUMN kerb_model TEXT;
 CREATE INDEX IF NOT EXISTS events_ts ON events (ts);
 CREATE INDEX IF NOT EXISTS events_kind_city ON events (kind, city);
 
