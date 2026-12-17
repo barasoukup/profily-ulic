@@ -237,9 +237,15 @@ export function keepRuns(ctx) {
   // ?off=zabradli: as before.
   const RAIL_KERB = 1, BEHIND = new Set([702, 703, 1003]);
   const railing = (t, sg) => !ORTHO_P.off?.has("railing") && Math.abs(t - (sg > 0 ? roadMax : roadMin)) <= RAIL_KERB + 0.3 && [0.3, 1.2].some((d) => BEHIND.has(runs.find((r) => sg * (r.e - (t + sg * d)) > 0 && sg * (r.s - (t + sg * d)) <= 0)?.code));
+  // A hedge or fence with the same street's own side road behind it (an OSM road of its name, inside the profile) parts the
+  // street's roadways: the profile goes on past it (a visitor, 16. 12. 2026: Hintham near 's-Hertogenbosch, a hedge on each side
+  // of the main roadway, the side roads, parking and sidewalks to the houses behind them cut off). ?off=hedgeroad: it ends there.
+  const ownRoads = ORTHO_P.off?.has("hedgeroad") || !way.tags?.name ? [] : cross.filter((c) => c.way.tags?.name === way.tags.name && STREETS.has(c.way.tags.highway)).map((c) => c.t);
+  // Only where the map draws a paved surface under that road (a road it has as green is not seen: U Přeložky, Lesní kolonie).
+  const roadBehind = (t, sg) => ownRoads.some((r) => sg * (r - t) > 0 && runs.slice(lo, hi + 1).some((x) => r > x.s && r < x.e && !isUnpaved(x.code)));
   const fenceAway = (side) => handSet(reach?.[side]);
-  const fenceL = byHand.L || fenceAway("left") ? Infinity : Math.min(Infinity, ...fenceTs.filter((t) => t > roadMax + 0.3 && t < runs[hi].e - nearL && !railing(t, 1)));
-  const fenceR = byHand.R || fenceAway("right") ? -Infinity : Math.max(-Infinity, ...fenceTs.filter((t) => t < roadMin - 0.3 && t > runs[lo].s + nearR && !railing(t, -1)));
+  const fenceL = byHand.L || fenceAway("left") ? Infinity : Math.min(Infinity, ...fenceTs.filter((t) => t > roadMax + 0.3 && t < runs[hi].e - nearL && !railing(t, 1) && !roadBehind(t, 1)));
+  const fenceR = byHand.R || fenceAway("right") ? -Infinity : Math.max(-Infinity, ...fenceTs.filter((t) => t < roadMin - 0.3 && t > runs[lo].s + nearR && !railing(t, -1) && !roadBehind(t, -1)));
   // The edge of the street's parcels nearer than the fence ends the side (derive/parcel-edge.js).
   const parcelL = byHand.L || fenceAway("left") ? null : parcelEnd(ctx, { from: roadMax, to: Math.min(fenceL, runs[hi].e - nearL), step: 1 });
   const parcelR = byHand.R || fenceAway("right") ? null : parcelEnd(ctx, { from: roadMin, to: Math.max(fenceR, runs[lo].s + nearR), step: -1 });

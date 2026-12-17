@@ -163,6 +163,12 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     the street database: Jičínská in Prague, the fence of PVK's waterworks; `?off=greenfence`). A fence deeper in (a wood
     beyond the verge, Bedľová in Bratislava) leaves "green". Measured: 13 of 673 cuts changed, each a lawn of 0.75–4.9 m
     before a fence.
+    Such a fence or hedge with the same street's own side road behind it (an OSM road of the same name, the map drawing a paved
+    surface under it) is no edge: the profile goes on past it (17. 12. 2026, a visitor: Hintham near 's-Hertogenbosch, hedges
+    between the main roadway and the side roads; `?off=hedgeroad`). Measured: 0 of 1 480 recorded and 540 Dutch cuts changed; of
+    264 cuts at places where OSM has a fence between two roads of one name (`evaluation/hedge-road/points.json`: Czechia, Vienna,
+    New York, Washington, Boston) 10 changed, the orthophoto judge better 6, worse 2 (Lesní kolonie, Na Chmelnicích), same 1,
+    unsure 1. Without the paved surface it was better 7, worse 3.
     Where no fence is mapped, the cadastre's parcels end the street (countries/<ISO>.js `streetParcels`;
     `derive/parcel-edge.js`; 13. 12. 2026, a user's correction of Vilová in Prague: the street's parcel, ostatní
     komunikace, ends at the sidewalk, the paving in front of the villa is a parcel of its own; `?off=parcelend`).

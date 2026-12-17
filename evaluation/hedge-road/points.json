@@ -1,0 +1,2234 @@
+[
+{
+"src": "cz",
+"kind": "fence",
+"name": "Štrossova",
+"lat": 50.032052,
+"lon": 15.789558,
+"id": 1
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Kyjevská",
+"lat": 50.030407,
+"lon": 15.789978,
+"id": 2
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "náměstí Svobody",
+"lat": 50.196802,
+"lon": 14.364129,
+"id": 3
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Vídeňská",
+"lat": 50.031693,
+"lon": 14.454945,
+"id": 4
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Rokycanská",
+"lat": 49.747943,
+"lon": 13.410844,
+"id": 5
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Plavská",
+"lat": 48.95467,
+"lon": 14.479114,
+"id": 6
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Korunní",
+"lat": 50.075435,
+"lon": 14.458785,
+"id": 7
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Dlouhá",
+"lat": 50.13842,
+"lon": 12.800662,
+"id": 8
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Kaštanová",
+"lat": 49.161129,
+"lon": 16.63781,
+"id": 9
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Sokolovská",
+"lat": 50.110412,
+"lon": 14.499356,
+"id": 10
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Heršpická",
+"lat": 49.179645,
+"lon": 16.603658,
+"id": 11
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Palackého třída",
+"lat": 49.235047,
+"lon": 16.587683,
+"id": 12
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "28. října",
+"lat": 49.824095,
+"lon": 18.233105,
+"id": 13
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Palackého",
+"lat": 49.595945,
+"lon": 17.245789,
+"id": 14
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "tř. Svobody",
+"lat": 49.59497,
+"lon": 17.2471,
+"id": 15
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Žabovřeská",
+"lat": 49.194291,
+"lon": 16.569352,
+"id": 16
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Anglická",
+"lat": 49.471137,
+"lon": 17.090633,
+"id": 17
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Slánská",
+"lat": 50.069093,
+"lon": 14.309842,
+"id": 18
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Švehlova",
+"lat": 50.052828,
+"lon": 14.529862,
+"id": 19
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Boubínská",
+"lat": 49.053956,
+"lon": 13.784764,
+"id": 20
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Opatovská",
+"lat": 50.030358,
+"lon": 14.527612,
+"id": 21
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Libušina třída",
+"lat": 49.194759,
+"lon": 16.539959,
+"id": 22
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Husovický tunel",
+"lat": 49.216553,
+"lon": 16.631239,
+"id": 23
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Spojovací",
+"lat": 50.092497,
+"lon": 14.497564,
+"id": 24
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Bělohorská",
+"lat": 50.083053,
+"lon": 14.358422,
+"id": 25
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Výpravní",
+"lat": 49.168679,
+"lon": 16.605661,
+"id": 26
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Podolské nábřeží",
+"lat": 50.047466,
+"lon": 14.414043,
+"id": 27
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Nádražní",
+"lat": 48.974795,
+"lon": 14.487509,
+"id": 28
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Žižkova tř.",
+"lat": 48.973526,
+"lon": 14.487485,
+"id": 29
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Sokolská",
+"lat": 50.201362,
+"lon": 15.839303,
+"id": 30
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "F. Kudláčka",
+"lat": 49.451384,
+"lon": 14.370086,
+"id": 31
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Brusnický tunel",
+"lat": 50.093016,
+"lon": 14.38996,
+"id": 32
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "tř. Míru",
+"lat": 49.595932,
+"lon": 17.223406,
+"id": 33
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Zenklova",
+"lat": 50.119613,
+"lon": 14.460346,
+"id": 34
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Závodní",
+"lat": 49.804821,
+"lon": 18.250675,
+"id": 35
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Argentinská",
+"lat": 50.110031,
+"lon": 14.444775,
+"id": 36
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "náměstí Dr. Tošovského",
+"lat": 49.805907,
+"lon": 16.116293,
+"id": 37
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "U Slavie",
+"lat": 50.067995,
+"lon": 14.469447,
+"id": 38
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Vršovická",
+"lat": 50.069172,
+"lon": 14.469497,
+"id": 39
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Palackého náměstí",
+"lat": 49.748548,
+"lon": 13.370334,
+"id": 40
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Evropská",
+"lat": 50.098185,
+"lon": 14.359719,
+"id": 41
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Olšanská",
+"lat": 50.083419,
+"lon": 14.46421,
+"id": 42
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Modřanská",
+"lat": 50.03382,
+"lon": 14.408288,
+"id": 43
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Preslova",
+"lat": 49.196727,
+"lon": 16.577605,
+"id": 44
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Na Mlejnku",
+"lat": 50.035929,
+"lon": 14.409689,
+"id": 45
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Folmavská",
+"lat": 49.73075,
+"lon": 13.345364,
+"id": 46
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Roztylská",
+"lat": 50.03156,
+"lon": 14.490368,
+"id": 47
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Okružní",
+"lat": 50.212139,
+"lon": 15.846746,
+"id": 48
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Na Průtahu",
+"lat": 50.380022,
+"lon": 13.275468,
+"id": 49
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Velkomoravská",
+"lat": 49.586276,
+"lon": 17.2751,
+"id": 50
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "náměstí I. P. Pavlova",
+"lat": 50.075428,
+"lon": 14.429579,
+"id": 51
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Jugoslávských partyzánů",
+"lat": 50.103776,
+"lon": 14.395176,
+"id": 52
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Plzeňská",
+"lat": 50.067968,
+"lon": 14.346198,
+"id": 53
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Brněnská",
+"lat": 50.196794,
+"lon": 15.846054,
+"id": 54
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Českomoravská",
+"lat": 50.103617,
+"lon": 14.488326,
+"id": 55
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Hradišťská",
+"lat": 49.075879,
+"lon": 17.448158,
+"id": 56
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Myslbekova",
+"lat": 49.640102,
+"lon": 18.158018,
+"id": 57
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Poříčí",
+"lat": 49.184076,
+"lon": 16.584755,
+"id": 58
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Sázavská",
+"lat": 49.666329,
+"lon": 15.397764,
+"id": 59
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Vysočanská",
+"lat": 50.129201,
+"lon": 14.482305,
+"id": 60
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Hlaváčova",
+"lat": 50.03219,
+"lon": 15.76571,
+"id": 61
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Lodžská",
+"lat": 50.130871,
+"lon": 14.423393,
+"id": 62
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Havlíčkova",
+"lat": 49.591532,
+"lon": 17.249109,
+"id": 63
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Vinohradská",
+"lat": 50.078194,
+"lon": 14.474631,
+"id": 64
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Votická",
+"lat": 50.07808,
+"lon": 14.473233,
+"id": 65
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Plotní",
+"lat": 49.183392,
+"lon": 16.619165,
+"id": 66
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Türkova",
+"lat": 50.031643,
+"lon": 14.504929,
+"id": 67
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Prosecká",
+"lat": 50.11877,
+"lon": 14.499796,
+"id": 68
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "U Červeného kostela",
+"lat": 50.65351,
+"lon": 13.8393,
+"id": 69
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Černokostelecká",
+"lat": 50.077657,
+"lon": 14.505324,
+"id": 70
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Hlavní",
+"lat": 50.175352,
+"lon": 15.846235,
+"id": 71
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Na Jelenách",
+"lat": 50.020025,
+"lon": 14.505661,
+"id": 72
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Kunratická",
+"lat": 50.757185,
+"lon": 15.102749,
+"id": 73
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Poděbradská",
+"lat": 50.104797,
+"lon": 14.530388,
+"id": 74
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Raisova",
+"lat": 50.913395,
+"lon": 14.637432,
+"id": 75
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Švermova",
+"lat": 49.93833,
+"lon": 14.703332,
+"id": 76
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Dornych",
+"lat": 49.189912,
+"lon": 16.614776,
+"id": 77
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Partyzánská",
+"lat": 50.110186,
+"lon": 14.437509,
+"id": 78
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "tř. Budovatelů",
+"lat": 50.495337,
+"lon": 13.635453,
+"id": 79
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Žitná",
+"lat": 50.03367,
+"lon": 15.777189,
+"id": 80
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Plaská",
+"lat": 49.774644,
+"lon": 13.379312,
+"id": 81
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "tř. Kosmonautů",
+"lat": 49.589698,
+"lon": 17.262411,
+"id": 82
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "U Parku",
+"lat": 49.980136,
+"lon": 14.500709,
+"id": 83
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Pod Sídlištěm",
+"lat": 50.12474,
+"lon": 14.455677,
+"id": 84
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Střelničná",
+"lat": 50.12564,
+"lon": 14.45877,
+"id": 85
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Smetanova",
+"lat": 49.060069,
+"lon": 13.779049,
+"id": 86
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Hlavní třída",
+"lat": 49.826445,
+"lon": 18.180916,
+"id": 87
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Podbělohorská",
+"lat": 50.071057,
+"lon": 14.379926,
+"id": 88
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Nerudovo nám.",
+"lat": 50.605167,
+"lon": 13.617999,
+"id": 89
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Hartigova",
+"lat": 50.092219,
+"lon": 14.480507,
+"id": 90
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Masarykovo nábřeží",
+"lat": 50.07599,
+"lon": 14.414162,
+"id": 91
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Lesní kolonie",
+"lat": 48.927295,
+"lon": 14.456468,
+"id": 92
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "5. května",
+"lat": 50.058777,
+"lon": 14.434269,
+"id": 93
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Na Pankráci",
+"lat": 50.056351,
+"lon": 14.434887,
+"id": 94
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Gerská",
+"lat": 49.778404,
+"lon": 13.369565,
+"id": 95
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Strakonická",
+"lat": 50.012654,
+"lon": 14.394138,
+"id": 96
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Skvrňanská",
+"lat": 49.747557,
+"lon": 13.363391,
+"id": 97
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Na Hlavatkách",
+"lat": 49.853581,
+"lon": 15.65396,
+"id": 98
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Koterovská",
+"lat": 49.732112,
+"lon": 13.402742,
+"id": 99
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Janáčkova",
+"lat": 49.672526,
+"lon": 18.340058,
+"id": 100
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "náměstí 1. máje",
+"lat": 49.979,
+"lon": 15.209936,
+"id": 101
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Rašínovo nábřeží",
+"lat": 50.071919,
+"lon": 14.414012,
+"id": 102
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Na Padesátém",
+"lat": 50.068543,
+"lon": 14.508044,
+"id": 103
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Katovická",
+"lat": 49.260613,
+"lon": 13.899042,
+"id": 104
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Chilská",
+"lat": 50.028192,
+"lon": 14.507721,
+"id": 105
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Počernická",
+"lat": 50.081773,
+"lon": 14.500459,
+"id": 106
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Husova",
+"lat": 49.191966,
+"lon": 16.605205,
+"id": 107
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Na Pile",
+"lat": 49.254587,
+"lon": 16.731906,
+"id": 108
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Průběžná",
+"lat": 50.066824,
+"lon": 14.496546,
+"id": 109
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "náměstí Hrdinů",
+"lat": 49.076052,
+"lon": 17.444837,
+"id": 110
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "sady Pětatřicátníků",
+"lat": 49.747635,
+"lon": 13.373623,
+"id": 111
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Čimická",
+"lat": 50.125778,
+"lon": 14.443157,
+"id": 112
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Nad Šutkou",
+"lat": 50.121954,
+"lon": 14.45498,
+"id": 113
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Klapkova",
+"lat": 50.124596,
+"lon": 14.456401,
+"id": 114
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Jugoslávská",
+"lat": 49.204071,
+"lon": 16.624317,
+"id": 115
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "U Přeložky",
+"lat": 50.068369,
+"lon": 14.729167,
+"id": 116
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Nádvorní",
+"lat": 50.74914,
+"lon": 15.065196,
+"id": 117
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Pod Tržním náměstím",
+"lat": 49.416139,
+"lon": 14.659054,
+"id": 118
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Semilská",
+"lat": 50.140233,
+"lon": 14.546838,
+"id": 119
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Alice Masarykové",
+"lat": 49.459102,
+"lon": 18.140342,
+"id": 120
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Vrchlického",
+"lat": 49.638068,
+"lon": 18.149205,
+"id": 121
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "U Golfu",
+"lat": 50.051167,
+"lon": 14.552557,
+"id": 122
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Střelecká",
+"lat": 50.205351,
+"lon": 15.820195,
+"id": 123
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Kainarova",
+"lat": 49.404126,
+"lon": 15.565053,
+"id": 124
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Bešůvka",
+"lat": 49.202629,
+"lon": 16.483842,
+"id": 125
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Chlumecká",
+"lat": 50.106839,
+"lon": 14.587033,
+"id": 126
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Nové sady",
+"lat": 49.188887,
+"lon": 16.60765,
+"id": 127
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Purkyňova",
+"lat": 49.23163,
+"lon": 16.576965,
+"id": 128
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "U Nádraží",
+"lat": 50.659386,
+"lon": 14.0436,
+"id": 129
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Lidická",
+"lat": 49.203472,
+"lon": 16.606777,
+"id": 130
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Wolkerova",
+"lat": 49.585116,
+"lon": 17.24215,
+"id": 131
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "tunel Mrázovka",
+"lat": 50.068493,
+"lon": 14.398643,
+"id": 132
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Kbelská",
+"lat": 50.106204,
+"lon": 14.531482,
+"id": 133
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Vlastina",
+"lat": 50.089817,
+"lon": 14.309642,
+"id": 134
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Chodovská",
+"lat": 50.053046,
+"lon": 14.47443,
+"id": 135
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "nám. 1. máje",
+"lat": 49.816233,
+"lon": 12.886653,
+"id": 136
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Kostelní",
+"lat": 49.547985,
+"lon": 18.210579,
+"id": 137
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Londýnská",
+"lat": 50.790539,
+"lon": 15.016791,
+"id": 138
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Michelská",
+"lat": 50.046597,
+"lon": 14.460553,
+"id": 139
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Legionářská",
+"lat": 49.301371,
+"lon": 16.530945,
+"id": 140
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Čuprova",
+"lat": 50.105222,
+"lon": 14.481409,
+"id": 141
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "V Olšinách",
+"lat": 50.07093,
+"lon": 14.478389,
+"id": 142
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Karlovarská",
+"lat": 49.757578,
+"lon": 13.372259,
+"id": 143
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Masarykovo náměstí",
+"lat": 50.037861,
+"lon": 15.769356,
+"id": 144
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Pavlovova",
+"lat": 49.796129,
+"lon": 18.245382,
+"id": 145
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Vodní",
+"lat": 48.97799,
+"lon": 14.491933,
+"id": 146
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Neklanova",
+"lat": 50.422059,
+"lon": 14.241226,
+"id": 147
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "U Výstaviště",
+"lat": 50.106727,
+"lon": 14.435657,
+"id": 148
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Freyova",
+"lat": 50.110153,
+"lon": 14.501924,
+"id": 149
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Švýcarské nábřeží",
+"lat": 49.583498,
+"lon": 17.259894,
+"id": 150
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Hněvotínská",
+"lat": 49.584008,
+"lon": 17.22503,
+"id": 151
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Hvězdova",
+"lat": 50.051899,
+"lon": 14.438624,
+"id": 152
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Martinovská",
+"lat": 49.839002,
+"lon": 18.187576,
+"id": 153
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Šimáčkova",
+"lat": 49.214066,
+"lon": 16.701091,
+"id": 154
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "nám. Šaldovo",
+"lat": 50.769764,
+"lon": 15.060609,
+"id": 155
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Jeremenkova",
+"lat": 49.59036,
+"lon": 17.278133,
+"id": 156
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Výškovická",
+"lat": 49.774034,
+"lon": 18.223071,
+"id": 157
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Na Horecku",
+"lat": 49.52697,
+"lon": 17.573755,
+"id": 158
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Revoluční",
+"lat": 50.65945,
+"lon": 14.03608,
+"id": 159
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Náměstí",
+"lat": 50.301426,
+"lon": 13.312974,
+"id": 160
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Svatovítská",
+"lat": 50.099641,
+"lon": 14.395418,
+"id": 161
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Kobyliské náměstí",
+"lat": 50.12343,
+"lon": 14.452506,
+"id": 162
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Horňátecká",
+"lat": 50.124259,
+"lon": 14.452234,
+"id": 163
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Na Dílcích",
+"lat": 50.125733,
+"lon": 14.476456,
+"id": 164
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Na Slupi",
+"lat": 50.067202,
+"lon": 14.421607,
+"id": 165
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Olbrachtova",
+"lat": 50.044955,
+"lon": 14.448449,
+"id": 166
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Budějovická",
+"lat": 50.045084,
+"lon": 14.449164,
+"id": 167
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Vyskočilova",
+"lat": 50.045819,
+"lon": 14.449215,
+"id": 168
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "Antala Staška",
+"lat": 50.04336,
+"lon": 14.450194,
+"id": 169
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "nábřeží Edvarda Beneše",
+"lat": 50.094047,
+"lon": 14.417864,
+"id": 170
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Na Chmelnicích",
+"lat": 49.763579,
+"lon": 13.347528,
+"id": 171
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "sídliště Vajgar",
+"lat": 49.141742,
+"lon": 15.020999,
+"id": 172
+},
+{
+"src": "cz",
+"kind": "wall",
+"name": "Milady Horákové",
+"lat": 50.094773,
+"lon": 14.396009,
+"id": 173
+},
+{
+"src": "cz",
+"kind": "fence",
+"name": "V Belíce",
+"lat": 49.714332,
+"lon": 15.00945,
+"id": 174
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Starokdyňská",
+"lat": 49.391916,
+"lon": 13.046005,
+"id": 175
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Univerzitní",
+"lat": 49.724176,
+"lon": 13.351153,
+"id": 176
+},
+{
+"src": "cz",
+"kind": "hedge",
+"name": "Dr. Milady Horákové",
+"lat": 49.595916,
+"lon": 17.278141,
+"id": 177
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Rautenweg",
+"lat": 48.259839,
+"lon": 16.472991,
+"id": 178
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Siebeckstraße",
+"lat": 48.24421,
+"lon": 16.430746,
+"id": 179
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Heizwerkstraße",
+"lat": 48.139323,
+"lon": 16.360037,
+"id": 180
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Haubenbiglstraße",
+"lat": 48.250597,
+"lon": 16.350824,
+"id": 181
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Schönbrunner Schloßstraße",
+"lat": 48.18735,
+"lon": 16.305645,
+"id": 182
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Erzherzog-Karl-Straße",
+"lat": 48.228936,
+"lon": 16.455327,
+"id": 183
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Linzer Straße",
+"lat": 48.193583,
+"lon": 16.308531,
+"id": 184
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Jupiterweg",
+"lat": 48.211406,
+"lon": 16.249724,
+"id": 185
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Elisenstraße",
+"lat": 48.135069,
+"lon": 16.275915,
+"id": 186
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Simmeringer Hauptstraße",
+"lat": 48.147442,
+"lon": 16.464282,
+"id": 187
+},
+{
+"src": "w",
+"kind": "hedge",
+"name": "Waltenhofengasse",
+"lat": 48.168875,
+"lon": 16.388708,
+"id": 188
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Juchgasse",
+"lat": 48.196704,
+"lon": 16.394508,
+"id": 189
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Parkring",
+"lat": 48.20688,
+"lon": 16.380177,
+"id": 190
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Donaustadtstraße",
+"lat": 48.238494,
+"lon": 16.438837,
+"id": 191
+},
+{
+"src": "w",
+"kind": "hedge",
+"name": "Edelsinnstraße",
+"lat": 48.172862,
+"lon": 16.323884,
+"id": 192
+},
+{
+"src": "w",
+"kind": "hedge",
+"name": "Edisonstraße",
+"lat": 48.263421,
+"lon": 16.390572,
+"id": 193
+},
+{
+"src": "w",
+"kind": "hedge",
+"name": "Lassallestraße",
+"lat": 48.221904,
+"lon": 16.397733,
+"id": 194
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Carlbergergasse",
+"lat": 48.140832,
+"lon": 16.314234,
+"id": 195
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Kagraner Platz",
+"lat": 48.248489,
+"lon": 16.448416,
+"id": 196
+},
+{
+"src": "w",
+"kind": "hedge",
+"name": "Lothringerstraße",
+"lat": 48.200516,
+"lon": 16.375946,
+"id": 197
+},
+{
+"src": "w",
+"kind": "hedge",
+"name": "Gloriettegasse",
+"lat": 48.181561,
+"lon": 16.295847,
+"id": 198
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Mariahilfer Straße",
+"lat": 48.190462,
+"lon": 16.323213,
+"id": 199
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Lainzer Straße",
+"lat": 48.177374,
+"lon": 16.28367,
+"id": 200
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Latschkagasse",
+"lat": 48.231231,
+"lon": 16.355371,
+"id": 201
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Brünner Straße",
+"lat": 48.268407,
+"lon": 16.403856,
+"id": 202
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Sanatoriumstraße",
+"lat": 48.205304,
+"lon": 16.272793,
+"id": 203
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Eichenstraße",
+"lat": 48.174583,
+"lon": 16.331177,
+"id": 204
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Am Heumarkt",
+"lat": 48.200619,
+"lon": 16.378542,
+"id": 205
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Anton-Baumgartner-Straße",
+"lat": 48.150186,
+"lon": 16.312908,
+"id": 206
+},
+{
+"src": "w",
+"kind": "hedge",
+"name": "Erlaaer Platz",
+"lat": 48.148471,
+"lon": 16.308801,
+"id": 207
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Rathausplatz",
+"lat": 48.305829,
+"lon": 16.324176,
+"id": 208
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Wagramer Straße",
+"lat": 48.260147,
+"lon": 16.451169,
+"id": 209
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Anton-Heger-Platz",
+"lat": 48.142322,
+"lon": 16.296503,
+"id": 210
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Donaufelder Straße",
+"lat": 48.253149,
+"lon": 16.414284,
+"id": 211
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Flötzersteig",
+"lat": 48.205002,
+"lon": 16.283638,
+"id": 212
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Fuchsröhrenstraße",
+"lat": 48.180451,
+"lon": 16.415926,
+"id": 213
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Unterführung Erzherzog-Karl-Straße",
+"lat": 48.229814,
+"lon": 16.452369,
+"id": 214
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "An der Ostbahn",
+"lat": 48.168536,
+"lon": 16.404,
+"id": 215
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Karl-Popper-Straße",
+"lat": 48.183422,
+"lon": 16.380362,
+"id": 216
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Döblinger Gürtel",
+"lat": 48.235337,
+"lon": 16.355379,
+"id": 217
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Wiener Straße",
+"lat": 48.295973,
+"lon": 16.335106,
+"id": 218
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Nordbergbrücke",
+"lat": 48.231929,
+"lon": 16.360919,
+"id": 219
+},
+{
+"src": "w",
+"kind": "wall",
+"name": "Siemensstraße",
+"lat": 48.27087,
+"lon": 16.420742,
+"id": 220
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Engerthstraße",
+"lat": 48.241129,
+"lon": 16.383922,
+"id": 221
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Dresdner Straße",
+"lat": 48.233956,
+"lon": 16.383048,
+"id": 222
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Semperstraße",
+"lat": 48.23213,
+"lon": 16.349762,
+"id": 223
+},
+{
+"src": "w",
+"kind": "fence",
+"name": "Alserbachstraße",
+"lat": 48.224813,
+"lon": 16.354764,
+"id": 224
+},
+{
+"src": "nyc",
+"kind": "hedge",
+"name": "Albemarle Road",
+"lat": 40.646119,
+"lon": -73.970273,
+"id": 225
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Greenpoint Avenue",
+"lat": 40.732732,
+"lon": -73.942338,
+"id": 226
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Sands Street",
+"lat": 40.699877,
+"lon": -73.985332,
+"id": 227
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Varick Street",
+"lat": 40.722291,
+"lon": -74.006353,
+"id": 228
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Ocean Parkway",
+"lat": 40.632625,
+"lon": -73.972066,
+"id": 229
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "South Street",
+"lat": 40.701748,
+"lon": -74.011335,
+"id": 230
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Park Avenue",
+"lat": 40.79973,
+"lon": -73.943099,
+"id": 231
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Broadway",
+"lat": 40.768696,
+"lon": -73.982196,
+"id": 232
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Park Row",
+"lat": 40.711878,
+"lon": -74.003975,
+"id": 233
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Centre Street",
+"lat": 40.712764,
+"lon": -74.004335,
+"id": 234
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "West 30th Street",
+"lat": 40.75208,
+"lon": -74.000992,
+"id": 235
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Edward L. Grant Highway",
+"lat": 40.838237,
+"lon": -73.922194,
+"id": 236
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Yacht Club Cove",
+"lat": 40.547352,
+"lon": -74.138835,
+"id": 237
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "1st Avenue",
+"lat": 40.752869,
+"lon": -73.966996,
+"id": 238
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "1st Avenue Tunnel",
+"lat": 40.752849,
+"lon": -73.966948,
+"id": 239
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "West Street",
+"lat": 40.706448,
+"lon": -74.015991,
+"id": 240
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Rector Place",
+"lat": 40.709324,
+"lon": -74.017764,
+"id": 241
+},
+{
+"src": "nyc",
+"kind": "hedge",
+"name": "North End Avenue",
+"lat": 40.716302,
+"lon": -74.015176,
+"id": 242
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Manhattan Bridge",
+"lat": 40.714912,
+"lon": -73.994726,
+"id": 243
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Pike Street",
+"lat": 40.71283,
+"lon": -73.992611,
+"id": 244
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Brooklyn Bridge Boulevard",
+"lat": 40.700271,
+"lon": -73.989542,
+"id": 245
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Adams Street",
+"lat": 40.699203,
+"lon": -73.988792,
+"id": 246
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Roosevelt Avenue",
+"lat": 40.75811,
+"lon": -73.835419,
+"id": 247
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Riverside Drive",
+"lat": 40.800684,
+"lon": -73.971468,
+"id": 248
+},
+{
+"src": "nyc",
+"kind": "wall",
+"name": "Third Avenue",
+"lat": 40.80836,
+"lon": -73.930603,
+"id": 249
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Hylan Boulevard",
+"lat": 40.568955,
+"lon": -74.111188,
+"id": 250
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "Queens Boulevard",
+"lat": 40.724621,
+"lon": -73.85013,
+"id": 251
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "McGuinness Boulevard",
+"lat": 40.725003,
+"lon": -73.948456,
+"id": 252
+},
+{
+"src": "nyc",
+"kind": "fence",
+"name": "McGuinness Boulevard South",
+"lat": 40.722475,
+"lon": -73.946699,
+"id": 253
+},
+{
+"src": "dc",
+"kind": "wall",
+"name": "North Road",
+"lat": 38.9307,
+"lon": -77.055114,
+"id": 254
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "New Hampshire Avenue",
+"lat": 39.038923,
+"lon": -76.990336,
+"id": 255
+},
+{
+"src": "dc",
+"kind": "wall",
+"name": "Chain Bridge Road",
+"lat": 38.86356,
+"lon": -77.307379,
+"id": 256
+},
+{
+"src": "dc",
+"kind": "wall",
+"name": "Baltimore National Pike",
+"lat": 39.294877,
+"lon": -76.778587,
+"id": 257
+},
+{
+"src": "dc",
+"kind": "wall",
+"name": "South Patrick Street",
+"lat": 38.795659,
+"lon": -77.052718,
+"id": 258
+},
+{
+"src": "dc",
+"kind": "wall",
+"name": "Laurel Fort Meade Road",
+"lat": 39.097558,
+"lon": -76.804594,
+"id": 259
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "Baltimore Avenue",
+"lat": 38.98045,
+"lon": -76.937983,
+"id": 260
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "MacArthur Boulevard",
+"lat": 38.968737,
+"lon": -77.138844,
+"id": 261
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "Albert Irvin Cassell Place Northeast",
+"lat": 38.902298,
+"lon": -76.950919,
+"id": 262
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "Edmondson Avenue",
+"lat": 39.293305,
+"lon": -76.693367,
+"id": 263
+},
+{
+"src": "dc",
+"kind": "hedge",
+"name": "Bureau Drive",
+"lat": 39.140515,
+"lon": -77.218304,
+"id": 264
+},
+{
+"src": "dc",
+"kind": "hedge",
+"name": "North Kent Street",
+"lat": 38.896804,
+"lon": -77.069514,
+"id": 265
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "North Fort Myer Drive",
+"lat": 38.896097,
+"lon": -77.07242,
+"id": 266
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "Gwynns Falls Parkway",
+"lat": 39.315616,
+"lon": -76.654275,
+"id": 267
+},
+{
+"src": "dc",
+"kind": "fence",
+"name": "Wayne Avenue",
+"lat": 38.994569,
+"lon": -77.027474,
+"id": 268
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Commonwealth Avenue",
+"lat": 42.349542,
+"lon": -71.087623,
+"id": 269
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Main Street",
+"lat": 42.361866,
+"lon": -71.080764,
+"id": 270
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Longfellow Bridge",
+"lat": 42.361631,
+"lon": -71.076107,
+"id": 271
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Worcester Road",
+"lat": 42.298202,
+"lon": -71.449201,
+"id": 272
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Beacon Street",
+"lat": 42.342458,
+"lon": -71.120586,
+"id": 273
+},
+{
+"src": "bos",
+"kind": "wall",
+"name": "Huntington Avenue",
+"lat": 42.348608,
+"lon": -71.07771,
+"id": 274
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Louisburg Square",
+"lat": 42.358471,
+"lon": -71.06862,
+"id": 275
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Broadway",
+"lat": 42.396479,
+"lon": -71.101619,
+"id": 276
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Washington Square West",
+"lat": 42.522741,
+"lon": -70.890518,
+"id": 277
+},
+{
+"src": "bos",
+"kind": "fence",
+"name": "Fairlawn Avenue",
+"lat": 42.267558,
+"lon": -71.101246,
+"id": 278
+},
+{
+"src": "bos",
+"kind": "wall",
+"name": "Whalon Street",
+"lat": 42.553251,
+"lon": -71.783983,
+"id": 279
+}
+]

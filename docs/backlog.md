@@ -213,6 +213,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
     fotkou z ulice.
   - Neposouzené drobnosti: Nobelberg (BE), Calle Mayor (Madrid), Laurens Costerplein, Avinguda de la Independència, Untzaga
     plaza, San Agustin kalea, Vierlinghstraat, De Klap, Haarstraat, Gedempte Zuiderdiep.
+- Úpravy a hlášení návštěvníků 16.–17. 12. 2026 (ortofoto, OSM):
+  - ~~Hintham u Den Boschu (51.70138, 5.34756): profil končil u živých plotů, souběžné vozovky, stání a chodníky za nimi chyběly~~
+    (17. 12. 2026 `hedgeroad`). Zbývá: Na Chmelnicích v Plzni (49.76357, 13.34743) jde nově přes zeď a svah na parkoviště
+    u bytovek, Lesní kolonie (48.92729, 14.45647) o 1,5 m za plot.
+  - Varšava, Marszałkowska (52.23333, 21.00964): ortofoto z 27. 4. 2025 ukazuje 3 pruhy, OSM má od 7. 10. 2025 dva a podle
+    něj kreslíme; nové rozdělení vozovky z fotky nejde zjistit. Pruhy 4 m zúžené na 3,75 m (`roomylane`), návštěvník má
+    u kraje 3 m a krajnici 2,23 m. Ověřit, až bude novější snímek.
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
   v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington
   bez druhu; New York MapPLUTO): hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný
