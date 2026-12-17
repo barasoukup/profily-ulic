@@ -16,10 +16,17 @@ const MAIN = path.resolve(execSync("git rev-parse --git-common-dir", { cwd: HERE
 const CACHE = path.join(MAIN, "data", "live-cut-cache");
 fs.mkdirSync(CACHE, { recursive: true });
 const ORIGIN = "http://localhost:5190";
-useAddress(`${ORIGIN}/?osm=r2&lang=cs${switches ? "&" + switches : ""}`);
+useAddress(`${ORIGIN}/?${/(^|&)osm=/.test(switches) ? "" : "osm=r2&"}lang=cs${switches ? "&" + switches : ""}`);
 useCanvas(null);
 
 const realFetch = globalThis.fetch;
+// A part of a file on the disk, as the local server gives it (the OSM packs of app/data/osm-pack with --switches=osm=pack).
+const part = (file, range) => {
+  const [a, b] = /bytes=(\d+)-(\d+)/.exec(range).slice(1).map(Number), size = fs.statSync(file).size, end = Math.min(b, size - 1);
+  const fd = fs.openSync(file, "r"), buf = Buffer.alloc(end - a + 1);
+  fs.readSync(fd, buf, 0, buf.length, a); fs.closeSync(fd);
+  return new Response(buf, { status: 206, headers: { "Content-Range": `bytes ${a}-${end}/${size}`, ETag: `"${size}"` } });
+};
 const own = (file) => (fs.existsSync(file) && fs.statSync(file).isFile() ? new Response(fs.readFileSync(file), { status: 200 }) : new Response("not found", { status: 404 }));
 globalThis.fetch = async (input, init = {}) => {
   let u = new URL(typeof input === "string" || input instanceof URL ? String(input) : input.url, location.href);
@@ -27,7 +34,8 @@ globalThis.fetch = async (input, init = {}) => {
   if (u.origin === ORIGIN && u.pathname.startsWith("/r2osm/")) u = new URL("https://data.streetspace.eu/osm/" + u.pathname.slice("/r2osm/".length));
   else if (u.origin === ORIGIN && u.pathname.startsWith("/data/")) {
     const file = path.join(MAIN, "app", "data", decodeURIComponent(u.pathname.slice("/data/".length)));
-    if (fs.existsSync(file)) return own(file);
+    const range = new Headers(init.headers || {}).get("Range");
+    if (fs.existsSync(file)) return range ? part(file, range) : own(file);
     u = new URL("https://streetspace.eu/profiles/data/" + u.pathname.slice("/data/".length));
   } else if (u.origin === ORIGIN) return own(path.join(PUBLIC, decodeURIComponent(u.pathname)));
   const key = crypto.createHash("sha1").update(`${init.method || "GET"} ${u.href} ${init.body || ""}${new Headers(init.headers || {}).get("Range") || ""}`).digest("hex"), file = path.join(CACHE, key);
@@ -42,5 +50,5 @@ for (const k of ["error", "warn", "log"]) console[k] = () => {};
 const { computeCut } = await import("../app/public/app/cut-core.js");
 const done = await computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
 const segs = done.existing?.segments || [];
-process.stdout.write(`${done.cut?.name || "?"} ${Math.round(done.cut?.bearing ?? 0)}° · ${done.status?.text || ""}\n${segs.map((s) => `${s.type} ${(+s.width).toFixed(2)}`).join(" | ")}\nedges: ${JSON.stringify({ left: done.existing?.edges?.left, right: done.existing?.edges?.right })}\n`);
+process.stdout.write(`${done.cut?.name || "?"} ${Math.round(done.cut?.bearing ?? 0)}° ${done.cut ? `${done.cut.lat.toFixed(6)},${done.cut.lon.toFixed(6)}` : ""} · ${done.status?.text || ""}\n${segs.map((s) => `${s.type} ${(+s.width).toFixed(2)}`).join(" | ")}\nedges: ${JSON.stringify({ left: done.existing?.edges?.left, right: done.existing?.edges?.right })}\n`);
 process.exit(0);

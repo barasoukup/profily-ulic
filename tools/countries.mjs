@@ -89,6 +89,9 @@ export const COUNTRIES = {
   // New Zealand (Bára 1. 12. 2026): Geofabrik's whole extract (in a folder, as Malta's), one pack nz, only on R2. The workflow
   // OSM tiles must be run for it (states=nz) before the deploy (docs/deployment.md).
   nz: { iso: "NZ", geofabrik: "australia-oceania/new-zealand/new-zealand" },
+  // Australia (Bára 17. 12. 2026): only Melbourne (the municipality), one pack au_mel of Geofabrik's Victoria (250 MB of PBF) cut to
+  // the city's box and about 1 km round it, only on R2. The workflow OSM tiles must be run for it (states=au) before the deploy.
+  au: { iso: "AU", geofabrik: "australia-oceania/australia/victoria", parts: { au_mel: "australia-oceania/australia/victoria@144.88,-37.87,145.01,-37.76" } },
 };
 // The packs to build (osm-tiles.yml): a state's own, or its parts.
 export const PACKS = Object.entries(COUNTRIES).flatMap(([k, c]) => (c.parts ? Object.entries(c.parts).map(([code, extract]) => ({ code, extract })) : [{ code: k, extract: c.geofabrik }]));

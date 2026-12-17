@@ -7,7 +7,7 @@
 //     get(bbox) a layer of another service, optional: true a layer the map can do without (optionalAnswer) }, …], runs(answers, c) the runs put together by the city itself (else runsAlong),
 //   junction: { layer, test(attributes) } the polygons of intersections,
 //   alleys: { layer, where, test(attributes), source, off } the alleys drawn as the street's crossings, or none,
-//   prepare(runs, { tags, tracks(), cycleTracks() }) the city's own rules on the runs (islandsBeside, gapsBetweenRoads, kerbBays,
+//   prepare(runs, { tags, at, areaAt(t, test), tracks(), cycleTracks() }) the city's own rules on the runs (islandsBeside, gapsBetweenRoads, kerbBays,
 //   osmTracks; where OSM's tram and cycle tracks cross the cut), extra(bbox) a further request, and adjust(runs, cut) what the city's own data add
 //   (further fields of the answer; towns/usa.js: DDOT's inventory).
 // A gap between the polygons (the tree strip, a front yard, a lawn) is green 401.
@@ -95,10 +95,11 @@ function merged(runs) {
 }
 
 // The carriageway at the cut's centre: the roadway run there (or the nearest) with its neighbours of roadway or median,
-// as [lo, hi] its outer roadway runs; null without one.
-export function carriageway(runs) {
+// as [lo, hi] its outer roadway runs; null without one. bed: a tram bed belongs to it too (Melbourne, whose map has the bed as a
+// polygon of its own between the two roadways).
+export function carriageway(runs, bed = false) {
   // (A cycle track carved in the middle belongs to it.)
-  const road = (r) => r.code === 701 || r.code === 9950 || r.code === 703;
+  const road = (r) => r.code === 701 || r.code === 9950 || r.code === 703 || (bed && r.code === 705);
   let i = runs.findIndex((r) => r.code === 701 && r.s <= 0 && r.e >= 0);
   if (i < 0) {
     const near = runs.map((r, k) => [k, r]).filter(([, r]) => r.code === 701).sort(([, x], [, y]) => Math.min(Math.abs(x.s), Math.abs(x.e)) - Math.min(Math.abs(y.s), Math.abs(y.e)))[0];
@@ -146,10 +147,11 @@ export function carveTrack(runs, at, place, w, t) {
 // at that side's kerb (kerb: "lo", "hi"; University Avenue), unless the map has a track there.
 // mark (?off=trackaxis; Toronto, Boston, New York): the tracks cut out marked so (carvedTrack): derive.js counts a way's axis under one as the roadway's beside it
 // (Finch Avenue West: a track at the kerb over the axis of the way of three lanes left the roadway one lane; ?off=trackaxis).
-export function osmTracks(runs, tracks, width = 1.8, mark = false) {
+// bed: carriageway's.
+export function osmTracks(runs, tracks, width = 1.8, mark = false, bed = false) {
   const done = [];
   for (const { t: at0, kerb, w = width } of tracks) {
-    const at = carriageway(runs);
+    const at = carriageway(runs, bed);
     if (!at) break;
     const lo = runs[at[0]].s, hi = runs[at[1]].e, t = kerb === "lo" ? lo + 0.5 : kerb === "hi" ? hi - 0.5 : at0;
     if (kerb && runs.some((r) => r.code === 703 && (kerb === "lo" ? Math.abs(r.e - lo) < 3 : Math.abs(r.s - hi) < 3))) continue;
@@ -227,7 +229,10 @@ export function planimetricCut(d, answers, osmElements, bbox, tags = null, { way
   tags ||= c.tags;
   const street = [-c.dir[1], c.dir[0]], along = way ? alongOf(way, c, street) : true;
   const car = (el) => el.tags?.highway && !WALKED.has(el.tags.highway) && !/^(service|track)$/.test(el.tags.highway);
-  d.prepare?.(runs, { tags, tracks: () => parallelsAt(osmElements, c, (el) => /^(tram|light_rail)$/.test(el.tags.railway)),
+  d.prepare?.(runs, { tags, at: [c.lon0, c.lat0],
+    // (Whether an area of OSM that passes the test lies at t across the cut.)
+    areaAt: (t, test) => (osmElements || []).some((el) => el.type === "area" && el.geometry && test(el.tags || {}) && inside([el.geometry.map((p) => [(p.lon - c.lon0) * c.kx, (p.lat - c.lat0) * c.ky])], c.dir[0] * t, c.dir[1] * t)),
+    tracks: () => parallelsAt(osmElements, c, (el) => /^(tram|light_rail)$/.test(el.tags.railway)),
     // (The ways for cars across the cut.)
     streets: () => (osmElements || []).filter((el) => el.tags && car(el)).flatMap((el) => parallelsAt([el], c, () => true).map((t) => ({ t, name: el.tags.name || "", ref: el.tags.ref || "" }))),
     cycleTracks: () => [...(osmElements || []).filter((el) => el.tags && el.id !== way?.id && isTrack(el))

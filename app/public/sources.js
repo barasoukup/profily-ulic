@@ -57,6 +57,7 @@ const MAP_DOWN = [
   [(s) => s.mapFailed === "boston", part("surfaceMap", place("boston")), true],
   [(s) => s.mapFailed === "cambridge", part("surfaceMap", place("cambridge")), true],
   [(s) => s.mapFailed === "toronto", part("surfaceMap", place("toronto")), true],
+  [(s) => s.mapFailed === "melbourne", part("surfaceMap", place("melbourne")), false],
   [(s) => s.mapFailed === "sf", part("surfaceMap", place("sanfrancisco")), false],
   [(s) => s.ltFailed, part("surfaceMap", place("vilnius")), false],
   [(s) => s.eeFailed, part("surfaceMap", place("tallinn")), true],

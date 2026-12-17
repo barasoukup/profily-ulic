@@ -3,6 +3,7 @@
 // countries/default.js without anyone deciding so; the review of the rebuild, 16. 11. 2026).
 import "../app/public/america.js"; // the states of North America (late.js)
 import "../app/public/oceania.js"; // New Zealand (late.js)
+import "../app/public/australia.js"; // Australia (late.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

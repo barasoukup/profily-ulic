@@ -113,6 +113,7 @@ Pokyny k novému státu: skill `add-state`. Zásady profilu, obecná rozhodnutí
 - **Kanada (Toronto)**: větev `canada`, 25. 11. 2026, nenasazené → `docs/countries/CA.md`
 - **Nový Zéland (Auckland, Wellington, Christchurch)**: 1.–2. 12. 2026, nasazené (načítá se pozdě, ortofoto LINZ s klíčem `NZ_LINZ_KEY`) → `docs/countries/NZ.md`
 - **Nový Zéland (Wellington, Auckland, Christchurch)**: větev `new-zealand`, 1. 12. 2026, nenasazené, jízda vlevo, načítá se až na místě (`late.js`, `oceania.js`) → `docs/countries/NZ.md`
+- **Austrálie (jen Melbourne)**: větev `australia`, 17. 12. 2026, nenasazené, bez ortofota, načítá se až na místě (`late.js`, `australia.js`) → `docs/countries/AU.md`
 Společné věci států: `docs/countries/README.md`.
 
 ### Témata

@@ -550,6 +550,13 @@ Co rozhodne Bára, je označeno **(Bára)**.
   Báře, že služba zase běží; ověřeno, vrací plochy) a Cáchy (`could not access file "$libdir/postgis-3"`) vracejí HTTP 400,
   chyba je na jejich straně; přeověřit při další kontrole.
 
+### Melbourne (17. 12. 2026, `evaluation/australia/REPORT.md`)
+- Další sady města k zapojení (CC BY, `data.melbourne.vic.gov.au`, 17. 12. 2026 jen v katalogu, nevyzkoušené): stromy s druhem a rozměry (82 064), mobiliář (26 275: lavičky, stojany, koše, sloupky), veřejné osvětlení, dopravní značky mimo parkování (26 827), kanalizace a vpusti, zahrádky restaurací (místa k sezení).
+- Volné povrchy mapy (Granitic Gravel, Crushed Rock, Mulch) převést ze zeleně na volné povrchy, až budou v `main`.
+- Drummond Street: rozdrobený trávníkový střed, cyklostezka místo cyklopruhu OSM. Queensberry Street: krajnice 8,25 m u ústí uličky.
+- Správnost neposoudil nikdo nezávislý (není ortofoto): porovnat s fotkami z ulice (Mapillary).
+- Normy: VicRoads TEM a Austroads Guide to Road Design nepřečtené (403, placené), chybí pruh BUS a jízdní pruh (`evaluation/australia/NORMS.md`).
+
 ## Státy a pravidla
 
 - Nový Zéland (1. 12. 2026, `docs/countries/NZ.md`, nasazeno 2. 12. 2026):

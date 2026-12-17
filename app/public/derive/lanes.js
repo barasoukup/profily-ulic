@@ -235,6 +235,15 @@ function layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid }) {
 const parkedByOsm = (sideL, sideR, parked) => [["L", sideL], ["R", sideR]].reduce((n, [side, st]) => n + (st.parking && !parked.includes(side) ? st.parkingWidth : 0), 0);
 // The width of a side's cycle lane, beside the parking there (tagged or measured).
 const bikeAt = (st, side, parked) => bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
+// How many of OSM's lanes give way to a stall with `left` metres over: a stall of a register standing at the cut
+// (profile-roadway.js kerbParking) is there, whatever OSM counts (La Trobe Street in Melbourne: lanes=2 counts the lane with the rails,
+// beside them are the stalls and one lane). ?off=baylanes: none.
+function lanesForStall(st, left, lanes, clear) {
+  const w = st.parkingWidth;
+  if (!st.surveyed || off("baylanes") || left >= w - 1e-9 || clear < w - 0.1) return 0;
+  const n = Math.ceil((w - left) / MIN_LANE - 1e-9);
+  return n < lanes ? n : 0;
+}
 export function splitRoadway(run, ctx) {
   const { tags, trams, dirAt, along, single, parked, sides } = ctx;
   let s = run.s, e = run.e;
@@ -280,7 +289,7 @@ export function splitRoadway(run, ctx) {
   // of 6.9 m dropped the tagged parallel parking for 0.1 m, the cars stand there; Czechia too, evaluation/archive/mapfill-cz).
   for (const [side, st] of [["L", sideL], ["R", sideR]]) {
     if (!st.parking || parked.includes(side)) continue;
-    const w = st.parkingWidth;
+    const w = st.parkingWidth, spare = lanesForStall(st, left, lanesTotal, clear[side]); lanesTotal -= spare; left += spare * MIN_LANE;
     if (fits(side, w) || ((run.guess || ctx.osmParkGive) && left + OSM_LANE_GIVE * lanesTotal >= w - 1e-6 && clear[side] >= w - 0.1)) {
       edge.push({ side, type: "parking", w, orient: st.parkingOrient });
       take(side, w);

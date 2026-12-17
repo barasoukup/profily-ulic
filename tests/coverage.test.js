@@ -3,6 +3,7 @@
 // the map, and the file is what the build makes of the modules now (else: node tools/build_coverage.mjs).
 import "../app/public/america.js"; // the states of North America (late.js)
 import "../app/public/oceania.js"; // New Zealand (late.js)
+import "../app/public/australia.js"; // Australia (late.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

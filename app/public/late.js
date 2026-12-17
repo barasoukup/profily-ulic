@@ -2,18 +2,21 @@
 // visitor of Europe): North America (the borders and the messages of the USA and Canada, states-america.json; their cities'
 // boundaries, towns-us.json, towns-ca.json; their modules, america.js) and, since 1. 12. 2026, Oceania (New Zealand:
 // states-oceania.json, towns-nz.json, oceania.js). Each region's box lies far from every place of Europe the app has (the Azores
-// end at 31.3° W; New Zealand's main islands lie east of 166° E).
+// end at 31.3° W; New Zealand's main islands lie east of 166° E); since 17. 12. 2026 Australia (Melbourne: states-australia.json,
+// towns-au.json, australia.js), a region of its own, so that neither loads the other's borders.
 import { staleImport } from "./stale.js";
 
 // Each region: its box [lon0, lat0, lon1, lat1], its module (exporting takeRegion(states, ...towns)) and its files.
 const REGIONS = [
   { id: "america", box: [-170, 14, -50, 84], load: () => import("./america.js"), files: ["states-america.json", "towns-us.json", "towns-ca.json"] },
   { id: "oceania", box: [165, -48, 179.5, -33], load: () => import("./oceania.js"), files: ["states-oceania.json", "towns-nz.json"] },
+  { id: "australia", box: [112, -44, 154.5, -10], load: () => import("./australia.js"), files: ["states-australia.json", "towns-au.json"] },
 ];
-// The states' rough boxes (countries/US.js, CA.js, NZ.js bounds; validate.js, before they are loaded): the USA's spans all its
+// The states' rough boxes (countries/US.js, CA.js, NZ.js, AU.js bounds; validate.js, before they are loaded): the USA's spans all its
 // metros (San Francisco to New York and Boston; a further metro widens it); New Zealand's the North and South Islands and
-// Stewart Island (not the Chatham Islands across 180°).
-export const LATE_BOUNDS = { US: [-123.2, 37.6, -70.6, 42.8], CA: [-79.95, 43.45, -78.95, 44.05], NZ: [166, -47.8, 178.9, -34.1] };
+// Stewart Island (not the Chatham Islands across 180°); Australia's the City of Melbourne.
+export const LATE_BOUNDS = { US: [-123.2, 37.6, -70.6, 42.8], CA: [-79.95, 43.45, -78.95, 44.05], NZ: [166, -47.8, 178.9, -34.1],
+  AU: [144.88, -37.87, 145.01, -37.76] };
 const inBox = ([x0, y0, x1, y1], lat, lon) => lon >= x0 && lon <= x1 && lat >= y0 && lat <= y1;
 const regionAt = (lat, lon) => REGIONS.find((r) => inBox(r.box, lat, lon));
 export const isLate = (lat, lon) => !!regionAt(lat, lon);

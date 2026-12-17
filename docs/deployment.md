@@ -99,6 +99,7 @@ Jeden seznam místo poznámek u každého státu (dřív rozeseté v `CLAUDE.md`
 - FI: **workflow OSM tiles se `states: fi`**
 - DK: **workflow OSM tiles se `states: dk`**
 - CA: Před nasazením workflow OSM tiles se `states: ca`
+- AU: **workflow OSM tiles se `states: au`** (balík `au_mel`, výřez Melbourne z Geofabriku `australia-oceania/australia/victoria`, jen R2, asi 7 MB)
 - NZ: **workflow OSM tiles se `states: nz`** (celý výřez Geofabriku `australia-oceania/new-zealand/new-zealand-latest.osm.pbf`, jen R2, odhad asi 140 MB; lokálně jen výřez Wellingtonu, Aucklandu a Christchurch). Navíc proměnná repozitáře `NZ_LINZ_KEY` (klíč LINZ Basemaps), bez ní odhad jen z OSM.
 - US (Washington): **workflow OSM tiles se `states: us`**
 - US (Washington): Před nasazením: R2 balík `us_dc`, nový Worker logu (Bára).

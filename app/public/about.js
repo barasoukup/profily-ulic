@@ -1,7 +1,7 @@
 // The About dialog (Bára 24. 11. 2026; menu Soubor → O aplikaci): what the app does and who made it, the overview map of
 // where it has which data (coverage.json, made by tools/build_coverage.mjs from the modules) and a message to Bára
 // through the Worker of logging/ (POST /contact, the same Worker as the log of cuts). No e-mail address on the page.
-import { t } from "./i18n.js";
+import { t, countryName } from "./i18n.js";
 import { LOG_URL } from "./config.js";
 
 // The Worker's address for messages: the log's (LOG_URL, filled by the deploy) with /contact; none without it.
@@ -24,12 +24,12 @@ const COLORS = { surface: "#1d6b52", ortho: "#7fbf8e", osm: "#d9ecb8" };
 let map = null;
 // The views of the overview map: Europe (where nearly all of the data are) and North America (the United States and
 // Toronto lie outside the first view; Fable 1. 12. 2026) and New Zealand (1. 12. 2026), as bounds [south, west, north, east].
-const VIEWS = { europe: [[34, -12], [66, 36]], northAmerica: [[24, -128], [52, -66]], newZealand: [[-47.5, 166], [-34, 179]] };
+const VIEWS = { europe: [[34, -12], [66, 36]], northAmerica: [[24, -128], [52, -66]], newZealand: [[-47.5, 166], [-34, 179]], australia: [[-44, 112], [-10, 154]] };
 function viewButtons(L) {
   const control = L.control({ position: "topright" });
   control.onAdd = () => {
     const box = L.DomUtil.create("div", "leaflet-bar about-views");
-    for (const [view, text] of [["europe", t("about.viewEurope")], ["northAmerica", t("about.viewNorthAmerica")], ["newZealand", t("about.viewNewZealand")]]) {
+    for (const [view, text] of [["europe", t("about.viewEurope")], ["northAmerica", t("about.viewNorthAmerica")], ["newZealand", t("about.viewNewZealand")], ["australia", countryName("AU")]]) {
       const b = L.DomUtil.create("button", "", box);
       b.type = "button";
       b.textContent = text;

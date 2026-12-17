@@ -609,6 +609,8 @@ function houseCredits(s, info, p) {
   if (p.dls) s.cyDls = true;
   // (Toronto's heights only where they gave the floors or the garage, not under OSM's own count.)
   if (p.caHouse && (info.src === "ipr" || p.garage)) s.caHouse = true;
+  // Melbourne's building footprints (towns/australia.js), as Toronto's.
+  if (p.auHouse && info.src === "ipr") s.auHouse = true;
   // Washington's assessment tables that told of the house (towns/usa.js).
   if (p.usCama) s.usCama = true;
   // New York's building footprints, where they gave the floors, the year or the garage (towns/newyork.js).

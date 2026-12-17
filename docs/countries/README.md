@@ -27,6 +27,7 @@ Overview of the files by state: one file per state (`<ISO>.md`), with status and
 - [USA (US): Washington, New York, San Francisco, Boston](US.md): branches `usa`, `na-newyork`, `na-sanfrancisco`, `na-boston`, 24.–26. 11. 2026, not deployed
 - [Canada (CA): Toronto](CA.md): branch `canada`, 25. 11. 2026, not deployed
 - [New Zealand (NZ)](NZ.md): branch `new-zealand`, 1. 12. 2026, not deployed
+- [Australia (AU): Melbourne](AU.md): branch `australia`, 17. 12. 2026, not deployed
 
 ### One page for all of Czechia (10. 11. 2026)
 

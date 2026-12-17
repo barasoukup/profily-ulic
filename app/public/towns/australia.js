@@ -1,0 +1,172 @@
+// Australia (Bára 17. 12. 2026): the state of a cut inside states-australia.json's "australia", so far only the City of Melbourne
+// (the municipality: the centre and the suburbs round it, not the whole metropolis; the rest is closed_au). Its sources:
+// - the city's surface map (data.melbourne.vic.gov.au "Road segments, with surface type": carriageways, footways, kerbs, channels,
+//   medians, nature strips and tram beds as polygons with their material; Opendatasoft API 2.1, CORS for any origin, no key,
+//   CC BY 4.0, City of Melbourne) by the shared adapter (planimetrics.js). ?melbourne=0 leaves it out (the estimate from OSM).
+// - the city's building footprints of 2023 (the same API, CC BY 4.0) as the ends of the profile and, by the height of the part of
+//   the house under the facade, its floors, which OSM's building:levels overrules. ?melbournehouse=0 leaves the floors out.
+// - its register of on-street parking bays (the same API, CC BY 4.0): which kerb has parking and how the cars stand.
+// No orthophoto: Victoria's aerial tiles (Vicmap Basemap) are a paid licence, the city's own photos only files to download
+// (evaluation/australia/SOURCES.md). Three requests a cut (memo by the box) beside OSM's tiles.
+import { flagsOf, offOf } from "../flags.js";
+import { osmTiles, getJSON, metres } from "../gis.js";
+import { inArea } from "../places.js";
+import { heightHouse } from "../floors.js";
+import { planimetricMap, carriageway, osmTracks, WALKED } from "./planimetrics.js";
+import { ringsOf } from "./shared.js";
+
+const flag = flagsOf("PROFILY_AU");
+const off = offOf("PROFILY_AU");
+export const AREAS = { melbourne: { box: [144.89, -37.86, 145.0, -37.77], town: "melbourne", near: 30 } };
+
+const API = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets";
+// The dataset of a layer, its geometry field and the fields read.
+export const SETS = {
+  street: { set: "road-segments-with-surface-type", geo: "json_geometry", fields: ["type", "surfacematerial", "description"] },
+  houses: { set: "2023-building-footprints", geo: "geo_shape", fields: ["footprint_max_elevation", "structure_min_elevation"] },
+};
+// (The export gives a whole box at once; the records come by a hundred at most.)
+export function melbourneUrl(id, bbox) {
+  const { set, geo, fields } = SETS[id], [x0, y0, x1, y1] = bbox.split(",").map(Number);
+  const box = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map((p) => p.join(" ")).join(",");
+  return `${API}/${set}/exports/geojson?${new URLSearchParams({ where: `intersects(${geo}, geom'POLYGON((${box}))')`, select: [geo, ...fields].join(",") })}`;
+}
+// A house's parts (a podium, the tower on it): the highest first, so a facade two parts share has the taller one's height.
+const top = (a) => Number(a.footprint_max_elevation) - Number(a.structure_min_elevation);
+export function esriOf(id, json) {
+  const features = (json?.features || []).map((f) => ({ attributes: f.properties || {}, geometry: { rings: ringsOf(f.geometry) } })).filter((f) => f.geometry.rings);
+  if (id === "houses") features.sort((a, b) => (top(b.attributes) || 0) - (top(a.attributes) || 0));
+  return { features };
+}
+const ask = async (id, bbox) => esriOf(id, await getJSON(melbourneUrl(id, bbox)));
+
+// The map's kinds. The kerb (about 15 cm, KERB till kerbs below gives it to what stands behind it) and the channel (the gutter,
+// part of the roadway). A strip of grass, plants or loose gravel is green, a paved median the median.
+const KERB = -1;
+const SOFT = /turf|plants|mulch|unmade|gravel|crushed rock/i;
+export function streetCode(a) {
+  const soft = SOFT.test(a.surfacematerial || "");
+  switch (a.type) {
+    case "Road Carriageway": case "Road Arterial": case "Road Channel": return [701, 4];
+    case "Road Footway": return [702, 3];
+    case "Road Median": return [soft ? 401 : 9950, 2];
+    case "Road Nature Strip": return [/resin/i.test(a.surfacematerial || "") ? 702 : 401, 2];
+    case "Road Tram Formation": return [705, 2];
+    case "Road Kerb": case "Road Kerb & Or Channel": return [KERB, 1];
+    default: return null;
+  }
+}
+// Each kerb to its neighbour that is no roadway; one with a roadway on both sides (a separator) is a median from 0.3 m.
+// (The runs changed in place; neighbours of one code made one.)
+function joined(runs) {
+  for (let i = runs.length - 1; i > 0; i--) if (runs[i].code === runs[i - 1].code) { runs[i - 1].e = runs[i].e; if (!runs[i].gap) delete runs[i - 1].gap; runs.splice(i, 1); }
+  return runs;
+}
+const isRoad = (r) => r?.code === 701;
+export function kerbs(runs) {
+  runs.forEach((r, i) => {
+    if (r.code !== KERB) return;
+    const near = [runs[i - 1], runs[i + 1]].filter((x) => x && x.code !== KERB);
+    const behind = near.find((x) => !isRoad(x) && x.code !== 705) || near.find((x) => !isRoad(x));
+    r.code = behind ? behind.code : r.e - r.s >= 0.3 ? 9950 : 701;
+    if (behind?.gap) r.gap = true;
+  });
+  return joined(runs);
+}
+
+// The strip between the footway's kerb and a house up to GAP_PAVED wide (the facade drawn a little behind the footway's polygon) is
+// the footway's; a wider one is a front garden or a yard and stays green.
+const GAP_PAVED = 2;
+export function pavedGaps(runs) {
+  runs.forEach((r, i) => {
+    const near = [runs[i - 1]?.code, runs[i + 1]?.code];
+    if (r.gap && r.e - r.s <= GAP_PAVED && near.includes(702) && near.includes(601)) { r.code = 702; delete r.gap; }
+  });
+  return joined(runs);
+}
+// In the centre (the Hoddle Grid, Southbank, Docklands) the open ground between a footway and the houses is a paved forecourt, not a
+// lawn, unless OSM has a park or grass there (Flagstaff Gardens).
+const CENTRE = { box: [144.943, -37.8275, 144.975, -37.8055] };
+const isGreen = (t) => /^(park|garden|pitch|playground|golf_course)$/.test(t.leisure || "") || /^(grass|recreation_ground|cemetery|village_green|meadow)$/.test(t.landuse || "") || /^(wood|grassland|scrub)$/.test(t.natural || "");
+export function forecourts(runs, areaAt) {
+  for (const r of runs) if (r.gap && r.code === 401 && !areaAt((r.s + r.e) / 2, isGreen)) { r.code = 1003; delete r.gap; }
+  return runs;
+}
+// A cycle track behind its separating island: the map has it as a roadway strip between the island and the footway's kerb, OSM says
+// what it is (La Trobe Street, St Kilda Road: tracks of planimetrics.js cycleTracks, at a kerb or at t).
+const TRACK = [1.2, 3.8], ISLAND_MAX = 2.5;
+export function islandTracks(runs, tracks) {
+  for (const { t, kerb } of tracks) {
+    const at = carriageway(runs, true);
+    if (!at) break;
+    const i = kerb ? at[kerb === "lo" ? 0 : 1] : runs.findIndex((r) => isRoad(r) && t >= r.s - 0.5 && t <= r.e + 0.5);
+    const r = runs[i], w = r ? r.e - r.s : 0;
+    if (w < TRACK[0] || w > TRACK[1]) continue;
+    const island = (k) => [401, 9950].includes(runs[i + k]?.code) && runs[i + k].e - runs[i + k].s <= ISLAND_MAX && isRoad(runs[i + 2 * k]);
+    if (island(1) || island(-1)) r.code = 703;
+  }
+  return runs;
+}
+
+const BED_MAX = 16;
+export const MELBOURNE_MAP = {
+  id: "melbourne", area: AREAS.melbourne, on: () => flag("melbourne") !== "0", ask,
+  layers: [{ id: "houses", code: () => [601, 0] }, { id: "street", code: streetCode }],
+  junction: { layer: "street", test: (a) => /intersection of/i.test(a.description || "") && /carriageway|arterial|tram formation/i.test(a.type || "") },
+  // A tram bed wider than BED_MAX under the cut's centre is another street's, crossed at a junction (Victoria Street at Peel Street).
+  adjust: (runs) => (runs.some((r) => r.code === 705 && r.s <= 0 && r.e >= 0 && r.e - r.s > BED_MAX) ? { junction: true } : {}),
+  prepare: (runs, { tags, at, areaAt, cycleTracks }) => {
+    pavedGaps(kerbs(runs));
+    if (inArea(CENTRE, ...at)) forecourts(runs, areaAt);
+    if (WALKED.has(tags?.highway) || off("roadtracks")) return;
+    const tracks = cycleTracks();
+    islandTracks(runs, tracks);
+    osmTracks(runs, tracks, 1.8, !off("trackaxis"), true);
+  },
+};
+const map = planimetricMap(MELBOURNE_MAP);
+
+export function melbourneHouse(a) {
+  const h = a && top(a);
+  return h > 0 ? heightHouse(h, { auHouse: true }) : {};
+}
+async function podlaznost(lat, lon) {
+  if (flag("melbournehouse") === "0" || !MELBOURNE_MAP.on() || !inArea(AREAS.melbourne, lon, lat)) return {};
+  return melbourneHouse((await map.at("houses", lat, lon))?.attributes);
+}
+
+// ---------- parking: the city's register of on-street bays ----------
+// One point in the middle of each marked bay (on-street-parking-bays, CC BY 4.0, 29 000 bays), read as Paris's register: a kerb with a
+// bay at the cut has parking there, one with none has none (derive.js kerbParking). How the bays stand is told by their distance
+// along the row. Where the box has no bay at all, the register says nothing. ?melbournepark=0 leaves it out.
+const BAY_KINDS = [[3.4, "perpendicular", 5], [4.6, "angled", 4.5], [Infinity, "parallel", 2.1]]; // bays up to this far apart (m), their depth
+export function melbourneBays(records) {
+  const bays = records.filter((r) => r.latitude && r.longitude);
+  if (!bays.length) return null;
+  const [kx, ky] = metres(bays[0].latitude);
+  return bays.map((b) => {
+    const street = String(b.roadsegmentdescription || "").split(/ between | from /i)[0];
+    const next = Math.min(...bays.filter((o) => o !== b && o.roadsegmentdescription === b.roadsegmentdescription)
+      .map((o) => Math.hypot((o.longitude - b.longitude) * kx, (o.latitude - b.latitude) * ky)));
+    const [, orient, w] = BAY_KINDS.find(([max]) => next <= max || max === Infinity);
+    return { lon: b.longitude, lat: b.latitude, len: orient === "parallel" ? 6 : Math.max(2.5, next), w, orient, street };
+  });
+}
+export function baysUrl(bbox) {
+  const [x0, y0, x1, y1] = bbox.split(",").map(Number);
+  return `${API}/on-street-parking-bays/exports/json?${new URLSearchParams({ where: `latitude>${y0} and latitude<${y1} and longitude>${x0} and longitude<${x1}`, select: "latitude,longitude,roadsegmentdescription" })}`;
+}
+async function parking(bbox) {
+  const [x0, y0, x1, y1] = bbox.split(",").map(Number);
+  if (flag("melbournepark") === "0" || !MELBOURNE_MAP.on() || !inArea(AREAS.melbourne, (x0 + x1) / 2, (y0 + y1) / 2)) return { features: [] };
+  const kerbParking = melbourneBays(await getJSON(baysUrl(bbox)));
+  return { features: [], ...(kerbParking && { kerbParking }) };
+}
+
+const NO_LINES = { features: [], edges: [], widths: [], areas: [] };
+export const sources = { osm: osmTiles, surfaces: map.surfaces, lines: async () => NO_LINES, parking, podlaznost };
+// No fallback to the DMVS (sources.js national).
+export const national = true;
+export const ortho = null;
+// The overview map of the About dialog (tools/build_coverage.mjs).
+export const SURFACE_MAPS = ["melbourne"];

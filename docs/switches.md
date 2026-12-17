@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (115)
+## Opravy (výchozí zapnuto) (116)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -22,6 +22,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=axismedian` | zapnuto | Dlážděný pás pod osou mezi dvěma vozovkami je střední pás, jeho osa je střed ulice (test osy). | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?axisroad=0` | zapnuto | Vlastní vozovka ulice, kterou osa neprotíná (Lippard Avenue). | 2026-11-26 | `evaluation/axisroad-check/REPORT.md` |
 | `?off=bareland` | zapnuto | Nezpevněný písek z mapy povrchů (BGT onbegroeid terreindeel „onverhard“ s druhem „zand“) je zeleň jako vedle silnice, ne zpevněná plocha (Binnenhof, trávník se stromky mezi stáním a chodníkem; oprava návštěvníka 17. 12. 2026). | 2026-12-17 | `docs/countries/NL.md` |
+| `?off=baylanes` | zapnuto | Stání z evidence parkovacích míst (Melbourne, Paříž) stojí u řezu doopravdy: když se vedle pruhů podle OSM nevejde, ubere se pruh, ne stání (La Trobe Street). | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=baysplit` | zapnuto | Záliv zastávky u obruby nebrání rozdělit jediný široký pruh obousměrné ulice na dva (Praha, Bubenečská). | 2026-12-12 | `docs/orthophoto.md` |
 | `?off=baysurface` | zapnuto | Zastávkový záliv na vlastním povrchu (beton nebo dlažba vedle asfaltu pruhů), ve kterém model ukončil vozovku (aspoň 1,2 m za obrubou modelu směrem k pruhům): záliv sahá až na konec toho povrchu, nejvýš 4 m od pruhu, a šířku mu dá chodník nebo plocha vedle (Trenčín, Hodžova: záliv 1,65 → 3,35 m, na ortofotu asi 3,5 m; u 200 zastávek pěti slovenských měst 4 řezy jinak, všechny blíž ortofotu). | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=beside` | zapnuto | Pravidlo „za pasportem“: chodník, zeleň a plochy odhadnuté vedle ploch mapy (besidePassport). | 2026-11-16 | `evaluation/archive/unification/AUDIT.md` |
@@ -125,7 +126,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
-## Zdroje dat (53)
+## Zdroje dat (56)
 
 Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=1` zapne.
 
@@ -164,6 +165,9 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?krakow=1` | vypnuto | Kraków: mapa povrchů MSIP (pravidla města chtějí písemný souhlas správce). | 2026-11-21 | `evaluation/archive/licences/REPORT.md` |
 | `?lombardia=0` | zapnuto | Lombardie: mapa povrchů (DBT). | 2026-11-24 | `evaluation/italy/lombardia/REPORT.md` |
 | `?mapillary=0` | zapnuto | Fotka z ulice z Mapillary tam, kde Mapy.com nemají panoramata (mimo Česko); tlačítko jen u řezu, kde je fotka do 40 m (Bára 4. 12. 2026). | 2026-12-04 | – |
+| `?melbourne=0` | zapnuto | Mapa povrchů Melbourne (Road segments, with surface type, City of Melbourne, CC BY 4.0). | 2026-12-17 | `evaluation/australia/REPORT.md` |
+| `?melbournehouse=0` | zapnuto | Podlaží domů Melbourne z výšek 2023 Building Footprints. | 2026-12-17 | `evaluation/australia/REPORT.md` |
+| `?melbournepark=0` | zapnuto | Melbourne: stání na ulici z evidence parkovacích míst (On-street Parking Bays). | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?nyc=0` | zapnuto | Mapa povrchů New Yorku (NYC Planimetric Database). | 2026-11-26 | `evaluation/usa/nyc/REPORT.md` |
 | `?nychouse=0` | zapnuto | Budovy New Yorku z obrysů téže služby. | 2026-11-26 | `evaluation/usa/nyc/REPORT.md` |
 | `?paris=0` | zapnuto | Paříž: mapa povrchů (Plan de voirie, ODbL). | 2026-11-22 | `evaluation/france/ab/REPORT.md` |

@@ -90,6 +90,8 @@ export const SOURCE_CREDITS = {
   cityMap: { dc: () => CR["credits.surfaceMapPlanimetrics2023"](),
     // Toronto's topographic mapping (towns/canada.js), with the statement its licence asks for.
     toronto: () => CR["credits.surfaceMapContainsInformation"](),
+    // Melbourne's road segments with surface type (towns/australia.js).
+    melbourne: () => CR["credits.surfaceMapCityMelbourne"](),
     // New York's planimetrics (towns/newyork.js).
     nyc: () => CR["credits.surfaceMapNycPlanimetric"](),
     // San Francisco's right of way, kerbs and buildings (towns/sanfrancisco.js; PDDL asks for no credit, the city is named).
@@ -103,6 +105,7 @@ export const SOURCE_CREDITS = {
   sfHouse: { true: () => CR["credits.buildingHeightsCityCounty"]() },
   usHouse: { boston: () => CR["credits.buildingStoreysCityBoston"]() },
   caHouse: { true: () => CR["credits.buildingHeightsCityToronto"]() },
+  auHouse: { true: () => CR["credits.buildingHeightsCityMelbourne"]() },
   // DC's assessment tables, where they told of a house.
   usCama: { true: () => CR["credits.housesCamaDcOffice"]() },
   usDdot: { true: () => CR["credits.lanesParkingRoadwaySubblock"]() },
