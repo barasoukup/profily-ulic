@@ -561,7 +561,7 @@ Co rozhodne Bára, je označeno **(Bára)**.
 - Drummond Street: rozdrobený trávníkový střed, cyklostezka místo cyklopruhu OSM. Queensberry Street: krajnice 8,25 m u ústí uličky.
 - Odstřižky 0,4–1,0 m chodníku mezi kolejí a nástupištěm (Peel Street, Bourke Street), nástupiště v Bourke Street Mall široká 7,35 a 8,9 m.
 - Fotky z ulice (29 řezů, `REPORT.md`) – zbývá: Flemington Road (řez 44 m usekne vnější pás a jeho pruhy zúží), Royal Parade (stání místo šraf u cyklopruhu), Collins Street u Swanston Street (chybí cyklopruh), Exhibition Street (dělicí pás a šrafy jako krajnice 3,6 m), Victoria Street (koleje u nové zastávky moc úzké), Sims Street (odhadnuté stání bez aut).
-- Kdo má v prohlížeči uložený podklad Ortofoto, vidí v Melbourne šedou mapu (ortofoto tu nemáme); volbu tam nenabízet a ukázat Mapu.
+- ~~Kdo má v prohlížeči uložený podklad Ortofoto, vidí v Melbourne šedou mapu~~ (17. 12. 2026: podklad Ortofoto je tu satelit Mapbox s tokenem `MAPBOX_TOKEN`, jen k zobrazení). Chybí logo Mapboxu v kreditu mapy (podmínka Mapboxu), bez něj nenasazovat.
 - Zahrádka kavárny je odhad místa, v profilu ale vypadá jako zahrádka zmapovaná v OSM.
 - Mimo hranici města chybí druhá polovina ulice: teď je celý řez odhad, lepší by byla mapa pro jednu půlku a odhad pro druhou.
 - ~~Porovnat s fotkami z ulice (Mapillary).~~ 17. 12. 2026; šířky bez ortofota nezměřil nikdo.
