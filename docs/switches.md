@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (113)
+## Opravy (výchozí zapnuto) (114)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -99,6 +99,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=ridgeoutside` | zapnuto | Činžovní dům se sedlovou střechou: hřeben za okrajem obrázku, v pruhu taškový svah s vikýřem (štít zakrývá soused) a sklon 33°; dřív štít s hřebenem 3 m od fasády a volským okem, s nímž dům vypadal 6 m hluboký (Bára 2. 12. 2026). | 2026-12-02 | `docs/illustrations.md` |
 | `?off=roadtracks` | zapnuto | Cyklostezky z OSM ve vozovce mapy povrchů (Toronto, New York, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=roofwalk` | zapnuto | Chodník, který OSM vede jako vlastní cestu 1–5 m uvnitř obrysu prvního domu (obrys střechy s přesahem nad chodníkem; Adelaide Road ve Wellingtonu, chodník 0,35 m místo 3 m): fasáda je až půl chodníku za jeho čarou a úsek pod obrysem je chodník. Ne u podloubí a průchodů z OSM. | 2026-12-07 | `docs/profile-derivation.md` |
+| `?off=roomylane` | zapnuto | Vozovka se dvěma a více pruhy, kde i při běžném stropu zbývá krajnice: pruhy 3,75 m (medián čar na ortofotu v takových ulicích), zbytek krajnice, ne pruhy 4–4,5 m (Varšava, Marszałkowska). | 2026-12-17 | `docs/profile-derivation.md` |
 | `?off=rowfloors` | zapnuto | Dům v zahraničí, o kterém OSM neví nic (bez podlaží, výšky, roku, střechy, druhu): 2 podlaží pod okapem v řídké zástavbě, jinak 3, a střecha nad nimi, ne 5 (house-looks.js unknownFloors). | 2026-11-30 | `evaluation/row-houses/REPORT.md` |
 | `?off=ruianhouses` | zapnuto | Budovy odhadu z RÚIAN, z OSM jen tam, kde RÚIAN žádnou nemá. | 2026-11-23 | `docs/profile-derivation.md` |
 | `?off=segwide` | zapnuto | Dělená stezka (segregated=yes) bez šířky v pásu širším než 6 m: část pro kola 2 m (jednosměrná) nebo 2,5 m, zbytek chodník; dřív půlka celého pásu (Havířov, tř. Osvobození: 7 + 7 m). | 2026-12-09 | `docs/profile-derivation.md` |

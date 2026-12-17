@@ -57,6 +57,11 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    residential). The rest of the roadway from 1 m is drawn as a **shoulder / hatching** and marked as an estimate: the
    technical map has no road markings. The roadway of a directionally divided road has a shoulder only at the outer edge,
    other roadways (also one-way streets in a town) at both kerbs.
+   Where two or more lanes at that cap would leave a shoulder already, the lanes are 3.75 m and the rest is the shoulder
+   (Bára 17. 12. 2026; a visitor's correction of Marszałkowska in Warsaw; `?off=roomylane`): lines of the orthophoto on 39 such
+   streets give 3.75 m in the middle (half of the lanes 3.33–4.11; motorways 3.6), the new width is nearer to them on 23 and
+   the old on 10 (mean error 0.43 against 0.49 m; 0.87 on 14 of them wide enough for a local street's cap of 4.5 m). 8 m stay
+   two lanes of 4 m. Of 1 480 cuts 76 changed: the orthophoto judge better 1, worse 0, same 71; Prague and Brno unchanged.
 
    **Number of lanes by width** (1. 12. 2026, **on**, `?off=lanesbywidth`, `lanes.js lanesByWidth`): a main road
    (motorway, trunk, primary, secondary, tertiary and their `_link`) for which OSM gives no number of lanes (no `lanes`,

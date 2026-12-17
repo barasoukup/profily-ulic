@@ -112,6 +112,11 @@ export const LANE_CAP_DEFAULT = 4;
 // 3.5 m; a cap of 4 m for MK II and 4.5 m for MK IV did not help, so there OSM decides.
 const LANE_CAP_CLASS = { motorway: 3.75, local1: 3.75 };
 export const KRAJNICE_MIN = 1; // narrowest shoulder / hatched strip drawn (m)
+// A roadway of two or more lanes with room to spare (a shoulder drawn beside them at the usual cap already): its lanes are
+// LANE_ROOMY wide, the rest goes to the shoulder. The lines of the orthophoto on 39 such roadways of streets: lanes of 3.75 m in
+// the middle (half of them 3.33-4.11), not 4-4.5 (Bára 17. 12. 2026; a visitor, Marszałkowska in Warsaw). ?off=roomylane: not.
+const LANE_ROOMY = 3.75;
+const roomyCap = (each, n, cap) => (n >= 2 && (each - cap) * n >= KRAJNICE_MIN && !off("roomylane") ? Math.min(cap, LANE_ROOMY) : cap);
 // A living street whose OSM width is well under its roadway (Carrer del Consell de Cent in Barcelona: width=5 between
 // kerbs 10.8 m apart; Bára 4. 12. 2026): the zone's lane as wide as OSM says, the rest paved at both sides, in the same
 // zone (no sidewalk: there is no kerb; one surface from facade to facade stays the surface map's, zones.js). ?off=livingwidth
@@ -377,7 +382,7 @@ export function splitRoadway(run, ctx) {
     const twoWaySingle = !ctx.bed && lanesTotal === 1 && !isOnewayTags(tags) && tags.junction !== "roundabout";
     // Lanes wider than the cap leave the rest as a shoulder / hatched area at the curbs (estimate):
     // the technical map has no lane markings, so an even split would make 5–8 m lanes.
-    const cap = LANE_CAP_CLASS[ctx.roadClass] ?? LANE_CAP[tags.highway] ?? LANE_CAP_DEFAULT;
+    const cap = roomyCap((e - s) / lanesTotal, lanesTotal, LANE_CAP_CLASS[ctx.roadClass] ?? LANE_CAP[tags.highway] ?? LANE_CAP_DEFAULT);
     const excess = (e - s) - lanesTotal * cap;
     // Strips under KRAJNICE_MIN stay in the lanes (a lane 3.7 m wide is no error); a pedestrian or residential zone is one paved roadway, no shoulder.
     const zone = tags.highway === "pedestrian" || tags.highway === "living_street";

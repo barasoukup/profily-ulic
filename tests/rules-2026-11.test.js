@@ -182,7 +182,9 @@ test("strop pruhu v MK I je 3,75 m, zbytek je krajnice", () => {
   assert.deepEqual(lanes(p).map((s) => s.width), [3.75, 3.75]);
   assert.ok(lanes(p).every((s) => s.roadClass === "local1"));
   assert.equal(p.segments.filter((s) => s.type === "shoulder").length, 2);
-  assert.deepEqual(lanes(road(10.5, { highway: "secondary" })).map((s) => s.width), [4, 4]);
+  // 8.6 m: MK I leaves a shoulder, elsewhere the rest under 1 m stays in the lanes (at 10.5 m both have 3.75 m, roomylane).
+  assert.deepEqual(lanes(road(8.6, { highway: "secondary" }, { lines: section })).map((s) => s.width), [3.75, 3.75]);
+  assert.deepEqual(lanes(road(8.6, { highway: "secondary" })).map((s) => s.width), [4.3, 4.3]);
 });
 
 test("povrch tělesa bez údajů: autobusy asfalt, široké mezi vozovkami a těleso u kraje štěrk, jinak panely", () => {
@@ -357,12 +359,12 @@ test("cyklopruh z OSM: 1,50 u obruby, 1,75 vedle podélného stání, 2,00 vedle
 });
 
 test("krajnice se kreslí až od 1 m, menší zbytek zůstane v pruzích (strop pruhu 4 m)", () => {
-  // Secondary: lanes of 4 m at most. 8.8 m leaves 0.8 m, kept in the lanes; 9.6 m leaves 1.6 m, one shoulder.
+  // Secondary: lanes of 4 m at most. 8.8 m leaves 0.8 m, kept in the lanes; 9.6 m leaves 1.6 m, so the lanes are 3.75 m (roomylane).
   assert.deepEqual(widthsOf(road(8.8, { highway: "secondary" }), "lane"), [4.4, 4.4]);
   assert.ok(!kinds(road(8.8, { highway: "secondary" })).includes("shoulder"));
-  assert.deepEqual(widthsOf(road(9.6, { highway: "secondary" }), "shoulder"), [1.6]);
-  // From 2 m on, one at each curb.
-  assert.deepEqual(widthsOf(road(10.2, { highway: "secondary" }), "shoulder"), [1.1, 1.1]);
+  assert.deepEqual(widthsOf(road(9.6, { highway: "secondary" }), "shoulder"), [1.05, 1.05]);
+  // One at each curb.
+  assert.deepEqual(widthsOf(road(10.2, { highway: "secondary" }), "shoulder"), [1.35, 1.35]);
 });
 
 test("počet pruhů podle šířky (?off=lanesbywidth): hlavní silnice bez počtu pruhů v OSM má pruhy podle šířky vozovky, místní ulice ne", () => {
@@ -394,7 +396,7 @@ test("počet pruhů podle šířky na tertiary nejdřív odečte místo na stán
 test("v místní ulici je strop pruhu 4,5 m", () => {
   const p = road(9.5, { "parking:both": "no" });
   assert.deepEqual(widthsOf(p, "lane"), [4.75, 4.75], "0,5 m navíc zůstane v pruzích");
-  assert.deepEqual(widthsOf(road(10.6, { "parking:both": "no" }), "shoulder"), [1.6]);
+  assert.deepEqual(widthsOf(road(10.6, { "parking:both": "no" }), "shoulder"), [1.55, 1.55]);
 });
 
 test("dvousměrná ulice s jednou osou má polovinu pruhů každým směrem, jeden pruh bez šipky", () => {
