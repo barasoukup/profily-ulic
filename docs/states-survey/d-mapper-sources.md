@@ -42,5 +42,5 @@ dotazy na službu s `Origin: https://streetspace.eu`, EPSG:3857; ostrost okem na
 | **Kapské Město** | licence snímků nenalezena; snímky 2015 dalo město mapařům jen pro OSM | **nejasné**, zeptat se |
 | **Albánie** | WMS 2015 má Fees i AccessConstraints NONE, licenční text nenalezen | **nejasné**, zeptat se ASIG |
 | **Bulharsko** | INSPIRE záznam: „No conditions apply to use“, ale přístup omezen čl. 13 odst. 1 písm. d); ministerstvo snímky **prodává** (pravidla z 10. 9. 2025) a kupující podepisuje prohlášení o nešíření | **ne bez svolení ministerstva**; svolení mapařů nestačí |
-| **Stockholm** | capabilities: nesmí se užívat ani kopírovat „utan särskilt medgivande“ | **ne bez svolení města** |
+| **Stockholm** | capabilities: nesmí se užívat ani kopírovat „utan särskilt medgivande“ | **ne bez svolení města**; Bára požádala 17. 12. 2026 (geodataservice@stockholm.se), čeká se na odpověď |
 | **Maďarsko** | snímky starší 10 let jsou podle zákona (Fttv 2012/XLVI) zdarma, podle wiki OSM; zákon sám nepřečten | nejspíš ano, server je mapařů |
