@@ -535,8 +535,9 @@ Co rozhodne Bára, je označeno **(Bára)**.
   (`gebaeude_geschosse`), cyklostezky Mnichova (`mor_wfs`), BAYSIS (jen silnice státu a okresů, bez CORS), šířky Freiburgu
   (služba zrušená); plochy ulic dalších 20 velkých měst ani LoD2 jinde jako služba nenalezeny, úřední mapa Kolína (ABK) je
   jen rastr.
-- Týdenní kontrola zdrojů (8. 12. 2026): Vídeň (FMZK, `ORA-04063` v databázi města) a Cáchy (`could not access file
-  "$libdir/postgis-3"`) vracejí HTTP 400, chyba je na jejich straně; přeověřit při další kontrole.
+- Týdenní kontrola zdrojů (8. 12. 2026): ~~Vídeň (FMZK, `ORA-04063` v databázi města)~~ (17. 12. 2026: město odepsalo
+  Báře, že služba zase běží; ověřeno, vrací plochy) a Cáchy (`could not access file "$libdir/postgis-3"`) vracejí HTTP 400,
+  chyba je na jejich straně; přeověřit při další kontrole.
 
 ## Státy a pravidla
 
