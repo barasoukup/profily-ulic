@@ -6,6 +6,11 @@ import fs from "node:fs";
 import "../app/public/australia.js";
 import { netAt, drainLines } from "../app/public/site.js";
 import * as M from "../app/public/towns/australia.js";
+import { setCity } from "../app/public/city.js";
+import { trackPair, twoTracks } from "../app/public/derive/tram.js";
+import { isPlatformTags } from "../app/public/derive/tags.js";
+import { insertTrees } from "../app/public/derive/items.js";
+import { censusHouse, snapBox } from "../app/public/towns/melbourne-street.js";
 const PUB = new URL("../app/public/", import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, PUB), "utf8"));
 const runs = (...list) => { let s = 0; return list.map(([code, w, gap]) => { const r = { code, s, e: (s += w), ...(gap && { gap: true }) }; return r; }); };
@@ -58,7 +63,7 @@ test("Melbourne: obruba patří tomu, co je za ní, mezera u domu k chodníku, p
   assert.equal(show(M.kerbs(runs([701, 3], [-1, 0.15], [701, 3]))), "701:6.15");
   assert.equal(show(M.pavedGaps(runs([601, 5], [401, 1.2, true], [702, 3]))), "601:5 702:4.2");
   assert.equal(show(M.pavedGaps(runs([601, 5], [401, 4, true], [702, 3]))), "601:5 401:4g 702:3", "předzahrádka zůstane");
-  assert.equal(show(M.forecourts(runs([702, 3], [401, 8, true]), () => false)), "702:3 1003:8");
+  assert.equal(show(M.forecourts(runs([702, 3], [401, 8, true]), () => false)), "702:3 1003:8g", "odhad, ne měření");
   assert.equal(show(M.forecourts(runs([702, 3], [401, 8, true]), () => true)), "702:3 401:8g", "park z OSM zůstane zelení");
 });
 
@@ -101,7 +106,6 @@ test("Austrálie: značky mají soubor i volnou licenci", async () => {
 });
 
 test("Melbourne: podlaží ze sčítání budov, jen když sedí na výšku, OSM má přednost", async () => {
-  const { censusHouse } = await import("../app/public/towns/melbourne-street.js");
   const rec = (year, floors, use = "House/Townhouse", built = "1901") => ({ census_year: year, number_of_floors_above_ground: floors, predominant_space_use: use, construction_year: built });
   assert.deepEqual(censusHouse([rec("2025", 1), rec("2026", 2)], 8), { cornice: 2, roof: 0, total: 2, fromHeight: true, built: 1901, type: "house" }, "nejnovější rok");
   assert.equal(censusHouse([rec("2025", 40, "Office")], 12).cornice, undefined, "počet věže neplatí pro podnož");
@@ -132,4 +136,60 @@ test("Melbourne: dešťová kanalizace mezi sítěmi, dotazy na výřez", async 
   const [d] = drainLines({ features: [{ properties: { diameter: 300 }, geometry: { type: "LineString", coordinates: [[144.96, -37.81], [144.961, -37.81]] } }] });
   assert.deepEqual([d.kind, d.profil, d.paths.length], ["kanalizace", 300, 1]);
   assert.match(new URL(pointsUrl("trees", "144.96,-37.81,144.961,-37.809")).searchParams.get("where"), /^in_bbox\(geolocation, -37\.81, 144\.96, -37\.809, 144\.961\)$/);
+});
+
+// The review of 17. 12. 2026.
+test("Melbourne: ulice na hranici města, jejíž mapa končí uprostřed, je odhad", () => {
+  const inTown = (x) => x < 5, more = { place: (t) => [t, 0], tracks: () => [], streets: () => [] };
+  const runs = (gap) => [{ code: 601, s: -15, e: -10 }, { code: 702, s: -10, e: -6 }, { code: 701, s: -6, e: 4 }, { code: 705, s: 4, e: 7 }, { code: 401, s: 7, e: 30, gap }];
+  assert.equal(M.cutByBoundary(runs(true), more, inTown), true);
+  assert.equal(M.cutByBoundary(runs(false), more, inTown), false, "zelená z mapy není mezera");
+  assert.equal(M.cutByBoundary(runs(true), more, () => true), false, "uvnitř města");
+  // A street beyond the houses, outside the city, says nothing of this one.
+  const closed = [{ code: 701, s: -4, e: 4 }, { code: 702, s: 4, e: 6 }, { code: 601, s: 6, e: 15 }, { code: 401, s: 15, e: 30, gap: true }];
+  assert.equal(M.cutByBoundary(closed, { ...more, streets: () => [{ t: 20 }] }, inTown), false, "za domem");
+});
+
+test("Melbourne: křižovatku poznají vozovky, ne tramvajové těleso", () => {
+  const test = M.MELBOURNE_MAP.junction.test, description = "Intersection of Swanston Street and Collins Street";
+  assert.equal(test({ description, type: "Road Carriageway" }), true);
+  assert.equal(test({ description, type: "Road Tram Formation" }), false);
+});
+
+test("Melbourne: věž a podnož, z více domů v půdorysu ten u fasády", () => {
+  const rec = (x, floors) => ({ census_year: "2025", construction_year: "1990", number_of_floors_above_ground: floors, predominant_space_use: "Office", x, y: 0 });
+  assert.equal(censusHouse([rec(0, 3), rec(0.001, 4)], 12, [0.001, 0]).cornice, 4);
+  assert.equal(M.melbourneHouse({ footprint_max_elevation: 20, structure_min_elevation: 10 }).facadeH, 10);
+});
+
+test("koleje: kde se jezdí vlevo, jede vlevo i tramvaj; dvě koleje od 4,5 m", () => {
+  try {
+    setCity("australia");
+    assert.deepEqual(trackPair(0, 6).map((x) => x[2]), ["backward", "forward"]);
+    setCity("praha");
+    assert.deepEqual(trackPair(0, 6).map((x) => x[2]), ["forward", "backward"]);
+  } finally { setCity("australia"); }
+  assert.equal(twoTracks(0, 4.94, [1, 4]), true);
+  assert.equal(twoTracks(0, 4.94, [2.5]), false);
+  assert.equal(twoTracks(0, 3.5, [0.5, 3]), false);
+});
+
+test("nástupiště pod zemí pozná i layer nebo level bez tunelu", () => {
+  const p = { railway: "platform" };
+  assert.equal(isPlatformTags({ ...p, layer: "-1" }), false);
+  assert.equal(isPlatformTags({ ...p, level: "-2" }), false);
+  assert.equal(isPlatformTags({ ...p, level: "0" }), true);
+});
+
+test("strom na úzkém jediném chodníku stojí na něm, na širokém má pás", () => {
+  const segs = (w) => [{ type: "sidewalk", s: 0, e: w }, { type: "lane", s: w, e: w + 5 }, { type: "sidewalk", s: w + 5, e: w + 7 }];
+  const items = [];
+  assert.deepEqual(insertTrees(segs(1.4), [{ t: 0.7, src: "osm" }], items).map((x) => x.type), ["sidewalk", "lane", "sidewalk"]);
+  assert.equal(items.length, 1);
+  assert.ok(insertTrees(segs(4), [{ t: 3, src: "osm" }]).some((x) => x.type === "tree_row"));
+});
+
+test("Melbourne: proužek za dělicí obrubou je cyklostezka, dotazy na mřížce", () => {
+  assert.equal(show(M.kerbedTracks(M.kerbs(runs([705, 6], [701, 3.6], [-1, 0.3], [701, 1.4], [-1, 0.3], [702, 4])))), "705:6 701:3.6 9950:0.3 703:1.4 702:4.3");
+  assert.equal(snapBox("144.96012,-37.81031,144.96110,-37.80990"), snapBox("144.96020,-37.81020,144.96115,-37.80995"));
 });

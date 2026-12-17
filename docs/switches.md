@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (116)
+## Opravy (výchozí zapnuto) (121)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -25,6 +25,8 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=baylanes` | zapnuto | Stání z evidence parkovacích míst (Melbourne, Paříž) stojí u řezu doopravdy: když se vedle pruhů podle OSM nevejde, ubere se pruh, ne stání (La Trobe Street). | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=baysplit` | zapnuto | Záliv zastávky u obruby nebrání rozdělit jediný široký pruh obousměrné ulice na dva (Praha, Bubenečská). | 2026-12-12 | `docs/orthophoto.md` |
 | `?off=baysurface` | zapnuto | Zastávkový záliv na vlastním povrchu (beton nebo dlažba vedle asfaltu pruhů), ve kterém model ukončil vozovku (aspoň 1,2 m za obrubou modelu směrem k pruhům): záliv sahá až na konec toho povrchu, nejvýš 4 m od pruhu, a šířku mu dá chodník nebo plocha vedle (Trenčín, Hodžova: záliv 1,65 → 3,35 m, na ortofotu asi 3,5 m; u 200 zastávek pěti slovenských měst 4 řezy jinak, všechny blíž ortofotu). | 2026-12-07 | `docs/profile-derivation.md` |
+| `?off=bedshift` | zapnuto | Jediné samostatné těleso a jediné dvě koleje vedle něj patří k sobě až do 2,5 m (dřív 1,25 m). | 2026-12-17 | `evaluation/australia/REPORT.md` |
+| `?off=bedtracks` | zapnuto | Tramvajové těleso od 4,5 m, ve kterém leží dvě koleje, má dvě koleje (dřív až nad 5 m). | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=beside` | zapnuto | Pravidlo „za pasportem“: chodník, zeleň a plochy odhadnuté vedle ploch mapy (besidePassport). | 2026-11-16 | `evaluation/archive/unification/AUDIT.md` |
 | `?off=bikedouble` | zapnuto | Stezka vedle cesty z OSM (cycleway:<strana>=lane) nedělá ještě cyklopruh ve vozovce. | 2026-11-22 | `evaluation/france/REVIEW.md` |
 | `?off=bridgedeck` | zapnuto | Odhad končí na hraně mostovky. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
@@ -94,6 +96,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=pedzonelane` | zapnuto | Pruh v pěší zóně (highway=pedestrian) se jmenuje Pěší zóna a kreslí se v něm lidé, ne auto (Fable 2. 12. 2026, Brno, Květinářská). | 2026-12-02 | `docs/decisions.md` |
 | `?off=pedzonetrees` | zapnuto | Stromy v pěší zóně (highway=pedestrian) stojí i v pruzích a krajnicích odhadu, z nichž se pak stane chodník zóny; dřív se zahodily (Bára 4. 12. 2026, Brusel, boulevard Anspach). | 2026-12-04 | `docs/profile-derivation.md` |
 | `?off=platformarea` | zapnuto | Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=platformbelow` | zapnuto | Nástupiště s layer nebo level pod nulou je pod zemí, i když nemá tunnel. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=plotgarden` | zapnuto | Soukromý pozemek domu z mapy povrchů (erf z BGT) na konci profilu u malého domu (půdorys do 150 m²), široký aspoň 3 m, je předzahrádka; užší a u bytových domů zůstává zpevněná plocha (Amersfoort, Vermeerstraat; opravy návštěvníků 15. 12. 2026). | 2026-12-16 | `docs/countries/NL.md` |
 | `?off=railing` | zapnuto | Zábradlí mostu na okraji ulice na mostě. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
 | `?off=railway` | zapnuto | Železniční kolej z OSM vedle ulice jako štěrkové lože. | 2026-11-27 | `docs/rail.md` |
@@ -117,6 +120,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=trambranch` | zapnuto | Odbočující koleje u přímé dvojkolejky se nepočítají (dřív se slily do jedné). | 2026-12-08 | – |
 | `?off=tramhalves` | zapnuto | Vozovky po obou stranách tramvajového tělesa dostanou jen pruhy svého směru a značky vnější strany. | 2026-12-08 | – |
 | `?off=tramlanecount` | zapnuto | Vedle kolejí ve vozovce se nekreslí víc pruhů směru, než počítá OSM (lanes:forward / backward). | 2026-12-08 | – |
+| `?off=tramleft` | zapnuto | Kde se jezdí vlevo, jezdí vlevo i tramvaje na dvoukolejném tělese. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=trampairaxis` | zapnuto | Jedna osa mapy uprostřed dvoukolejky (Ostrava) znamená obě koleje z OSM. | 2026-12-08 | – |
 | `?off=tramsnap` | zapnuto | Koleje tramvaje bez změřených os se přitáhnou k tělesu. | 2026-11-18 | `evaluation/germany/tramsnap/REPORT.md` |
 | `?trim=0` | zapnuto | Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js). | 2026-11-26 | – |
@@ -124,6 +128,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=tunneltracks` | zapnuto | Koleje v tunelu pod ulicí se nekreslí. | 2026-11-25 | `evaluation/canada/review/results/score.md` |
 | `?off=unknownhouse` | zapnuto | Konec řezu bez domu v OSM přebírá údaje nejbližšího domu do 25 m (v sevřeném městě činžák jako sousedé, v zahradní čtvrti rodinný dům); dům, o kterém nic nevíme (ani soused, ani registr), se kreslí jako drobný dvoupatrový rodinný dům, ne pětipatrový činžák (Bára 4. 12. 2026; St. Pölten, Waldstraße; Villach, Kaigasse). | 2026-12-04 | `docs/buildings.md` |
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=walktree` | zapnuto | Strom na úzkém jediném chodníku stojí na něm a nenahradí ho stromořadím. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
 ## Zdroje dat (59)

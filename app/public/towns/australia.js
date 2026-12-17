@@ -11,11 +11,11 @@
 // (evaluation/australia/SOURCES.md). At most eight requests a cut (memo by the box) beside OSM's tiles.
 import { flagsOf, offOf } from "../flags.js";
 import { getJSON, metres } from "../gis.js";
-import { inArea } from "../places.js";
+import { inArea, inSkTown } from "../places.js";
 import { heightHouse } from "../floors.js";
-import { planimetricMap, carriageway, osmTracks, WALKED } from "./planimetrics.js";
+import { planimetricMap, carriageway, osmTracks, memory, WALKED } from "./planimetrics.js";
 import { ringsOf } from "./shared.js";
-import { streetOsm, censusAt, censusHouse } from "./melbourne-street.js";
+import { streetOsm, censusAt, censusHouse, snapBox } from "./melbourne-street.js";
 
 const flag = flagsOf("PROFILY_AU");
 const off = offOf("PROFILY_AU");
@@ -40,7 +40,8 @@ export function esriOf(id, json) {
   if (id === "houses") features.sort((a, b) => (top(b.attributes) || 0) - (top(a.attributes) || 0));
   return { features };
 }
-const ask = async (id, bbox) => esriOf(id, await getJSON(melbourneUrl(id, bbox)));
+const polygons = memory();
+const ask = (id, bbox) => polygons(`${id} ${snapBox(bbox)}`, async () => esriOf(id, await getJSON(melbourneUrl(id, snapBox(bbox)), { quota: true })));
 
 // The map's kinds. The kerb (about 15 cm, KERB till kerbs below gives it to what stands behind it) and the channel (the gutter,
 // part of the roadway). A strip of grass, plants or loose gravel is green, a paved median the median.
@@ -58,7 +59,7 @@ export function streetCode(a) {
     default: return null;
   }
 }
-// Each kerb to its neighbour that is no roadway; one with a roadway on both sides (a separator) is a median from 0.3 m.
+// Each kerb to its neighbour that is no roadway; one with a roadway on both sides (a separator) is a median from 0.2 m.
 // (The runs changed in place; neighbours of one code made one.)
 function joined(runs) {
   for (let i = runs.length - 1; i > 0; i--) if (runs[i].code === runs[i - 1].code) { runs[i - 1].e = runs[i].e; if (!runs[i].gap) delete runs[i - 1].gap; runs.splice(i, 1); }
@@ -70,7 +71,7 @@ export function kerbs(runs) {
     if (r.code !== KERB) return;
     const near = [runs[i - 1], runs[i + 1]].filter((x) => x && x.code !== KERB);
     const behind = near.find((x) => !isRoad(x) && x.code !== 705) || near.find((x) => !isRoad(x));
-    r.code = behind ? behind.code : r.e - r.s >= 0.3 ? 9950 : 701;
+    r.code = behind ? behind.code : r.e - r.s >= 0.2 ? 9950 : 701;
     if (behind?.gap) r.gap = true;
   });
   return joined(runs);
@@ -91,7 +92,7 @@ export function pavedGaps(runs) {
 const CENTRE = { box: [144.943, -37.8275, 144.975, -37.8055] };
 const isGreen = (t) => /^(park|garden|pitch|playground|golf_course)$/.test(t.leisure || "") || /^(grass|recreation_ground|cemetery|village_green|meadow)$/.test(t.landuse || "") || /^(wood|grassland|scrub)$/.test(t.natural || "");
 export function forecourts(runs, areaAt) {
-  for (const r of runs) if (r.gap && r.code === 401 && !areaAt((r.s + r.e) / 2, isGreen)) { r.code = 1003; delete r.gap; }
+  for (const r of runs) if (r.gap && r.code === 401 && !areaAt((r.s + r.e) / 2, isGreen)) r.code = 1003;
   return runs;
 }
 // A cycle track behind its separating island: the map has it as a roadway strip between the island and the footway's kerb, OSM says
@@ -110,34 +111,58 @@ export function islandTracks(runs, tracks) {
   return runs;
 }
 
+// A street along the city's boundary: the map ends in it (Nicholson Street at its second track). Where a gap that begins at a roadway or
+// a tram bed, or has a way for cars or a track of OSM in it, lies outside the boundary, the map has not the whole street.
+export function cutByBoundary(runs, { place, tracks, streets }, inTown = (lon, lat) => inSkTown("melbourne", lon, lat)) {
+  // (Beyond the nearest houses it is another street's.)
+  const walls = runs.filter((r) => r.code === 601), lo = Math.max(-Infinity, ...walls.filter((r) => r.e <= 0).map((r) => r.e)), hi = Math.min(Infinity, ...walls.filter((r) => r.s >= 0).map((r) => r.s));
+  const gaps = runs.filter((r) => r.gap && r.s >= lo && r.e <= hi && r.e - r.s >= 1 && inTown(...place((r.s + r.e) / 2)) === false);
+  if (!gaps.length) return false;
+  const ways = [...tracks(), ...streets().map((w) => w.t)];
+  return gaps.some((r) => { const i = runs.indexOf(r); return ways.some((t) => t > r.s && t < r.e) || [runs[i - 1], runs[i + 1]].some((x) => isRoad(x) || x?.code === 705); });
+}
+// The strip of the roadway between a separating kerb and the footway, too narrow for a car, is a cycle track also where OSM has only a
+// cycle lane (Bourke Street: 1.4 m behind a kerb of 0.3 m).
+const SEPARATOR = 0.6, NARROW = [1.2, 2.2];
+export function kerbedTracks(runs) {
+  runs.forEach((r, i) => {
+    const w = r.e - r.s, sep = (k) => runs[i + k]?.code === 9950 && runs[i + k].e - runs[i + k].s <= SEPARATOR && isRoad(runs[i + 2 * k]) && runs[i - k]?.code === 702;
+    if (isRoad(r) && w >= NARROW[0] && w <= NARROW[1] && (sep(1) || sep(-1))) r.code = 703;
+  });
+  return runs;
+}
 const BED_MAX = 16;
 export const MELBOURNE_MAP = {
   id: "melbourne", area: AREAS.melbourne, on: () => flag("melbourne") !== "0", ask,
   layers: [{ id: "houses", code: () => [601, 0] }, { id: "street", code: streetCode }],
-  junction: { layer: "street", test: (a) => /intersection of/i.test(a.description || "") && /carriageway|arterial|tram formation/i.test(a.type || "") },
+  junction: { layer: "street", test: (a) => /intersection of/i.test(a.description || "") && /carriageway|arterial/i.test(a.type || "") },
   // A tram bed wider than BED_MAX under the cut's centre is another street's, crossed at a junction (Victoria Street at Peel Street).
   adjust: (runs) => (runs.some((r) => r.code === 705 && r.s <= 0 && r.e >= 0 && r.e - r.s > BED_MAX) ? { junction: true } : {}),
-  prepare: (runs, { tags, at, areaAt, cycleTracks }) => {
+  gapsGuessed: true,
+  prepare: (runs, { tags, at, areaAt, place, tracks: rails, streets, cycleTracks }) => {
+    if (cutByBoundary(runs, { place, tracks: rails, streets })) return false;
     pavedGaps(kerbs(runs));
     if (inArea(CENTRE, ...at)) forecourts(runs, areaAt);
-    if (WALKED.has(tags?.highway) || off("roadtracks")) return;
+    if (WALKED.has(tags?.highway) || off("roadtracks")) return true;
     const tracks = cycleTracks();
     islandTracks(runs, tracks);
+    kerbedTracks(runs);
     osmTracks(runs, tracks, 1.8, !off("trackaxis"), true);
+    return true;
   },
 };
 const map = planimetricMap(MELBOURNE_MAP);
 
 // The census's count first (melbourne-street.js), then the height; a year or a use beside either.
-export function melbourneHouse(a, census = []) {
-  const h = a && top(a), c = censusHouse(census, h);
+export function melbourneHouse(a, census = [], at = null) {
+  const h = a && top(a), c = censusHouse(census, h, at);
   const out = c.cornice || !(h > 0) ? c : { ...c, ...heightHouse(h) };
-  return Object.keys(out).length ? { ...out, auHouse: true } : {};
+  return Object.keys(out).length ? { ...out, auHouse: true, ...(h > 0 && { facadeH: h }) } : {};
 }
 async function podlaznost(lat, lon) {
   if (flag("melbournehouse") === "0" || !MELBOURNE_MAP.on() || !inArea(AREAS.melbourne, lon, lat)) return {};
   const f = await map.at("houses", lat, lon);
-  return f ? melbourneHouse(f.attributes, await censusAt(f.geometry.rings, lat, lon)) : {};
+  return f ? melbourneHouse(f.attributes, await censusAt(f.geometry.rings), [lon, lat]) : {};
 }
 
 // ---------- parking: the city's register of on-street bays ----------
@@ -161,10 +186,12 @@ export function baysUrl(bbox) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
   return `${API}/on-street-parking-bays/exports/json?${new URLSearchParams({ where: `latitude>${y0} and latitude<${y1} and longitude>${x0} and longitude<${x1}`, select: "latitude,longitude,roadsegmentdescription" })}`;
 }
+const baysCached = memory();
+const baysOf = (box) => baysCached(box, () => getJSON(baysUrl(box), { quota: true }));
 async function parking(bbox) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
   if (flag("melbournepark") === "0" || !MELBOURNE_MAP.on() || !inArea(AREAS.melbourne, (x0 + x1) / 2, (y0 + y1) / 2)) return { features: [] };
-  const kerbParking = melbourneBays(await getJSON(baysUrl(bbox)));
+  const kerbParking = melbourneBays(await baysOf(snapBox(bbox)));
   return { features: [], ...(kerbParking && { kerbParking }) };
 }
 

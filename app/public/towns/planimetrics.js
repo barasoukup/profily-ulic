@@ -8,7 +8,7 @@
 //   junction: { layer, test(attributes) } the polygons of intersections,
 //   alleys: { layer, where, test(attributes), source, off } the alleys drawn as the street's crossings, or none,
 //   prepare(runs, { tags, at, areaAt(t, test), tracks(), cycleTracks() }) the city's own rules on the runs (islandsBeside, gapsBetweenRoads, kerbBays,
-//   osmTracks; where OSM's tram and cycle tracks cross the cut), extra(bbox) a further request, and adjust(runs, cut) what the city's own data add
+//   osmTracks; place(t) the lon, lat at t; false: the map has not the whole street; gapsGuessed: what it makes of the gaps is an estimate; where OSM's tram and cycle tracks cross the cut), extra(bbox) a further request, and adjust(runs, cut) what the city's own data add
 //   (further fields of the answer; towns/usa.js: DDOT's inventory).
 // A gap between the polygons (the tree strip, a front yard, a lawn) is green 401.
 import { osmTiles, getJSON, envelope, asMtvu } from "../gis.js";
@@ -97,9 +97,12 @@ function merged(runs) {
 // The carriageway at the cut's centre: the roadway run there (or the nearest) with its neighbours of roadway or median,
 // as [lo, hi] its outer roadway runs; null without one. bed: a tram bed belongs to it too (Melbourne, whose map has the bed as a
 // polygon of its own between the two roadways).
+const PLATFORM = 5; // m
 export function carriageway(runs, bed = false) {
   // (A cycle track carved in the middle belongs to it.)
-  const road = (r) => r.code === 701 || r.code === 9950 || r.code === 703 || (bed && r.code === 705);
+  // (With the bed the platforms of a stop between it and the roadway too, PLATFORM wide at most: Peel Street's kerbs.)
+  const stop = (k) => runs[k].code === 702 && runs[k].e - runs[k].s <= PLATFORM && [runs[k - 1]?.code, runs[k + 1]?.code].sort().join() === "701,705";
+  const road = (k) => [701, 9950, 703].includes(runs[k].code) || (bed && (runs[k].code === 705 || stop(k)));
   let i = runs.findIndex((r) => r.code === 701 && r.s <= 0 && r.e >= 0);
   if (i < 0) {
     const near = runs.map((r, k) => [k, r]).filter(([, r]) => r.code === 701).sort(([, x], [, y]) => Math.min(Math.abs(x.s), Math.abs(x.e)) - Math.min(Math.abs(y.s), Math.abs(y.e)))[0];
@@ -107,8 +110,8 @@ export function carriageway(runs, bed = false) {
     i = near[0];
   }
   let lo = i, hi = i;
-  while (lo > 0 && road(runs[lo - 1])) lo--;
-  while (hi < runs.length - 1 && road(runs[hi + 1])) hi++;
+  while (lo > 0 && road(lo - 1)) lo--;
+  while (hi < runs.length - 1 && road(hi + 1)) hi++;
   while (runs[lo].code !== 701) lo++;
   while (runs[hi].code !== 701) hi--;
   return [lo, hi];
@@ -229,7 +232,8 @@ export function planimetricCut(d, answers, osmElements, bbox, tags = null, { way
   tags ||= c.tags;
   const street = [-c.dir[1], c.dir[0]], along = way ? alongOf(way, c, street) : true;
   const car = (el) => el.tags?.highway && !WALKED.has(el.tags.highway) && !/^(service|track)$/.test(el.tags.highway);
-  d.prepare?.(runs, { tags, at: [c.lon0, c.lat0],
+  // (prepare answering false: the map has only a part of this street, the estimate instead.)
+  const ready = d.prepare?.(runs, { tags, at: [c.lon0, c.lat0], place: (t) => [(c.dir[0] * t) / c.kx + c.lon0, (c.dir[1] * t) / c.ky + c.lat0],
     // (Whether an area of OSM that passes the test lies at t across the cut.)
     areaAt: (t, test) => (osmElements || []).some((el) => el.type === "area" && el.geometry && test(el.tags || {}) && inside([el.geometry.map((p) => [(p.lon - c.lon0) * c.kx, (p.lat - c.lat0) * c.ky])], c.dir[0] * t, c.dir[1] * t)),
     tracks: () => parallelsAt(osmElements, c, (el) => /^(tram|light_rail)$/.test(el.tags.railway)),
@@ -240,6 +244,7 @@ export function planimetricCut(d, answers, osmElements, bbox, tags = null, { way
       // (Of a street of two carriageways the other one's too, University Avenue.)
       ...[[tags || {}, along], ...(osmElements || []).filter((el) => el.tags && el.id !== way?.id && tags?.name && el.tags.name === tags.name && el.tags.highway && !WALKED.has(el.tags.highway) && parallelsAt([el], c, () => true).length)
         .map((el) => [el.tags, alongOf(el, c, street)])].flatMap(([t, a]) => taggedTracks(t).map((k) => ({ kerb: (k === "right") === a ? "hi" : "lo" })))] });
+  if (ready === false) return null;
   alleyRoadway(runs, tags);
   if (!hasStreet(runs, tags)) return null;
   way ||= (osmElements || []).find((el) => el.type === "way" && el.tags === c.tags && el.geometry?.length > 1);
@@ -248,7 +253,7 @@ export function planimetricCut(d, answers, osmElements, bbox, tags = null, { way
   const junction = !!at && (at.features || []).some((f) => d.junction.test(f.attributes || {}) && f.geometry?.rings
     && inside(f.geometry.rings.map((r) => r.map(([lon, lat]) => [(lon - c.lon0) * c.kx, (lat - c.lat0) * c.ky])), 0, 0));
   const back = ([x, y]) => [x / c.kx + c.lon0, y / c.ky + c.lat0];
-  const features = runs.map((r) => ({ attributes: { code: r.code, ...(r.medianGap && { MEDIAN_GAP: 1 }), ...(r.carvedTrack && { CARVED_TRACK: 1 }), ...(r.fromOsm && { FROM_OSM: 1 }), ...(r.orient && { ORIENT: r.orient }) }, geometry: { rings: [[[r.s, -1], [r.e, -1], [r.e, 1], [r.s, 1], [r.s, -1]]
+  const features = runs.map((r) => ({ attributes: { code: r.code, ...(r.medianGap && { MEDIAN_GAP: 1 }), ...(r.carvedTrack && { CARVED_TRACK: 1 }), ...(r.fromOsm && { FROM_OSM: 1 }), ...(d.gapsGuessed && r.gap && { GAP: 1 }), ...(r.orient && { ORIENT: r.orient }) }, geometry: { rings: [[[r.s, -1], [r.e, -1], [r.e, 1], [r.s, 1], [r.s, -1]]
     .map(([t, u]) => back([c.dir[0] * t + street[0] * u, c.dir[1] * t + street[1] * u]))] } }));
   return { features, junction, ...more };
 }
@@ -319,7 +324,7 @@ export function planimetricMap(d) {
     if (!o) await osmAsk; // OSM's tiles did not answer: not the map's outage
     if (!own) return estimate();
     const { features, junction, ...more } = own;
-    return { features: asMtvu([[{ features }, (a) => a.code]], MTVU_LABELS).features, cityMap: d.id, ...(junction && { junction: true }), ...more };
+    return { features: asMtvu([[{ features }, (a) => (a.GAP ? [a.code, true] : a.code)]], MTVU_LABELS).features, cityMap: d.id, ...(junction && { junction: true }), ...more };
   }
   async function osm(lat, lon, radius) {
     const o = await osmTiles(lat, lon, radius), a = d.alleys;

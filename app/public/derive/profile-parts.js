@@ -4,7 +4,7 @@ import { typeFromMtvu, isMinorStructure } from "../types.js";
 import { roadwayParts } from "./profile-roadway.js";
 import { tramWithBus } from "./tags.js";
 import { MEDIAN } from "./classify.js";
-import { bedOf, bedSurfaces } from "./tram.js";
+import { bedOf, bedSurfaces, trackPair, twoTracks } from "./tram.js";
 import { inside } from "./geometry.js";
 import { OSM_OUTDOOR, OSM_PARKING, OSM_PLATFORM, isTskParking } from "./polygons.js";
 import { cycleTrack, sidewalkUse } from "./walkways.js";
@@ -34,7 +34,7 @@ function otherPart(ctx, r) {
   } else if (type === "tramway" && dtmTramIn(ctx, r) && [kept[kept.indexOf(r) - 1], kept[kept.indexOf(r) + 1]].every((n) => n && (n.code === 700 || n.code === 701))) {
     // The national DTM's tram area with the roadway on both sides and no curb or green between: the tracks lie
     // in the roadway (Olomouc, Sokolská; Bára), a track each way when it is wide enough.
-    const parts = r.e - r.s > 5 ? [[r.s, (r.s + r.e) / 2, "forward"], [(r.s + r.e) / 2, r.e, "backward"]] : [[r.s, r.e, undefined]];
+    const parts = twoTracks(r.s, r.e, tramTs) ? trackPair(r.s, r.e) : [[r.s, r.e, undefined]];
     for (const [a, b, d] of parts) segs.push({ type: "tram_mixed", s: a, e: b, dir: d, source: "dtm" });
   } else if (type === "tramway" || (type === "green" && r.e - r.s >= GRASS_BED_MIN && tramTs.some((t) => t > r.s + 0.5 && t < r.e - 0.5))) {
     // A separate tram bed (MTVU 705 and the towns' equivalents), or a green area with tracks in it: a bed
@@ -50,7 +50,7 @@ function otherPart(ctx, r) {
       if (r.e - e0 < 0.5) e0 = r.e;
       if (s0 > r.s) segs.push({ type: "green", s: r.s, e: s0, source: r.code === null ? "estimate" : "dtm" });
     }
-    const parts = e0 - s0 > 5 ? [[s0, (s0 + e0) / 2, "forward"], [(s0 + e0) / 2, e0, "backward"]] : [[s0, e0, undefined]];
+    const parts = twoTracks(s0, e0, tramTs) ? trackPair(s0, e0) : [[s0, e0, undefined]];
     for (const [a, b, d] of parts) segs.push({ type: "tramway", s: a, e: b, dir: d, bed: bed.kind, bedSource: bed.source, source: "dtm" });
     if (e0 < r.e) segs.push({ type: "green", s: e0, e: r.e, source: r.code === null ? "estimate" : "dtm" });
   } else if (type === "railway") {

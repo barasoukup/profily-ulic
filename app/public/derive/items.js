@@ -1,6 +1,6 @@
 // Street furniture along the cut: trees, platforms, points of OSM and the technical map, attached to the parts.
 import { OD_ROW, OD_TREE, lineCrossings } from "./crossings.js";
-import { TRAFFIC, WALK } from "./part-types.js";
+import { ROADWAY, TRAFFIC, WALK } from "./part-types.js";
 import { isPlatformTags } from "./tags.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
 
@@ -72,6 +72,14 @@ const TREE_ROW_MAX = 3; // m (Bára 17. 11. 2026)
 const ZONE_ROAD = new Set(["lane", "sharrow_lane", "shoulder", "access_road"]);
 const zoneSurface = (host) => host.source !== "user" && (host.type === "unknown"
   || (ZONE_ROAD.has(host.type) && !["dtm", "passport"].includes(host.source) && !ORTHO_P.off?.has("pedzonetrees")));
+const WALK_REST = 0.9; // m
+// Is part i the only walk between the roadway and the profile's end (a strip beside a cycle track with the sidewalk behind is not)?
+function onlyWalk(segs, i) {
+  const isRoad = (x) => ROADWAY.has(x.type) || x.type === "access_road", sides = [segs.slice(0, i).reverse(), segs.slice(i + 1)];
+  const out = sides.filter((s) => !s.some(isRoad)), near = sides.find((s) => s.some(isRoad));
+  if (!near || out.length !== 1) return false;
+  return ![...out[0], ...near.slice(0, near.findIndex(isRoad))].some((x) => WALK.has(x.type));
+}
 export function insertTrees(segs, trees, parked = [], unknownWalk = false) {
   let out = segs;
   for (const { t, src } of trees) {
@@ -97,6 +105,9 @@ export function insertTrees(segs, trees, parked = [], unknownWalk = false) {
     const s = Math.max(host.s, t - TREE_STRIP / 2), e = Math.min(host.e, t + TREE_STRIP / 2);
     // Leftover sidewalk slivers under 0.5 m join the tree strip.
     const strip = { type: "tree_row", s: s - host.s < 0.5 ? host.s : s, e: host.e - e < 0.5 ? host.e : e, source: src };
+    // The only walk on its side of the street stays one: a tree on it that would leave less than WALK_REST stands on it as an item (Wight
+    // Street in Kensington: the footway of 1.4 m became a tree strip). ?off=walktree: the strip always.
+    if (WALK.has(host.type) && host.e - host.s - (strip.e - strip.s) < WALK_REST && onlyWalk(out, i) && !ORTHO_P.off?.has("walktree")) { parked.push({ kind: "tree", t, along: 0 }); continue; }
     const parts = [];
     if (strip.s > host.s) parts.push({ ...host, e: strip.s });
     parts.push(strip);

@@ -6,7 +6,7 @@ import { flagsOf, offOf } from "../flags.js";
 import { centreLine } from "../lanes-ortho.js";
 import { ORIENT } from "./parking.js";
 import { cycleOwnDir, drivingLeft, isOnewayTags } from "./tags.js";
-import { CAR_MIN, RAIL_HALF, TRAM_HALF, TRAM_LANE_HALF, lanesByDirection, tramLanes } from "./tram.js";
+import { CAR_MIN, RAIL_HALF, TRAM_HALF, TRAM_LANE_HALF, lanesByDirection, trackPair, tramLanes } from "./tram.js";
 import { TRAM_KINDS } from "./part-types.js";
 import { dualCarriageways } from "./dual-roadway.js";
 
@@ -378,10 +378,9 @@ export function splitRoadway(run, ctx) {
     if (wR >= sep.R * CAR_MIN && wL >= sep.L * CAR_MIN) {
       const src = trams.measured ? "dtm" : "osm";
       const lanesOf = (a, b, n) => Array.from({ length: n }, (_, k) => ({ type: "lane", s: a + (k * (b - a)) / n, e: a + ((k + 1) * (b - a)) / n, dir: dirAt(a + ((k + 0.5) * (b - a)) / n), source: src }));
-      const bs = s + wR, be = e - wL, bm = (bs + be) / 2;
+      const bs = s + wR, be = e - wL, bed = trackPair(bs, be);
       mid = [...lanesOf(s, bs, sep.R),
-        { type: "tramway", s: bs, e: bm, dir: "forward", bed: "panels", bedSource: "estimate", source: "estimate" },
-        { type: "tramway", s: bm, e: be, dir: "backward", bed: "panels", bedSource: "estimate", source: "estimate" },
+        ...bed.map(([a, b, dir]) => ({ type: "tramway", s: a, e: b, dir, bed: "panels", bedSource: "estimate", source: "estimate" })),
         ...lanesOf(be, e, sep.L)];
     }
   }

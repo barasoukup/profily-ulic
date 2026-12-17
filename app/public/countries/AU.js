@@ -14,7 +14,7 @@ import { cycleTrackLimits } from "./cycletrack.js";
 // what was read in an original: the City of Melbourne's Bike Lane Design Guidelines (2019), Victoria's Infrastructure Design Manual
 // (4.4.2) and Yarra Trams' platform standard. Nothing for a plain traffic lane, a bus lane, a turning lane, a two-way cycle track nor
 // angled stalls: Austroads' guides and AS 2890.5 are paid for, VicRoads' pages refuse automated readers.
-const BIKE = "City of Melbourne, Bike Lane Design Guidelines 2019", IDM = "Infrastructure Design Manual (Victoria) 4.4.2";
+const BIKE = "City of Melbourne, Bike Lane Design Guidelines 2019", IDM = "Infrastructure Design Manual (Victoria, new subdivisions) 4.4.2";
 function limitsAU(s, segs = [], i = -1) {
   switch (s.type) {
     case "sidewalk": case "sidewalk_bikes":
@@ -66,6 +66,8 @@ export default {
   bounds: LATE_BOUNDS.AU,
   // Traffic keeps left (Road Safety Road Rules 2017 (Vic), rules 129 to 132).
   leftHand: true,
+  // The register of bays does not hold every kerb with parking: OSM's own parking stays where it has none.
+  kerbRegisterOpen: true,
   // Rule 208 (7): at least 3 m of the road beside a parked vehicle. Rule 197 (1): no stopping on a footpath, a shared path or a nature
   // strip, so the estimate puts no cars on the kerb.
   freeLane: 3,

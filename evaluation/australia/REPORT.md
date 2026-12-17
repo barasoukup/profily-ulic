@@ -25,12 +25,34 @@ Týká se jen měst s registrem (Paříž, Melbourne).
 
 Kontrolní sada (47 řezů) hlásí 2 změněné (Podbabská v Praze, Prokopa Veľkého v Bratislavě). Stejně je hlásí i výchozí commit bez této větve, s Austrálií nesouvisí.
 
+## Recenze 17. 12. 2026 a opravy
+
+Recenze 27 řezů našla pět vad, které bránily nasazení; všechny se potvrdily a jsou opravené. Měřeno na řezech z recenze:
+
+| Vada | Místo | Oprava |
+|---|---|---|
+| Polovina ulice za hranicí města jako trávník | Nicholson Street, St Kilda Road | celý řez je odhad z OSM |
+| Tramvaje jezdily vpravo | všechny dvoukolejné trati | `?off=tramleft` (i Nový Zéland, Malta, Kypr) |
+| Podzemní nástupiště na ulici | La Trobe Street u Melbourne Central | `?off=platformbelow` |
+| Falešné varování o křižovatce | Swanston Street, Collins Street | popis jen u vozovek |
+| Strom vymazal úzký chodník | Wight Street | `?off=walktree` |
+| Těleso pod 5 m mělo jednu kolej | Royal Parade | `?off=bedtracks` |
+| Třetí tramvaj vedle tělesa | Collins Street | `?off=bedshift` |
+
+Sdílené změny dohromady (`tools/measure_change.mjs`, všech pět vypínačů naráz): 673 řezů ve třech vzorcích beze změny, kontrolní sada stejná jako u výchozího commitu.
+Vzorky nemají žádný řez z Nového Zélandu, Malty ani Kypru, tam `tramleft` hlídá jen test.
+
 ## Zvláštnosti Melbourne v kódu (`towns/australia.js`)
 
 - Cyklostezka za ostrůvkem je v mapě kus vozovky; stezku z ní dělá OSM (`islandTracks`).
-- Obruba patří k tomu, co je za ní; mezi dvěma vozovkami je od 0,3 m dělicí pás (`kerbs`).
+- Obruba patří k tomu, co je za ní; mezi dvěma vozovkami je od 0,2 m dělicí pás (`kerbs`).
 - Mezera do 2 m mezi chodníkem a domem je chodník (`pavedGaps`). V centru je volná plocha u domů dlažba, pokud tam OSM nemá park nebo trávu (`forecourts`); jinde zůstává zelení, což u zpevněného dvora nemusí sedět.
-- Tramvajové těleso širší než 16 m pod středem řezu je příčná ulice, tedy křižovatka.
+- Tramvajové těleso širší než 16 m pod středem řezu je příčná ulice, tedy křižovatka. Popis „Intersection of…“ se bere jen u vozovek: tělesa ho mají po celých blocích.
+- Kde mapa končí uprostřed ulice na hranici města, je celý řez odhad z OSM (`cutByBoundary`).
+- Plochy z mezer mapy jsou označené jako odhad, ne jako změřené (`gapsGuessed`).
+- Vozovka 1,2–2,2 m mezi dělicí obrubou a chodníkem je cyklostezka (`kerbedTracks`).
+- Registr stání nepokrývá každou obrubu: kde místo nemá a OSM stání uvádí, platí OSM (`kerbRegisterOpen`).
+- Dotazy se zaokrouhlují na mřížku asi 50 m, takže malé posunutí řezu se znovu neptá; vyčerpaný denní limit (429) se neopakuje.
 
 ## Známé nedostatky
 

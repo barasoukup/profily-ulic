@@ -3,6 +3,7 @@ import { country } from "../city.js";
 import { t, num } from "../i18n.js";
 import { ROADWAY, WALK } from "./part-types.js";
 import { P as ORTHO_P } from "../ortho/settings.js";
+import { trackPair } from "./tram.js";
 
 export const ORIENT = { parallel: "parallel", diagonal: "angled", perpendicular: "perpendicular" };
 
@@ -52,8 +53,7 @@ export function markIslands(segs, keep = [], rails = []) {
 }
 // A track each way, half the strip each.
 function tramBed(x) {
-  const m = (x.s + x.e) / 2;
-  return [[x.s, m, "forward"], [m, x.e, "backward"]].map(([s, e, dir]) => ({ type: "tramway", s, e, dir, bed: "panels", bedSource: "estimate", source: x.source }));
+  return trackPair(x.s, x.e).map(([s, e, dir]) => ({ type: "tramway", s, e, dir, bed: "panels", bedSource: "estimate", source: x.source }));
 }
 
 // Parking on the sidewalk (on_kerb / half_on_kerb in OSM; Bára 10. 11. 2026). The technical map draws a sidewalk

@@ -27,12 +27,15 @@ export function pointsUrl(id, bbox) {
   const { set, geo, fields, where } = STREET_SETS[id], [x0, y0, x1, y1] = bbox.split(",").map(Number);
   return `${API}/${set}/exports/json?${new URLSearchParams({ where: `in_bbox(${geo}, ${y0}, ${x0}, ${y1}, ${x1})${where ? ` and ${where}` : ""}`, select: fields.join(",") })}`;
 }
+// The box widened to a grid of SNAP degrees (about 50 m): a cut dragged a little asks nothing new. (The portal forbids the browser's cache.)
+const SNAP = 0.0005;
+export const snapBox = (bbox) => bbox.split(",").map((v, i) => ((i < 2 ? Math.floor(v / SNAP + 1e-6) : Math.ceil(v / SNAP - 1e-6)) * SNAP).toFixed(4)).join(",");
 // The records with a place. A cut does not wait for them longer than WAIT, nor fail with them.
 const WAIT = 6000;
 async function ask(id, bbox) {
   const late = new Promise((_, no) => setTimeout(() => no(new Error("timeout")), WAIT));
   try {
-    const list = await cached(`${id} ${bbox}`, () => Promise.race([getJSON(pointsUrl(id, bbox)), late]));
+    const list = await cached(`${id} ${bbox}`, () => Promise.race([getJSON(pointsUrl(id, bbox), { quota: true }), late]));
     return list.map((r) => ({ ...r, x: Number(r.longitude), y: Number(r.latitude) })).filter((r) => r.x && r.y);
   } catch (err) {
     console.warn("Melbourne bez odpovědi, řez bez ní:", id, err?.message);
@@ -79,7 +82,7 @@ export function terraces(cafes, elements, lat) {
 const on = (id) => flag(id) !== "0";
 export async function streetOsm(lat, lon, radius, here) {
   if (!here) return osmTiles(lat, lon, radius);
-  const box = boxAround(lat, lon, radius).split(",").map((v) => (+v).toFixed(5)).join(",");
+  const box = snapBox(boxAround(lat, lon, radius));
   const [o, trees, furniture, cafes] = await Promise.all([osmTiles(lat, lon, radius),
     ...["trees", "furniture"].map((id) => (on("melbournepoints") ? ask(id, box) : [])), on("melbournecafe") ? ask("cafes", box) : []]);
   const layer = (list) => ({ features: list.map((r) => ({ attributes: r, geometry: { x: r.x, y: r.y } })) });
@@ -94,15 +97,17 @@ export async function streetOsm(lat, lon, radius, here) {
 const USES = [[/^House/, "house"], [/Apartment|Student/, "apartments"], [/^Office/, "office"], [/^Retail|^Wholesale/, "retail"], [/^Commercial Accomm/, "hotel"],
   [/^Manufacturing|^Workshop|^Storage/, "industrial"]];
 const STOREY = [2.4, 6.5];
-export function censusHouse(records, h) {
-  const a = [...records].sort((p, q) => String(q.census_year).localeCompare(String(p.census_year)))[0];
+export function censusHouse(records, h, at = null) {
+  // (Several properties in one footprint: of the newest records the one whose place is nearest to the facade, at [lon, lat].)
+  const far = (r) => (at ? Math.hypot((r.x - at[0]) * 0.79, r.y - at[1]) : 0);
+  const a = [...records].sort((p, q) => String(q.census_year).localeCompare(String(p.census_year)) || far(p) - far(q))[0];
   if (!a) return {};
   const n = Number(a.number_of_floors_above_ground), year = parseInt(a.construction_year, 10), type = USES.find(([re]) => re.test(a.predominant_space_use || ""))?.[1];
   const fits = n >= 1 && (!(h > 0) || (h / n >= STOREY[0] && h / n <= STOREY[1]));
   return { ...(fits && { cornice: n, roof: 0, total: n, fromHeight: true }), ...(year > 1800 && year < 2100 && { built: year }), ...(type && { type }) };
 }
 // The census's records whose place lies in the footprint (rings) under the facade.
-export async function censusAt(rings, lat, lon) {
+export async function censusAt(rings) {
   if (!rings?.length || !on("melbournefloors")) return [];
   const xs = rings.flat().map((p) => p[0]), ys = rings.flat().map((p) => p[1]);
   const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map((v) => v.toFixed(5)).join(",");

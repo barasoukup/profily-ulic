@@ -308,19 +308,20 @@
    ],
    "houses": [
     "4 NP 1991 office",
-    "12 NP 1989"
+    "4 NP 1989"
    ]
   },
   "old": {
    "name": "Flinders Lane",
    "sources": {
     "cityMap": "melbourne",
-    "noOrtho": true
+    "noOrtho": true,
+    "auHouse": true
    },
    "items": [],
    "houses": [
     "4 NP  office",
-    "12 NP"
+    "4 NP"
    ]
   }
  },
@@ -802,7 +803,8 @@
    "sources": {
     "cityMap": "melbourne",
     "auStreet": true,
-    "noOrtho": true
+    "noOrtho": true,
+    "auHouse": true
    },
    "items": [
     "hedge",
@@ -810,14 +812,15 @@
    ],
    "houses": [
     "? NP",
-    "20 NP  hotel"
+    "1 NP  hotel"
    ]
   },
   "old": {
    "name": "",
    "sources": {
     "cityMap": "melbourne",
-    "noOrtho": true
+    "noOrtho": true,
+    "auHouse": true
    },
    "items": [
     "hedge",
@@ -825,7 +828,7 @@
    ],
    "houses": [
     "? NP",
-    "20 NP  hotel"
+    "1 NP  hotel"
    ]
   }
  },

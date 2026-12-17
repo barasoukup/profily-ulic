@@ -570,6 +570,8 @@ async function houseFacts(result, cut) {
       const [lon, lat] = info.point;
       const p = refloor(await sources.podlaznost(lat, lon), info);
       // Floors only estimated from a height (ZBGIS, Slovakia) yield to OSM's building:levels; the use stays.
+      // (A tower's count of OSM on its low part under the facade, facadeH metres high, is no count of that part: Little Bourke Street, 45 floors on 16.6 m.)
+      if (p.facadeH && info.levels * 2.2 > p.facadeH) delete info.levels;
       if (p.fromHeight && info.levels) Object.assign(info, { iprKind: p.kind, area: p.area });
       else if (p.cornice) Object.assign(info, { cornice: p.cornice, roof: p.roof, levels: p.cornice + p.roof, roofType: p.roofType, iprKind: p.kind, newBuild: p.newBuild, area: p.area, src: "ipr" });
       ruianFacts(info, p);

@@ -20,14 +20,14 @@
    144.95674
   ],
   "street": "William Street -20° -37.813127,144.957024",
-  "mapNote": "Řez nejspíš vede křižovatkou. Posuňte ho tažením středu do úseku mezi křižovatkami.",
-  "map": "sidewalk 4.20 | cycle_track 1.80 | shoulder 1.20 | lane 4.00 | shoulder 1.20 | tramway 3.20 | tramway 3.20 | lane 3.10 | parking 2.10 | median 0.80 | cycle_track 2.20 | sidewalk 2.70 | paved_area 2.25",
+  "mapNote": "",
+  "map": "sidewalk 4.20 | cycle_track 1.80 | shoulder 1.20 | lane 4.00 | shoulder 1.20 | tramway 3.20 | tramway 3.20 | lane 3.10 | parking 2.10 | median 0.80 | cycle_track 2.20 | tree_row 1.51 | sidewalk 1.19 | paved_area 2.25",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 2.92 | tree_row 1.50 | sidewalk 1.23 | cycle_track 1.60 | lane 3.00 | median 2.80 | tramway 3.35 | tramway 3.35 | median 2.70 | lane 3.00 | sidewalk 5.85",
-  "nobaysNote": "Řez nejspíš vede křižovatkou. Posuňte ho tažením středu do úseku mezi křižovatkami.",
-  "nobays": "sidewalk 4.20 | cycle_track 1.80 | shoulder 1.20 | lane 4.00 | shoulder 1.20 | tramway 3.20 | tramway 3.20 | lane 4.00 | shoulder 1.20 | median 0.80 | cycle_track 2.20 | sidewalk 2.70 | paved_area 2.25",
-  "nolanesNote": "Řez nejspíš vede křižovatkou. Posuňte ho tažením středu do úseku mezi křižovatkami.",
-  "nolanes": "sidewalk 4.20 | cycle_track 1.80 | shoulder 1.20 | lane 4.00 | shoulder 1.20 | tramway 3.20 | tramway 3.20 | lane 3.10 | parking 2.10 | median 0.80 | cycle_track 2.20 | sidewalk 2.70 | paved_area 2.25"
+  "osm": "sidewalk 2.92 | tree_row 1.50 | sidewalk 1.23 | cycle_track 1.60 | lane 3.00 | median 2.80 | tramway 3.35 | tramway 3.35 | median 2.70 | lane 3.00 | sidewalk 0.91 | tree_row 1.50 | sidewalk 3.44",
+  "nobaysNote": "",
+  "nobays": "sidewalk 4.20 | cycle_track 1.80 | shoulder 1.20 | lane 4.00 | shoulder 1.20 | tramway 3.20 | tramway 3.20 | lane 4.00 | shoulder 1.20 | median 0.80 | cycle_track 2.20 | tree_row 1.51 | sidewalk 1.19 | paved_area 2.25",
+  "nolanesNote": "",
+  "nolanes": "sidewalk 4.20 | cycle_track 1.80 | shoulder 1.20 | lane 4.00 | shoulder 1.20 | tramway 3.20 | tramway 3.20 | lane 3.10 | parking 2.10 | median 0.80 | cycle_track 2.20 | tree_row 1.51 | sidewalk 1.19 | paved_area 2.25"
  },
  {
   "at": [
@@ -36,13 +36,13 @@
   ],
   "street": "Cade Way 2° -37.778244,144.940888",
   "mapNote": "",
-  "map": "green 25.80 | sidewalk 2.80 | green 1.10 | lane 2.75 | lane 2.75 | green 2.40 | sidewalk 1.70 | green 4.20",
+  "map": "green 22.80 | tree_row 3.00 | sidewalk 1.42 | tree_row 1.38 | green 1.10 | lane 2.75 | lane 2.75 | tree_row 2.40 | sidewalk 1.70 | green 4.20",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 4.95 | lane 2.75 | lane 2.75 | sidewalk 6.00 | paved_area 2.55",
+  "osm": "tree_row 1.53 | sidewalk 1.00 | tree_row 1.50 | sidewalk 0.93 | lane 2.75 | lane 2.75 | sidewalk 0.86 | tree_row 1.50 | sidewalk 3.64 | paved_area 2.55",
   "nobaysNote": "",
-  "nobays": "green 25.80 | sidewalk 2.80 | green 1.10 | lane 2.75 | lane 2.75 | green 2.40 | sidewalk 1.70 | green 4.20",
+  "nobays": "green 22.80 | tree_row 3.00 | sidewalk 1.42 | tree_row 1.38 | green 1.10 | lane 2.75 | lane 2.75 | tree_row 2.40 | sidewalk 1.70 | green 4.20",
   "nolanesNote": "",
-  "nolanes": "green 25.80 | sidewalk 2.80 | green 1.10 | lane 2.75 | lane 2.75 | green 2.40 | sidewalk 1.70 | green 4.20"
+  "nolanes": "green 22.80 | tree_row 3.00 | sidewalk 1.42 | tree_row 1.38 | green 1.10 | lane 2.75 | lane 2.75 | tree_row 2.40 | sidewalk 1.70 | green 4.20"
  },
  {
   "at": [
@@ -96,13 +96,13 @@
   ],
   "street": "Poplar Road -82° -37.778833,144.943532",
   "mapNote": "",
-  "map": "green 27.35 | sidewalk 1.80 | parking 2.00 | lane 3.30 | lane 3.30 | green 3.20 | sidewalk 2.20",
+  "map": "green 27.35 | sidewalk 1.80 | parking 2.00 | lane 3.30 | lane 3.30 | tree_row 3.20 | sidewalk 2.20",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
   "osm": "sidewalk 6.00 | lane 2.75 | lane 2.75 | unknown 4.70 | sidewalk 2.00",
   "nobaysNote": "",
-  "nobays": "green 27.35 | sidewalk 1.80 | parking 2.00 | lane 3.30 | lane 3.30 | green 3.20 | sidewalk 2.20",
+  "nobays": "green 27.35 | sidewalk 1.80 | parking 2.00 | lane 3.30 | lane 3.30 | tree_row 3.20 | sidewalk 2.20",
   "nolanesNote": "",
-  "nolanes": "green 27.35 | sidewalk 1.80 | parking 2.00 | lane 3.30 | lane 3.30 | green 3.20 | sidewalk 2.20"
+  "nolanes": "green 27.35 | sidewalk 1.80 | parking 2.00 | lane 3.30 | lane 3.30 | tree_row 3.20 | sidewalk 2.20"
  },
  {
   "at": [
@@ -141,13 +141,13 @@
   ],
   "street": "Leicester Street 8° -37.805807,144.960024",
   "mapNote": "",
-  "map": "sidewalk 3.60 | parking 2.10 | shoulder 2.30 | lane 4.50 | parking 5.60 | lane 4.50 | shoulder 1.80 | parking 2.10 | sidewalk 3.60",
+  "map": "sidewalk 2.29 | tree_row 1.31 | parking 2.10 | shoulder 2.30 | lane 4.50 | parking 5.60 | lane 4.50 | shoulder 1.80 | parking 2.10 | sidewalk 0.56 | tree_row 1.50 | sidewalk 1.54",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 7.05 | lane 2.75 | paved_area 2.10 | parking 5.60 | paved_area 1.55 | lane 2.75 | sidewalk 7.60",
+  "osm": "sidewalk 1.69 | tree_row 1.50 | sidewalk 3.86 | lane 2.75 | paved_area 2.10 | parking 5.60 | paved_area 1.55 | lane 2.75 | sidewalk 4.66 | tree_row 1.50 | sidewalk 1.44",
   "nobaysNote": "",
-  "nobays": "sidewalk 3.60 | parking 2.00 | shoulder 2.40 | lane 4.50 | parking 5.60 | lane 4.50 | shoulder 1.90 | parking 2.00 | sidewalk 3.60",
+  "nobays": "sidewalk 2.29 | tree_row 1.31 | parking 2.00 | shoulder 2.40 | lane 4.50 | parking 5.60 | lane 4.50 | shoulder 1.90 | parking 2.00 | sidewalk 0.56 | tree_row 1.50 | sidewalk 1.54",
   "nolanesNote": "",
-  "nolanes": "sidewalk 3.60 | parking 2.10 | shoulder 2.30 | lane 4.50 | parking 5.60 | lane 4.50 | shoulder 1.80 | parking 2.10 | sidewalk 3.60"
+  "nolanes": "sidewalk 2.29 | tree_row 1.31 | parking 2.10 | shoulder 2.30 | lane 4.50 | parking 5.60 | lane 4.50 | shoulder 1.80 | parking 2.10 | sidewalk 0.56 | tree_row 1.50 | sidewalk 1.54"
  },
  {
   "at": [
@@ -171,13 +171,13 @@
   ],
   "street": "Henderson Street -42° -37.797268,144.938991",
   "mapNote": "",
-  "map": "sidewalk 3.00 | shoulder 2.65 | lane 3.75 | lane 3.75 | shoulder 2.65 | sidewalk 4.20",
+  "map": "sidewalk 1.95 | tree_row 1.05 | shoulder 2.65 | lane 3.75 | lane 3.75 | shoulder 2.65 | tree_row 1.81 | sidewalk 2.39",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 8.10 | lane 2.75 | lane 2.75 | sidewalk 6.80",
+  "osm": "sidewalk 2.85 | tree_row 1.50 | sidewalk 3.75 | lane 2.75 | lane 2.75 | sidewalk 3.41 | tree_row 1.50 | sidewalk 1.89",
   "nobaysNote": "",
-  "nobays": "sidewalk 3.00 | parking 2.00 | lane 4.40 | lane 4.40 | parking 2.00 | sidewalk 4.20",
+  "nobays": "sidewalk 1.95 | tree_row 1.05 | parking 2.00 | lane 4.40 | lane 4.40 | parking 2.00 | tree_row 1.81 | sidewalk 2.39",
   "nolanesNote": "",
-  "nolanes": "sidewalk 3.00 | shoulder 2.65 | lane 3.75 | lane 3.75 | shoulder 2.65 | sidewalk 4.20"
+  "nolanes": "sidewalk 1.95 | tree_row 1.05 | shoulder 2.65 | lane 3.75 | lane 3.75 | shoulder 2.65 | tree_row 1.81 | sidewalk 2.39"
  },
  {
   "at": [
@@ -231,13 +231,13 @@
   ],
   "street": "Graham Street -37° -37.792930,144.921561",
   "mapNote": "",
-  "map": "sidewalk 3.80 | lane 3.65 | lane 3.65 | sidewalk 2.02 | tree_row 1.50 | paved_area 0.78",
+  "map": "sidewalk 3.80 | lane 3.65 | lane 3.65 | tree_row 0.90 | sidewalk 1.11 | tree_row 1.50 | paved_area 0.78",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 4.20 | lane 2.75 | lane 2.75 | sidewalk 2.17 | tree_row 1.93",
+  "osm": "sidewalk 4.20 | lane 2.75 | lane 2.75 | tree_row 1.05 | sidewalk 1.11 | tree_row 1.93",
   "nobaysNote": "",
-  "nobays": "sidewalk 3.80 | lane 3.65 | lane 3.65 | sidewalk 2.02 | tree_row 1.50 | paved_area 0.78",
+  "nobays": "sidewalk 3.80 | lane 3.65 | lane 3.65 | tree_row 0.90 | sidewalk 1.11 | tree_row 1.50 | paved_area 0.78",
   "nolanesNote": "",
-  "nolanes": "sidewalk 3.80 | lane 3.65 | lane 3.65 | sidewalk 2.02 | tree_row 1.50 | paved_area 0.78"
+  "nolanes": "sidewalk 3.80 | lane 3.65 | lane 3.65 | tree_row 0.90 | sidewalk 1.11 | tree_row 1.50 | paved_area 0.78"
  },
  {
   "at": [
@@ -321,13 +321,13 @@
   ],
   "street": "Flemington Road -51° -37.790261,144.943200",
   "mapNote": "",
-  "map": "sidewalk 1.26 | tree_row 1.50 | sidewalk 9.21 | median 2.40 | cycle_lane 1.50 | shoulder 1.50 | lane 3.75 | lane 3.75 | lane 3.75 | lane 3.75 | shoulder 1.50 | median 1.30 | tramway 3.00 | tramway 3.00 | lane 3.75 | lane 3.75 | green 2.60 | lane 3.90 | lane 3.90 | cycle_lane 1.50 | green 5.50 | sidewalk 1.90 | green 2.03",
+  "map": "sidewalk 1.26 | tree_row 1.50 | sidewalk 9.21 | median 2.40 | cycle_lane 1.50 | shoulder 1.50 | lane 3.75 | lane 3.75 | lane 3.75 | lane 3.75 | shoulder 1.50 | median 1.30 | tramway 3.00 | tramway 3.00 | lane 3.75 | lane 3.75 | tree_row 2.60 | lane 3.90 | lane 3.90 | cycle_lane 1.50 | green 0.94 | tree_row 3.00 | green 1.56 | sidewalk 1.90 | green 2.03",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 2.50 | paved_area 10.60 | lane 2.81 | lane 2.81 | lane 2.81 | lane 2.81 | median 1.95 | tramway 3.50 | tramway 3.50 | lane 3.50 | lane 3.50 | median 2.40 | lane 3.00 | lane 3.00 | paved_area 4.30 | green 6.33",
+  "osm": "sidewalk 2.50 | paved_area 10.60 | lane 2.81 | lane 2.81 | lane 2.81 | lane 2.81 | median 1.95 | tramway 3.50 | tramway 3.50 | lane 3.50 | lane 3.50 | median 2.40 | lane 3.00 | lane 3.00 | paved_area 4.30 | tree_row 3.00 | green 3.33",
   "nobaysNote": "",
-  "nobays": "sidewalk 1.26 | tree_row 1.50 | sidewalk 9.21 | median 2.40 | cycle_lane 1.50 | shoulder 1.50 | lane 3.75 | lane 3.75 | lane 3.75 | lane 3.75 | shoulder 1.50 | median 1.30 | tramway 3.00 | tramway 3.00 | lane 3.75 | lane 3.75 | green 2.60 | lane 3.90 | lane 3.90 | cycle_lane 1.50 | green 5.50 | sidewalk 1.90 | green 2.03",
+  "nobays": "sidewalk 1.26 | tree_row 1.50 | sidewalk 9.21 | median 2.40 | cycle_lane 1.50 | shoulder 1.50 | lane 3.75 | lane 3.75 | lane 3.75 | lane 3.75 | shoulder 1.50 | median 1.30 | tramway 3.00 | tramway 3.00 | lane 3.75 | lane 3.75 | tree_row 2.60 | lane 3.90 | lane 3.90 | cycle_lane 1.50 | green 0.94 | tree_row 3.00 | green 1.56 | sidewalk 1.90 | green 2.03",
   "nolanesNote": "",
-  "nolanes": "sidewalk 1.26 | tree_row 1.50 | sidewalk 9.21 | median 2.40 | cycle_lane 1.50 | shoulder 1.50 | lane 3.75 | lane 3.75 | lane 3.75 | lane 3.75 | shoulder 1.50 | median 1.30 | tramway 3.00 | tramway 3.00 | lane 3.75 | lane 3.75 | green 2.60 | lane 3.90 | lane 3.90 | cycle_lane 1.50 | green 5.50 | sidewalk 1.90 | green 2.03"
+  "nolanes": "sidewalk 1.26 | tree_row 1.50 | sidewalk 9.21 | median 2.40 | cycle_lane 1.50 | shoulder 1.50 | lane 3.75 | lane 3.75 | lane 3.75 | lane 3.75 | shoulder 1.50 | median 1.30 | tramway 3.00 | tramway 3.00 | lane 3.75 | lane 3.75 | tree_row 2.60 | lane 3.90 | lane 3.90 | cycle_lane 1.50 | green 0.94 | tree_row 3.00 | green 1.56 | sidewalk 1.90 | green 2.03"
  },
  {
   "at": [
@@ -381,13 +381,13 @@
   ],
   "street": "Dodds Street 13° -37.829143,144.967008",
   "mapNote": "",
-  "map": "sidewalk 3.30 | green 1.90 | parking 2.10 | lane 4.30 | lane 4.30 | parking 2.10 | green 2.00 | sidewalk 1.50 | green 2.90",
+  "map": "sidewalk 3.30 | tree_row 1.90 | parking 2.10 | lane 4.30 | lane 4.30 | parking 2.10 | tree_row 2.00 | sidewalk 1.50 | green 2.90",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 9.95 | lane 2.75 | lane 2.75 | sidewalk 9.15",
+  "osm": "sidewalk 4.30 | tree_row 1.50 | sidewalk 4.15 | lane 2.75 | lane 2.75 | sidewalk 3.06 | tree_row 1.50 | sidewalk 4.59",
   "nobaysNote": "",
-  "nobays": "sidewalk 3.30 | green 1.90 | parking 2.00 | lane 4.40 | lane 4.40 | parking 2.00 | green 2.00 | sidewalk 1.50 | green 2.90",
+  "nobays": "sidewalk 3.30 | tree_row 1.90 | parking 2.00 | lane 4.40 | lane 4.40 | parking 2.00 | tree_row 2.00 | sidewalk 1.50 | green 2.90",
   "nolanesNote": "",
-  "nolanes": "sidewalk 3.30 | green 1.90 | parking 2.10 | lane 4.30 | lane 4.30 | parking 2.10 | green 2.00 | sidewalk 1.50 | green 2.90"
+  "nolanes": "sidewalk 3.30 | tree_row 1.90 | parking 2.10 | lane 4.30 | lane 4.30 | parking 2.10 | tree_row 2.00 | sidewalk 1.50 | green 2.90"
  },
  {
   "at": [
@@ -411,13 +411,13 @@
   ],
   "street": "? -81° -37.793309,144.939766",
   "mapNote": "",
-  "map": "sidewalk 4.30 | green 1.50 | paved_area 0.40",
+  "map": "tree_row 1.65 | sidewalk 2.65 | green 1.50 | paved_area 0.40",
   "osmNote": "Mapu povrchů tu zatím nemáme, profil je odhad.",
   "osm": "sidewalk 2.00",
   "nobaysNote": "",
-  "nobays": "sidewalk 4.30 | green 1.50 | paved_area 0.40",
+  "nobays": "tree_row 1.65 | sidewalk 2.65 | green 1.50 | paved_area 0.40",
   "nolanesNote": "",
-  "nolanes": "sidewalk 4.30 | green 1.50 | paved_area 0.40"
+  "nolanes": "tree_row 1.65 | sidewalk 2.65 | green 1.50 | paved_area 0.40"
  },
  {
   "at": [
@@ -473,7 +473,7 @@
   "mapNote": "",
   "map": "green 9.50 | sidewalk 2.10 | access_road 5.20 | sidewalk 1.60 | green 8.20",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "paved_area 6.95 | sidewalk 6.00 | access_road 2.75 | sidewalk 6.00 | paved_area 5.10",
+  "osm": "paved_area 6.95 | sidewalk 2.96 | tree_row 1.50 | sidewalk 1.54 | access_road 2.75 | sidewalk 6.00 | paved_area 5.10",
   "nobaysNote": "",
   "nobays": "green 9.50 | sidewalk 2.10 | access_road 5.20 | sidewalk 1.60 | green 8.20",
   "nolanesNote": "",
@@ -486,13 +486,13 @@
   ],
   "street": "St Kilda Road -27° -37.835251,144.974905",
   "mapNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "map": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 4.55",
+  "map": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 2.53 | tree_row 1.50 | paved_area 0.52",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 4.55",
+  "osm": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 2.53 | tree_row 1.50 | paved_area 0.52",
   "nobaysNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "nobays": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 4.55",
+  "nobays": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 2.53 | tree_row 1.50 | paved_area 0.52",
   "nolanesNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "nolanes": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 4.55"
+  "nolanes": "sidewalk 5.65 | cycle_track 1.80 | lane 3.25 | lane 3.25 | green 4.95 | paved_area 4.00 | tramway 6.58 | tramway 6.58 | paved_area 2.53 | tree_row 1.50 | paved_area 0.52"
  },
  {
   "at": [
@@ -548,7 +548,7 @@
   "mapNote": "",
   "map": "green 18.70 | tree_row 3.00 | access_road 6.30 | sidewalk 0.50 | green 3.30",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 1.27 | tree_row 1.50 | sidewalk 3.23 | access_road 2.75 | sidewalk 4.80",
+  "osm": "sidewalk 1.27 | tree_row 1.50 | sidewalk 3.23 | access_road 2.75 | tree_row 1.07 | sidewalk 3.73",
   "nobaysNote": "",
   "nobays": "green 18.70 | tree_row 3.00 | access_road 6.30 | sidewalk 0.50 | green 3.30",
   "nolanesNote": "",
@@ -591,12 +591,12 @@
   ],
   "street": "Queensberry Street -81° -37.803169,144.950652",
   "mapNote": "",
-  "map": "cycle_lane 1.50 | shoulder 8.25 | lane 4.00 | parking 5.60 | lane 3.70 | cycle_lane 1.75 | parking 2.10 | sidewalk 3.60",
+  "map": "cycle_lane 1.50 | shoulder 8.25 | lane 4.00 | parking 5.60 | lane 3.70 | cycle_lane 1.75 | parking 2.10 | tree_row 1.42 | sidewalk 2.18",
   "osmNote": "Obruby jsou podle OSM a domy z OSM, šířky ověřte. Mapu povrchů tu zatím nemáme, profil je odhad.",
-  "osm": "sidewalk 6.10 | cycle_lane 1.50 | lane 3.00 | paved_area 2.60 | parking 5.60 | lane 2.75 | cycle_lane 1.50 | sidewalk 8.10",
+  "osm": "sidewalk 6.10 | cycle_lane 1.50 | lane 3.00 | paved_area 2.60 | parking 5.60 | lane 2.75 | cycle_lane 1.50 | sidewalk 3.22 | tree_row 1.50 | sidewalk 3.38",
   "nobaysNote": "",
-  "nobays": "cycle_lane 1.50 | shoulder 8.25 | lane 4.00 | parking 5.60 | lane 4.00 | shoulder 2.05 | cycle_lane 1.50 | sidewalk 3.60",
+  "nobays": "cycle_lane 1.50 | shoulder 8.25 | lane 4.00 | parking 5.60 | lane 4.00 | shoulder 2.05 | cycle_lane 1.50 | tree_row 1.42 | sidewalk 2.18",
   "nolanesNote": "",
-  "nolanes": "cycle_lane 1.50 | shoulder 8.25 | lane 4.00 | parking 5.60 | lane 3.70 | cycle_lane 1.75 | parking 2.10 | sidewalk 3.60"
+  "nolanes": "cycle_lane 1.50 | shoulder 8.25 | lane 4.00 | parking 5.60 | lane 3.70 | cycle_lane 1.75 | parking 2.10 | tree_row 1.42 | sidewalk 2.18"
  }
 ]
