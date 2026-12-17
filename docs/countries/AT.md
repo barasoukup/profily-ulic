@@ -48,3 +48,5 @@ basemap.at (`lanes-ortho.js` zdroj `at`, z20).
 - **Salcburk:** zákaz zastavení a stání z katastru značek města (do 25 m od řezu, na straně značky), `?salzburg=0`.
 - **Značky** `signs-AT/` (StVO § 52–53); jednosměrka se pod pruhem neznačí, značky bez rakouské kresby a s
   dodatkovou tabulkou se zahodí.
+- **Sypké povrchy** (17. 12. 2026): Vídeň je nemá zapojené. SISBELAG má čistý mlat (`wassergeb. Makadam`) jen na 136 plochách, 5 218 dalších
+  má povrchový postřik.

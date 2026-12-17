@@ -27,6 +27,8 @@ Stav nasazení: 17. 11. 2026, nenasazené. Přehled všech států: [docs/countr
   úzké odhadnuté vozovky zúží (do 85 %). Měření: chybí stání DE 15 → 8, AT 14 → 11 (zbytek: podhodnocená vozovka).
 - Hledání Photon (Německo podle mapy; německy vypadající dotaz, který RÚIAN nenajde, i z jiného místa).
 - Mapy povrchů ulic Berlína, Hamburku a Cách zapojené (`towns/germany.js`, `?berlin=0` …; A/B v `evaluation/germany/ab/`).
+- Hamburk: mlat (Grand) a nezpevněný povrch chodníků a stání z `inhalt` je povrch dílu (`?off=looseground`, 17. 12. 2026,
+  měření v `NL.md`).
 
 ## Konec ulice na hranici parcely (13. 12. 2026)
 Kde je ALKIS otevřený s CORS (Hamburk `WFS_HH_ALKIS_vereinfacht`, Dolní Sasko `alkis_wfs_einfach`, Severní Porýní-Vestfálsko
