@@ -26,3 +26,21 @@ dotazy na službu s `Origin: https://streetspace.eu`, EPSG:3857; ostrost okem na
 | Lotyšsko (LVM GEO 2022–24), Bogota | neodpověděly | – | – | zkusit znovu |
 | Chorvatsko | DGU a Záhřeb 2018 | bez CORS | – | viz README |
 | Rumunsko, Srbsko, Řecko, Bosna, Černá Hora, S. Makedonie, Kosovo, Turecko, Norsko, Island, Irsko, Británie | v katalogu nic použitelného | – | – | – |
+
+## Licence (ověřeno 17. 12. 2026 u zdrojů)
+
+| Zdroj | Co je napsáno | Závěr |
+|---|---|---|
+| **Moldavsko** | metadata všech tří vrstev (geoportalinds.gov.md): „no limitations to public access“, „no conditions to access and use“; capabilities Fees i AccessConstraints NONE; rozlišení 0,20 m; 2016 celé území bez Podněstří | **smíme**, uvést INGEOCAD / AGCC; pojmenovaná licence není, připravuje se novela |
+| **Uruguay** | Licencia de Datos Abiertos 0.1: i komerční užití, úpravy a šíření; uvést poskytovatele, licenci a datovou sadu | **smíme** (licence podle katalogu mapařů; služba sama má Fees NONE) |
+| **Göteborg** | CC0 v capabilities | **smíme** |
+| **Japonsko (GSI)** | dlaždice načítané živě v aplikaci smíme bez žádosti, jen s uvedením zdroje a odkazem na seznam dlaždic | **smíme**, ale hrubé; u částí od jiných autorů platí jejich podmínky |
+| **Melbourne** | letecké snímky města CC BY 4.0 (data.melbourne.vic.gov.au; záznamy z r. 2019, pro 2020 neověřeno zvlášť) | nejspíš ano; dlaždice jsou na serveru mapařů |
+| **Canberra (ACT)** | ACTmapi obecně CC BY 4.0, městské snímky od 2/2019 CC BY; data.gov.au u nových snímků „Not Specified“ | nejspíš ano, potvrdit (spatialdata@act.gov.au); dlaždice jsou na serveru mapařů |
+| **Nový Jižní Wales** | webové služby obecně CC BY, informační list snímků CC BY-ND 4.0, katalog „License Not Specified“, zčásti cizí snímky | **nejasné**, zeptat se |
+| **Queensland** | copyrightText služby: © State of Queensland a © Planet Labs, „all rights reserved“ | **ne bez svolení** |
+| **Kapské Město** | licence snímků nenalezena; snímky 2015 dalo město mapařům jen pro OSM | **nejasné**, zeptat se |
+| **Albánie** | WMS 2015 má Fees i AccessConstraints NONE, licenční text nenalezen | **nejasné**, zeptat se ASIG |
+| **Bulharsko** | INSPIRE záznam: „No conditions apply to use“, ale přístup omezen čl. 13 odst. 1 písm. d); ministerstvo snímky **prodává** (pravidla z 10. 9. 2025) a kupující podepisuje prohlášení o nešíření | **ne bez svolení ministerstva**; svolení mapařů nestačí |
+| **Stockholm** | capabilities: nesmí se užívat ani kopírovat „utan särskilt medgivande“ | **ne bez svolení města** |
+| **Maďarsko** | snímky starší 10 let jsou podle zákona (Fttv 2012/XLVI) zdarma, podle wiki OSM; zákon sám nepřečten | nejspíš ano, server je mapařů |
