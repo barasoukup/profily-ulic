@@ -225,6 +225,11 @@ Co rozhodne Bára, je označeno **(Bára)**.
     Zbývá: dlážděné náměstí, které BGT vede jako písek, je teď písek (Van Galenstraat, Henri Taymansstraat), meze
     holého písku jsou z 6 řezů (při novém ortofotu zkontrolovat Binnenhof), stromořadí v písku zůstává zelené, a někde profil nově skončí u vozovky před takovou plochou (Lindehof, De Jerden, Tuinkers,
     Wagensveldstraat). Pás 0,85 m u pravé fasády Binnenhofu je ve stínu, nerozhodnuto.
+- Oprava návštěvníka 17. 12. 2026, Polsko, Trzebownisko u Řešova (`way/755665930`, 50.078157, 22.034098): na ortofotu GUGiK má
+  vozovka mezi obrubníky asi 8,4 m a chodníky 1,9 a 1,6 m, oprava (8,6; 1,6; 1,6) je tedy správně. Návštěvník dostal profil bez
+  modelu obrub (stejný vychází s `?ai=0`: zeleň 14,15, chodník 6, vozovka 6,3, chodník 3,05); proč se mu model nespustil, nevíme.
+  S modelem sedí celková šířka (12,2 m proti asi 11,9) a zmizí zeleň, ale vozovka je pořád úzká (6,5 m, chodníky 3,15 a 2,5):
+  světlý zaprášený okraj asfaltu bere jako chodník. Z jednoho řezu pravidlo nedělat, zkusit s dalšími podobnými.
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
   v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington
   bez druhu; New York MapPLUTO): hraniční řezy z měření, kde profil končí dřív, než by člověk čekal: Brno Střední (dlážděný
