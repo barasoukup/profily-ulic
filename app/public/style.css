@@ -464,3 +464,7 @@ footer details[open] > div { max-height: 40vh; overflow-y: auto; overscroll-beha
 .menu-list input#cut-goto { width: calc(100% - 8px); box-sizing: border-box; }
 /* A link shown as text (the share fallback when the clipboard fails) wraps and selects in one click */
 #status { overflow-wrap: anywhere; user-select: all; }
+
+/* Mapbox's logo beside its credit on the map (ortho/sources/au.js, credit-text.js credits.satelliteMapbox): its attribution
+   guide asks for the logo, unstyled, with Leaflet too. The file is the one of mapbox-gl's own CSS (mapbox-logo.svg). */
+.leaflet-control-attribution .mapbox-logo { display: inline-block; width: 66px; height: 17px; vertical-align: middle; margin: -2px 2px 0 0; background: url("mapbox-logo.svg") no-repeat center / contain; }
