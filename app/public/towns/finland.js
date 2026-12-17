@@ -61,8 +61,10 @@ export function ylreCode(p) {
 }
 // The combined footway and cycleway is drawn over other parts in places (a route): it yields to them.
 const LAST = new Set(["Yhdistetty jk ja pp"]);
-// The loose grounds of its materials: stone dust, gravel and crushed stone, sand, wood chips.
-export const ylreLoose = (p) => { const m = String(p?.materiaali || ""); return /^(kivituhka|sora|sepeli|murske)/i.test(m) ? "unpaved" : /^hiekka/i.test(m) ? "sand" : /hake|kuorike/i.test(m) ? "bark" : null; };
+// The loose grounds of its materials: stone dust, gravel and crushed stone, sand (not sand-filled turf, Hiekkatekonurmi), bark and
+// wood chips.
+const LOOSE_KIND = [[/^(kivituhka|sora|luonnonsora|sepeli|murske)/i, "unpaved"], [/^(meri)?hiekka$/i, "sand"], [/kuorikate|hake/i, "bark"]];
+export const ylreLoose = (p) => LOOSE_KIND.find(([re]) => re.test(String(p?.materiaali || "").trim()))?.[1] ?? null;
 export function ylreFeatures(json) {
   const out = [], late = [];
   for (const f of json?.features || []) {

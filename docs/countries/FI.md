@@ -40,4 +40,4 @@ nejnižší doporučenou šířkou (`evaluation/finland/NORMS.md` E). Stání 3 
 `signs-FI/` (příloha 3 zákona 729/2018, Commons public domain; README tam). Bez paneláků, neutrální vozidla, český
 mobiliář, rakouské označníky.
 
-- Helsinky: kamenná drť, štěrk, písek a štěpka z `materiaali` YLRE jsou povrch dílu (`?off=looseground`, 17. 12. 2026, měření v `NL.md`).
+- Helsinky: kamenná drť, štěrk, písek, kůra (`Kuorikate`) a štěpka z `materiaali` YLRE jsou povrch dílu (`?off=looseground`, 17. 12. 2026, měření v `NL.md`).

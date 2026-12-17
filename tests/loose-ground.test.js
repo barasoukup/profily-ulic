@@ -32,11 +32,23 @@ test("the orthophoto: light and sandy is bare, green or dark is not", () => {
   assert.equal(bare(2, 15, 170), 1);
   assert.equal(bare(12, 15, 170), 0, "grass");
   assert.equal(bare(2, 15, 75), 0, "shade");
+  assert.equal(bare(2, 28, 170), 0, "dry grass");
 });
 test("the kinds of the Netherlands, Hamburg and Helsinki", () => {
   const nl = (look, kind) => bgtLoose({ fysiek_voorkomen: look, plus_fysiek_voorkomen: kind });
-  assert.deepEqual([nl("onverhard", "zand"), nl("onverhard", "boomschors"), nl("half verhard"), nl("half verhard", "grasklinkers"), nl("onverhard"), nl("open verharding", "tegels")], ["sand", "bark", "unpaved", null, null, null]);
+  assert.deepEqual([nl("onverhard", "zand"), nl("onverhard", "boomschors"), nl("half verhard"), nl("half verhard", "grasklinkers"), nl("onverhard"), nl("open verharding", "tegels"), nl("zand")], ["sand", "bark", "unpaved", null, "unpaved", null, "sand"]);
   assert.equal(hamburgLoose({ inhalt: "wassergebunden (Grandfläche)" }), "unpaved");
   assert.equal(hamburgLoose({ inhalt: "Natursteinpflaster" }), null);
-  assert.deepEqual(["Kivituhka", "Hiekka", "Asfalttibetoni"].map((materiaali) => ylreLoose({ materiaali })), ["unpaved", "sand", null]);
+  assert.deepEqual(["Kivituhka", "Luonnonsora", "Hiekka", "Merihiekka", "Kuorikate", "Turvahake", "Hiekkatekonurmi", "Asfalttibetoni"].map((materiaali) => ylreLoose({ materiaali })), ["unpaved", "unpaved", "sand", "sand", "bark", "bark", null, null]);
+});
+// Between the roadway and the house one part of `code`, its surface on the map changing at x = 5 and x = 11.
+const divided = (codes, kinds, osm = []) => deriveProfile({ center: [0, 0], dir, half: 25, polys: [poly(701, -3, 3), ...[[3, 5], [5, 11], [11, 12.5]].map(([a, b], i) => poly(codes[i], a, b, kinds[i])), poly(601, 12.5, 20), poly(702, -5, -3), poly(601, -15, -5)],
+  osm: { elements: [way, ...osm] }, frame, way, noParkGuess: true }).segments.slice(-3).map((s) => [s.type, s.width, s.permeable]);
+test("a sidewalk of slabs, fine gravel and slabs is drawn as three strips, not as one of gravel", () => {
+  const strips = divided([702, 702, 702], [{}, { loose: "unpaved" }, {}]);
+  assert.deepEqual(strips.map(([type, , ground]) => [type, ground]), [["sidewalk", undefined], ["paved_area", "unpaved"], ["sidewalk", undefined]]);
+  for (const [i, w] of [2, 6, 1.5].entries()) assert.ok(Math.abs(strips[i][1] - w) < 0.11, `${strips[i][1]} m`);
+});
+test("bare sand between hedges keeps the hedges", () => {
+  assert.deepEqual(divided([401, 401, 401], [{}, { loose: "sand", bare: true }, {}]).map(([type, , ground]) => [type, ground]), [["green", undefined], ["paved_area", "sand"], ["green", undefined]]);
 });

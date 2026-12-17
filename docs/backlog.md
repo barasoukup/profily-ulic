@@ -222,7 +222,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
     u kraje 3 m a krajnici 2,23 m. Ověřit, až bude novější snímek.
   - ~~Binnenhof (NL): pás trávníku se stromky mezi stáním a chodníkem byl zpevněná plocha~~ (17. 12. 2026 `bareland`).
     ~~Písčité hřiště celé jako zeleň (Sloetmarke, Kymmellstraat)~~ (17. 12. 2026 `looseground`: písek podle ortofota).
-    Zbývá: dlážděné náměstí, které BGT vede jako písek, je teď písek (Van Galenstraat, Henri Taymansstraat), a někde profil nově skončí u vozovky před takovou plochou (Lindehof, De Jerden, Tuinkers,
+    Zbývá: dlážděné náměstí, které BGT vede jako písek, je teď písek (Van Galenstraat, Henri Taymansstraat), meze
+    holého písku jsou z 6 řezů (při novém ortofotu zkontrolovat Binnenhof), stromořadí v písku zůstává zelené, a někde profil nově skončí u vozovky před takovou plochou (Lindehof, De Jerden, Tuinkers,
     Wagensveldstraat). Pás 0,85 m u pravé fasády Binnenhofu je ve stínu, nerozhodnuto.
 - Konec ulice na hranici parcely (`derive/parcel-edge.js`, `?off=parcelend`, 13. 12. 2026; Česko RÚIAN, Německo ALKIS
   v Hamburku, Dolním Sasku a NRW, s druhem; Berlín, Braniborsko, Slovensko, Francie, Španělsko, Nizozemsko a Washington

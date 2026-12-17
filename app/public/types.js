@@ -81,7 +81,7 @@ export const UNDER_TYPES = ["shared_space", "green", "tree_row", "front_garden",
 // The loose grounds (Bára 17. 12. 2026: sand and bark beside fine gravel): label: the name of a paved area of it, short: after
 // another part's name, bed and dot: its drawing (draw/ground.js). What the surface maps say: an attribute LOOSE of their areas.
 export const LOOSE = {
-  unpaved: { label: t("types.looseGravel"), short: t("profile.unpaved"), bed: "#cdbf9f", dot: "#8e8170" },
+  unpaved: { label: t("types.unpavedArea"), short: t("profile.unpaved"), bed: "#cdbf9f", dot: "#8e8170" },
   sand: { label: t("types.looseSand"), short: t("profile.looseSand"), bed: "#ecd79a", dot: "#cfb470" },
   bark: { label: t("types.looseBark"), short: t("profile.looseBark"), bed: "#a5754c", dot: "#6f4a2d" },
 };

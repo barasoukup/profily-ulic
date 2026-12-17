@@ -41,14 +41,14 @@ export function medianGapsByImage(polys, dir, st) {
 // light, sand-coloured and hardly green (the means of the judged Dutch cuts, 17. 12. 2026: bare playgrounds and squares G 1–5,
 // Y 9–22, L 141–197; grass and dark shade G 6–15 or L 65–135). The profile ends where it did, a bare part between others is drawn
 // as sand (derive/profile-finish.js). Returns how many.
-const BARE = { green: 6, yellow: 8, light: 140 };
+const BARE = { green: 6, yellow: [8, 23], light: 140 }; // (yellower: dry grass, derive/classify.js)
 export function sandByImage(polys, dir, st) {
   if (P.off?.has("looseground") || !usable(st)) return 0;
   let n = 0;
   for (const p of polys) {
     if (p.loose !== "sand" || p.code !== 401) continue;
     const m = groundMeans(st, p.rings, [0, 0], [-dir[1], dir[0]]);
-    if (m && m.G < BARE.green && m.Y > BARE.yellow && m.L > BARE.light) { p.bare = true; n++; }
+    if (m && m.G < BARE.green && m.Y > BARE.yellow[0] && m.Y < BARE.yellow[1] && m.L > BARE.light) { p.bare = true; n++; }
   }
   return n;
 }
