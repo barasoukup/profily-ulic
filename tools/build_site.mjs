@@ -70,6 +70,7 @@ export function buildSite(out, from = ".", env = process.env, appDir = path.join
   // Denmark's Datafordeler API key (the orthophoto, keys.js), as the Mapy.com key.
   if (setConfig(config, "DK_DATAFORDELER_KEY", env.DK_DATAFORDELER_KEY || "")) warn("no Datafordeler key (repository variable DK_DATAFORDELER_KEY), Denmark falls back to the estimate from OSM");
   if (setConfig(config, "NZ_LINZ_KEY", env.NZ_LINZ_KEY || "")) warn("no LINZ Basemaps key (repository variable NZ_LINZ_KEY), New Zealand falls back to the estimate from OSM");
+  if (setConfig(config, "MAPBOX_TOKEN", env.MAPBOX_TOKEN || "")) warn("no Mapbox token (repository variable MAPBOX_TOKEN), no satellite background where there is no orthophoto");
   if (setConfig(config, "MAPILLARY_TOKEN", env.MAPILLARY_TOKEN || "")) warn("no Mapillary token (repository variable MAPILLARY_TOKEN), no street photos outside the Czech Republic");
 
   fs.copyFileSync(own("site-zps.json"), path.join(data, "zps.json"));

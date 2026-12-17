@@ -538,6 +538,7 @@
  "credits.aiKerbs": "бордюри на платното: модел на ИИ, обучен върху картите на настилките {who}",
  "credits.asOf": "към {date}",
  "credits.canton": "кантон {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "променено",
  "credits.what.asBuiltSurvey": "заснемане след изпълнение",
  "credits.what.benches": "пейки",

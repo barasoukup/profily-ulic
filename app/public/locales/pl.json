@@ -538,6 +538,7 @@
  "credits.aiKerbs": "krawężniki jezdni: model AI wytrenowany na mapach powierzchni {who}",
  "credits.asOf": "stan na {date}",
  "credits.canton": "kanton {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "zmodyfikowano",
  "credits.what.asBuiltSurvey": "pomiar powykonawczy",
  "credits.what.benches": "ławki",

@@ -538,6 +538,7 @@
  "credits.aiKerbs": "trottoirbanden van de rijbaan: een AI-model getraind op de oppervlakkenkaarten {who}",
  "credits.asOf": "stand {date}",
  "credits.canton": "kanton {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "bewerkt",
  "credits.what.asBuiltSurvey": "revisiemeting",
  "credits.what.benches": "banken",

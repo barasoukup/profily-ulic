@@ -538,6 +538,7 @@
  "credits.aiKerbs": "cordoli della carreggiata: modello di IA addestrato sulle mappe delle superfici {who}",
  "credits.asOf": "stato al {date}",
  "credits.canton": "Cantone {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "modificato",
  "credits.what.asBuiltSurvey": "rilievo as-built",
  "credits.what.benches": "panchine",

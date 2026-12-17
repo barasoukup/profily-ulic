@@ -538,6 +538,7 @@
  "credits.aiKerbs": "bordillos de la calzada: modelo de IA entrenado con los mapas de superficies {who}",
  "credits.asOf": "a fecha de {date}",
  "credits.canton": "cantón {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "modificado",
  "credits.what.asBuiltSurvey": "levantamiento de obra ejecutada",
  "credits.what.benches": "bancos",

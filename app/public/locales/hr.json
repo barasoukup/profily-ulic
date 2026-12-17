@@ -538,6 +538,7 @@
  "credits.aiKerbs": "rubnjaci kolnika: AI model treniran na kartama površina {who}",
  "credits.asOf": "stanje {date}",
  "credits.canton": "kanton {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "izmijenjeno",
  "credits.what.asBuiltSurvey": "izmjera izvedenog stanja",
  "credits.what.benches": "klupe",

@@ -538,6 +538,7 @@
  "credits.aiKerbs": "kørebanens kantsten: AI-model trænet på fladekort {who}",
  "credits.asOf": "pr. {date}",
  "credits.canton": "kanton {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "ændret",
  "credits.what.asBuiltSurvey": "opmåling efter udførelse",
  "credits.what.benches": "bænke",

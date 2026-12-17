@@ -45,10 +45,11 @@ import * as de from "./sources/de.js";
 import * as us from "./sources/us.js";
 import * as ca from "./sources/ca.js";
 import * as nz from "./sources/nz.js";
+import * as au from "./sources/au.js";
 import { landsAt, beRegionsAt } from "./regions.js";
 
 // The files in the order of the map's layers (the one drawn first is the lowest).
-const FILES = [cz, sk, at, ch, nl, lu, be, pl, fr, cy, it, ee, si, fi, dk, mt, mc, es, pt, de, us, ca, nz];
+const FILES = [cz, sk, at, ch, nl, lu, be, pl, fr, cy, it, ee, si, fi, dk, mt, mc, es, pt, de, us, ca, nz, au];
 const ORTHO = FILES.flatMap((f) => f.sources);
 // The sources a cut may ask the lanes of, by id.
 export const SOURCES = Object.fromEntries(ORTHO.filter((s) => s.lanes !== false).map((s) => [s.id, s]));

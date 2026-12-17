@@ -24,3 +24,8 @@ export const NZ_LINZ_KEY = "";
 // Mapillary client token (street photos where Mapy.com has no panoramas; app/mapillary.js). Filled by the deploy workflow
 // from the repository variable MAPILLARY_TOKEN; locally from config.local.js. Empty: no street photo button there.
 export const MAPILLARY_TOKEN = "";
+
+// Mapbox public token (pk.…; the satellite background where the app has no orthophoto, Melbourne; Bára 17. 12. 2026). Filled by
+// the deploy workflow from the repository variable MAPBOX_TOKEN; locally from config.local.js. Shown in the page by design: on
+// Mapbox's account it is limited to the site's addresses. Only a background to look at: Mapbox's terms forbid reading data off it.
+export const MAPBOX_TOKEN = "";

@@ -538,6 +538,7 @@
  "credits.aiKerbs": "ajoradan reunakivet: tekoälymalli, joka on opetettu pintakartoilla {who}",
  "credits.asOf": "tilanne {date}",
  "credits.canton": "kantoni {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "muokattu",
  "credits.what.asBuiltSurvey": "toteutusmittaus",
  "credits.what.benches": "penkit",

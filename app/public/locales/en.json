@@ -538,6 +538,7 @@
  "credits.aiKerbs": "carriageway kerbs: an AI model trained on the surface maps {who}",
  "credits.asOf": "as of {date}",
  "credits.canton": "canton of {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "modified",
  "credits.what.asBuiltSurvey": "as-built survey",
  "credits.what.benches": "benches",

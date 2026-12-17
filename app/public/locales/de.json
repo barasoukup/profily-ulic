@@ -538,6 +538,7 @@
  "credits.aiKerbs": "Fahrbahnränder: KI-Modell, trainiert auf den Flächenkarten {who}",
  "credits.asOf": "Stand {date}",
  "credits.canton": "Kanton {canton}",
+ "credits.improveThisMap": "Diese Karte verbessern",
  "credits.modified": "bearbeitet",
  "credits.what.asBuiltSurvey": "Bestandsvermessung",
  "credits.what.benches": "Bänke",

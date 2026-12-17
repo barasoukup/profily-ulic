@@ -538,6 +538,7 @@
  "credits.aiKerbs": "úttestszegélyek: felületi térképeken tanított MI-modell {who}",
  "credits.asOf": "állapot: {date}",
  "credits.canton": "{canton} kanton",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "módosítva",
  "credits.what.asBuiltSurvey": "megvalósulási felmérés",
  "credits.what.benches": "padok",

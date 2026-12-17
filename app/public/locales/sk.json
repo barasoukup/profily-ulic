@@ -538,6 +538,7 @@
  "credits.aiKerbs": "obrubníky vozovky: model AI učený na mapách povrchov {who}",
  "credits.asOf": "stav {date}",
  "credits.canton": "kanton {canton}",
+ "credits.improveThisMap": "Vylepšiť túto mapu",
  "credits.modified": "upravené",
  "credits.what.asBuiltSurvey": "porealizačné zameranie",
  "credits.what.benches": "lavičky",

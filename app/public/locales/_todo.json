@@ -1,10 +1,12 @@
 {
  "bg": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "da": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "de": [
@@ -13,66 +15,82 @@
  ],
  "el": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "es": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "et": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "fi": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "fr": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "ga": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "hr": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "hu": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "it": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "lt": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "lv": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "mt": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "nl": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "pl": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "pt": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "ro": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "sk": [
@@ -81,10 +99,12 @@
  ],
  "sl": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "sv": [
   "country.au.tramPlatform",
+  "credits.improveThisMap",
   "profile.parkingPeakBus"
  ]
 }

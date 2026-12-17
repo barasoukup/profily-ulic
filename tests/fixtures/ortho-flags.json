@@ -4,6 +4,9 @@
    "fallback": "at19"
   },
   "at19": {},
+  "au_mapbox": {
+   "key": "function"
+  },
   "be-vl": {
    "blank": true
   },

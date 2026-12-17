@@ -6,7 +6,7 @@
 // the environment variable of the same name, else config.local.js. Never logged; empty: the service is not asked
 // (lanes-ortho.js: the estimate from OSM, said so). New Zealand's LINZ Basemaps key (1. 12. 2026, the aerial imagery; repository
 // variable NZ_LINZ_KEY, locally config.local.js NZ_LINZ_KEY), the same way.
-import { DK_DATAFORDELER_KEY, NZ_LINZ_KEY } from "./config.js";
+import { DK_DATAFORDELER_KEY, NZ_LINZ_KEY, MAPBOX_TOKEN } from "./config.js";
 
 const local = typeof location !== "undefined" && ["localhost", "127.0.0.1"].includes(location.hostname);
 const node = typeof location === "undefined";
@@ -19,3 +19,8 @@ export const setDkOrthoKey = (v) => { dkOrtho = v || ""; };
 let nzLinz = await read("NZ_LINZ_KEY", NZ_LINZ_KEY);
 export const nzLinzKey = () => nzLinz;
 export const setNzLinzKey = (v) => { nzLinz = v || ""; };
+// Mapbox's public token (17. 12. 2026, the satellite background where there is no orthophoto: ortho/sources/au.js; repository variable
+// MAPBOX_TOKEN, locally config.local.js MAPBOX_TOKEN), the same way. Limited to the site's addresses on Mapbox's account.
+let mapbox = await read("MAPBOX_TOKEN", MAPBOX_TOKEN);
+export const mapboxToken = () => mapbox;
+export const setMapboxToken = (v) => { mapbox = v || ""; };

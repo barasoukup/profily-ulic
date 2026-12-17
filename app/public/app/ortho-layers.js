@@ -10,7 +10,8 @@
 //   map.bounds rings (the area's own, so that its credit shows only where the view reaches it: creditCities), box (the record's box),
 //              extent (the points' box of all its states, no rings); map.always  a layer without its area's rings (ČÚZK, Brno)
 //   map.format png (the box asked as a PNG), suffix (added to it), jpegInside (a tile wholly inside is a JPEG), retry (a failed tile once
-//              more), minZoom, maxNativeZoom, tms, attribution (its own words; else the credit of the record)
+//              more), minZoom, maxNativeZoom (of the map), tms, tileSize (512: a tile of the service covers four of the map, asked a level lower),
+//              attribution (its own words; else the credit of the record)
 import { MAP_LAYERS, urlOf, landAt, landsAt } from "../lanes-ortho.js";
 import { tileTemplate } from "../ortho/service.js";
 import { orthoCredit } from "../ortho/credit.js";
@@ -93,6 +94,7 @@ const bboxUrlOf = (entry, m) => {
 };
 const optionsOf = (entry, m, area) => ({
   maxZoom: m.maxZoom ?? 21, ...(m.minZoom && { minZoom: m.minZoom }), ...(m.maxNativeZoom && { maxNativeZoom: m.maxNativeZoom }), ...(m.tms && { tms: true }),
+  ...(m.tileSize && { tileSize: m.tileSize, zoomOffset: -Math.log2(m.tileSize / 256) }),
   [m.late ? "cityAttribution" : "attribution"]: m.attribution ?? orthoCredit(entry, true), ...(area.bounds && { bounds: area.bounds }),
 });
 const KINDS = {

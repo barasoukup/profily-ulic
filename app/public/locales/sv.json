@@ -538,6 +538,7 @@
  "credits.aiKerbs": "körbanans kantstenar: AI-modell tränad på ytkartor {who}",
  "credits.asOf": "per {date}",
  "credits.canton": "kantonen {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "bearbetat",
  "credits.what.asBuiltSurvey": "efterinmätning",
  "credits.what.benches": "bänkar",

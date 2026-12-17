@@ -538,6 +538,7 @@
  "credits.aiKerbs": "sõidutee äärekivid: tehisintellekti mudel, mis on õpetatud pinnakatete kaartidega {who}",
  "credits.asOf": "seisuga {date}",
  "credits.canton": "kanton {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "muudetud",
  "credits.what.asBuiltSurvey": "teostusmõõdistus",
  "credits.what.benches": "pingid",

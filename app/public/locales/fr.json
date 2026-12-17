@@ -538,6 +538,7 @@
  "credits.aiKerbs": "bordures de chaussée : modèle d’IA entraîné sur les plans des surfaces {who}",
  "credits.asOf": "état au {date}",
  "credits.canton": "canton {canton}",
+ "credits.improveThisMap": "Improve this map",
  "credits.modified": "modifié",
  "credits.what.asBuiltSurvey": "levé de récolement",
  "credits.what.benches": "bancs",

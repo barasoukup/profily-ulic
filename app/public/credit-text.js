@@ -70,6 +70,9 @@ export const CR = {
   // New Zealand (1. 12. 2026): LINZ Basemaps (CC BY 4.0, "Sourced from LINZ") and Wellington City Council's kerb lines (CC BY 4.0 by
   // the catalogue data.govt.nz; evaluation/new-zealand/SOURCES.md).
   "credits.orthophotoLinzBasemaps": () => cr(W("orthophoto"), "Toitū Te Whenua LINZ", { detail: ["LINZ Basemaps"], note: ["CC BY 4.0"] }),
+  // Australia (17. 12. 2026): Mapbox Satellite only as the map's background (ortho/sources/au.js), its credit as Mapbox's attribution
+  // guide asks of Leaflet: the logo, "© Mapbox", "© Maxar" and the link to improve the map.
+  "credits.satelliteMapbox": () => `<a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener" class="mapbox-logo" aria-label="Mapbox"></a> <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">© Mapbox</a> <a href="https://www.maxar.com/" target="_blank" rel="noopener">© Maxar</a> <a href="https://apps.mapbox.com/feedback/" target="_blank" rel="noopener">${t("credits.improveThisMap")}</a>`,
   "credits.kerbLinesWellingtonCity": () => cr(W("carriagewayEdges"), "Wellington City Council", { detail: ["Kerb"], note: ["CC BY 4.0"] }),
   "credits.parkingChristchurchCityCouncil": () => cr(W("parking"), "Christchurch City Council", { detail: ["On-street parking"], note: ["CC BY 4.0"] }),
   "credits.orthophotoMassgisBureauGeographic": () => cr(W("orthophoto"), "MassGIS (Bureau of Geographic Information)", { year: 2025 }),
