@@ -101,6 +101,8 @@ export function insertTrees(segs, trees, parked = [], unknownWalk = false) {
       continue;
     }
     if (host?.type === "parking") { parked.push({ kind: "tree", t, along: 0, parked: true }); continue; }
+    // On a dividing strip (a bed of mulch in Melbourne, Gatehouse Street) it stands as an item too. ?off=mediantree: left out.
+    if (host?.type === "median" && host.e - host.s >= WALK_REST && !ORTHO_P.off?.has("mediantree")) { parked.push({ kind: "tree", t, along: 0 }); continue; }
     if (!host || !(WALK.has(host.type) || (unknownWalk && zoneSurface(host)))) continue;
     const s = Math.max(host.s, t - TREE_STRIP / 2), e = Math.min(host.e, t + TREE_STRIP / 2);
     // Leftover sidewalk slivers under 0.5 m join the tree strip.

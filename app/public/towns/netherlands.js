@@ -48,10 +48,19 @@ const KIND = {
   // lawn with trees between the parking and the sidewalk); unpaved land without the kind stays paving (the orthophoto judge:
   // no better as green). ?off=bareland: paving.
   onbegroeidterreindeel: (p) => (p.fysiek_voorkomen === "erf" ? 603
-    : p.fysiek_voorkomen === "onverhard" && p.plus_fysiek_voorkomen === "zand" && !ORTHO_P.off?.has("bareland") ? 401 : 1003),
+    : bgtLoose(p) === "sand" && !ORTHO_P.off?.has("bareland") ? 401 : 1003),
   waterdeel: () => 501,
   pand: () => 601,
 };
+// The loose ground of an area (types.js LOOSE) by its look and kind: sand (Amsterdam writes it as the look), bark, else unpaved;
+// "half paved" is fine gravel but for grass pavers. Sand is drawn as sand only where the orthophoto shows no grass on it
+// (estimate-info.js sandByImage).
+const LOOSE_KIND = { zand: "sand", boomschors: "bark" };
+export function bgtLoose(p) {
+  const look = p?.fysiek_voorkomen, kind = p?.plus_fysiek_voorkomen;
+  if (look === "zand") return "sand";
+  return /^(onverhard|half verhard)$/.test(look || "") && kind !== "grasklinkers" ? LOOSE_KIND[kind] || "unpaved" : null;
+}
 export const bgtCode = (layer, p) => KIND[layer]?.(p || {}) ?? null;
 
 // One request a box and layer (a cut moved a little asks the same box again), kept for the session, at most 30 boxes.
@@ -108,7 +117,8 @@ export function bgtFeatures(got, cx, cy, tags) {
       // in it is a tram's bed.
       const tram = name === "wegdeel" && (p.functie === "OV-baan" || p.functie === "spoorbaan") && trams.some((line) => line.some(([x, y]) => inside(rings, x, y)));
       if (tram) code = 705;
-      features.push({ attributes: { code, ...(tram ? { ANY_TRAM: 1 } : {}), ...(p.fysiek_voorkomen === "erf" ? { PLOT: 1 } : {}) }, geometry: { rings } });
+      const loose = bgtLoose(p);
+      features.push({ attributes: { code, ...(loose && { LOOSE: loose }), ...(tram ? { ANY_TRAM: 1 } : {}), ...(p.fysiek_voorkomen === "erf" ? { PLOT: 1 } : {}) }, geometry: { rings } });
     }
   }
   return { features };

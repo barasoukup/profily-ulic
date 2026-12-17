@@ -28,7 +28,7 @@ export function runsAlong(layers, c) {
     const code = codeOf(f.attributes || {});
     if (!code || !f.geometry?.rings?.length) continue;
     const rings = f.geometry.rings.map((r) => r.map(P)), xs = rings.flat();
-    polys.push({ code: code[0], prio: code[1], lot: code[2], rings, box: [Math.min(...xs.map((p) => p[0])), Math.min(...xs.map((p) => p[1])), Math.max(...xs.map((p) => p[0])), Math.max(...xs.map((p) => p[1]))] });
+    polys.push({ code: code[0], prio: code[1], lot: code[2], loose: code[3], rings, box: [Math.min(...xs.map((p) => p[0])), Math.min(...xs.map((p) => p[1])), Math.max(...xs.map((p) => p[0])), Math.max(...xs.map((p) => p[1]))] });
   }
   polys.sort((a, b) => a.prio - b.prio);
   const runs = [];
@@ -36,7 +36,7 @@ export function runsAlong(layers, c) {
     const x = c.dir[0] * (t + STEP / 2), y = c.dir[1] * (t + STEP / 2);
     const p = polys.find((q) => x >= q.box[0] && x <= q.box[2] && y >= q.box[1] && y <= q.box[3] && inside(q.rings, x, y));
     const code = p ? p.code : 401, last = runs.at(-1);
-    if (last && last.code === code && !last.lot === !p?.lot) last.e = t + STEP; else runs.push({ code, s: t, e: t + STEP, ...(!p && { gap: true }), ...(p?.lot && { lot: true }) });
+    if (last && last.code === code && !last.lot === !p?.lot && last.loose === p?.loose) last.e = t + STEP; else runs.push({ code, s: t, e: t + STEP, ...(!p && { gap: true }), ...(p?.lot && { lot: true }), ...(p?.loose && { loose: p.loose }) });
   }
   return runs;
 }
@@ -253,7 +253,7 @@ export function planimetricCut(d, answers, osmElements, bbox, tags = null, { way
   const junction = !!at && (at.features || []).some((f) => d.junction.test(f.attributes || {}) && f.geometry?.rings
     && inside(f.geometry.rings.map((r) => r.map(([lon, lat]) => [(lon - c.lon0) * c.kx, (lat - c.lat0) * c.ky])), 0, 0));
   const back = ([x, y]) => [x / c.kx + c.lon0, y / c.ky + c.lat0];
-  const features = runs.map((r) => ({ attributes: { code: r.code, ...(r.medianGap && { MEDIAN_GAP: 1 }), ...(r.carvedTrack && { CARVED_TRACK: 1 }), ...(r.fromOsm && { FROM_OSM: 1 }), ...(d.gapsGuessed && r.gap && { GAP: 1 }), ...(r.orient && { ORIENT: r.orient }) }, geometry: { rings: [[[r.s, -1], [r.e, -1], [r.e, 1], [r.s, 1], [r.s, -1]]
+  const features = runs.map((r) => ({ attributes: { code: r.code, ...(r.medianGap && { MEDIAN_GAP: 1 }), ...(r.carvedTrack && { CARVED_TRACK: 1 }), ...(r.fromOsm && { FROM_OSM: 1 }), ...(d.gapsGuessed && r.gap && { GAP: 1 }), ...(r.loose && { LOOSE: r.loose }), ...(r.orient && { ORIENT: r.orient }) }, geometry: { rings: [[[r.s, -1], [r.e, -1], [r.e, 1], [r.s, 1], [r.s, -1]]
     .map(([t, u]) => back([c.dir[0] * t + street[0] * u, c.dir[1] * t + street[1] * u]))] } }));
   return { features, junction, ...more };
 }

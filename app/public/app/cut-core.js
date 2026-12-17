@@ -16,7 +16,7 @@ import { markPeakBus } from "../derive/peak-bus.js";
 import { busBaysByTag, busStopsAcross } from "../derive/bus-bay.js";
 import { hatchMatters } from "../derive/lanes.js";
 import { restoreCycleLanes, moveKerbsOut } from "../derive/squeeze.js";
-import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
+import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, sandByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
 import { aiCut, hatchMetres, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
 import { markZones } from "../zones.js";
@@ -309,6 +309,7 @@ async function readSources(cx) {
   const laneImg = li.status === "fulfilled" ? li.value : null;
   // A map's gaps between two roadways, a median or a lawn by the orthophoto (towns/planimetrics.js gapsBetweenRoads; Toronto).
   const medianGreen = medianGapsByImage(polys, dir, laneImg?.st);
+  sandByImage(polys, dir, laneImg?.st); // the map's sand, a lawn or bare (the Netherlands)
   // The same image tells grass from paving beside a roadway read from the DTM's lines (derive.js linePieces).
   const args = { center: [0, 0], dir, half, polys, osm, frame, way: near.way, tracks, parking, lines, parcels, reach: cx.reach, inZps, ortho, lanesImage: laneImg?.st, roadOnPath: !!city.roadOnPath, noParkGuess: !country.parkGuess || flag("lawparking") === "0" || (m.status === "fulfilled" && !!m.value?.noParkGuess && !NO_MAP),
     osmParkGive: !ORTHO_P.off?.has("mapfill"),

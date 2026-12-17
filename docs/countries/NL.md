@@ -42,6 +42,14 @@ Ortofoto PDOK Luchtfoto `Actueel_orthoHR` (8 cm, WMTS z21 `{z}/{x}/{y}`, `lanes-
   (`?off=bareland`, oprava návštěvníka, Binnenhof): 271 cílených bodů (`evaluation/netherlands/bare-land/`), 257 řezů,
   změněných 62, soudce z ortofota lépe 37, hůř 14, stejně 6, nejisté 5; z toho řezy, na kterých se pravidlo nevybíralo,
   lépe 14, hůř 5, nejisté 2. Ostatní druhy „onverhard“ zůstávají zpevněné (lépe 7, hůř 8).
+  **Sypké povrchy** (Bára 17. 12. 2026, `?off=looseground`): kůra (`boomschors`), písek (`zand`, v Amsterdamu i jako vzhled) a
+  ostatní „onverhard“ a „half verhard“ (nezpevněné) jsou povrch dílu (`segment.permeable` `bark`, `sand`, `unpaved`). Písek se
+  kreslí jen tam, kde je na ortofotu holý (`ortho/estimate-info.js sandByImage`: světlý, pískový, skoro bez zeleně); jinde
+  zůstává zeleň. Chodník, plocha a zeleň se na hranici takového povrchu rozdělí, když má každý kus aspoň 1 m (kontrola Fable:
+  dřív se celý díl bral podle většiny a zmizela dlažba v Hamburku i živé ploty kolem písku). Měření s Hamburkem a Helsinkami
+  (`bare-land/points.json`, `points-loose.json`): 335 řezů, 86 změněných (povrch, rozdělení dílu, zeleň → písek; jinak široký
+  jen 1, Sint Benedictusstraat končí dřív); soudce lépe 9, hůř 1, stejně 69, nejisté 7 (povrch pod stromy a ve stínu z fotky
+  nepozná).
 - **Budovy** z BAG (rok, využití) a 3D BAG (podlaží, střecha) podle bodu fasády; bez paneláků.
 - **Sítě pod zemí** v Amsterdamu (`site.js`): stoky Waternetu s průměrem (obvyklá hloubka) a kabely veřejného
   osvětlení s hloubkou.

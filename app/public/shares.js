@@ -4,6 +4,7 @@
 // open to cyclists, the lane with a tram. Where cyclists are only let in (a sidewalk open to them, a
 // lane with sharrows) the part counts for walking or cars alone.
 import { t } from "./i18n.js";
+import { LOOSE } from "./types.js";
 
 export const SHARE_GROUPS = [
   { key: "pesi", label: t("shares.walking"), color: "#cbb89a" },
@@ -58,7 +59,7 @@ function surfaceOf(s) {
   if (OTHER.has(s.type)) return "jine";
   if (s.type === "railway") return "castecne"; // a gravel bed lets the rain through
   if (s.type === "tramway") return ["grass", "gravel"].includes(s.bed) ? "propustne" : "nepropustne";
-  if (s.permeable === "unpaved") return "propustne";
+  if (LOOSE[s.permeable]) return "propustne";
   if (s.permeable) return "castecne";
   return "nepropustne";
 }

@@ -51,7 +51,7 @@ test("Melbourne: druhy mapy povrchů", () => {
   assert.equal(code("Road Channel", "1 Row Bluestone Pitcher"), 701, "žlábek patří k vozovce");
   assert.equal(code("Road Footway", "Bluestone Paver"), 702);
   assert.equal(code("Road Median", "Turf"), 401);
-  assert.equal(code("Road Median", "Granitic Gravel"), 401);
+  assert.equal(code("Road Median", "Granitic Gravel"), 9950);
   assert.equal(code("Road Median", "HMA"), 9950);
   assert.equal(code("Road Tram Formation", "Concrete"), 705);
   assert.equal(code("Něco jiného"), undefined);
@@ -192,4 +192,14 @@ test("strom na úzkém jediném chodníku stojí na něm, na širokém má pás"
 test("Melbourne: proužek za dělicí obrubou je cyklostezka, dotazy na mřížce", () => {
   assert.equal(show(M.kerbedTracks(M.kerbs(runs([705, 6], [701, 3.6], [-1, 0.3], [701, 1.4], [-1, 0.3], [702, 4])))), "705:6 701:3.6 9950:0.3 703:1.4 702:4.3");
   assert.equal(snapBox("144.96012,-37.81031,144.96110,-37.80990"), snapBox("144.96020,-37.81020,144.96115,-37.80995"));
+});
+
+test("Melbourne: štěrk a mulč jsou volné povrchy, trávník zeleň", () => {
+  const code = (type, surfacematerial) => M.streetCode({ type, surfacematerial });
+  assert.deepEqual([code("Road Median", "Granitic Gravel")[0], code("Road Median", "Granitic Gravel")[3]], [9950, "unpaved"]);
+  assert.deepEqual([code("Road Nature Strip", "Mulch")[0], code("Road Nature Strip", "Mulch")[3]], [1003, "bark"]);
+  assert.deepEqual(code("Road Nature Strip", "Turf"), [401, 2]);
+  assert.equal(code("Road Footway", "Crushed Rock")[3], "unpaved");
+  const r = M.kerbs([{ code: 701, s: 0, e: 3 }, { code: -1, s: 3, e: 3.2 }, { code: 9950, s: 3.2, e: 6, loose: "unpaved" }, { code: 9950, s: 6, e: 7 }, { code: 701, s: 7, e: 10 }]);
+  assert.deepEqual(r.map((x) => [x.code, x.s, x.e, x.loose]), [[701, 0, 3, undefined], [9950, 3, 6, "unpaved"], [9950, 6, 7, undefined], [701, 7, 10, undefined]]);
 });

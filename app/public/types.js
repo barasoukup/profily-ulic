@@ -9,6 +9,7 @@ import { t, ucfirst } from "./i18n.js";
 const ZONE_NAMES = { home: () => t("app.zoneHome"), shared: () => t("app.zoneShared"), pedestrian: () => t("app.zonePedestrian") };
 const ZONE_PARTS = new Set(["lane", "sharrow_lane", "access_road"]);
 export const partLabel = (s) => (s?.hatched ? t("types.hatchedArea") : s?.bay && s.type === "bus" ? t("types.busBay")
+  : s?.type === "paved_area" && LOOSE[s.permeable] ? LOOSE[s.permeable].label
   : ZONE_NAMES[s?.zone] && ZONE_PARTS.has(s.type) ? ZONE_NAMES[s.zone]() : TYPES[s?.type]?.label || s?.type);
 export const TYPES = {
   sidewalk: { label: t("common.sidewalk"), color: "#d6d1c4", raised: true, sprite: "people" },
@@ -77,7 +78,14 @@ export const UNDER_TYPES = ["shared_space", "green", "tree_row", "front_garden",
 // The paved parts that may be permeable (segment.permeable): true for permeable paving (joints, porous paving;
 // 5.1.2), "unpaved" for an unpaved surface (fine gravel, compacted earth, woodchips…: no paving at all, but the
 // rain soaks in too; Bára 12. 11. 2026).
-export const SURFACES = { "": t("types.ordinary"), true: t("types.permeablePaving"), unpaved: t("types.unpavedFineGravelCompacted") };
+// The loose grounds (Bára 17. 12. 2026: sand and bark beside fine gravel): label: the name of a paved area of it, short: after
+// another part's name, bed and dot: its drawing (draw/ground.js). What the surface maps say: an attribute LOOSE of their areas.
+export const LOOSE = {
+  unpaved: { label: t("types.unpavedArea"), short: t("profile.unpaved"), bed: "#cdbf9f", dot: "#8e8170" },
+  sand: { label: t("types.looseSand"), short: t("profile.looseSand"), bed: "#ecd79a", dot: "#cfb470" },
+  bark: { label: t("types.looseBark"), short: t("profile.looseBark"), bed: "#a5754c", dot: "#6f4a2d" },
+};
+export const SURFACES = { "": t("types.ordinary"), true: t("types.permeablePaving"), unpaved: t("types.unpavedFineGravelCompacted"), sand: t("types.sandSurface"), bark: t("types.barkSurface") };
 // (Fable: an unpaved shoulder, access road or dividing strip could not be marked.)
 export const PERMEABLE_TYPES = ["shared_space", "sidewalk", "sidewalk_bikes", "shared_path", "paved_area", "parking", "outdoor_seating", "cycle_track", "shoulder", "access_road", "median"];
 

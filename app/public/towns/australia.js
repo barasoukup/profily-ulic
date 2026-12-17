@@ -44,16 +44,19 @@ const polygons = memory();
 const ask = (id, bbox) => polygons(`${id} ${snapBox(bbox)}`, async () => esriOf(id, await getJSON(melbourneUrl(id, snapBox(bbox)), { quota: true })));
 
 // The map's kinds. The kerb (about 15 cm, KERB till kerbs below gives it to what stands behind it) and the channel (the gutter,
-// part of the roadway). A strip of grass, plants or loose gravel is green, a paved median the median.
+// part of the roadway). A strip of grass or plants is green, a paved median the median. Loose ground (types.js LOOSE) is
+// fine gravel or bark on a median, a strip or a footway: Lygon Street's median of granitic gravel. ?off=looseground: such a strip green.
 const KERB = -1;
 const SOFT = /turf|plants|mulch|unmade|gravel|crushed rock/i;
+const LOOSE_KIND = [[/gravel|crushed rock/i, "unpaved"], [/mulch/i, "bark"]];
+const looseOf = (material) => (off("looseground") ? undefined : LOOSE_KIND.find(([re]) => re.test(material))?.[1]);
 export function streetCode(a) {
-  const soft = SOFT.test(a.surfacematerial || "");
+  const loose = looseOf(a.surfacematerial || ""), soft = !loose && SOFT.test(a.surfacematerial || ""), ground = loose ? [undefined, loose] : [];
   switch (a.type) {
     case "Road Carriageway": case "Road Arterial": case "Road Channel": return [701, 4];
-    case "Road Footway": return [702, 3];
-    case "Road Median": return [soft ? 401 : 9950, 2];
-    case "Road Nature Strip": return [/resin/i.test(a.surfacematerial || "") ? 702 : 401, 2];
+    case "Road Footway": return [702, 3, ...ground];
+    case "Road Median": return [soft ? 401 : 9950, 2, ...ground];
+    case "Road Nature Strip": return [loose ? 1003 : /resin/i.test(a.surfacematerial || "") ? 702 : 401, 2, ...ground];
     case "Road Tram Formation": return [705, 2];
     case "Road Kerb": case "Road Kerb & Or Channel": return [KERB, 1];
     default: return null;
@@ -62,7 +65,7 @@ export function streetCode(a) {
 // Each kerb to its neighbour that is no roadway; one with a roadway on both sides (a separator) is a median from 0.2 m.
 // (The runs changed in place; neighbours of one code made one.)
 function joined(runs) {
-  for (let i = runs.length - 1; i > 0; i--) if (runs[i].code === runs[i - 1].code) { runs[i - 1].e = runs[i].e; if (!runs[i].gap) delete runs[i - 1].gap; runs.splice(i, 1); }
+  for (let i = runs.length - 1; i > 0; i--) if (runs[i].code === runs[i - 1].code && runs[i].loose === runs[i - 1].loose) { runs[i - 1].e = runs[i].e; if (!runs[i].gap) delete runs[i - 1].gap; runs.splice(i, 1); }
   return runs;
 }
 const isRoad = (r) => r?.code === 701;
@@ -73,6 +76,7 @@ export function kerbs(runs) {
     const behind = near.find((x) => !isRoad(x) && x.code !== 705) || near.find((x) => !isRoad(x));
     r.code = behind ? behind.code : r.e - r.s >= 0.2 ? 9950 : 701;
     if (behind?.gap) r.gap = true;
+    if (behind?.loose) r.loose = behind.loose;
   });
   return joined(runs);
 }
@@ -106,7 +110,7 @@ export function islandTracks(runs, tracks) {
     const r = runs[i], w = r ? r.e - r.s : 0;
     if (w < TRACK[0] || w > TRACK[1]) continue;
     const island = (k) => [401, 9950].includes(runs[i + k]?.code) && runs[i + k].e - runs[i + k].s <= ISLAND_MAX && isRoad(runs[i + 2 * k]);
-    if (island(1) || island(-1)) r.code = 703;
+    if (island(1) || island(-1)) { r.code = 703; delete r.loose; }
   }
   return runs;
 }

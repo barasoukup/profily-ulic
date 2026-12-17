@@ -9,12 +9,13 @@ const GRAVEL_BED = "#cdbf9f";
 const GRAVEL_DOT = "#8e8170";
 export const TOPSOIL = "#7a5f43";
 export const SOIL_PARTS = new Set(["green", "tree_row", "front_garden", "swale"]);
-export function drawPermeable(g, x, w, top, unpaved) {
-  el("rect", { x, y: top, width: w, height: GROUND + 60 - top, fill: GRAVEL_BED }, g);
-  for (let v = top + (unpaved ? 5 : 32); v < GROUND + 56; v += 8) {
-    for (let u = x + 4 + ((v / 8) % 2) * 4; u < x + w - 3; u += 9) el("circle", { cx: u, cy: v, r: unpaved ? 1.8 : 2.2, fill: GRAVEL_DOT }, g);
+// loose: the loose ground (types.js LOOSE: gravel, sand, bark) all through, none for paving.
+export function drawPermeable(g, x, w, top, loose) {
+  el("rect", { x, y: top, width: w, height: GROUND + 60 - top, fill: loose?.bed || GRAVEL_BED }, g);
+  for (let v = top + (loose ? 5 : 32); v < GROUND + 56; v += 8) {
+    for (let u = x + 4 + ((v / 8) % 2) * 4; u < x + w - 3; u += 9) el("circle", { cx: u, cy: v, r: loose ? 1.8 : 2.2, fill: loose?.dot || GRAVEL_DOT }, g);
   }
-  if (unpaved) return;
+  if (loose) return;
   el("rect", { x, y: top, width: w, height: 26, fill: "#7fae55" }, g);
   for (let u = x + 4; u < x + w - 12; u += 24) {
     el("rect", { x: u, y: top + 2, width: 14, height: 24, fill: "#b9b5ab", stroke: "#9a968b", "stroke-width": 1.5 }, g);

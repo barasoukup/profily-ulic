@@ -14,6 +14,7 @@ const ARCADE_COVER = new Set(["arcade", "colonnade", "building_arcade"]);
 const PAVERS = new Set(["grass_paver"]); // OSM surfaces of permeable paving
 // OSM surfaces of no paving (Bára: unpaved cycle paths and footways soak the rain in too).
 const UNPAVED = new Set(["unpaved", "compacted", "fine_gravel", "gravel", "pebblestone", "ground", "dirt", "earth", "mud", "sand", "woodchips", "grass"]);
+const LOOSE_SURFACE = { sand: "sand", woodchips: "bark" }; // of them those with a ground of their own
 const APRON = 1; // a paved strip narrower than this at a building's wall is its apron, not a sidewalk (m)
 const PLOT_GARDEN = 3; // a private plot at least this wide between the street and a house is its front garden, a narrower one paving (m)
 const PLOT_HOUSE = 150; // m²: the largest footprint of a family or a row house
@@ -77,6 +78,59 @@ export function describeEdges(ctx) {
   }
 }
 
+// The stretches of a part by the loose ground (types.js LOOSE) the surface map gives them (kind null: none), those under LOOSE_MIN
+// joined to a neighbour; of a green area only sand the orthophoto shows bare (ortho/estimate-info.js sandByImage).
+// ?off=looseground: as before (paving, green).
+const LOOSE_MIN = 1, LOOSE_STEP = 0.1; // m
+function looseRuns(x, at, polys) {
+  const n = Math.max(3, Math.round((x.e - x.s) / LOOSE_STEP)), runs = [];
+  for (let i = 0; i < n; i++) {
+    const [px, py] = at(x.s + ((i + 0.5) / n) * (x.e - x.s)), p = polys.find((q) => !q.osmBuilding && inside(q.rings, px, py));
+    const kind = (p?.code === 401 && !p.bare) || (x.type === "green" && p?.loose !== "sand") ? null : p?.loose || null;
+    const e = x.s + ((i + 1) / n) * (x.e - x.s), last = runs.at(-1);
+    if (last?.kind === kind) last.e = e; else runs.push({ kind, s: last?.e ?? x.s, e });
+  }
+  runs.at(-1).e = x.e;
+  const width = (r) => r.e - r.s;
+  while (runs.length > 1) {
+    const i = runs.reduce((a, r, k) => (width(r) < width(runs[a]) - 1e-6 ? k : a), 0), near = [runs[i - 1], runs[i + 1]].filter(Boolean);
+    if (width(runs[i]) >= LOOSE_MIN - 1e-6) break;
+    const into = near.sort((a, b) => width(b) - width(a))[0];
+    into.s = Math.min(into.s, runs[i].s); into.e = Math.max(into.e, runs[i].e);
+    runs.splice(i, 1);
+    for (let k = runs.length - 1; k > 0; k--) if (runs[k].kind === runs[k - 1].kind) { runs[k - 1].e = runs[k].e; runs.splice(k, 1); }
+  }
+  return runs;
+}
+// The loose grounds of the map on the parts (in place). A sidewalk, a paved area or greenery only partly of one is divided
+// (Hamburg: slabs, then a wide strip of fine gravel with the trees and bikes, then slabs; a Dutch playground between hedges); the
+// loose strip of such a sidewalk is an area beside it. Another part (parking, a cycle track) takes the ground of its most.
+const DIVIDED = new Set(["sidewalk", "paved_area", "green"]);
+function markLoose(parts, at, polys) {
+  if (ORTHO_P.off?.has("looseground") || !polys.some((p) => p.loose)) return;
+  for (let k = parts.length - 1; k >= 0; k--) {
+    const x = parts[k];
+    if (!PERMEABLE_TYPES.includes(x.type) && x.type !== "green") continue;
+    const runs = looseRuns(x, at, polys);
+    if (!runs.some((r) => r.kind)) continue;
+    if (!DIVIDED.has(x.type)) {
+      const of = (kind) => runs.reduce((a, r) => a + (r.kind === kind ? r.e - r.s : 0), 0);
+      const most = runs.map((r) => r.kind).find((kind) => kind && of(kind) > (x.e - x.s) / 2);
+      if (most) x.permeable = most;
+      continue;
+    }
+    const paved = x.type === "paved_area" || x.type === "green" || runs.length > 1;
+    parts.splice(k, 1, ...runs.map((r, i) => {
+      const y = { ...x, s: r.s, e: r.e };
+      if (r.kind) Object.assign(y, { permeable: r.kind, ...(paved && { type: "paved_area" }) });
+      // (An item stands at a fraction of its part.)
+      if (x.items) y.items = x.items.map((it) => ({ ...it, t: x.s + it.f * (x.e - x.s) })).filter(({ t }) => (i === 0 || t >= r.s) && (i === runs.length - 1 || t < r.e))
+        .map(({ t, ...it }) => ({ ...it, f: (t - r.s) / (r.e - r.s) }));
+      return y;
+    }));
+  }
+}
+
 // Phase 9: marks the parts: permeable paving, an apron instead of a sidewalk, an estimate where the map is open, a passport.
 export function markSurfaces(ctx) {
   const { withItems, edges, osm, frame, cross, at, runs, polys } = ctx;
@@ -84,7 +138,8 @@ export function markSurfaces(ctx) {
   // part's middle lies on (parking: about 300 in Czechia), or of a way crossing the part (service roads, footways,
   // paths: about 900). The only rainwater object the data show along streets.
   // Unpaved surfaces of the same (fine gravel, compacted earth…) are "unpaved".
-  const kindOf = (t) => (PAVERS.has(t?.surface) ? true : UNPAVED.has(t?.surface) ? "unpaved" : null);
+  const named = !ORTHO_P.off?.has("looseground");
+  const kindOf = (t) => (PAVERS.has(t?.surface) ? true : (named && LOOSE_SURFACE[t?.surface]) || (UNPAVED.has(t?.surface) ? "unpaved" : null));
   const surfAreas = (osm.elements || []).filter((el) => el.type === "area" && kindOf(el.tags) && el.geometry)
     .map((el) => ({ kind: kindOf(el.tags), rings: [el.geometry, ...(el.holes || [])].map((r) => r.map((g) => frame.toXY(g.lon, g.lat))) }));
   const surfWays = cross.filter((c) => kindOf(c.way.tags)).map((c) => ({ kind: kindOf(c.way.tags), t: c.t }));
@@ -94,6 +149,7 @@ export function markSurfaces(ctx) {
     const hit = surfWays.find((w) => w.t > x.s && w.t < x.e) || surfAreas.find((a) => inside(a.rings, px, py));
     if (hit) x.permeable = hit.kind;
   }
+  markLoose(withItems, at, polys);
   // A strip of paving under APRON along a building's wall (an apron, "okapový chodník") with green past it is no
   // sidewalk but a paved area (the rest of a sidewalk beside cars parked on it stays one): it is not walked along (Bára, Vysoké Mýto, Komenského: 0.70 m was warned as a
   // sidewalk below the minimum). withItems runs from the right end (edges.right) to the left one.

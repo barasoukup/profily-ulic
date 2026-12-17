@@ -40,6 +40,7 @@ Recenze 27 řezů našla pět vad, které bránily nasazení; všechny se potvrd
 | Třetí tramvaj vedle tělesa | Collins Street | `?off=bedshift` |
 
 Sdílené změny dohromady (`tools/measure_change.mjs`, všech pět vypínačů naráz): 673 řezů ve třech vzorcích beze změny, kontrolní sada stejná jako u výchozího commitu.
+Po sloučení s `main` (c28b5cb4) přeměřeno se stejným výsledkem. `?off=mediantree` (strom na dělicím pásu stojí na něm, dřív se vynechal) změnil 3 řezy ze 673, v každém jen přibyl strom z dat (Vídeň, Lucemburk, Remich).
 Vzorky nemají žádný řez z Nového Zélandu, Malty ani Kypru, tam `tramleft` hlídá jen test.
 
 ## Zvláštnosti Melbourne v kódu (`towns/australia.js`)
@@ -49,6 +50,7 @@ Vzorky nemají žádný řez z Nového Zélandu, Malty ani Kypru, tam `tramleft`
 - Mezera do 2 m mezi chodníkem a domem je chodník (`pavedGaps`). V centru je volná plocha u domů dlažba, pokud tam OSM nemá park nebo trávu (`forecourts`); jinde zůstává zelení, což u zpevněného dvora nemusí sedět.
 - Tramvajové těleso širší než 16 m pod středem řezu je příčná ulice, tedy křižovatka. Popis „Intersection of…“ se bere jen u vozovek: tělesa ho mají po celých blocích.
 - Kde mapa končí uprostřed ulice na hranici města, je celý řez odhad z OSM (`cutByBoundary`).
+- Štěrk (Granitic Gravel, Crushed Rock) a mulč na dělicím pásu, pásu u chodníku i na chodníku jsou volné povrchy (`LOOSE`); trávník, záhony a „Unmade“ zůstávají zelené.
 - Plochy z mezer mapy jsou označené jako odhad, ne jako změřené (`gapsGuessed`).
 - Vozovka 1,2–2,2 m mezi dělicí obrubou a chodníkem je cyklostezka (`kerbedTracks`).
 - Registr stání nepokrývá každou obrubu: kde místo nemá a OSM stání uvádí, platí OSM (`kerbRegisterOpen`).
@@ -58,4 +60,3 @@ Vzorky nemají žádný řez z Nového Zélandu, Malty ani Kypru, tam `tramleft`
 
 - Drummond Street (Carlton): trávníkový střed je v řezu rozdrobený pěšinami a u krajního pruhu vyšla cyklostezka tam, kde má OSM cyklopruh.
 - Queensberry Street u −37,8032 144,9507: u ústí uličky krajnice 8,25 m a bez chodníku na jedné straně.
-- Volné povrchy (Granitic Gravel, Crushed Rock, Mulch) se kreslí jako zeleň; převést na nové volné povrchy, až budou v hlavní větvi.

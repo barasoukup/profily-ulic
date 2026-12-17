@@ -1,5 +1,6 @@
 // From polygons to runs along the cut: classify, merge, cap and split them; the orthophoto's look of a surface.
 import { inside } from "./geometry.js";
+import { groundMeans } from "./ground-means.js";
 import { OSM_PARKING, isTskParking } from "./polygons.js";
 import { MINOR } from "./tags.js";
 
@@ -135,31 +136,13 @@ export function splitMedians(runs, cross, rails) {
 // the nearest-piece rule stays. Means over the piece, measured on 50 cuts of Kolín and Mladá Boleslav: green grass
 // G 10–14, dry grass Y 23–26, paving G 0–5, Y −1–18, brightness L 110–220 and its spread SD 2–28; the deep shade
 // of trees L 81 (Mladá Boleslav, Revoluční: no sidewalk there, Bára), their dappled shade on a verge SD 42 (Kolín, Osecká).
-const BUILT_NEAR = 30, LOOK_ALONG = 8;
+const BUILT_NEAR = 30;
 const looksGreen = (m) => m.G > 8 || (m.Y > 20 && m.D > -25);
 const looksPaved = (m) => m.G < 6 && m.Y < 19 && m.D > -25 && m.L > 100 && m.SD < 35;
-// "green", "paved" or null (no image, too narrow, unclear): the means of a piece on the orthophoto (rows along the
-// street within ±LOOK_ALONG m, its stretch of the cut less 0.25 m at each edge).
+// "green", "paved" or null by the means of a piece on the orthophoto.
 export function surfaceLook(st, rings, center, normal) {
-  if (!st?.G || !st.Y) return null;
-  let lo = Infinity, hi = -Infinity;
-  for (let t = st.t0; t <= st.t0 + st.nt * st.res; t += 0.1) {
-    if (inside(rings, center[0] + normal[0] * t, center[1] + normal[1] * t)) { lo = Math.min(lo, t); hi = Math.max(hi, t); }
-  }
-  lo += 0.25; hi -= 0.25;
-  if (!(hi - lo >= 0.3)) return null;
-  const half = st.nu / 2, rows = Math.round(LOOK_ALONG / st.res), m = { G: 0, Y: 0, D: 0, L: 0, LL: 0 };
-  let n = 0;
-  for (let i = Math.ceil((lo - st.t0) / st.res); i <= Math.floor((hi - st.t0) / st.res); i++) {
-    for (let j = Math.max(0, Math.floor(half - rows)); j < Math.min(st.nu, half + rows); j++) {
-      const k = j * st.nt + i;
-      if (Number.isNaN(st.G[k])) continue;
-      m.G += st.G[k]; m.Y += st.Y[k]; m.D += st.D[k]; m.L += st.L[k]; m.LL += st.L[k] * st.L[k]; n++;
-    }
-  }
-  if (!n) return null;
-  for (const c of "GYDL") m[c] /= n;
-  m.SD = Math.sqrt(Math.max(0, m.LL / n - m.L * m.L)); // how even its brightness is: paving even, dappled shade not
+  const m = groundMeans(st, rings, center, normal);
+  if (!m) return null;
   return looksGreen(m) ? "green" : looksPaved(m) ? "paved" : null;
 }
 // along: the way's geometry runs along the cut's direction (OSM's left is then the cut's left, +normal); after

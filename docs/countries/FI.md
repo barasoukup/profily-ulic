@@ -39,3 +39,5 @@ uvnitř obrysu domu z OSM; `?ryhti=0`); dřevěný dům jde do severských vzhle
 nejnižší doporučenou šířkou (`evaluation/finland/NORMS.md` E). Stání 3 m na směr, na chodníku zakázané. Značky
 `signs-FI/` (příloha 3 zákona 729/2018, Commons public domain; README tam). Bez paneláků, neutrální vozidla, český
 mobiliář, rakouské označníky.
+
+- Helsinky: kamenná drť, štěrk, písek, kůra (`Kuorikate`) a štěpka z `materiaali` YLRE jsou povrch dílu (`?off=looseground`, 17. 12. 2026, měření v `NL.md`).

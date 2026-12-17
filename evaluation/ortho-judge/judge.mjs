@@ -25,7 +25,9 @@ const CACHE = path.join(DATA, "..", "ortho-judge", NEW);
 fs.mkdirSync(CACHE, { recursive: true });
 
 const read = (run, id) => JSON.parse(fs.readFileSync(path.join(OUT, run, `${id}.json`), "utf8"));
-const parts = (o) => (o.existing?.segments || []).map((s) => `${s.type} ${s.width} m`).join(", ");
+// A loose ground is part of what a strip is (looseground, 17. 12. 2026); nothing is said of ordinary paving.
+const SURFACE = { unpaved: " (surface: fine gravel or compacted earth)", sand: " (surface: sand)", bark: " (surface: bark or woodchips)" };
+const parts = (o) => (o.existing?.segments || []).map((s) => `${s.type} ${s.width} m${SURFACE[s.permeable] || ""}`).join(", ");
 const edges = (o) => `end A: ${o.existing?.edges?.left}, end B: ${o.existing?.edges?.right}`;
 const span = (cut) => cut.span || cut.reach || { left: 22, right: 22 };
 // The cache of a cut is keyed by both profiles and spans too: measure_change names its run the same each time, and a changed
