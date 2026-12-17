@@ -359,13 +359,17 @@ const BUILD = {
   closed_us: async () => closedFar(await gisco("US"), US_BORDER),
   // Canada beyond Toronto's surroundings (25. 11. 2026), as the USA's: the same line at Windsor and Niagara.
   closed_ca: async () => closedFar(await gisco("CA"), CA_BORDER, 0.05, 0.02),
+  // Australia (17. 12. 2026): only the City of Melbourne (towns-au.json, buildTownsAu below), grown as Toronto so that a street along the
+  // boundary is whole; the rest of Australia is closed_au, as Canada's (no land border; without its small islands).
+  australia: () => grow(JSON.parse(fs.readFileSync(pub("towns-au.json"), "utf8")).melbourne, EDGE_M),
+  closed_au: async () => closedFar(await gisco("AU"), () => false, 0.05, 0.02),
 };
 
-// Writes states.json, states-america.json and states-oceania.json; `only`: the ids of the states to build, the others stay as they are
+// Writes states.json, states-america.json, states-oceania.json and states-australia.json; `only`: the ids of the states to build, the others stay as they are
 // in the files.
 async function buildStates(only = []) {
   // North America's and Oceania's entries have files of their own, asked for only when a cut or the map is there (app/public/late.js).
-  const FILES = [[pub("states-america.json"), /^(closed_)?(usa?|canada|ca)$/], [pub("states-oceania.json"), /^new_zealand$/], [pub("states.json"), /./]];
+  const FILES = [[pub("states-america.json"), /^(closed_)?(usa?|canada|ca)$/], [pub("states-oceania.json"), /^new_zealand$/], [pub("states-australia.json"), /^(australia|closed_au)$/], [pub("states.json"), /./]];
   const fileOf = (id) => FILES.find(([, re]) => re.test(id))[0];
   const old = only.length ? Object.assign({}, ...FILES.map(([f]) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}))) : {};
   // The order of BUILD is the order of states.json (city.js cityAt takes the first state a point lies in).
@@ -585,16 +589,21 @@ async function buildTownsCa() {
 const NZ_PBF = process.env.NZ_PBF ? new URL(`file://${process.env.NZ_PBF}`) : new URL("../data/osm/nz/new-zealand-latest.osm.pbf", import.meta.url);
 const NZ_TOWNS = { auckland: ["Auckland", "4"], wellington: ["Wellington City", "6"], christchurch: ["Christchurch City", "6"] };
 const NZ_BOX = [166, -47.8, 178.9, -34.1];
-async function buildTownsNz() {
+// The administrative boundaries of a Geofabrik extract as GeoJSON features (osmium), and a feature's outer rings.
+async function osmBoundaries(pbf) {
   const { execFileSync } = await import("node:child_process");
   const os = await import("node:os"), path = await import("node:path");
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nz-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "admin-"));
   const admin = path.join(dir, "admin.osm.pbf"), json = path.join(dir, "admin.geojsonl");
-  execFileSync("osmium", ["tags-filter", "-O", "-o", admin, fileURLToPath(NZ_PBF), "r/boundary=administrative"]);
+  execFileSync("osmium", ["tags-filter", "-O", "-o", admin, fileURLToPath(pbf), "r/boundary=administrative"]);
   execFileSync("osmium", ["export", "-O", "-f", "geojsonseq", "-o", json, admin, "--geometry-types=polygon"]);
   const feats = fs.readFileSync(json, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l.replace(/^\x1e/, "")));
   fs.rmSync(dir, { recursive: true });
-  const ringsOf = (f) => (f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates]).map((p) => p[0]);
+  return feats;
+}
+const outerRings = (f) => (f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates]).map((p) => p[0]);
+async function buildTownsNz() {
+  const feats = await osmBoundaries(NZ_PBF), ringsOf = outerRings;
   const inBox = (r) => r.every(([x, y]) => x >= NZ_BOX[0] && x <= NZ_BOX[2] && y >= NZ_BOX[1] && y <= NZ_BOX[3]);
   const state = feats.find((f) => f.properties.admin_level === "2" && f.properties["ISO3166-1"] === "NZ");
   if (!state) throw new Error("OSM: hranice Nového Zélandu nenalezena");
@@ -611,7 +620,18 @@ async function buildTownsNz() {
   fs.writeFileSync(pub("towns-nz.json"), JSON.stringify(out));
 }
 
-const TOWNS_BUILD = { cz: buildTownsCz, sk: buildTownsSk, at: buildTownsAt, eu: buildTownsEu, us: buildTownsUs, ca: buildTownsCa, nz: buildTownsNz };
+// Australia (17. 12. 2026): the City of Melbourne (the local government area, admin_level 6) of Geofabrik's Victoria into
+// app/public/towns-au.json; run before `states australia`. © OpenStreetMap contributors, ODbL.
+const AU_PBF = process.env.AU_PBF ? new URL(`file://${process.env.AU_PBF}`) : new URL("../data/osm/au/victoria-latest.osm.pbf", import.meta.url);
+async function buildTownsAu() {
+  const f = (await osmBoundaries(AU_PBF)).find((x) => x.properties.admin_level === "6" && /^(City of )?Melbourne( City)?$/.test(x.properties.name || ""));
+  if (!f) throw new Error("OSM: City of Melbourne nenalezeno");
+  const out = { melbourne: outerRings(f).map((r) => simplify(r, 0.0001)).filter((r) => r.length >= 4) };
+  console.log("melbourne", f.properties.name, out.melbourne.map((r) => r.length), "bodů");
+  fs.writeFileSync(pub("towns-au.json"), JSON.stringify(out));
+}
+
+const TOWNS_BUILD = { cz: buildTownsCz, sk: buildTownsSk, at: buildTownsAt, eu: buildTownsEu, us: buildTownsUs, ca: buildTownsCa, nz: buildTownsNz, au: buildTownsAu };
 
 // ---- regions-*.json: the regions the orthophoto, map lines and cadastres are asked by
 

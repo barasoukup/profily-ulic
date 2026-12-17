@@ -42,6 +42,7 @@ const BY_MAP = {
   cityMap: {
     dc: [part("surfaceMap", place("washington")), part("inventory", "DDOT"), bare("orthophoto"), OSM],
     toronto: [part("surfaceMap", place("toronto")), bare("orthophoto"), OSM],
+    melbourne: [part("surfaceMap", place("melbourne")), OSM],
     nyc: [part("surfaceMap", place("newyork")), bare("orthophoto"), OSM],
     sf: [part("surfaceMap", place("sanfrancisco")), OSM],
     boston: [part("surfaceMap", place("boston")), part("orthophoto", "MassGIS"), OSM],
@@ -83,6 +84,7 @@ const CZ_SERVER = ["brno", "jihlava", "most", "opava", "ostrava", "plzen", "prer
 // The short line of a city's data (the footer, a cut without a map of its own): the parts, in the order the city's data
 // are told. A town without one takes its state's (like).
 const SHORT = {
+  australia: [part("surfaceMap", place("melbourne")), OSM],
   austria: ["basemap.at", OSM], belgium: [ref("data.orthophotosRegions"), OSM], boston: [part("orthophoto", "MassGIS"), OSM],
   brno: [part("surfaceMap", place("brno")), OSM], canada: [part("surfaceMap", place("toronto")), OSM],
   czechia: [part("technicalMap", CUZK), "RÚIAN", OSM], abroad: [OSM], cyprus: [part("orthophoto", "DLS"), OSM],
@@ -121,6 +123,7 @@ const PARKING = {
 // The head of the list of widths: its template (rules.head.<kind>), the place it is for and the documents it goes by.
 const HEAD = {
   prague: ["prague"], czechia: ["pragueManual", countryName("CZ")], abroad: ["pragueManualAbroad"], monaco: ["monaco"],
+  australia: ["guidelines", "AU", "City of Melbourne, IDM, Yarra Trams"],
   austria: ["regulations", "AT", "RVS 03.02.13, Wiener Projektierungshandbuch"], belgium: ["regulationsOnly", "BE"],
   boston: ["indicative", place("boston"), "Boston Complete Streets Guidelines (2013)"], canada: ["indicativeOnly", place("toronto")],
   cyprus: ["guidelinesOnly", "CY"], denmark: ["guidelines", "DK", "vejregler"], estonia: ["regulationsOnly", "EE"],
@@ -158,6 +161,7 @@ const closedIn = (country, places) => t("cities.closed", { country: countryName(
 export const CLOSED_TEXT = {
   closed_cy: () => t("cities.closedCyprus"),
   closed_ca: () => closedIn("CA", [placeText("toronto")]),
+  closed_au: () => closedIn("AU", [placeText("melbourne")]),
   closed_us: () => closedIn("US", [
     t("cities.placeDetail", { place: placeText("washington"), detail: placeText("dc") }), placeText("newyork"), placeText("sanfrancisco"),
     t("cities.surroundingsCounties", { place: placeText("boston"), names: list(["Suffolk", "Middlesex", "Norfolk"]) }),

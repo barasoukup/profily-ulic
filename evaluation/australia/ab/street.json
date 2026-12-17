@@ -1,0 +1,1002 @@
+[
+ {
+  "at": [
+   -37.81065,
+   144.95988
+  ],
+  "new": {
+   "name": "La Trobe Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack",
+    "bike_rack"
+   ],
+   "houses": [
+    "1 NP",
+    "43 NP 2016 apartments"
+   ]
+  },
+  "old": {
+   "name": "La Trobe Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack"
+   ],
+   "houses": [
+    "1 NP",
+    "44 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.8141,
+   144.9631
+  ],
+  "new": {
+   "name": "Elizabeth Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack",
+    "bike_rack"
+   ],
+   "houses": [
+    "3 NP 1995 retail",
+    "3 NP  retail"
+   ]
+  },
+  "old": {
+   "name": "Elizabeth Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true
+   },
+   "items": [
+    "bike_rack"
+   ],
+   "houses": [
+    "3 NP",
+    "3 NP  retail"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.815,
+   144.9667
+  ],
+  "new": {
+   "name": "Swanston Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "9 NP 1932",
+    "3 NP  public"
+   ]
+  },
+  "old": {
+   "name": "Swanston Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true
+   },
+   "items": [],
+   "houses": [
+    "9 NP",
+    "3 NP  public"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.799,
+   144.9675
+  ],
+  "new": {
+   "name": "Lygon Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bench",
+    "bench",
+    "bike_rack"
+   ],
+   "houses": [
+    "2 NP",
+    "2 NP 1901 retail"
+   ]
+  },
+  "old": {
+   "name": "Lygon Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.7985,
+   144.969
+  ],
+  "new": {
+   "name": "Drummond Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bench",
+    "bench",
+    "bike_rack",
+    "outdoor_seating"
+   ],
+   "houses": [
+    "2 NP 1889 retail",
+    "2 NP 1890"
+   ]
+  },
+  "old": {
+   "name": "Drummond Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack"
+   ],
+   "houses": [
+    "3 NP  retail",
+    "3 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.795,
+   144.929
+  ],
+  "new": {
+   "name": "Gower Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bench"
+   ],
+   "houses": [
+    "2 NP 1970",
+    "? NP"
+   ]
+  },
+  "old": {
+   "name": "Gower Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bench"
+   ],
+   "houses": [
+    "2 NP",
+    "? NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.801,
+   144.953
+  ],
+  "new": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bollard",
+    "outdoor_seating"
+   ],
+   "houses": [
+    "3 NP  retail",
+    "? NP"
+   ]
+  },
+  "old": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "3 NP  retail",
+    "? NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.8205,
+   144.949
+  ],
+  "new": {
+   "name": "Collins Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack"
+   ],
+   "houses": [
+    "10 NP 2007 university",
+    "16 NP 2012 commercial"
+   ]
+  },
+  "old": {
+   "name": "Collins Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true
+   },
+   "items": [],
+   "houses": [
+    "10 NP  university",
+    "16 NP  commercial"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.8155,
+   144.9705
+  ],
+  "new": {
+   "name": "Flinders Lane",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack"
+   ],
+   "houses": [
+    "4 NP 1991 office",
+    "4 NP 1989"
+   ]
+  },
+  "old": {
+   "name": "Flinders Lane",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "4 NP  office",
+    "4 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.8085,
+   144.9665
+  ],
+  "new": {
+   "name": "Russell Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP  university",
+    "6 NP  apartments"
+   ]
+  },
+  "old": {
+   "name": "Russell Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP  university",
+    "6 NP  apartments"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.81321,
+   144.95674
+  ],
+  "new": {
+   "name": "William Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bench"
+   ],
+   "houses": [
+    "7 NP 1985",
+    "5 NP 2002 office"
+   ]
+  },
+  "old": {
+   "name": "William Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "8 NP",
+    "5 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.77825,
+   144.94111
+  ],
+  "new": {
+   "name": "Cade Way",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  },
+  "old": {
+   "name": "Cade Way",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.77879,
+   144.94354
+  ],
+  "new": {
+   "name": "Poplar Road",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "? NP"
+   ]
+  },
+  "old": {
+   "name": "Poplar Road",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "? NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.80582,
+   144.96015
+  ],
+  "new": {
+   "name": "Leicester Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "tree"
+   ],
+   "houses": [
+    "2 NP 1954",
+    "8 NP 2019 parking"
+   ]
+  },
+  "old": {
+   "name": "Leicester Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "8 NP  parking"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.79719,
+   144.9391
+  ],
+  "new": {
+   "name": "Henderson Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP 1930 industrial",
+    "2 NP 2000 industrial"
+   ]
+  },
+  "old": {
+   "name": "Henderson Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.78827,
+   144.92801
+  ],
+  "new": {
+   "name": "Maloney Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP 1992 house"
+   ]
+  },
+  "old": {
+   "name": "Maloney Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.79283,
+   144.92153
+  ],
+  "new": {
+   "name": "Graham Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack"
+   ],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  },
+  "old": {
+   "name": "Graham Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.81869,
+   144.98094
+  ],
+  "new": {
+   "name": "Jolimont Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "3 NP  office"
+   ]
+  },
+  "old": {
+   "name": "Jolimont Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "3 NP  office"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.82335,
+   144.9644
+  ],
+  "new": {
+   "name": "Fawkner Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "3 NP 2020 apartments",
+    "2 NP 1999 apartments"
+   ]
+  },
+  "old": {
+   "name": "Fawkner Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true
+   },
+   "items": [],
+   "houses": [
+    "3 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.79027,
+   144.94319
+  ],
+  "new": {
+   "name": "Flemington Road",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true
+   },
+   "items": [
+    "bench",
+    "bike_rack"
+   ],
+   "houses": [
+    "? NP",
+    "? NP"
+   ]
+  },
+  "old": {
+   "name": "Flemington Road",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "? NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.79583,
+   144.91627
+  ],
+  "new": {
+   "name": "Hobsons Road",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "3 NP 2018 apartments"
+   ]
+  },
+  "old": {
+   "name": "Hobsons Road",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "3 NP  apartments"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.82908,
+   144.96667
+  ],
+  "new": {
+   "name": "Dodds Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "3 NP",
+    "2 NP  apartments"
+   ]
+  },
+  "old": {
+   "name": "Dodds Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "3 NP",
+    "2 NP  apartments"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.79334,
+   144.93976
+  ],
+  "new": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "2 NP"
+   ]
+  },
+  "old": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.82078,
+   144.96559
+  ],
+  "new": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "hedge",
+    "hedge"
+   ],
+   "houses": [
+    "? NP",
+    "1 NP  hotel"
+   ]
+  },
+  "old": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "hedge",
+    "hedge"
+   ],
+   "houses": [
+    "? NP",
+    "1 NP  hotel"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.79787,
+   144.93355
+  ],
+  "new": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP 2003",
+    "2 NP 1970 industrial"
+   ]
+  },
+  "old": {
+   "name": "",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.79316,
+   144.95608
+  ],
+  "new": {
+   "name": "Redpath Rise",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "bike_rack"
+   ],
+   "houses": [
+    "1 NP  house",
+    "2 NP 1930 apartments"
+   ]
+  },
+  "old": {
+   "name": "Redpath Rise",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP",
+    "2 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.82233,
+   144.92672
+  ],
+  "new": {
+   "name": "Hall Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "? NP"
+   ]
+  },
+  "old": {
+   "name": "Hall Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true
+   },
+   "items": [],
+   "houses": [
+    "? NP",
+    "? NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.81879,
+   144.98926
+  ],
+  "new": {
+   "name": "Webb Lane",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP  house",
+    "3 NP"
+   ]
+  },
+  "old": {
+   "name": "Webb Lane",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "2 NP  house",
+    "3 NP"
+   ]
+  }
+ },
+ {
+  "at": [
+   -37.80303,
+   144.95068
+  ],
+  "new": {
+   "name": "Queensberry Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "auStreet": true,
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [
+    "tree"
+   ],
+   "houses": [
+    "1 NP 1930 office",
+    "2 NP 1880 retail"
+   ]
+  },
+  "old": {
+   "name": "Queensberry Street",
+   "sources": {
+    "cityMap": "melbourne",
+    "noOrtho": true,
+    "auHouse": true
+   },
+   "items": [],
+   "houses": [
+    "1 NP",
+    "2 NP"
+   ]
+  }
+ }
+]

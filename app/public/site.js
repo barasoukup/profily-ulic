@@ -69,7 +69,19 @@ const NETS = [
   // Commons, Naamsvermelding" in its catalogue). Its own loader: no ČÚZK ground model is asked. The box takes in
   // Amstelveen and Diemen too, whose networks the city does not have (no lines there).
   { id: "amsterdam", box: [4.72, 52.27, 5.08, 52.43], credit: () => networks("Gemeente Amsterdam, Waternet", "Creative Commons Naamsvermelding", W("versionNotStated")), load: amsterdamNets },
+  // Melbourne (Bára 17. 12. 2026): the city's storm drains with their size (Drainpipes, CORS, CC BY 4.0). A few have levels, in mixed
+  // units, so all at the usual depth. The sewers and the other networks belong to companies that do not publish them.
+  { id: "melbourne", box: [144.89, -37.86, 145.0, -37.77], credit: () => networks("City of Melbourne", "Drainpipes", "CC BY 4.0"), load: melbourneNets },
 ];
+const drainsUrl = ([x0, y0, x1, y1]) => `https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/drainpipes/exports/geojson?${new URLSearchParams({
+  where: `intersects(geo_shape, geom'POLYGON((${[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map((p) => p.join(" ")).join(",")}))')`, select: "geo_shape,diameter,width_mm" })}`;
+export const drainLines = (json) => (json?.features || []).map((f) => ({ kind: "kanalizace", popis: t("site.stormDrain"), profil: f.properties?.diameter || f.properties?.width_mm || null, layer: 0, verified: true,
+  paths: f.geometry?.type === "LineString" ? [f.geometry.coordinates] : f.geometry?.type === "MultiLineString" ? f.geometry.coordinates : [] }));
+async function melbourneNets(box) {
+  const r = await fetch(drainsUrl(box), { signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`Melbourne ${r.status}`);
+  return drainLines(await r.json());
+}
 // Amsterdam's WFS (GeoJSON in WGS 84, lon, lat and for sewers the height): the lines as underground() takes them.
 const AMS_WFS = "https://api.data.amsterdam.nl/v1/wfs/leidingeninfrastructuur/v1";
 async function amsterdamNets(box) {

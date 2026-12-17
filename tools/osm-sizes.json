@@ -2,6 +2,7 @@
  "note": "MB of each OSM pack on R2 (26. 11. 2026; the USA and Canada not there yet: the local packs), the weights of the days of tools/countries.mjs --day. A pack missing here weighs 50 MB. New Zealand (nz, 1. 12. 2026): estimated from its PBF (407 MB, Austria 800 MB → 278 MB), not built yet.",
  "mb": {
   "at": 278,
+  "au_mel": 7,
   "be": 296,
   "ca_on_toronto": 46,
   "ch": 183,

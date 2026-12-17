@@ -556,6 +556,16 @@ Co rozhodne Bára, je označeno **(Bára)**.
   Báře, že služba zase běží; ověřeno, vrací plochy) a Cáchy (`could not access file "$libdir/postgis-3"`) vracejí HTTP 400,
   chyba je na jejich straně; přeověřit při další kontrole.
 
+### Melbourne (17. 12. 2026, `evaluation/australia/REPORT.md`)
+- ~~Volné povrchy mapy (Granitic Gravel, Crushed Rock, Mulch) převést ze zeleně na volné povrchy.~~ 17. 12. 2026
+- Drummond Street: rozdrobený trávníkový střed, cyklostezka místo cyklopruhu OSM. Queensberry Street: krajnice 8,25 m u ústí uličky.
+- Odstřižky 0,4–1,0 m chodníku mezi kolejí a nástupištěm (Peel Street, Bourke Street), nástupiště v Bourke Street Mall široká 7,35 a 8,9 m.
+- Fotky z ulice (29 řezů, `REPORT.md`) – zbývá: Flemington Road (řez 44 m usekne vnější pás a jeho pruhy zúží), Royal Parade (stání místo šraf u cyklopruhu), Collins Street u Swanston Street (chybí cyklopruh), Exhibition Street (dělicí pás a šrafy jako krajnice 3,6 m), Victoria Street (koleje u nové zastávky moc úzké), Sims Street (odhadnuté stání bez aut).
+- Zahrádka kavárny je odhad místa, v profilu ale vypadá jako zahrádka zmapovaná v OSM.
+- Mimo hranici města chybí druhá polovina ulice: teď je celý řez odhad, lepší by byla mapa pro jednu půlku a odhad pro druhou.
+- ~~Porovnat s fotkami z ulice (Mapillary).~~ 17. 12. 2026; šířky bez ortofota nezměřil nikdo.
+- Normy: VicRoads TEM a Austroads Guide to Road Design nepřečtené (403, placené), chybí pruh BUS a jízdní pruh (`evaluation/australia/NORMS.md`).
+
 ## Státy a pravidla
 
 - Nový Zéland (1. 12. 2026, `docs/countries/NZ.md`, nasazeno 2. 12. 2026):

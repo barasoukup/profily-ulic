@@ -1,5 +1,5 @@
 // Tram and rail: track axes, beds, surfaces of beds, tram lanes, widening and carving of tram parts.
-import { city } from "../city.js";
+import { city, country } from "../city.js";
 import { inside, round } from "./geometry.js";
 import { P as ORTHO_P } from "../ortho/settings.js";
 
@@ -13,6 +13,16 @@ export const CAR_MIN = 2.5; // narrowest leftover space treated as a separate ca
 // The surface of a separate tram bed from the OSM tram ways in it: grass, gravel (ballast), asphalt or panels
 // (other paving: concrete, plates, sett); unknown → decided by bedSurfaces below, as an estimate.
 const BED_OF_SURFACE = { grass: "grass", grass_paver: "grass", gravel: "gravel", fine_gravel: "gravel", ballast: "gravel", pebblestone: "gravel", asphalt: "asphalt" };
+// The two tracks of a bed from lo to hi, [s, e, dir] each: the lower half is the way's own direction where traffic keeps right, the other
+// one where it keeps left (country.leftHand; the review of Melbourne, 17. 12. 2026). ?off=tramleft: as where it keeps right.
+export function trackPair(lo, hi) {
+  const m = (lo + hi) / 2, left = !!country.leftHand && !ORTHO_P.off?.has("tramleft");
+  return [[lo, m, left ? "backward" : "forward"], [m, hi, left ? "forward" : "backward"]];
+}
+// Does a bed carry a track each way: wider than 5 m, or from BED_TWO with two tracks of OSM or the map in it (Melbourne's axes lie 3.35 m
+// apart, its beds are 4.9 m and more: Royal Parade). ?off=bedtracks: by the width only.
+const BED_TWO = 4.5;
+export const twoTracks = (lo, hi, rails) => hi - lo > 5 || (hi - lo >= BED_TWO && rails.filter((t) => t > lo && t < hi).length >= 2 && !ORTHO_P.off?.has("bedtracks"));
 export function bedOf(cross, r) {
   const tags = cross.filter((c) => c.t > r.s - 0.3 && c.t < r.e + 0.3 && c.way.tags?.railway === "tram").map((c) => c.way.tags);
   for (const t of tags) {
@@ -100,6 +110,9 @@ const BED_SLACK = 0.25; // a rail this far beyond the bed's edge is within the d
 // A strip of bed narrower than a tram (Vienna's FMZK at Rotundenbrücke: 1.6 m beside the track) holds no track, and a
 // track further off than BED_SHIFT_MAX is not this bed's (the four Berlin cuts moved 0.4–1.1 m).
 const BED_MIN = 2.5, BED_SHIFT_MAX = 1.25;
+// The only separate bed of the cut, wide enough for two tracks, with the only two tracks beside it is theirs up to BED_SHIFT_ONLY (Collins
+// Street in Melbourne: OSM's pair 2 m off the bed drew a third tram in the lane). ?off=bedshift: BED_SHIFT_MAX.
+const BED_SHIFT_ONLY = 2.5;
 export function mapTramBeds(polys, center, normal, half, isRoad) {
   const spans = [];
   for (const p of polys) {
@@ -123,7 +136,7 @@ export function mapTramBeds(polys, center, normal, half, isRoad) {
   return merged.filter(([a, b]) => b - a >= BED_MIN);
 }
 export function snapTracksToBeds(ts, beds) {
-  const used = new Set();
+  const used = new Set(), only = beds.length === 1 && !beds[0][2] && ts.length === 2 && !ORTHO_P.off?.has("bedshift");
   for (const [lo, hi, road] of beds) {
     const idx = ts.map((t, i) => i).filter((i) => !used.has(i) && ts[i] >= lo - BED_NEAR && ts[i] <= hi + BED_NEAR);
     if (!idx.length) continue;
@@ -133,7 +146,7 @@ export function snapTracksToBeds(ts, beds) {
     const c = (lo + hi) / 2, to = new Map();
     if (b - a + 2 * RAIL_HALF <= hi - lo) idx.forEach((i) => to.set(i, ts[i] + c - (a + b) / 2));
     else if (road && idx.length === 2) { const [i, j] = ts[idx[0]] <= ts[idx[1]] ? idx : [idx[1], idx[0]]; to.set(i, c - 1.5).set(j, c + 1.5); }
-    if (to.size && [...to].every(([i, t]) => Math.abs(t - ts[i]) <= BED_SHIFT_MAX)) for (const [i, t] of to) ts[i] = t;
+    if (to.size && [...to].every(([i, t]) => Math.abs(t - ts[i]) <= (only && idx.length === 2 ? BED_SHIFT_ONLY : BED_SHIFT_MAX))) for (const [i, t] of to) ts[i] = t;
   }
   ts.sort((x, y) => x - y);
 }

@@ -37,7 +37,10 @@ export const CAR_ROADS = new Set([...STREETS].filter((h) => h !== "living_street
 // under Václavské náměstí. They are not part of the street profile.
 const isUnderground = (t) => (t?.tunnel && t.tunnel !== "no") && (parseFloat(t.layer) < 0 || parseFloat(t.level) < 0) ||
   t?.subway === "yes" || t?.location === "underground";
-export const isPlatformTags = (t) => (t?.public_transport === "platform" || t?.railway === "platform" || t?.highway === "platform") && !isUnderground(t);
+// A platform of a station under the street has often only its level or layer, no tunnel (Melbourne Central under La Trobe Street, the
+// review of 17. 12. 2026). ?off=platformbelow: as before.
+const platformBelow = (t) => (parseFloat(t?.layer) < 0 || parseFloat(t?.level) < 0) && !ORTHO_P.off?.has("platformbelow");
+export const isPlatformTags = (t) => (t?.public_transport === "platform" || t?.railway === "platform" || t?.highway === "platform") && !isUnderground(t) && !platformBelow(t);
 
 // Tracks in a tunnel are under a street that is not (Toronto's streetcar north of Spadina and Sussex, Line 5 under Eglinton:
 // the review of 25. 11. 2026); a passage through a building is on the ground. ?off=tunneltracks: as before.

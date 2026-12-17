@@ -113,6 +113,17 @@ function accessParts(ctx, r, minor) {
   return [...rest(r.s, s), { type: "access_road", s, e, source: "dtm" }, ...rest(e, r.e)];
 }
 
+// The axis of a roadway that has none in it: the one-way carriageway's that OSM draws up to AXIS_BESIDE off it, in no other roadway
+// (William Street in Melbourne: the axis lies half a metre off in the median, the lane took the direction of the other carriageway).
+// ?off=axisbeside: the cut's way.
+const AXIS_BESIDE = 1.5; // m
+export function axisBeside({ cross, runs, way }, r, road) {
+  if (ORTHO_P.off?.has("axisbeside")) return [];
+  const gap = (c) => Math.max(r.s - c.t, c.t - r.e), inRoad = (t) => runs.some((x) => (x.code === 700 || x.code === 701) && t > x.s && t < x.e);
+  const near = cross.filter((c) => road(c) && isOnewayTags(c.way.tags) && gap(c) <= AXIS_BESIDE && !inRoad(c.t)).sort((a, b) => gap(a) - gap(b));
+  return near.slice(0, 1);
+}
+
 // The roadway's OSM axes and the tram axes in it. Returns null (after adding an access way or a cycle track as the
 // part) for a surface that is no street with lanes.
 function roadwayAxes(ctx, r) {
@@ -123,7 +134,8 @@ function roadwayAxes(ctx, r) {
   const carvedBy = kept.filter((k) => k.carved && (Math.abs(k.e - r.s) < 0.15 || Math.abs(k.s - r.e) < 0.15));
   const onRoad = (t) => inRun(t) || carvedBy.some((k) => t > k.s && t < k.e);
   // OSM road axes in this carriageway: each lane takes the direction of the nearest one.
-  const here = cross.filter((c) => onRoad(c.t) && c.way.tags?.highway && !MINOR.has(c.way.tags.highway));
+  const road = (c) => c.way.tags?.highway && !MINOR.has(c.way.tags.highway);
+  let here = cross.filter((c) => onRoad(c.t) && road(c));
   // A roadway surface crossed only by a track, service road or footway is an access way,
   // not a street with lanes (e.g. a sidewalk that cars may occasionally use).
   const minor = cross.filter((c) => inRun(c.t) && MINOR.has(c.way.tags?.highway));
@@ -147,6 +159,7 @@ function roadwayAxes(ctx, r) {
     else ctx.segs.push(...accessParts(ctx, r, minor));
     return null;
   }
+  if (!here.length) here = axisBeside(ctx, r, road);
   const own = here.find((c) => c.way.id === way.id) || here[0];
   const tags = own?.way.tags || (transit ? (minor.find((c) => c.way.tags.highway === "pedestrian") || minor[0])?.way.tags : null) || way.tags || {};
   const axes = (here.length ? here : [{ t: axisT, way, d: dir }]).map((c) => {
@@ -232,7 +245,10 @@ function roadwaySides(ctx, r, rw) {
         const into = (t - kerb) * k;
         return Math.abs(a) <= p.len / 2 + KERB_PARK_ALONG && into >= -KERB_PARK_TOL && into <= p.w + KERB_PARK_TOL && (!p.street || !name || name.includes(plain(p.street)));
       });
-      sideTagsLR[side] = hit ? { ...sideTagsLR[side], parking: true, parkingNo: false, parkingWidth: hit.w, parkingOrient: hit.orient, kerbPos: null, kerbDepth: 0 }
+      // A register that does not cover every kerb (kerbRegisterOpen, Melbourne): OSM's own parking stays (Chetwynd Street), outside the
+      // part it covers whole (full: the centre) the law's estimate too (Boundary Road, Story Street), and OSM's ban holds (Grattan Street).
+      if (country.kerbRegisterOpen && (hit ? sideTagsLR[side].banned : sideTagsLR[side].parking || !kerbParking.some((p) => p.full))) continue;
+      sideTagsLR[side] = hit ? { ...sideTagsLR[side], parking: true, surveyed: true, parkingNo: false, parkingWidth: hit.w, parkingOrient: hit.orient, kerbPos: null, kerbDepth: 0 }
         : { ...sideTagsLR[side], parking: false, parkingNo: true, kerbPos: null, kerbDepth: 0 };
     }
   }

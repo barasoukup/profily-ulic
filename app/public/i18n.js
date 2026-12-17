@@ -158,7 +158,7 @@ const ATTRS = ["title", "aria-label", "placeholder", "content", "alt", "data-lab
 // language (countryName), Italy only in parts, the cities of the USA and Canada by name; a new state is a code here,
 // not a new sentence in 24 languages (docs/i18n-simplify.md, group 8).
 const COVERAGE = ["CZ", "SK", "AT", "DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "MC", "ES", "PT", "CY", "MT", "IT*", "EE",
-  "SI", "FI", "DK", "LT", "US:washington,newyork,sanfrancisco,boston", "CA:toronto", "NZ"];
+  "SI", "FI", "DK", "LT", "US:washington,newyork,sanfrancisco,boston", "CA:toronto", "NZ", "AU:melbourne"];
 export const coverage = () => list(COVERAGE.map((c) => {
   const [code, towns] = c.split(":");
   if (code.endsWith("*")) return t("page.statePart", { state: countryName(code.slice(0, -1)) });

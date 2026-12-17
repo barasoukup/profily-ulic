@@ -359,6 +359,9 @@ Object.assign(CITIES, {
   // New Zealand (Bára 1. 12. 2026): LINZ's aerial imagery (with the app's key) and OSM, Wellington's kerb lines (towns/newzealand.js);
   // traffic keeps left; loaded with a cut there (late.js, oceania.js).
   new_zealand: abroad("new_zealand", "NZ", "Nový Zéland", "na Novém Zélandu", "novozélandské", [-41.29, 174.78], "-41.283900, 174.776300"),
+  // Australia (Bára 17. 12. 2026): only the City of Melbourne; its surface map and building footprints, OSM (towns/australia.js);
+  // traffic keeps left; loaded with a cut there (late.js, australia.js).
+  australia: abroad("australia", "AU", "Austrálie", "v Austrálii", "australské", [-37.8136, 144.9631], "-37.813600, 144.966400"),
   // Malta (Bára 23. 11. 2026): the Planning Authority's orthophoto and OSM (towns/malta.js); traffic keeps left.
   malta: abroad("malta", "MT", "Malta", "na Maltě", "maltské", [35.9, 14.45], "35.898900, 14.514600"),
   // Monaco (Bára 23. 11. 2026): IGN's French orthophoto and OSM (towns/monaco.js).
@@ -377,7 +380,7 @@ for (const c of Object.values(CITIES)) if (c.abroad && c.country) { c.art = c.id
 // Brno): by their boundaries (towns-sk.json from ZBGIS, towns-at.json from GISCO's LAU, towns-us.json of DC, towns-ca.json of Toronto), everything else of their
 // state's rest (texts, sources, orthophoto), only the illustrations their own where the state has a set of the town
 // (else the state's). Their sources keep their own territories (towns/slovakia.js, towns/austria.js AREAS).
-const LATE_ART = new Set(["washington", "boston", "bostonmetro", "newyork", "toronto", "sanfrancisco", "auckland", "wellington", "christchurch"]); // their states' sets come later (late.js)
+const LATE_ART = new Set(["washington", "boston", "bostonmetro", "newyork", "toronto", "sanfrancisco", "auckland", "wellington", "christchurch", "melbourne"]); // their states' sets come later (late.js)
 // (A late state's module is not loaded yet: its towns without a set of their own draw the state's, New Zealand's.)
 const stateTown = (id, state, view) => ({ ...CITIES[state], id, like: state, view, art: LATE_ART.has(id) || COUNTRIES[CITIES[state].country]?.art[id] ? id : state });
 export const STATE_TOWNS = {
@@ -394,6 +397,8 @@ export const STATE_TOWNS = {
   // New Zealand (Bára 1. 12. 2026): its three biggest cities by their territorial authorities (towns-nz.json, OSM's boundaries);
   // Wellington City's kerb lines keep to it (towns/newzealand.js AREAS).
   NZ: ["auckland", "wellington", "christchurch"],
+  // Melbourne (Bára 17. 12. 2026): the municipality by OSM's boundary (towns-au.json), all of Australia the app covers so far.
+  AU: ["melbourne"],
 };
 const VIEW = { bratislava: [48.1440, 17.1100], kosice: [48.7190, 21.2580], zilina: [49.2230, 18.7400], bystrica: [48.7360, 19.1460], presov: [48.9980, 21.2400],
   nitra: [48.3120, 18.0870], trnava: [48.3774, 17.5883], trencin: [48.8945, 18.0444], martin: [49.0665, 18.9230], poprad: [49.0555, 20.2975],
@@ -401,7 +406,7 @@ const VIEW = { bratislava: [48.1440, 17.1100], kosice: [48.7190, 21.2580], zilin
   wien: [48.2085, 16.3731], graz: [47.0707, 15.4395], linz: [48.3059, 14.2862], salzburg: [47.8, 13.045], innsbruck: [47.2654, 11.3927],
   washington: [38.8977, -77.0365], newyork: [40.758, -73.9855], boston: [42.3603, -71.0578], bostonmetro: [42.3603, -71.0578], toronto: [43.6535, -79.3839], sanfrancisco: [37.7793, -122.4193],
   paris: [48.8566, 2.3522], amsterdam: [52.3727, 4.8933],
-  auckland: [-36.8485, 174.7633], wellington: [-41.2865, 174.7762], christchurch: [-43.5321, 172.6362] };
+  auckland: [-36.8485, 174.7633], wellington: [-41.2865, 174.7762], christchurch: [-43.5321, 172.6362], melbourne: [-37.8136, 144.9631] };
 for (const id of STATE_TOWNS.SK) CITIES[id] = stateTown(id, "slovakia", VIEW[id]);
 for (const id of STATE_TOWNS.AT) CITIES[id] = stateTown(id, "austria", VIEW[id]);
 for (const id of STATE_TOWNS.US) CITIES[id] = stateTown(id, "usa", VIEW[id]);
@@ -411,6 +416,7 @@ for (const id of STATE_TOWNS.CA) CITIES[id] = stateTown(id, "canada", VIEW[id]);
 for (const id of STATE_TOWNS.FR) CITIES[id] = stateTown(id, "france", VIEW[id]);
 for (const id of STATE_TOWNS.NL) CITIES[id] = stateTown(id, "netherlands", VIEW[id]);
 for (const id of STATE_TOWNS.NZ) CITIES[id] = stateTown(id, "new_zealand", VIEW[id]);
+for (const id of STATE_TOWNS.AU) CITIES[id] = stateTown(id, "australia", VIEW[id]);
 // San Francisco (26. 11. 2026): its own surface map (towns/sanfrancisco.js) and its own norms (countries/US.js), not DC's
 // (its texts city.sanfrancisco.* in locales/<lang>.json).
 

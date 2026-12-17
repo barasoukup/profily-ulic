@@ -15,10 +15,10 @@ const TIMEOUT = 25000;
 // (or not at all): a failed request is tried again after a pause.
 const RETRY_DELAYS = [1500, 4000];
 
-async function getOnce(url) {
+async function getOnce(url, quota) {
   // Brno asks the city's servers from the browser also on the local server: with a timeout there too.
   const r = await fetch(url, STATIC || !city.slowServer ? { signal: AbortSignal.timeout(TIMEOUT) } : undefined);
-  if (!r.ok) throw Object.assign(new Error(await r.text()), { refused: r.status >= 400 && r.status < 500 && r.status !== 429 });
+  if (!r.ok) throw Object.assign(new Error(await r.text()), { refused: r.status >= 400 && r.status < 500 && (quota || r.status !== 429) });
   const json = await r.json();
   // ArcGIS reports failures with HTTP 200 and an "error" field; under load also "400 Unable to complete operation",
   // which is worth another try (Fable): refused only a query it names as wrong (a field, a parameter, a layer).
@@ -29,10 +29,11 @@ async function getOnce(url) {
 // Retries are announced (the app shows them in its status line). A request that timed out is not
 // repeated: IPR is overloaded then, and another 25 s of waiting would not help.
 export const events = new EventTarget();
-export async function getJSON(url) {
+// quota: a 429 of this service is a day's quota spent (Melbourne), not a moment's load: not asked again.
+export async function getJSON(url, { quota = false } = {}) {
   for (let i = 0; ; i++) {
     try {
-      return await getOnce(url);
+      return await getOnce(url, quota);
     } catch (err) {
       // A query the server refuses (an HTTP 4xx, or ArcGIS naming a wrong field or parameter) would be refused again.
       if (i >= RETRY_DELAYS.length || err.name === "TimeoutError" || err.name === "AbortError" || err.refused) throw err;
