@@ -10,6 +10,8 @@ import { setCity } from "../app/public/city.js";
 import { trackPair, twoTracks } from "../app/public/derive/tram.js";
 import { isPlatformTags } from "../app/public/derive/tags.js";
 import { insertTrees } from "../app/public/derive/items.js";
+import { splitRoadway } from "../app/public/derive/lanes.js";
+import { axisBeside } from "../app/public/derive/profile-roadway.js";
 import { censusHouse, snapBox } from "../app/public/towns/melbourne-street.js";
 const PUB = new URL("../app/public/", import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, PUB), "utf8"));
@@ -61,6 +63,7 @@ test("Melbourne: obruba patří tomu, co je za ní, mezera u domu k chodníku, p
   assert.equal(show(M.kerbs(runs([702, 3], [-1, 0.2], [701, 6], [-1, 0.2], [401, 2], [-1, 0.2], [701, 6], [-1, 0.2], [702, 3]))), "702:3.2 701:6 401:2.4 701:6 702:3.2");
   assert.equal(show(M.kerbs(runs([701, 3], [-1, 0.5], [701, 3]))), "701:3 9950:0.5 701:3", "obruba mezi vozovkami dělí");
   assert.equal(show(M.kerbs(runs([701, 3], [-1, 0.15], [701, 3]))), "701:6.15");
+  assert.equal(show(M.kerbs(runs([702, 2.3], [701, 0.3], [702, 3.7], [701, 7]))), "702:6.3 701:7", "žlábek v chodníku");
   assert.equal(show(M.pavedGaps(runs([601, 5], [401, 1.2, true], [702, 3]))), "601:5 702:4.2");
   assert.equal(show(M.pavedGaps(runs([601, 5], [401, 4, true], [702, 3]))), "601:5 401:4g 702:3", "předzahrádka zůstane");
   assert.equal(show(M.forecourts(runs([702, 3], [401, 8, true]), () => false)), "702:3 1003:8g", "odhad, ne měření");
@@ -202,4 +205,38 @@ test("Melbourne: štěrk a mulč jsou volné povrchy, trávník zeleň", () => {
   assert.equal(code("Road Footway", "Crushed Rock")[3], "unpaved");
   const r = M.kerbs([{ code: 701, s: 0, e: 3 }, { code: -1, s: 3, e: 3.2 }, { code: 9950, s: 3.2, e: 6, loose: "unpaved" }, { code: 9950, s: 6, e: 7 }, { code: 701, s: 7, e: 10 }]);
   assert.deepEqual(r.map((x) => [x.code, x.s, x.e, x.loose]), [[701, 0, 3, undefined], [9950, 3, 6, "unpaved"], [9950, 6, 7, undefined], [701, 7, 10, undefined]]);
+});
+
+test("pruh BUS z lanes:bus je u obruby na straně, kde se jezdí", () => {
+  const tags = { highway: "secondary", oneway: "yes", lanes: "2", "lanes:bus": "1" };
+  const bus = (along) => splitRoadway({ s: 0, e: 7 }, { tags, trams: [], dirAt: () => (along ? "forward" : "backward"), along, single: true, parked: [], lanesTotal: 2, axes: [], guessPark: false })
+    .filter((x) => /lane|bus/.test(x.type)).map((x) => x.type).join();
+  try {
+    setCity("australia");
+    assert.deepEqual([bus(true), bus(false)], ["lane,bus", "bus,lane"]);
+    setCity("praha");
+    assert.deepEqual([bus(true), bus(false)], ["bus,lane", "lane,bus"]);
+  } finally { setCity("australia"); }
+});
+
+test("Melbourne: cyklopruh se vejde, když pruh s kolejí ustoupí stání z registru", () => {
+  const bay = { parking: true, surveyed: true, parkingWidth: 2.1, parkingOrient: "parallel" };
+  const parts = splitRoadway({ s: 0, e: 6.7 }, { tags: { highway: "tertiary", oneway: "yes", lanes: "2" }, trams: [], dirAt: () => "forward", along: true, single: true, parked: [], lanesTotal: 2, axes: [], guessPark: false,
+    sides: { L: { ...bay, bike: "advisory_cycle_lane", osmSide: "left" }, R: { parkingNo: true, osmSide: "right" } } });
+  assert.deepEqual(parts.map((x) => x.type), ["lane", "advisory_cycle_lane", "parking"]);
+});
+
+test("Melbourne: registr je úplný jen v centru a místo platí i kousek za sebe", () => {
+  const bays = (latitude, longitude) => M.melbourneBays([{ latitude, longitude, roadsegmentdescription: "X Street between A and B" }])[0];
+  assert.equal(bays(-37.8141, 144.9631).full, true);
+  assert.equal(bays(-37.79015, 144.93984).full, undefined);
+  assert.equal(bays(-37.79015, 144.93984).len, 8);
+});
+
+test("vozovka bez vlastní osy bere jednosměrnou osu kousek vedle, ne cestu řezu", () => {
+  const way = (id, t) => ({ t, way: { id, tags: { highway: "tertiary", oneway: "yes" } } });
+  const runs = [{ code: 701, s: -12, e: -6 }, { code: 701, s: 0, e: 5 }], road = () => true;
+  const ids = (cross) => axisBeside({ cross, runs }, runs[1], road).map((c) => c.way.id);
+  assert.deepEqual(ids([way(1, -9), way(2, 5.5)]), [2]);
+  assert.deepEqual(ids([way(1, -9), way(2, 8)]), [], "dál než 1,5 m");
 });

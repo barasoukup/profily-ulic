@@ -69,6 +69,7 @@ function joined(runs) {
   return runs;
 }
 const isRoad = (r) => r?.code === 701;
+const DRAIN = 0.6; // m
 export function kerbs(runs) {
   runs.forEach((r, i) => {
     if (r.code !== KERB) return;
@@ -78,6 +79,8 @@ export function kerbs(runs) {
     if (behind?.gap) r.gap = true;
     if (behind?.loose) r.loose = behind.loose;
   });
+  // A drain's channel across the footway is the footway's (Lygon Street).
+  runs.forEach((r, i) => { if (isRoad(r) && r.e - r.s <= DRAIN && runs[i - 1]?.code === 702 && runs[i + 1]?.code === 702) r.code = 702; });
   return joined(runs);
 }
 
@@ -174,6 +177,8 @@ async function podlaznost(lat, lon) {
 // bay at the cut has parking there, one with none has none (derive.js kerbParking). How the bays stand is told by their distance
 // along the row. Where the box has no bay at all, the register says nothing. ?melbournepark=0 leaves it out.
 const BAY_KINDS = [[3.4, "perpendicular", 5], [4.6, "angled", 4.5], [Infinity, "parallel", 2.1]]; // bays up to this far apart (m), their depth
+// (A parallel bay speaks for its row a little beyond itself: Victoria Street, parked cars 8.5 m from the next bay's point.)
+const BAY_REACH = 8; // m
 export function melbourneBays(records) {
   const bays = records.filter((r) => r.latitude && r.longitude);
   if (!bays.length) return null;
@@ -183,7 +188,7 @@ export function melbourneBays(records) {
     const next = Math.min(...bays.filter((o) => o !== b && o.roadsegmentdescription === b.roadsegmentdescription)
       .map((o) => Math.hypot((o.longitude - b.longitude) * kx, (o.latitude - b.latitude) * ky)));
     const [, orient, w] = BAY_KINDS.find(([max]) => next <= max || max === Infinity);
-    return { lon: b.longitude, lat: b.latitude, len: orient === "parallel" ? 6 : Math.max(2.5, next), w, orient, street };
+    return { lon: b.longitude, lat: b.latitude, len: orient === "parallel" ? BAY_REACH : Math.max(2.5, next), w, orient, street, ...(inArea(CENTRE, b.longitude, b.latitude) && { full: true }) };
   });
 }
 export function baysUrl(bbox) {

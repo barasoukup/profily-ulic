@@ -39,6 +39,7 @@ export function sideTags(tags, side) {
     // Tagged as no parking here, or mapped as separate areas (which then would have crossed the cut); cars on
     // the sidewalk are no parking in the roadway either (no estimate there).
     parkingNo: !!kerbPos || ["no", "none", "separate"].includes(parking),
+    banned: ["no", "none"].includes(parking) && !!tag(tags, `parking:${side}:restriction`, "parking:both:restriction"),
     parkingWidth: depth,
     parkingOrient: ORIENT[orientation],
     // Cars parked up on the sidewalk: fully (on_kerb, the whole car on the sidewalk) or across the kerb
@@ -237,7 +238,7 @@ const parkedByOsm = (sideL, sideR, parked) => [["L", sideL], ["R", sideR]].reduc
 const bikeAt = (st, side, parked) => bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
 // How many of OSM's lanes give way to a stall with `left` metres over: a stall of a register standing at the cut
 // (profile-roadway.js kerbParking) is there, whatever OSM counts (La Trobe Street in Melbourne: lanes=2 counts the lane with the rails,
-// beside them are the stalls and one lane). ?off=baylanes: none.
+// beside them are the stalls and one lane). ?off=baylanes: none. The cycle lane beside them is tried again then (Bourke Street; ?off=baybike: not).
 function lanesForStall(st, left, lanes, clear) {
   const w = st.parkingWidth;
   if (!st.surveyed || off("baylanes") || left >= w - 1e-9 || clear < w - 0.1) return 0;
@@ -277,10 +278,10 @@ export function splitRoadway(run, ctx) {
   const fits = (side, w) => left >= w - 1e-9 && clear[side] >= w - 0.1;
   const take = (side, w) => { left -= w; clear[side] -= w; };
   const shared = pair ? null : advisoryShare([sideL, sideR], left - parkedByOsm(sideL, sideR, parked), isOnewayTags(tags) || tags.junction === "roundabout", [bikeAt(sideL, "L", parked), bikeAt(sideR, "R", parked)]);
-  for (const [side, st] of [["L", sideL], ["R", sideR]].filter(([, x]) => x.bike)) {
-    const w = pair ?? shared ?? bikeAt(st, side, parked);
-    if (fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); }
-  }
+  const layBikes = () => [["L", sideL], ["R", sideR]].filter(([side, x]) => x.bike && !edge.some((y) => y.side === side && y.type === x.bike)).forEach(([side, st]) => {
+    const w = pair ?? shared ?? bikeAt(st, side, parked); if (fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); }
+  });
+  layBikes();
   // Parking the data put there (OSM) stays when a little room is missing in an estimated roadway (the universal
   // judging, 17. 11. 2026: an estimated roadway of 4.4 m dropped the tagged parallel parking of Großer Brockhaus for
   // 0.1 m): the stall keeps its width and the lanes give up to OSM_LANE_GIVE each (the review of the port: a narrowed
@@ -292,7 +293,7 @@ export function splitRoadway(run, ctx) {
     const w = st.parkingWidth, spare = lanesForStall(st, left, lanesTotal, clear[side]); lanesTotal -= spare; left += spare * MIN_LANE;
     if (fits(side, w) || ((run.guess || ctx.osmParkGive) && left + OSM_LANE_GIVE * lanesTotal >= w - 1e-6 && clear[side] >= w - 0.1)) {
       edge.push({ side, type: "parking", w, orient: st.parkingOrient });
-      take(side, w);
+      take(side, w); if (spare && !off("baybike")) layBikes();
     }
   }
   // Cars parked at the curb, though no data says so: a parallel strip as an estimate where the law allows it
@@ -533,11 +534,12 @@ function applyLaneTags(lanes, tags, along) {
   const bikeOk = (v) => v === "designated" || v === "yes";
   if (fwdBike?.length === fwd.length) fwd.forEach((l, i) => { if (l.type === "bus" && bikeOk(fwdBike[i])) l.type = "bus_bike"; });
   if (bwdBike?.length === bwd.length) bwd.forEach((l, i) => { if (l.type === "bus" && bikeOk(bwdBike[i])) l.type = "bus_bike"; });
-  // lanes:bus / lanes:psv on a one-way street: that many lanes from the right curb.
+  // lanes:bus / lanes:psv on a one-way street: that many lanes from the right curb, keeping left from the left
+  // one (country.leftHand; Lonsdale Street in Melbourne). ?off=busleft: from the right everywhere.
   const nBus = parseInt(tags["lanes:bus"] || tags["lanes:psv"], 10);
   if (oneway && nBus > 0 && nBus < lanes.length) {
     const ours = lanes.filter((l) => l.dir === (sameAsWay ? "forward" : "backward"));
-    const fromRight = sameAsWay ? ours : [...ours].reverse();
-    fromRight.slice(0, nBus).forEach((l) => (l.type = "bus"));
+    const fromKerb = sameAsWay !== (!!country.leftHand && !off("busleft")) ? ours : [...ours].reverse();
+    fromKerb.slice(0, nBus).forEach((l) => (l.type = "bus"));
   }
 }

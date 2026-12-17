@@ -49,8 +49,8 @@ globalThis.fetch = async (input, init = {}) => {
 for (const k of ["error", "warn", "log"]) console[k] = () => {};
 const { computeCut } = await import("../app/public/app/cut-core.js");
 const done = await computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
-const segs = done.existing?.segments || [];
-process.stdout.write(`${done.cut?.name || "?"} ${Math.round(done.cut?.bearing ?? 0)}° ${done.cut ? `${done.cut.lat.toFixed(6)},${done.cut.lon.toFixed(6)}` : ""} · ${done.status?.text || ""}\n${segs.map((s) => `${s.type} ${(+s.width).toFixed(2)}`).join(" | ")}\nedges: ${JSON.stringify({ left: done.existing?.edges?.left, right: done.existing?.edges?.right })}\n`);
+const segs = done.existing?.segments || [], DIRS = process.argv.includes("--dirs"); // --dirs: the directions too, "?" an estimate
+process.stdout.write(`${done.cut?.name || "?"} ${Math.round(done.cut?.bearing ?? 0)}° ${done.cut ? `${done.cut.lat.toFixed(6)},${done.cut.lon.toFixed(6)}` : ""} · ${done.status?.text || ""}\n${segs.map((s) => `${s.type} ${(+s.width).toFixed(2)}${DIRS && s.dir ? ` ${s.dir}` : ""}${DIRS && s.source === "estimate" ? "?" : ""}`).join(" | ")}\nedges: ${JSON.stringify({ left: done.existing?.edges?.left, right: done.existing?.edges?.right })}\n`);
 // --items: also one line of JSON with what stands in the profile and what is known of the houses at its ends.
 if (process.argv.includes("--items")) {
   const e = done.existing?.edges || {}, items = [...segs.flatMap((s) => s.items || []), ...(done.existing?.items || [])];

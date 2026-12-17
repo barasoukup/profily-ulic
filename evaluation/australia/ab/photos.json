@@ -1,0 +1,350 @@
+[
+ {
+  "i": 1,
+  "name": "Lonsdale Street",
+  "at": [
+   -37.811963,
+   144.963329,
+   69.9
+  ],
+  "photo": "wrong",
+  "before": "sidewalk 4.10 | parking 2.10 | lane 3.70 forward | bus 3.70 forward | median 3.70 | bus 3.75 backward | lane 3.75 backward | parking 2.10 | sidewalk 3.70",
+  "now": "sidewalk 4.00 | parking 2.10 | bus_bike 3.75 forward | lane 3.75 forward | median 3.60 | lane 3.75 backward | bus_bike 3.75 backward | parking 2.10 | sidewalk 3.80"
+ },
+ {
+  "i": 4,
+  "name": "Lygon Street",
+  "at": [
+   -37.800508,
+   144.966974,
+   7.8
+  ],
+  "photo": "right",
+  "before": "sidewalk 5.15 | tree_row 1.45 | parking 2.10 | lane 3.00 forward | lane 3.00 forward | median 1.80 | lane 3.05 backward | lane 3.05 backward | parking 2.10 | sidewalk 6.40",
+  "now": "sidewalk 5.16 | tree_row 1.44 | parking 2.10 | lane 3.00 forward | lane 3.00 forward | median 1.80 | lane 3.05 backward | lane 3.05 backward | parking 2.10 | sidewalk 6.40"
+ },
+ {
+  "i": 5,
+  "name": "Therry Street",
+  "at": [
+   -37.806832,
+   144.960828,
+   69.6
+  ],
+  "photo": "right",
+  "before": "sidewalk 2.93 | tree_row 1.50 | sidewalk 1.77 | parking 2.10 | lane 3.95 forward | lane 3.95 backward | parking 2.10 | sidewalk 3.00",
+  "now": "sidewalk 2.98 | tree_row 1.50 | sidewalk 1.72 | parking 2.10 | lane 3.95 forward | lane 3.95 backward | parking 2.10 | sidewalk 3.10"
+ },
+ {
+  "i": 8,
+  "name": "Little Collins Street",
+  "at": [
+   -37.81245,
+   144.973075,
+   69.5
+  ],
+  "photo": "right",
+  "before": "sidewalk 2.00 | lane 3.60 backward | parking 2.10 | tree_row 1.17 | sidewalk 3.13",
+  "now": "sidewalk 2.00 | lane 3.70 backward | parking 2.10 | tree_row 1.12 | sidewalk 3.18"
+ },
+ {
+  "i": 15,
+  "name": "Boundary Road",
+  "at": [
+   -37.79015,
+   144.939839,
+   8.1
+  ],
+  "photo": "small errors",
+  "before": "green 3.65 | sidewalk 2.80 | shoulder 3.50 | lane 3.75 forward | lane 3.75 backward | shoulder 3.50 | sidewalk 3.50 | green 4.20",
+  "now": "green 3.70? | sidewalk 2.70 | parking 2.00? | shoulder 1.55? | lane 3.75 forward | lane 3.75 backward | shoulder 1.55? | parking 2.00? | sidewalk 3.40 | green 4.20?"
+ },
+ {
+  "i": 17,
+  "name": "Royal Parade",
+  "at": [
+   -37.778703,
+   144.960216,
+   5.5
+  ],
+  "photo": "wrong",
+  "before": "green 7.50 | cycle_lane 1.50 forward | lane 3.10 forward | lane 3.10 forward | green 4.30 | shoulder 1.65 | lane 3.75 forward | tramway 2.50 forward | tramway 2.50 backward | lane 3.75 backward | shoulder 1.55 | tree_row 3.39 | green 0.91 | lane 2.95 backward | cycle_lane 1.75 backward | parking 2.10 | tree_row 3.19 | green 4.61 | shared_path 2.40",
+  "now": "green 3.18? | sidewalk 2.90 | green 7.40 | cycle_lane 1.50 forward | lane 3.15 forward | lane 3.15 forward | green 4.30 | shoulder 1.65? | lane 3.75 forward | tramway 2.45 forward | tramway 2.45 backward | lane 3.75 backward | shoulder 1.55? | tree_row 3.46 | green 0.94 | lane 2.95 backward | cycle_lane 1.75 backward | parking 2.10 | tree_row 3.16 | green 2.17"
+ },
+ {
+  "i": 21,
+  "name": "Queen Street",
+  "at": [
+   -37.809235,
+   144.958163,
+   -20.2
+  ],
+  "photo": "wrong",
+  "before": "shoulder 1.40 | sharrow_lane 4.50 forward | median 0.30 | sidewalk 9.05 | parking 3.15 | cycle_lane 1.75 forward | lane 3.22 forward | sharrow_lane 3.22 backward | tree_row 1.77 | sidewalk 1.63",
+  "now": "cycle_lane 1.50 forward | lane 4.40 forward | median 0.30 | sidewalk 9.05 | parking 3.15 | cycle_lane 1.75 forward | lane 3.22 forward | sharrow_lane 3.22 backward | tree_row 1.77 | sidewalk 1.63"
+ },
+ {
+  "i": 29,
+  "name": "Sims Street",
+  "at": [
+   -37.805999,
+   144.909849,
+   -22
+  ],
+  "photo": "small errors",
+  "before": "sidewalk 1.80 | tree_row 3.00 | tree_row 3.00 | lane 4.50 forward | lane 4.50 backward | green 9.30",
+  "now": "sidewalk 1.80 | tree_row 3.00? | tree_row 3.00? | parking 2.00? | lane 3.50 forward | lane 3.50 backward | green 9.30"
+ },
+ {
+  "i": 30,
+  "name": "Kavanagh Street",
+  "at": [
+   -37.825668,
+   144.962481,
+   42.4
+  ],
+  "photo": "right",
+  "before": "sidewalk 1.80 | tree_row 3.35 | green 0.75 | cycle_track 1.80 | parking 2.10 | lane 5.00 forward | lane 5.00 backward | parking 2.10 | cycle_track 1.80 | tree_row 3.50 | sidewalk 2.80 | paved_area 8.22",
+  "now": "sidewalk 1.80 | tree_row 3.33 | green 0.77 | cycle_track 1.80 | parking 2.10 | lane 5.00 forward | lane 5.00 backward | parking 2.10 | cycle_track 1.80 | tree_row 3.50 | sidewalk 2.80 | paved_area 8.21?"
+ },
+ {
+  "i": 31,
+  "name": "Literature Lane",
+  "at": [
+   -37.809293,
+   144.961808,
+   70
+  ],
+  "photo": "small errors",
+  "before": "sidewalk 1.20 | lane 4.40 | sidewalk 1.00",
+  "now": "sidewalk 1.10 | lane 4.40 | sidewalk 1.00"
+ },
+ {
+  "i": 40,
+  "name": "City Road",
+  "at": [
+   -37.823096,
+   144.96338,
+   42.6
+  ],
+  "photo": "small errors",
+  "before": "sidewalk 1.71 | tree_row 1.99 | shoulder 2.45 | lane 3.75 forward | lane 3.75 forward | lane 3.75 forward | median 2.40 | lane 3.75 backward | lane 3.75 backward | lane 3.75 backward | shoulder 1.75 | sidewalk 1.43 | tree_row 1.50 | sidewalk 3.77",
+  "now": "sidewalk 1.68 | tree_row 1.50 | sidewalk 0.52 | shoulder 2.45? | lane 3.75 forward | lane 3.75 forward | lane 3.75 forward | median 2.40 | lane 3.75 backward | lane 3.75 backward | lane 3.75 backward | shoulder 1.65? | sidewalk 1.50 | tree_row 1.50 | sidewalk 3.70"
+ },
+ {
+  "i": 44,
+  "name": "The Avenue",
+  "at": [
+   -37.779567,
+   144.958423,
+   36.1
+  ],
+  "photo": "small errors",
+  "before": "shared_path 3.20 | tree_row 3.00 | parking 2.10 | shoulder 2.45 | lane 3.75 forward | lane 3.75 backward | shoulder 2.45 | sidewalk 4.70",
+  "now": "shared_path 3.10 | tree_row 3.10? | parking 2.10 | shoulder 1.45? | lane 3.75 forward | lane 3.75 backward | shoulder 1.45? | parking 2.00? | sidewalk 4.60"
+ },
+ {
+  "i": 45,
+  "name": "Story Street",
+  "at": [
+   -37.796721,
+   144.954689,
+   -82.2
+  ],
+  "photo": "small errors",
+  "before": "green 5.35 | sidewalk 2.10 | green 1.08 | tree_row 3.00 | green 0.82 | parking 2.10 | lane 4.60 forward | green 1.18 | tree_row 3.00 | green 1.82 | lane 4.50 backward | shoulder 2.10 | tree_row 1.90 | sidewalk 2.50 | green 3.20",
+  "now": "green 5.40? | sidewalk 2.10 | green 1.04 | tree_row 3.00 | green 0.76 | parking 2.10 | lane 4.70 forward | green 1.14 | tree_row 3.00 | green 1.76 | lane 4.60 backward | parking 2.00? | tree_row 2.00 | sidewalk 2.40 | green 3.30?"
+ },
+ {
+  "i": 60,
+  "name": "Grattan Street",
+  "at": [
+   -37.800769,
+   144.967194,
+   -45.4
+  ],
+  "photo": "wrong",
+  "before": "sidewalk 10.58 | shoulder 2.30 | lane 3.75 forward | lane 3.75 forward | median 2.50 | lane 4.00 backward | shoulder 1.95 | cycle_lane 1.75 backward | parking 2.10 | sidewalk 5.51 | tree_row 1.50 | sidewalk 2.49",
+  "now": "sidewalk 10.59 | cycle_track 1.80 | lane 4.00 forward | lane 4.00 forward | median 2.40 | lane 4.00 backward | shoulder 4.40? | cycle_lane 1.50 backward | sidewalk 5.51 | tree_row 1.50 | sidewalk 2.49"
+ },
+ {
+  "i": 63,
+  "name": "Kay Street",
+  "at": [
+   -37.795343,
+   144.974652,
+   -82.5
+  ],
+  "photo": "cannot tell",
+  "before": "sidewalk 4.70 | parking 5.00 | shoulder 3.15 | lane 3.50 forward | median 2.25 | lane 3.50 backward | parking 5.00 | tree_row 1.73 | sidewalk 2.07",
+  "now": "sidewalk 4.70 | parking 5.00 | shoulder 3.16? | lane 3.50 forward | median 2.34? | lane 3.50 backward | parking 5.00 | tree_row 1.64 | sidewalk 2.06"
+ },
+ {
+  "i": 69,
+  "name": "Queen Street",
+  "at": [
+   -37.815127,
+   144.960763,
+   -18.8
+  ],
+  "photo": "cannot tell",
+  "before": "sidewalk 3.90 | shoulder 2.80 | lane 3.75 forward | lane 3.75 forward | median 2.60 | bus 4.00 backward | lane 4.00 backward | parking 2.10 | sidewalk 4.00 | paved_area 7.02",
+  "now": "sidewalk 4.00 | shoulder 2.70? | lane 3.75 forward | lane 3.75 forward | median 2.60 | lane 4.00 backward | bus_bike 4.00 backward | parking 2.10 | sidewalk 4.10 | paved_area 6.94?"
+ },
+ {
+  "i": 70,
+  "name": "Victoria Street",
+  "at": [
+   -37.807426,
+   144.97015,
+   -80.6
+  ],
+  "photo": "right",
+  "before": "tramway 2.18 | lane 3.10 backward | lane 3.10 backward | cycle_lane 1.50 backward | sidewalk 4.00 | green 5.00 | sidewalk 2.92 | tree_row 0.98 | parking 2.10 | lane 3.00 forward | lane 3.00 forward | lane 3.00 forward | median 1.60 | lane 2.60 backward | lane 2.60 backward | lane 2.60 backward | parking 2.10 | sidewalk 3.60",
+  "now": "tramway 2.20 | lane 3.10 backward | lane 3.10 backward | cycle_lane 1.50 backward | sidewalk 4.00 | green 5.00? | sidewalk 2.90 | tree_row 1.00 | parking 2.10 | lane 3.00 forward | lane 3.00 forward | lane 3.00 forward | median 1.60 | lane 2.60 backward | lane 2.60 backward | lane 2.60 backward | parking 2.10 | sidewalk 3.60"
+ },
+ {
+  "i": 73,
+  "name": "Lambeth Street",
+  "at": [
+   -37.789167,
+   144.934498,
+   8.3
+  ],
+  "photo": "right",
+  "before": "green 2.30 | sidewalk 1.80 | parking 2.10 | lane 3.30 forward | lane 3.30 backward | parking 2.10 | sidewalk 2.80",
+  "now": "green 2.30? | sidewalk 1.80 | parking 2.10 | lane 3.30 forward | lane 3.30 backward | parking 2.10 | sidewalk 2.80"
+ },
+ {
+  "i": 78,
+  "name": "Victoria Street",
+  "at": [
+   -37.806115,
+   144.957971,
+   -82.4
+  ],
+  "photo": "wrong",
+  "before": "sidewalk 4.20 | lane 3.80 forward | lane 3.80 forward | tramway 2.00 | platform 3.60 | tram_mixed 2.36 backward | lane 4.44 backward | sidewalk 5.30",
+  "now": "sidewalk 4.20 | parking 2.10 | lane 2.75 forward | lane 2.75 forward | tramway 2.00 | platform 3.60 | tram_mixed 2.38 backward | lane 4.42 backward | sidewalk 5.30"
+ },
+ {
+  "i": 81,
+  "name": "Collins Street",
+  "at": [
+   -37.814987,
+   144.968293,
+   69.6
+  ],
+  "photo": "wrong",
+  "before": "sidewalk 3.14 | tree_row 1.50 | sidewalk 1.26 | parking 2.10 | lane 4.60 forward | tramway 2.90 forward | tramway 2.90 backward | sharrow_lane 4.60 backward | parking 2.10 | tree_row 1.56 | sidewalk 4.94",
+  "now": "sidewalk 3.16 | tree_row 1.50 | sidewalk 1.34 | parking 2.10 | lane 4.60 forward | tramway 2.85 forward | tramway 2.85 backward | sharrow_lane 4.60 backward | parking 2.10 | tree_row 1.59 | sidewalk 5.01"
+ },
+ {
+  "i": 82,
+  "name": "Bourke Street",
+  "at": [
+   -37.816187,
+   144.956454,
+   70.5
+  ],
+  "photo": "wrong",
+  "before": "paved_area 4.50 | sidewalk 3.70 | tree_row 1.80 | parking 2.10 | lane 4.50 forward | tramway 2.90 forward | tramway 2.90 backward | lane 4.60 backward | parking 2.10 | tree_row 1.70 | sidewalk 3.40 | paved_area 7.30",
+  "now": "paved_area 4.50? | sidewalk 3.69 | tree_row 1.71 | parking 2.10 | advisory_cycle_lane 1.75 forward | lane 2.85 forward | tramway 2.90 forward | tramway 2.90 backward | lane 2.85 backward | advisory_cycle_lane 1.75 backward | parking 2.10 | tree_row 1.69 | sidewalk 3.41 | paved_area 7.30?"
+ },
+ {
+  "i": 83,
+  "name": "La Trobe Street",
+  "at": [
+   -37.811236,
+   144.958228,
+   68.1
+  ],
+  "photo": "small errors",
+  "before": "sidewalk 3.80 | cycle_track 2.10 | median 0.30 | lane 2.75 forward | lane 2.75 forward | tramway 3.20 forward | tramway 3.20 backward | shoulder 1.20 | lane 4.00 backward | shoulder 1.20 | cycle_track 1.80 | sidewalk 4.10",
+  "now": "sidewalk 3.80 | cycle_track 2.10 | median 0.30 | lane 2.75 forward | lane 2.75 forward | tramway 3.20 forward | tramway 3.20 backward | shoulder 1.20? | lane 4.00 backward | shoulder 1.20? | cycle_track 1.80 | sidewalk 4.10"
+ },
+ {
+  "i": 84,
+  "name": "Swanston Street",
+  "at": [
+   -37.81129,
+   144.964609,
+   -20.1
+  ],
+  "photo": "right",
+  "before": "sidewalk 5.18 | tree_row 1.50 | sidewalk 1.82 | lane 3.50 forward | tramway 3.10 forward | tramway 3.10 backward | lane 3.40 backward | sidewalk 2.41 | tree_row 1.50 | sidewalk 4.59",
+  "now": "sidewalk 5.16 | tree_row 1.50 | sidewalk 1.84 | lane 3.50 forward | tramway 3.05 forward | tramway 3.05 backward | lane 3.50 backward | sidewalk 2.40 | tree_row 1.50 | sidewalk 4.60"
+ },
+ {
+  "i": 85,
+  "name": "Southbank Boulevard",
+  "at": [
+   -37.823497,
+   144.969399,
+   69.1
+  ],
+  "photo": "small errors",
+  "before": "sidewalk 0.90 | tree_row 1.50 | sidewalk 1.07 | cycle_lane 1.50 forward | lane 2.80 forward | lane 2.80 forward | lane 2.80 forward | tramway 3.60 forward | tramway 3.60 backward | lane 3.00 backward | paved_area 1.00 | cycle_track 2.00 | sidewalk 1.42 | tree_row 1.50 | sidewalk 1.18 | green 4.55",
+  "now": "sidewalk 0.90? | tree_row 1.50 | sidewalk 1.13 | cycle_lane 1.50 forward | lane 2.77 forward | lane 2.77 forward | lane 2.77 forward | tramway 3.60 forward | tramway 3.60 backward | lane 3.00 backward | paved_area 1.00? | cycle_track 2.00 | sidewalk 1.46 | tree_row 1.50 | sidewalk 1.14 | green 4.55?"
+ },
+ {
+  "i": 86,
+  "name": "Flemington Road",
+  "at": [
+   -37.797192,
+   144.95201,
+   -45.4
+  ],
+  "photo": "wrong",
+  "before": "cycle_lane 1.50 forward | lane 3.38 forward | tree_row 3.00 | shoulder 3.30 | lane 4.00 forward | tramway 2.90 forward | tramway 2.90 backward | lane 4.00 backward | shoulder 3.40 | tree_row 2.90 | lane 2.53 backward | lane 2.53 backward | cycle_lane 1.75 backward | parking 2.10 | green 1.32 | tree_row 3.00 | green 0.78",
+  "now": "cycle_lane 1.50 forward | lane 3.47 forward | tree_row 2.90 | shoulder 3.30? | lane 4.00 forward | tramway 2.90 forward | tramway 2.90 backward | lane 4.00 backward | shoulder 3.40? | tree_row 2.90 | lane 2.53 backward | lane 2.53 backward | cycle_lane 1.75 backward | parking 2.10 | green 1.33 | tree_row 3.00 | green 0.77"
+ },
+ {
+  "i": 88,
+  "name": "William Street",
+  "at": [
+   -37.813042,
+   144.957057,
+   -20.2
+  ],
+  "photo": "wrong",
+  "before": "sidewalk 4.10 | cycle_track 1.70 | median 0.30 | shoulder 1.10 | lane 4.00 forward | shoulder 1.10 | tramway 3.20 forward | tramway 3.20 backward | lane 3.10 forward | parking 2.10 | median 0.80 | cycle_track 2.20 | tree_row 1.51 | sidewalk 2.39",
+  "now": "sidewalk 4.10 | cycle_track 1.60 | median 0.30 | shoulder 1.15? | lane 4.00 forward | shoulder 1.15? | tramway 3.15 forward | tramway 3.15 backward | lane 3.10 backward | parking 2.10 | median 0.80 | cycle_track 2.30 | tree_row 1.44 | sidewalk 2.36"
+ },
+ {
+  "i": 90,
+  "name": "Dryburgh Street",
+  "at": [
+   -37.80098,
+   144.943833,
+   8.4
+  ],
+  "photo": "right",
+  "before": "green 3.50 | sidewalk 3.30 | parking 2.10 | cycle_lane 1.75 forward | lane 2.78 forward | lane 2.78 forward | tree_row 3.50 | lane 2.93 backward | lane 2.93 backward | cycle_lane 1.75 backward | parking 2.10 | tree_row 1.19 | sidewalk 2.81",
+  "now": "green 3.40? | sidewalk 3.30 | parking 2.10 | cycle_lane 1.75 forward | lane 2.83 forward | lane 2.83 forward | tree_row 3.40 | lane 2.98 backward | lane 2.98 backward | cycle_lane 1.75 backward | parking 2.10 | tree_row 1.13 | sidewalk 2.77"
+ },
+ {
+  "i": 92,
+  "name": "Drummond Street",
+  "at": [
+   -37.799148,
+   144.968721,
+   7.8
+  ],
+  "photo": "cannot tell",
+  "before": "sidewalk 1.50 | tree_row 1.50 | sidewalk 2.60 | cycle_lane 1.50 forward | lane 2.75 forward | paved_area 0.85 | tree_row 4.00 | tree_row 3.00 | paved_area 2.40 | lane 2.50 backward | cycle_lane 1.75 backward | sidewalk 1.48 | tree_row 1.50 | sidewalk 2.02",
+  "now": "sidewalk 1.49? | tree_row 1.50 | sidewalk 2.61? | cycle_lane 1.50 forward | lane 2.75 forward | paved_area 0.85? | tree_row 4.00? | tree_row 3.00? | paved_area 2.40? | lane 2.50 backward | cycle_lane 1.75 backward | sidewalk 1.48? | tree_row 1.50 | sidewalk 2.02?"
+ },
+ {
+  "i": 94,
+  "name": "Exhibition Street",
+  "at": [
+   -37.810965,
+   144.97008,
+   -20.2
+  ],
+  "photo": "small errors",
+  "before": "sidewalk 7.90 | cycle_track 2.40 | lane 3.80 forward | median 2.00 | lane 4.00 backward | shoulder 3.60 | cycle_track 3.10 | sidewalk 4.50",
+  "now": "sidewalk 7.80 | cycle_track 2.50 | lane 3.80 forward | median 2.00 | lane 4.00 backward | shoulder 3.60? | cycle_track 3.00 | sidewalk 4.50"
+ }
+]

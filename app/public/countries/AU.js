@@ -73,6 +73,8 @@ export default {
   freeLane: 3,
   halfKerbNote: lawNote("Road Safety Road Rules 2017 (Vic), r. 208"),
   parkGuess: true,
+  // Cars stand along the collectors and main streets too, where the register of bays is not complete (Mapillary: Boundary Road, 17. 12. 2026).
+  parkGuessRoads: new Set(["residential", "unclassified", "tertiary", "secondary"]),
   parkOnKerb: false,
   parkByCycleLane: true,
   roadClassFromOsm: true,

@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (123)
+## Opravy (výchozí zapnuto) (126)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -18,10 +18,12 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=alleyshapes` | zapnuto | Ústí uliček podle obrysů ploch uliček podél ulice (ALLEY_REACH, ALLEY_MOUTH). | 2026-11-25 | – |
 | `?off=allhouses` | zapnuto | Vzhled domu čte všechny budovy OSM, i bez podlaží a výšky. | 2026-11-25 | `evaluation/archive/all-buildings/REPORT.md` |
 | `?off=attic` | zapnuto | Slovinsko: horní podlaží katastru ve střeše (obytné podkroví). | 2026-11-24 | `evaluation/slovenia/ab/REPORT.md` |
+| `?off=axisbeside` | zapnuto | Vozovka bez vlastní osy bere jednosměrnou osu OSM do 1,5 m vedle sebe, ne cestu řezu. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=axisfix` | zapnuto | Opravy osy OSM v každém městě (jedno pravidlo všude). | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?off=axismedian` | zapnuto | Dlážděný pás pod osou mezi dvěma vozovkami je střední pás, jeho osa je střed ulice (test osy). | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?axisroad=0` | zapnuto | Vlastní vozovka ulice, kterou osa neprotíná (Lippard Avenue). | 2026-11-26 | `evaluation/axisroad-check/REPORT.md` |
 | `?off=bareland` | zapnuto | Nezpevněný písek z mapy povrchů (BGT onbegroeid terreindeel „onverhard“ s druhem „zand“) je zeleň jako vedle silnice, ne zpevněná plocha (Binnenhof, trávník se stromky mezi stáním a chodníkem; oprava návštěvníka 17. 12. 2026). | 2026-12-17 | `docs/countries/NL.md` |
+| `?off=baybike` | zapnuto | Cyklopruh, pro který bylo málo místa, se zkusí znovu, když pruh ustoupil stání z registru. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=baylanes` | zapnuto | Stání z evidence parkovacích míst (Melbourne, Paříž) stojí u řezu doopravdy: když se vedle pruhů podle OSM nevejde, ubere se pruh, ne stání (La Trobe Street). | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=baysplit` | zapnuto | Záliv zastávky u obruby nebrání rozdělit jediný široký pruh obousměrné ulice na dva (Praha, Bubenečská). | 2026-12-12 | `docs/orthophoto.md` |
 | `?off=baysurface` | zapnuto | Zastávkový záliv na vlastním povrchu (beton nebo dlažba vedle asfaltu pruhů), ve kterém model ukončil vozovku (aspoň 1,2 m za obrubou modelu směrem k pruhům): záliv sahá až na konec toho povrchu, nejvýš 4 m od pruhu, a šířku mu dá chodník nebo plocha vedle (Trenčín, Hodžova: záliv 1,65 → 3,35 m, na ortofotu asi 3,5 m; u 200 zastávek pěti slovenských měst 4 řezy jinak, všechny blíž ortofotu). | 2026-12-07 | `docs/profile-derivation.md` |
@@ -34,6 +36,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=busaxes` | zapnuto | Buspruh z bus:lanes cesty jedné vozovky v ploše vozovky se dvěma jednosměrnými cestami (Manchester Street, Christchurch). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=busbay` | zapnuto | Zastávkový záliv autobusu u obruby jako pruh BUS: ze značky OSM bus_bay=both\|left\|right na ulici, nebo z čar na ortofotu u zastávky z OSM (úzký kus za čárou u obruby, kus širší než pruh nebo pruh o 1,2 m širší než ostatní; Trenčín, Hodžova, hlášení uživatele 6. 12. 2026). | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=busduo` | zapnuto | Vozovka jen pro autobusy je druhá polovina ulice (bulvár v Paříži). | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
+| `?off=busleft` | zapnuto | Pruh BUS z lanes:bus\|psv u jednosměrky je tam, kde se jezdí vlevo, od levé obruby. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=busshoulder` | zapnuto | Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby. | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=buswaystreet` | zapnuto | Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=contradir` | zapnuto | Protisměrná stezka nebo pruh pro kola jede proti autům: cycleway:<strana>:oneway=yes\|-1 platí po směru kreslení cesty; obecné cycleway=track\|lane s vlastním protisměrem vlevo je na obou stranách (Kodaň, Bremerholm); pás stezky z mapy bez směru na protisměrné straně jednosměrky dostane protisměr (Roudnice n. L., Budovatelů). | 2026-12-08 | `docs/profile-derivation.md` |
