@@ -1028,6 +1028,7 @@
  "site.gasMain": "gázvezeték",
  "site.powerCable": "erősáramú kábel",
  "site.sewer": "csatorna",
+ "site.stormDrain": "csapadékcsatorna",
  "site.streetLightingCable": "közvilágítási kábel",
  "site.telecomCable": "gyengeáramú kábel",
  "site.waterMain": "vízvezeték",

@@ -1028,6 +1028,7 @@
  "site.gasMain": "plynovod",
  "site.powerCable": "silnoprúd",
  "site.sewer": "kanalizácia",
+ "site.stormDrain": "dažďová kanalizácia",
  "site.streetLightingCable": "kábel verejného osvetlenia",
  "site.telecomCable": "slaboprúd",
  "site.waterMain": "vodovod",

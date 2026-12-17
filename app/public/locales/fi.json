@@ -1028,6 +1028,7 @@
  "site.gasMain": "kaasuputki",
  "site.powerCable": "sähkökaapeli",
  "site.sewer": "viemäri",
+ "site.stormDrain": "hulevesiviemäri",
  "site.streetLightingCable": "katuvalaistuksen kaapeli",
  "site.telecomCable": "telekaapeli",
  "site.waterMain": "vesijohto",

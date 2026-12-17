@@ -1028,6 +1028,7 @@
  "site.gasMain": "gaz",
  "site.powerCable": "électricité",
  "site.sewer": "assainissement",
+ "site.stormDrain": "égout pluvial",
  "site.streetLightingCable": "câble d'éclairage public",
  "site.telecomCable": "télécommunications",
  "site.waterMain": "eau potable",

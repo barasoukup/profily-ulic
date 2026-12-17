@@ -105,6 +105,8 @@ export const SOURCE_CREDITS = {
   sfHouse: { true: () => CR["credits.buildingHeightsCityCounty"]() },
   usHouse: { boston: () => CR["credits.buildingStoreysCityBoston"]() },
   caHouse: { true: () => CR["credits.buildingHeightsCityToronto"]() },
+  // Melbourne's trees, street furniture and café seats (towns/melbourne-street.js).
+  auStreet: { true: () => CR["credits.streetCityMelbourne"]() },
   auHouse: { true: () => CR["credits.buildingHeightsCityMelbourne"]() },
   // DC's assessment tables, where they told of a house.
   usCama: { true: () => CR["credits.housesCamaDcOffice"]() },

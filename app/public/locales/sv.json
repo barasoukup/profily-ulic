@@ -1028,6 +1028,7 @@
  "site.gasMain": "gasledning",
  "site.powerCable": "starkströmskabel",
  "site.sewer": "avlopp",
+ "site.stormDrain": "dagvattenledning",
  "site.streetLightingCable": "gatubelysningskabel",
  "site.telecomCable": "teleledning",
  "site.waterMain": "vattenledning",

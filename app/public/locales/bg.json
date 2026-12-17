@@ -1028,6 +1028,7 @@
  "site.gasMain": "газопровод",
  "site.powerCable": "силнотоков кабел",
  "site.sewer": "канализация",
+ "site.stormDrain": "дъждовна канализация",
  "site.streetLightingCable": "кабел за улично осветление",
  "site.telecomCable": "слаботоков кабел",
  "site.waterMain": "водопровод",

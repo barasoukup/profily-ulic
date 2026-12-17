@@ -1028,6 +1028,7 @@
  "site.gasMain": "gazociąg",
  "site.powerCable": "kabel elektroenergetyczny",
  "site.sewer": "kanalizacja",
+ "site.stormDrain": "kanalizacja deszczowa",
  "site.streetLightingCable": "kabel oświetlenia ulicznego",
  "site.telecomCable": "kabel telekomunikacyjny",
  "site.waterMain": "wodociąg",

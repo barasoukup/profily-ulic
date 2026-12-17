@@ -6,14 +6,16 @@
 // - the city's building footprints of 2023 (the same API, CC BY 4.0) as the ends of the profile and, by the height of the part of
 //   the house under the facade, its floors, which OSM's building:levels overrules. ?melbournehouse=0 leaves the floors out.
 // - its register of on-street parking bays (the same API, CC BY 4.0): which kerb has parking and how the cars stand.
+// - the trees, street furniture, café terraces and the census of buildings: towns/melbourne-street.js; the storm drains: site.js NETS.
 // No orthophoto: Victoria's aerial tiles (Vicmap Basemap) are a paid licence, the city's own photos only files to download
-// (evaluation/australia/SOURCES.md). Three requests a cut (memo by the box) beside OSM's tiles.
+// (evaluation/australia/SOURCES.md). At most eight requests a cut (memo by the box) beside OSM's tiles.
 import { flagsOf, offOf } from "../flags.js";
-import { osmTiles, getJSON, metres } from "../gis.js";
+import { getJSON, metres } from "../gis.js";
 import { inArea } from "../places.js";
 import { heightHouse } from "../floors.js";
 import { planimetricMap, carriageway, osmTracks, WALKED } from "./planimetrics.js";
 import { ringsOf } from "./shared.js";
+import { streetOsm, censusAt, censusHouse } from "./melbourne-street.js";
 
 const flag = flagsOf("PROFILY_AU");
 const off = offOf("PROFILY_AU");
@@ -126,13 +128,16 @@ export const MELBOURNE_MAP = {
 };
 const map = planimetricMap(MELBOURNE_MAP);
 
-export function melbourneHouse(a) {
-  const h = a && top(a);
-  return h > 0 ? heightHouse(h, { auHouse: true }) : {};
+// The census's count first (melbourne-street.js), then the height; a year or a use beside either.
+export function melbourneHouse(a, census = []) {
+  const h = a && top(a), c = censusHouse(census, h);
+  const out = c.cornice || !(h > 0) ? c : { ...c, ...heightHouse(h) };
+  return Object.keys(out).length ? { ...out, auHouse: true } : {};
 }
 async function podlaznost(lat, lon) {
   if (flag("melbournehouse") === "0" || !MELBOURNE_MAP.on() || !inArea(AREAS.melbourne, lon, lat)) return {};
-  return melbourneHouse((await map.at("houses", lat, lon))?.attributes);
+  const f = await map.at("houses", lat, lon);
+  return f ? melbourneHouse(f.attributes, await censusAt(f.geometry.rings, lat, lon)) : {};
 }
 
 // ---------- parking: the city's register of on-street bays ----------
@@ -163,8 +168,13 @@ async function parking(bbox) {
   return { features: [], ...(kerbParking && { kerbParking }) };
 }
 
-const NO_LINES = { features: [], edges: [], widths: [], areas: [] };
-export const sources = { osm: osmTiles, surfaces: map.surfaces, lines: async () => NO_LINES, parking, podlaznost };
+const here = (lat, lon) => inArea(AREAS.melbourne, lon, lat);
+// (No lines; auStreet: the credit of the city's other data.)
+async function lines(bbox) {
+  const [x0, y0, x1, y1] = String(bbox || "").split(",").map(Number);
+  return { features: [], edges: [], widths: [], areas: [], ...(here((y0 + y1) / 2, (x0 + x1) / 2) && ["melbournepoints", "melbournecafe"].some((id) => flag(id) !== "0") && { auStreet: true }) };
+}
+export const sources = { osm: (lat, lon, radius) => streetOsm(lat, lon, radius, here(lat, lon)), surfaces: map.surfaces, lines, parking, podlaznost };
 // No fallback to the DMVS (sources.js national).
 export const national = true;
 export const ortho = null;

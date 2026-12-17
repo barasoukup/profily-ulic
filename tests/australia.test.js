@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import "../app/public/australia.js";
+import { netAt, drainLines } from "../app/public/site.js";
 import * as M from "../app/public/towns/australia.js";
 const PUB = new URL("../app/public/", import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, PUB), "utf8"));
@@ -97,4 +98,38 @@ test("Austrálie: značky mají soubor i volnou licenci", async () => {
   assert.ok(files.length >= 10);
   const licences = JSON.stringify(JSON.parse(fs.readFileSync(new URL("../evaluation/australia/signs-licence.json", import.meta.url), "utf8")));
   for (const f of files) assert.ok(licences.includes(f.replace(/\.svg$/, "")), f);
+});
+
+test("Melbourne: podlaží ze sčítání budov, jen když sedí na výšku, OSM má přednost", async () => {
+  const { censusHouse } = await import("../app/public/towns/melbourne-street.js");
+  const rec = (year, floors, use = "House/Townhouse", built = "1901") => ({ census_year: year, number_of_floors_above_ground: floors, predominant_space_use: use, construction_year: built });
+  assert.deepEqual(censusHouse([rec("2025", 1), rec("2026", 2)], 8), { cornice: 2, roof: 0, total: 2, fromHeight: true, built: 1901, type: "house" }, "nejnovější rok");
+  assert.equal(censusHouse([rec("2025", 40, "Office")], 12).cornice, undefined, "počet věže neplatí pro podnož");
+  assert.equal(M.melbourneHouse({ footprint_max_elevation: 22, structure_min_elevation: 10 }, [rec("2025", 40, "Office")]).cornice, 3, "podnož z výšky");
+  assert.equal(censusHouse([rec("2025", 2, "Hospital/Clinic")], 8).type, undefined);
+  assert.deepEqual(censusHouse([], 8), {});
+});
+
+test("Melbourne: zahrádka stojí u fasády na ulici z adresy", async () => {
+  const { terraces } = await import("../app/public/towns/melbourne-street.js");
+  const lat = -37.8, kx = 111320 * Math.cos((lat * Math.PI) / 180), ky = 110574, at = (x, y) => ({ lon: 144.96 + x / kx, lat: lat + y / ky });
+  const way = (name, pts) => ({ type: "way", tags: { highway: "tertiary", name }, geometry: pts.map((p) => at(...p)) });
+  const house = { type: "area", tags: { building: "yes" }, geometry: [[10, -5], [25, -5], [25, 5], [10, 5], [10, -5]].map((p) => at(...p)) };
+  const elements = [way("Lygon Street", [[0, -50], [0, 50]]), way("Faraday Street", [[-50, 12], [50, 12]]), house];
+  const cafe = (address, x = 18) => ({ x: at(x, 0).lon, y: at(x, 0).lat, building_address: address });
+  const [t, ...rest] = terraces([cafe("263 Lygon Street CARLTON VIC 3053"), cafe("263 Lygon Street CARLTON VIC 3053")], elements, lat);
+  assert.equal(rest.length, 0, "dvě kavárny v jednom domě jsou jedna zahrádka");
+  const x = (t.geometry[0].lon - 144.96) * kx;
+  assert.ok(x > 7.5 && x < 10, `před domem, ${x.toFixed(1)} m od osy`);
+  assert.equal(t.tags.leisure, "outdoor_seating");
+  assert.equal(terraces([cafe("1 Swanston Street MELBOURNE")], elements, lat).length, 0, "jiná ulice");
+  assert.equal(terraces([cafe("1 Lygon Street CARLTON", 40)], elements, lat).length, 0, "místo mimo dům");
+});
+
+test("Melbourne: dešťová kanalizace mezi sítěmi, dotazy na výřez", async () => {
+  const { pointsUrl } = await import("../app/public/towns/melbourne-street.js");
+  assert.equal(netAt("melbourne", -37.81, 144.96).id, "melbourne");
+  const [d] = drainLines({ features: [{ properties: { diameter: 300 }, geometry: { type: "LineString", coordinates: [[144.96, -37.81], [144.961, -37.81]] } }] });
+  assert.deepEqual([d.kind, d.profil, d.paths.length], ["kanalizace", 300, 1]);
+  assert.match(new URL(pointsUrl("trees", "144.96,-37.81,144.961,-37.809")).searchParams.get("where"), /^in_bbox\(geolocation, -37\.81, 144\.96, -37\.809, 144\.961\)$/);
 });

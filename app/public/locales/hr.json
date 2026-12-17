@@ -1028,6 +1028,7 @@
  "site.gasMain": "plinovod",
  "site.powerCable": "elektroenergetski kabel",
  "site.sewer": "kanalizacija",
+ "site.stormDrain": "oborinska odvodnja",
  "site.streetLightingCable": "kabel javne rasvjete",
  "site.telecomCable": "telekomunikacijski kabel",
  "site.waterMain": "vodovod",

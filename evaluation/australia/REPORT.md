@@ -12,6 +12,12 @@
 
 **Co to neříká:** správnost neposoudil nikdo nezávislý. Není ortofoto, proti kterému by se univerzální měření (`docs/measuring.md`) dalo udělat, a fotky z ulice jsem neporovnával.
 
+## Stromy, mobiliář, zahrádky a sčítání budov (`ab/street.mjs`, výsledky `ab/street.json`)
+
+29 řezů s mapou povrchů, s novými daty a bez nich: věci v profilu se změnily ve 13, údaje o domech v 17.
+Počet podlaží z OSM má přednost: sčítání počítá celou nemovitost (Fawkner Street: věž 101 podlaží, na fasádě podnož o třech).
+Místo zahrádky je odhad: město zná jen adresu a počet míst, ne kde stoly stojí. Značky a osvětlení nepoužité, důvody v `SOURCES.md`.
+
 ## `?off=baylanes` (společný kód, `derive/lanes.js`)
 
 Místo k stání z registru přímo u řezu má přednost před počtem pruhů z OSM: pruh mu ustoupí. `tools/measure_change.mjs`: 673 řezů ve třech vzorcích beze změny.

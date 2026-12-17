@@ -1028,6 +1028,7 @@
  "site.gasMain": "gaasitorustik",
  "site.powerCable": "tugevvoolukaabel",
  "site.sewer": "kanalisatsioon",
+ "site.stormDrain": "sademeveekanalisatsioon",
  "site.streetLightingCable": "tänavavalgustuse kaabel",
  "site.telecomCable": "sidekaabel",
  "site.waterMain": "veetorustik",

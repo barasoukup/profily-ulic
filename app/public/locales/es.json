@@ -1028,6 +1028,7 @@
  "site.gasMain": "gas",
  "site.powerCable": "electricidad",
  "site.sewer": "alcantarillado",
+ "site.stormDrain": "colector de pluviales",
  "site.streetLightingCable": "cable de alumbrado público",
  "site.telecomCable": "telecomunicaciones",
  "site.waterMain": "agua potable",

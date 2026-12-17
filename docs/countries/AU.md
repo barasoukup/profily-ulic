@@ -8,6 +8,7 @@ Stav nasazení: větev `australia`, 17. 12. 2026, nenasazené. Přehled všech s
 - Načítá se až na místě (`late.js`, `australia.js`, `states-australia.json`, `towns-au.json`).
 - **Bez ortofota** (`laneOrtho: "none"`): Vicmap je placený, snímek města jen soubor 49 GB (Bára: nepoužít). Profil stojí na mapě povrchů města.
 - Zdroje: mapa povrchů (`?melbourne=0`), půdorysy a výšky budov (`?melbournehouse=0`), registr míst k stání (`?melbournepark=0`); společný adaptér `towns/planimetrics.js`.
+- Dál z dat města (`towns/melbourne-street.js`): stromy a mobiliář (`?melbournepoints=0`), zahrádky kaváren (`?melbournecafe=0`), podlaží, rok a užití domů ze sčítání (`?melbournefloors=0`); dešťová kanalizace v `site.js` NETS. Značky a osvětlení se nehodí (`evaluation/australia/SOURCES.md`).
 - Jezdí se vlevo. Podélné stání podle pravidla 208 (3 m volné vozovky). Normy jen z přečtených originálů, většinou oranžově.
 - Ilustrace vlastní nemá: neutrální tramvaj a autobus, domy podle severoamerických.
 - Zpráva, zdroje a normy: `evaluation/australia/` (REPORT, SOURCES, NORMS).

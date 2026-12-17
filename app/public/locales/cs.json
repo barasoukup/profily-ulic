@@ -1028,6 +1028,7 @@
  "site.gasMain": "plynovod",
  "site.powerCable": "silnoproud",
  "site.sewer": "kanalizace",
+ "site.stormDrain": "dešťová kanalizace",
  "site.streetLightingCable": "kabel veřejného osvětlení",
  "site.telecomCable": "slaboproud",
  "site.waterMain": "vodovod",
