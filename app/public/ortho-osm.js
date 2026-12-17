@@ -19,6 +19,6 @@ export { columns, usable } from "./ortho/columns.js";
 export { P } from "./ortho/settings.js";
 export { KERB_SCORE, roadRef, roadLike, kerbs, kerbsOnImage } from "./ortho/kerbs.js";
 export { orthoOsmPolys } from "./ortho/polys.js";
-export { medianGapsByImage, houseSources, estimateNote } from "./ortho/estimate-info.js";
+export { medianGapsByImage, sandByImage, houseSources, estimateNote } from "./ortho/estimate-info.js";
 export { besidePassport } from "./ortho/beside.js";
 export { facadeStrip, trimToEnds } from "./ortho/facade.js";

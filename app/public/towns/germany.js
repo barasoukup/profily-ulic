@@ -49,6 +49,8 @@ const HAMBURG_USE = { Fahrbahn: 701, Mischverkehrsfläche: 701, Busbuchten: 701,
   Radweg: 703, "Parkplätze Kfz": 704, Grünfläche: 401, Wasserfläche: 501, "sonstige bzw. nicht-Verkehrsflächen": 1003 };
 const HAMBURG_KIND = { Verkehrsflächen: 1003, Grünflächen: 401, Wasserflächen: 501, "sonstige Flächen": 1003 };
 export const hamburgCode = (p) => (/tunnel|unter/i.test(p.ebene || "") ? null : HAMBURG_USE[p.nutzung] ?? HAMBURG_KIND[p.kategorie] ?? null);
+// Its loose surfaces (inhalt): Grand, the fine gravel of Hamburg's sidewalks and stalls, overgrown too, and unpaved ground.
+export const hamburgLoose = (p) => (/wassergebunden|Grandfläche|unbefestigt/.test(p.inhalt || "") ? "unpaved" : null);
 async function hamburg(bbox) {
   const features = [];
   let url = `${HAMBURG_API}?${new URLSearchParams({ f: "json", limit: "1000", bbox })}`;
@@ -58,7 +60,7 @@ async function hamburg(bbox) {
     features.push(...(json.features || []));
     url = (json.links || []).find((l) => l.rel === "next")?.href || null;
   }
-  return geoRings({ features }, (f) => hamburgCode(f.properties || {}));
+  return geoRings({ features }, (f) => hamburgCode(f.properties || {}), (f) => hamburgLoose(f.properties || {}));
 }
 
 // Aachen: feat_type → MTVU codes; a gutter, a bus bay and a cycle lane on the roadway are roadway; under- and
@@ -75,7 +77,7 @@ async function aachen(bbox) {
 }
 
 // GeoJSON polygons as the ESRI-like features asMtvu takes, with their code.
-function geoRings(json, code) {
+function geoRings(json, code, loose = () => null) {
   return {
     features: (json?.features || []).map((f) => {
       const g = f.geometry;
@@ -90,7 +92,7 @@ function geoRings(json, code) {
       if (trenn) c = mat === BERLIN_GREEN ? 401 : 9950;
       const median = trenn && c === 9950 && !(mat >= 1 && mat <= 16);
       // Berlin's Gleiskörper takes in tracks in the asphalt too (its art 0 and 1 both): derive.js asks OSM.
-      return rings && c ? { attributes: { code: c, ...(String(f.id).startsWith("bz_gleiskoerper_strab.") ? { ANY_TRAM: 1 } : {}), ...(median && { MEDIAN_GAP: 1 }), ...(trenn && { street: 1 }) }, geometry: { rings } } : null;
+      return rings && c ? { attributes: { code: c, ...(loose(f) && { LOOSE: loose(f) }), ...(String(f.id).startsWith("bz_gleiskoerper_strab.") ? { ANY_TRAM: 1 } : {}), ...(median && { MEDIAN_GAP: 1 }), ...(trenn && { street: 1 }) }, geometry: { rings } } : null;
     }).filter(Boolean),
   };
 }

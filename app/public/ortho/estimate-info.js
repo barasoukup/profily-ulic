@@ -1,6 +1,7 @@
 import { columns, usable } from "./columns.js";
 import { GREEN_AREA } from "./measures.js";
 import { P } from "./settings.js";
+import { groundMeans } from "../derive/ground-means.js";
 import { inside } from "../derive/geometry.js";
 
 // The sources of the estimate's houses (osmAlong): of the facades that end the sides, else of every house the cut
@@ -33,6 +34,21 @@ export function medianGapsByImage(polys, dir, st) {
     if (g.reduce((x, y) => x + y, 0) / g.length < GREEN_AREA) continue;
     Object.assign(p, { code: 401, label: "zeleň (ortofoto)", guess: true });
     n++;
+  }
+  return n;
+}
+// The surface map's sand taken as green (towns/netherlands.js, bareland) marked bare where the orthophoto shows no grass on it:
+// light, sand-coloured and hardly green (the means of the judged Dutch cuts, 17. 12. 2026: bare playgrounds and squares G 1–5,
+// Y 9–22, L 141–197; grass and dark shade G 6–15 or L 65–135). The profile ends where it did, a bare part between others is drawn
+// as sand (derive/profile-finish.js). Returns how many.
+const BARE = { green: 6, yellow: 8, light: 140 };
+export function sandByImage(polys, dir, st) {
+  if (P.off?.has("looseground") || !usable(st)) return 0;
+  let n = 0;
+  for (const p of polys) {
+    if (p.loose !== "sand" || p.code !== 401) continue;
+    const m = groundMeans(st, p.rings, [0, 0], [-dir[1], dir[0]]);
+    if (m && m.G < BARE.green && m.Y > BARE.yellow && m.L > BARE.light) { p.bare = true; n++; }
   }
   return n;
 }

@@ -130,3 +130,11 @@ test("strom nad kolektorem (mezi jeho stěnami) a kolektor neznámé hloubky", (
   // One wall 1 m from the tree, its depth unknown: orange at most.
   assert.equal(checkTrees(navrh, stav, { items: [wall(4.1, false)], span: { left: 10 }, kinds })[0].level, "zaklad");
 });
+test("sand and bark are surfaces too: kept, permeable, and a paved area of them is named by them", async () => {
+  const { partLabel, LOOSE } = await import("../app/public/types.js"), { surfaces } = await import("../app/public/shares.js");
+  const p = cleanProfile({ segments: [{ type: "paved_area", width: 4, permeable: "sand" }, { type: "sidewalk", width: 2, permeable: "bark" }] }, "x");
+  assert.deepEqual((await unpackProfile(await packProfile(p))).segments.map((s) => s.permeable), ["sand", "bark"]);
+  assert.equal(partLabel(p.segments[0]), LOOSE.sand.label);
+  assert.notEqual(partLabel(p.segments[1]), LOOSE.bark.label);
+  assert.equal(surfaces(p).find((g) => g.key === "propustne").m, 6);
+});

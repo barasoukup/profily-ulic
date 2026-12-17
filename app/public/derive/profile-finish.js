@@ -77,6 +77,19 @@ export function describeEdges(ctx) {
   }
 }
 
+// The loose ground (types.js LOOSE) the surface map gives most of a part, or null; of a green area only sand the orthophoto shows
+// bare (ortho/estimate-info.js sandByImage). ?off=looseground: as before (paving, green).
+function looseGround(x, at, polys) {
+  if (ORTHO_P.off?.has("looseground") || !polys.some((p) => p.loose)) return null;
+  const seen = {}, n = Math.max(3, Math.ceil((x.e - x.s) / 0.2));
+  for (let i = 0; i < n; i++) {
+    const [px, py] = at(x.s + ((i + 0.5) / n) * (x.e - x.s)), p = polys.find((q) => !q.osmBuilding && inside(q.rings, px, py));
+    const kind = p?.code === 401 && !p.bare ? null : p?.loose;
+    if (kind) seen[kind] = (seen[kind] || 0) + 1;
+  }
+  return Object.keys(seen).find((kind) => seen[kind] > n / 2) || null;
+}
+
 // Phase 9: marks the parts: permeable paving, an apron instead of a sidewalk, an estimate where the map is open, a passport.
 export function markSurfaces(ctx) {
   const { withItems, edges, osm, frame, cross, at, runs, polys } = ctx;
@@ -89,10 +102,13 @@ export function markSurfaces(ctx) {
     .map((el) => ({ kind: kindOf(el.tags), rings: [el.geometry, ...(el.holes || [])].map((r) => r.map((g) => frame.toXY(g.lon, g.lat))) }));
   const surfWays = cross.filter((c) => kindOf(c.way.tags)).map((c) => ({ kind: kindOf(c.way.tags), t: c.t }));
   for (const x of withItems) {
+    if (x.type === "green" && looseGround(x, at, polys) === "sand") x.type = "paved_area";
     if (!PERMEABLE_TYPES.includes(x.type)) continue;
     const [px, py] = at((x.s + x.e) / 2);
     const hit = surfWays.find((w) => w.t > x.s && w.t < x.e) || surfAreas.find((a) => inside(a.rings, px, py));
     if (hit) x.permeable = hit.kind;
+    const loose = looseGround(x, at, polys);
+    if (loose) x.permeable = loose;
   }
   // A strip of paving under APRON along a building's wall (an apron, "okapový chodník") with green past it is no
   // sidewalk but a paved area (the rest of a sidewalk beside cars parked on it stays one): it is not walked along (Bára, Vysoké Mýto, Komenského: 0.70 m was warned as a

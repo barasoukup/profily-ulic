@@ -52,6 +52,11 @@ const KIND = {
   waterdeel: () => 501,
   pand: () => 601,
 };
+// The loose ground of an area (types.js LOOSE) by its look and kind: sand, bark, shells and gravel; "half paved" is fine
+// gravel but for grass pavers. Sand is drawn as sand only where the orthophoto shows no grass on it (estimate-info.js sandByImage).
+const LOOSE_KIND = { zand: "sand", boomschors: "bark", gravel: "unpaved", schelpen: "unpaved", puin: "unpaved" };
+export const bgtLoose = (p) => (/^(onverhard|half verhard)$/.test(p?.fysiek_voorkomen || "")
+  ? LOOSE_KIND[p.plus_fysiek_voorkomen] || (p.fysiek_voorkomen === "half verhard" && p.plus_fysiek_voorkomen !== "grasklinkers" ? "unpaved" : null) : null);
 export const bgtCode = (layer, p) => KIND[layer]?.(p || {}) ?? null;
 
 // One request a box and layer (a cut moved a little asks the same box again), kept for the session, at most 30 boxes.
@@ -108,7 +113,8 @@ export function bgtFeatures(got, cx, cy, tags) {
       // in it is a tram's bed.
       const tram = name === "wegdeel" && (p.functie === "OV-baan" || p.functie === "spoorbaan") && trams.some((line) => line.some(([x, y]) => inside(rings, x, y)));
       if (tram) code = 705;
-      features.push({ attributes: { code, ...(tram ? { ANY_TRAM: 1 } : {}), ...(p.fysiek_voorkomen === "erf" ? { PLOT: 1 } : {}) }, geometry: { rings } });
+      const loose = bgtLoose(p);
+      features.push({ attributes: { code, ...(loose && { LOOSE: loose }), ...(tram ? { ANY_TRAM: 1 } : {}), ...(p.fysiek_voorkomen === "erf" ? { PLOT: 1 } : {}) }, geometry: { rings } });
     }
   }
   return { features };

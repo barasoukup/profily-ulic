@@ -1,5 +1,5 @@
 // The whole picture of a profile: the edges, the parts with their furniture, labels, wires, networks, signs, credits.
-import { HDV_UNDER, PARKING_POSITION, PARKING_USE, partLabel, SOURCES, TYPES } from "../types.js";
+import { HDV_UNDER, LOOSE, PARKING_POSITION, PARKING_USE, partLabel, SOURCES, TYPES } from "../types.js";
 import { t as tr, ucfirst } from "../i18n.js";
 import { artKey, CITY_ART, cityArt, exportCredits, sprite } from "./art.js";
 import { CAR_TRACK, isRaised, KERB_PAVING, laneDir, ORIENT_LABEL, pairedLaneDir, turnLabel } from "./parts.js";
@@ -147,7 +147,7 @@ function drawSegment(hs) {
   // Under the part: drawn after the networks' earth (below), which would cover it.
   if (s.under) undersLater.push([s, x, w]);
   if (t.water) drawWaterPart(g, s, x, w, top, segs[i - 1], segs[i + 1]);
-  if (s.permeable) drawPermeable(g, x, w, top, s.permeable === "unpaved");
+  if (s.permeable) drawPermeable(g, x, w, top, LOOSE[s.permeable]);
   // A shared space: the joints of its paving, one surface from edge to edge (no kerb, no lane marking).
   else if (s.type === "shared_space") for (let jx = x + 25; jx < x + w - 10; jx += 50) el("rect", { x: jx, y: top, width: 2, height: 10, fill: "#b9ad96" }, g);
   if (t.marked) {
@@ -388,7 +388,8 @@ function drawSegmentLabels(hs) {
     // What lies under it (rainwater, types.js HDV_UNDER) and permeable paving, in the name.
     if (s.under && HDV_UNDER[s.under]) label += ` + ${HDV_UNDER[s.under].short}`;
     // "propustná dlažba": the surface graph counts it as partly permeable (Fable: two meanings of "propustný").
-    if (s.permeable) label += s.permeable === "unpaved" ? tr("profile.unpaved") : tr("profile.permeablePaving");
+    // (A paved area of a loose ground is named by it: partLabel.)
+    if (s.permeable && !(LOOSE[s.permeable] && s.type === "paved_area")) label += LOOSE[s.permeable]?.short ?? tr("profile.permeablePaving");
     const name = el("text", { class: "lbl-t", "data-row": 1, "data-w": w, "data-full": label, x: cx, y: GROUND + DROP + 215, "text-anchor": "middle", "font-size": 28, fill: "#4f4e49" }, g);
     const lines = twoLines(label);
     if (label.length * 0.56 * 28 > w && lines) {

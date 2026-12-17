@@ -61,13 +61,15 @@ export function ylreCode(p) {
 }
 // The combined footway and cycleway is drawn over other parts in places (a route): it yields to them.
 const LAST = new Set(["Yhdistetty jk ja pp"]);
+// The loose grounds of its materials: stone dust, gravel and crushed stone, sand, wood chips.
+export const ylreLoose = (p) => { const m = String(p?.materiaali || ""); return /^(kivituhka|sora|sepeli|murske)/i.test(m) ? "unpaved" : /^hiekka/i.test(m) ? "sand" : /hake|kuorike/i.test(m) ? "bark" : null; };
 export function ylreFeatures(json) {
   const out = [], late = [];
   for (const f of json?.features || []) {
     const code = ylreCode(f.properties), g = f.geometry;
     if (!code) continue;
-    const sub = String(f.properties?.alatyyppi || "").replace(/\s*\(Silta\)$/, "");
-    for (const p of polygonsOf(g)) (LAST.has(sub) ? late : out).push({ attributes: { code }, geometry: { rings: p } });
+    const loose = ylreLoose(f.properties), sub = String(f.properties?.alatyyppi || "").replace(/\s*\(Silta\)$/, "");
+    for (const p of polygonsOf(g)) (LAST.has(sub) ? late : out).push({ attributes: { code, ...(loose && { LOOSE: loose }) }, geometry: { rings: p } });
   }
   return { features: [...out, ...late] };
 }

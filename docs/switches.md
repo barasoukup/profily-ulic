@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (115)
+## Opravy (výchozí zapnuto) (116)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -63,6 +63,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=lawlanes` | zapnuto | Zákonné stání čeká na pruhy a auta modelu (lawKerbs, layLaw). | 2026-11-25 | `evaluation/archive/unification/measure2/REPORT.md` |
 | `?lawparking=0` | zapnuto | Zákonný odhad stání (podle zákona o provozu státu). | 2026-11-17 | – |
 | `?off=livingwidth` | zapnuto | Obytná zóna (living_street) s šířkou z OSM (width) aspoň o 1 m menší než vozovka: pruh zóny podle width, zbytek po stranách dlažba, ne chodník (Bára 4. 12. 2026, Barcelona, Consell de Cent). | 2026-12-04 | `docs/profile-derivation.md` |
+| `?off=looseground` | zapnuto | Sypké povrchy podle mapy povrchů: mlat a štěrk, písek, kůra (Nizozemsko, Hamburk, Helsinky) místo běžné dlažby; nizozemský písek, který ortofoto ukazuje holý (světlý, bez zeleně), je písek místo zeleně (Bára 17. 12. 2026). | 2026-12-17 | `docs/countries/NL.md` |
 | `?off=mapfill` | zapnuto | Doplnění kolem mapy povrchů: zeleň, chodníky a stání z modelu za koncem mapy. | 2026-11-24 | `evaluation/archive/mapfill-cz/REPORT.md` |
 | `?off=mapgaps` | zapnuto | Mezery mezi vozovkami mapy povrchů (Toronto, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=narrowlane` | zapnuto | Zbytek vozovky pod 1,5 m není jízdní pruh: u kolejí, po kterých se v tom směru jinak nejede, se jede po nich (tramvaj v pruhu), jinak je od 1 m krajnice a užší se přidá k sousedovi (Brno, Merhautova; Berlín, Julie-Wolfthorn-Straße). | 2026-12-08 | `docs/profile-derivation.md` |

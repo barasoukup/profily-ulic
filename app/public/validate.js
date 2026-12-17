@@ -1,7 +1,7 @@
 // Checks a saved profile (from the browser's storage or a JSON file) before the app uses it: a broken
 // or edited file must not break the drawing. Unknown types and items are made harmless, numbers
 // that the drawing needs must be numbers, a part without a usable width is an error.
-import { TYPES, SOURCES, ITEMS, PARKING_USE, PARKING_POSITION, TRAM_BEDS, HDV_UNDER, UNDER_TYPES, PERMEABLE_TYPES, LAMP_HEIGHTS, ITEM_STYLES, PEAK_HOURS, isTurn } from "./types.js";
+import { TYPES, SOURCES, ITEMS, PARKING_USE, PARKING_POSITION, TRAM_BEDS, HDV_UNDER, UNDER_TYPES, PERMEABLE_TYPES, LOOSE, LAMP_HEIGHTS, ITEM_STYLES, PEAK_HOURS, isTurn } from "./types.js";
 import { SIGNS, signChoice, MAX_PER_PART } from "./signs.js";
 import { knownSources } from "./credits.js";
 import { COUNTRIES } from "./countries/index.js";
@@ -47,7 +47,7 @@ export function cleanProfile(p, what = "profil") {
     if ("narrow" in s && !(s.narrow === true && s.type === "railway")) delete s.narrow;
     if ("bay" in s && !(s.bay === true && s.type === "bus")) delete s.bay; // a stop's bay (derive/bus-bay.js)
     for (const k of ["withBus", "bedGuess"]) if (k in s && s[k] !== true) delete s[k];
-    if ("permeable" in s && s.permeable !== true && s.permeable !== "unpaved") delete s.permeable;
+    if ("permeable" in s && s.permeable !== true && !Object.hasOwn(LOOSE, s.permeable)) delete s.permeable;
     // A rainwater object under the part (types.js HDV_UNDER), a known one on a part that may have it.
     if ("under" in s && !(Object.hasOwn(HDV_UNDER, s.under) && UNDER_TYPES.includes(s.type))) delete s.under;
     // Its size set by hand (types.js underSize): numbers in metres, only with an object.

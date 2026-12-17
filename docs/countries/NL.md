@@ -42,6 +42,11 @@ Ortofoto PDOK Luchtfoto `Actueel_orthoHR` (8 cm, WMTS z21 `{z}/{x}/{y}`, `lanes-
   (`?off=bareland`, oprava návštěvníka, Binnenhof): 271 cílených bodů (`evaluation/netherlands/bare-land/`), 257 řezů,
   změněných 62, soudce z ortofota lépe 37, hůř 14, stejně 6, nejisté 5; z toho řezy, na kterých se pravidlo nevybíralo,
   lépe 14, hůř 5, nejisté 2. Ostatní druhy „onverhard“ zůstávají zpevněné (lépe 7, hůř 8).
+  **Sypké povrchy** (Bára 17. 12. 2026, `?off=looseground`): kůra (`boomschors`), štěrk, mušle a „half verhard“ jsou povrch dílu
+  (`segment.permeable` `bark`, `unpaved`), písek (`sand`) jen tam, kde je na ortofotu holý (`ortho/estimate-info.js sandByImage`:
+  světlý, pískový, skoro bez zeleně); jinde zůstává zeleň. Konec profilu se tím nemění. Měření s Hamburkem a Helsinkami
+  (`bare-land/points.json`, `points-loose.json`): 335 řezů, 55 změněných, vždy jen povrch; soudce lépe 6, hůř 0, stejně 43,
+  nejisté 5 (povrch pod stromy a ve stínu z fotky nepozná). Nahrané řezy: 1 z 672 (Amsterdam).
 - **Budovy** z BAG (rok, využití) a 3D BAG (podlaží, střecha) podle bodu fasády; bez paneláků.
 - **Sítě pod zemí** v Amsterdamu (`site.js`): stoky Waternetu s průměrem (obvyklá hloubka) a kabely veřejného
   osvětlení s hloubkou.
