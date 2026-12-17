@@ -2,7 +2,7 @@
 
 Bára 22. 11. 2026: státy bez otevřeného ortofota odložit (Maďarsko). Rychlé ověření zbylých evropských států (agenti,
 1–6 dotazů na stát, Origin streetspace.eu): národní ortofoto v EPSG:3857, CORS, klíč, licence; mapa povrchů hlavního
-města jen zběžně (většina „neověřeno“). Tabulky po skupinách v tomto adresáři.
+města jen zběžně (většina „neověřeno“). Tabulky po skupinách v tomto adresáři; ortofota ze seznamu mapařů OSM (i mimo Evropu) `d-mapper-sources.md` (17. 12. 2026).
 
 | Pořadí | Stát | Ortofoto | Mapa povrchů hlavního města | Doporučení |
 |---|---|---|---|---|
