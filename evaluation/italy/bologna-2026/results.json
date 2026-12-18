@@ -1,0 +1,265 @@
+[
+ {
+  "id": 1,
+  "src": "it-bo26",
+  "changed": true,
+  "same": true,
+  "dw": -0.05,
+  "old": "access_road 6 | parking 5 | paved_area 2.18 | parking 5 | access_road 6 | parking 3.89",
+  "new": "access_road 6 | parking 5 | paved_area 2.18 | parking 5 | access_road 6 | parking 3.84"
+ },
+ {
+  "id": 2,
+  "src": "it-bo26",
+  "changed": true,
+  "same": true,
+  "dw": 0,
+  "old": "sidewalk 1.85 | lane 3.9 | shoulder 0.9 | parking 2.2 | sidewalk 2.2",
+  "new": "sidewalk 1.45 | lane 4.27 | shoulder 1.33 | parking 2 | sidewalk 2"
+ },
+ {
+  "id": 3,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "sidewalk 3.9 | parking 2 | lane 3 | parking 2 | sidewalk 3.25",
+  "new": "sidewalk 3.9 | shoulder 1.65 | lane 4.5 | shoulder 1.65 | sidewalk 2.45"
+ },
+ {
+  "id": 4,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "sidewalk 5.8 | green 12.04 | tree_row 3 | green 0.71 | sidewalk 1 | parking 10.75 | lane 4 | parking 3.4 | green 1.6 | tree_row 0.94 | sidewalk 1.66 | green 7.35",
+  "new": "sidewalk 5.8 | green 12.04 | tree_row 3 | green 0.71 | sidewalk 1 | parking 10.75 | lane 4.6 | parking 2 | sidewalk 1.84 | tree_row 1.5 | sidewalk 2.66 | paved_area 6.35"
+ },
+ {
+  "id": 5,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "sidewalk 3.15 | lane 4.2 | lane 3 | lane 3 | paved_area 2.33 | cycle_track 1.5 | paved_area 2.37 | lane 3.1 | lane 2.95 | lane 2.95 | sidewalk 2.36",
+  "new": "sidewalk 3.95 | lane 3.68 | lane 3 | lane 3.13 | paved_area 1.92 | cycle_track 1.5 | paved_area 1.81 | tree_row 0.97 | lane 2.86 | lane 3 | lane 2.93 | sidewalk 2.16"
+ },
+ {
+  "id": 6,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "sidewalk 4.65 | tree_row 1.8 | parking 2.25 | lane 4.5 | parking 2.25 | sidewalk 1.2 | tree_row 1.5 | sidewalk 0.7 | green 3.36",
+  "new": "sidewalk 4.55 | tree_row 1.5 | sidewalk 1.4 | shoulder 1.65 | lane 4.5 | shoulder 1.65 | sidewalk 1.4 | tree_row 1.5 | sidewalk 3.1 | paved_area 0.96"
+ },
+ {
+  "id": 7,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": -0.01,
+  "old": "sidewalk 3.6 | shoulder 1.5 | lane 3.5 | lane 3.5 | shoulder 1.3 | paved_area 0.85 | sidewalk 2.5",
+  "new": "sidewalk 4.6 | lane 4.4 | lane 4.4 | paved_area 0.85 | sidewalk 2.49"
+ },
+ {
+  "id": 8,
+  "changed": true,
+  "same": false,
+  "dw": -1.83,
+  "old": "access_road 3.8 | green 0.78",
+  "new": "access_road 2.75"
+ },
+ {
+  "id": 9,
+  "changed": false,
+  "same": true,
+  "dw": 0,
+  "old": "",
+  "new": ""
+ },
+ {
+  "id": 10,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "green 4.25 | sidewalk 1.2 | shoulder 4 | lane 4.1 | parking 2.5 | sidewalk_bikes 3.5",
+  "new": "sidewalk 4.45 | shoulder 1.67 | lane 3.5 | lane 3.5 | shoulder 1.13 | parking 2 | sidewalk_bikes 3.3"
+ },
+ {
+  "id": 11,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": -2.93,
+  "old": "access_road 5.65 | tree_row 3 | green 0.8 | paved_area 14.93",
+  "new": "sidewalk 1 | access_road 2.45 | sidewalk 1.74 | tree_row 1.5 | sidewalk 2.76 | paved_area 3 | green 7.4 | paved_area 1.6"
+ },
+ {
+  "id": 12,
+  "changed": true,
+  "same": true,
+  "dw": -2.25,
+  "old": "access_road 5",
+  "new": "access_road 2.75"
+ },
+ {
+  "id": 13,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "paved_area 1.3 | lane 4.05 | green 1.6 | paved_area 2 | green 2.65",
+  "new": "parking 2 | lane 4.5 | shoulder 1.2 | sidewalk 3.9"
+ },
+ {
+  "id": 14,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "paved_area 12.85 | sidewalk 2.6 | lane 3.55 | shoulder 1.45 | parking 2 | sidewalk 2.4 | green 5.2 | paved_area 1.75",
+  "new": "green 11.85 | sidewalk 5.4 | lane 3.4 | parking 2 | sidewalk 4.6 | green 4.55"
+ },
+ {
+  "id": 15,
+  "src": "it-bo26",
+  "changed": true,
+  "same": true,
+  "dw": 0,
+  "old": "sidewalk 12.61 | tree_row 1.5 | sidewalk 3.71 | tree_row 1.5 | sidewalk 3.14 | tree_row 1.5 | sidewalk 3.23 | lane 3.6 | sidewalk 1.35",
+  "new": "sidewalk 12.61 | tree_row 1.5 | sidewalk 3.71 | tree_row 1.5 | sidewalk 3.14 | tree_row 1.5 | sidewalk 3.43 | lane 3.1 | sidewalk 1.65"
+ },
+ {
+  "id": 16,
+  "changed": false,
+  "same": true,
+  "dw": 0,
+  "old": "sidewalk 1.5",
+  "new": "sidewalk 1.5"
+ },
+ {
+  "id": 17,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "paved_area 2.35 | access_road 2.4 | paved_area 2.95",
+  "new": "sidewalk 0.65 | access_road 3.4 | sidewalk 3.65"
+ },
+ {
+  "id": 18,
+  "src": "it-bo26",
+  "changed": true,
+  "same": true,
+  "dw": 0,
+  "old": "sidewalk 2.45 | lane 2.8 | lane 2.8 | lane 2.8 | sidewalk 2.6",
+  "new": "sidewalk 1.45 | lane 3 | lane 3 | lane 3 | sidewalk 3"
+ },
+ {
+  "id": 19,
+  "src": "it-bo26",
+  "changed": true,
+  "same": true,
+  "dw": 1.8,
+  "old": "access_road 3 | green 18.85",
+  "new": "access_road 7.4 | green 16.25"
+ },
+ {
+  "id": 20,
+  "changed": false,
+  "same": true,
+  "dw": 0,
+  "old": "sidewalk 2",
+  "new": "sidewalk 2"
+ },
+ {
+  "id": 21,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 1.4,
+  "old": "lane 4.8",
+  "new": "lane 3.1 | lane 3.1"
+ },
+ {
+  "id": 22,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 4.12,
+  "old": "sidewalk 1.4 | lane 10.1 | lane 10.1",
+  "new": "sidewalk 1.6 | lane 5.2 | sidewalk 6 | paved_area 12.92"
+ },
+ {
+  "id": 23,
+  "src": "it-bo26",
+  "changed": true,
+  "same": true,
+  "dw": -0.2,
+  "old": "green 5.55 | access_road 5.4 | green 2.02",
+  "new": "green 6.15 | access_road 4.6 | green 2.02"
+ },
+ {
+  "id": 24,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "paved_area 5.95 | lane 3.25 | shoulder 1.2 | sidewalk 2.15",
+  "new": "paved_area 0.3 | sidewalk 6 | lane 4 | sidewalk 2.25"
+ },
+ {
+  "id": 25,
+  "changed": false,
+  "same": true,
+  "dw": 0,
+  "old": "lane 3 | lane 3 | sidewalk 2.5 | paved_area 27.5",
+  "new": "lane 3 | lane 3 | sidewalk 2.5 | paved_area 27.5"
+ },
+ {
+  "id": 26,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "paved_area 0.99 | sidewalk 2.3 | unknown 0.7 | parking 3.6 | lane 3.18 | parking 0.95 | lane 3.17 | parking 4.4 | cycle_track 1.25 | cycle_track 1.25 | green 2.05",
+  "new": "paved_area 0.99 | sidewalk 2 | parking 3.8 | lane 3.57 | parking 0.95 | lane 3.58 | parking 4.4 | cycle_track 1.25 | cycle_track 1.25 | paved_area 2.05"
+ },
+ {
+  "id": 27,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0.85,
+  "old": "lane 4 | green 8.2",
+  "new": "paved_area 0.55 | lane 2.85 | lane 2.85 | green 6.8"
+ },
+ {
+  "id": 28,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": 0,
+  "old": "paved_area 5.7 | access_road 3 | paved_area 6.3 | sidewalk 2.5 | parking 2.65 | lane 3 | lane 3 | green 3.57",
+  "new": "sidewalk 6.1 | access_road 3.1 | paved_area 5.8 | sidewalk 2.5 | parking 2.65 | lane 3 | lane 3 | paved_area 3.57"
+ },
+ {
+  "id": 29,
+  "src": "it-bo26",
+  "changed": true,
+  "same": false,
+  "dw": -0.01,
+  "old": "green 5.55 | shoulder 1.35 | lane 3.25 | green 1.55",
+  "new": "green 4.75 | lane 3.47 | lane 3.47"
+ },
+ {
+  "id": 30,
+  "changed": false,
+  "same": true,
+  "dw": 0,
+  "old": "lane 3 | lane 3",
+  "new": "lane 3 | lane 3"
+ }
+]

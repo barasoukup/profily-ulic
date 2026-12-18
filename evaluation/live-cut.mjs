@@ -1,6 +1,6 @@
 // One cut anywhere, in Node, over live answers kept in a cache (a new place to try a fix on before it is recorded in a
 // sample): today's core of a cut (app/public/app/cut-core.js) with today's OSM of the web (R2), the parts printed.
-//   node evaluation/live-cut.mjs <lat> <lon> [bearing] [--switches='wien=0&off=x']
+//   node evaluation/live-cut.mjs <lat> <lon> [bearing] [--switches='wien=0&off=x'] [--save=<file>]
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -49,6 +49,9 @@ globalThis.fetch = async (input, init = {}) => {
 for (const k of ["error", "warn", "log"]) console[k] = () => {};
 const { computeCut } = await import("../app/public/app/cut-core.js");
 const done = await computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
+// --save=<file>: the cut as a replay run keeps it ({ existing, cut, title }), for evaluation/ortho-judge/judge.mjs.
+const save = (process.argv.find((a) => a.startsWith("--save=")) || "").slice("--save=".length);
+if (save) { fs.mkdirSync(path.dirname(save), { recursive: true }); fs.writeFileSync(save, JSON.stringify({ existing: done.existing, cut: done.cut, title: done.cut?.name })); }
 const segs = done.existing?.segments || [], DIRS = process.argv.includes("--dirs"); // --dirs: the directions too, "?" an estimate
 process.stdout.write(`${done.cut?.name || "?"} ${Math.round(done.cut?.bearing ?? 0)}° ${done.cut ? `${done.cut.lat.toFixed(6)},${done.cut.lon.toFixed(6)}` : ""} · ${done.status?.text || ""}\n${segs.map((s) => `${s.type} ${(+s.width).toFixed(2)}${DIRS && s.dir ? ` ${s.dir}` : ""}${DIRS && s.source === "estimate" ? "?" : ""}`).join(" | ")}\nedges: ${JSON.stringify({ left: done.existing?.edges?.left, right: done.existing?.edges?.right })}\n`);
 // --items: also one line of JSON with what stands in the profile and what is known of the houses at its ends.

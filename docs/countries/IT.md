@@ -6,6 +6,9 @@ Stav nasazení: větev `italy`, 23. 11. 2026, nenasazené. Přehled všech stát
 
 ### Itálie (větev italy z malta, Bára 23. 11. 2026, nenasazené)
 
+- **Boloňa 2026 (18. 12. 2026, Bára: výměna):** ortofoto z dlaždic města (Comune di Bologna, ODbL, skutečné ortofoto 2026 do úrovně 21,
+  čte se úroveň 20, asi 10 cm) místo snímku 2023 z WMS regionu, **vypnuté** (`?bo2026=1`): soudce z ortofota 1 lepší, 3 horší, 18 stejně z 25 změněných řezů.
+  Za hranicí obce bílé, pak 2023 a AGEA. Mapa snímek 2026 ukazuje, jen v obci (`states.json` `italy+bologna`). Měření: `evaluation/italy/bologna-2026/REPORT.md`.
 - **Celá Itálie od 18. 12. 2026 (větev `italy-agea`, Bára: „otevřít, byť je to nepřesné“):** ortofoto AGEA 2022–2024 (licence CC BY 4.0
   z geoportálu AGEA, dlaždice jen do úrovně 18, asi 45 cm na pixel) všude, kde město nemá vlastní (`ortho/sources/it.js`, `?agea=0` bez něj,
   `?agea=1` před ortofoty měst, `?agea=none` Itálie bez ortofota). Proti profilu bez ortofota 15 : 7, k ortofotům měst má daleko

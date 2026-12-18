@@ -205,6 +205,8 @@ test("Itálie: ortofoto AGEA za ortofotem města a všude jinde, ?agea=0 bez ně
   try {
     assert.deepEqual(at(""), [["it-bo", "it-agea2024"], ["it-agea2024"]]);
     assert.deepEqual(at("?agea=0"), [["it-bo"], []]);
+    // Bologna 2026 (the Comune's tiles), off: ?bo2026=1 before 2023.
+    assert.deepEqual(at("?bo2026=1"), [["it-bo26", "it-bo", "it-agea2024"], ["it-agea2024"]]);
     assert.deepEqual(at("?agea=none"), [[], []]);
   } finally { if (had) Object.defineProperty(globalThis, "location", had); else delete globalThis.location; }
 });

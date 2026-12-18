@@ -58,6 +58,7 @@ export const CR = {
   "credits.mapDrawingCityZvolen": () => cr(W("drawing"), "mesto Zvolen"),
   "credits.orthophotoBasemapCc4": () => cr(W("orthophoto"), "basemap.at", { note: ["CC BY 4.0"] }),
   "credits.orthophotoCityToronto2025": () => cr(W("orthophoto"), "City of Toronto", { year: 2025, note: ["Open Government Licence – Toronto"] }),
+  "credits.orthophotoComuneDiBologna2026": () => cr(W("orthophoto"), "Comune di Bologna", { year: 2026, note: ["ODbL"] }),
   "credits.orthophotoComuneDiBologna": () => cr(W("orthophoto"), "Comune di Bologna, Regione Emilia-Romagna", { note: ["CC BY 4.0"] }),
   "credits.orthophotoAgea": () => cr(W("orthophoto"), "AGEA – Agenzia per le Erogazioni in Agricoltura", { note: ["CC BY 4.0"] }),
   "credits.orthophotoComuneDiModena": () => cr(W("orthophoto"), "Comune di Modena, Regione Emilia-Romagna", { note: ["CC BY 4.0"] }),

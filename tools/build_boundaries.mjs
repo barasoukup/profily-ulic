@@ -307,6 +307,9 @@ const BUILD = {
   italy: () => JSON.parse(fs.readFileSync(new URL("./italy-outline.json", import.meta.url), "utf8")).map((r) => (HOLES.some((b) => inBox(r, b)) ? simplify(r, 0.00002) : simplify(r))),
   // San Marino and the Vatican (Bára 18. 12. 2026: states of their own with Italy's rules): the holes of ISTAT's outline above, exact as
   // Italy's own boundary there (GISCO's ring of the Vatican has 5 points); the papal villas of Castel Gandolfo go with the Vatican.
+  // Bologna's comune (ISTAT, tools/italy-border.json), more rings of Italy: the map's layer of its orthophoto 2026 kept to it
+  // (ortho/sources/it.js; its tiles are white beyond).
+  "italy+bologna": () => JSON.parse(fs.readFileSync(new URL("./italy-border.json", import.meta.url), "utf8")).filter((r) => r[0][0] > 11.2 && r[0][0] < 11.45 && r[0][1] > 44.4 && r[0][1] < 44.6).map((r) => simplify(r, 0.00005)),
   san_marino: () => italyHoles([HOLES[0]]),
   vatican: () => italyHoles(HOLES.slice(1)),
   // Estonia (23. 11. 2026): GISCO's, with the islands.
