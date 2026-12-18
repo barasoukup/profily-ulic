@@ -140,7 +140,7 @@ async function laneImageOf(key, { frame, dir, t0, t1, timeout = TIMEOUT, fetchIm
     // Outside a Land's coverage its WMS answers white, and so do the sources of Belgium, Portugal, Italy, Finland, Malta, Denmark,
     // Estonia and Cyprus (the reviews of 24. 11. 2026): Cyprus's missing tiles (404 by the Green Line) are left transparent on the
     // canvas. Such a source is `blank` in the registry.
-    if (src.blank && blank(img)) return null;
+    if (src.blank && blank(img)) return src.fallback ? laneImageOf(src.fallback, { frame, dir, t0, t1, timeout, fetchImpl, decode }) : null;
     // Resample on the grid of the cut.
     let unknown = 0;
     const res = src.res, nt = Math.round((t1 - t0) / res), nu = Math.round((2 * ALONG) / res), L = new Float32Array(nt * nu), G = new Float32Array(nt * nu), Y = new Float32Array(nt * nu), D = new Float32Array(nt * nu), S = new Float32Array(nt * nu);
@@ -228,5 +228,7 @@ async function patchOf(key, lon, lat, half, px, timeout, fetchImpl = fetch) {
     g.drawImage(await createImageBitmap(await r.blob()), 0, 0, px, px);
   }
   const img = g.getImageData(0, 0, px, px);
-  return blank(img) ? null : img;
+  // A blank image: the source's fallback where it has one (Poland's StandardResolution), else no photo.
+  if (blank(img)) return src.fallback ? patchOf(src.fallback, lon, lat, half, px, timeout, fetchImpl) : null;
+  return img;
 }

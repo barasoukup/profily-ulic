@@ -22,7 +22,7 @@ Stav nasazení: větev `poland`, 21. 11. 2026, nenasazené. Přehled všech stá
 ### Polsko (Bára 21. 11. 2026)
 
 Stát `poland` (PL), `countries/PL.js`, `towns/poland.js`, `search/uug.js`; hranice GISCO (za Českem a Slovenskem). OSM po
-16 vojvodstvích (`pl_*`, jen R2). Ortofoto GUGiK (WMS HighResolution v Web Mercatoru, `lanes-ortho.js` zdroj `pl`).
+16 vojvodstvích (`pl_*`, jen R2). Ortofoto GUGiK (WMS HighResolution v Web Mercatoru, `lanes-ortho.js` zdroj `pl`). Při zátěži HighResolution místo snímku vrací bílý obrázek (17.–18. 12. 2026: 61 % polských řezů v logu `kerb_model=no_image`); bílý snímek proto není fotka a ptáme se WMS StandardResolution (25 cm, zdroj `pl-std`, Bára 18. 12. 2026 bez měření: „určitě lepší než bílý snímek“).
 - **Mapa povrchů Krakova** (MJO: vozovky, náměstí, chodníky, cesty) tam, kde má u středu řezu vozovku; jen s `?krakow=1`
   (od 26. 11. 2026 vypnutá, chybí písemný souhlas správce MSIP).
   Celostátní BDOT10k a mapy okresů nejsou otevřeně s CORS; Varšava, Vratislav, Gdaňsk, Poznaň služby nemají.

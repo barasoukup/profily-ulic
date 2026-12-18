@@ -364,6 +364,8 @@ Co rozhodne Bára, je označeno **(Bára)**.
     obecního pásu; sledovat při plném měření před nasazením.
   - `evaluation/ortho-judge/parking-check.mjs` čte běhy smazaného vypínače `aikeeplanes`.
 
+- Polsko: vrstva mapy Ortofoto se ptá HighResolution, který při zátěži vrací bílé dlaždice (pruhy a model obrub mají od 18. 12. 2026 zálohu StandardResolution, mapa ne). Ověřit, jestli je na mapě bílo, případně záloha i pro vrstvu mapy. Po nasazení ověřit v logu podíl `kerb_model=no_image` v Polsku (předtím 61 %).
+
 ## Mapy povrchů a data měst
 
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).

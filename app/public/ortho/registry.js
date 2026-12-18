@@ -14,7 +14,7 @@
 //   lanes     false: not asked for the lanes (only a layer of the map); map  the layer of the map (null: none), see app/ortho-layers.js
 //   named oddities: shift (where the image shows a point, m east and north: Brno), balance (a tinted mosaic: ZBGIS), fine (false:
 //             ČÚZK's coarser photo), blank (an image white or black beyond its coverage is no image), fallback (the source tried
-//             when a tile of this one is missing: basemap.at level 19), key (a function: the key it needs, Denmark's token; keyRefused the statuses that
+//             when a tile of this one is missing or its image blank: basemap.at level 19, GUGiK's StandardResolution), key (a function: the key it needs, Denmark's token; keyRefused the statuses that
 //             say the key was turned away, 401 and 403 by default),
 //             hangs (its server hangs now and then: si-retry.js), land / regions (the Land or the regions of Belgium a source
 //             serves), rank (the order a chain tries the sources of a box: Helsinki before Espoo)

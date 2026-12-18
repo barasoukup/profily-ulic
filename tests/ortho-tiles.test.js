@@ -110,3 +110,19 @@ test("askImage: 429 jednou znovu po náhodné pauze 0,5–2 s (znovu 429 je výp
   await new Promise((ok) => setTimeout(ok, 0));
   assert.equal(cancelled, 2);
 });
+
+test("Polsko: bílý snímek HighResolution (GUGiK při zátěži) není fotka, zeptá se StandardResolution", async () => {
+  const opts = optsAt("pl", 19.9375, 50.0614), asked = [];
+  const answer = async (url) => { asked.push(url); return new Response(/HighResolution/.test(url) ? "255,255,255" : "120,118,115", { status: 200, headers: { "content-type": "image/jpeg" } }); };
+  const img = await L.laneImage({ ...opts, fetchImpl: answer });
+  assert.equal(img?.source, "pl-std");
+  assert.deepEqual(asked.map((u) => /HighResolution/.test(u)), [true, false], "HighResolution once, then StandardResolution");
+  const own = globalThis.fetch;
+  globalThis.fetch = answer;
+  try {
+    asked.length = 0;
+    const patch = await L.orthoPatch({ source: "pl", lon: 19.9375, lat: 50.0614, half: 20, px: 64 });
+    assert.ok(patch?.img && patch.img.data[0] === 120, "the model of kerbs gets StandardResolution's photo");
+    assert.equal(asked.filter((u) => /StandardResolution/.test(u)).length, 1);
+  } finally { globalThis.fetch = own; }
+});

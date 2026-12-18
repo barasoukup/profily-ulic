@@ -120,7 +120,14 @@
     403
    ]
   },
-  "pl": {},
+  "pl": {
+   "blank": true,
+   "fallback": "pl-std"
+  },
+  "pl-std": {
+   "fine": false,
+   "blank": true
+  },
   "plzen": {},
   "pt-18": {
    "blank": true
