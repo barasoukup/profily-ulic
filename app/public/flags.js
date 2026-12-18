@@ -209,6 +209,7 @@ export const FLAGS = [
   source("wien", "Vídeň: Flächen-Mehrzweckkarte (FMZK).", "2026-11-16", "evaluation/austria/ab/REPORT.md"),
   source("zbgis", "Slovensko: plochy a šířky ze ZBGIS.", "2026-11-16", "evaluation/slovakia/REPORT.md"),
   source("gurs", "Slovinsko: budovy z katastru GURS.", "2026-11-23", "evaluation/slovenia/ab/REPORT.md"),
+  source("agea", "Itálie: ortofoto AGEA 2022–2024 (CC BY 4.0, dlaždice do úrovně 18, asi 45 cm) přednostně před ortofoty měst; pokus (?agea=none: Itálie bez ortofota, dolní mez srovnání).", "2026-12-18", "evaluation/italy/agea/REPORT.md", false),
   town("krakow", "app/public/towns/poland.js", "Kraków: mapa povrchů MSIP (pravidla města chtějí písemný souhlas správce).", "2026-11-21", "evaluation/archive/licences/REPORT.md", false),
   town("paris", "app/public/towns/france.js", "Paříž: mapa povrchů (Plan de voirie, ODbL).", "2026-11-22", "evaluation/france/ab/REPORT.md"),
   town("zaragoza", "app/public/towns/spain.js", "Zaragoza: mapa povrchů (dlažby 2017).", "2026-11-23", "evaluation/spain/ab/REPORT.md"),

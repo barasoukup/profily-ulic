@@ -136,7 +136,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=walktree` | zapnuto | Strom na úzkém jediném chodníku stojí na něm a nenahradí ho stromořadím. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
-## Zdroje dat (59)
+## Zdroje dat (60)
 
 Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=1` zapne.
 
@@ -144,6 +144,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 |---|---|---|---|---|
 | `?aachen=0` | zapnuto | Mapa povrchů Cách (WFS města). | 2026-11-17 | `evaluation/germany/ab/REPORT.md` |
 | `?aarbyg=0` | zapnuto | Budovy Aarhusu z BBR (CC BY 4.0). | 2026-11-23 | `evaluation/denmark/buildings-ab/REPORT.md` |
+| `?agea=1` | vypnuto | Itálie: ortofoto AGEA 2022–2024 (CC BY 4.0, dlaždice do úrovně 18, asi 45 cm) přednostně před ortofoty měst; pokus (?agea=none: Itálie bez ortofota, dolní mez srovnání). | 2026-12-18 | `evaluation/italy/agea/REPORT.md` |
 | `?av=0` | zapnuto | Švýcarsko: plochy z úředního vyměřování (Amtliche Vermessung). | 2026-11-17 | `evaluation/switzerland/ab/REPORT.md` |
 | `?bag=0` | zapnuto | Nizozemsko: budovy BAG a 3D BAG. | 2026-11-20 | `evaluation/netherlands/ab/BUILDINGS.md` |
 | `?bdtopo=0` | zapnuto | Francie: budovy BD TOPO (podlaží, výška). | 2026-11-22 | – |

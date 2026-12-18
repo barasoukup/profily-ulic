@@ -1,0 +1,1659 @@
+{
+ "bo1": {
+  "id": "bo1",
+  "town": "bologna",
+  "lat": 44.497019,
+  "lon": 11.329038,
+  "city": {
+   "profile": "parking 3.05 | paved_area 1.15 | parking 2.00 | cycle_lane 1.60 | lane 3.00 | median 2.60 | lane 4.50 | shoulder 3.45 | cycle_lane 1.75 | parking 2.00 | sidewalk 2.00",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "parking 3.05 | paved_area 1.60 | cycle_lane 1.50 | lane 3.90 | median 3.35 | lane 4.50 | shoulder 1.85 | cycle_lane 1.75 | parking 2.00 | sidewalk 3.60",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "parking 3.05 | sidewalk 1.30 | cycle_lane 1.50 | lane 2.75 | paved_area 9.65 | lane 2.75 | cycle_lane 1.50 | sidewalk 4.60",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo2": {
+  "id": "bo2",
+  "town": "bologna",
+  "lat": 44.491877,
+  "lon": 11.349537,
+  "city": {
+   "profile": "paved_area 0.75 | access_road 3.10 | paved_area 0.30",
+   "sources": {
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 0.75 | access_road 2.95 | paved_area 0.45",
+   "sources": {
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 0.75 | access_road 2.75 | sidewalk 0.65",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo3": {
+  "id": "bo3",
+  "town": "bologna",
+  "lat": 44.495591,
+  "lon": 11.335974,
+  "city": {
+   "profile": "sidewalk 0.55 | sidewalk 2.25",
+   "sources": {
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 0.50 | sidewalk 2.05 | paved_area 0.50",
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 0.50 | sidewalk 2.05 | sidewalk 0.50",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo4": {
+  "id": "bo4",
+  "town": "bologna",
+  "lat": 44.500177,
+  "lon": 11.343777,
+  "city": {
+   "profile": "sidewalk 3.10 | lane 3.20 | lane 3.20 | sidewalk 2.45",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "sidewalk 3.10 | lane 3.20 | lane 3.20 | sidewalk 2.45",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 3.65 | lane 2.75 | lane 2.75 | sidewalk 2.80",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo5": {
+  "id": "bo5",
+  "town": "bologna",
+  "lat": 44.483755,
+  "lon": 11.34014,
+  "city": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 2.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "bo6": {
+  "id": "bo6",
+  "town": "bologna",
+  "lat": 44.490359,
+  "lon": 11.349441,
+  "city": {
+   "profile": "sidewalk 1.35 | paved_area 4.20 | lane 2.50 | sidewalk 3.25",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 2.30 | lane 3.82 | lane 3.82 | paved_area 1.35",
+   "sources": {
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 1.90 | lane 3.75 | lane 3.75 | sidewalk 1.90",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo7": {
+  "id": "bo7",
+  "town": "bologna",
+  "lat": 44.495866,
+  "lon": 11.343913,
+  "city": {
+   "profile": "paved_area 0.70 | parking 4.57 | access_road 5.50 | parking 3.13 | sidewalk 1.05",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 1.70 | parking 3.57 | access_road 5.50 | parking 1.53 | paved_area 2.65",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "paved_area 0.65 | sidewalk 6.00 | access_road 2.75 | sidewalk 5.55",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo8": {
+  "id": "bo8",
+  "town": "bologna",
+  "lat": 44.504235,
+  "lon": 11.352055,
+  "city": {
+   "profile": "paved_area 5.55 | lane 4.65",
+   "sources": {
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 3.45 | lane 2.70 | lane 2.70",
+   "sources": {
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 4.50 | lane 2.75 | lane 2.75",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo9": {
+  "id": "bo9",
+  "town": "bologna",
+  "lat": 44.484541,
+  "lon": 11.329037,
+  "city": {
+   "profile": "access_road 3.40",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "access_road 2.40",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "access_road 2.75",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bo10": {
+  "id": "bo10",
+  "town": "bologna",
+  "lat": 44.496199,
+  "lon": 11.346961,
+  "city": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 2.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "bo11": {
+  "id": "bo11",
+  "town": "bologna",
+  "lat": 44.488816,
+  "lon": 11.334038,
+  "city": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 2.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "bo12": {
+  "id": "bo12",
+  "town": "bologna",
+  "lat": 44.490766,
+  "lon": 11.336397,
+  "city": {
+   "profile": "sidewalk 2.25 | lane 4.30 | shoulder 0.60 | parking 2.00",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "sidewalk 2.25 | lane 4.50 | shoulder 1.10 | sidewalk 1.30",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 4.40 | lane 2.75 | paved_area 2.00",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo1": {
+  "id": "mo1",
+  "town": "modena",
+  "lat": 44.653278,
+  "lon": 10.91022,
+  "city": {
+   "profile": "tree_row 1.50 | paved_area 2.78 | cycle_track 2.50 | green 1.70 | shoulder 2.50 | lane 3.50 | lane 3.50 | shoulder 2.50",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "shoulder 1.70 | lane 4.25 | lane 4.25",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "lane 3.25 | lane 3.25",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo2": {
+  "id": "mo2",
+  "town": "modena",
+  "lat": 44.640398,
+  "lon": 10.912411,
+  "city": {
+   "profile": "parking 3.20 | lane 3.30 | parking 2.50",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "lane 2.92 | lane 2.92 | green 2.03",
+   "sources": {
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "lane 2.75 | lane 2.75",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo3": {
+  "id": "mo3",
+  "town": "modena",
+  "lat": 44.636113,
+  "lon": 10.925818,
+  "city": {
+   "profile": "paved_area 1.10 | green 1.20 | sidewalk 3.00 | lane 2.70 | lane 2.70 | shoulder 1.80 | green 32.25",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 4.10 | lane 3.70 | lane 3.70",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "paved_area 0.85 | sidewalk 6.00 | lane 2.75 | lane 2.75 | sidewalk 6.00",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo4": {
+  "id": "mo4",
+  "town": "modena",
+  "lat": 44.639456,
+  "lon": 10.912092,
+  "city": {
+   "profile": "sidewalk 2.35 | lane 3.80 | lane 3.80 | green 2.02",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 5.25 | lane 4.05 | green 2.02",
+   "sources": {
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 4.50 | lane 2.75 | lane 2.75",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo5": {
+  "id": "mo5",
+  "town": "modena",
+  "lat": 44.651968,
+  "lon": 10.916931,
+  "city": {
+   "profile": "paved_area 7.60 | green 1.20 | paved_area 2.40 | parking 3.40 | lane 3.50 | lane 3.49 | parking 5.20 | green 1.60 | cycle_track 1.25 | cycle_track 1.25",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 9.60 | sidewalk 1.40 | shoulder 2.97 | lane 3.75 | lane 3.75 | lane 3.75 | shoulder 2.97 | cycle_track 1.35 | cycle_track 1.85 | tree_row 3.51 | green 2.89 | paved_area 4.32",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "paved_area 9.60 | sidewalk 6.00 | lane 3.00 | lane 3.00 | lane 3.00 | sidewalk 3.80 | cycle_track 1.25 | cycle_track 1.25",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo6": {
+  "id": "mo6",
+  "town": "modena",
+  "lat": 44.649514,
+  "lon": 10.938563,
+  "city": {
+   "profile": "shoulder 3.20 | lane 4.00 | green 3.05 | bus 2.49 | lane 3.65 | green 2.15 | shared_path 2.50 | green 0.06",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "lane 4.00 | shoulder 1.00 | paved_area 0.95 | green 2.75 | lane 3.37 | lane 3.37 | green 1.70 | shared_path 2.50 | green 0.06",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "lane 3.00 | paved_area 2.10 | green 2.70 | lane 3.25 | lane 3.25 | parking 2.00 | shared_path 2.50",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo7": {
+  "id": "mo7",
+  "town": "modena",
+  "lat": 44.647377,
+  "lon": 10.906849,
+  "city": {
+   "profile": "sidewalk 1.50",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 1.50",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 1.50",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "mo8": {
+  "id": "mo8",
+  "town": "modena",
+  "lat": 44.63782,
+  "lon": 10.929284,
+  "city": {
+   "profile": "green 1.53 | paved_area 0.45 | lane 3.90 | lane 3.90 | green 5.00 | sidewalk 1.00 | paved_area 3.90",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "green 1.73 | shoulder 1.67 | lane 3.75 | lane 3.75 | shoulder 1.67 | sidewalk 6.00 | paved_area 2.50",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "lane 3.00 | lane 3.00 | sidewalk 6.00 | paved_area 5.00",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo9": {
+  "id": "mo9",
+  "town": "modena",
+  "lat": 44.636079,
+  "lon": 10.920735,
+  "city": {
+   "profile": "sidewalk 2.50 | shoulder 1.66 | lane 3.45 | lane 2.65 | lane 2.65 | green 1.60 | sidewalk 1.30 | cycle_track 1.25 | cycle_track 1.25 | paved_area 1.80",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "sidewalk 1.50 | green 1.00 | lane 3.33 | lane 3.33 | lane 3.33 | green 3.30 | cycle_track 1.25 | cycle_track 1.25 | paved_area 1.80",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 2.50 | lane 3.00 | lane 3.00 | lane 3.00 | sidewalk 3.30 | cycle_track 1.35 | cycle_track 1.35 | paved_area 1.60",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo10": {
+  "id": "mo10",
+  "town": "modena",
+  "lat": 44.651445,
+  "lon": 10.908075,
+  "city": {
+   "profile": ""
+  },
+  "agea": {
+   "profile": ""
+  },
+  "none": {
+   "profile": ""
+  },
+  "noneV2": true
+ },
+ "mo11": {
+  "id": "mo11",
+  "town": "modena",
+  "lat": 44.634516,
+  "lon": 10.922987,
+  "city": {
+   "profile": "green 3.15 | sidewalk 2.00 | shoulder 1.25 | lane 3.45 | lane 2.85 | parking 2.05 | sidewalk 3.50",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-mo",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 3.35 | parking 2.00 | lane 3.75 | lane 3.75 | shoulder 0.70 | paved_area 4.70",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "paved_area 1.55 | sidewalk 6.00 | lane 2.75 | lane 2.75 | sidewalk 5.20",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "mo12": {
+  "id": "mo12",
+  "town": "modena",
+  "lat": 44.658609,
+  "lon": 10.92502,
+  "city": {
+   "profile": "shared_path 2.50",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "shared_path 2.50",
+   "sources": {}
+  },
+  "none": {
+   "profile": "shared_path 2.50",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "to1": {
+  "id": "to1",
+  "town": "torino",
+  "lat": 45.067511,
+  "lon": 7.682848,
+  "city": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 2.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "to2": {
+  "id": "to2",
+  "town": "torino",
+  "lat": 45.059193,
+  "lon": 7.693511,
+  "city": {
+   "profile": ""
+  },
+  "agea": {
+   "profile": ""
+  },
+  "none": {
+   "profile": ""
+  },
+  "noneV2": true
+ },
+ "to3": {
+  "id": "to3",
+  "town": "torino",
+  "lat": 45.060788,
+  "lon": 7.694137,
+  "city": {
+   "profile": "sidewalk 7.89 | sidewalk 2.75 | sidewalk 10.65",
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "sidewalk 0.94 | sidewalk 11.25 | sidewalk 9.10",
+   "sources": {
+    "orthoCity": "it-agea2024",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 7.89 | sidewalk 2.75 | sidewalk 10.65",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "to4": {
+  "id": "to4",
+  "town": "torino",
+  "lat": 45.068945,
+  "lon": 7.682405,
+  "city": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 2.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "to5": {
+  "id": "to5",
+  "town": "torino",
+  "lat": 45.06743,
+  "lon": 7.670787,
+  "city": {
+   "profile": "sidewalk 3.05 | cycle_track 2.90 | lane 4.20 | lane 4.20 | paved_area 5.05 | tree_row 1.50 | paved_area 8.39 | tree_row 1.50 | paved_area 2.66 | lane 3.20 | lane 3.20 | sidewalk 2.00",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-to",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "green 1.40 | cycle_track 2.75 | shoulder 3.30 | lane 2.75 | lane 2.75 | parking 2.00 | green 2.70 | tree_row 3.00 | green 7.35 | lane 3.27 | lane 4.83 | paved_area 4.75",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2024",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 2.85 | cycle_track 2.30 | sidewalk 0.85 | lane 3.00 | lane 3.00 | paved_area 7.20 | tree_row 1.50 | paved_area 8.39 | tree_row 1.50 | paved_area 1.96 | lane 3.00 | lane 3.00 | sidewalk 3.10",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "to6": {
+  "id": "to6",
+  "town": "torino",
+  "lat": 45.08003,
+  "lon": 7.690733,
+  "city": {
+   "profile": "sidewalk 2.45 | paved_area 1.20 | tram_mixed 4.47 | tram_mixed 3.75 | lane 4.00 | shoulder 1.28 | shared_path 1.40",
+   "sources": {
+    "orthoCity": "it-to",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "lane 4.97 | tram_mixed 3.45 | tram_mixed 3.43 | paved_area 2.20 | shared_path 4.50",
+   "sources": {
+    "orthoCity": "it-agea2024",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 2.50 | tram_mixed 5.92 | tram_mixed 3.45 | lane 2.63 | shared_path 4.05",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "to7": {
+  "id": "to7",
+  "town": "torino",
+  "lat": 45.064247,
+  "lon": 7.697678,
+  "city": {
+   "profile": "paved_area 6.55 | tramway 3.30 | shared_path 2.50 | paved_area 3.15 | sidewalk 2.75 | green 2.00",
+   "sources": {
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 6.55 | tramway 3.30 | shared_path 2.50 | paved_area 1.60 | sidewalk 6.30 | green 2.02",
+   "sources": {
+    "orthoCity": "it-agea2024",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "paved_area 6.20 | tramway 3.30 | shared_path 6.00 | sidewalk 2.75 | green 2.00",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "to8": {
+  "id": "to8",
+  "town": "torino",
+  "lat": 45.07249,
+  "lon": 7.686314,
+  "city": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 2.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "to9": {
+  "id": "to9",
+  "town": "torino",
+  "lat": 45.066175,
+  "lon": 7.704252,
+  "city": {
+   "profile": "shared_path 2.50",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "shared_path 2.50",
+   "sources": {}
+  },
+  "none": {
+   "profile": "shared_path 2.50",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "to10": {
+  "id": "to10",
+  "town": "torino",
+  "lat": 45.082685,
+  "lon": 7.682769,
+  "city": {
+   "profile": "green 8.40 | sidewalk 1.00 | lane 4.40",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-to",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "shoulder 2.33 | lane 3.75 | lane 3.75 | shoulder 2.33 | green 2.90 | sidewalk_bikes 2.50",
+   "sources": {
+    "orthoCity": "it-agea2024",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "paved_area 3.35 | sidewalk 6.00 | lane 2.75 | lane 2.75 | paved_area 9.85 | sidewalk_bikes 2.50",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "to11": {
+  "id": "to11",
+  "town": "torino",
+  "lat": 45.073558,
+  "lon": 7.689815,
+  "city": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 2.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 2.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "to12": {
+  "id": "to12",
+  "town": "torino",
+  "lat": 45.073806,
+  "lon": 7.672946,
+  "city": {
+   "profile": "paved_area 14.27 | sidewalk 4.60 | parking 2.00 | lane 3.00 | parking 2.00 | sidewalk 0.70",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-to",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 18.27 | lane 5.40 | paved_area 2.90",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2024",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 6.00 | lane 2.75 | sidewalk 3.20",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bz1": {
+  "id": "bz1",
+  "town": "bolzano",
+  "lat": 46.488556,
+  "lon": 11.364459,
+  "city": {
+   "profile": ""
+  },
+  "agea": {
+   "profile": ""
+  },
+  "none": {
+   "profile": ""
+  },
+  "noneV2": true
+ },
+ "bz2": {
+  "id": "bz2",
+  "town": "bolzano",
+  "lat": 46.505195,
+  "lon": 11.362877,
+  "city": {
+   "profile": "sidewalk 1.50",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 1.50",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 1.50",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "bz3": {
+  "id": "bz3",
+  "town": "bolzano",
+  "lat": 46.484924,
+  "lon": 11.353304,
+  "city": {
+   "profile": "sidewalk 1.50",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "sidewalk 1.50",
+   "sources": {}
+  },
+  "none": {
+   "profile": "sidewalk 1.50",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "bz4": {
+  "id": "bz4",
+  "town": "bolzano",
+  "lat": 46.499684,
+  "lon": 11.36816,
+  "city": {
+   "profile": "paved_area 19.00 | lane 3.20 | lane 3.20 | paved_area 2.80 | green 1.00 | paved_area 12.30",
+   "sources": {
+    "orthoCity": "it-bz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "paved_area 18.95 | lane 3.60 | lane 3.60 | green 7.80 | paved_area 7.55",
+   "sources": {
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 6.00 | lane 3.00 | lane 3.00 | sidewalk 6.00 | paved_area 11.10",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bz5": {
+  "id": "bz5",
+  "town": "bolzano",
+  "lat": 46.501676,
+  "lon": 11.371441,
+  "city": {
+   "profile": "lane 2.70 | lane 2.70",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "lane 2.92 | lane 2.92",
+   "sources": {
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 6.00 | lane 2.75 | lane 2.75",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bz6": {
+  "id": "bz6",
+  "town": "bolzano",
+  "lat": 46.510645,
+  "lon": 11.347838,
+  "city": {
+   "profile": "paved_area 1.25 | sidewalk 2.50 | lane 3.00 | lane 3.00",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "paved_area 1.25 | sidewalk 2.50 | lane 3.00 | lane 3.00",
+   "sources": {}
+  },
+  "none": {
+   "profile": "paved_area 1.25 | sidewalk 2.50 | lane 3.00 | lane 3.00",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "bz7": {
+  "id": "bz7",
+  "town": "bolzano",
+  "lat": 46.49039,
+  "lon": 11.360138,
+  "city": {
+   "profile": ""
+  },
+  "agea": {
+   "profile": ""
+  },
+  "none": {
+   "profile": ""
+  },
+  "noneV2": true
+ },
+ "bz8": {
+  "id": "bz8",
+  "town": "bolzano",
+  "lat": 46.492973,
+  "lon": 11.34547,
+  "city": {
+   "profile": "cycle_track 2.50",
+   "sources": {}
+  },
+  "agea": {
+   "profile": "cycle_track 2.50",
+   "sources": {}
+  },
+  "none": {
+   "profile": "cycle_track 2.50",
+   "sources": {
+    "noOrtho": true
+   }
+  },
+  "noneV2": true
+ },
+ "bz9": {
+  "id": "bz9",
+  "town": "bolzano",
+  "lat": 46.491901,
+  "lon": 11.371702,
+  "city": {
+   "profile": "unknown 1.98 | lane 3.20 | lane 3.20 | median 1.50 | lane 3.75 | lane 3.75 | shoulder 4.10 | green 2.02",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "unknown 1.98 | lane 3.84 | lane 2.90 | median 2.55 | lane 3.10 | lane 3.10 | shoulder 5.60 | green 2.03",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "unknown 1.98 | lane 3.50 | lane 3.50 | median 2.25 | lane 3.50 | lane 3.50 | unknown 1.97",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bz10": {
+  "id": "bz10",
+  "town": "bolzano",
+  "lat": 46.492666,
+  "lon": 11.360863,
+  "city": {
+   "profile": "shared_path 2.45 | lane 2.45 | median 0.95 | shoulder 2.32 | shoulder 2.18 | sidewalk 1.25",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "lane 4.52 | lane 4.52 | sidewalk 1.85",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "shared_path 2.15 | lane 2.75 | median 1.95 | lane 2.75 | sidewalk 2.00",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ },
+ "bz11": {
+  "id": "bz11",
+  "town": "bolzano",
+  "lat": 46.49179,
+  "lon": 11.364218,
+  "city": {
+   "profile": ""
+  },
+  "agea": {
+   "profile": ""
+  },
+  "none": {
+   "profile": ""
+  },
+  "noneV2": true
+ },
+ "bz12": {
+  "id": "bz12",
+  "town": "bolzano",
+  "lat": 46.500393,
+  "lon": 11.347619,
+  "city": {
+   "profile": "sidewalk 2.68 | lane 4.30 | lane 4.30 | sidewalk 2.23",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-bz",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "agea": {
+   "profile": "sidewalk 2.88 | lane 3.60 | lane 3.60 | green 1.00 | sidewalk 2.43",
+   "sources": {
+    "aiKerbs": true,
+    "orthoCity": "it-agea2023",
+    "estimate": {
+     "image": true,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "none": {
+   "profile": "sidewalk 4.08 | lane 2.75 | lane 2.75 | sidewalk 3.93",
+   "sources": {
+    "noOrtho": true,
+    "estimate": {
+     "image": false,
+     "houses": [
+      "OSM"
+     ]
+    }
+   }
+  },
+  "noneV2": true
+ }
+}

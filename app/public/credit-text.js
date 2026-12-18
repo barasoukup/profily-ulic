@@ -59,6 +59,7 @@ export const CR = {
   "credits.orthophotoBasemapCc4": () => cr(W("orthophoto"), "basemap.at", { note: ["CC BY 4.0"] }),
   "credits.orthophotoCityToronto2025": () => cr(W("orthophoto"), "City of Toronto", { year: 2025, note: ["Open Government Licence – Toronto"] }),
   "credits.orthophotoComuneDiBologna": () => cr(W("orthophoto"), "Comune di Bologna, Regione Emilia-Romagna", { note: ["CC BY 4.0"] }),
+  "credits.orthophotoAgea": () => cr(W("orthophoto"), "AGEA – Agenzia per le Erogazioni in Agricoltura", { note: ["CC BY 4.0"] }),
   "credits.orthophotoComuneDiModena": () => cr(W("orthophoto"), "Comune di Modena, Regione Emilia-Romagna", { note: ["CC BY 4.0"] }),
   "credits.orthophotoCuzk2025Cc": () => cr(W("orthophoto"), "ČÚZK", { year: 2025, note: ["CC BY 4.0"] }),
   "credits.orthophotoDcOfficeChief": () => cr(W("orthophoto"), "DC Office of the Chief Technology Officer", { year: 2025, note: ["CC BY 4.0"] }),

@@ -94,6 +94,17 @@
   },
   "fr": {},
   "ipr": {},
+  "it-agea2022": {
+   "blank": true
+  },
+  "it-agea2023": {
+   "blank": true,
+   "fallback": "it-agea2022"
+  },
+  "it-agea2024": {
+   "blank": true,
+   "fallback": "it-agea2023"
+  },
   "it-bo": {
    "blank": true
   },

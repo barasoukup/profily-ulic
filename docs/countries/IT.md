@@ -6,6 +6,7 @@ Stav nasazení: větev `italy`, 23. 11. 2026, nenasazené. Přehled všech stát
 
 ### Itálie (větev italy z malta, Bára 23. 11. 2026, nenasazené)
 
+- **AGEA 2022–2024 (18. 12. 2026):** licence CC BY 4.0 z geoportálu AGEA, ale dlaždice jen do 45 cm na pixel; pokus za `?agea=1`, proti profilu bez ortofota pomáhá 15 : 7, k ortofotům měst má daleko (`evaluation/italy/agea/REPORT.md`). Zbytek Itálie zatím zavřený.
 - **Jen oblasti s ortofotem s otevřenou licencí** (Bára 23. 11.: ortofota AGEA „jen pro institucionální účely“ nesplňujeme):
   provincie Bolzano, Turín, Bologna, Modena (hranice ISTAT, `tools/italy-border.json`; kredit Turína ve znění Geoportálu města
   „Base cartografica realizzata da …“, Bára 23. 11. 2026). Zbytek Itálie, Vatikán a San Marino zatím mimo; Apulie 2023 bez licence.

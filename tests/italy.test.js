@@ -208,3 +208,14 @@ test("Lombardie: území, druhy ploch DBT, identify, výpadek", async () => {
   try { assert.equal(await B.surfaces(bbox), null, "?lombardia=0"); } finally { delete globalThis.PROFILY_IT; }
   assert.equal(await B.surfaces("11.340,44.492,11.345,44.495"), null, "Bologna: ne");
 });
+
+test("Itálie: ortofoto AGEA jen s ?agea=1 (před ortofotem města), ?agea=none žádné", async () => {
+  const L = await import("../app/public/lanes-ortho.js");
+  const had = Object.getOwnPropertyDescriptor(globalThis, "location");
+  const at = (search) => { globalThis.location = { search, href: `http://localhost/${search}` }; return [L.idsAt("it", 11.3426, 44.4949), L.idsAt("it", 12.4964, 41.9028)]; };
+  try {
+    assert.deepEqual(at("?agea=1"), [["it-agea2024", "it-bo"], ["it-agea2024"]]);
+    assert.deepEqual(at("?agea=none"), [[], []]);
+    assert.deepEqual(at(""), [["it-bo"], []]);
+  } finally { if (had) Object.defineProperty(globalThis, "location", had); else delete globalThis.location; }
+});

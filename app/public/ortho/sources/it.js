@@ -8,16 +8,27 @@
 // realizzata da [Licenziatario], integrata con [Livelli informativi o Servizi][data] della Città di Torino reperiti sul Geoportale del
 // Comune di Torino", in Italian in every language, after "ortofoto {who}".
 import { inLombardy } from "../../towns/lombardy-area.js";
+import { flag } from "../../flags.js";
 
 const wms = (base, layers) => ({ type: "wms", keys: "upper", base, layers });
-const open = (id, res, box, service, rest) => ({ id, chain: "it", res, blank: true, area: { box }, service,
+// ?agea=none: no orthophoto at all (the trial's lower bound, evaluation/italy/agea/REPORT.md).
+const noPhoto = () => flag("agea") === "none";
+const open = (id, res, box, service, rest) => ({ id, chain: "it", res, blank: true, area: { box, outside: noPhoto }, service,
   map: { kind: "bbox", state: "italy", limit: "inside", bounds: "box", suffix: "&TRANSPARENT=TRUE" }, ...rest });
 export const chain = { id: "it", pick: "area" };
+// AGEA (Bára 18. 12. 2026, a trial behind ?agea=1): the agency's own geoportal licenses its orthophotos CC BY 4.0 (its legal notes,
+// High-Value Datasets 2023/138; the regions' copies stay for institutional use). Each place is in one of the flights 2022–2024: tiles
+// of Web Mercator only to level 18 (about 45 cm a pixel in Italy; finer, exportImage answers a chessboard), CORS for the origin asking.
+// A year without the place answers a blank tile: the next year then. Tried before the towns' own with ?agea=1, never without it.
+const AGEA = (y) => `https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_${y}/ImageServer/tile`;
+const agea = (y, fallback, first) => ({ id: `it-agea${y}`, chain: "it", rank: -1, res: 0.45, blank: true, fallback, credit: "credits.orthophotoAgea",
+  area: { box: [6.6, 35.4, 18.6, 47.1], outside: () => !first || flag("agea") !== "1" }, service: { type: "xyz", base: AGEA(y), z: 18, px: 256 }, map: null });
 export const sources = [
+  agea(2024, "it-agea2023", true), agea(2023, "it-agea2022"), agea(2022),
   open("it-bo", 0.15, [11.22, 44.42, 11.44, 44.56], wms("https://servizigis.regione.emilia-romagna.it/wms/comune_bo_2023_rgb", "Comune_BO_2023_RGB"), { credit: "credits.orthophotoComuneDiBologna" }),
   open("it-mo", 0.15, [10.77, 44.52, 11.03, 44.75], wms("https://servizigis.regione.emilia-romagna.it/wms/comune_mo_2024_rgb", "Comune_MO_2024_RGB"), { credit: "credits.orthophotoComuneDiModena" }),
   open("it-to", 0.1, [7.57, 44.99, 7.78, 45.15], wms("https://geomap.reteunitaria.piemonte.it/mapproxy/service", "coto_ortofoto_2023"),
     { creditWho: "© Città di Torino (CC BY 4.0): Base cartografica realizzata da Bara Soukup, integrata con Ortofoto digitale colore 2023 della Città di Torino reperiti sul Geoportale del Comune di Torino" }),
   { ...open("it-bz", 0.2, [10.38, 46.21, 12.48, 47.1], wms("https://geoservices.buergernetz.bz.it/mapproxy/wms", "p_bz-Orthoimagery:Aerial-2023-RGB"), { credit: "credits.orthophotoProvinciaAutonomaDi" }),
-    area: { box: [10.38, 46.21, 12.48, 47.1], outside: inLombardy } },
+    area: { box: [10.38, 46.21, 12.48, 47.1], outside: (lon, lat) => noPhoto() || inLombardy(lon, lat) } },
 ];
