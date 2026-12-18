@@ -43,8 +43,11 @@ const GROUPS = {
   "FI bez ortofota": (r) => r.country === "FI" && !/^(helsinki|espoo|turku)/.test(r.town),
   "DK Kodaň": (r) => r.country === "DK" && /^kobenhavn/.test(r.town),
   "DK zbytek": (r) => r.country === "DK" && !/^kobenhavn/.test(r.town),
+  // Italy opened with AGEA (18. 12. 2026): the towns with their own orthophoto against the rest.
+  "IT vlastní ortofoto": (r) => r.country === "IT" && /^(bologna|modena|torino|bolzano)$/.test(r.town),
+  "IT AGEA": (r) => r.country === "IT" && !/^(bologna|modena|torino|bolzano)$/.test(r.town),
 };
-for (const country of ["CZ", "SK", "AT", "DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "ES", "PT", "MC", "CY", "MT", "IT", "EE", "SI", "LT", "FI", "DK", ...Object.keys(GROUPS)]) {
+for (const country of ["CZ", "SK", "AT", "DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "ES", "PT", "MC", "CY", "MT", "IT", "SM", "EE", "SI", "LT", "FI", "DK", ...Object.keys(GROUPS)]) {
   if (process.env.STATES && !process.env.STATES.split(",").includes(country.slice(0, 2))) continue;
   const all = judged.filter((j) => (GROUPS[country] ? GROUPS[country](app.get(j.id)) : app.get(j.id).country === country)), out = all.filter(excluded);
   if (out.length) console.error(`${country}: vynecháno ${out.length} (${out.map((j) => `${j.id} ${app.get(j.id).service}`).join(", ")})`);

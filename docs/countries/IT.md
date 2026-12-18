@@ -15,6 +15,8 @@ Stav nasazení: větev `italy`, 23. 11. 2026, nenasazené. Přehled všech stát
   (`evaluation/italy/agea/REPORT.md`). Hranice celé Itálie z generalizovaných hranic ISTAT (`tools/italy-outline.json`), San Marino a
   Vatikán jsou její díry a samostatné státy (`docs/countries/SM.md`, `VA.md`). Lombardie dál s DBT. Mapy povrchů dalších regionů:
   průzkum `evaluation/italy/surfaces-survey-2026-12-18.md` (jen Sardinie 1 : 10 000 ověřená, jinde nic použitelného).
+- **Univerzální měření 18. 12. 2026** (`evaluation/universal/results/staty.md`): Itálie s AGEA 23 řezů, shoda složení 52 % (vlastní
+  ortofota měst 56 %, jiné státy 57–60 %), nejčastěji chybí stání; San Marino 3 řezy, 50 %.
 - **Jen oblasti s ortofotem s otevřenou licencí** (Bára 23. 11.: ortofota AGEA „jen pro institucionální účely“ nesplňujeme):
   provincie Bolzano, Turín, Bologna, Modena (hranice ISTAT, `tools/italy-border.json`; kredit Turína ve znění Geoportálu města
   „Base cartografica realizzata da …“, Bára 23. 11. 2026). Zbytek Itálie, Vatikán a San Marino zatím mimo; Apulie 2023 bez licence.

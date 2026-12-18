@@ -67,3 +67,20 @@ Přeměření 24. 11. 2026, před → po (oficiální → nová pravidla se star
 | FI bez ortofota | 9 → 9 | — → 54 % → **54 %** | — → 44 % | — → 0 % / 11 % | navíc cyklostezka 3×, chybí stani 2×, zelen→chodnik 2×, bus→delici 1× |
 | DK Kodaň | 15 → 15 | — → 58 % → **60 %** | — → 60 % | — → 40 % / 60 % | chybí stani 5×, chybí pruh 3×, chybí chodnik 3×, chybí cyklostezka 2× |
 | DK zbytek | 9 → 9 | — → 57 % → **57 %** | — → 33 % | — → 22 % / 33 % | chybí chodnik 4×, cyklopruh→cyklostezka 3×, navíc cyklostezka 3×, chybí delici 2× |
+
+## Celá Itálie s ortofotem AGEA, San Marino (18. 12. 2026, před nasazením větve `italy-agea`)
+
+Nové body: deset měst mimo ta s vlastním ortofotem (Řím, Neapol, Palermo, Florencie, Janov, Bari, Mestre, Catania, Verona, Cagliari) a San Marino
+(město, Serravalle), `sample.mjs` EXTRA. Profily živě v Node (`collect-live.mjs` → `data/app-itagea.json`, balíky OSM z R2), posuzovatelé Sonnet
+podle `BRIEF.md` (`results/u-it-2.jsonl`, `u-it-3.jsonl`, `u-sm-1.jsonl`; 5 řezů nepoužitelných). Cagliari a Modena bez fotky z ulice. Vatikán
+vzorek nemá (8 bodů do 1,5 km by padlo do Říma).
+
+| stát | řezů | složení stejné | shoda složení | pruhy stejně | šířka uličního prostoru do 1 / 2 m | nejčastější rozdíly (aplikace proti posuzovateli) |
+|---|---|---|---|---|---|---|
+| IT | 29 | 7 % | 53 % | 52 % | 28 % / 38 % | chybí stani 14×, chybí pruh 9×, chybí chodnik 8×, chybí delici 4×, chybí zelen 3×, chodnik→stani 3× |
+| SM | 3 | 33 % | 50 % | 67 % | 33 % / 67 % | pruh→chodnik 1×, chybí chodnik 1× |
+| IT vlastní ortofoto | 6 | 17 % | 56 % | 67 % | 0 % / 17 % | chybí stani 3×, chybí delici 2×, chybí pruh 2×, chybí chodnik 2×, chybí bus 1×, chybí cyklostezka 1× |
+| IT AGEA | 23 | 4 % | 52 % | 48 % | 35 % / 43 % | chybí stani 11×, chybí pruh 7×, chybí chodnik 6×, chodnik→stani 3×, stani→chodnik 3×, navíc chodnik 3× |
+
+Itálie s AGEA má shodu složení 52 % (vlastní ortofota měst 56 %, ostatní státy 57–60 %), přesně stejné složení jen 4 %. Nejčastěji chybí
+stání (11×): na snímku 45 cm se auta u obruby nepoznají. Šířka uličního prostoru do 2 m u 43 % řezů, jako jinde. San Marino jen 3 řezy.

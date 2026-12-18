@@ -66,6 +66,11 @@ export const EXTRA = [
   ["DK", { "kobenhavn-osterbro": [55.705, 12.575], "kobenhavn-norrebro": [55.697, 12.552], "kobenhavn-amager": [55.662, 12.590], "kobenhavn-vesterbro": [55.667, 12.553] }],
   // and more of the part with the app's orthophoto (few of the first points fell on a roadway)
   ["FI", { "helsinki-kallio": [60.184, 24.950], "helsinki-toolo": [60.180, 24.925], "espoo-leppavaara": [60.219, 24.805], "turku-ita": [60.448, 22.290] }],
+  // The whole of Italy with AGEA's orthophoto (18. 12. 2026, before its deploy): ten towns beyond the four with their own photos,
+  // and San Marino (its own state, Italy's rules). The Vatican is too small for 8 points within 1.5 km (they would fall in Rome).
+  ["IT", { roma: [41.9, 12.49], napoli: [40.85, 14.26], palermo: [38.118, 13.361], firenze: [43.772, 11.255], genova: [44.408, 8.935],
+    bari: [41.122, 16.868], mestre: [45.49, 12.24], catania: [37.505, 15.087], verona: [45.44, 10.993], cagliari: [39.218, 9.113] }],
+  ["SM", { "san-marino": [43.936, 12.447], serravalle: [43.966, 12.481] }],
 ];
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   let seed = 20261117;

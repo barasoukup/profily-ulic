@@ -79,9 +79,19 @@ async function fetchOrtho(country, b, w, h, lon, lat) {
       if (buf.length >= w * h * 0.02 || key === "pt-sat") return toPng(buf);
     }
   }
-  else if (country === "IT") {
+  else if (country === "IT" || country === "SM" || country === "VA") {
     const [key] = idsAt("it", ...[(b[0] + b[2]) / 2, (b[1] + b[3]) / 2].map((v, i) => (i === 0 ? (v / 6378137) * (180 / Math.PI) : (Math.atan(Math.sinh(v / 6378137)) * 180) / Math.PI)));
     if (!key) throw new Error("ortofoto: mimo otevřená ortofota");
+    // AGEA (18. 12. 2026, the whole of Italy): tiles to level 18, the year whose tile at the middle is not empty (a year without
+    // the place answers a transparent tile of 876 B), as the app's chain 2024 → 2023 → 2022.
+    if (key.startsWith("it-agea")) {
+      const z = 18, size = (2 * Math.PI * R) / 2 ** z, tx = Math.floor(((b[0] + b[2]) / 2 + Math.PI * R) / size), ty = Math.floor((Math.PI * R - (b[1] + b[3]) / 2) / size);
+      for (const y of [2024, 2023, 2022]) {
+        const base = SOURCES[`it-agea${y}`].service.base, r = await fetch(`${base}/${z}/${ty}/${tx}`, { headers: UA });
+        if (r.ok && (await r.arrayBuffer()).byteLength > 1000) return tiles(base, "", z, b, w, h);
+      }
+      throw new Error("ortofoto: AGEA tu nemá snímek");
+    }
     const res = await fetch(urlOf(SOURCES[key].service, b, w, h), { headers: UA });
     if (!res.ok) throw new Error(`ortofoto ${res.status}`);
     return toPng(Buffer.from(await res.arrayBuffer()));
