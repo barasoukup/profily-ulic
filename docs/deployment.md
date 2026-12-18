@@ -93,7 +93,8 @@ Jeden seznam místo poznámek u každého státu (dřív rozeseté v `CLAUDE.md`
 - MC: **workflow OSM tiles se `states: mc`**
 - CY: **workflow OSM tiles se `states: cy`**
 - MT: **workflow OSM tiles se `states: mt`**
-- IT: **workflow OSM tiles se `states: it`**
+- IT: **workflow OSM tiles se `states: it`** (Vatikán je v `it_c`)
+- SM: **workflow OSM tiles se `states: sm`** (výřez openstreetmap.fr, předpona `osmfr/` v `osm-tiles.yml`, jen R2, asi 1 MB)
 - EE: **workflow OSM tiles se `states: ee`**
 - SI: **workflow OSM tiles se `states: si`**
 - FI: **workflow OSM tiles se `states: fi`**

@@ -56,6 +56,11 @@ export const COUNTRIES = {
   // Malta (Bára 23. 11. 2026): Geofabrik's extract (in a folder), only on R2.
   mt: { iso: "MT", geofabrik: "malta/malta" },
   // Italy (Bára 23. 11. 2026): Geofabrik's 5 parts (each under 650 MB of PBF, packs well under R2's 512 MB), only on R2.
+  // San Marino (Bára 18. 12. 2026): Geofabrik has no extract and its Italian parts leave out 77 % of it (evaluation/italy/SOURCES.md
+  // section 6): openstreetmap.fr's (1.6 MB, daily; "osmfr/" in osm-tiles.yml), only on R2. The Vatican is in it_c (Geofabrik's centro).
+  sm: { iso: "SM", geofabrik: "osmfr/europe/san_marino" },
+  // The Vatican (Bára 18. 12. 2026): no pack of its own, Geofabrik's Italian part centro (it_c) holds it.
+  va: { iso: "VA", geofabrik: "italy/centro", parts: {} },
   it: { iso: "IT", geofabrik: "italy", parts: Object.fromEntries([["c", "centro"], ["i", "isole"], ["ne", "nord-est"], ["no", "nord-ovest"], ["s", "sud"]].map(([p, e]) => [`it_${p}`, `italy/${e}`])) },
   // Estonia (Bára 23. 11. 2026): Geofabrik's one extract (125 MB of PBF), only on R2.
   ee: { iso: "EE", geofabrik: "estonia" },

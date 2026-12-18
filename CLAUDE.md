@@ -104,7 +104,8 @@ Pokyny k novému státu: skill `add-state`. Zásady profilu, obecná rozhodnutí
 - **Monako**: větev `monaco`, 23. 11. 2026, nenasazené → `docs/countries/MC.md`
 - **Kypr**: větev `cyprus`, 23. 11. 2026, nenasazené → `docs/countries/CY.md`
 - **Malta**: větev `malta`, 23. 11. 2026, nenasazené → `docs/countries/MT.md`
-- **Itálie**: větev `italy`, 23. 11. 2026, nenasazené → `docs/countries/IT.md`
+- **Itálie**: větev `italy`, 23. 11. 2026, nenasazené; od 18. 12. 2026 (větev `italy-agea`) celá Itálie s ortofotem AGEA → `docs/countries/IT.md`
+- **San Marino, Vatikán**: větev `italy-agea`, 18. 12. 2026, nenasazené, pravidla Itálie, ortofoto AGEA → `docs/countries/SM.md`, `docs/countries/VA.md`
 - **Estonsko**: větev `estonia`, 23. 11. 2026, nenasazené → `docs/countries/EE.md`
 - **Slovinsko**: větev `estonia`, 23. 11. 2026, nenasazené → `docs/countries/SI.md`
 - **Finsko**: větev `estonia`, 23. 11. 2026, nenasazené → `docs/countries/FI.md`

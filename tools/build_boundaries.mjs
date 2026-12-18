@@ -298,7 +298,17 @@ const BUILD = {
   // the exclaves by Piedmont and the holes of the Oltrepò; tools/lombardy-border.json holds the region's boundary
   // ("Limiti amministrativi Regione Lombardia 2020 con aggiornamenti DbT/PGT", dati.lombardia.it b7fb-r6ie, CC0 1.0,
   // Regione Lombardia), thinned to 5 m.
-  italy: () => ["./italy-border.json", "./lombardy-border.json"].flatMap((f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), "utf8"))).map((r) => simplify(r)),
+  // Since 18. 12. 2026 the whole of Italy (Bára: open it with AGEA's orthophoto, 2022–2024, CC BY 4.0, about 45 cm; evaluation/italy/agea/
+  // REPORT.md): ISTAT's generalised boundaries of 1. 1. 2026 (RipGeo01012026_g, the five parts dissolved, CC BY 4.0), with San Marino,
+  // the Vatican and the papal villas of Castel Gandolfo as holes; tools/italy-outline.json from
+  // https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip (ogr2ogr ST_Union, EPSG:4326).
+  // The two files above stay for tests/italy.test.js (Lombardy told from its neighbours).
+  // (The holes as fine as the states in them, so that the two lines are one.)
+  italy: () => JSON.parse(fs.readFileSync(new URL("./italy-outline.json", import.meta.url), "utf8")).map((r) => (HOLES.some((b) => inBox(r, b)) ? simplify(r, 0.00002) : simplify(r))),
+  // San Marino and the Vatican (Bára 18. 12. 2026: states of their own with Italy's rules): the holes of ISTAT's outline above, exact as
+  // Italy's own boundary there (GISCO's ring of the Vatican has 5 points); the papal villas of Castel Gandolfo go with the Vatican.
+  san_marino: () => italyHoles([HOLES[0]]),
+  vatican: () => italyHoles(HOLES.slice(1)),
   // Estonia (23. 11. 2026): GISCO's, with the islands.
   estonia: () => gisco("EE"),
   // More rings of a state, over its own ("<id>+<what>": city.js loadStates reads them as <id>, kept apart since the rings
@@ -345,14 +355,14 @@ const BUILD = {
   // Rohuküla and Paldiski, the old town of Koper and the west of Piran); Estonia's with the rings of Narva and Valga.
   land_estonia: async () => [...await giscoLand("EST"), ...await ehak()],
   land_slovenia: () => giscoLand("SVN"),
+  land_italy: () => giscoLand("ITA"),
   // Not ours, kept out of the coast's tolerance (city.js cityAt): Gibraltar and Andorra are abroad.
   foreign_gi: () => gisco("GI"),
   foreign_ad: () => gisco("AD"),
   // Where the app makes no profile (Bára 23. 11. 2026, the review): the north of Cyprus (GISCO draws one island; the
-  // republic by OSM comes first) and Italy beyond the open orthophotos, San Marino and the Vatican with it.
+  // republic by OSM comes first).
   closed_cy: () => gisco("CY"),
-  // (GISCO's outer rings of Italy take in San Marino and the Vatican.)
-  closed_it: () => gisco("IT"),
+
   // The USA beyond its metros (24. 11. 2026: the OSM packs us_dc, us_nyc, us_sf and us_bos hold only the metros): GISCO's US, a message
   // and not a border to cut by: to about 1 km, Alaska to 3 km without its small islands; along the land borders to 100 m
   // (at 1 km the quays of Windsor in Ontario and of Nuevo Laredo got the message of the USA).
@@ -367,6 +377,14 @@ const BUILD = {
 
 // Writes states.json, states-america.json, states-oceania.json and states-australia.json; `only`: the ids of the states to build, the others stay as they are
 // in the files.
+// The holes of Italy's outline (tools/italy-outline.json) lying wholly in one of the boxes [lon0, lat0, lon1, lat1]: San Marino, the
+// Vatican, the papal villas of Castel Gandolfo.
+const HOLES = [[12.39, 43.88, 12.53, 44.0], [12.44, 41.89, 12.47, 41.91], [12.64, 41.73, 12.67, 41.75]];
+function inBox(r, [x0, y0, x1, y1]) { return r.every(([x, y]) => x > x0 && x < x1 && y > y0 && y < y1); }
+function italyHoles(boxes) {
+  const rings = JSON.parse(fs.readFileSync(new URL("./italy-outline.json", import.meta.url), "utf8"));
+  return rings.filter((r) => boxes.some((b) => inBox(r, b))).map((r) => simplify(r, 0.00002));
+}
 async function buildStates(only = []) {
   // North America's and Oceania's entries have files of their own, asked for only when a cut or the map is there (app/public/late.js).
   const FILES = [[pub("states-america.json"), /^(closed_)?(usa?|canada|ca)$/], [pub("states-oceania.json"), /^new_zealand$/], [pub("states-australia.json"), /^(australia|closed_au)$/], [pub("states.json"), /./]];

@@ -22,16 +22,18 @@ const LAU_URL = "https://gisco-services.ec.europa.eu/distribution/v2/lau/geojson
 // The towns of the modules' AREAS without a boundary of their own in the repo: their GISCO LAU 2024 id.
 export const LAU_TOWNS = { berlin: "DE_11000000", hamburg: "DE_02000000", aachen: "DE_05334002", krakow: "PL_1001121216101", paris: "FR_75056",
   zaragoza: "ES_50297", tallinn: "EE_0784", helsinki: "FI_091", vilnius: "LT_13" };
+// Regions of the modules' AREAS drawn by a boundary kept in tools/ (Lombardy: its box within the state was the state's shape cut to the
+// box while Italy was a few towns, with all of Italy it took in South Tyrol and Emilia; 18. 12. 2026).
+const AREA_BORDERS = { lombardia: "lombardy-border.json" };
 export const OUT = new URL("coverage.json", PUB);
 const json = (f) => JSON.parse(fs.readFileSync(new URL(f, PUB), "utf8"));
 
 // The orthophotos of lanes-ortho.js by the key a state names (countries/<ISO>.js laneOrtho): over the whole state, over
 // some boxes only (the rest OSM alone), or the whole state but some boxes. "none": no orthophoto may be used.
 // tests/coverage.test.js fails on a key that is none of these, so a new state is classified here.
-export const ORTHO_FULL = new Set(["cuzk", "sk", "at", "de", "ch", "nl", "be", "lu", "pl", "fr", "cy", "mt", "ee", "si", "dk", "nz"]);
+export const ORTHO_FULL = new Set(["cuzk", "sk", "at", "de", "ch", "nl", "be", "lu", "pl", "fr", "cy", "mt", "ee", "si", "dk", "nz", "it"]);
 const lanes = await import(new URL("lanes-ortho.js", PUB));
 export const ORTHO_ONLY = {
-  it: Object.values(lanes.IT_ORTHO).map((o) => o.box),
   fi: Object.values(lanes.FI_ORTHO).map((o) => o.box),
   us: Object.values(lanes.US_ORTHO),
   ca: Object.values(lanes.CA_ORTHO),
@@ -154,7 +156,7 @@ export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson
         if (!nuts[code]) { problems.push(`${code}: chybí v tools/coverage-nuts3.json (node tools/build_coverage.mjs --fetch)`); continue; }
         holes.push({ id: code, rings: nuts[code], state: own[0] });
       } else if (m.AREAS?.[e]) {
-        const a = m.AREAS[e], town = BOUNDS[a.town] || BOUNDS[e];
+        const a = m.AREAS[e], town = BOUNDS[a.town] || BOUNDS[e] || (AREA_BORDERS[e] && JSON.parse(fs.readFileSync(new URL(AREA_BORDERS[e], import.meta.url), "utf8")));
         if (town) { surfaces.push({ id: e, rings: town, state: own[0] }); continue; }
         // A town by its municipality, cut to the box its module asks.
         if (lau[e]) { surfaces.push({ id: e, rings: lau[e].map((r) => clip(r, a.box)).filter((r) => r.length >= 3), state: own[0] }); continue; }

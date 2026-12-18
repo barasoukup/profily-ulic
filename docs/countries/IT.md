@@ -6,7 +6,12 @@ Stav nasazení: větev `italy`, 23. 11. 2026, nenasazené. Přehled všech stát
 
 ### Itálie (větev italy z malta, Bára 23. 11. 2026, nenasazené)
 
-- **AGEA 2022–2024 (18. 12. 2026):** licence CC BY 4.0 z geoportálu AGEA, ale dlaždice jen do 45 cm na pixel; pokus za `?agea=1`, proti profilu bez ortofota pomáhá 15 : 7, k ortofotům měst má daleko (`evaluation/italy/agea/REPORT.md`). Zbytek Itálie zatím zavřený.
+- **Celá Itálie od 18. 12. 2026 (větev `italy-agea`, Bára: „otevřít, byť je to nepřesné“):** ortofoto AGEA 2022–2024 (licence CC BY 4.0
+  z geoportálu AGEA, dlaždice jen do úrovně 18, asi 45 cm na pixel) všude, kde město nemá vlastní (`ortho/sources/it.js`, `?agea=0` bez něj,
+  `?agea=1` před ortofoty měst, `?agea=none` Itálie bez ortofota). Proti profilu bez ortofota 15 : 7, k ortofotům měst má daleko
+  (`evaluation/italy/agea/REPORT.md`). Hranice celé Itálie z generalizovaných hranic ISTAT (`tools/italy-outline.json`), San Marino a
+  Vatikán jsou její díry a samostatné státy (`docs/countries/SM.md`, `VA.md`). Lombardie dál s DBT. Mapy povrchů dalších regionů:
+  průzkum `evaluation/italy/surfaces-survey-2026-12-18.md` (jen Sardinie 1 : 10 000 ověřená, jinde nic použitelného).
 - **Jen oblasti s ortofotem s otevřenou licencí** (Bára 23. 11.: ortofota AGEA „jen pro institucionální účely“ nesplňujeme):
   provincie Bolzano, Turín, Bologna, Modena (hranice ISTAT, `tools/italy-border.json`; kredit Turína ve znění Geoportálu města
   „Base cartografica realizzata da …“, Bára 23. 11. 2026). Zbytek Itálie, Vatikán a San Marino zatím mimo; Apulie 2023 bez licence.

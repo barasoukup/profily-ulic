@@ -155,9 +155,9 @@ export async function setLang(l) {
 // (tests/i18n.test.js: the same as cs.json).
 const ATTRS = ["title", "aria-label", "placeholder", "content", "alt", "data-label"];
 // Where the app makes profiles, for the page's description (page.streetCrossSections): states by their names in the
-// language (countryName), Italy only in parts, the cities of the USA and Canada by name; a new state is a code here,
+// language (countryName), a state only in parts with "*", the cities of the USA and Canada by name; a new state is a code here,
 // not a new sentence in 24 languages (docs/i18n-simplify.md, group 8).
-const COVERAGE = ["CZ", "SK", "AT", "DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "MC", "ES", "PT", "CY", "MT", "IT*", "EE",
+const COVERAGE = ["CZ", "SK", "AT", "DE", "CH", "LI", "NL", "BE", "LU", "PL", "FR", "MC", "ES", "PT", "CY", "MT", "IT", "SM", "VA", "EE",
   "SI", "FI", "DK", "LT", "US:washington,newyork,sanfrancisco,boston", "CA:toronto", "NZ", "AU:melbourne"];
 export const coverage = () => list(COVERAGE.map((c) => {
   const [code, towns] = c.split(":");

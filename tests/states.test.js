@@ -50,11 +50,13 @@ const POINTS = {
   france: [[48.8566, 2.3522, "france"], [48.5734, 7.7521, "france"], [41.9192, 8.7386, "france"], [48.57, 7.815, "germany"],
     [46.2044, 6.1432, "switzerland"], [50.8503, 4.3517, "belgium"], [42.465, 1.98, "spain"], [43.7384, 7.4246, "monaco"]],
   // Bologna, Modena, Turin, Bolzano (twice), Milan (Lombardy by its DBT), Bergamo, Campione d'Italia (Italy inside Switzerland);
-  // Rome, Genoa (Liguria), Novara (Piedmont by the Ticino), Verona (Veneto), Bari, the Vatican, San Marino: no profile.
+  // Rome, Genoa (Liguria), Novara (Piedmont by the Ticino), Verona (Veneto), Bari: Italy since 18. 12. 2026 (AGEA); the Vatican and San
+  // Marino states of their own, Borgo Pio by St Peter's Square and Rimini's Serravalle road Italy.
   italy: [[44.4949, 11.3426, "italy", null], [44.6471, 10.9252, "italy"], [45.0703, 7.6869, "italy"], [46.4983, 11.3548, "italy"], [46.6713, 11.159, "italy"],
     [45.4642, 9.19, "italy"], [45.695, 9.67, "italy"], [45.969, 8.971, "italy"],
-    [41.9028, 12.4964, "abroad", /Itálie/], [44.407, 8.934, "abroad", /Itálie/], [45.4469, 8.6218, "abroad", /Itálie/], [45.4384, 10.9916, "abroad", /Itálie/],
-    [41.1171, 16.8719, "abroad", /Itálie/], [41.9029, 12.4534, "abroad", /Itálie/], [43.9356, 12.4473, "abroad", /Itálie/], [44.494, 11.343, "italy", null]],
+    [41.9028, 12.4964, "italy", null], [44.407, 8.934, "italy", null], [45.4469, 8.6218, "italy", null], [45.4384, 10.9916, "italy", null],
+    [41.1171, 16.8719, "italy", null], [41.9029, 12.4534, "vatican", null], [41.9022, 12.4572, "vatican", null], [41.9035, 12.4601, "italy", null],
+    [43.9356, 12.4473, "san_marino", null], [43.9686, 12.48, "san_marino", null], [43.995, 12.52, "italy", null], [44.494, 11.343, "italy", null]],
   // Vilnius, Kaunas, Klaipėda (the port), Šiauliai, Panevėžys, Alytus, Nida; Riga, Minsk, Kaliningrad, Suwałki, Daugavpils.
   lithuania: [[54.6872, 25.2797, "lithuania"], [54.897, 23.9262, "lithuania"], [55.7075, 21.1335, "lithuania"], [55.9349, 23.3137, "lithuania"],
     [55.7348, 24.3575, "lithuania"], [54.3964, 24.0459, "lithuania"], [55.3036, 21.0065, "lithuania"],

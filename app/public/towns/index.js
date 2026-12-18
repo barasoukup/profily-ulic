@@ -43,7 +43,7 @@ export const TOWNS = { czechia: czechia, jihlava, most, opava, pardubice, plzen,
   // Towns with only their own vehicles: the national data.
   olomouc: czechia, liberec: czechia, hradec: czechia, budejovice: czechia, zlin: czechia,
   // Slovakia, Austria, Germany, Switzerland, Liechtenstein, the Netherlands, Belgium and Luxembourg: their national and towns' sources; elsewhere OSM only.
-  slovakia: slovakia, austria, germany, switzerland, liechtenstein: switzerland, netherlands, belgium, luxembourg, poland, france, spain, portugal, monaco, cyprus, malta, italy, estonia, slovenia, finland, denmark, lithuania, abroad: abroad };
+  slovakia: slovakia, austria, germany, switzerland, liechtenstein: switzerland, netherlands, belgium, luxembourg, poland, france, spain, portugal, monaco, cyprus, malta, italy, san_marino: italy, vatican: italy, estonia, slovenia, finland, denmark, lithuania, abroad: abroad };
 
 // Where a point lies (docs/architecture-countries.md): its state (ISO code), its city (towns.json, else the rest of the
 // state), its illustrations (city.js art: its own set or its state's), and the

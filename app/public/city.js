@@ -338,6 +338,9 @@ Object.assign(CITIES, {
   // Italy (Bára 23. 11. 2026): only where an orthophoto has an open licence (Bolzano, Turin, Bologna, Modena); Bologna's
   // road areas (towns/italy.js).
   italy: abroad("italy", "IT", "Itálie", "v Itálii", "italské", [44.9, 10.4], "44.493800, 11.342600"),
+  // San Marino and the Vatican (Bára 18. 12. 2026): Italy's rules and AGEA's orthophoto (countries/SM.js, VA.js).
+  san_marino: abroad("san_marino", "SM", "San Marino", "v San Marinu", "sanmarinské", [43.94, 12.45], "43.935600, 12.447300"),
+  vatican: abroad("vatican", "VA", "Vatikán", "ve Vatikánu", "vatikánské", [41.903, 12.453], "41.902900, 12.453400"),
   // Estonia (Bára 23. 11. 2026): the Board's orthophoto, ETAK's buildings, OSM (towns/estonia.js).
   estonia: abroad("estonia", "EE", "Estonsko", "v Estonsku", "estonské", [58.7, 25.0], "59.437000, 24.753600"),
   // Slovenia (Bára 23. 11. 2026): the GURS orthophoto, the buildings of its cadastre, OSM (towns/slovenia.js).
@@ -511,7 +514,7 @@ export const loadTowns = (json) => { loadSkTowns(json); towns = [...towns.filter
 // than to the coast is not the state's (300 m inside Latvia, Belarus, Russia or Sweden is not Lithuania or Finland).
 // Estonia and Slovenia too (the reviews of 24. 11. 2026: the harbours of Haapsalu, Virtsu, Kuivastu, Heltermaa, Rohuküla
 // and Paldiski, Pirita tee, the old town of Koper, Žusterna and the west of Piran were abroad), with their land borders.
-const COAST = new Set(["spain", "portugal", "monaco", "france", "finland", "denmark", "lithuania", "estonia", "slovenia"]);
+const COAST = new Set(["spain", "portugal", "monaco", "france", "finland", "denmark", "lithuania", "estonia", "slovenia", "italy"]);
 const COAST_TOLERANCE = 400;
 function stateEntry(lat, lon) {
   const hit = within(states, lat, lon);

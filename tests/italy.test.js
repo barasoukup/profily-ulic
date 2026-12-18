@@ -4,11 +4,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-test("Itálie: ortofoto jen oblastí s otevřenou licencí (Bologna, Bolzano), Řím jen AGEA", async () => {
+test("Itálie: ortofoto měst s otevřenou licencí (Bologna, Bolzano) před AGEA, Řím jen AGEA", async () => {
   const L = await import("../app/public/lanes-ortho.js");
-  assert.deepEqual(L.idsAt("it", 11.3426, 44.4949), ["it-bo"]);
-  assert.deepEqual(L.idsAt("it", 11.3548, 46.4983), ["it-bz"]);
-  assert.deepEqual(L.idsAt("it", 12.4964, 41.9028), [], "Řím: jen AGEA");
+  assert.deepEqual(L.idsAt("it", 11.3426, 44.4949), ["it-bo", "it-agea2024"]);
+  assert.deepEqual(L.idsAt("it", 11.3548, 46.4983), ["it-bz", "it-agea2024"]);
+  assert.deepEqual(L.idsAt("it", 12.4964, 41.9028), ["it-agea2024"], "Řím: AGEA");
 });
 
 test("Itálie: budovy Bologni (výška → podlaží), mapa povrchů vypnutá", async () => {
@@ -35,38 +35,27 @@ test("Itálie: značky a normy", async () => {
 
 test("Itálie: ortofoto Turína a Modeny i v severních exklávách Modeny", async () => {
   const L = await import("../app/public/lanes-ortho.js");
-  assert.deepEqual(L.idsAt("it", 7.6869, 45.0703), ["it-to"]);
-  assert.deepEqual(L.idsAt("it", 10.9252, 44.6471), ["it-mo"]);
-  assert.deepEqual(L.idsAt("it", 10.89281, 44.74047), ["it-mo"], "exkláva Modeny");
+  assert.deepEqual(L.idsAt("it", 7.6869, 45.0703), ["it-to", "it-agea2024"]);
+  assert.deepEqual(L.idsAt("it", 10.9252, 44.6471), ["it-mo", "it-agea2024"]);
+  assert.deepEqual(L.idsAt("it", 10.89281, 44.74047), ["it-mo", "it-agea2024"], "exkláva Modeny");
 });
 
-// ISTAT's municipal borders (Bára 23. 11. 2026, the review): points 80 m inside and outside Turin, Modena and Bologna that
-// GISCO's 1 : 1 000 000 placed wrong; every point of the covered area lies in its orthophoto's box; Turin's credit in
-// the Geoportale's wording.
-test("Itálie: hranice obcí ISTAT, ortofoto pokrývá celé území, kredit Turína", async () => {
+// The whole of Italy since 18. 12. 2026 (ISTAT's generalised outline, tools/italy-outline.json): the points by Turin, Modena and Bologna
+// that were the edge of the open area (the review of 23. 11. 2026) are Italy now, Rome too; San Marino and the Vatican are holes of it.
+// Every vertex of Italy has an orthophoto (AGEA everywhere, the towns' own first, Lombardy's DBT with it); Turin's credit in the
+// Geoportale's wording.
+test("Itálie: celá země z hranic ISTAT, všude ortofoto, kredit Turína", async () => {
   const C = await import("../app/public/city.js");
   C.loadBounds(JSON.parse(fs.readFileSync(new URL("../app/public/towns.json", import.meta.url), "utf8")));
   const staty = JSON.parse(fs.readFileSync(new URL("../app/public/states.json", import.meta.url), "utf8"));
   C.loadStates(staty);
-  const inside = [[45.1387, 7.66514], [45.09861, 7.7503], [45.0192, 7.59288], [44.72488, 10.89973], [44.62863, 10.99276], [44.61059, 10.82662],
-    [44.5509, 11.3758], [44.4444, 11.35468], [44.49141, 11.26779], [44.73113, 10.8926], [44.74047, 10.89281]];
-  const outside = [[45.13798, 7.67457], [45.07884, 7.77075], [45.07003, 7.60659], [44.72048, 10.90093], [44.63424, 10.98652], [44.59982, 10.86637],
-    [44.54965, 11.37703], [44.4755, 11.40534], [44.47656, 11.29045]];
-  for (const [lat, lon] of inside) assert.equal(C.cityAt(lat, lon), "italy", `uvnitř ${lat},${lon}`);
-  for (const [lat, lon] of outside) {
-    assert.equal(C.cityAt(lat, lon), "abroad", `venku ${lat},${lon}`);
-    assert.match(C.closedAt(lat, lon) || "", /Itálie/, `bez profilu ${lat},${lon}`);
-  }
+  const italy = [[45.1387, 7.66514], [45.13798, 7.67457], [44.72048, 10.90093], [44.4755, 11.40534], [41.9028, 12.4964], [40.8295, 14.2487], [45.4337, 12.3422],
+    [41.904, 12.46], [45.969, 8.971]];
+  for (const [lat, lon] of italy) { assert.equal(C.cityAt(lat, lon), "italy", `${lat},${lon}`); assert.equal(C.closedAt(lat, lon), null); }
   const L = await import("../app/public/lanes-ortho.js");
-  // Lombardy has the DBT, no orthophoto (towns/lombardy.js).
-  const { inLombardy } = await import("../app/public/towns/lombardy.js");
-  // Every point outside Lombardy has an orthophoto; inside it none (Bolzano's box reaches in: Ponte di Legno, Valfurva;
-  // the review of 24. 11. 2026), and the kerb model is not loaded there (lanes-ortho.js orthoHereAt).
-  for (const ring of staty.italy) for (const [lon, lat] of ring) if (!inLombardy(lon, lat)) assert.ok(L.idsAt("it", lon, lat).length, `mimo obdélníky ortofot ${lon},${lat}`);
-  for (const [lon, lat] of [[10.51, 46.26], [10.50, 46.41], [9.19, 45.46]]) {
-    assert.deepEqual(L.idsAt("it", lon, lat), [], `Lombardie ${lon},${lat}`);
-    assert.equal(L.orthoHereAt("it", lon, lat), false);
-  }
+  for (const ring of staty.italy) for (const [lon, lat] of ring) assert.ok(L.idsAt("it", lon, lat).length, `bez ortofota ${lon},${lat}`);
+  for (const [lon, lat] of [[10.51, 46.26], [9.19, 45.46]]) assert.deepEqual(L.idsAt("it", lon, lat), ["it-agea2024"], `Lombardie ${lon},${lat}`);
+  assert.equal(L.orthoHereAt("it", 9.19, 45.46), true, "Milán");
   assert.equal(L.orthoHereAt("it", 11.35, 46.5), true, "Bolzano");
   assert.equal(L.orthoHereAt("none", 25.28, 54.69), false, "Litva");
   assert.equal(L.orthoHereAt("fi", 23.76, 61.5), false, "Tampere");
@@ -209,13 +198,13 @@ test("Lombardie: území, druhy ploch DBT, identify, výpadek", async () => {
   assert.equal(await B.surfaces("11.340,44.492,11.345,44.495"), null, "Bologna: ne");
 });
 
-test("Itálie: ortofoto AGEA jen s ?agea=1 (před ortofotem města), ?agea=none žádné", async () => {
+test("Itálie: ortofoto AGEA za ortofotem města a všude jinde, ?agea=0 bez něj, ?agea=none žádné", async () => {
   const L = await import("../app/public/lanes-ortho.js");
   const had = Object.getOwnPropertyDescriptor(globalThis, "location");
   const at = (search) => { globalThis.location = { search, href: `http://localhost/${search}` }; return [L.idsAt("it", 11.3426, 44.4949), L.idsAt("it", 12.4964, 41.9028)]; };
   try {
-    assert.deepEqual(at("?agea=1"), [["it-agea2024", "it-bo"], ["it-agea2024"]]);
+    assert.deepEqual(at(""), [["it-bo", "it-agea2024"], ["it-agea2024"]]);
+    assert.deepEqual(at("?agea=0"), [["it-bo"], []]);
     assert.deepEqual(at("?agea=none"), [[], []]);
-    assert.deepEqual(at(""), [["it-bo"], []]);
   } finally { if (had) Object.defineProperty(globalThis, "location", had); else delete globalThis.location; }
 });

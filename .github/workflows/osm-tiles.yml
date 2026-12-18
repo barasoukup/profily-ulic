@@ -121,11 +121,12 @@ jobs:
         run: |
           mkdir -p data/osm
           # An extract with a continent (africa/, north-america/, australia-oceania/) is taken as it is, the others are under europe/.
+          # An extract "osmfr/<path>" is openstreetmap.fr's (San Marino: Geofabrik has none, its Italian parts leave out most of it).
           # Several extracts joined by "+" with a box after "@" (tools/countries.mjs, the USA's us_dc, us_bos): each is cut to the
           # box with osmium and the pieces are merged.
           e="${{ matrix.extract }}"; box=""
           case "$e" in *@*) box="${e##*@}"; e="${e%@*}";; esac
-          url() { case "$1" in africa/*|north-america/*|australia-oceania/*) echo "https://download.geofabrik.de/$1-latest.osm.pbf";; *) echo "https://download.geofabrik.de/europe/$1-latest.osm.pbf";; esac; }
+          url() { case "$1" in osmfr/*) echo "https://download.openstreetmap.fr/extracts/${1#osmfr/}-latest.osm.pbf";; africa/*|north-america/*|australia-oceania/*) echo "https://download.geofabrik.de/$1-latest.osm.pbf";; *) echo "https://download.geofabrik.de/europe/$1-latest.osm.pbf";; esac; }
           if [ -z "$box" ] && [ "${e#*+}" = "$e" ]; then
             curl -fL --retry 3 --retry-delay 60 --retry-all-errors --connect-timeout 30 -o "data/osm/${{ matrix.code }}.osm.pbf" "$(url "$e")"
           else

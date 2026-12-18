@@ -47,3 +47,8 @@ AGEA blíž ortofotu města: 15, dál: 7, stejně: 4
 Ve městech s vlastním ortofotem AGEA nepoužít (je hrubší). Pro zbytek Itálie, dnes zavřený, by AGEA byla lepší než nic, ale horší
 než všechna ortofota, která jinde máme (nejhrubší Estonsko 30 cm). Otevřít zbytek Itálie s AGEA je rozhodnutí pro Báru; před tím
 univerzální měření na řezech mimo města (posuzovatel z fotek) a podklad mapy (dlaždice AGEA do úrovně 18).
+
+## Rozhodnutí (Bára 18. 12. 2026)
+
+„Asi otevřít, byť je to nepřesné.“ AGEA je od té doby výchozí ortofoto celé Itálie, San Marina a Vatikánu tam, kde město nemá vlastní
+(`?agea=0` bez něj). Ověřeno živými řezy v Římě, Neapoli, Palermu, Vatikánu a San Marinu (snímek AGEA použit), v Miláně dál DBT.

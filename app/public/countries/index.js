@@ -18,6 +18,8 @@ import MC from "./MC.js";
 import CY from "./CY.js";
 import MT from "./MT.js";
 import IT from "./IT.js";
+import SM from "./SM.js";
+import VA from "./VA.js";
 import EE from "./EE.js";
 import LT from "./LT.js";
 import SI from "./SI.js";
@@ -26,7 +28,7 @@ import DK from "./DK.js";
 import DEFAULT from "./default.js";
 
 /** @type {Object<string, import("../types.js").Country>} */
-export const COUNTRIES = { CZ, SK, AT, DE, CH, LI, NL, BE, LU, PL, FR, ES, PT, MC, CY, MT, IT, EE, SI, FI, DK, LT };
+export const COUNTRIES = { CZ, SK, AT, DE, CH, LI, NL, BE, LU, PL, FR, ES, PT, MC, CY, MT, IT, SM, VA, EE, SI, FI, DK, LT };
 // The states of another continent, loaded when a cut is there (late.js, america.js).
 /** @param {Object<string, import("../types.js").Country>} more */
 export const addCountries = (more) => Object.assign(COUNTRIES, more);

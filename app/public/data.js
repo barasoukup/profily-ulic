@@ -91,7 +91,7 @@ const SHORT = {
   denmark: [part("orthophoto", "GeoDanmark"), OSM], estonia: [part("orthophoto", "Maa- ja Ruumiamet"), OSM],
   finland: [OSM, ref("data.orthophotosCities")], france: [part("orthophoto", "IGN"), OSM],
   "frydek-mistek": [part("surfaceMap", place("frydek-mistek")), part("technicalMap", CUZK), OSM],
-  germany: [ref("data.orthophotosLaender"), OSM], italy: [ref("data.orthophotosOpen"), OSM], jihlava: [part("surfaceMap", place("jihlava")), OSM],
+  germany: [ref("data.orthophotosLaender"), OSM], italy: [ref("data.orthophotosOpen"), OSM], san_marino: [part("orthophoto", "AGEA"), OSM], vatican: [part("orthophoto", "AGEA"), OSM], jihlava: [part("surfaceMap", place("jihlava")), OSM],
   karvina: [part("surfaceMap", place("karvina")), part("technicalMap", CUZK), OSM], liechtenstein: [part("orthophoto", "SWISSIMAGE"), OSM],
   lithuania: [OSM], luxembourg: [part("orthophoto", "ACT"), OSM], malta: [ref("data.orthophotoBuildingAuthority"), OSM],
   monaco: [part("orthophoto", "IGN"), OSM], most: [part("surfaceMap", place("most")), OSM], netherlands: [part("orthophoto", "PDOK"), OSM], new_zealand: [part("orthophoto", "LINZ"), OSM],
@@ -128,7 +128,7 @@ const HEAD = {
   boston: ["indicative", place("boston"), "Boston Complete Streets Guidelines (2013)"], canada: ["indicativeOnly", place("toronto")],
   cyprus: ["guidelinesOnly", "CY"], denmark: ["guidelines", "DK", "vejregler"], estonia: ["regulationsOnly", "EE"],
   finland: ["guidelines", "FI", "Väylä 18/2020, Helsinki 2014"], france: ["regulations", "FR", "Cerema"],
-  germany: ["regulations", "DE", "RASt 06, ERA 2010, VwV-StVO"], italy: ["regulationsOnly", "IT"], liechtenstein: ["regulations", "LI", "VSS"],
+  germany: ["regulations", "DE", "RASt 06, ERA 2010, VwV-StVO"], italy: ["regulationsOnly", "IT"], san_marino: ["regulationsOnly", "IT"], vatican: ["regulationsOnly", "IT"], liechtenstein: ["regulations", "LI", "VSS"],
   lithuania: ["guidelines", "LT", "Vilnius, Kaunas"], luxembourg: ["regulationsOnly", "LU"], malta: ["regulationsOnly", "MT"],
   netherlands: ["guidelines", "NL", "CROW"], new_zealand: ["guidelines", "NZ", "Waka Kotahi NZTA, Auckland Transport"], poland: ["regulations", "PL", "RMI 2022"], portugal: ["regulationsOnly", "PT"],
   sanfrancisco: ["indicative", place("sanfrancisco"), "SFMTA (Sidewalk Widths), NACTO"], slovenia: ["regulationsOnly", "SI"],
@@ -166,5 +166,4 @@ export const CLOSED_TEXT = {
     t("cities.placeDetail", { place: placeText("washington"), detail: placeText("dc") }), placeText("newyork"), placeText("sanfrancisco"),
     t("cities.surroundingsCounties", { place: placeText("boston"), names: list(["Suffolk", "Middlesex", "Norfolk"]) }),
   ]),
-  closed_it: () => `${closedIn("IT", ["southtyrol", "lombardy", "turin", "bologna", "modena"].map(placeText))} ${t("cities.openLicenceOnly")}`,
 };
