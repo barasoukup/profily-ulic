@@ -209,7 +209,7 @@ export const FLAGS = [
   source("wien", "Vídeň: Flächen-Mehrzweckkarte (FMZK).", "2026-11-16", "evaluation/austria/ab/REPORT.md"),
   source("zbgis", "Slovensko: plochy a šířky ze ZBGIS.", "2026-11-16", "evaluation/slovakia/REPORT.md"),
   source("gurs", "Slovinsko: budovy z katastru GURS.", "2026-11-23", "evaluation/slovenia/ab/REPORT.md"),
-  source("bo2026", "Boloňa: ortofoto 2026 z dlaždic města (Comune di Bologna, ODbL, úroveň 20, asi 10 cm) místo snímku 2023 z WMS regionu (?bo2026=1; soudce 1 lepší : 3 horší, proto vypnuté; mapa ho ukazuje).", "2026-12-18", "evaluation/italy/bologna-2026/REPORT.md", false),
+  source("bo2026", "Boloňa: ortofoto 2026 z dlaždic města (Comune di Bologna, ODbL, úroveň 20, asi 10 cm) místo snímku 2023 z WMS regionu (?bo2026=1; soudce 3 lepší : 4 horší, proto vypnuté; mapa ho ukazuje).", "2026-12-18", "evaluation/italy/bologna-2026/REPORT.md", false),
   source("agea", "Itálie, San Marino, Vatikán: ortofoto AGEA 2022–2024 (CC BY 4.0, dlaždice do úrovně 18, asi 45 cm) tam, kde město nemá vlastní; ?agea=1 přednostně před ortofoty měst, ?agea=none Itálie bez ortofota (srovnání).", "2026-12-18", "evaluation/italy/agea/REPORT.md"),
   town("krakow", "app/public/towns/poland.js", "Kraków: mapa povrchů MSIP (pravidla města chtějí písemný souhlas správce).", "2026-11-21", "evaluation/archive/licences/REPORT.md", false),
   town("paris", "app/public/towns/france.js", "Paříž: mapa povrchů (Plan de voirie, ODbL).", "2026-11-22", "evaluation/france/ab/REPORT.md"),

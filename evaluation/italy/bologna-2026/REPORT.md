@@ -20,7 +20,16 @@ Soudce z ortofota (`node evaluation/ortho-judge/judge.mjs --old=bo26-old --new=b
 Horší: Via Luigi Serra a Via Petrarca (auta podél obruby, nový profil je nemá; soudce u aut v úzkém pásu nebývá spolehlivý),
 bezejmenná cesta (vozovka užší než na snímku).
 
-## Rozhodnutí
+## Proč ne lépe (Bára: „To je divný“)
 
-Podle pravidla „co zhorší, zůstane vypnuté“ je `bo2026` vypnuté (`?bo2026=1` zapne). Ostřejší snímek odhad sám nezlepšil:
+- Server města není příčinou: 9 dlaždic řezu přijde za 1,3 s a chybějící dlaždice v řezech nebyly (zkoušeno výpisem).
+- Řezy 8 a 12 (kopce na jihu, cesty mezi stromy) snímek 2026 dostaly celý a nebílý, ale odhad ho odmítl (`image: false`), se
+  snímkem 2023 ho bral. Snímek 2026 má dlouhé tmavé stíny (nízké slunce).
+- Čtení po 15 cm jako u 2023 (`res: 0.15`, běh `bo26-r15`, `judge-r15.txt`): lepší 3, horší 4, stejně 17, nejisté 1. Zase nerozhodně.
+  Složení řezů určuje hlavně OSM; obruby z ostřejšího snímku se změní o centimetry, auta u obruby a šířky úzkých cest vychází
+  jednou lépe, jednou hůř.
+
+
+
+Obě čtení jsou proti 2023 nerozhodná (1 : 3 a 3 : 4). Podle pravidla „co zhorší, zůstane vypnuté“ je `bo2026` vypnuté, čte se po 15 cm (`?bo2026=1` zapne). Ostřejší snímek odhad sám nezlepšil:
 odhad obrub byl laděný na 10–25 cm. Mapa snímek 2026 ukazuje (vrstva jen v obci, nad snímkem 2023), čtení zůstává na 2023.

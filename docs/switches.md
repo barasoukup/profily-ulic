@@ -150,7 +150,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?bdtopo=0` | zapnuto | Francie: budovy BD TOPO (podlaží, výška). | 2026-11-22 | – |
 | `?berlin=0` | zapnuto | Mapa povrchů Berlína. | 2026-11-17 | `evaluation/germany/ab/REPORT.md` |
 | `?bgt=0` | zapnuto | Nizozemsko: mapa povrchů BGT (PDOK). | 2026-11-20 | `evaluation/netherlands/ab/REPORT.md` |
-| `?bo2026=1` | vypnuto | Boloňa: ortofoto 2026 z dlaždic města (Comune di Bologna, ODbL, úroveň 20, asi 10 cm) místo snímku 2023 z WMS regionu (?bo2026=1; soudce 1 lepší : 3 horší, proto vypnuté; mapa ho ukazuje). | 2026-12-18 | `evaluation/italy/bologna-2026/REPORT.md` |
+| `?bo2026=1` | vypnuto | Boloňa: ortofoto 2026 z dlaždic města (Comune di Bologna, ODbL, úroveň 20, asi 10 cm) místo snímku 2023 z WMS regionu (?bo2026=1; soudce 3 lepší : 4 horší, proto vypnuté; mapa ho ukazuje). | 2026-12-18 | `evaluation/italy/bologna-2026/REPORT.md` |
 | `?bologna=1` | vypnuto | Mapa povrchů Boloně (plochy silnic jsou celé uliční prostory). | 2026-11-23 | `evaluation/italy/ab/REPORT.md` |
 | `?bolognahouses=0` | zapnuto | Výšky budov Boloně. | 2026-11-23 | `evaluation/italy/ab/REPORT.md` |
 | `?boston=0` | zapnuto | Mapa povrchů Bostonu (dlaždice z Street Edges a Sidewalk Inventory). | 2026-11-26 | `evaluation/usa/boston/REPORT.md` |
