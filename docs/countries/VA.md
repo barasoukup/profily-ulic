@@ -1,6 +1,6 @@
 # Vatikán (VA)
 
-Stav: větev `italy-agea`, 18. 12. 2026, nenasazené. Přehled všech států: [docs/countries/README.md](README.md).
+Stav: větev `italy-agea`, nasazené 18. 12. 2026. Přehled všech států: [docs/countries/README.md](README.md).
 
 - Samostatný stát (Bára 18. 12. 2026) s kopií italských pravidel (`countries/VA.js` = `countries/IT.js`, vlastní jen věta o zákoně).
 - Ortofoto AGEA 2023 (`it-agea2023`, CC BY 4.0).

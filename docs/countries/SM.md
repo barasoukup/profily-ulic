@@ -1,6 +1,6 @@
 # San Marino (SM)
 
-Stav: větev `italy-agea`, 18. 12. 2026, nenasazené. Přehled všech států: [docs/countries/README.md](README.md).
+Stav: větev `italy-agea`, nasazené 18. 12. 2026. Přehled všech států: [docs/countries/README.md](README.md).
 
 - Samostatný stát (Bára 18. 12. 2026) s kopií italských pravidel (`countries/SM.js` = `countries/IT.js`, vlastní jen věta o zákoně:
   San Marino má vlastní zákon o silničním provozu, aplikace používá italská pravidla).
