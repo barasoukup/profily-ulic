@@ -951,4 +951,4 @@ Zpráva: `evaluation/user-testing/2026-12-02-fable-check.md`. Smazány `lanelast
 ### Itálie (18. 12. 2026)
 - Mapy povrchů regionů (`evaluation/italy/surfaces-survey-2026-12-18.md`): Sardinie DBGT 10K má vozovky i chodníky (WFS, CORS `*`), ale 1 : 10 000; zkusit A/B. Ověřit: Friuli CTRN 1 : 2000, Marche DBGT (AC_VEI, AC_PED), Florencie (záznam INSPIRE s chodníky), Benátsko (`idt2-geoserver.regione.veneto.it` neodpověděl ani za 75 s), Janov a Padova (DBT obcí).
 - Univerzální měření přesnosti mimo města s vlastním ortofotem (AGEA 45 cm).
-- Zahraniční texty San Marina a Vatikánu (věta o zákoně) jen anglicky v 22 jazycích.
+- ~~Zahraniční texty San Marina a Vatikánu (věta o zákoně) jen anglicky v 22 jazycích.~~ Přeloženo 18. 12. 2026 (strojově).

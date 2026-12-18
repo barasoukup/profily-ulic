@@ -1,153 +1,109 @@
 {
  "bg": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "da": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "de": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "profile.parkingPeakBus"
  ],
  "el": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "es": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "et": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "fi": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "fr": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "ga": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "hr": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "hu": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "it": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "lt": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "lv": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "mt": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "nl": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "pl": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "pt": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "ro": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "sk": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "profile.parkingPeakBus"
  ],
  "sl": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ],
  "sv": [
   "country.au.tramPlatform",
-  "country.sm.parkingHalfSidewalkOsm",
-  "country.va.parkingHalfSidewalkOsm",
   "credits.improveThisMap",
   "profile.parkingPeakBus"
  ]
