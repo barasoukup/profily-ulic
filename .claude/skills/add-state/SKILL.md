@@ -110,6 +110,9 @@ Kresby jsou zdaleka nejdražší. Proto:
    - Národní služba, zjednodušeno asi na 30 m. Když je vypnutá (BEV WFS), Eurostat GISCO 1 : 1 M (`CNTR_RG_01M_2024_4326`)
      s kreditem „© EuroGeographics“.
    - **Pořadí států rozhoduje:** přesné hranice (CZ, SK) první, hrubší až za nimi, aby bod u hranice dostal ten přesný.
+   - **Mapa pokrytí v O aplikaci** (Bára 19. 12. 2026: bez děr a překryvů): po nových hranicích státu nebo měst přestavět
+     čistou síť států a srovnat města, postup v hlavičce `tools/build_coverage_states.py` (Python z QGIS se shapely), pak
+     `node tools/build_coverage.mjs`; `tests/coverage.test.js` ohlásí stát nebo město, které srovnané není.
    - Otestovat pohraniční body (Mikulov, Hainburg, Petržalka, Mnichov) v `tests/city.test.js`.
    - `city.js cityAt` pak vrací id státu, mimo známé státy `cizina`.
 2. **Modul státu `app/public/countries/<ISO>.js`:** `export default { ...base, code: "<ISO>", bounds: [lon0, lat0, lon1, lat1], … }`

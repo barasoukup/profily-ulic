@@ -8,11 +8,16 @@ Logování řezů, kontaktní formulář a dialog O aplikaci.
   stránky (od 26. 11. 2026 `about.authorFullName`: česky a slovensky Bára Soukupová, jinde Bara Soukup), MIT a odkazy na repo
   a `LICENSES-AND-SOURCES.md`. Od 5. 12. 2026 u autorky odkazy na její LinkedIn a Bluesky, pod tím „Sledujte Profily ulic“:
   projektové účty `streetspace.eu` na Instagramu, Threads a Facebooku (osobní účty u autorky, projektové u aplikace).
-- Mapa pokrytí `app/public/coverage.json` (309 kB) dělá `node tools/build_coverage.mjs` z modulů: `SURFACE_MAPS` v každém
+- Mapa pokrytí `app/public/coverage.json` (357 kB) dělá `node tools/build_coverage.mjs` z modulů: `SURFACE_MAPS` v každém
   `towns/*.js` („all“, id z AREAS, klíč hranic, „-NUTS3“ vynechá), `laneOrtho` států a částečná ortofota z `lanes-ortho.js`.
   Nový zdroj = upravit `SURFACE_MAPS` a přestavět; `tests/coverage.test.js` hlídá aktuálnost, zařazení všech států a modulů
   a třídy v bodech (i těsně za hranicí města). Města z obdélníků AREAS se kreslí hranicí obce (GISCO LAU 2024,
   `LAU_TOWNS`, `tools/coverage-lau.json`, `--lau=<soubor>`), pod legendou „mapu povrchů bereme jen tam, kde má ulici pod řezem“.
+  Státy bez děr a překryvů (Bára 19. 12. 2026): `tools/build_coverage_states.py` (Python z QGIS se shapely, návod v hlavičce)
+  sešije hranice států ze `states*.json` do jedné sítě (překryv dostane stát dřív v `states.json`, štěrbinu mezi sousedy ten
+  s delší společnou hranicí) a zjednoduší ji najednou (`tools/coverage-states.json`); města a kraje přes stát s ní srovná
+  (`tools/coverage-snap.json`, s otiskem vstupu). Po změně hranic státu nebo města: Python, `node tools/build_coverage.mjs
+  --overlays=<soubor>`, Python s `--overlays=<soubor>`, `node tools/build_coverage.mjs`; test ohlásí, co srovnat.
 - Kontaktní formulář přes Workera (`POST /contact`, tabulky `contacts` a `contact_rate`, skryté pole, 5 zpráv za hodinu
   z adresy, IPv6 po /64, počítáno atomicky `INSERT … RETURNING`, bez celkového stropu; e-mail 2× z adresy a 10× za hodinu
   celkem; bez `RATE_SALT` odpověď 503; staré řádky maže hodinový cron; Bára 24. 11. 2026: jen limit, žádný Turnstile),

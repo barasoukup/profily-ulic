@@ -10,14 +10,23 @@
 //   node tools/build_coverage.mjs --lau=<LAU_RG_01M_2024_4326.geojson downloaded before>   (the towns' LAU only)
 // A town whose map is a box of its module's AREAS (Berlin, Kraków, Paris…) is drawn by its municipality's boundary
 // (LAU_TOWNS, kept in tools/coverage-lau.json) cut to that box, not as the box (the review of 24. 11. 2026).
+// The states themselves are drawn from tools/coverage-states.json (tools/build_coverage_states.py, Bára 19. 12. 2026): one clean
+// coverage simplified together, so neighbours share one border line (each state simplified on its own overlapped its neighbour
+// and left slivers); they and the boxes cut from them are not simplified again here. The towns and areas over a state are fitted to
+// its clean outline by the same tool (tools/coverage-snap.json: cut where they reach beyond it, a sliver between them and its border
+// filled, simplified with it), each kept with a hash of the rings it was made from: rings changed since are a problem (run
+// node tools/build_coverage.mjs --overlays=<file>, then the Python tool with that file, then this again).
 // Each feature: { c: "surface" | "ortho" | "osm", id } (no feature: not covered, closed_* and foreign_* too), a Polygon whose rings are read even-odd (as states.json
 // and city.js inside: islands and holes alike); the features are drawn in order, later over earlier.
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
 const PUB = new URL("../app/public/", import.meta.url);
 const NUTS_FILE = new URL("coverage-nuts3.json", import.meta.url);
 const LAU_FILE = new URL("coverage-lau.json", import.meta.url);
+const STATES_FILE = new URL("coverage-states.json", import.meta.url);
+const SNAP_FILE = new URL("coverage-snap.json", import.meta.url);
 const LAU_URL = "https://gisco-services.ec.europa.eu/distribution/v2/lau/geojson/LAU_RG_01M_2024_4326.geojson";
 // The towns of the modules' AREAS without a boundary of their own in the repo: their GISCO LAU 2024 id.
 export const LAU_TOWNS = { berlin: "DE_11000000", hamburg: "DE_02000000", aachen: "DE_05334002", krakow: "PL_1001121216101", paris: "FR_75056",
@@ -89,12 +98,13 @@ function clip(ring, [x0, y0, x1, y1]) {
   return out;
 }
 const TOL = 0.005, MIN_KM2 = 4;
-// The rings of a feature, simplified and rounded to 0.001° (about 100 m); small islands dropped, but never the largest ring.
-function tidy(rings) {
+// The rings of a feature, simplified (unless they are already: the clean states) and rounded to 0.001° (about 100 m); small
+// islands dropped, but never the largest ring.
+function tidy(rings, simplified = false) {
   const list = rings.map(open).filter((r) => r.length >= 3);
   const big = Math.max(0, ...list.map(area));
   return list.filter((r) => area(r) >= Math.min(MIN_KM2, big)).map((r) => {
-    let s = simplify([...r, r[0]], TOL).map(([x, y]) => [+x.toFixed(3), +y.toFixed(3)]);
+    let s = (simplified ? [...r, r[0]] : simplify([...r, r[0]], TOL)).map(([x, y]) => [+x.toFixed(3), +y.toFixed(3)]);
     s = s.filter((p, i) => !i || p[0] !== s[i - 1][0] || p[1] !== s[i - 1][1]);
     return s.length >= 4 ? s : null;
   }).filter(Boolean);
@@ -102,7 +112,7 @@ function tidy(rings) {
 
 // ---------- the build ----------
 const readJson = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {});
-export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson(LAU_FILE) } = {}) {
+export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson(LAU_FILE), clean = readJson(STATES_FILE), snap = readJson(SNAP_FILE) } = {}) {
   const { TOWNS } = await import(new URL("towns/index.js", PUB));
   await import(new URL("america.js", PUB)); // North America's modules (late.js)
   await import(new URL("oceania.js", PUB)); // New Zealand's (late.js)
@@ -114,6 +124,10 @@ export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson
   // (Not a state's extra rings either, "<id>+<what>": tools/build_boundaries.mjs.)
   const states = Object.keys(STATY).filter((id) => !/^(land|foreign|closed)_|\+/.test(id));
   const problems = [];
+  // The clean outline of a state (tools/coverage-states.json); one missing there: the build of the states is to be run again.
+  for (const s of states) if (!clean[s]) problems.push(`${s}: chybí v tools/coverage-states.json (tools/build_coverage_states.py)`);
+  for (const s of Object.keys(clean)) if (!states.includes(s)) problems.push(`${s}: v tools/coverage-states.json navíc (tools/build_coverage_states.py)`);
+  const SHAPE = (s) => clean[s] ?? STATY[s];
 
   // Each module by the places it serves (towns/index.js TOWNS: states and cities).
   const served = new Map();
@@ -130,10 +144,10 @@ export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson
     else if (ORTHO_ONLY[key]) {
       base[s] = "osm";
       // A box, or an orthophoto of a town of the boundary files (its own rings).
-      for (const o of ORTHO_ONLY[key]) overlays.push({ c: "ortho", id: `${s}-ortho`, rings: o.town ? BOUNDS[o.town] : STATY[s].map((r) => clip(r, o)) });
+      for (const o of ORTHO_ONLY[key]) overlays.push(o.town ? { c: "ortho", id: `${s}-ortho`, rings: BOUNDS[o.town] } : { c: "ortho", id: `${s}-ortho`, rings: SHAPE(s).map((r) => clip(r, o)), simplified: true });
     } else if (ORTHO_BUT[key]) {
       base[s] = "ortho";
-      for (const box of ORTHO_BUT[key]) overlays.push({ c: "osm", id: `${s}-no-ortho`, rings: STATY[s].map((r) => clip(r, box)) });
+      for (const box of ORTHO_BUT[key]) overlays.push({ c: "osm", id: `${s}-no-ortho`, rings: SHAPE(s).map((r) => clip(r, box)), simplified: true });
     } else problems.push(`${s}: ortofoto „${key}“ není v tools/build_coverage.mjs zařazené`);
   }
 
@@ -161,9 +175,10 @@ export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson
         // A town by its municipality, cut to the box its module asks.
         if (lau[e]) { surfaces.push({ id: e, rings: lau[e].map((r) => clip(r, a.box)).filter((r) => r.length >= 3), state: own[0] }); continue; }
         if (!a.inside) problems.push(`${e}: oblast bez hranice (LAU_TOWNS v tools/build_coverage.mjs a --fetch)`);
-        // The box within the state; a piece the area's own test (inside) does not have is left out.
-        const rings = own.flatMap((s) => STATY[s].map((r) => clip(r, a.box)))
-          .filter((r) => r.length >= 3 && (!a.inside || r.filter((p) => a.inside(p[0], p[1])).length * 2 > r.length));
+        // The box within the state, and of it only the points the area's own test (inside) has: the clean states join South Tyrol
+        // to Lombardy at the Stelvio (one ring), so the ring is cut to its points in Lombardy rather than kept or dropped whole.
+        const rings = own.flatMap((s) => SHAPE(s).map((r) => clip(r, a.box)))
+          .map((r) => (a.inside ? r.filter((p) => a.inside(p[0], p[1])) : r)).filter((r) => r.length >= 3);
         if (!rings.length) problems.push(`${e}: oblast mimo stát`);
         surfaces.push({ id: e, rings, state: own[0] });
       } else if (BOUNDS[e]) surfaces.push({ id: e, rings: BOUNDS[e], state: own[0] });
@@ -171,19 +186,26 @@ export async function buildCoverage({ nuts = readJson(NUTS_FILE), lau = readJson
     }
   }
 
-  const features = [];
-  const add = (c, id, rings) => {
-    const r = tidy(rings);
+  const features = [], raw = [], seen = {};
+  const add = (c, id, rings, simplified = false, state = null) => {
+    // An area over a state: its rings fitted to the state's clean outline (tools/coverage-snap.json).
+    if (!simplified && state && clean[state]) {
+      const key = seen[id] ? `${id}#${seen[id]}` : id, h = createHash("sha1").update(JSON.stringify(rings)).digest("hex").slice(0, 12);
+      seen[id] = (seen[id] || 0) + 1;
+      raw.push({ key, state, h, rings });
+      if (snap[key]?.h === h) { rings = snap[key].rings; simplified = true; } else problems.push(`${key}: nesrovnané s hranicí státu (tools/build_coverage_states.py)`);
+    }
+    const r = tidy(rings, simplified);
     if (r.length) features.push({ type: "Feature", properties: { c, id }, geometry: { type: "Polygon", coordinates: r } });
   };
-  for (const s of states) if (base[s]) add(base[s], s, STATY[s]);
+  for (const s of states) if (base[s]) add(base[s], s, SHAPE(s), true);
   // An overlay on a state whose own map covers it all says nothing.
-  for (const o of overlays) if (base[o.id.split("-")[0]] !== "surface") add(o.c, o.id, o.rings);
-  for (const f of surfaces) if (base[f.state] !== "surface") add("surface", f.id, f.rings);
-  for (const h of holes) add(base[h.state] === "surface" ? (ORTHO_FULL.has(countryOfCity(h.state).laneOrtho) ? "ortho" : "osm") : base[h.state], h.id, h.rings);
+  for (const o of overlays) if (base[o.id.split("-")[0]] !== "surface") add(o.c, o.id, o.rings, o.simplified, o.id.split("-")[0]);
+  for (const f of surfaces) if (base[f.state] !== "surface") add("surface", f.id, f.rings, false, f.state);
+  for (const h of holes) add(base[h.state] === "surface" ? (ORTHO_FULL.has(countryOfCity(h.state).laneOrtho) ? "ortho" : "osm") : base[h.state], h.id, h.rings, false, h.state);
   // Every state of the app is on the map.
   for (const code of Object.keys(COUNTRIES)) if (!states.some((s) => countryOfCity(s).code === code && base[s])) problems.push(`${code}: stát bez třídy`);
-  return { coverage: { type: "FeatureCollection", features }, problems };
+  return { coverage: { type: "FeatureCollection", features }, problems, raw };
 }
 
 // The NUTS 3 areas the modules leave out ("-CH011"), from GISCO 1 : 1 000 000 (© EuroGeographics), kept in tools/.
@@ -220,7 +242,10 @@ async function fetchLau() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes("--fetch")) await fetchNuts();
   if (process.argv.includes("--fetch") || process.argv.some((a) => a.startsWith("--lau="))) await fetchLau();
-  const { coverage, problems } = await buildCoverage();
+  const { coverage, problems, raw } = await buildCoverage();
+  // The areas over states, unfitted, for tools/build_coverage_states.py (which fits them to the clean states).
+  const dump = process.argv.find((a) => a.startsWith("--overlays="))?.slice(11);
+  if (dump) { fs.writeFileSync(dump, JSON.stringify(raw)); console.log(`${raw.length} ploch do ${dump}`); process.exit(0); }
   if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
   const text = JSON.stringify(coverage);
   fs.writeFileSync(OUT, text);
