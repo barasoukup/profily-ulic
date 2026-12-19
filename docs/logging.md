@@ -8,7 +8,7 @@ Logování řezů, kontaktní formulář a dialog O aplikaci.
   stránky (od 26. 11. 2026 `about.authorFullName`: česky a slovensky Bára Soukupová, jinde Bara Soukup), MIT a odkazy na repo
   a `LICENSES-AND-SOURCES.md`. Od 5. 12. 2026 u autorky odkazy na její LinkedIn a Bluesky, pod tím „Sledujte Profily ulic“:
   projektové účty `streetspace.eu` na Instagramu, Threads a Facebooku (osobní účty u autorky, projektové u aplikace).
-- Mapa pokrytí `app/public/coverage.json` (357 kB) dělá `node tools/build_coverage.mjs` z modulů: `SURFACE_MAPS` v každém
+- Mapa pokrytí `app/public/coverage.json` (379 kB, po síti gzip asi 117 kB; test hlídá gzip pod 200 kB) dělá `node tools/build_coverage.mjs` z modulů: `SURFACE_MAPS` v každém
   `towns/*.js` („all“, id z AREAS, klíč hranic, „-NUTS3“ vynechá), `laneOrtho` států a částečná ortofota z `lanes-ortho.js`.
   Nový zdroj = upravit `SURFACE_MAPS` a přestavět; `tests/coverage.test.js` hlídá aktuálnost, zařazení všech států a modulů
   a třídy v bodech (i těsně za hranicí města). Města z obdélníků AREAS se kreslí hranicí obce (GISCO LAU 2024,

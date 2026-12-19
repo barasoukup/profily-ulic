@@ -7,6 +7,7 @@ import "../app/public/australia.js"; // Australia (late.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import zlib from "node:zlib";
 import { buildCoverage, OUT, ORTHO_FULL, ORTHO_ONLY, ORTHO_BUT } from "../tools/build_coverage.mjs";
 import { TOWNS } from "../app/public/towns/index.js";
 import { COUNTRIES } from "../app/public/countries/index.js";
@@ -23,7 +24,10 @@ test("pokrytí: coverage.json odpovídá modulům a je malý", async () => {
   assert.deepEqual(problems, []);
   const text = fs.readFileSync(OUT, "utf8");
   assert.ok(text === JSON.stringify(coverage), "coverage.json je zastaralý: node tools/build_coverage.mjs");
-  assert.ok(text.length < 400_000, `${text.length} B`);
+  // What goes over the network (the web sends it gzipped, about a third; loaded only when the About dialog opens): Bára
+  // 19. 12. 2026 rather a larger file than coarser borders.
+  const sent = zlib.gzipSync(text, { level: 9 }).length;
+  assert.ok(sent < 200_000, `${sent} B gzip`);
   const of = (id) => coverage.features.find((f) => f.properties.id === id)?.properties.c;
   // A few places by what the modules say.
   assert.equal(of("czechia"), "surface");
