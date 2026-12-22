@@ -308,6 +308,10 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
     Zbývá: dlážděné náměstí, které BGT vede jako písek, je teď písek (Van Galenstraat, Henri Taymansstraat), meze
     holého písku jsou z 6 řezů (při novém ortofotu zkontrolovat Binnenhof), stromořadí v písku zůstává zelené, a někde profil nově skončí u vozovky před takovou plochou (Lindehof, De Jerden, Tuinkers,
     Wagensveldstraat). Pás 0,85 m u pravé fasády Binnenhofu je ve stínu, nerozhodnuto.
+- Záloha ČÚZK nad metrem (22. 12. 2026, při výpadku IPR; Olbrachtova u stanice Budějovická, 50.044769, 14.448049): obrázek DTM kreslí
+  podzemní „speciální dráhu“ (úroveň −2, barva 212,189,199) přes povrch, `dmvs.js` ji čte jako dráhu a vozovka zmizí. GetFeatureInfo
+  v témže místě vrací i „provozní plochu pozemní komunikace“ s úrovní 0. Návrh: u téhle barvy se ptát na typ na úrovni 0, ve víc bodech
+  řezu (pod jednou růžovou plochou leží vozovka i chodník), případně okraje z čar nebo z modelu obrub.
 - Opravy návštěvníků 20.–22. 12. 2026 (8, posouzené z ortofota 22. 12.):
   - Aleja Grunwaldzka, Gdaňsk (`way/236832905`, 54.375368, 18.617583, −70,2°): tramvajový pás má dvě stejné koleje, profil dal 5,4 a 1,4 m,
     návštěvník má pravdu (3,6 a 3,15). Okraj vozovky z modelu obrub leží mezi kolejemi OSM (osy −3,26 a 0,37 m, okraj 0,02), jedna
