@@ -308,6 +308,17 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
     Zbývá: dlážděné náměstí, které BGT vede jako písek, je teď písek (Van Galenstraat, Henri Taymansstraat), meze
     holého písku jsou z 6 řezů (při novém ortofotu zkontrolovat Binnenhof), stromořadí v písku zůstává zelené, a někde profil nově skončí u vozovky před takovou plochou (Lindehof, De Jerden, Tuinkers,
     Wagensveldstraat). Pás 0,85 m u pravé fasády Binnenhofu je ve stínu, nerozhodnuto.
+- Opravy návštěvníků 20.–22. 12. 2026 (8, posouzené z ortofota 22. 12.):
+  - Aleja Grunwaldzka, Gdaňsk (`way/236832905`, 54.375368, 18.617583, −70,2°): tramvajový pás má dvě stejné koleje, profil dal 5,4 a 1,4 m,
+    návštěvník má pravdu (3,6 a 3,15). Okraj vozovky z modelu obrub leží mezi kolejemi OSM (osy −3,26 a 0,37 m, okraj 0,02), jedna
+    kolej je pak `tram_lane` ve vozovce, druhá zbytek `tramway`. Návrh: dvě sousední koleje dělit v půli mezi osami a dát jim stejný druh.
+  - Plac Jagielloński, Krynki (`way/802622134`, 53.264933, 23.772854, kruhový objezd bez `lanes`): na 8,8 m vozovky jeden pruh 4 m a dvě krajnice
+    po 2,4 m; návštěvník nakreslil dva pruhy. Krajnice na snímku nejsou, počet pruhů a směr z OSM ani ze snímku jistě nevyjde.
+  - Chodník bez šířky v OSM (`way/689756579`, 52.748656, 15.244589): profil 2 m, na snímku asi 3 m, návštěvník 3,5.
+  - Generała Józefa Bema, Krynki: model obrub selhal (snímek); s ním profil sedí (vozovka 7,6, zeleň, chodník). Druhý řez na Placu
+    Jagiellońském také selhal, snímek je ve stínu stromů, nerozhodnuto.
+  - Tadeusza Kościuszki (`way/173468011`): jeden pruh místo dvou opravil už `bothways` (22. 12.). Národní (posun o 25 cm) a Olbrachtova
+    (zkrácený konec plochy) nejsou chyby.
 - Oprava návštěvníka 17. 12. 2026, Polsko, Trzebownisko u Řešova (`way/755665930`, 50.078157, 22.034098): na ortofotu GUGiK má
   vozovka mezi obrubníky asi 8,4 m a chodníky 1,9 a 1,6 m, oprava (8,6; 1,6; 1,6) je tedy správně. Návštěvník dostal profil bez
   modelu obrub (stejný vychází s `?ai=0`: zeleň 14,15, chodník 6, vozovka 6,3, chodník 3,05); proč se mu model nespustil, nevíme.

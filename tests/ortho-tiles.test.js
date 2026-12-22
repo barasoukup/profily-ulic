@@ -126,3 +126,23 @@ test("Polsko: bílý snímek HighResolution (GUGiK při zátěži) není fotka, 
     assert.equal(asked.filter((u) => /StandardResolution/.test(u)).length, 1);
   } finally { globalThis.fetch = own; }
 });
+
+test("a failed photo for the kerb model is asked again: Poland's from StandardResolution, Spain's from the same service", async () => {
+  const own = globalThis.fetch, asked = [];
+  const run = async (source, lon, lat, answer) => {
+    asked.length = 0;
+    globalThis.fetch = async (url) => { asked.push(String(url)); return answer(String(url)); };
+    try { return await L.orthoPatch({ source, lon, lat, half: 20, px: 64 }); } finally { globalThis.fetch = own; }
+  };
+  const photo = () => new Response("120,118,115", { status: 200, headers: { "content-type": "image/jpeg" } });
+  const pl = await run("pl", 19.9375, 50.0614, (u) => (/HighResolution/.test(u) ? new Response("", { status: 503 }) : photo()));
+  assert.equal(pl?.img.data[0], 120);
+  assert.deepEqual(asked.map((u) => /HighResolution/.test(u)), [true, false]);
+  const es = await run("es", -3.6737, 40.4168, () => { if (asked.length === 1) throw new DOMException("late", "TimeoutError"); return photo(); });
+  assert.equal(es?.img.data[0], 120);
+  assert.equal(asked.length, 2);
+  await assert.rejects(run("es", -3.6737, 40.4168, () => new Response("", { status: 502 })), (e) => e.outage);
+  assert.equal(asked.length, 3, "three tries, then the failure is told");
+  assert.equal(await run("es", -3.6737, 40.4168, () => new Response("", { status: 404 })), null);
+  assert.equal(asked.length, 1, "no photo there is no failure");
+});

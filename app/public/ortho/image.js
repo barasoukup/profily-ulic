@@ -67,8 +67,11 @@ export async function laneImage(opts) {
   if (opts.timeout !== undefined) return laneImageOf(src.id, opts);
   // Any other server failing now and then (Spain's PNOA: a 502 after 6 s one time in eight, Bára 27. 11. 2026) is tried again as GURS
   // is (siTries: a try TIMEOUT long, pauses, SI_RETRY.budget in all); a timeout given is the whole budget.
-  return siTries((timeout) => laneImageOf(src.id, { ...opts, timeout }), TIMEOUT, SI_RETRY.budget, src.id);
+  return siTries(thenFallback(src, (id, timeout) => laneImageOf(id, { ...opts, timeout })), TIMEOUT, SI_RETRY.budget, src.id);
 }
+// ask(id, timeout) as a try of siTries: the source first; after a failure (a 5xx, no answer in time) its fallback where it has
+// one (Poland: StandardResolution answers while HighResolution is overloaded), else the source again.
+const thenFallback = (src, ask) => { let n = 0; return (timeout) => ask(n++ && src.fallback ? src.fallback : src.id, timeout); };
 async function chainImage(chain, opts) {
   const start = Date.now(), budget = opts.timeout ?? TIMEOUT;
   let lastError = null;
@@ -182,7 +185,7 @@ function balance(G, Y, D, S) {
 // The square of side 2 × half m on the ground around lon, lat, px × px pixels, north up, in Web Mercator as the AI
 // model learnt it (evaluation/ai-segmentation/fetch_ortho.py): the source's shift applied as above. Returns
 // { source, img } (ImageData) or null (no photo there); a server down throws as laneImage does.
-export async function orthoPatch({ source, lon, lat, half, px, timeout = TIMEOUT, fetchImpl = null }) {
+export async function orthoPatch({ source, lon, lat, half, px, timeout, fetchImpl = null }) {
   // No orthophoto it may use (Lithuania): none, and nothing asked of ČÚZK (the review of Lithuania).
   if (source === "none") return null;
   // A server that hangs (Slovenia: GURS): tried again and the square kept (siTries, siFetch); just down: an outage at once.
@@ -193,7 +196,10 @@ export async function orthoPatch({ source, lon, lat, half, px, timeout = TIMEOUT
     return img ? { source: own.id, img } : null;
   }
   for (const src of await sourcesAt(source, lon, lat)) {
-    const img = await patchOf(src.id, lon, lat, half, px, timeout);
+    // A failure is tried again as laneImage's is, within patchBudget (one try of 4 s until 22. 12. 2026: 14 % of Poland's cuts had
+    // no kerbs of the model, 17 of 99 in Spain, in visits where it read the other cuts); a timeout given is the whole budget.
+    const img = timeout !== undefined ? await patchOf(src.id, lon, lat, half, px, timeout)
+      : await siTries(thenFallback(src, (id, t) => patchOf(id, lon, lat, half, px, t)), TIMEOUT, SI_RETRY.patchBudget, `patch ${src.id}`);
     if (img) return { source: src.id, img };
   }
   return null;
