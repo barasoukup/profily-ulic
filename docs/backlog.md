@@ -4,6 +4,71 @@ Bára 21. 11. 2026: „vést seznam věcí na kontrolu nebo vylepšení v jednot
 vrátit“. Každá položka krátce: co, kde se to ukázalo, odkaz na zprávu. Hotové škrtnout s datem, nemazat hned.
 Co rozhodne Bára, je označeno **(Bára)**.
 
+## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
+
+Zdroj: `~/Street database countries-2/docs/profily-input-errors.md`. 1360 posouzených ulic (FI, ES, PT, IT, SI, EE, LT),
+**129 s datovou chybou**. Rozřazení je ruční podle textu posudku modelu, ortofota se nekontrolovala.
+Níže jen věci Profilů, v pořadí podle dopadu. **Ověření** = 22. 12. řez z dnešního kódu `main` a dnešního OSM na webu
+(Node, `evaluation/live-cut.mjs`, výchozí směr řezu; databáze mohla mít jiný), porovnaný s cestami OSM v řezu a
+s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). Na ortofotu ani na místě nic ověřeno není.
+
+- **Obousměrná ulice, v řezu jízda jen jedním směrem (26 ulic; IT 10, FI 6, PT 5, ES 3, EE 2).** Jistota příčiny u
+  prvních tří příkladů vysoká.
+  - Secondigliano (IT, 40.885640, 14.268222, w1063335132, `oneway=no`): oba pruhy zpět. S `?ai=0` 1 + 1.
+  - Fernão de Magalhães (PT, 41.172238, -8.585638, w536714311, `lanes=4`): místo čtyř pruhů dva zpět, stání 3,2 a zeleň
+    12,25. S `?ai=0` 2 + 2.
+  - Bacchelli (IT, 44.850527, 11.618235, w464331784, `lanes=2`, `width=8`): model dal vozovku 3,8 m, jeden pruh bez
+    směru. S `?ai=0` 1 + 1.
+  - Příčina: odhad s modelem obrub (`ai-kerbs.js`); samo `?ortho=0` (čáry) nepomůže. U Secondigliano a Fernão je
+    zřejmě vozovka vůči ose OSM tak, že oba pruhy padnou na jednu stranu (`dirAt` v `derive/profile-roadway.js`);
+    to je odhad z kódu, řádek není trasovaný. Nápad k opravě (za vypínačem, s měřením): na `oneway=no` / `lanes` ≥ 2
+    nevydat jeden směr a nezúžit vozovku pod počet pruhů.
+  - **Dvě jednosměrky, řez jen jednu:** Karvasmäentie (FI, 60.221607, 24.683648, w140591839 a w140591845, ±6 m):
+    jeden pruh, z druhé vozovky krajnice 2 + 2,2 m z ortofota. Model za to nemůže (`?ai=0` stejně). Příčina v kódu
+    nedohledaná. Další: Viale Umbria (45.454358, 9.215764, w266139576; bod řezu leží mimo řez), Vieira da Silva
+    (38.767019, -9.150842, w207764637) – ta v dnešním řezu **oba směry má**.
+  - Neověřené příklady: Quintino Sella (45.063129, 7.709005, w133855813), Vana-Tartu mnt (59.392437, 24.797507,
+    w1425235405), Via delle Borre (44.522655, 11.319013, w489277199), Longanesi (45.445801, 9.216084, w741191122).
+    U úzkých obytných ulic bez `lanes` může být jeden pruh skutečnost.
+- **V řezu chybí cyklostezka nebo pruh z OSM (9 ulic).**
+  - Tyynenmerenkatu (FI, 60.154560, 24.919814, w22821461): jedna ze dvou stezek chybí; s `?surfacemap=0` jsou obě. Příčina:
+    městská mapa povrchů Helsinek má přednost před stezkou z OSM (ověřeno).
+  - Guillem de Castro (ES, 39.474541, -0.384000, w4890124; stezka w1314717844 8 m vedle): chybí i s oběma vypínači,
+    příčina nedohledaná (chyba v kódu řezu potvrzená, ne kde).
+  - Ronda del Guinardó (ES, 41.414849, 2.172186, w543578062): stezka w1316973441 (17 m od bodu řezu) v řezu chybí a
+    druhá má 0,9 m, OSM `width=2.5`. Příčina nedohledaná.
+  - Ostatní neověřené: Forondako atea (42.862746, -2.683772, w23725923), Bilbao (41.410385, 2.193377, w237691682),
+    Nordenskiöldinkatu (60.191857, 24.926770, w230003873), Vihdintie (60.208236, 24.896419, w38674842).
+- **Nevěrohodné šířky a prvky (12 ulic).** Nejsou to jedna příčina:
+  - Městská mapa: Via Dezza (IT, 45.460487, 9.161257, w273650343): „shared path“ 15,52 m; s `?surfacemap=0` 2,8 m.
+  - Odhad zbytku jako krajnice: Nõmme põik (EE, 59.410445, 24.715608, w114922809): krajnice 8,39 m z obou stran,
+    s oběma vypínači dál široká (viz i „Široká krajnice z odhadu“ níže).
+  - Neověřené: Kai (59.443510, 24.757775, w638498963, stezka 8,75 m), Via Giovanni Conti (41.952931, 12.529469,
+    w122232937, krajnice 11,25), Via Larga (45.462185, 9.193276, w274988411, krajnice 10,42), Via Guelfa (43.778768,
+    11.251880, w491331618, pruh 2,05 m proti `width=5`).
+- **Tramvajové pásy (5 ulic).** Eduard Maristany (ES, 41.420728, 2.227860, w966219701): auto pruh zpět je
+  `tram_mixed` 5 m, cyklostezky w844216895 / w844216893 v řezu chybí (ověřeno ve výstupu, příčina v kódu ne).
+  Viale Europa (IT, 44.511466, 11.371746, w47222274): koleje v řezu jako `tram_lane`; podle posudku jde o trať
+  s `opening_date=2027` (tag jsem v dlaždicích neviděl, zahazuje-li ho jejich stavba, neověřeno). Neověřené:
+  Ratamestarinkatu (60.197381, 24.940764, w60430756), Guizza (45.374763, 11.870527, w338599042), Corso Vittorio
+  Emanuele II (45.067712, 7.665064, w1218598055).
+- **Druhá vozovka nebo cizí silnice v řezu (6 z 28 ulic „široký řez“; zbylých 22 řez nejspíš odpovídá OSM a je to
+  věc Databáze).**
+  - Městská mapa: Neemiku (EE, 59.449017, 24.822248, w846675338) a Mario Azúa (ES, 41.630198, -0.910060, w41570012):
+    OSM má jednu cestu s `lanes=2`, řez dvě vozovky; s `?surfacemap=0` jen jedna. Jestli tam druhá vozovka opravdu je,
+    neověřeno.
+  - Souběžná silnice: Kaskipuunkaari (FI, 60.180147, 24.673605, w966970657): řez bere celou Finnoontie (osy 9,5 a
+    16,5 m vedle), stejně s oběma vypínači. Neověřené: Matkamiehentie (60.213996, 24.904089, w205468106, dálnice 14 m),
+    Kankaankatu (60.979463, 25.609522, w42271290).
+- **Skoky v počtu pruhů u křižovatek (14 ulic, smíšené, jistota nízká).** Raba (EE, 58.399455, 24.516134, w261722702):
+  3 + 3 pruhy odpovídá `lanes=3` obou cest, chyba řezu to není.
+- **Jen zmínka, ne naše:** 15 ulic bez řezu nahradil náčrt Databáze (Narva mnt 59.446048, 24.818489 dnes řez s oběma
+  směry má; 27 ulic „no street here“ v kole ee2 vypadá na výpadek dávky, neověřeno), 13 ulic s jinou cestou je
+  přichycení bodu v Databázi, 7 ulic chyb ve faktech (město, rychlost, třída), dílem i tagy OSM (např. Zeca Afonso
+  `lanes=3`, `opening_date` u Viale Europa).
+- **Nástroj `evaluation/live-cut.mjs`** (nalezeno při ověřování): má-li v mezipaměti starý `index.json` z R2, každý řez
+  skončí „dlaždice OSM 404“; spuštěný z kořene repa navíc dává mezipaměť do `~/data/live-cut-cache`.
+
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
 - **Obecná řešení místo pravidel na míru (Bára 15. 12. 2026: „co možná nejobecněji“, platit všude; pořadí schválené):**
