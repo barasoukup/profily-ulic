@@ -3,6 +3,7 @@ import { EDGE_MIN, LANE_MAX, LANE_MIN, OUTER_MAX, brightMap, laneLines } from ".
 import { HATCH, hatchBands } from "./hatch.js";
 import { P } from "./settings.js";
 import { BAY_MIN, BAY_MAX, STOP_NEAR } from "../derive/bus-bay.js";
+import { keepBothWays } from "../derive/directions.js";
 
 // ---------- parking on its own surface ----------
 // Parking bays paved differently from the roadway (paving stones beside asphalt: Konopná, Plzeň; Bára): a band at
@@ -182,7 +183,9 @@ export function applyLanes(result, img, { stops = [], marks = [] } = {}) {
     const bays = { s: atKerb(({ t }) => t < c.s + STOP_IN && t > c.s - STOP_OUT), e: atKerb(({ t }) => t > c.e - STOP_IN && t < c.e + STOP_OUT) };
     const blocks = w.parts.every((p) => BLOCK.has(p.seg.type));
     const segs = (blocks && withBaySurface(img.st, H, { w, c, bays: { s: bays.s === true, e: bays.e === true }, parts })) || (blocks ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine));
-    if (segs) { farBays(segs, bays); out.push({ w, segs }); changed++; why(c, `změněno${found.fromMap ? (found.onlyMap ? " (mapa sama)" : " (mapa souhlasí)") : ""}, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, `${found.fromMap ? `mapa ${found.onlyMap ? "sama" : "souhlasí"}, ` : marks.length ? `mapa nesouhlasí (${marks.filter((m) => m.t > c.s && m.t < c.e).map((m) => m.t.toFixed(2) + (m.solid ? "=" : "-")).join(" ")}), ` : ""}${lastWhy || "zamítnuto"} [${found.map((l) => l.toFixed(2)).join(" ")}]`);
+    if (segs && laneless(w.parts, segs)) { why(c, "samé krajnice, pravidla mají pruh"); continue; }
+    if (segs && shoulderToLane(w.parts, segs)) { why(c, "krajnice širší než pruh, pravidla mají víc pruhů"); continue; }
+    if (segs) { keepBothWays(segs.filter((x) => x.type === "lane"), w.parts.filter((p) => p.seg.type === "lane").map((p) => p.seg.dir)); farBays(segs, bays); out.push({ w, segs }); changed++; why(c, `změněno${found.fromMap ? (found.onlyMap ? " (mapa sama)" : " (mapa souhlasí)") : ""}, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, `${found.fromMap ? `mapa ${found.onlyMap ? "sama" : "souhlasí"}, ` : marks.length ? `mapa nesouhlasí (${marks.filter((m) => m.t > c.s && m.t < c.e).map((m) => m.t.toFixed(2) + (m.solid ? "=" : "-")).join(" ")}), ` : ""}${lastWhy || "zamítnuto"} [${found.map((l) => l.toFixed(2)).join(" ")}]`);
     lastWhy = "";
   }
   // Put the new parts in place of the roadways' old ones (back in screen order).
@@ -191,6 +194,27 @@ export function applyLanes(result, img, { stops = [], marks = [] } = {}) {
     result.segments.splice(i, w.parts.length, ...segs.reverse());
   }
   return changed + bands;
+}
+// The lines cut a roadway with lanes into shoulders only (Karvasmäentie in Espoo: one line in the middle of a carriageway of
+// 4.2 m gave shoulders of 1.97 and 2.23 m, and the divided road ran one way): the rules' lanes stay. lanesFromShoulders
+// (derive/adjust.js) mends that only where no other roadway of the cut has a lane. ?off=laneless: as before.
+const laneless = (parts, segs) => !P.off?.has("laneless") && parts.some((p) => p.seg.type === "lane") && segs.every((x) => x.type === "shoulder" && !x.hatched);
+// The lines left one lane of a two-way roadway's several and beside it a "shoulder" a lane wide: that is the other lane, the
+// line between them the centre line (the street database, 22. 12. 2026). The widest such shoulder becomes a lane of its measured
+// width (its direction: keepBothWays). One wider than a lane is room the lines did not explain (Longanesi in Milan, with the
+// parked cars in it): the rules' lanes stay. Returns whether they do.
+// ?off=shoulderlane: as before.
+function shoulderToLane(parts, segs) {
+  if (P.off?.has("shoulderlane")) return false;
+  const dirs = new Set(parts.filter((p) => p.seg.type === "lane").map((p) => p.seg.dir)), lanes = segs.filter((x) => x.type === "lane");
+  if (!dirs.has("forward") || !dirs.has("backward") || lanes.length !== 1) return false;
+  const fits = (x) => x.type === "shoulder" && !x.hatched && x.width >= LANE_MIN;
+  const at = segs.indexOf(lanes[0]), beside = [segs[at - 1], segs[at + 1]].filter((x) => x && fits(x)).sort((x, y) => y.width - x.width)[0];
+  if (!beside) return false;
+  if (beside.width > LANE_MAX) return true;
+  const { turn, ...lane } = lanes[0];
+  Object.assign(beside, { ...lane, width: beside.width, source: beside.source });
+  return false;
 }
 // The roadway measured out to the end of a bay's own surface (grownToBaySurface), kept only if a bay comes of it at that
 // kerb: its parts (the part beside gives the width), else null and nothing changed.

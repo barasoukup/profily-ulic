@@ -127,3 +127,33 @@ test("ortofoto: kus u obruby širší než pruh, kde pravidla mají krajnici, je
   assert.equal(shoulder.source, "estimate");
   assert.ok(near(r, [1.5, 3.5, 3.5, 3.5]));
 });
+
+// A two-way roadway of 8 m with one line (street database 22. 12. 2026).
+const twoWay = () => ({ extent: [-4, 4], segments: [{ type: "lane", width: 4, source: "osm", dir: "backward" }, { type: "lane", width: 4, source: "osm", dir: "forward" }], runs: [{ code: 701, s: -4, e: 4 }] });
+// A solid line at t = at on a city's sharp image.
+const solidAt = (at) => {
+  const img = image(at), { nt, nu, res, t0, L } = img.st;
+  for (let j = 0; j < nu; j++) for (let i = 0; i < nt; i++) if (Math.abs(t0 + (i + 0.5) * res - at) < 0.07) L[j * nt + i] = 190;
+  img.st.fine = true;
+  return img;
+};
+const partsOf = (r) => r.segments.map((s) => [s.type, s.dir]);
+test("orthophoto: one lane left of a two-way roadway goes both ways", () => {
+  const r = twoWay();
+  r.extent = [-3, 3]; r.runs[0] = { code: 701, s: -3, e: 3 }; r.segments.forEach((s) => { s.width = 3; });
+  assert.equal(applyLanes(r, solidAt(1)), 1);
+  assert.deepEqual(partsOf(r).filter(([type]) => type === "lane"), [["lane", undefined]]);
+  assert.ok(r.segments.some((s) => s.type === "shoulder" && s.width < 2.5));
+});
+test("orthophoto: a shoulder as wide as a lane beside the only lane left is the other lane (Longanesi)", async () => {
+  const { P } = await import("../app/public/ortho/settings.js");
+  const run = () => {
+    // Parked cars at both kerbs already apart, 7.4 m of roadway; the line 3.4 m from one kerb, the rules' shoulder there.
+    const r = { extent: [-3.7, 3.7], segments: [{ type: "shoulder", width: 1, source: "estimate" }, { type: "lane", width: 3.2, dir: "backward" }, { type: "lane", width: 3.2, dir: "forward" }], runs: [{ code: 701, s: -3.7, e: 3.7 }] };
+    applyLanes(r, solidAt(0.2));
+    return r.segments.filter((s) => s.type === "lane").map((s) => s.dir);
+  };
+  assert.deepEqual(run(), ["backward", "forward"]);
+  P.off = new Set(["shoulderlane", "bothways"]);
+  try { assert.equal(run().length, 1); } finally { P.off = null; }
+});

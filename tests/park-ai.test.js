@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parkFromAi, lawKerbs, layLaw, lawUnsplits, widenLaw } from "../app/public/ai-kerbs.js";
+import { P } from "../app/public/ortho/settings.js";
 
 // A cut from t = 5 (A) to t = -5 (B): law strip 2 m, two lanes of 3 m, a sidewalk 2 m beyond.
 const cut = () => ({ extent: [-5, 5], segments: [
@@ -106,4 +107,20 @@ test("no such row without a way to walk, where parking on the footpath is banned
   for (const [walk, skip] of [[1.5, { straddle: true }], [3, { straddle: true, noKerb: true }], [3, {}]]) {
     assert.equal(parkFromAi(overKerb(walk), cars, { inside: true, ...skip }), 0);
   }
+});
+
+test("the model's cars take lanes of a two-way roadway, both directions stay (Corso Secondigliano, Fernão de Magalhães)", () => {
+  // Four lanes of 2.6 m, two each way, and a row of parked cars 3 m into the roadway at A.
+  const four = () => ({ extent: [-6.2, 6.2], segments: [...["backward", "backward", "forward", "forward"].map((dir) => ({ type: "lane", width: 2.6, dir })), { type: "sidewalk", width: 2 }] });
+  const cars = (t) => (t > 3.1 && t <= 6.2 ? 0.9 : 0);
+  const dirs = (r) => r.segments.filter((s) => s.type === "lane").map((s) => s.dir);
+  const r = four();
+  assert.equal(parkFromAi(r, cars), 1);
+  assert.deepEqual(dirs(r), ["backward", "forward"]);
+  P.off = new Set(["bothways"]);
+  try {
+    const old = four();
+    parkFromAi(old, cars);
+    assert.deepEqual(dirs(old), ["backward", "backward"]);
+  } finally { P.off = null; }
 });

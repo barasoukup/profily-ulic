@@ -30,6 +30,11 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   - Neověřené příklady: Quintino Sella (45.063129, 7.709005, w133855813), Vana-Tartu mnt (59.392437, 24.797507,
     w1425235405), Via delle Borre (44.522655, 11.319013, w489277199), Longanesi (45.445801, 9.216084, w741191122).
     U úzkých obytných ulic bez `lanes` může být jeden pruh skutečnost.
+  - **Opraveno 22. 12. 2026** (`docs/profile-derivation.md`, konec): ~~Secondigliano, Fernão~~ (`bothways`; příčina nebyla osa
+    ani `dirAt`, ale ubírání pruhů při stání z modelu), ~~Bacchelli~~ (`narrowmodel`), ~~Karvasmäentie~~ (`laneless`),
+    ~~Longanesi~~ (`shoulderlane`), ~~Via delle Borre~~ (jediný pruh bez falešného směru), ~~Quintino Sella~~ (oba směry už měla).
+  - Zbývá: Vana-Tartu mnt: `lanes=2`, vozovka na ortofotu asi 9 m, v řezu 6 m: jeden pruh 3,3 m bez směru a krajnice 1,17 a
+    1,53 m (obruby z ortofota úzké a čáry berou jen jeden pruh). Viale Umbria neověřena.
 - **V řezu chybí cyklostezka nebo pruh z OSM (9 ulic).**
   - Tyynenmerenkatu (FI, 60.154560, 24.919814, w22821461): jedna ze dvou stezek chybí; s `?surfacemap=0` jsou obě. Příčina:
     městská mapa povrchů Helsinek má přednost před stezkou z OSM (ověřeno).
@@ -39,6 +44,11 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
     druhá má 0,9 m, OSM `width=2.5`. Příčina nedohledaná.
   - Ostatní neověřené: Forondako atea (42.862746, -2.683772, w23725923), Bilbao (41.410385, 2.193377, w237691682),
     Nordenskiöldinkatu (60.191857, 24.926770, w230003873), Vihdintie (60.208236, 24.896419, w38674842).
+  - **Opraveno 22. 12. 2026:** ~~Tyynenmerenkatu~~ a levá stezka ~~Ronda del Guinardó~~ (`kerbtrack`: linie OSM padla kousek dovnitř
+    pruhu, stezka je zpevněný pás za obrubou).
+  - Zbývá: Guillem de Castro (stezka 2 m padne do stromů 1,1 m u obruby, pro pět pruhů po 2,75 m není místo; na ortofotu pod
+    korunami), pravá stezka Guinardó 0,9 m (vyřízne se jen z úzkého zbytku, chodník vedle nedá nic). Bilbao, Forondako atea,
+    Nordenskiöldinkatu a Vihdintie dnes stezku v řezu mají.
 - **Nevěrohodné šířky a prvky (12 ulic).** Nejsou to jedna příčina:
   - Městská mapa: Via Dezza (IT, 45.460487, 9.161257, w273650343): „shared path“ 15,52 m; s `?surfacemap=0` 2,8 m.
   - Odhad zbytku jako krajnice: Nõmme põik (EE, 59.410445, 24.715608, w114922809): krajnice 8,39 m z obou stran,
@@ -46,12 +56,18 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   - Neověřené: Kai (59.443510, 24.757775, w638498963, stezka 8,75 m), Via Giovanni Conti (41.952931, 12.529469,
     w122232937, krajnice 11,25), Via Larga (45.462185, 9.193276, w274988411, krajnice 10,42), Via Guelfa (43.778768,
     11.251880, w491331618, pruh 2,05 m proti `width=5`).
+  - **Opraveno 22. 12. 2026:** ~~Via Dezza~~ (`widepath`: stezka 4 m, zbytek chodník).
+  - Prohlédnuto na ortofotu 22. 12.: Kai: plocha 8,75 m je široká promenáda, kterou mapa vede celou jako stezku a cesta OSM jí v řezu
+    nevede; Nõmme põik: vozovka pod stromy, odhad jde 26 m od plotu k plotu, krajnice 8,39 m z obou stran jsou špatně, obecné
+    pravidlo zatím není; Via Larga: řez ukazuje i boční ulici s parkováním; Via Guelfa: úzká ulice ve stínu a pod střechami.
 - **Tramvajové pásy (5 ulic).** Eduard Maristany (ES, 41.420728, 2.227860, w966219701): auto pruh zpět je
   `tram_mixed` 5 m, cyklostezky w844216895 / w844216893 v řezu chybí (ověřeno ve výstupu, příčina v kódu ne).
   Viale Europa (IT, 44.511466, 11.371746, w47222274): koleje v řezu jako `tram_lane`; podle posudku jde o trať
   s `opening_date=2027` (tag jsem v dlaždicích neviděl, zahazuje-li ho jejich stavba, neověřeno). Neověřené:
   Ratamestarinkatu (60.197381, 24.940764, w60430756), Guizza (45.374763, 11.870527, w338599042), Corso Vittorio
   Emanuele II (45.067712, 7.665064, w1218598055).
+  - **Opraveno 22. 12. 2026:** Eduard Maristany, jedna z obou cyklostezek (`mediantrack`: ve středním pásu). Zbývá druhá
+    (osa 6,6 m od okraje, na hraně `tram_mixed`) a sám `tram_mixed` 5 m.
 - **Druhá vozovka nebo cizí silnice v řezu (6 z 28 ulic „široký řez“; zbylých 22 řez nejspíš odpovídá OSM a je to
   věc Databáze).**
   - Městská mapa: Neemiku (EE, 59.449017, 24.822248, w846675338) a Mario Azúa (ES, 41.630198, -0.910060, w41570012):
@@ -66,11 +82,13 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   směry má; 27 ulic „no street here“ v kole ee2 vypadá na výpadek dávky, neověřeno), 13 ulic s jinou cestou je
   přichycení bodu v Databázi, 7 ulic chyb ve faktech (město, rychlost, třída), dílem i tagy OSM (např. Zeca Afonso
   `lanes=3`, `opening_date` u Viale Europa).
-- **Nástroj `evaluation/live-cut.mjs`** (nalezeno při ověřování): má-li v mezipaměti starý `index.json` z R2, každý řez
+- ~~**Nástroj `evaluation/live-cut.mjs`**~~ 22. 12. 2026 opraveno (index jen den v mezipaměti, cesta vždy v repu) (nalezeno při ověřování): má-li v mezipaměti starý `index.json` z R2, každý řez
   skončí „dlaždice OSM 404“; spuštěný z kořene repa navíc dává mezipaměť do `~/data/live-cut-cache`.
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
+- Kontrolní sada (`evaluation/lib/control.mjs`) hlásí 2 řezy i na nezměněném `main` 22. 12. 2026 (Podbabská, Prokopa Veľkého): uložená předloha
+  je stará, prohlédnout a obnovit.
 - **Obecná řešení místo pravidel na míru (Bára 15. 12. 2026: „co možná nejobecněji“, platit všude; pořadí schválené):**
   1. ~~Hranice veřejného prostoru z parcel~~ 15. 12. 2026: `parcelgreen` (vozovka bez parcely, 1 řez stejně) a `parcelplot`
      (krátká parcela u malého domu, 11 lépe : 1 hůř, Bojnická), `docs/profile-derivation.md`. Zbývá: Státy bez parcel (Rakousko, Švýcarsko, Polsko): hledání otevřeného katastru (Haiku; geodienste.ch,

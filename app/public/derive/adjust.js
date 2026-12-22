@@ -155,6 +155,23 @@ function laneTrack(segments, i, x, c) {
   segments.splice(lo, hi - lo + 1, ...(edge < 0 ? [track, ...kept] : [...kept, track]));
   return true;
 }
+// ...and across the outer lane or bus lane no more than KERB_OFF inside the kerb, where a paved strip wide enough for it lies
+// just beyond the kerb: the track is that strip, OSM's line or the kerb is drawn a little off (Ronda del Guinardó in Barcelona,
+// Tyynenmerenkatu in Helsinki; the street database 22. 12. 2026). ?off=kerbtrack: no track.
+const KERB_OFF = 1.5; // m
+function kerbTrack(segments, i, x, c) {
+  if (ORTHO_P.off?.has("kerbtrack") || !["lane", "bus"].includes(segments[i].type)) return false;
+  for (const [step, off] of [[-1, c.at - x], [1, x + segments[i].width - c.at]]) {
+    const strip = segments[i + step];
+    if (off > KERB_OFF || strip?.type !== "paved_area" || strip.width < TRACK_LEAST || BIKE_PARTS.has(segments[i + 2 * step]?.type)) continue;
+    const want = parseFloat(String(c.tags.width || "").replace(",", ".")) || (c.tags.oneway === "yes" ? 2 : 2.5);
+    const width = strip.width - want < 0.3 ? strip.width : round(want), track = { type: "cycle_track", width, source: "osm" };
+    const rest = width < strip.width ? [{ ...strip, width: round(strip.width - width) }] : [];
+    segments.splice(i + step, 1, ...(step < 0 ? [...rest, track] : [track, ...rest]));
+    return true;
+  }
+  return false;
+}
 export function carveCycleways(segments, cross = []) {
   let n = 0;
   for (const c of cross.filter((x) => isCycleWay(x.tags || {}))) {
@@ -163,6 +180,7 @@ export function carveCycleways(segments, cross = []) {
     if (i < 0) continue;
     const part = segments[i];
     if (part.type === "lane" && laneTrack(segments, i, x, c)) { n++; continue; }
+    if (kerbTrack(segments, i, x, c)) { n++; continue; }
     // A strip a map calls parking at the kerb, with a separate cycle track of OSM running in it, is that track with its
     // buffer (a visitor's report of 14. 12. 2026, L Street in Washington: the planimetrics' 3 m of parking at the north kerb
     // are the protected cycle lane with its posts; OSM's highway=cycleway lies in it, the street tags cycleway:left=separate).
@@ -177,7 +195,8 @@ export function carveCycleways(segments, cross = []) {
     }
     // Green a map measured stays green (Ostrava, Na Jízdárně: the technical map's 2.15 m strip); a measured paved area
     // may hold the cycle track (Wolkerova: the passport's "other" area).
-    if (!CARVE_BIKE.has(part.type) || (part.type === "green" && ["dtm", "passport"].includes(part.source))) continue;
+    const inMedian = part.type === "median" && part.source === "estimate" && !ORTHO_P.off?.has("mediantrack");
+    if (!(CARVE_BIKE.has(part.type) || inMedian) || (part.type === "green" && ["dtm", "passport"].includes(part.source))) continue;
     if (near) continue;
     const w = Math.min(part.width, parseFloat(String(c.tags.width || "").replace(",", ".")) || (c.tags.oneway === "yes" ? 2 : 2.5));
     let a = Math.max(x, Math.min(c.at - w / 2, x + part.width - w)), b = a + w;

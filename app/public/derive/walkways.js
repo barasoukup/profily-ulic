@@ -22,6 +22,21 @@ const SEG_MIN = 0.9; // m: the narrowest half of a segregated path told by its w
 // to the end of the cut: Havířov, tř. Osvobození, 7 + 7 m; report of the street database 8. 12. 2026): its cycle half gets
 // the width of a cycle track (TP 179: 2 m one way, 2.5 m both ways), the sidewalk the rest. ?off=segwide: halves.
 const SEG_WIDE = 6;
+
+// A whole paved area of a map (a promenade, the edge of a park) with one path of OSM through it is not a path that wide (Via Dezza
+// in Milan 15.5 m; the street database 22. 12. 2026): the path has OSM's width, else `usual`, about its
+// line, the rest is the walking area. Only a surface over `from` m. ?off=widepath: the whole area.
+const WIDE_PATH = { cycle_track: { from: 6 }, shared_path: { from: 8, usual: 4 } }; // m
+const REST_LEAST = 1; // m: a narrower rest stays with the path
+function widePath(part, c, usual = WIDE_PATH[part.type].usual) {
+  const told = parseFloat(String(c?.way.tags.width ?? "").replace(",", ".")), w = told > 0 ? told : usual, all = part.e - part.s;
+  if (!c || ORTHO_P.off?.has("widepath") || all <= WIDE_PATH[part.type].from || w + REST_LEAST > all) return null;
+  let s = Math.max(part.s, Math.min(c.t - w / 2, part.e - w)), e = s + w;
+  if (s - part.s < REST_LEAST) { s = part.s; e = s + w; }
+  if (part.e - e < REST_LEAST) { e = part.e; s = Math.max(part.s, e - w); }
+  const rest = (a, b) => (b - a < 0.01 ? [] : [{ type: "sidewalk", s: a, e: b, source: part.source }]);
+  return { s, e, before: rest(part.s, s), after: rest(e, part.e) };
+}
 export function sidewalkUse(r, cross, way, axisT, dir) {
   const plain = [{ type: "sidewalk", s: r.s, e: r.e, source: "dtm" }];
   const c = cross.find((x) => x.t > r.s && x.t < r.e && ["footway", "path", "cycleway", "pedestrian"].includes(x.way.tags?.highway));
@@ -58,7 +73,9 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
   const shared = bikes === "designated" && (t.highway !== "cycleway" || t.foot === "designated" || t.segregated === "no");
   // Cyclists one way only (oneway:bicycle, else oneway): the part has that direction (the walkers keep both).
   const bd = shared && c ? bikeDir(t, c.d, dir) : null;
-  return [{ type: shared ? "shared_path" : "sidewalk_bikes", s: r.s, e: r.e, ...(bd && { dir: bd }), source: "dtm" }];
+  const whole = { type: shared ? "shared_path" : "sidewalk_bikes", s: r.s, e: r.e, ...(bd && { dir: bd }), source: "dtm" };
+  const wide = shared && widePath(whole, c);
+  return wide ? [...wide.before, { ...whole, s: wide.s, e: wide.e }, ...wide.after] : [whole];
 }
 
 // A cycle track (MTVU 703) takes its direction from the OSM cycleway running in it: one-way
@@ -77,6 +94,8 @@ export function cycleTrack(r, cross, dir) {
   }
   const t = c.way.tags;
   const bd = bikeDir(t, c.d, dir);
+  const wide = ways.length === 1 && widePath({ type: "cycle_track", s: r.s, e: r.e, source: "dtm" }, c, bd ? 2 : 2.5);
+  if (wide) return [...wide.before, ...cycleTrack({ ...r, s: wide.s, e: wide.e }, cross, dir), ...wide.after];
   if (bd) {
     return [{ type: "cycle_track", s: r.s, e: r.e, dir: bd, source: "dtm" }];
   }

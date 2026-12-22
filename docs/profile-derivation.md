@@ -371,3 +371,25 @@ pruh BUS už nakreslený je. Zákazy stání v hodinách (`parking:<side>:restri
 Dělicí pás Berlína (Trennstreifen) podle materiálu Straßenbefahrung (Datenformatbeschreibung 2014: 15 Grün → zeleň, 1–14
 a 16 zpevněné → dělicí pás); u 17 „sonstiges Material“ zeleň pozná ortofoto (jako mezery mapy Toronta) nebo trávník OSM přes
 jeho střed na řezu. Dřív zpevněná plocha (Müllerstraße: trávník s keři 5,2 m, materiál 15; `?off=demedian`).
+
+**Chyby řezů z posudků Databáze řešení ulic (22. 12. 2026).** Platí ve všech státech, každá má vypínač:
+- Obousměrné vozovce, které stání z modelu (`parkFromAi`) nebo čáry z ortofota ubraly pruhy, zůstanou oba směry: krajní
+  pruhy si směr nechají, jediný pruh je pro oba (`derive/directions.js`, `?off=bothways`). Dřív zbyly vždy první pruhy, tedy
+  jeden směr (Neapol, Corso Secondigliano; Porto, Fernão de Magalhães). Osa OSM za to nemohla.
+- Čáry nechají z více pruhů obousměrky jediný a vedle něj „krajnici“ od 2,5 m: je to druhý pruh se změřenou šířkou,
+  a když je širší než pruh, zůstanou pruhy podle pravidel (Milán, Longanesi: 3,1 + 3,8 m; `?off=shoulderlane`). Když by z vozovky zbyly samé krajnice, zůstanou pruhy podle pravidel (Espoo,
+  Karvasmäentie: druhá vozovka dělené silnice; `?off=laneless`).
+- Vozovka z modelu pod 4 m na obousměrce s `lanes` ≥ 2, když obruby z ortofota dávají aspoň 5 m: platí obruby z ortofota
+  (Ferrara, Via Bacchelli: 3,8 m, na snímku asi 9 m; `?off=narrowmodel`).
+- Cyklostezka OSM nejvýš 1,5 m uvnitř krajního pruhu, za jehož obrubou leží zpevněná plocha aspoň 1,5 m, je ta plocha
+  (Barcelona, Ronda del Guinardó; Helsinky, Tyynenmerenkatu; `?off=kerbtrack`). Cyklostezka v odhadnutém středním pásu se do
+  něj vyřízne (Eduard Maristany; `?off=mediantrack`).
+- Plocha z mapy povrchů, kterou vede jediná stezka OSM: cyklostezka přes 6 m a společná stezka přes 8 m má jen šířku z OSM
+  (jinak 2–2,5 a 4 m), zbytek je chodník (Milán, Via Dezza: 15,5 m; `?off=widepath`).
+
+Měření: `sample`, `sample-cz`, `sample-states`, `sample-more`, stav před a po. Prvních šest oprav změnilo 20 řezů, `widepath`
+2 (Tallinn). Změněné řezy prohlédnuté na ortofotu v sezení (soudce přes API neběžel, došel kredit): horší žádný. Nejvíc jde o
+směr jediného pruhu; chybějící pruh dostaly zpět Largo das Palmeiras (Lisabon), Panenská (Bratislava), Avenue Eugène Mascaux
+(u Charleroi) a Dlhý rad (Bardejov). První podoba `shoulderlane` (pruhy podle pravidel vždy) byla v Salcburku horší, proto
+změřená šířka. `kerbtrack` a `mediantrack` ve vzorcích nic nezměnily, ověřené jsou jen na příkladech. Regrese proti MTVU
+Prahy a Brna beze změny (model obrub v ní neběží).

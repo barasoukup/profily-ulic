@@ -14,6 +14,7 @@
 import { orthoPatch } from "./lanes-ortho.js";
 import { flag } from "./flags.js";
 import { staleImport } from "./stale.js";
+import { dropLanes } from "./derive/directions.js";
 
 const HALF = 41.6, PX = 416, R = 6378137;
 const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
@@ -379,7 +380,7 @@ export function parkFromAi(result, pAt, skip = {}) {
         // way).
         const oneDir = new Set(lanes.map((x) => x.dir ?? "forward")).size === 1;
         lanes.forEach((x, q) => { if (q < n) { x.width = q === n - 1 ? r2(total - need - each * (n - 1)) : each; if (n === 1 && lanes.length > 1 && !oneDir) delete x.dir; } });
-        for (const x of lanes.slice(n)) segs.splice(segs.indexOf(x), 1);
+        dropLanes(segs, lanes, n);
       }
     }
     const stall = { type: "parking", width: r2(a + b), orient: st.orient, source: "estimate", ai: true, ...(b && { position: a ? "half_on_kerb" : "on_kerb" }) };

@@ -3,7 +3,7 @@ import { GREEN, WATER, crossT, levelOf, osmAlong, sameLevel } from "./osm-along.
 import { greenValues, meanOf } from "./columns.js";
 import { offDecks } from "./bridges.js";
 import { TRACK_HALF, heavyRail, railHalf, railTracks } from "./rail.js";
-import { OSM_CYCLEWAY, OSM_SHARED, OSM_SIDEWALK, STREET, num, osmRoad, partnerOf, withRails } from "./road-tags.js";
+import { ONEWAY, OSM_CYCLEWAY, OSM_SHARED, OSM_SIDEWALK, STREET, num, osmRoad, partnerOf, withRails } from "./road-tags.js";
 import { P } from "./settings.js";
 import { fitLanes, kerbsOnImage } from "./kerbs.js";
 import { ALONG, GREEN_AREA } from "./measures.js";
@@ -110,6 +110,13 @@ function openCut({ osm, frame, dir, way, st, mapRuns, edges, widths, areas, symb
   return { osm, frame, dir, way, st, mapRuns, edges, widths, areas, symbols, ai, aiSurf, decks, stretch, normal, tu, xy, o, edgeT, pair, mapWidth };
 }
 
+// A roadway the model read too narrow for two cars to pass (TWO_CARS) where OSM counts two lanes or more of a two-way street, and
+// the image's own kerbs are wide enough: the model stopped at a line or a change of the asphalt (Via Bacchelli in Ferrara 3.8 m,
+// Vana-Tartu maantee in Tallinn 3.4 m, on the orthophoto some 9 m both; the street database 22. 12. 2026). The tagged lanes
+// alone are no proof for a little more than that (kerbs.js fitLanes: roads of 4.4 m). ?off=narrowmodel: the model's.
+const TWO_CARS = 4; // m
+const tooNarrow = (width, tags, k) => !P.off?.has("narrowmodel") && width < TWO_CARS && !ONEWAY(tags) && +tags.lanes >= 2 && k.B - k.A >= 2 * 2.5;
+
 // The kerbs of the clicked carriageway (read on the image, or the model's, within OSM's limits) and of the other carriageway
 // of the street. false: no kerbs to make a street of.
 function findKerbs(cx) {
@@ -118,7 +125,7 @@ function findKerbs(cx) {
   const byAi = ai?.(o.own.t);
   if (byAi) {
     const A = Math.max(byAi.A, k.lim?.A ?? -Infinity), B = Math.min(byAi.B, k.lim?.B ?? Infinity);
-    if (B - A >= 2 && A < o.own.t && o.own.t < B) { k.A = A; k.B = B; k.why = { A: "ai", B: "ai" }; k.image = true; }
+    if (B - A >= 2 && A < o.own.t && o.own.t < B && !tooNarrow(B - A, o.own.tags, k)) { k.A = A; k.B = B; k.why = { A: "ai", B: "ai" }; k.image = true; }
   }
   if (!Number.isFinite(k.A) || !Number.isFinite(k.B) || k.B - k.A < 2) return false;
   fitLanes(k, { road, o, axis: o.own.t, aiRaw: byAi, mapBound: mapRuns.length > 0 });
