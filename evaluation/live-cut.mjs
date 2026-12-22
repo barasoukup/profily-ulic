@@ -12,7 +12,7 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const switches = (process.argv.find((a) => a.startsWith("--switches=")) || "").slice("--switches=".length);
 const [lat, lon, bearing] = args.map(Number);
 if (!Number.isFinite(lat) || !Number.isFinite(lon)) { console.error("node evaluation/live-cut.mjs <lat> <lon> [bearing] [--switches=…]"); process.exit(2); }
-const MAIN = path.resolve(execSync("git rev-parse --git-common-dir", { cwd: HERE, encoding: "utf8" }).trim(), "..");
+const MAIN = path.resolve(HERE, execSync("git rev-parse --git-common-dir", { cwd: HERE, encoding: "utf8" }).trim(), "..");
 const CACHE = path.join(MAIN, "data", "live-cut-cache");
 fs.mkdirSync(CACHE, { recursive: true });
 const ORIGIN = "http://localhost:5190";
@@ -39,7 +39,9 @@ globalThis.fetch = async (input, init = {}) => {
     u = new URL("https://streetspace.eu/profiles/data/" + u.pathname.slice("/data/".length));
   } else if (u.origin === ORIGIN) return own(path.join(PUBLIC, decodeURIComponent(u.pathname)));
   const key = crypto.createHash("sha1").update(`${init.method || "GET"} ${u.href} ${init.body || ""}${new Headers(init.headers || {}).get("Range") || ""}`).digest("hex"), file = path.join(CACHE, key);
-  if (fs.existsSync(file)) { const m = JSON.parse(fs.readFileSync(file + ".json", "utf8")); return new Response(m.status === 204 ? null : fs.readFileSync(file), m); }
+  // The index of the OSM packs names the packs of today: kept for a day, or it would ask for packs R2 no longer has (404).
+  const fresh = !/\/index\.json$/.test(u.pathname) || (fs.existsSync(file) && Date.now() - fs.statSync(file).mtimeMs < 86400e3);
+  if (fresh && fs.existsSync(file)) { const m = JSON.parse(fs.readFileSync(file + ".json", "utf8")); return new Response(m.status === 204 ? null : fs.readFileSync(file), m); }
   const r = await realFetch(u, { ...init, signal: AbortSignal.timeout(30000) });
   const body = Buffer.from(await r.arrayBuffer());
   const meta = { status: r.status, headers: { "content-type": r.headers.get("content-type") || "" } };
