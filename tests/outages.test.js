@@ -49,12 +49,13 @@ test("co řezu chybí, aplikace řekne", () => {
   const stand = outage({ surfaces: ok({ features: [area], dmvs: true, fallback: true }), lines: ok({}), parking: ok({}) });
   assert.equal(t(stand.note), " · plochy z technické mapy ČÚZK");
   assert.match(stand.text, /plochy jsou z technické mapy ČÚZK/);
+  assert.ok(stand.calm && !stand.error, "náhradní mapa je poznámka, ne chyba");
 
   // Lines and parking: the street would look as if it had no tram or no cars.
   const lacks = outage({ surfaces: full, lines: no(), parking: no() });
   assert.equal(t(lacks.note), " · neúplná data");
   assert.match(lacks.text, /Chybí data kolejí, plotů a svahů, parkovacích stání \(server neodpověděl\)/);
-  assert.ok(lacks.error);
+  assert.ok(lacks.calm && !lacks.error, "profil je změřený, jen neúplný");
   assert.match(outage({ surfaces: full, lines: ok({ features: [], missing: ["opendata"] }), parking: ok({}) }).text, /stromů a tříd ulic TSK/);
 
   // Nothing on the map is no failure; ČÚZK not answering is.

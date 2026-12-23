@@ -50,7 +50,7 @@ function limits(s, segs, i) {
     case "cycle_track":
       return { min: 0, zaklad: 2.5, why: norm("cycleTrack", [[null, 2.5]]) };
     case "platform":
-      return { min: 0, zaklad: [segs[i - 1], segs[i + 1]].some((x) => /^tramvaj/.test(x?.type || "")) ? 2.5 : 2, why: t("country.default.stopPlatformClearWidth") };
+      return { min: 0, zaklad: [segs[i - 1], segs[i + 1]].some((x) => /^tram/.test(x?.type || "")) ? 2.5 : 2, why: t("country.default.stopPlatformClearWidth") };
     case "parking":
       // Angled stalls keep the rules of perpendicular ones, their depth by the angle (Manuál C.2): 2.5 × 5 m at 45°
       // is about 5.3 m deep, at 30° 4.7 m.

@@ -78,6 +78,13 @@ if (linked) openLink(location.hash).then(takeMode);
 addEventListener("hashchange", () => {
   if (isCutHash(location.hash)) openLink(location.hash);
 });
+// The row under a design: the same sharing and picture as in the header, the answer told in the row (the status line may be
+// out of the screen on a phone).
+$("#btn-share-design").onclick = async () => {
+  await $("#btn-share").onclick();
+  $("#share-text").textContent = $("#status").textContent || tr("app.shareInvitation");
+};
+$("#btn-picture").onclick = () => $("#btn-export-png").click();
 // Share: the address of the cut with the design (and a hand-corrected Stav) packed into it.
 $("#btn-share").onclick = async () => {
   log("share", cutLog());

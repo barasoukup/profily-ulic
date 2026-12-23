@@ -72,6 +72,8 @@ export function cutDataParts(src = {}, { abroad, noOrtho } = {}) {
   if (sk) return [part("roadInventory", place(sk)), "ZBGIS", OSM];
   if (edges) return [part("townMap", place(edges)), "ZBGIS", OSM];
   const id = src.passport;
+  // The technical map of ČÚZK stood in for the city's, which did not answer or has nothing here (sources.js national).
+  if (src.dmvs && !PASSPORT_NAMES[id]) return [part("technicalMap", CUZK), OSM];
   // Where the state's orthophoto does not reach (Madeira, the Azores; Bára 27. 11. 2026), the state's line naming an
   // orthophoto would be wrong: the profile is OSM's alone.
   if (!PASSPORT_NAMES[id] && noOrtho && abroad && !src.ortho && !src.orthoCity) return [OSM];

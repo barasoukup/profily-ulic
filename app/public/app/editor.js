@@ -9,7 +9,8 @@ import { ZONES, ZONE_LANES } from "../zones.js";
 import { t as tr, num, numField, readNum, ucfirst } from "../i18n.js";
 import { feetOn } from "../draw/svg.js";
 import { edited } from "./history.js";
-import { HOLE, keepsPlace, mergeHoles, setWidth } from "./holes.js";
+import { keepsPlace, mergeHoles, setWidth } from "./holes.js";
+import { HOLE } from "./room.js";
 import { TYPE_HINTS, paletteGroups } from "./palette.js";
 import { state, $, canEdit, render, fmtM } from "./state.js";
 

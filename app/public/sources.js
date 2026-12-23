@@ -125,7 +125,10 @@ export function outage({ surfaces, lines, parking }, dataName = city.dataName, {
     : empty ? t("sources.surfaceMapReturnedNothing") + without
     : s.fromLines ? t("sources.surfaceMapHasOnly") + without
     : without ? without.trim() + again : "";
-  return { note, text, error: failed || !!s.fallback || !!s.dmvsFailed || lacks.length > 0 };
+  // Red only when the profile is an estimate because of it; another map in its place, or a part of the data missing, is a
+  // calm note (Bára 23. 12. 2026: with IPR down for days every cut in Prague had a red box).
+  const error = failed || !!s.dmvsFailed;
+  return { note, text, error, ...(!error && (s.fallback || lacks.length > 0) && { calm: true }) };
 }
 
 export const linie = (bbox) => (town() ? town().lines(bbox) : isBrno() ? brnoLines(bbox) : prahaLines(bbox));

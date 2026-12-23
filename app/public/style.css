@@ -175,7 +175,7 @@ button.pano-link { width: 100%; text-align: left; background: var(--panel); bord
 .contact-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .report-buttons span { flex: 1; font-size: 13px; }
 #stav-cta button.link[hidden], .menu-list button[hidden] { display: none; }
-#stav-cta button.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: 13px; }
+#stav-cta button.link, #share-cta button.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: 13px; }
 .pano-credit { font-size: 11px; color: var(--muted); padding: 4px 12px; }
 
 /* ---------- profile pane ---------- */
@@ -186,8 +186,8 @@ button.pano-link { width: 100%; text-align: left; background: var(--panel); bord
 #profile-head h1 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
 #profile-sub { font-size: 14px; }
 body[data-mode="proposal"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accent), var(--shadow); }
-#stav-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px dashed var(--line-strong); color: var(--muted); }
-#stav-cta[hidden] { display: none; }
+#stav-cta, #share-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px dashed var(--line-strong); color: var(--muted); }
+#stav-cta[hidden], #share-cta[hidden] { display: none; }
 #shares { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; display: grid; gap: 6px; }
 #shares[hidden] { display: none; }
 #shares h3 { margin: 0; font-size: 13px; }
@@ -201,7 +201,7 @@ body[data-mode="proposal"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accen
 .share-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
 #stav-cta.fixing { border: 1px solid var(--user); background: #f1effb; color: var(--text); }
 #stav-cta button[hidden] { display: none; }
-#stav-cta span { flex: 1; min-width: 220px; }
+#stav-cta span, #share-cta span { flex: 1; min-width: 220px; }
 .diff { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-top: 12px; }
 .diff h3 { margin: 0 0 4px; font-size: 13px; }
 .diff ul { margin: 0; padding-left: 18px; }
@@ -223,6 +223,7 @@ body[data-mode="proposal"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accen
 #profile-wrap.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
 #scroll-hint { font-size: 12px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
 #scroll-hint span { flex: 1; }
+#scroll-hint span[hidden] { display: none; }
 #scroll-hint[hidden] { display: none; }
 #profile svg { display: block; width: var(--fit-width, 100%); max-width: none; height: auto; user-select: none; }
 #profile svg + svg { margin-top: 14px; }
@@ -265,6 +266,8 @@ body[data-mode="compare"] #profile svg { max-height: max(200px, calc((100dvh - 3
 #undo-bar button:disabled { opacity: .4; }
 #status.error { color: var(--warn); background: var(--red-bg); border-radius: var(--radius); padding: 8px 12px; font-weight: 500; }
 #status.error::before { content: "⚠ "; }
+/* A source that did not answer, with another in its place: said, not shouted. */
+#status.note { background: var(--panel); border-radius: var(--radius); padding: 6px 12px; }
 #status.ok { color: var(--dtm); }
 .noscript { margin: 0; padding: 12px 16px; background: var(--red-bg); color: var(--warn); font-weight: 600; }
 body.loading #status::before {
@@ -318,6 +321,9 @@ button.tag { padding: 3px 9px; border-radius: 20px; font-size: 12px; }
 #palette { display: flex; flex-direction: column; gap: 8px; }
 #palette:empty { display: none; }
 .pal-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.quick { margin-bottom: 10px; }
+#palette .quick .chip { padding-left: 10px; }
+#palette .quick .chip::before { display: none; }
 .pal-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .pal-name { width: 118px; font-size: 12px; color: var(--muted); font-weight: 500; }
 #palette .chip {

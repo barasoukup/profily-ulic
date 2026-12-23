@@ -9,6 +9,27 @@
 
 ## Stav, Návrh a úpravy
 
+**Místo pro nový nebo širší díl** (`app/room.js`, Bára 23. 12. 2026). Ulice drží šířku a nikdo se nestlačí do proužku:
+nejdřív dají volná místa, pak vybraný díl, stání, jízdní pruhy (dva stejné zůstanou stejné), dlažba, zeleň a nakonec
+chodníky a cesty pro kola, každý jen po svou základní šířku (`limits` státu, jinak tabulka `WIDTHS`). Když to nestačí,
+zmizí celé nejbližší stání (u pruhu a koleje dřív, než se sáhne na chodník), teprve pak se jde na minima; jinak „není
+místo“ a nic se nezmění. Koleje, které v ulici už jsou, voda, zdi a předzahrádky se nehýbou a za ně se pro místo
+nechodí. Bez výběru jde díl tam, kam patří (cyklopruh k pruhu, kolej mezi směry, zeleň za vozovku). Nad profilem se
+napíše, kdo místo uvolnil. Rozšíření dílu bere od sousedů zprava, pak zleva; oprava dat ve Stavu jako dřív zprava.
+
+**Rychlé úpravy** (`app/quick.js`) nad „+ Přidat díl“, každá jen tam, kde ji ulice unese; vybrané stání se mění samo,
+jinak všechna:
+- *Parkování → cyklopruhy*: stání u kraje vozovky ve směru své poloviny ulice (v jednosměrce vlevo tedy protisměrně),
+  ne na straně, kde cesta pro kola je. Z hlubokého stání 2 m cyklopruh a zbytek stromy. Obousměrce se stáním jen na
+  jedné straně přidá i druhý cyklopruh, když ho pruhy unesou.
+- *Parkování → stromy*: stromořadí; z hlubokého stání 2,5 m stromy a zbytek chodníku, uprostřed od 6 m dvě řady.
+- *Tramvaj, dvě koleje*: v travnatém tělese 7 m (nejméně 6,5) mezi směry, když zbude pruh každým směrem; jinak
+  v jízdních pruzích; nakonec v tělese místo stání. Chodníky se nemění. Nenabízí se, kde koleje jsou.
+Zkoušeno na 471 skutečných ulicích z návrhů v logu (cyklopruhy šly ve 137, stromy ve 194, tramvaj v 210).
+
+**Sdílet pod profilem**: po úpravě návrhu nabídne řádek pod profilem Sdílet návrh a Stáhnout obrázek (`#share-cta`).
+Široká ulice má pod profilem tlačítko **Celá ulice** (`app/fit.js`), které ji zmenší na šířku okna.
+
 Stav je jen k prohlížení; kliknutí na část řekne, co to je a odkud pochází. Data se opravují po tlačítku
 **Opravit data**. Návrh je editovatelný vždy. Úpravy drží šířku ulice: **Sloučit s levou / s pravou** dá šířku
 části sousedovi, po smazání se vybere soused. Hlídá se šířka ulice: v Návrhu proti stavu, při opravě dat proti

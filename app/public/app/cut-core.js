@@ -659,7 +659,7 @@ function statusLine(cx, cut) {
     : !orthoOsm ? "" : estimateNote(orthoOsm, LANES_ORTHO && orthoHere, tr, (xs) => new Intl.ListFormat(lang, { type: "conjunction" }).format(xs));
   // (Without the key, or with one turned away, no photo was read: the note says OSM only; 1. 12. 2026, New Zealand and Denmark.)
   const out = sources.outage({ surfaces: m, lines: k, parking: pk }, undefined, { fallback: orthoNote, orthoEstimate: country.orthoEstimate && orthoHere && !orthoNoKey });
-  const failed = (what) => { out.text = `${out.text ? out.text + " " : ""}${what} ${tr("common.tryClickingAgainMoment")}`; out.error = true; };
+  const failed = (what) => { out.text = `${out.text ? out.text + " " : ""}${what} ${tr("common.tryClickingAgainMoment")}`; out.calm = true; };
   // Copenhagen's kerb lines or parking areas did not answer (towns/denmark.js dkFailed; the review of 24. 11. 2026: said
   // nothing before): the cut is made without them, said so.
   if ([k, pk].some((x) => x.status === "fulfilled" && x.value?.dkFailed)) failed(tr("app.copenhagenRoadwayEdgesParking"));
@@ -681,7 +681,7 @@ function statusLine(cx, cut) {
   const extra = orthoOsm ? [result.junction && junctionNote, cx.dropped && droppedNote].filter(Boolean).map((x) => " " + x).join("") : "";
   // The map has surfaces here, none at the axis (the outage says nothing of it): that comes first.
   const axisNote = (orthoOsm || (orthoDown && result.estimate)) && !out.text.includes(orthoNote) ? (city.abroad ? "" : tr("app.surfaceMapHasNo") + " ") + orthoNote + (out.text ? " " + out.text : "") : "";
-  const kind = out.error ? "error" : undefined;
+  const kind = out.error ? "error" : out.calm ? "note" : undefined;
   if (axisNote) return { text: axisNote + extra, kind };
   if (out.text) return { text: out.text + extra, kind };
   if (cx.dropped) return { text: tr("app.newCutProposalStarts") };

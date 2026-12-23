@@ -277,6 +277,8 @@ Připojená po srovnání s celostátní DTM ČÚZK nad ortofotem (`evaluation/<
   hranicí), nebo když neodpoví (IPR přetížený, 503 i po opakování), vezmou se plochy z celostátní technické mapy
   stejnou cestou. V Národní při simulovaném výpadku IPR vyšel profil skoro stejně (chodník 3,80 místo 3,90 m).
   Uživatel to vidí za názvem ulice („plochy z technické mapy ČÚZK“) a ve stavovém řádku, export uvede ČÚZK.
+  Náhradní mapa nebo chybějící část dat je od 23. 12. 2026 klidná poznámka (`calm`, `#status.note`), červená jen když
+  je kvůli výpadku profil pouhý odhad; řádek dat pod profilem pak jmenuje technickou mapu ČÚZK (`data.js`).
   Kde neodpoví ani ČÚZK, je profil odhad z OSM s poznámkou „technická mapa neodpověděla“. Výpadek linií
   (koleje, ploty, svahy), parkování a otevřených dat Prahy aplikace také řekne („Chybí data parkovacích stání
   (server neodpověděl)“, `sources.js` `outage`), jinak by ulice vypadala jako bez tramvaje nebo bez aut.

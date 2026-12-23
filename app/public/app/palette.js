@@ -1,12 +1,14 @@
 // The palette of parts to add in Návrh ("+ Přidat díl") and the hints of the types.
-import { TYPES, DEFAULT_WIDTH } from "../types.js";
+import { TYPES, DEFAULT_WIDTH, partLabel } from "../types.js";
 import { country } from "../city.js";
 import { isHole } from "../profile.js";
-import { t as tr, ucfirst } from "../i18n.js";
+import { t as tr, ucfirst, list as listed } from "../i18n.js";
 import { edited } from "./history.js";
-import { placeNew } from "./holes.js";
+import { mergeHoles } from "./holes.js";
+import { addTram, parkingToCycleLanes, parkingToTrees } from "./quick.js";
+import { placeNew } from "./room.js";
 import { pairTracks } from "./track-pair.js";
-import { state, $, status, render } from "./state.js";
+import { state, $, status, render, fmtM } from "./state.js";
 
 // What a part with a term for a name is, in plain words (Fable: for lay people as well as experts).
 export const TYPE_HINTS = {
@@ -46,18 +48,48 @@ export function paletteGroups(withUnknown = false) {
 // The palette folded into "+ Přidat díl" (Fable: 27 parts always under the card made two screens of it); once
 // opened it stays open for the visit.
 let paletteOpen = false;
+// What an edit made narrower or took away, for the line above the profile: "Parkovací pruh 2,10 m, Chodník 0,40 m".
+function lessOf(before, after) {
+  const count = (segs) => segs.reduce((m, s) => (isHole(s) ? m : m.set(partLabel(s), (m.get(partLabel(s)) || 0) + s.width)), new Map());
+  const now = count(after);
+  return [...count(before)].map(([name, w]) => [name, w - (now.get(name) || 0)]).filter(([, d]) => d >= 0.05).map(([name, d]) => `${name} ${fmtM(d)}`);
+}
+function done(p, before, selected) {
+  state.selected = selected;
+  edited();
+  render();
+  const less = lessOf(before, p.segments);
+  status(less.length ? tr("app.roomTakenFrom", { parts: listed(less) }) : "", "ok");
+}
+// The quick edits, only those the street has something for (quick.js).
+const QUICK = [[tr("app.quickCycleLanes"), parkingToCycleLanes], [tr("app.quickTrees"), parkingToTrees], [tr("app.quickTram"), addTram]];
+function quickRow(p) {
+  const row = Object.assign(document.createElement("div"), { className: "pal-group quick" });
+  for (const [title, edit] of QUICK) {
+    const segs = edit(p.segments, state.selected, { leftHand: !!country.leftHand, street: state.cut });
+    if (!segs) continue;
+    const chip = Object.assign(document.createElement("button"), { className: "chip", textContent: title });
+    chip.onclick = () => {
+      const before = p.segments;
+      p.segments = segs;
+      mergeHoles(segs);
+      done(p, before, null);
+    };
+    row.append(chip);
+  }
+  if (row.children.length) row.prepend(Object.assign(document.createElement("span"), { className: "pal-name", textContent: tr("app.quickEdits") }));
+  return row;
+}
 export function renderPalette(p) {
   const pal = $("#palette");
   pal.replaceChildren();
+  pal.append(quickRow(p));
   const box = pal.appendChild(Object.assign(document.createElement("details"), { open: paletteOpen }));
   box.ontoggle = () => { paletteOpen = box.open; };
   box.append(Object.assign(document.createElement("summary"), { className: "btn", textContent: tr("app.addPart") }));
   const hint = document.createElement("div");
   hint.className = "pal-note muted";
-  const selSeg = p.segments[state.selected];
-  hint.textContent = state.mode === "proposal" && isHole(selSeg) ? tr("app.newPartFillsSelected")
-    : state.mode === "proposal" ? (state.selected === null ? tr("app.newPartGoesEmpty") : tr("app.newPartGoesRight"))
-    : state.selected === null ? tr("app.newPartGoesEnd") : tr("app.newPartGoesRightSelected");
+  hint.textContent = isHole(p.segments[state.selected]) ? tr("app.newPartFillsSelected") : state.selected === null ? tr("app.newPartGoesEmpty") : tr("app.newPartGoesRight");
   box.append(hint);
   for (const [title, list] of paletteGroups()) {
     const group = Object.assign(document.createElement("div"), { className: "pal-group" });
@@ -70,16 +102,11 @@ export function renderPalette(p) {
       chip.textContent = t.label;
       if (TYPE_HINTS[k]) chip.title = TYPE_HINTS[k];
       chip.onclick = () => {
-        const segs = p.segments, seg = { type: k, width: DEFAULT_WIDTH[k], source: "user" };
-        if (t.directional) seg.dir = "forward";
-        let at = state.selected === null ? segs.length : state.selected + 1;
-        if (state.mode === "proposal" && segs.length) at = placeNew(segs, state.selected, seg);
+        const segs = p.segments, before = segs.map((s) => ({ ...s })), leftHand = !!country.leftHand;
+        const at = placeNew(segs, state.selected, { type: k, width: DEFAULT_WIDTH[k], source: "user" }, { leftHand, street: state.cut });
         if (at < 0) { status(tr("app.noRoomNewPart"), "error"); return; }
-        segs.splice(at, 0, seg);
-        pairTracks(segs, at, !!country.leftHand);
-        state.selected = at;
-        edited();
-        render();
+        pairTracks(segs, at, leftHand);
+        done(p, before, at);
       };
       group.append(chip);
     }

@@ -73,6 +73,9 @@ function draw() {
     ? tr("app.youCorrectingExistingData")
     : tr("app.streetDataShowNot", { data: cutData() });
   $("#btn-fix").textContent = state.fixing ? tr("app.done") : tr("common.correctData");
+  // Sharing offered where the design was just made (Bára 23. 12. 2026: of 476 designs 79 were shared).
+  $("#share-cta").hidden = !state.existing || state.mode === "existing" || !state.proposalEdited;
+  $("#share-text").textContent = tr("app.shareInvitation");
   // The footer's short line names the data of the cut's place (Bára: IPR only in Prague), the general services
   // without a cut; the opened footer keeps all the sources.
   $("#footer-data").textContent = state.existing && state.cut ? tr("app.data", { data: cutData() }) : tr("common.dataNationalCityMap");

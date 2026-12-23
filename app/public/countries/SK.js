@@ -50,7 +50,7 @@ function limitsSK(s, segs, i) {
     case "cycle_track":
       return { min: 2, zaklad: 2.5, why: t("country.sk.cycleTrackOneWay") };
     case "platform":
-      return { min: 0, zaklad: [segs[i - 1], segs[i + 1]].some((x) => /^tramvaj/.test(x?.type || "")) ? 2.5 : 2, why: t("country.sk.stopPlatformRuleLeast") };
+      return { min: 0, zaklad: [segs[i - 1], segs[i + 1]].some((x) => /^tram/.test(x?.type || "")) ? 2.5 : 2, why: t("country.sk.stopPlatformRuleLeast") };
     case "parking":
       return s.orient === "perpendicular" || s.orient === "angled"
         ? { min: 4.5, zaklad: 5, why: norm("perpendicularAngledParking", [[null, 5]], ["4,5 m s přesahem nad obrubník", "STN 73 6056", "TP 117 tab. 13"]) }
