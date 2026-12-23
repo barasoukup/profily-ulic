@@ -15,6 +15,17 @@ export function resetHistory() {
   baseline = state.existing ? snapshot() : null;
   showUndo();
 }
+// The view turned round (Otočit): the changes made before it can still be taken back, in the new direction.
+export function turnHistory(mirror) {
+  $("#toast").hidden = true;
+  const turn = (json) => {
+    const was = JSON.parse(json);
+    return JSON.stringify({ ...was, existing: mirror(was.existing), proposal: mirror(was.proposal) });
+  };
+  for (const stack of [undoStack, redoStack]) stack.splice(0, stack.length, ...stack.map(turn));
+  baseline = snapshot();
+  showUndo();
+}
 function showUndo() {
   $("#btn-undo").disabled = !undoStack.length;
   $("#btn-redo").disabled = !redoStack.length;

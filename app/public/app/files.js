@@ -8,7 +8,7 @@ import { log } from "../log.js";
 import { t as tr } from "../i18n.js";
 import { showLayers } from "./cut.js";
 import { drawCut, showCutInfo } from "./cutview.js";
-import { undoStack, redoStack, resetHistory } from "./history.js";
+import { undoStack, redoStack, resetHistory, turnHistory } from "./history.js";
 import { cutLog } from "./logging.js";
 import { map } from "./map.js";
 import { defaultReach, cutEnds, cutSpan } from "./reach.js";
@@ -118,7 +118,7 @@ $("#btn-flip").onclick = () => {
   const f = localFrame(state.cut.lat, state.cut.lon), b = (state.cut.bearing * Math.PI) / 180;
   drawCut(cutEnds(f, [-Math.cos(b), Math.sin(b)], cutSpan(state.cut)));
   showCutInfo();
-  resetHistory();
+  turnHistory(mirror);
   save();
   render();
 };

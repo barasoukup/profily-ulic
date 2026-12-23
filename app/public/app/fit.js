@@ -71,6 +71,8 @@ function settleWidth(box) {
   const scale = MIN_SCALE.phone;
   const viewBox = (svg) => (svg.getAttribute("viewBox") || "").split(" ").map(Number);
   let width = Math.max(box.clientWidth, ...svgs.map((svg) => (viewBox(svg)[2] || 0) * scale));
+  // A little over the pane fits it: a path of 2 m was told to be a wide street (its drawing is 24 m wide at least).
+  if (width < box.clientWidth * 1.25) width = box.clientWidth;
   if (zoom === 1 && svgs.length) {
     const drawn = svgs.map((svg) => {
       const [, , vw, vh] = viewBox(svg), cap = parseFloat(getComputedStyle(svg).maxHeight);

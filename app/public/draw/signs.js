@@ -122,7 +122,7 @@ export function layoutSigns(svg, size, top, px = size / 32) {
   const lineTop = [rowTop, rowTop + (lineH[0] ? lineH[0] + size * 0.1 : 0)];
   for (const { g } of groups) {
     const t = lineTop[Number(g.dataset.line || 0)];
-    for (const im of g.querySelectorAll("image")) im.setAttribute("y", t + Number(im.dataset.dy));
+    for (const im of g.querySelectorAll("image[data-dy]")) im.setAttribute("y", t + Number(im.dataset.dy));
     const dot = g.querySelector("circle.sign-more");
     if (dot) dot.setAttribute("cy", t + Number(dot.dataset.dy));
     const count = g.querySelector("text.sign-more-n");
