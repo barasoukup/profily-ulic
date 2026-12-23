@@ -22,8 +22,20 @@ const num = (v, lo, hi) => typeof v === "number" && Number.isFinite(v) && v >= l
 // Building facts at the edges that end up in SVG attributes (heights, floors, area).
 const INFO_NUMBERS = ["height", "levels", "cornice", "roof", "roofType", "iprKind", "area", "km", "period", "built", "panel", "solid", "house", "farm", "office", "garage", "across", "arcade", "atWalk", "main", "tint"];
 
+// The author's words with a design: a title and why, plain text of at most so many characters (anyone can write anything
+// into a link: shown as text only, app/outcome.js).
+export const DESIGN_NOTE = { title: 80, why: 300 };
+function cleanNote(n) {
+  const out = {};
+  for (const [k, max] of Object.entries(DESIGN_NOTE)) {
+    const text = typeof n?.[k] === "string" ? n[k].replace(/[\p{Cc}\p{Cf}\s]+/gu, " ").trim().slice(0, max) : "";
+    if (text) out[k] = text;
+  }
+  return Object.keys(out).length ? out : null;
+}
 export function cleanProfile(p, what = "profil") {
   if (!Array.isArray(p?.segments) || !p.segments.length) throw new Error(`${what}: ${t("validate.profileHasNoParts")}`);
+  if ("note" in p) { p.note = cleanNote(p.note); if (!p.note) delete p.note; }
   profileNow(p); // a file, a link or the browser's storage from before 29. 11. 2026: the Czech ids (legacy-ids.js)
   for (const s of p.segments) {
     if (typeof s !== "object" || !s) throw new Error(`${what}: ${t("validate.invalidPart")}`);

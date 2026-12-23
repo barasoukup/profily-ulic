@@ -7,6 +7,7 @@ import { edited } from "./history.js";
 import { mergeHoles } from "./holes.js";
 import { addTram, parkingToCycleLanes, parkingToTrees } from "./quick.js";
 import { placeNew } from "./room.js";
+import { told } from "./outcome.js";
 import { pairTracks } from "./track-pair.js";
 import { state, $, status, render, fmtM } from "./state.js";
 
@@ -61,7 +62,9 @@ function done(p, before, selected) {
   edited();
   render();
   const less = lessOf(before, p.segments);
-  status(less.length ? tr("app.roomTakenFrom", { parts: listed(less) }) : "", "ok");
+  const text = less.length ? tr("app.roomTakenFrom", { parts: listed(less) }) : "";
+  status(text, "ok");
+  told(text);
 }
 const parked = (segs) => segs.reduce((w, s) => w + (s.type === "parking" ? s.width : 0), 0);
 // Adds a part of type k to the design (trial: only tries it). False: no room.

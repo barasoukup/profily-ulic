@@ -48,7 +48,7 @@ addEventListener("keydown", (e) => {
 export function edited() {
   // A confirmation such as "link copied" is about the moment before the edit: it goes with the next action (Fable's testing 1. 12. 2026).
   if ($("#status").classList.contains("ok")) status("");
-  if (state.mode === "proposal") state.proposalEdited = true;
+  if (state.mode === "proposal") { state.proposalEdited = true; state.received = null; }
   else if (state.fixing) state.existingEdited = true;
   // Once the design is changed here, the address no longer holds it: a reload keeps the saved work.
   if (location.hash.includes("&")) history.replaceState(null, "", location.hash.split("&")[0]);

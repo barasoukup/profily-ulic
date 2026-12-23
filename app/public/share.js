@@ -28,7 +28,7 @@ async function unpack(text) {
   return JSON.parse(json);
 }
 
-export const packProfile = (p) => pack({ s: p.segments.map((s) => pick(s, SEG_KEYS)), e: pick(p.edges, EDGE_KEYS) });
+export const packProfile = (p) => pack({ s: p.segments.map((s) => pick(s, SEG_KEYS)), e: pick(p.edges, EDGE_KEYS), ...(p.note && { n: p.note }) });
 
 // A link is short; anything far bigger is not a street (and must not freeze the page).
 const MAX_TEXT = 20000, MAX_PARTS = 200;
@@ -36,7 +36,7 @@ export async function unpackProfile(text) {
   if (text.length > MAX_TEXT) throw new Error(t("share.linkTooLong"));
   const o = await unpack(text);
   if (!Array.isArray(o?.s) || o.s.length > MAX_PARTS) throw new Error(t("share.invalidNumberParts"));
-  return { segments: o.s, edges: o.e || {} };
+  return { segments: o.s, edges: o.e || {}, ...(o.n && { note: o.n }) }; // n: the author's title and reason (validate.js cleans them)
 }
 
 // The cut's link: #cut=lat,lon,bearing,left,right,way (#rez= before 29. 11. 2026, still read). The last number is the

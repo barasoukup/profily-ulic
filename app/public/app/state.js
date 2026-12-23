@@ -9,6 +9,8 @@ export const state = {
   proposal: null,
   proposalEdited: false,
   selected: null,
+  opening: false, // a link is being opened and there is no profile yet (view.js shows that, not the introduction)
+  received: null, // the design came with a link: its author's { title, why } (outcome.js); null once it is edited here
   cut: null, // {lat, lon, bearing (deg, way direction), wayId, name}
 };
 export const $ = (s) => document.querySelector(s);

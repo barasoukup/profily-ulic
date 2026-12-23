@@ -878,13 +878,13 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   - ~~Při výpadku IPR je hláška velká a červená a pod profilem dál stojí „podle těchto dat: IPR a OSM“, i když jsou plochy z ČÚZK.~~ Hotovo 23. 12. 2026 (`docs/countries/CZ.md`).
   - Budějovická (50.0460845, 14.4473811) ze záložní mapy ČÚZK: podélné stání 3,85 m, na ortofotu asi 2–2,5 m.
 
-- **Brainstorming UX (tři agenti, 23. 12. 2026; nápady, Bára zatím nerozhodla):**
-  - Odkaz s návrhem otevřít jako srovnání: dnes a návrh, změny slovy, tlačítka „Upravit po svém“ a „Zkusit svou ulici“ (dnes
-    otevře editor, `links.js` `openLink`). Přišli na to všichni tři. K tomu název a krátké „proč“ od autora v odkazu.
-  - Co návrh dává a bere, přímo u profilu i při úpravách (zeleň +2,5 m, parkování −2,2 m); podíl prostoru je hluboko dole.
-  - Na mobilu: zpráva „Místo uvolnily“ je mimo obrazovku (ukázat dole i se Zpět), chybí názvy dílů, úchyty se překrývají,
-    profil při úpravách odjede (připnout ho nahoru).
-  - Při načítání odkazu je vidět úvod „Klikněte v mapě na ulici“, při výpadku IPR přes 10 s; má tam být načítání.
+- **Brainstorming UX (tři agenti, 23. 12. 2026; nápady; prvních pět Bára schválila a jsou hotové 23. 12. 2026, o zbytku nerozhodla):**
+  - ~~Odkaz s návrhem otevřít jako srovnání, s tlačítky „Upravit po svém“ a „Zkusit svou ulici“.~~ Hotovo 23. 12. 2026.
+  - ~~Název a krátké „proč“ od autora v odkazu.~~ Hotovo 23. 12. 2026.
+  - ~~Co návrh dává a bere, přímo u profilu i při úpravách.~~ Hotovo 23. 12. 2026.
+  - ~~Na mobilu zpráva „Místo uvolnily“ dole i se Zpět, seznam dílů, když chybí názvy.~~ Hotovo 23. 12. 2026.
+  - ~~Při načítání odkazu ukázat načítání, ne úvod.~~ Hotovo 23. 12. 2026.
+  - Na mobilu se úchyty překrývají a profil při úpravách odjede (připnout ho nahoru).
   - Sdílet přes systémovou nabídku telefonu, s obrázkem dnes a návrh. List A4 k tisku (změny, podíly, mapa, datum, QR).
   - Příklady hotových ulic na úvodní obrazovce. Přetahování dílů a z palety. Varianty A/B/C v prohlížeči.
   - Větší: cíle místo dílů („víc stínu“, „bezpečně na kole“, „zachovat parkování“) s variantami; kontrola, zda se návrh vejde po

@@ -37,7 +37,11 @@ $("#profile").addEventListener("pointerdown", netTip);
 $("#profile").addEventListener("pointerleave", () => { $("#net-tip").hidden = true; });
 export function fitPhone(box = $("#profile")) {
   settleWidth(box);
-  requestAnimationFrame(() => { fitLabels(box); settleWidth(box); });
+  requestAnimationFrame(() => {
+    fitLabels(box);
+    settleWidth(box);
+    $("#part-list").classList.toggle("needed", [...box.querySelectorAll("text.lbl-t[data-row]")].some((t) => t.style.display === "none"));
+  });
 }
 // The drawing's width on screen: at least the box's, more for a wide street (it scrolls). The height cap (style.css)
 // shrinks a tall drawing inside its element, so the element is only as wide as what is really drawn (at least the box):

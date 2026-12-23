@@ -45,7 +45,7 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
 }
 
 function hideCut() {
-  Object.assign(state, { cut: null, existing: null, proposal: null, computed: null, proposalEdited: false, selected: null, underground: null });
+  Object.assign(state, { cut: null, existing: null, proposal: null, computed: null, proposalEdited: false, received: null, selected: null, underground: null });
   cutLine.setLatLngs([]);
   selLine.setLatLngs([]);
   for (const m of [centerMarker, ...endMarkers]) m.setOpacity(0);
@@ -85,7 +85,7 @@ function bringIntoView(ends) {
 // browser's storage, the status line and the drawing.
 function showCut(out, keepWay) {
   const before = state.cut;
-  if (!keepWay) state.proposalEdited = false;
+  if (!keepWay) { state.proposalEdited = false; state.received = null; }
   state.cut = out.cut;
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
   logShownCut(out.logCut);

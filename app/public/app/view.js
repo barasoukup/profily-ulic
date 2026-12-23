@@ -11,6 +11,7 @@ import { drawSelection, helpSeen } from "./cutview.js";
 import { renderEditor } from "./editor.js";
 import { fitPhone, fitLabels } from "./fit.js";
 import { edited } from "./history.js";
+import { renderOutcome } from "./outcome.js";
 import { renderPalette } from "./palette.js";
 import { state, $, current, streetName, canEdit, fmtM, setRender } from "./state.js";
 import { loadUnderground, drawNetLines, undergroundFor } from "./underground.js";
@@ -73,9 +74,7 @@ function draw() {
     ? tr("app.youCorrectingExistingData")
     : tr("app.streetDataShowNot", { data: cutData() });
   $("#btn-fix").textContent = state.fixing ? tr("app.done") : tr("common.correctData");
-  // Sharing offered where the design was just made (Bára 23. 12. 2026: of 476 designs 79 were shared).
-  $("#share-cta").hidden = !state.existing || state.mode === "existing" || !state.proposalEdited;
-  $("#share-text").textContent = tr("app.shareInvitation");
+  renderOutcome();
   // The footer's short line names the data of the cut's place (Bára: IPR only in Prague), the general services
   // without a cut; the opened footer keeps all the sources.
   $("#footer-data").textContent = state.existing && state.cut ? tr("app.data", { data: cutData() }) : tr("common.dataNationalCityMap");
@@ -85,7 +84,8 @@ function draw() {
     $("#profile-sub").textContent = tr("common.totalW", { w: fmtM(totalWidth(state.mode === "proposal" ? state.proposal : state.existing)) }) + tr(state.cut?.note || "");
   }
   if (!state.existing) {
-    box.innerHTML = `<div class="empty">
+    box.innerHTML = state.opening ? `<div class="empty opening"><div><h1 class="empty-title">${tr("app.openingStreet")}</h1><p class="muted">${tr("app.openingWhat")}</p>
+      <div class="bones" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>` : `<div class="empty">
       <img src="${city.emptyImg}" alt="" width="96" height="126">
       <div><h1 class="empty-title">${tr("app.streetCrossSection")}</h1>
       <ol><li>${tr("app.clickStreetMapAbout")}</li><li>${tr("app.profileFacadeBuiltOpen")}</li>

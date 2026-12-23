@@ -15,10 +15,12 @@ import { state, $, status, render } from "./state.js";
 import { STORE, save, optsKey, storedItem, savedCut } from "./storage.js";
 
 artEvents.addEventListener("ready", () => render()); // a house of North America drawn in Europe (profile.js)
-render(); // the intro shows at once; the illustrations follow
+state.opening = isCutHash(location.hash);
+render(); // the intro shows at once (for a link that its street is coming); the illustrations follow
 window.profilyReady = true; // errors.js: from now on a failure is not a failed start
 await loadSprites();
 let linked = isCutHash(location.hash) ? parseCut(location.hash) : null;
+state.opening = !!linked;
 try {
   // This tab's cut kept over a change of language comes first (once), then the browser's saved one.
   let tab = null;
@@ -37,6 +39,7 @@ try {
 } catch {
   render();
 }
+if (!linked) state.opening = false; // the saved cut was taken instead
 // A cut link, possibly with a design in it (shareLink): the street is derived from the data as
 // always, then the design (and the hand-corrected Stav) from the link replace the parts.
 async function openLink(hash) {
@@ -46,21 +49,27 @@ async function openLink(hash) {
   $("#pano-dialog").close();
   map.setView([c.lat, c.lon], 19);
   await cutAt(c.lat, c.lon, false, c.bearing, c.reach, null, c.way);
-  if (!state.existing || (!design.proposal && !design.existing)) return;
+  state.opening = false;
+  if (!state.existing) return render(); // nothing there: the introduction, the status says why
+  if (!design.proposal && !design.existing) return;
   try {
     const take = async (text, into) => {
       const p = cleanProfile(await unpackProfile(text), into === "existing" ? tr("app.existing") : tr("app.proposal"));
       state[into] = { segments: p.segments, edges: { ...state.existing.edges, ...p.edges } };
+      return p.note;
     };
     if (design.existing) await take(design.existing, "existing");
-    if (design.proposal) { await take(design.proposal, "proposal"); state.proposalEdited = true; state.mode = "proposal"; }
-    else { state.proposal = structuredClone(state.existing); state.proposalEdited = false; }
+    if (design.proposal) {
+      // Whoever gets a design sees first what it changes, today and the design (the brainstorm of 23. 12. 2026).
+      state.received = (await take(design.proposal, "proposal")) || {};
+      state.proposalEdited = true;
+      state.mode = "compare";
+    } else { state.proposal = structuredClone(state.existing); state.proposalEdited = false; }
     resetHistory();
     save();
     render();
     // The address keeps the design (cutAt wrote the bare cut), so the link can be reloaded and passed on.
     history.replaceState(null, "", location.hash.split("&")[0] + hash.slice(hash.indexOf("&")));
-    status(tr("app.openedProposalSharedLink"), "ok");
   } catch (err) {
     console.warn("link", err);
     status(tr("app.proposalLinkCouldNot"), "error");
@@ -92,7 +101,7 @@ $("#btn-share").onclick = async () => {
   const base = location.href.split("#")[0] + location.hash.split("&")[0];
   const stavEdited = state.existing.segments.some((s) => s.source === "user");
   let url = base;
-  if (state.proposalEdited) url += "&proposal=" + (await packProfile(state.proposal));
+  if (state.proposalEdited) url += "&proposal=" + (await packProfile({ ...state.proposal, note: state.proposal.note || state.received }));
   if (stavEdited) url += "&existing=" + (await packProfile(state.existing));
   try { await navigator.clipboard.writeText(url); status(state.proposalEdited ? tr("app.linkProposalCopiedClipboard") : tr("app.linkStreetCopiedClipboard"), "ok"); }
   catch { try { prompt(tr("app.copyLink"), url); } catch { status(url, "ok"); } } // no prompt in some web views

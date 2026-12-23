@@ -30,6 +30,14 @@ jinak všechna:
 Zkoušeno na 471 skutečných ulicích z návrhů v logu (cyklopruhy šly ve 137, stromy ve 194, tramvaj v 210).
 
 **Sdílet pod profilem**: po úpravě návrhu nabídne řádek pod profilem Sdílet návrh a Stáhnout obrázek (`#share-cta`).
+Autor může přidat **název a proč** (nejvýš 80 a 300 znaků, `validate.js` `DESIGN_NOTE`). Jdou jen v odkazu a v souboru, na
+server ani do logu ne, a ukazují se vždy jako prostý text s poznámkou, že je napsal autor návrhu.
+**Odkaz s návrhem** se otevře jako srovnání dneška a návrhu, nahoře slova autora, Upravit po svém a Zkusit svou ulici
+(`app/outcome.js`, `state.received`). Úpravou se návrh stane vlastním a cizí slova se k němu už nepřidají. Než se ulice z odkazu
+načte, je místo úvodu vidět načítání (`state.opening`).
+**Oproti dnešku**: nad profilem návrhu stojí, co která skupina prostoru získala a ztratila (`shares.js` `balance`, od 5 cm).
+**Na telefonu**: „Místo uvolnily“ se ukáže dole i se Zpět, když je stavový řádek mimo obrazovku. Když se pod úzké díly
+nevejdou názvy, je pod profilem seznam dílů k ťuknutí (`#part-list`).
 Široká ulice má pod profilem tlačítko **Celá ulice** (`app/fit.js`), které ji zmenší na šířku okna.
 
 Stav je jen k prohlížení; kliknutí na část řekne, co to je a odkud pochází. Data se opravují po tlačítku

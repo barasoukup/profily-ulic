@@ -79,3 +79,14 @@ test("odkaz na řez nese cestu OSM, starý odkaz se čte jako dřív", () => {
   assert.ok(sameCut(parseCutHash("#rez=50.1,-8.4,0,22.0,22.0"), { ...cut, bearing: -0.4 }));
   for (const b of [-179.96, -98.55, 0.05, 33.333, 179.95]) assert.ok(sameCut(parseCutHash(cutHash({ ...cut, bearing: b }, { left: 22, right: 22 })), { ...cut, bearing: b }), String(b));
 });
+
+test("slova autora jdou s návrhem v odkazu jako prostý text a jen do dané délky", async () => {
+  const { cleanProfile } = await import("../app/public/validate.js");
+  const p = { segments: [{ type: "sidewalk", width: 3 }], edges: {}, note: { title: "Víc stínu", why: "V létě\u0000 je tu horko. " + "x".repeat(400), jiné: 1 } };
+  const back = cleanProfile(await unpackProfile(await packProfile(p)));
+  assert.equal(back.note.title, "Víc stínu");
+  assert.match(back.note.why, /^V létě je tu horko/);
+  assert.equal(back.note.why.length, 300);
+  assert.deepEqual(Object.keys(back.note), ["title", "why"]);
+  for (const note of [{}, "text", { title: 5 }, null]) assert.ok(!("note" in cleanProfile(await unpackProfile(await packProfile({ ...p, note })))));
+});

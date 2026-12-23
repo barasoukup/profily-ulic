@@ -38,6 +38,14 @@ export function shares(profile) {
   return SHARE_GROUPS.map((g) => ({ ...g, m: +m[g.key].toFixed(2), pct: (100 * m[g.key]) / total }));
 }
 
+// What a design changes in the shares, in metres: the groups that gained first, the biggest change first. "Other" (walls,
+// empty places) says nothing to anyone.
+export function balance(before, after) {
+  const was = Object.fromEntries(shares(before).map((g) => [g.key, g.m]));
+  return shares(after).map((g) => ({ key: g.key, label: g.label, color: g.color, d: +(g.m - was[g.key]).toFixed(2) }))
+    .filter((g) => g.key !== "ostatni" && Math.abs(g.d) >= 0.05).sort((a, b) => b.d - a.d);
+}
+
 // How much of the street lets the rain in (Magdalena, 13. 11. 2026): permeable (green, swales, trenches,
 // a grass or gravel tram bed, an unpaved surface), partly permeable (permeable paving, grass pavers), sealed (asphalt,
 // paving, concrete, tram panels), water, and the rest (walls, unknown). By the part's surface; what lies under it does

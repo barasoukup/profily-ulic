@@ -35,3 +35,12 @@ test("povrch ulice: štěrkové těleso, těleso bez povrchu, rýha, nádrž, ze
   const m = Object.fromEntries(surfaces(p).map((g) => [g.key, g.m]));
   assert.deepEqual(m, { propustne: 5, castecne: 0, nepropustne: 3, water: 2, jine: 2 });
 });
+
+test("co návrh dává a bere: jen skupiny, které se změnily, přírůstky první", async () => {
+  const { balance } = await import("../app/public/shares.js");
+  const S = (type, width) => ({ type, width });
+  const before = { segments: [S("sidewalk", 3), S("parking", 2.2), S("lane", 6), S("sidewalk", 3)] };
+  const after = { segments: [S("sidewalk", 3), S("tree_row", 2.5), S("lane", 5.2), S("unknown", 0.5), S("sidewalk", 3)] };
+  assert.deepEqual(balance(before, after).map((g) => [g.key, g.d]), [["green", 2.5], ["auta", -0.8], ["parking", -2.2]]);
+  assert.deepEqual(balance(before, before), []);
+});
