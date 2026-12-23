@@ -34,9 +34,13 @@ test("cyklopruh vedle kolmého stání dostane 2 m, které tam být mají", () =
   assert.equal(segs[placeNew(segs, 3, fresh("cycle_lane", 1.5))].width, 2);
 });
 
-test("druhá kolej nezúží první: místo dá parkování", () => {
+test("druhá kolej nezúží první; parkování zmizí celé, jen když to návštěvník řekne", () => {
   const segs = street(), a = placeNew(segs, 2, fresh("tramway", 3.5));
-  const b = placeNew(segs, a, fresh("tramway", 3.5));
+  const kept = structuredClone(segs);
+  assert.equal(placeNew(segs, a, fresh("tramway", 3.5)), -1);
+  assert.deepEqual(segs, kept, "nic se nezmění, obě stání zůstanou");
+  assert.equal(segs.filter((s) => s.type === "parking").length, 2);
+  const b = placeNew(segs, a, fresh("tramway", 3.5), { dropParking: true });
   const tracks = segs.filter((s) => s.type === "tramway");
   assert.ok(b > a && tracks.length === 2 && tracks.every((s) => s.width >= 3), JSON.stringify(tracks.map((s) => s.width)));
   assert.equal(total(segs), 18);

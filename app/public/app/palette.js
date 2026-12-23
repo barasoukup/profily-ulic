@@ -50,9 +50,11 @@ export function paletteGroups(withUnknown = false) {
 let paletteOpen = false;
 // What an edit made narrower or took away, for the line above the profile: "Parkovací pruh 2,10 m, Chodník 0,40 m".
 function lessOf(before, after) {
-  const count = (segs) => segs.reduce((m, s) => (isHole(s) ? m : m.set(partLabel(s), (m.get(partLabel(s)) || 0) + s.width)), new Map());
+  // A lane the trams share with the cars is still a lane, nobody lost it.
+  const name = (s) => (s.type === "tram_mixed" ? TYPES.lane.label : partLabel(s));
+  const count = (segs) => segs.reduce((m, s) => (isHole(s) ? m : m.set(name(s), (m.get(name(s)) || 0) + s.width)), new Map());
   const now = count(after);
-  return [...count(before)].map(([name, w]) => [name, w - (now.get(name) || 0)]).filter(([, d]) => d >= 0.05).map(([name, d]) => `${name} ${fmtM(d)}`);
+  return [...count(before)].map(([label, w]) => [label, w - (now.get(label) || 0)]).filter(([, d]) => d >= 0.05).map(([label, d]) => `${label} ${fmtM(d)}`);
 }
 function done(p, before, selected) {
   state.selected = selected;
@@ -61,6 +63,17 @@ function done(p, before, selected) {
   const less = lessOf(before, p.segments);
   status(less.length ? tr("app.roomTakenFrom", { parts: listed(less) }) : "", "ok");
 }
+const parked = (segs) => segs.reduce((w, s) => w + (s.type === "parking" ? s.width : 0), 0);
+// Adds a part of type k to the design (trial: only tries it). False: no room.
+function add(p, k, { dropParking = false, trial = false } = {}) {
+  const segs = p.segments, before = segs.map((s) => ({ ...s })), leftHand = !!country.leftHand;
+  const at = placeNew(segs, state.selected, { type: k, width: DEFAULT_WIDTH[k], source: "user" }, { leftHand, street: state.cut, dropParking });
+  if (at < 0) return false;
+  if (trial) return true;
+  pairTracks(segs, at, leftHand);
+  done(p, before, at);
+  return true;
+}
 // The quick edits, only those the street has something for (quick.js).
 const QUICK = [[tr("app.quickCycleLanes"), parkingToCycleLanes], [tr("app.quickTrees"), parkingToTrees], [tr("app.quickTram"), addTram]];
 function quickRow(p) {
@@ -68,7 +81,11 @@ function quickRow(p) {
   for (const [title, edit] of QUICK) {
     const segs = edit(p.segments, state.selected, { leftHand: !!country.leftHand, street: state.cut });
     if (!segs) continue;
-    const chip = Object.assign(document.createElement("button"), { className: "chip", textContent: title });
+    // An edit that takes parking though its name does not say it (a tram) says so before the click.
+    const takes = edit === addTram && parked(p.segments) - parked(segs) > 0.5;
+    const chip = Object.assign(document.createElement("button"), { className: "chip", textContent: takes ? tr("app.quickTakesParking", { name: title }) : title });
+    // What it would cost, before the click (the pointer over it).
+    chip.title = tr("app.roomTakenFrom", { parts: listed(lessOf(p.segments, segs)) });
     chip.onclick = () => {
       const before = p.segments;
       p.segments = segs;
@@ -102,11 +119,13 @@ export function renderPalette(p) {
       chip.textContent = t.label;
       if (TYPE_HINTS[k]) chip.title = TYPE_HINTS[k];
       chip.onclick = () => {
-        const segs = p.segments, before = segs.map((s) => ({ ...s })), leftHand = !!country.leftHand;
-        const at = placeNew(segs, state.selected, { type: k, width: DEFAULT_WIDTH[k], source: "user" }, { leftHand, street: state.cut });
-        if (at < 0) { status(tr("app.noRoomNewPart"), "error"); return; }
-        pairTracks(segs, at, leftHand);
-        done(p, before, at);
+        if (add(p, k)) return;
+        // No room: only with the parking gone? Then the visitor decides, here where they clicked.
+        if (!add({ segments: p.segments.map((s) => ({ ...s })) }, k, { dropParking: true, trial: true })) { status(tr("app.noRoomNewPart"), "error"); return; }
+        const drop = Object.assign(document.createElement("button"), { textContent: tr("app.dropParkingAdd") });
+        drop.onclick = () => add(p, k, { dropParking: true });
+        hint.replaceChildren(tr("app.noRoomOnlyParking", { name: t.label }), " ", drop);
+        hint.scrollIntoView({ block: "nearest" });
       };
       group.append(chip);
     }

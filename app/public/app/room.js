@@ -154,9 +154,10 @@ function takeParking(segs, seg, want, picked, street) {
 }
 // Puts a new part into the design and makes room for it; the street keeps its width. It goes into the selected hole,
 // right of the selected part, or with nothing selected into the widest hole that is enough, else where its kind belongs.
-// The room: what others have above their comfortable width; if that is too little, the nearest parking goes whole (for a
-// lane or a track before the sidewalks give anything); then the least widths. Returns the part's index, or -1 (and nothing changed) when there is no room.
-export function placeNew(segs, sel, part, { leftHand = false, street = null } = {}) {
+// The room: what others have above their comfortable width; if that is too little, the least widths. Parking only
+// gets narrower: it goes whole (the nearest one, before the sidewalks give anything to a lane or a track) only with
+// dropParking, when the visitor said so (Bára 23. 12. 2026: they may want to keep it). Returns the part's index, or -1 (and nothing changed) when there is no room.
+export function placeNew(segs, sel, part, { leftHand = false, street = null, dropParking = false } = {}) {
   const work = segs.map((s) => ({ ...s })), picked = sel === null ? null : work[sel];
   let hole = isHole(picked) ? picked : null;
   if (!picked) hole = work.filter((s) => isHole(s) && s.width >= Math.min(1, part.width)).sort((a, b) => b.width - a.width)[0] || null;
@@ -171,7 +172,7 @@ export function placeNew(segs, sel, part, { leftHand = false, street = null } = 
   if (hole) { const w = Math.min(want, hole.width); if (w >= least) { hole.width = r2(hole.width - w); seg.width = r2(w); dropEmpty(work); } }
   const big = want >= 2.5;
   if (!enough()) more({ walks: !big });
-  if (!enough() && seg.type !== "parking") takeParking(work, seg, want, picked, street);
+  if (!enough() && dropParking && seg.type !== "parking") takeParking(work, seg, want, picked, street);
   if (!enough() && big) more();
   if (!enough()) more({ tight: true });
   if (!enough()) return -1;
