@@ -888,6 +888,7 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
     a zpráva dole (`links.js`, `outcome.js`) nemají testy, jen ruční zkoušku v prohlížeči.
   - ~~Na mobilu profil při úpravách odjede (připnout ho nahoru).~~ Hotovo 23. 12. 2026.
   - Na mobilu se úchyty úzkých dílů překrývají.
+  - Ověřit: když neodpovídá IPR a dotaz na RÚIAN (ČÚZK) visí, ulice se načítá přes 35 s a hláška pořád mluví o IPR (23. 12. 2026, Budějovická).
   - Na mobilu je Zpět při úpravách mimo obrazovku (je u názvu ulice; dole se ukáže jen po přidání dílu a rychlé úpravě).
   - Sdílet přes systémovou nabídku telefonu, s obrázkem dnes a návrh. List A4 k tisku (změny, podíly, mapa, datum, QR).
   - Příklady hotových ulic na úvodní obrazovce. Přetahování dílů a z palety. Varianty A/B/C v prohlížeči.
