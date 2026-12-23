@@ -5,7 +5,7 @@ import { $, state } from "./state.js";
 
 // A wide street would shrink to unreadable: the profile keeps a minimum scale (px per cm of the drawing;
 // more on a phone, where fingers need bigger targets) and scrolls sideways instead.
-const MIN_SCALE = { phone: 0.17, desktop: 0.17 };
+const MIN_SCALE = { phone: 0.17, desktop: 0.11 };
 // The width goes into a CSS variable, so drawings the editor redraws while dragging keep it.
 // The magnifier (Bára: wide streets and the networks under them): the drawing's width times zoom, the wrap
 // scrolling; the view keeps its middle.
@@ -67,8 +67,8 @@ export function showSelected() {
 // and "Široká ulice" under a profile that fitted).
 function settleWidth(box) {
   const svgs = [...box.querySelectorAll("svg")];
-  if (comparing(box)) return setWidth(box, compareWidth(box, svgs) * zoom);
-  const scale = matchMedia("(max-width: 760px)").matches ? MIN_SCALE.phone : MIN_SCALE.desktop;
+  if (isFinite(mostHeight(box))) return setWidth(box, croppedWidth(box, svgs) * zoom);
+  const scale = MIN_SCALE.phone;
   const viewBox = (svg) => (svg.getAttribute("viewBox") || "").split(" ").map(Number);
   let width = Math.max(box.clientWidth, ...svgs.map((svg) => (viewBox(svg)[2] || 0) * scale));
   if (zoom === 1 && svgs.length) {
@@ -89,16 +89,23 @@ function setWidth(box, width) {
   box.closest("#profile-wrap")?.classList.toggle("scrolls", width > box.clientWidth + 1);
   scrollFade();
 }
-// Porovnat: both drawings as wide as the pane allows, the upper floors cut off so that they fit under each other (Bára
-// 23. 12. 2026: both were tiny in an empty pane; a house of five floors decided the scale of the street). STREET_TOP is what
-// stays above the ground at least (cm): trees, lamps, trams.
+// The street as wide as the pane allows, the upper floors cut off only where there is no room for them (Bára 23. 12. 2026:
+// both streets of Porovnat were tiny in an empty pane; a house of five floors decided the scale of the street). STREET_TOP is
+// what stays above the ground at least (cm): trees, lamps, trams.
 const STREET_TOP = 850;
-const comparing = (box) => !!box.querySelector(".compare-title");
-const compareHeight = () => Math.max(270, (innerHeight - 330) / 2);
+const dropOf = (svg) => Number(svg.dataset.drop) || 0; // the networks' room under the ground
+// The most a drawing may be high on screen: two under each other in Porovnat, else room for the editor below it, the same
+// in Stav and Návrh, so the profile keeps its place (Bára). On a phone one profile is capped by style.css.
+function mostHeight(box) {
+  if (box.querySelector(".compare-title")) return Math.max(270, (innerHeight - 330) / 2);
+  return matchMedia("(max-width: 760px)").matches ? Infinity : Math.max(260, innerHeight - 400);
+}
 // Narrower than the pane only where a narrow street would get too tall; 140 px are the labels, the signs and the top row.
-function compareWidth(box, svgs) {
-  const least = (STREET_TOP + 130) / (compareHeight() - 140);
-  return Math.min(box.clientWidth, ...svgs.map((svg) => svg.viewBox.baseVal.width / least));
+// One very wide street is wider than the pane and scrolls.
+function croppedWidth(box, svgs) {
+  const room = mostHeight(box) - 140, least = svgs.length > 1 || isWhole() ? 0 : MIN_SCALE.desktop;
+  const width = Math.max(box.clientWidth, ...svgs.map((svg) => svg.viewBox.baseVal.width * least));
+  return Math.min(width, ...svgs.map((svg) => (svg.viewBox.baseVal.width * room) / (STREET_TOP + 130 + dropOf(svg))));
 }
 const coarse = matchMedia("(pointer: coarse)").matches;
 // Labels in the drawing keep a readable size on screen (k = drawing units per CSS pixel); a label
@@ -106,7 +113,7 @@ const coarse = matchMedia("(pointer: coarse)").matches;
 const SIGN_PX = 32; // width of a basic traffic sign under the profile on screen (CSS px)
 const LABEL_PX = { "lbl-w": 13, "lbl-t": 11, "lbl-total": 14, "lbl-title": 13, "lbl-floor": 11 };
 export function fitLabels(box) {
-  const most = comparing(box) ? compareHeight() : Infinity;
+  const most = mostHeight(box);
   for (const svg of box.querySelectorAll("svg")) {
     const [, , vw, vh] = (svg.getAttribute("viewBox") || "").split(" ").map(Number);
     const rect = svg.getBoundingClientRect();
@@ -240,6 +247,8 @@ function layoutNetLegend(svg, k) {
 // highest thing drawn: no empty sky over a street without tall buildings, no label over a roof.
 function layoutTop(svg, k, most) {
   const [vx, vy, vw, vh] = svg.getAttribute("viewBox").split(" ").map(Number);
+  const floors = [...svg.querySelectorAll("text.lbl-floor")];
+  for (const t of floors) t.setAttribute("y", (t.dataset.y ??= t.getAttribute("y")));
   let top = Infinity;
   for (const c of svg.children) {
     if (c.matches("rect.bg, .top-row, .title-bg, .lbl-title, .handle")) continue;
@@ -254,10 +263,12 @@ function layoutTop(svg, k, most) {
   }
   if (!isFinite(top)) return;
   const r = 10 * k, pad = 8 * k;
-  const head = 2 * r + pad + 10 * k, full = Math.min(top - head, 160), ground = 760 + (Number(svg.dataset.drop) || 0);
-  // At most `most` pixels high (Porovnat), but never cut into the street itself.
+  const head = 2 * r + pad + 10 * k, full = Math.min(top - head, 160), ground = 760 + dropOf(svg);
+  // At most `most` pixels high, but never cut into the street itself.
   const y0 = Math.max(full, Math.min(vy + vh - most * k, ground - STREET_TOP - head));
   svg.setAttribute("viewBox", `${vx} ${y0} ${vw} ${vy + vh - y0}`);
+  // The count of floors of a house cut off by the view stays readable, on its facade.
+  for (const t of floors) if (Number(t.dataset.y) < y0 + head) t.setAttribute("y", y0 + head + parseFloat(t.style.fontSize || 11 * k));
   const bg = svg.querySelector("rect.bg");
   bg?.setAttribute("y", y0);
   bg?.setAttribute("height", vy + vh - y0);

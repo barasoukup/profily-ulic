@@ -39,8 +39,9 @@ server ani do logu ne, a ukazují se vždy jako prostý text s poznámkou, že j
 (`app/outcome.js`, `state.received`). Úpravou, posunutím řezu nebo načtením souboru cizí slova zmizí a k vlastnímu
 návrhu se nepřidají. Než se ulice z odkazu
 načte, je místo úvodu vidět načítání (`state.opening`).
-**Porovnat**: obě kresby jsou široké přes celý panel a z domů se ukáže jen spodek, aby se vešly pod sebe (`app/fit.js`
-`compareWidth`, Bára 23. 12. 2026: „oba uliční profily jsou hrozně titěrné“). Nad zemí zůstává vždy aspoň 8,5 m. Export je celý.
+**Velikost na obrazovce** (`app/fit.js` `croppedWidth`): na počítači ve všech režimech, na telefonu jen v Porovnat, je ulice
+široká přes celý panel a horní patra se oříznou, jen když na ně není výška (Bára 23. 12. 2026: „oba uliční profily jsou hrozně
+titěrné“). Nad zemí zůstává vždy aspoň 8,5 m, počet podlaží se pak píše na fasádu. Export je celý.
 **Oproti dnešku**: nad profilem návrhu stojí, co která skupina prostoru získala a ztratila (`shares.js` `balance`, od 5 cm).
 **Na telefonu**: „Ubráno: …“ se ukáže dole i se Zpět, když je stavový řádek mimo obrazovku. Když se pod úzké díly
 nevejdou názvy, je pod profilem řádek dílů k ťuknutí, který se posouvá do strany (`#part-list`).
