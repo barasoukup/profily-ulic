@@ -67,6 +67,7 @@ export function showSelected() {
 // and "Široká ulice" under a profile that fitted).
 function settleWidth(box) {
   const svgs = [...box.querySelectorAll("svg")];
+  if (comparing(box)) return setWidth(box, compareWidth(box, svgs) * zoom);
   const scale = matchMedia("(max-width: 760px)").matches ? MIN_SCALE.phone : MIN_SCALE.desktop;
   const viewBox = (svg) => (svg.getAttribute("viewBox") || "").split(" ").map(Number);
   let width = Math.max(box.clientWidth, ...svgs.map((svg) => (viewBox(svg)[2] || 0) * scale));
@@ -78,7 +79,9 @@ function settleWidth(box) {
     width = Math.max(box.clientWidth, ...drawn);
   }
   if (isWhole()) width = box.clientWidth;
-  width *= zoom;
+  setWidth(box, width * zoom);
+}
+function setWidth(box, width) {
   box.style.setProperty("--fit-width", `${width}px`);
   box.classList.toggle("zoomed", zoom > 1);
   $("#zoom-ctl [data-z='-1']").disabled = zoom <= 1;
@@ -86,12 +89,24 @@ function settleWidth(box) {
   box.closest("#profile-wrap")?.classList.toggle("scrolls", width > box.clientWidth + 1);
   scrollFade();
 }
+// Porovnat: both drawings as wide as the pane allows, the upper floors cut off so that they fit under each other (Bára
+// 23. 12. 2026: both were tiny in an empty pane; a house of five floors decided the scale of the street). STREET_TOP is what
+// stays above the ground at least (cm): trees, lamps, trams.
+const STREET_TOP = 850;
+const comparing = (box) => !!box.querySelector(".compare-title");
+const compareHeight = () => Math.max(270, (innerHeight - 330) / 2);
+// Narrower than the pane only where a narrow street would get too tall; 140 px are the labels, the signs and the top row.
+function compareWidth(box, svgs) {
+  const least = (STREET_TOP + 130) / (compareHeight() - 140);
+  return Math.min(box.clientWidth, ...svgs.map((svg) => svg.viewBox.baseVal.width / least));
+}
 const coarse = matchMedia("(pointer: coarse)").matches;
 // Labels in the drawing keep a readable size on screen (k = drawing units per CSS pixel); a label
 // wider than its part shrinks a little, and a name that still does not fit is left out.
 const SIGN_PX = 32; // width of a basic traffic sign under the profile on screen (CSS px)
 const LABEL_PX = { "lbl-w": 13, "lbl-t": 11, "lbl-total": 14, "lbl-title": 13, "lbl-floor": 11 };
 export function fitLabels(box) {
+  const most = comparing(box) ? compareHeight() : Infinity;
   for (const svg of box.querySelectorAll("svg")) {
     const [, , vw, vh] = (svg.getAttribute("viewBox") || "").split(" ").map(Number);
     const rect = svg.getBoundingClientRect();
@@ -177,7 +192,7 @@ export function fitLabels(box) {
       arrow.setAttribute("transform", `translate(${bx} ${cy}) scale(${r / 18}) translate(${-bx} ${-cy})`);
     }
     layoutNetLegend(svg, k);
-    layoutTop(svg, k);
+    layoutTop(svg, k, most);
     // The title tag (Stav / Návrh in Porovnat) wraps its text at the new size.
     const title = svg.querySelector("text.lbl-title"), bg = svg.querySelector("rect.title-bg");
     if (title && bg) {
@@ -223,7 +238,7 @@ function layoutNetLegend(svg, k) {
 }
 // The top row (total width, cut ends A/B) at a readable size, and the view starting just above the
 // highest thing drawn: no empty sky over a street without tall buildings, no label over a roof.
-function layoutTop(svg, k) {
+function layoutTop(svg, k, most) {
   const [vx, vy, vw, vh] = svg.getAttribute("viewBox").split(" ").map(Number);
   let top = Infinity;
   for (const c of svg.children) {
@@ -239,7 +254,9 @@ function layoutTop(svg, k) {
   }
   if (!isFinite(top)) return;
   const r = 10 * k, pad = 8 * k;
-  const y0 = Math.min(top - 2 * r - pad - 10 * k, 160);
+  const head = 2 * r + pad + 10 * k, full = Math.min(top - head, 160), ground = 760 + (Number(svg.dataset.drop) || 0);
+  // At most `most` pixels high (Porovnat), but never cut into the street itself.
+  const y0 = Math.max(full, Math.min(vy + vh - most * k, ground - STREET_TOP - head));
   svg.setAttribute("viewBox", `${vx} ${y0} ${vw} ${vy + vh - y0}`);
   const bg = svg.querySelector("rect.bg");
   bg?.setAttribute("y", y0);

@@ -257,7 +257,7 @@ body[data-mode="proposal"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accen
 /* A tall profile leaves room for the editor below it (the drawing keeps its proportions); in Stav the same, so the
    profile keeps its size and place when Návrh is switched on (Bára). */
 body:is([data-mode="proposal"], [data-mode="existing"]) #profile svg { max-height: max(260px, calc(100dvh - 400px)); }
-body[data-mode="compare"] #profile svg { max-height: max(200px, calc((100dvh - 330px) / 2)); }
+body[data-mode="compare"] #profile svg { margin-inline: auto; } /* its height: app/fit.js compareHeight */
 #profile .seg { cursor: pointer; }
 #profile .seg.selected rect.ground { stroke: var(--accent); stroke-width: 3px; vector-effect: non-scaling-stroke; }
 /* An edge of the street (a building, a fence, a garden), selected like a part. */
