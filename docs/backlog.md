@@ -868,6 +868,16 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 
 ## Nápady (Bára zatím nevybrala)
 
+- **Editor a stránka podle statistik (23. 12. 2026; log od 1. 12.: 3 879 návštěv, Návrh otevřelo 815, uložená úprava je u 476):**
+  - Nový díl v Návrhu bere místo jen z vybraného dílu, a to je po přidání právě ten přidaný: druhá kolej na Budějovické
+    zúžila první na 0,20 m a chodník předtím na 0,60 m (`placeNew`, `app/holes.js`). Ve 116 ze 476 návrhů je nový nebo
+    upravený díl do 0,5 m (bez zeleně a středních pásů; část může být záměr). Brát místo ze stání a širokých pruhů.
+  - Rychlé úpravy jedním klikem (stání → cyklopruh, stání → stromy, dvojkolejná tramvaj): nejčastěji se přidává cyklopruh
+    a stromořadí a ubírá stání a pruh.
+  - Mobil: Návrh má paletu a úchyty pod profilem, široká ulice se nevejde (Porovnat ji zmenší celou); tlačítko „celá ulice“.
+  - Při výpadku IPR je hláška velká a červená a pod profilem dál stojí „podle těchto dat: IPR a OSM“, i když jsou plochy z ČÚZK.
+  - Budějovická (50.0460845, 14.4473811) ze záložní mapy ČÚZK: podélné stání 3,85 m, na ortofotu asi 2–2,5 m.
+
 - **Podnět z Redditu (r/urbanism, 2. 12. 2026):** čtenář si podíly prostoru americké ulice spočítal ručně (předprostor
   domů a schody, chodník, stání, pruhy).
   - Panel „Podíl prostoru ulice“ zviditelnit (na mobilu je hluboko pod profilem) a předprostor domu (schody, odstup,

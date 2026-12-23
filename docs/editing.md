@@ -19,7 +19,8 @@ Rozhraní po kritice Fable (12. 11. 2026), aby nepřibývalo do jednoho sloupce:
 ←, →, Rozdělit, Smazat; pod ní typ, šířku a jednu volbu podle typu (směr, způsob stání, povrch tělesa), řádek prvků
 a značek (název značky před číslem) a sbalené **Další volby** (cyklisté, troleje, účel a poloha stání, povrch, co je
 pod povrchem, autobusy na kolejích, šipky, sloučení; na sbalené liště je vidět, co je v nich nastavené). U částí
-s odborným názvem (průleh, piktokoridor…) je věta, co to je. Paleta dílů je za tlačítkem **+ Přidat díl**. Bez výběru
+s odborným názvem (průleh, piktokoridor…) je věta, co to je. Paleta dílů je za tlačítkem **+ Přidat díl**. Druhá tramvajová kolej přidaná vedle první dostane
+opačný směr (pravá jede od diváka, levá k němu; kde se jezdí vlevo, naopak; `app/track-pair.js`, Bára 23. 12. 2026). Bez výběru
 je místo panelu okrajů jen řádek nápovědy. Legenda zdrojů jen ve Stavu, štítek režimu vedle názvu ulice není,
 nápověda k tažení řezu zmizí po prvním tažení. V hlavičce **Sdílet** a jedno menu **Soubor** (PNG, SVG, JSON,
 kopírovat a vložit polohu řezu, nahlásit chybu, místní ilustrace). Patička se zdroji je jeden řádek, celá po

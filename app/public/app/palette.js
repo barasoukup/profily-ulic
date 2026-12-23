@@ -1,9 +1,11 @@
 // The palette of parts to add in Návrh ("+ Přidat díl") and the hints of the types.
 import { TYPES, DEFAULT_WIDTH } from "../types.js";
+import { country } from "../city.js";
 import { isHole } from "../profile.js";
 import { t as tr, ucfirst } from "../i18n.js";
 import { edited } from "./history.js";
 import { placeNew } from "./holes.js";
+import { pairTracks } from "./track-pair.js";
 import { state, $, status, render } from "./state.js";
 
 // What a part with a term for a name is, in plain words (Fable: for lay people as well as experts).
@@ -74,6 +76,7 @@ export function renderPalette(p) {
         if (state.mode === "proposal" && segs.length) at = placeNew(segs, state.selected, seg);
         if (at < 0) { status(tr("app.noRoomNewPart"), "error"); return; }
         segs.splice(at, 0, seg);
+        pairTracks(segs, at, !!country.leftHand);
         state.selected = at;
         edited();
         render();
