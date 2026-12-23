@@ -202,6 +202,7 @@ body[data-mode="proposal"] #profile-wrap { box-shadow: inset 4px 0 0 var(--accen
 #stav-cta.fixing { border: 1px solid var(--user); background: #f1effb; color: var(--text); }
 #stav-cta button[hidden] { display: none; }
 #stav-cta span, #share-cta span { flex: 1; min-width: 220px; }
+#share-cta span { overflow-wrap: anywhere; user-select: text; } /* the address itself where the clipboard is not allowed */
 .diff { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-top: 12px; }
 .diff h3 { margin: 0 0 4px; font-size: 13px; }
 .diff ul { margin: 0; padding-left: 18px; }
