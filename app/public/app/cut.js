@@ -17,12 +17,17 @@ import { state, $, status, streetName, render } from "./state.js";
 import { save } from "./storage.js";
 import { loadUnderground } from "./underground.js";
 
+// The cut asked for last: an older one that comes later is not shown over it.
+let asked = 0;
+// Returns whether its cut was shown.
 export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = null, wantName = null, wantWay = null) {
+  const my = ++asked;
   logEdits(); // what was done with the previous cut, before it is replaced
   askStreetPhotos(lat, lon); // Mapillary's photos round the point, while the profile is computed
   try {
     const out = await computeCut({ lat, lon, keepWay, bearing, reach, wantName, wantWay, shown: () => state.cut, proposalEdited: () => state.proposalEdited },
-      { onStatus: (text) => status(text), onCityChange: loadSprites });
+      { onStatus: (text) => { if (my === asked) status(text); }, onCityChange: loadSprites });
+    if (my !== asked) return false;
     if (!out.cut) {
       // A click with no street found is logged too (Bára: how many try outside the Czech Republic).
       if (out.noStreet) log("no_street", out.noStreet);
@@ -33,14 +38,16 @@ export async function cutAt(lat, lon, keepWay = false, bearing = null, reach = n
       status(out.status.text, out.status.kind);
       // Outside the covered states: the About dialog at its coverage map, the place marked (about.js; Bára 1. 12. 2026). // DOM (13b)
       if (out.uncovered) document.dispatchEvent(new CustomEvent("profily:uncovered", { detail: { lat, lon } }));
-      return;
+      return false;
     }
     showCut(out, keepWay);
+    return true;
   } catch (err) {
     // A module that did not load (a new deploy or the network): errors.js says which (stale.js).
-    if (reportStale(err)) return;
+    if (my !== asked || reportStale(err)) return false;
     console.error(err);
     status(tr("app.dataCouldNotLoaded", { error: err.message }), "error");
+    return false;
   }
 }
 
@@ -85,7 +92,8 @@ function bringIntoView(ends) {
 // browser's storage, the status line and the drawing.
 function showCut(out, keepWay) {
   const before = state.cut;
-  if (!keepWay) { state.proposalEdited = false; state.received = null; }
+  if (!keepWay) state.proposalEdited = false;
+  state.received = null; // the words of a link's author are about the cut of the link, not a moved one
   state.cut = out.cut;
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
   logShownCut(out.logCut);

@@ -130,7 +130,7 @@ export function restore(data) {
   if (data.proposal) cleanProfile(data.proposal, tr("app.proposal"));
   data.cut = cleanCut(data.cut);
   undoStack.length = redoStack.length = 0;
-  Object.assign(state, { cut: data.cut, existing: data.existing, proposal: data.proposal || structuredClone(data.existing), proposalEdited: !!data.proposalEdited, selected: null });
+  Object.assign(state, { cut: data.cut, existing: data.existing, proposal: data.proposal || structuredClone(data.existing), proposalEdited: !!data.proposalEdited, received: null, selected: null });
   // The saved cut's city (its illustrations follow once loaded).
   if (state.cut) {
     setCity(cityAt(state.cut.lat, state.cut.lon));

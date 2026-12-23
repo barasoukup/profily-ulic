@@ -90,3 +90,13 @@ test("slova autora jdou s návrhem v odkazu jako prostý text a jen do dané dé
   assert.deepEqual(Object.keys(back.note), ["title", "why"]);
   for (const note of [{}, "text", { title: 5 }, null]) assert.ok(!("note" in cleanProfile(await unpackProfile(await packProfile({ ...p, note })))));
 });
+
+test("slova autora: znaky se neseknou, neviditelný název není název, emoji a perština zůstanou", async () => {
+  const { cleanProfile } = await import("../app/public/validate.js");
+  const title = (text) => cleanProfile({ segments: [{ type: "sidewalk", width: 3 }], edges: {}, note: { title: text } }).note?.title;
+  assert.ok(title("x".repeat(79) + "🌳🌳").endsWith("x🌳"));
+  assert.equal(title("\u3164\u2800\u200d"), undefined);
+  assert.equal(title("👨\u200d👩 می\u200cخواهم"), "👨\u200d👩 می\u200cخواهم");
+  assert.equal(title("Z" + "\u0301".repeat(60)).length, 5);
+  assert.equal(title("a\u202eb\ud83d"), "a b");
+});

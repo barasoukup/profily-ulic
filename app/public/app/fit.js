@@ -1,7 +1,7 @@
 // The profile on the screen: the zoom, the fitting of the drawing and of its labels to the width, the scrolling and the networks' tip.
 import { layoutSigns, twoLines } from "../profile.js";
 import { t as tr } from "../i18n.js";
-import { $ } from "./state.js";
+import { $, state } from "./state.js";
 
 // A wide street would shrink to unreadable: the profile keeps a minimum scale (px per cm of the drawing;
 // more on a phone, where fingers need bigger targets) and scrolls sideways instead.
@@ -12,13 +12,15 @@ const MIN_SCALE = { phone: 0.17, desktop: 0.17 };
 const ZOOM_MAX = 6;
 let zoom = 1;
 // The whole street at once, however small (Bára 23. 12. 2026: on a phone only a third of a wide one shows).
-let whole = false;
-$("#btn-whole").onclick = () => { whole = !whole; zoom = 1; fitPhone(); };
+// Only for the cut it was pressed at: another street starts as usual.
+let wholeCut = null;
+const isWhole = () => !!wholeCut && wholeCut === state.cut;
+$("#btn-whole").onclick = () => { wholeCut = isWhole() ? null : state.cut; zoom = 1; fitPhone(); };
 for (const b of document.querySelectorAll("#zoom-ctl button")) b.onclick = () => {
   const wrap = $("#profile-wrap"), mid = (wrap.scrollLeft + wrap.clientWidth / 2) / (wrap.scrollWidth || 1);
   zoom = Math.min(ZOOM_MAX, Math.max(1, zoom * (b.dataset.z === "1" ? 1.5 : 1 / 1.5)));
   if (zoom < 1.05) zoom = 1;
-  whole = false;
+  wholeCut = null;
   fitPhone();
   wrap.scrollLeft = mid * wrap.scrollWidth - wrap.clientWidth / 2;
 };
@@ -59,7 +61,7 @@ function settleWidth(box) {
     });
     width = Math.max(box.clientWidth, ...drawn);
   }
-  if (whole) width = box.clientWidth;
+  if (isWhole()) width = box.clientWidth;
   width *= zoom;
   box.style.setProperty("--fit-width", `${width}px`);
   box.classList.toggle("zoomed", zoom > 1);
@@ -246,9 +248,9 @@ function scrollFade() {
   const more = wrap.classList.contains("scrolls");
   wrap.classList.toggle("fade-l", more && wrap.scrollLeft > 4);
   wrap.classList.toggle("fade-r", more && wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - 4);
-  $("#scroll-hint").hidden = !more && !whole;
-  $("#scroll-hint span").hidden = whole;
-  $("#btn-whole").textContent = whole ? tr("app.largerProfile") : tr("page.wholeStreet");
+  $("#scroll-hint").hidden = !more && !isWhole();
+  $("#scroll-hint span").hidden = isWhole();
+  $("#btn-whole").textContent = isWhole() ? tr("app.largerProfile") : tr("page.wholeStreet");
   document.querySelector(".scroll-btn.l").hidden = !wrap.classList.contains("fade-l");
   document.querySelector(".scroll-btn.r").hidden = !wrap.classList.contains("fade-r");
 }

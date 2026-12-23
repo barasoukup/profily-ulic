@@ -882,8 +882,10 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   - ~~Odkaz s návrhem otevřít jako srovnání, s tlačítky „Upravit po svém“ a „Zkusit svou ulici“.~~ Hotovo 23. 12. 2026.
   - ~~Název a krátké „proč“ od autora v odkazu.~~ Hotovo 23. 12. 2026.
   - ~~Co návrh dává a bere, přímo u profilu i při úpravách.~~ Hotovo 23. 12. 2026.
-  - ~~Na mobilu zpráva „Místo uvolnily“ dole i se Zpět, seznam dílů, když chybí názvy.~~ Hotovo 23. 12. 2026.
+  - ~~Na mobilu zpráva „Ubráno“ (dřív „Místo uvolnily“) dole i se Zpět, seznam dílů, když chybí názvy.~~ Hotovo 23. 12. 2026.
   - ~~Při načítání odkazu ukázat načítání, ne úvod.~~ Hotovo 23. 12. 2026.
+  - Recenze Fable (23. 12. 2026) nenasazeného editoru a odkazů: nálezy opravené týž den. Zbývá: otevírání odkazu, slova autora
+    a zpráva dole (`links.js`, `outcome.js`) nemají testy, jen ruční zkoušku v prohlížeči.
   - Na mobilu se úchyty překrývají a profil při úpravách odjede (připnout ho nahoru).
   - Sdílet přes systémovou nabídku telefonu, s obrázkem dnes a návrh. List A4 k tisku (změny, podíly, mapa, datum, QR).
   - Příklady hotových ulic na úvodní obrazovce. Přetahování dílů a z palety. Varianty A/B/C v prohlížeči.

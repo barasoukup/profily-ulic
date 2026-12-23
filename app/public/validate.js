@@ -28,8 +28,12 @@ export const DESIGN_NOTE = { title: 80, why: 300 };
 function cleanNote(n) {
   const out = {};
   for (const [k, max] of Object.entries(DESIGN_NOTE)) {
-    const text = typeof n?.[k] === "string" ? n[k].replace(/[\p{Cc}\p{Cf}\s]+/gu, " ").trim().slice(0, max) : "";
-    if (text) out[k] = text;
+    if (typeof n?.[k] !== "string") continue;
+    // Control characters and those that show nothing to a space (but the joiners inside emoji and Persian words), at most
+    // four marks on a letter, cut between characters.
+    const plain = n[k].slice(0, 4 * max).replace(/(?:(?![\u200c\u200d])[\p{Cc}\p{Cf}\p{Cs}\s\u115f\u1160\u2800\u3164\uffa0])+/gu, " ").replace(/(\p{M}{4})\p{M}+/gu, "$1").trim();
+    const text = [...plain].slice(0, max).join("");
+    if (/[\p{L}\p{N}\p{P}\p{S}]/u.test(text)) out[k] = text;
   }
   return Object.keys(out).length ? out : null;
 }

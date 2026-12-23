@@ -39,29 +39,35 @@ try {
 } catch {
   render();
 }
-if (!linked) state.opening = false; // the saved cut was taken instead
+if (!linked && state.opening) { state.opening = false; render(); } // the saved cut was taken instead, or could not be read
 // A cut link, possibly with a design in it (shareLink): the street is derived from the data as
 // always, then the design (and the hand-corrected Stav) from the link replace the parts.
+let opened = 0;
 async function openLink(hash) {
   const c = parseCut(hash);
   if (!c) return;
   const design = designParams(hash);
   $("#pano-dialog").close();
   map.setView([c.lat, c.lon], 19);
-  await cutAt(c.lat, c.lon, false, c.bearing, c.reach, null, c.way);
+  const my = ++opened, shown = await cutAt(c.lat, c.lon, false, c.bearing, c.reach, null, c.way);
+  if (my !== opened) return; // another link came meanwhile
   state.opening = false;
-  if (!state.existing) return render(); // nothing there: the introduction, the status says why
+  // Nothing there (the introduction, the status says why), or another cut was asked for: the design is not for that one.
+  if (!shown) return render();
+  const cut = state.cut;
   if (!design.proposal && !design.existing) return;
   try {
-    const take = async (text, into) => {
-      const p = cleanProfile(await unpackProfile(text), into === "existing" ? tr("app.existing") : tr("app.proposal"));
+    const read = async (text, what) => (text ? cleanProfile(await unpackProfile(text), what) : null);
+    const existing = await read(design.existing, tr("app.existing")), proposal = await read(design.proposal, tr("app.proposal"));
+    if (state.cut !== cut) return; // clicked elsewhere while the design was unpacked
+    const take = (p, into) => {
       state[into] = { segments: p.segments, edges: { ...state.existing.edges, ...p.edges } };
       return p.note;
     };
-    if (design.existing) await take(design.existing, "existing");
-    if (design.proposal) {
+    if (existing) take(existing, "existing");
+    if (proposal) {
       // Whoever gets a design sees first what it changes, today and the design (the brainstorm of 23. 12. 2026).
-      state.received = (await take(design.proposal, "proposal")) || {};
+      state.received = take(proposal, "proposal") || {};
       state.proposalEdited = true;
       state.mode = "compare";
     } else { state.proposal = structuredClone(state.existing); state.proposalEdited = false; }
@@ -90,19 +96,23 @@ addEventListener("hashchange", () => {
 // The row under a design: the same sharing and picture as in the header, the answer told in the row (the status line may be
 // out of the screen on a phone).
 $("#btn-share-design").onclick = async () => {
-  await $("#btn-share").onclick();
-  $("#share-text").textContent = $("#status").textContent || tr("app.shareInvitation");
+  $("#share-text").textContent = (await share()) || tr("app.shareInvitation");
 };
 $("#btn-picture").onclick = () => $("#btn-export-png").click();
 // Share: the address of the cut with the design (and a hand-corrected Stav) packed into it.
-$("#btn-share").onclick = async () => {
+// Returns the answer to the visitor, null when the browser's own window gave it.
+$("#btn-share").onclick = share;
+async function share() {
   log("share", cutLog());
-  if (!state.existing) return;
+  if (!state.existing) return null;
   const base = location.href.split("#")[0] + location.hash.split("&")[0];
   const stavEdited = state.existing.segments.some((s) => s.source === "user");
   let url = base;
   if (state.proposalEdited) url += "&proposal=" + (await packProfile({ ...state.proposal, note: state.proposal.note || state.received }));
   if (stavEdited) url += "&existing=" + (await packProfile(state.existing));
-  try { await navigator.clipboard.writeText(url); status(state.proposalEdited ? tr("app.linkProposalCopiedClipboard") : tr("app.linkStreetCopiedClipboard"), "ok"); }
-  catch { try { prompt(tr("app.copyLink"), url); } catch { status(url, "ok"); } } // no prompt in some web views
-};
+  let answer = state.proposalEdited ? tr("app.linkProposalCopiedClipboard") : tr("app.linkStreetCopiedClipboard");
+  try { await navigator.clipboard.writeText(url); }
+  catch { try { prompt(tr("app.copyLink"), url); return null; } catch { answer = url; } } // no prompt in some web views
+  status(answer, "ok");
+  return answer;
+}

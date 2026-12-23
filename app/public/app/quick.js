@@ -2,12 +2,14 @@
 // itself"): parking to cycle lanes, parking to trees, a tram of two tracks. Each takes the parts of a street and returns
 // the new ones, or null where it cannot be done well; the street always keeps its width. No page here.
 import { TYPES } from "../types.js";
-import { isHole } from "../profile.js";
 import { CAR_SPACE, HOLE, axisIndex, bounds, giveBack, isTravel, widen } from "./room.js";
 
 const r2 = (x) => +x.toFixed(2);
 const copy = (segs) => segs.map((s) => ({ ...s, ...(s.items && { items: s.items.map((it) => ({ ...it })) }) }));
 const part = (type, width, more) => ({ type, width: r2(width), source: "user", items: [], ...more });
+// An empty place the edit itself left, to be filled at its end; the
+// visitor's own empty places are not (they may give room to a new part, the button then says so, palette.js).
+const OWN = Symbol("left by the edit");
 const isWalk = (s) => s?.type === "sidewalk" || s?.type === "sidewalk_bikes";
 const RIDES = new Set(["cycle_track", "cycle_lane", "advisory_cycle_lane", "shared_path", "bus_bike"]);
 
@@ -73,7 +75,7 @@ export function parkingToCycleLanes(segs, sel, { leftHand = false, street = null
     if (lane.width < basic) widen(out, lane, basic - lane.width, { street, only: CAR_SPACE });
     if (lane.width < min - 0.004) return null;
     if (lane.width > good + 0.5) {
-      out.splice(side === "right" ? i + 1 : i, 0, { type: HOLE, width: r2(lane.width - good), source: "user" });
+      out.splice(side === "right" ? i + 1 : i, 0, { type: HOLE, width: r2(lane.width - good), source: "user", [OWN]: true });
       lane.width = r2(good);
     }
     done.add(side);
@@ -94,10 +96,10 @@ function otherLane(segs, side, leftHand, street) {
   widen(work, lane, want, { street, only: CAR_SPACE });
   if (lane.width >= want - 0.004) segs.splice(0, segs.length, ...work);
 }
-// What an edit left empty (only its own holes: made here, not the visitor's): trees where they fit, else the sidewalk.
+// What an edit left empty (only its own places, OWN): trees where they fit, else the sidewalk.
 function fillHoles(segs, street) {
   for (let i = segs.length - 1; i >= 0; i--) {
-    if (!isHole(segs[i]) || segs[i].source !== "user" || segs[i].items) continue;
+    if (!segs[i][OWN]) continue;
     const w = segs[i].width;
     if (w >= 1.5) greenInPlace(segs, i, w);
     else { segs.splice(i, 1); giveBack(segs, i, w, street); }

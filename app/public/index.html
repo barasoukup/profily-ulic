@@ -84,7 +84,7 @@
         </span>
       </div>
       <div id="status" class="muted" role="status" aria-live="polite"></div>
-      <div id="received" hidden>
+      <div id="received" role="region" aria-labelledby="received-title" hidden>
         <h2 id="received-title"></h2>
         <p id="received-why"></p>
         <p id="received-by" class="muted" data-t="app.authorsWords">Napsal autor návrhu.</p>
@@ -105,7 +105,7 @@
         <button class="scroll-btn l" data-dir="-1" aria-label="Posunout profil doleva" hidden data-t-aria-label="page.moveProfileLeft">‹</button>
         <button class="scroll-btn r" data-dir="1" aria-label="Posunout profil doprava" hidden data-t-aria-label="page.moveProfileRight">›</button>
       </p>
-      <div id="part-list"></div>
+      <div id="part-list" role="group" aria-label="Díly ulice" data-t-aria-label="page.partsOfStreet"></div>
       <div id="net-tip" role="tooltip" hidden></div>
       <p id="net-hint" class="muted" hidden></p>
       <div id="stav-cta" hidden>

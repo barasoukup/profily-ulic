@@ -71,6 +71,8 @@ export function told(text) {
   box.hidden = !text || (at.top >= Math.max(0, pane.top) && at.bottom <= innerHeight);
   if (box.hidden) return;
   $("#toast-text").textContent = text;
-  timer = setTimeout(() => { box.hidden = true; }, 7000);
+  // Not while the pointer or the keyboard is on it.
+  const hide = () => { if (box.matches(":hover, :focus-within")) timer = setTimeout(hide, 2000); else box.hidden = true; };
+  timer = setTimeout(hide, 7000);
 }
 $("#toast-undo").onclick = () => { $("#toast").hidden = true; $("#btn-undo").click(); };

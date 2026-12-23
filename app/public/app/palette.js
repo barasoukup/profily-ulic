@@ -50,10 +50,11 @@ export function paletteGroups(withUnknown = false) {
 // opened it stays open for the visit.
 let paletteOpen = false;
 // What an edit made narrower or took away, for the line above the profile: "Parkovací pruh 2,10 m, Chodník 0,40 m".
-function lessOf(before, after) {
+// With `places` also the visitor's empty places (a quick edit may use them, so its button says it).
+function lessOf(before, after, places = false) {
   // A lane the trams share with the cars is still a lane, nobody lost it.
-  const name = (s) => (s.type === "tram_mixed" ? TYPES.lane.label : partLabel(s));
-  const count = (segs) => segs.reduce((m, s) => (isHole(s) ? m : m.set(name(s), (m.get(name(s)) || 0) + s.width)), new Map());
+  const name = (s) => (isHole(s) ? tr("app.emptyPlace") : s.type === "tram_mixed" ? TYPES.lane.label : partLabel(s));
+  const count = (segs) => segs.reduce((m, s) => (isHole(s) && !places ? m : m.set(name(s), (m.get(name(s)) || 0) + s.width)), new Map());
   const now = count(after);
   return [...count(before)].map(([label, w]) => [label, w - (now.get(label) || 0)]).filter(([, d]) => d >= 0.05).map(([label, d]) => `${label} ${fmtM(d)}`);
 }
@@ -66,7 +67,6 @@ function done(p, before, selected) {
   status(text, "ok");
   told(text);
 }
-const parked = (segs) => segs.reduce((w, s) => w + (s.type === "parking" ? s.width : 0), 0);
 // Adds a part of type k to the design (trial: only tries it). False: no room.
 function add(p, k, { dropParking = false, trial = false } = {}) {
   const segs = p.segments, before = segs.map((s) => ({ ...s })), leftHand = !!country.leftHand;
@@ -84,11 +84,10 @@ function quickRow(p) {
   for (const [title, edit] of QUICK) {
     const segs = edit(p.segments, state.selected, { leftHand: !!country.leftHand, street: state.cut });
     if (!segs) continue;
-    // An edit that takes parking though its name does not say it (a tram) says so before the click.
-    const takes = edit === addTram && parked(p.segments) - parked(segs) > 0.5;
-    const chip = Object.assign(document.createElement("button"), { className: "chip", textContent: takes ? tr("app.quickTakesParking", { name: title }) : title });
-    // What it would cost, before the click (the pointer over it).
-    chip.title = tr("app.roomTakenFrom", { parts: listed(lessOf(p.segments, segs)) });
+    const chip = Object.assign(document.createElement("button"), { className: "chip", textContent: title });
+    // All it would cost, on the button before the click (a tram can take a lane or the trees in the middle too).
+    const less = lessOf(p.segments, segs, true);
+    if (less.length) chip.append(Object.assign(document.createElement("small"), { textContent: tr("app.quickCosts", { parts: listed(less) }) }));
     chip.onclick = () => {
       const before = p.segments;
       p.segments = segs;

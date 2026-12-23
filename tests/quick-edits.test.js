@@ -50,3 +50,18 @@ test("tramvaj: vlastní těleso, kde je místo, jinak v pruzích; chodníky se n
   assert.equal(addTram([S("sidewalk", 2), S("lane", 3, ahead), S("sidewalk", 2)], null), null, "úzká jednosměrka");
   assert.equal(addTram(own, null), null, "koleje už tu jsou");
 });
+
+const placeOfTracks = (segs) => +segs.slice(0, segs.findIndex((s) => s.type === "tram_mixed")).reduce((a, s) => a + s.width, 0).toFixed(2);
+test("zbytek šířky nepřeskočí koleje z dat: koleje se nehnou", () => {
+  const segs = [S("sidewalk", 1.7), S("lane", 2.1, back), S("tram_mixed", 3.2, back), S("tram_mixed", 3.2, ahead), S("lane", 2.9, ahead), P(2.6), S("sidewalk", 3)];
+  const out = parkingToCycleLanes(segs, null);
+  assert.equal(placeOfTracks(out), placeOfTracks(segs));
+  assert.equal(total(out), total(segs));
+});
+
+test("prázdné místo, které si nechal návštěvník, rychlá úprava neosází", () => {
+  const hole = { type: "unknown", width: 3, source: "user" };
+  const out = parkingToCycleLanes([S("sidewalk", 3), hole, S("green", 2), S("lane", 3, ahead), P(5, "perpendicular"), S("sidewalk", 3)], null);
+  assert.deepEqual(show(out).slice(0, 3), ["sidewalk 3", "unknown 3", "green 2"]);
+  assert.ok(show(out).includes("tree_row 3"), "vlastní zbytek vyplní");
+});

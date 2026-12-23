@@ -69,3 +69,12 @@ test("rozšíření dílu: bere si i zleva, takže jde rozšířit i poslední d
   assert.equal(total(segs), 18);
   assert.ok(segs[4].width >= 2);
 });
+
+test("zrušené parkování vedle kolejí z dat: co zbude, zůstane na své straně kolejí", () => {
+  const D = (type, width, more) => ({ type, width, source: "dtm", ...more });
+  const segs = [D("sidewalk", 1.2), D("parking", 2.2, { orient: "parallel" }), D("lane", 2.8, { dir: "backward" }), D("tram_mixed", 3.2, { dir: "backward" }), D("tram_mixed", 3.2, { dir: "forward" }),
+    D("lane", 3, { dir: "forward" }), D("parking", 5, { orient: "perpendicular" }), D("sidewalk", 3)];
+  const before = structuredClone(segs);
+  assert.ok(placeNew(segs, 5, { type: "tramway", width: 3.5, source: "user" }, { dropParking: true }) >= 0);
+  assert.deepEqual(segs.slice(0, 5), before.slice(0, 5));
+});

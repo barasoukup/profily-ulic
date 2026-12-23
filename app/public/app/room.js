@@ -91,11 +91,15 @@ export function widenBeside(segs, seg, need, street) {
 }
 const dropEmpty = (segs) => { for (let k = segs.length - 1; k >= 0; k--) if (isHole(segs[k]) && segs[k].width < 0.01) segs.splice(k, 1); };
 
-// A width left over goes to the nearest part it does good: what is under its comfortable width, else a sidewalk or
+// A width left over at the index `at` goes to the nearest part between the fixed ones around it, so that no track or water
+// moves (Fable 23. 12. 2026: the sidewalk beyond the tracks got it and the tracks shifted by a metre): what is under its comfortable width, else a sidewalk or
 // greenery (without them a lane) if it is only a little; else it stays an empty place at `at`.
 export function giveBack(segs, at, width, street) {
   let left = r2(width);
-  const near = segs.map((s, k) => [s, Math.abs(k - at)]).filter(([s]) => !isFixed(s) && !isHole(s)).sort((a, b) => a[1] - b[1]).map(([s]) => s);
+  const around = [];
+  for (let k = at - 1; segs[k] && !isFixed(segs[k]); k--) around.push([segs[k], at - k]);
+  for (let k = at; segs[k] && !isFixed(segs[k]); k++) around.push([segs[k], k - at]);
+  const near = around.filter(([s]) => !isHole(s)).sort((a, b) => a[1] - b[1]).map(([s]) => s);
   for (const s of near) {
     const add = Math.min(left, r2(Math.max(0, bounds(segs, s, street).basic - s.width)));
     if (add > 0) { s.width = r2(s.width + add); s.source = "user"; left = r2(left - add); }

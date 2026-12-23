@@ -10,6 +10,7 @@ export const undoStack = [], redoStack = [];
 let baseline = null; // the profile as it was after the last change
 const snapshot = () => JSON.stringify({ existing: state.existing, proposal: state.proposal, proposalEdited: state.proposalEdited });
 export function resetHistory() {
+  $("#toast").hidden = true;
   undoStack.length = redoStack.length = 0;
   baseline = state.existing ? snapshot() : null;
   showUndo();
@@ -20,6 +21,7 @@ function showUndo() {
   $("#undo-bar").hidden = !undoStack.length && !redoStack.length;
 }
 function applySnapshot(json) {
+  $("#toast").hidden = true;
   Object.assign(state, JSON.parse(json), { selected: null });
   baseline = json;
   save();
@@ -46,6 +48,7 @@ addEventListener("keydown", (e) => {
   if (e.shiftKey) redo(); else undo();
 });
 export function edited() {
+  $("#toast").hidden = true; // its Zpět is about the change before (outcome.js told)
   // A confirmation such as "link copied" is about the moment before the edit: it goes with the next action (Fable's testing 1. 12. 2026).
   if ($("#status").classList.contains("ok")) status("");
   if (state.mode === "proposal") { state.proposalEdited = true; state.received = null; }
