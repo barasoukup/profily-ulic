@@ -45,6 +45,22 @@ export function fitPhone(box = $("#profile")) {
     $("#part-list").classList.toggle("needed", [...box.querySelectorAll("text.lbl-t[data-row]")].some((t) => t.style.display === "none"));
   });
 }
+// How much of the edited profile stays at the top of a phone's screen (style.css .pinned): from its bottom up, so the street
+// with its widths and handles, not the sky and the upper floors.
+const PIN_SHARE = 0.36;
+function pinFrame() {
+  const frame = $("#profile-frame"), keep = Math.min(frame.offsetHeight, Math.round(innerHeight * PIN_SHARE));
+  frame.style.setProperty("--pin-top", `${keep - frame.offsetHeight}px`);
+  $("#profile-pane").style.setProperty("--pin-height", `${keep}px`);
+}
+new ResizeObserver(pinFrame).observe($("#profile-frame"));
+// Moves a wide profile sideways so that the selected part is seen (picked in the list of parts).
+export function showSelected() {
+  const wrap = $("#profile-wrap"), part = wrap.querySelector(".seg.selected rect.ground");
+  if (!part) return;
+  const a = part.getBoundingClientRect(), b = wrap.getBoundingClientRect();
+  if (a.left < b.left + 24 || a.right > b.right - 24) wrap.scrollBy({ left: (a.left + a.right - b.left - b.right) / 2, behavior: "smooth" });
+}
 // The drawing's width on screen: at least the box's, more for a wide street (it scrolls). The height cap (style.css)
 // shrinks a tall drawing inside its element, so the element is only as wide as what is really drawn (at least the box):
 // no blank strip to scroll over and no hint to scroll under a profile that fits whole (Fable 1. 12. 2026: a scrollbar
@@ -171,7 +187,7 @@ export function fitLabels(box) {
     }
   }
 }
-addEventListener("resize", () => fitPhone());
+addEventListener("resize", () => { fitPhone(); pinFrame(); });
 // Widths that would run into the one before drop a row (a narrow part has no name there), and on to the next row when
 // they run into that row's too (Fable 1. 12. 2026: "0,65" and "0,50" lay over each other in the second row).
 function stackWidths(svg, k) {

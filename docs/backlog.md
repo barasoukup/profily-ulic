@@ -886,7 +886,9 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   - ~~Při načítání odkazu ukázat načítání, ne úvod.~~ Hotovo 23. 12. 2026.
   - Recenze Fable (23. 12. 2026) nenasazeného editoru a odkazů: nálezy opravené týž den. Zbývá: otevírání odkazu, slova autora
     a zpráva dole (`links.js`, `outcome.js`) nemají testy, jen ruční zkoušku v prohlížeči.
-  - Na mobilu se úchyty překrývají a profil při úpravách odjede (připnout ho nahoru).
+  - ~~Na mobilu profil při úpravách odjede (připnout ho nahoru).~~ Hotovo 23. 12. 2026.
+  - Na mobilu se úchyty úzkých dílů překrývají.
+  - Na mobilu je Zpět při úpravách mimo obrazovku (je u názvu ulice; dole se ukáže jen po přidání dílu a rychlé úpravě).
   - Sdílet přes systémovou nabídku telefonu, s obrázkem dnes a návrh. List A4 k tisku (změny, podíly, mapa, datum, QR).
   - Příklady hotových ulic na úvodní obrazovce. Přetahování dílů a z palety. Varianty A/B/C v prohlížeči.
   - Větší: cíle místo dílů („víc stínu“, „bezpečně na kole“, „zachovat parkování“) s variantami; kontrola, zda se návrh vejde po

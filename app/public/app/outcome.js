@@ -5,6 +5,7 @@ import { TYPES, partLabel } from "../types.js";
 import { balance } from "../shares.js";
 import { DESIGN_NOTE } from "../validate.js";
 import { t as tr } from "../i18n.js";
+import { showSelected } from "./fit.js";
 import { edited } from "./history.js";
 import { state, $, status, current, render, fmtM } from "./state.js";
 
@@ -50,16 +51,20 @@ $("#btn-my-street").onclick = () => {
 
 // On a phone the names under narrow parts are left out (fit.js): the parts as a list to tap, shown when one is missing.
 function renderPartList() {
-  const box = $("#part-list");
+  const box = $("#part-list"), left = box.scrollLeft;
   box.replaceChildren();
   if (!state.existing || state.mode === "compare") return;
   current().segments.forEach((s, i) => {
     const b = Object.assign(document.createElement("button"), { className: "chip", textContent: `${partLabel(s)} ${fmtM(s.width)}` });
     b.style.setProperty("--c", TYPES[s.type]?.color);
     b.setAttribute("aria-pressed", String(i === state.selected));
-    b.onclick = () => { state.selected = i; state.edge = null; render(); };
+    b.onclick = () => { state.selected = i; state.edge = null; render(); requestAnimationFrame(showSelected); };
     box.append(b);
   });
+  // The row stays where it was moved, but the selected part is in sight (scrollIntoView would move the page too).
+  box.scrollLeft = left;
+  const on = box.querySelector("[aria-pressed='true']");
+  if (on && (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = on.offsetLeft - 40;
 }
 
 // A line at the bottom of the window with Zpět, when the status line above the profile is out of sight: on a phone the

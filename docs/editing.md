@@ -41,7 +41,9 @@ návrhu se nepřidají. Než se ulice z odkazu
 načte, je místo úvodu vidět načítání (`state.opening`).
 **Oproti dnešku**: nad profilem návrhu stojí, co která skupina prostoru získala a ztratila (`shares.js` `balance`, od 5 cm).
 **Na telefonu**: „Ubráno: …“ se ukáže dole i se Zpět, když je stavový řádek mimo obrazovku. Když se pod úzké díly
-nevejdou názvy, je pod profilem seznam dílů k ťuknutí (`#part-list`).
+nevejdou názvy, je pod profilem řádek dílů k ťuknutí, který se posouvá do strany (`#part-list`).
+Upravovaný profil zůstává nahoře na obrazovce, vidět je jeho spodní část s ulicí a úchyty (`.pinned`, `fit.js` `pinFrame`; ne
+na telefonu na šířku). Pod ním jsou nejdřív úpravy (vybraný díl, rychlé úpravy, Přidat díl), pak kontroly a sdílení.
 Široká ulice má pod profilem tlačítko **Celá ulice** (`app/fit.js`), které ji zmenší na šířku okna.
 
 Stav je jen k prohlížení; kliknutí na část řekne, co to je a odkud pochází. Data se opravují po tlačítku

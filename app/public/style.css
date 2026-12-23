@@ -505,8 +505,26 @@ footer details[open] > div { max-height: 40vh; overflow-y: auto; overscroll-beha
 .leaflet-control-attribution .mapbox-logo { display: inline-block; width: 66px; height: 17px; vertical-align: middle; margin: -2px 2px 0 0; background: url("mapbox-logo.svg") no-repeat center / contain; }
 /* The parts as a list on a phone, where narrow ones have no name under them (app/outcome.js). */
 @media (max-width: 760px) {
-  #part-list.needed:not(:empty) { display: flex; flex-wrap: wrap; gap: 6px; }
-  #part-list .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 13px; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); }
+  /* One row that moves sideways, out to the edges of the screen. */
+  #part-list.needed:not(:empty) { position: relative; display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -8px; padding: 1px 8px; }
+  #part-list::-webkit-scrollbar { display: none; }
+  #part-list .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 13px; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); }
   #part-list .chip::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--c, #ccc); }
   #part-list .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
+/* Editing on a phone (Bára 23. 12. 2026): what one does next comes right under the profile, the checks and the sharing after
+   it. Without a part selected the quick edits go before the hint. */
+@media (max-width: 760px) {
+  #editor:not(.hint-only), #width-check { order: 1; }
+  #palette { order: 2; }
+  #editor.hint-only { order: 3; }
+  #rule-check { order: 4; }
+  body[data-mode="proposal"] #share-cta { order: 5; }
+  #shares { order: 6; }
+}
+/* The edited profile stays at the top of the screen while the page under it moves: its lower part, the street itself
+   (--pin-top, app/fit.js). Not on a low screen (a phone on its side), where it would take most of it. */
+@media (max-width: 760px) and (min-height: 560px) {
+  #profile-frame.pinned { position: sticky; top: var(--pin-top, 0); z-index: 5; background: var(--bg); box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.25); }
+  #profile-pane :is(input, textarea, select, button, summary) { scroll-margin-top: calc(var(--pin-height, 0px) + 12px); }
 }

@@ -65,6 +65,7 @@ function draw() {
   const box = $("#profile");
   document.body.dataset.mode = state.existing ? state.mode : "";
   // Where the parts come from matters while looking at the data, not while designing (Fable's look at the interface).
+  $("#profile-frame").classList.toggle("pinned", !!state.existing && canEdit());
   $("#legend").hidden = !state.existing || state.mode !== "existing";
   $("#profile-head").hidden = !state.existing;
   $("#map-help").hidden = !state.existing || helpSeen();
