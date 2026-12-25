@@ -28,10 +28,21 @@ a dnešním OSM z webu (`evaluation/live-cut.mjs … --dirs --ways`, výchozí s
 **Nejasné:** Albert Street, Melbourne (-37.809358, 144.974001): w316160748 `lanes=2`, řez jeden pruh 3,5 a stání 2,5. Bez ortofota
 nerozhodnuto, zda se do dvou pruhů nepočítá stání.
 
-**Neplatí (7):** Vogelzanglaan a Harbour Esplanade mají v řezu chodník se stezkou (`sidewalk_bikes`), databáze ho čte jako
+**Neplatí (6):** Vogelzanglaan a Harbour Esplanade mají v řezu chodník se stezkou (`sidewalk_bikes`), databáze ho čte jako
 chodník. Dynon Road, Gullestrupvej a Carsten Niebuhrs Gade: uvedená cesta řez nekříží (končí 31, 49 a 163 m od něj). Boulevard Charles
-Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí. Chorzowska: řez má 2 zpět a 3 vpřed ve čtyřech
-vyzkoušených směrech, hlášený řez se zopakovat nepodařilo.
+Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí.
+
+**Doplnění téhož dne** (databáze opravila svou kontrolu a poslala 5 dalších ulic; přepočítáno stejně, příčiny netrasované):
+
+- **Chorzowska, Katovice platí**, ale jen z původního bodu (50.266098, 19.017079): řez se chytí souběžné w199697434 (2 pruhy vpřed),
+  hlavní vozovka w37834167 (3 vpřed) je správně a protější w1442802763 (2 pruhy, −15,3 m) je v ploše 13 m. Stejný projev jako
+  Groenendaallaan a Roosevelt, tady při stejném jménu. Z bodu 50.265969, 19.017005 vychází řez správně.
+- **Hasle Ringvej, Aarhus (56.178866, 10.185107, směr 56.9):** w161226645 `lanes=2`, řez jeden pruh 4,2 m; s `?ai=0` také jeden.
+- **Molesworth Street, Wellington (-41.276815, 174.777772, směr 3):** cyklostezka w1524820922 je 3,4 m od osy
+  (`cycleway:right=separate`), řez tam má stání 2 m a chodník.
+- **Hamer Street, Auckland (-36.83833, 174.756626, směr 42.1):** stezka w1115395846 (kola i chodci) 11,8 m od osy leží v řezu
+  uvnitř chodníku 10,9 m.
+- Neplatí: Niestachowska, Poznaň (řez má 3 + 3) a Dąbrowského, Řešov (2 + 4), obojí jako OSM.
 
 ## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
 
