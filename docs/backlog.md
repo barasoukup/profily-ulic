@@ -4,6 +4,35 @@ Bára 21. 11. 2026: „vést seznam věcí na kontrolu nebo vylepšení v jednot
 vrátit“. Každá položka krátce: co, kde se to ukázalo, odkaz na zprávu. Hotové škrtnout s datem, nemazat hned.
 Co rozhodne Bára, je označeno **(Bára)**.
 
+## Druhá várka chyb řezů z Databáze řešení ulic (25. 12. 2026)
+
+Zdroj: `docs/profily-input-errors-2.md` ve větvi `merge-all` repozitáře „Street database“, 13 ulic. Přepočítáno dnešním kódem
+a dnešním OSM z webu (`evaluation/live-cut.mjs … --dirs --ways`, výchozí směr řezu). Ortofoto jsem neotevíral, nic není opravené.
+
+**Skutečné chyby řezu (5), v pořadí podle dopadu:**
+
+- **Groenendaallaan, Antverpy (51.244728, 4.422354):** protější vozovka w515263382 (4 pruhy) je „jiná zpevněná plocha“ 15,9 m.
+  Příčina v `towns/belgium.js`, `grbAlong` a `sideCode`: čtení jde od osy ven, za čarou `wrb` začíná „side“ a pás nad 3 m dostane
+  1003, i když v něm leží osa druhé vozovky z OSM. S `?surfacemap=0` má řez oba směry (4 + 4). Nápad: pás s osou protisměrné
+  jednosměrky číst jako vozovku (701); za vypínačem, změřit na belgických řezech.
+- **Avenue Franklin Roosevelt, Brusel (50.797080, 4.396382):** protější vozovka w40151773 (2 pruhy, −10,3 m) se jmenuje jinak
+  (Chaussée de La Hulpe), řez z ní má plochu 10,8 m. Pravděpodobná příčina: druhá vozovka se páruje jen se stejným jménem
+  (`dualPartner` v `derive/crossings.js`; odhad z OSM jsem netrasoval). Opatrně: souběžné ulice jiného jména se spojit nesmějí.
+- **Avenue de la Corse, Marseille (43.289066, 5.358150, w754344787, obousměrná, `lanes=2`):** jeden pruh 4 m bez směru a krajnice
+  1,4. S `?ai=0` 1 + 1. Stejný druh jako „model obrub zúží vozovku pod počet pruhů“ z první várky.
+- **Nelson Street, Auckland (-36.852059, 174.758184, w620912262, `lanes=4` a `turn:lanes` na čtyři):** pět pruhů 3,75.
+  S `?ai=0` čtyři. Zase model obrub, tentokrát vozovka moc široká; počet pruhů z OSM se má držet.
+- **Footscray Road, Melbourne (-37.808169, 144.922225):** cyklostezka w1247063693 je na estakádě (`layer=2`), v řezu být nemá.
+  Chyba je jiná: řez se chytí dálnice West Gate Tunnel na mostě (`layer=3`) a její pruhy kreslí vedle pruhů ulice pod ní.
+
+**Nejasné:** Albert Street, Melbourne (-37.809358, 144.974001): w316160748 `lanes=2`, řez jeden pruh 3,5 a stání 2,5. Bez ortofota
+nerozhodnuto, zda se do dvou pruhů nepočítá stání.
+
+**Neplatí (7):** Vogelzanglaan a Harbour Esplanade mají v řezu chodník se stezkou (`sidewalk_bikes`), databáze ho čte jako
+chodník. Dynon Road, Gullestrupvej a Carsten Niebuhrs Gade: uvedená cesta řez nekříží (končí 31, 49 a 163 m od něj). Boulevard Charles
+Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí. Chorzowska: řez má 2 zpět a 3 vpřed ve čtyřech
+vyzkoušených směrech, hlášený řez se zopakovat nepodařilo.
+
 ## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
 
 Zdroj: `~/Street database countries-2/docs/profily-input-errors.md`. 1360 posouzených ulic (FI, ES, PT, IT, SI, EE, LT),

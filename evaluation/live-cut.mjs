@@ -49,8 +49,8 @@ globalThis.fetch = async (input, init = {}) => {
   return new Response(r.status === 204 ? null : body, meta);
 };
 for (const k of ["error", "warn", "log"]) console[k] = () => {};
-const { computeCut } = await import("../app/public/app/cut-core.js");
-const done = await computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
+const core = await import("../app/public/app/cut-core.js");
+const done = await core.computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
 // --save=<file>: the cut as a replay run keeps it ({ existing, cut, title }), for evaluation/ortho-judge/judge.mjs.
 const save = (process.argv.find((a) => a.startsWith("--save=")) || "").slice("--save=".length);
 if (save) { fs.mkdirSync(path.dirname(save), { recursive: true }); fs.writeFileSync(save, JSON.stringify({ existing: done.existing, cut: done.cut, title: done.cut?.name })); }
@@ -61,5 +61,21 @@ if (process.argv.includes("--items")) {
   const e = done.existing?.edges || {}, items = [...segs.flatMap((s) => s.items || []), ...(done.existing?.items || [])];
   process.stdout.write(`${JSON.stringify({ name: done.cut?.name, sources: done.cut?.sources, items: items.map((i) => (typeof i === "string" ? i : i.kind || i.type)).sort(),
     houses: ["left", "right"].map((k) => { const h = e[`${k}Info`] || {}; return `${h.levels ?? "?"} NP ${h.built ?? ""} ${h.type ?? ""}`.trim(); }) })}\n`);
+}
+// --ways: the OSM ways the cut crosses within 30 m, from the left: metres from its centre, the angle to the street, the tags.
+if (process.argv.includes("--ways") && done.cut) {
+  const { lat: y0, lon: x0, bearing: b } = done.cut, kx = 111320 * Math.cos((y0 * Math.PI) / 180), rad = (b * Math.PI) / 180, found = [];
+  const local = (g) => { const x = (g.lon - x0) * kx, y = (g.lat - y0) * 111320; return { along: x * Math.sin(rad) + y * Math.cos(rad), side: x * Math.cos(rad) - y * Math.sin(rad) }; };
+  for (const e of core.osmCache?.osm?.elements || core.osmCache?.osm || []) {
+    if (e.type !== "way" || !(e.tags?.highway || e.tags?.railway) || !e.geometry) continue;
+    const pts = e.geometry.map(local);
+    for (let i = 1; i < pts.length; i++) {
+      const p = pts[i - 1], q = pts[i];
+      if (p.along > 0 === q.along > 0) continue;
+      const side = p.side + ((q.side - p.side) * -p.along) / (q.along - p.along);
+      if (Math.abs(side) <= 30) found.push([side, Math.round((Math.atan2(q.side - p.side, q.along - p.along) * 180) / Math.PI), e]);
+    }
+  }
+  for (const [side, angle, e] of found.sort((p, q) => p[0] - q[0])) process.stdout.write(`${side.toFixed(1)} m ${angle}° w${e.id} ${Object.entries(e.tags).map(([k, v]) => `${k}=${v}`).join(" ")}\n`);
 }
 process.exit(0);
