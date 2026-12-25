@@ -3,7 +3,7 @@
 import { isBuilding } from "../types.js";
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { CAR_ROADS, MINOR, carsBanned, classGroup, isOnewayTags, osmGroup, transitAllowed, transitOnly } from "./tags.js";
+import { CAR_ROADS, MINOR, carsBanned, classGroup, isOnewayTags, levelTag, osmGroup, transitAllowed, transitOnly } from "./tags.js";
 import { OD_SECTION } from "./crossings.js";
 import { MEDIAN } from "./classify.js";
 import { OSM_PARKING, isTskParking } from "./polygons.js";
@@ -124,6 +124,15 @@ export function axisBeside({ cross, runs, way }, r, road) {
   return near.slice(0, 1);
 }
 
+// Of two roads over each other (a viaduct along the street, Footscray Road in Melbourne: the motorway's three lanes were added to the
+// street's three; the street database 25. 12. 2026) only the one of the cut's level is an axis of its roadway: another level's axis
+// within that road's own lanes lies over or under it (a slip road on a bridge beside the D1 in Bratislava lies farther). ?off=viaduct: both.
+function overEachOther(here, way) {
+  if (ORTHO_P.off?.has("viaduct")) return here;
+  const level = levelTag(way.tags), half = (c) => ((parseInt(c.way.tags.lanes, 10) || 1) * 3) / 2, own = here.filter((c) => levelTag(c.way.tags) === level);
+  return here.filter((c) => levelTag(c.way.tags) === level || !own.some((x) => Math.abs(x.t - c.t) < half(x)));
+}
+
 // The roadway's OSM axes and the tram axes in it. Returns null (after adding an access way or a cycle track as the
 // part) for a surface that is no street with lanes.
 function roadwayAxes(ctx, r) {
@@ -135,7 +144,7 @@ function roadwayAxes(ctx, r) {
   const onRoad = (t) => inRun(t) || carvedBy.some((k) => t > k.s && t < k.e);
   // OSM road axes in this carriageway: each lane takes the direction of the nearest one.
   const road = (c) => c.way.tags?.highway && !MINOR.has(c.way.tags.highway);
-  let here = cross.filter((c) => onRoad(c.t) && road(c));
+  let here = overEachOther(cross.filter((c) => onRoad(c.t) && road(c)), way);
   // A roadway surface crossed only by a track, service road or footway is an access way,
   // not a street with lanes (e.g. a sidewalk that cars may occasionally use).
   const minor = cross.filter((c) => inRun(c.t) && MINOR.has(c.way.tags?.highway));

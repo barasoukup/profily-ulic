@@ -54,10 +54,9 @@ export function addSidewalks(cx) {
 // One side: how far a sidewalk is to be looked for (the house, OSM's tags, the default), then its pieces by the map's lines, the
 // model, or the image alone.
 function addSidewalkOf(cx, side, sg) {
-  const { aiSurf, o, edgeT, road, k, k2, road2, pSide, rect, polys, reached } = cx;
+  const { aiSurf, o, edgeT, k, outer, rect, polys, reached } = cx;
   // Beyond the other carriageway its kerb and its sidewalk tags count.
-  const out = k2 && side === pSide, rd = out ? road2 : road;
-  const kerb = out ? k2[side] : k[side], f = o.facade[side], says = rd.sidewalk[side];
+  const { kerb, road: rd } = outer[side], f = o.facade[side], says = rd.sidewalk[side];
   const far = f !== null ? f : says === "no" ? null : says || rd.sidewalkW[side] ? kerb + sg * (rd.sidewalkW[side] || SIDEWALK) : null;
   reached[side] = far !== null && sg * (far - kerb) >= 0.3 ? far : kerb;
   if (far === null || sg * (far - kerb) < 0.3) return;
@@ -192,7 +191,7 @@ export function addNearThings(cx) {
 // "Neurčeno" in most cuts, errors.mjs, Bára 18. 11. 2026): green or paved by the image, in runs of at least
 // BACK_MIN, behind everything else (the order is the priority; trimToEnds does not reach out for them).
 export function addBackground(cx) {
-  const { o, k, k2, pSide, rect, polys, hard } = cx;
+  const { o, k, outer, rect, polys, hard } = cx;
   if (k.cols) {
     const c = k.cols, half = Math.round(1 / c.res), isG = [];
     for (let i = 0; i < c.nt; i++) {
@@ -223,7 +222,7 @@ export function addBackground(cx) {
         for (const [side, sg] of [["A", -1], ["B", 1]]) {
           const e = hard[side];
           if (e === null) continue;
-          const kt = (k2 && side === pSide ? k2 : k)[side], [x, y] = sg < 0 ? [Math.max(a, e), Math.min(b, kt)] : [Math.max(a, kt), Math.min(b, e)];
+          const kt = outer[side].kerb, [x, y] = sg < 0 ? [Math.max(a, e), Math.min(b, kt)] : [Math.max(a, kt), Math.min(b, e)];
           if (y - x >= BACK_MIN) polys.push(rect(1003, "zpevněná plocha (odhad)", x, y));
         }
         continue;

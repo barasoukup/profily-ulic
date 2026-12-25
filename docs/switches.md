@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (133)
+## Opravy (výchozí zapnuto) (142)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -41,6 +41,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=busshoulder` | zapnuto | Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby. | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
 | `?off=buswaystreet` | zapnuto | Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=contradir` | zapnuto | Protisměrná stezka nebo pruh pro kola jede proti autům: cycleway:<strana>:oneway=yes\|-1 platí po směru kreslení cesty; obecné cycleway=track\|lane s vlastním protisměrem vlevo je na obou stranách (Kodaň, Bremerholm); pás stezky z mapy bez směru na protisměrné straně jednosměrky dostane protisměr (Roudnice n. L., Budovatelů). | 2026-12-08 | `docs/profile-derivation.md` |
+| `?off=countedlanes` | zapnuto | Vedle aut z modelu stačí pruhům 2,5 m (jinak 2,75 m), když OSM počítá dva pruhy a víc (Marseille, Avenue de la Corse: 5,4 m mezi auty, jeden pruh a krajnice místo dvou pruhů). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=cyclebase` | zapnuto | Cyklopruh z OSM pod základní šířkou (hranu mu posunula čára z ortofota) si vezme šířku z přilehlého pruhu širšího než 3 m (Riccarton Road v Christchurchi). | 2026-12-02 | – |
 | `?off=dcarterials` | zapnuto | Washington: tepny podle inventáře DDOT a ostrůvky vedle nich. | 2026-11-25 | `evaluation/usa/arterials/REPORT.md` |
 | `?off=ddotfit` | zapnuto | Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky. | 2026-11-27 | `evaluation/usa/ddot-fit/REPORT.md` |
@@ -48,11 +49,14 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=demarks` | zapnuto | Čáry na vozovce z mapy Berlína (Fahrbahnmarkierung_Linie 2014) jako druhá vrstva: zpřesní čáry ortofota, když každá z nich má v mapě protějšek do 0,5 m (čáry navíc jen podle složení vozovky z OSM); kde ortofoto žádné nenajde, projdou stejnými kontrolami jako čáry ortofota. | 2026-12-10 | `docs/orthophoto.md` |
 | `?off=demedian` | zapnuto | Dělicí pás Berlína (Trennstreifen) podle materiálu z mapy (15 = zeleň, jinak dělicí pás); u „jiného materiálu“ rozhodne ortofoto nebo trávník OSM. Dřív zpevněná plocha (Müllerstraße: trávník s keři 5,2 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=duallanes` | zapnuto | Vozovka dělené ulice, která je užší, než potřebují dva pruhy z OSM, se rozšíří (dřív až od tří pruhů), i ta druhá (Aarhus, Hasle Ringvej: 4,2 m pro dva pruhy). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=floorsh` | zapnuto | Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5. | 2026-11-27 | `evaluation/archive/floors-height/REPORT.md` |
+| `?off=furtherroads` | zapnuto | Odhad kreslí i třetí a další jednosměrnou vozovku téže ulice (Katovice, Chorzowska: místní vozovka a dvě hlavní). Dřív jen jednu další, ostatní byly zpevněná plocha. | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=gapfacade` | zapnuto | Řez mezerou mezi dvěma domy končí na jejich uliční čáře, ne za posledním chodníkem (Zvolen, Jozefa Kozáčeka): mezera do 8 m (průchod, ulička), do 20 m, když jí vede cesta z OSM (boční ulice; vjezd k domu ne). Širší mezera bez cesty je zahrada mezi vilami. | 2026-12-04 | `docs/profile-derivation.md` |
 | `?off=gapsortho` | zapnuto | Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené). | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=gapswide` | zapnuto | Mezera nad 10 m mezi vozovkami s jiným jménem jsou dvě ulice. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
+| `?off=grbroads` | zapnuto | Vlámská mapa (GRB): pás, ve kterém leží osa další jednosměrné vozovky ulice, je vozovka, ne zpevněná plocha (Antverpy, Groenendaallaan: protější čtyři pruhy). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=greenfence` | zapnuto | Zeleň za ulicí, přes kterou v dosahu vede plot nebo zeď (technická mapa, OSM barrier): profil jde přes zeleň k plotu a okraj je plot, ne zeleň (Praha, Jičínská u vodárny). | 2026-12-13 | `docs/profile-derivation.md` |
 | `?off=hatching` | zapnuto | Šrafy (pruhy mezi plnými čarami) v pruzích z ortofota. | 2026-11-27 | `evaluation/orthophoto/REPORT.md` |
 | `?off=hedgeroad` | zapnuto | Plot nebo živý plot, za kterým ještě vede vozovka téže ulice (stejné jméno v OSM), není okraj ulice: profil jde dál k domům (Hintham u Den Boschu). | 2026-12-17 | `docs/profile-derivation.md` |
@@ -71,6 +75,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=lanetrack` | zapnuto | Samostatná cyklostezka OSM přes odhadnutý pruh na kraji vozovky se vyřízne na kraj, krajnice a pruhy (do 3 m) ustoupí (Berlín, Müllerstraße: levá vozovka měla místo chráněného cyklopruhu dva pruhy po 4 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=lawlanes` | zapnuto | Zákonné stání čeká na pruhy a auta modelu (lawKerbs, layLaw). | 2026-11-25 | `evaluation/archive/unification/measure2/REPORT.md` |
 | `?lawparking=0` | zapnuto | Zákonný odhad stání (podle zákona o provozu státu). | 2026-11-17 | – |
+| `?off=levelroads` | zapnuto | Obrubu z ortofota a modelu omezí i souběžná silnice jiné úrovně, která je na snímku vidět (Auckland, Nelson Street: rampa a místní vozovka pod ní splynuly do 22 m s pěti pruhy místo čtyř). Nikdy ne uvnitř vlastních pruhů ulice. | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=livingwidth` | zapnuto | Obytná zóna (living_street) s šířkou z OSM (width) aspoň o 1 m menší než vozovka: pruh zóny podle width, zbytek po stranách dlažba, ne chodník (Bára 4. 12. 2026, Barcelona, Consell de Cent). | 2026-12-04 | `docs/profile-derivation.md` |
 | `?off=looseground` | zapnuto | Sypké povrchy podle mapy povrchů: mlat a štěrk, písek, kůra (Nizozemsko, Hamburk, Helsinky) místo běžné dlažby; nizozemský písek, který ortofoto ukazuje holý (světlý, bez zeleně), je písek místo zeleně (Bára 17. 12. 2026). | 2026-12-17 | `docs/countries/NL.md` |
 | `?off=mapfill` | zapnuto | Doplnění kolem mapy povrchů: zeleň, chodníky a stání z modelu za koncem mapy. | 2026-11-24 | `evaluation/archive/mapfill-cz/REPORT.md` |
@@ -96,10 +101,12 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=parcelhouse` | zapnuto | Kde katastr nemá druh pozemku (Slovensko, Berlín, Braniborsko, Francie, Španělsko, Nizozemsko, Washington), je parcela s domem (aspoň 2 m domu podél řezu) pozemek domu: zeleň na ní se odřízne jako zahrada. | 2026-12-13 | `docs/profile-derivation.md` |
 | `?off=parcelplot` | zapnuto | Zeleň na cizí parcele, která podél ulice měří nejvýš 40 m a na které nebo u které stojí malý dům (rodinný nebo řadový: dotýkající se budovy OSM dohromady do 1200 m², žádná bytový dům ani přes 3 podlaží), je pozemek domu (předzahrádka), ne veřejný pás zeleně: profil na její hranici skončí. Zeleň u panelových domů a pás u dráhy zůstanou. Ve všech státech s parcelami, s druhem pozemku i bez. | 2026-12-15 | `docs/profile-derivation.md` |
 | `?off=parkbay` | zapnuto | Plocha parkoviště podél ulice do 7,5 m hloubky a aspoň 20 m délky (záliv kolmého stání) je stání ulice, ne samostatné parkoviště (Michalovce, Okružná; Fable 2. 12. 2026). | 2026-12-02 | `docs/parking.md` |
+| `?off=parkedtrack` | zapnuto | Cyklostezka OSM ve stání u obruby nebo do 1,5 m za ním leží mezi stáním a chodníkem; šířku jí dá odhadnutý chodník, kterému zbude aspoň 1,5 m (Wellington, Molesworth Street). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=parkrows` | zapnuto | Plocha parkoviště se dělí na řady stání (5 m) a uličky (6 m), podle uliček parking_aisle z OSM, jinak se střídají (Christchurch, Lipsko). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=parkshare` | zapnuto | Oprava stání z modelu u zákonného pruhu. | 2026-11-24 | `evaluation/archive/unification/slovakia-parking/REPORT.md` |
 | `?off=parkstrip` | zapnuto | Zpevněný pás odhadu široký 2,0–2,8 m mezi obrubou vozovky a chodníkem nebo stezkou je podélné stání (německé Parkstreifen, Lüchower Straße), ve městě a kde zákon státu stání u obruby připouští. | 2026-12-04 | `docs/parking.md` |
 | `?off=parktrack` | zapnuto | Pás parkování z mapy povrchů (nejvýš 4 m), kterým vede samostatná cyklostezka OSM (highway=cycleway) a do 2 m od ní není jiný cyklistický pás, je ta stezka i s odstupem (Washington, L Street: chráněný cyklopruh u severní obruby; hlášení návštěvníka 14. 12. 2026). | 2026-12-14 | `docs/profile-derivation.md` |
+| `?off=pathinwalk` | zapnuto | V ploše chodníku přes 8 m, kde vede chodník a vedle něj společná stezka z OSM, je stezka vlastní část se šířkou z OSM (jinak 4 m); dřív rozhodla první cesta (Auckland, Hamer Street). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=pathjoin` | zapnuto | Cyklostezka, která se k ulici připojuje nebo ji kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod (Amsterdam, Prinses Irenestraat: řez vedl podél stezky, pásy 7,7 m). | 2026-12-09 | `docs/profile-derivation.md` |
 | `?off=peakbus` | zapnuto | Stání u obruby, které je podle OSM v některých hodinách pruhem BUS (lanes:psv\|bus:<směr>:conditional), má popisek „Parkování, ve špičce BUS“ a hodiny v datech řezu. Washington, 16th Street NW. | 2026-12-15 | `docs/profile-derivation.md` |
 | `?off=pedzone` | zapnuto | Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník). | 2026-11-17 | – |
@@ -111,6 +118,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=railing` | zapnuto | Zábradlí mostu na okraji ulice na mostě. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
 | `?off=railway` | zapnuto | Železniční kolej z OSM vedle ulice jako štěrkové lože. | 2026-11-27 | `docs/rail.md` |
 | `?reach=0` | zapnuto | Strana, kterou uživatel natáhl, pokračuje za poslední cestu nebo chodník. | 2026-11-27 | – |
+| `?off=refpair` | zapnuto | Druhá polovina dělené ulice se pozná i pod jiným jménem, když má stejné číslo silnice (ref) a třídu a jede opačně (Brusel, Avenue Franklin Roosevelt a Chaussée de La Hulpe, obojí R22). Dřív jen stejné jméno, protější vozovka byla zpevněná plocha. | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=ridgeoutside` | zapnuto | Činžovní dům se sedlovou střechou: hřeben za okrajem obrázku, v pruhu taškový svah s vikýřem (štít zakrývá soused) a sklon 33°; dřív štít s hřebenem 3 m od fasády a volským okem, s nímž dům vypadal 6 m hluboký (Bára 2. 12. 2026). | 2026-12-02 | `docs/illustrations.md` |
 | `?off=roadtracks` | zapnuto | Cyklostezky z OSM ve vozovce mapy povrchů (Toronto, New York, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=roofwalk` | zapnuto | Chodník, který OSM vede jako vlastní cestu 1–5 m uvnitř obrysu prvního domu (obrys střechy s přesahem nad chodníkem; Adelaide Road ve Wellingtonu, chodník 0,35 m místo 3 m): fasáda je až půl chodníku za jeho čarou a úsek pod obrysem je chodník. Ne u podloubí a průchodů z OSM. | 2026-12-07 | `docs/profile-derivation.md` |
@@ -139,6 +147,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=tunneltracks` | zapnuto | Koleje v tunelu pod ulicí se nekreslí. | 2026-11-25 | `evaluation/canada/review/results/score.md` |
 | `?off=unknownhouse` | zapnuto | Konec řezu bez domu v OSM přebírá údaje nejbližšího domu do 25 m (v sevřeném městě činžák jako sousedé, v zahradní čtvrti rodinný dům); dům, o kterém nic nevíme (ani soused, ani registr), se kreslí jako drobný dvoupatrový rodinný dům, ne pětipatrový činžák (Bára 4. 12. 2026; St. Pölten, Waldstraße; Villach, Kaigasse). | 2026-12-04 | `docs/buildings.md` |
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=viaduct` | zapnuto | Klik na dálnici na estakádě, pod níž vede souběžná ulice, patří ulici, a pruhy cesty nad ní se do její vozovky nepočítají (Melbourne, Footscray Road pod West Gate Tunnel). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=walktree` | zapnuto | Strom na úzkém jediném chodníku stojí na něm a nenahradí ho stromořadím. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=widepath` | zapnuto | Zpevněná plocha z mapy povrchů, kterou vede jediná stezka OSM: cyklostezka přes 6 m a společná stezka přes 8 m má jen šířku z OSM (jinak 2–2,5 a 4 m), zbytek je chodník (Milán, Via Dezza: stezka 15,5 m). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |

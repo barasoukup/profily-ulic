@@ -21,6 +21,8 @@ import { beRegionsAt } from "../lanes-ortho.js";
 import { MTVU_LABELS } from "../city.js";
 import { osmAreas } from "./slovakia.js";
 import { inside } from "../places.js";
+import { P } from "../ortho/settings.js";
+import { isOnewayTags } from "../derive/tags.js";
 import { polygonsOf, pathsOf, cachedBy } from "./shared.js";
 
 const flag = flagsOf("PROFILY_BE");
@@ -96,6 +98,7 @@ const ACROSS = {
 // a level street) a sidewalk, from 6 m other paved area.
 const sideCode = (w, kerb) => (kerb ? (w < 1.6 ? 701 : w <= 3 ? 704 : 1003) : w < 6 ? 702 : 1003);
 const CODE = { road: 701, walk: 702, green: 401 };
+const LANE_LEAST = 2.5; // m: a strip narrower than this is no carriageway
 
 const cross = (a, b, p, q) => {
   const r = [b[0] - a[0], b[1] - a[1]], s = [q[0] - p[0], q[1] - p[1]], den = r[0] * s[1] - r[1] * s[0];
@@ -109,7 +112,10 @@ const cross = (a, b, p, q) => {
 // at the anchor ("road", or "walk" on a path); anchor: where the reading starts, as a fraction of the cut (0.5 its
 // centre; a street of two carriageways is cut in the middle of its median, so the reading starts on the carriageway
 // OSM draws, grbSurfaces; the review of 24. 11. 2026: from the median as "road" every kind came out inverted).
-export function grbAlong(wbn, wgo, dir, half, start = "road", anchor = 0.5) {
+// roads: where the street's one-way carriageways cross the cut (metres from its centre, streetRoads): a strip beyond an edge of
+// the roadway with one of them in it is a roadway, not other paving (Groenendaallaan in Antwerp: the four lanes of the other
+// direction were a paved area of 15.9 m; the street database 25. 12. 2026).
+export function grbAlong(wbn, wgo, dir, half, start = "road", anchor = 0.5, roads = []) {
   const A = [-dir[0] * half, -dir[1] * half], B = [dir[0] * half, dir[1] * half], at = (t) => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
   const inWbn = (t) => { const [x, y] = at(t); return wbn.some((rings) => inside(rings, x, y)); };
   if (!inWbn(0.5) || !inWbn(anchor)) return null;
@@ -142,8 +148,9 @@ export function grbAlong(wbn, wgo, dir, half, start = "road", anchor = 0.5) {
   // parking from the sidewalk, and the estimate from the orthophoto does better (the A/B test, evaluation/belgium/ab-wbn).
   if (kerbs < 2) return null;
   return parts.map((p) => {
-    const w = (p.b - p.a) * 2 * half;
-    return { from: (p.a - 0.5) * 2 * half, to: (p.b - 0.5) * 2 * half, code: p.kind === "side" ? sideCode(w, p.end === "wcz" || p.end === "woz") : CODE[p.kind] };
+    const w = (p.b - p.a) * 2 * half, from = (p.a - 0.5) * 2 * half, to = (p.b - 0.5) * 2 * half;
+    if (p.kind === "side" && w > LANE_LEAST && roads.some((t) => t > from && t < to)) return { from, to, code: CODE.road };
+    return { from, to, code: p.kind === "side" ? sideCode(w, p.end === "wcz" || p.end === "woz") : CODE[p.kind] };
   }).filter((p) => p.to - p.from > 0.01);
 }
 
@@ -181,27 +188,46 @@ export function cutOfBox(bbox, osmElements, pad = 0.0004) {
   return { lat0, lon0, kx, ky, dir, half, tags: best?.tags, axis };
 }
 
+// Where the one-way carriageways of the street (its name or its road number) cross the cut c (cutOfBox), running along the street:
+// metres from its centre. ?off=grbroads: none, as before.
+const ACROSS_COS = 0.35; // some 20° off the right angle to the cut
+function streetRoads(c, osmElements, tags) {
+  if (P.off?.has("grbroads") || !tags) return [];
+  const A = [-c.dir[0] * c.half, -c.dir[1] * c.half], B = [c.dir[0] * c.half, c.dir[1] * c.half], out = [];
+  for (const el of osmElements || []) {
+    const t = el.tags;
+    if (el.type !== "way" || !el.geometry || !ROADS.test(t?.highway || "") || t.highway === "service" || !isOnewayTags(t)) continue;
+    if (!(tags.name && t.name === tags.name) && !(tags.ref && t.ref === tags.ref)) continue;
+    const g = el.geometry.map((p) => [(p.lon - c.lon0) * c.kx, (p.lat - c.lat0) * c.ky]);
+    for (let i = 1; i < g.length; i++) {
+      const at = cross(A, B, g[i - 1], g[i]), d = [g[i][0] - g[i - 1][0], g[i][1] - g[i - 1][1]];
+      if (at != null && Math.abs(d[0] * c.dir[0] + d[1] * c.dir[1]) < ACROSS_COS * Math.hypot(...d)) out.push((at - 0.5) * 2 * c.half);
+    }
+  }
+  return out;
+}
+
 // WBN and WGO of a cut's box as thin MTVU features along the cut (2 m along the street), or null.
 export function grbSurfaces(wbnJson, wgoJson, osmElements, bbox, tags = null) {
   const c = cutOfBox(bbox, osmElements);
   if (!c) return null;
-  const P = ([x, y]) => [(x - c.lon0) * c.kx, (y - c.lat0) * c.ky], back = ([x, y]) => [x / c.kx + c.lon0, y / c.ky + c.lat0];
+  const xy = ([x, y]) => [(x - c.lon0) * c.kx, (y - c.lat0) * c.ky], back = ([x, y]) => [x / c.kx + c.lon0, y / c.ky + c.lat0];
   const wbn = [];
   for (const f of wbnJson?.features || []) {
     const g = f.geometry;
-    for (const rings of polygonsOf(g)) wbn.push(rings.map((r) => r.map(P)));
+    for (const rings of polygonsOf(g)) wbn.push(rings.map((r) => r.map(xy)));
   }
   const wgo = [];
   for (const f of wgoJson?.features || []) {
     const type = GRB_KIND(f.properties?.LBLTYPE || ""), g = f.geometry;
-    if (type) for (const l of pathsOf(g)) wgo.push({ pts: l.map(P), type });
+    if (type) for (const l of pathsOf(g)) wgo.push({ pts: l.map(xy), type });
   }
   // Only a street for cars: a path's corridor (a park, a square) has no lines to read.
   if (!ROADS.test((tags || c.tags)?.highway || "")) return null;
   // A cut whose centre is off its road (app.js centerOnStreet: the middle of a street of two carriageways) is read from
   // where the road crosses it; a cut on its road from its centre, as before.
   const anchor = c.axis != null && ROADS.test(c.tags?.highway || "") && Math.abs(c.axis - 0.5) * 2 * c.half > 1 ? c.axis : 0.5;
-  const parts = grbAlong(wbn, wgo, c.dir, c.half, "road", anchor);
+  const parts = grbAlong(wbn, wgo, c.dir, c.half, "road", anchor, streetRoads(c, osmElements, tags || c.tags));
   if (!parts) return null;
   const [nx, ny] = c.dir, along = [-ny, nx];
   return {

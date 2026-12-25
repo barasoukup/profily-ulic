@@ -104,14 +104,16 @@ export function kerbsOnImage(st, o, road, mapRuns = [], edges = []) {
 // as the shortfall asks, towards the farther of OSM's reach and the model's own kerb on that side, the side with more room
 // moving more. Only with an explicit lanes tag and no width tag, never beside tram tracks or where a map bounds the kerbs.
 // ?off=lanesfit: as before.
-const LANE_FIT = 2.75; // m: a driving lane the tags are taken to need (OSM's residential lane, road-tags.js laneWidth)
+export const LANE_FIT = 2.75; // m: a driving lane the tags are taken to need (OSM's residential lane, road-tags.js laneWidth)
 const FACADE_KEEP = 1.5; // m of sidewalk left between a widened kerb and the facade
-export function fitLanes(k, { road, o, axis, aiRaw = null, mapBound = false }) {
+// divided: a carriageway of a divided street, where two tagged lanes are a proof too (Hasle Ringvej in Aarhus: 4.2 m for the two
+// lanes of one half, 7 m for the other's; the street database 25. 12. 2026). ?off=duallanes: as before.
+export function fitLanes(k, { road, o, axis, aiRaw = null, mapBound = false, divided = false }) {
   if (P.off?.has("lanesfit") || road.from !== "lanes" || road.rails || road.embeddedOnly || mapBound) return false;
   if (k.why.A === "mapa" || k.why.B === "mapa") return false;
   const extra = tagged(o.own.tags);
   // Two tagged lanes alone are no proof (Wiltz, Diekirch, Differdange: a 4.4 m road tagged lanes=2 went to 5.5 m and a shoulder).
-  if (road.lanes < 3 && !extra) return false;
+  if (road.lanes < (divided ? 2 : 3) && !extra) return false;
   const need = road.lanes * LANE_FIT + extra, short = need - (k.B - k.A);
   if (short <= 0.05) return false;
   const hard = limits(o, axis, { noAreas: true }), room = {};

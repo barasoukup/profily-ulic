@@ -37,9 +37,17 @@ function widePath(part, c, usual = WIDE_PATH[part.type].usual) {
   const rest = (a, b) => (b - a < 0.01 ? [] : [{ type: "sidewalk", s: a, e: b, source: part.source }]);
   return { s, e, before: rest(part.s, s), after: rest(e, part.e) };
 }
+// Of several ways of OSM in one wide surface the path for cyclists, when the first is a sidewalk they may not use (Hamer Street in
+// Auckland: the sidewalk and a shared path 4 m apart in 10.9 m of the estimate's sidewalk; the street database 25. 12. 2026): widePath
+// gives it its width, the rest stays a sidewalk. ?off=pathinwalk: the first way decides for all of it.
+function pathBeside(r, paths) {
+  if (ORTHO_P.off?.has("pathinwalk") || paths.length < 2 || r.e - r.s <= WIDE_PATH.shared_path.from || BIKE_OK.has(paths[0].way.tags.bicycle) || paths[0].way.tags.highway === "cycleway") return null;
+  return paths.find(({ way: { tags: t } }) => t.segregated !== "yes" && t.bicycle === "designated" && (t.highway !== "cycleway" || t.foot === "designated" || t.segregated === "no"));
+}
 export function sidewalkUse(r, cross, way, axisT, dir) {
   const plain = [{ type: "sidewalk", s: r.s, e: r.e, source: "dtm" }];
-  const c = cross.find((x) => x.t > r.s && x.t < r.e && ["footway", "path", "cycleway", "pedestrian"].includes(x.way.tags?.highway));
+  const paths = cross.filter((x) => x.t > r.s && x.t < r.e && ["footway", "path", "cycleway", "pedestrian"].includes(x.way.tags?.highway));
+  const c = pathBeside(r, paths) || paths[0];
   let t = c?.way.tags;
   if (!t) {
     const own = cross.find((x) => x.way.id === way.id);

@@ -1,6 +1,6 @@
 // Where a cut lies: the nearest street, a saved cut, dragging along a way, keeping away from ends and junctions.
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { MINOR, busOnly, isOnewayTags, isStreet } from "./tags.js";
+import { MINOR, busOnly, isOnewayTags, isStreet, levelTag } from "./tags.js";
 import { bboxOf, closestOnPolyline, inside, nearestOnLine } from "./geometry.js";
 import { crossings, dualPartner } from "./crossings.js";
 
@@ -15,7 +15,7 @@ const sameStreet = (a, b, loose) => a === b || (!!loose && looseName(a) === loos
 // Nearest street (highway way) to a point; minor ways only win when much closer.
 // name: the street the user searched for (an address on a corner, search/wien.js): a way of that name within 30 m wins.
 export function nearestStreet(osm, frame, p, name = null) {
-  let best = null;
+  let best = null, ground = null;
   const loose = name && looseName(name);
   for (const el of osm.elements || []) {
     if (!isStreet(el)) continue;
@@ -23,9 +23,19 @@ export function nearestStreet(osm, frame, p, name = null) {
     const c = closestOnPolyline(pts, p);
     const sidewalk = ["sidewalk", "crossing"].includes(el.tags.footway);
     const score = c.d + (sidewalk ? 25 : MINOR.has(el.tags.highway) ? 10 : 0) - (name && sameStreet(el.tags.name, name, loose) && c.d < 30 ? 30 : 0);
-    if (!best || score < best.score) best = { ...c, score, way: el, pts };
+    const hit = { ...c, score, way: el, pts };
+    if (!best || score < best.score) best = hit;
+    if (!MINOR.has(el.tags.highway) && !sidewalk && levelTag(el.tags) === 0 && !/^motorway/.test(el.tags.highway) && (!ground || score < ground.score)) ground = hit;
   }
-  return best;
+  return underViaduct(best, ground) ? ground : best;
+}
+// A motorway on a viaduct along a street: the street under it is the one meant (Footscray Road in Melbourne: the axis of the West
+// Gate Tunnel's viaduct is 4 m from the street's, the cut took the motorway; the street database 25. 12. 2026). Only where the
+// street's axis lies under the deck, and both run the same way. ?off=viaduct: the nearer.
+const UNDER_DECK = 8; // m
+function underViaduct(best, ground) {
+  if (ORTHO_P.off?.has("viaduct") || !best || !ground || !/^motorway/.test(best.way.tags.highway) || levelTag(best.way.tags) < 1) return false;
+  return Math.hypot(ground.point[0] - best.point[0], ground.point[1] - best.point[1]) < UNDER_DECK && Math.abs(best.dir[0] * ground.dir[0] + best.dir[1] * ground.dir[1]) > 0.94;
 }
 
 // A click on a promenade between the two carriageways of a street (Bára 27. 11. 2026, Unter den Linden in Berlin: the

@@ -172,6 +172,26 @@ function kerbTrack(segments, i, x, c) {
   }
   return false;
 }
+// ...and in the parking at the kerb, or no more than KERB_OFF beyond it: a track between the parked cars and the sidewalk, OSM's
+// line or the kerb is drawn a little off (Molesworth Street in Wellington; the street database 25. 12. 2026). Its width comes out of the sidewalk or paving the
+// estimate has there, with WALK_KEEPS left to walk. Not where a map measured that strip. ?off=parkedtrack: no track.
+const WALK_KEEPS = 1.5; // m
+function parkedTrack(segments, i, x, c) {
+  if (ORTHO_P.off?.has("parkedtrack") || c.tags.highway !== "cycleway") return false;
+  for (const step of [-1, 1]) {
+    // The parking the line lies in, or the one beside the strip it lies in.
+    const inside = segments[i].type === "parking", q = inside ? i : i - step, stall = segments[q], strip = segments[q + step];
+    if (stall?.type !== "parking" || !["sidewalk", "paved_area"].includes(strip?.type) || strip.source !== "estimate") continue;
+    const edge = step < 0 ? (inside ? x : x + segments[i].width) : (inside ? x + stall.width : x), out = step * (c.at - edge);
+    if (out < -stall.width || out > KERB_OFF || BIKE_PARTS.has(segments[q + 2 * step]?.type)) continue;
+    const told = parseFloat(String(c.tags.width || "").replace(",", ".")), width = round(told >= TRACK_LEAST ? told : c.tags.oneway === "yes" ? 2 : 2.5);
+    if (strip.width - width < WALK_KEEPS) continue;
+    strip.width = round(strip.width - width);
+    segments.splice(step < 0 ? q : q + 1, 0, { type: "cycle_track", width, source: "osm" });
+    return true;
+  }
+  return false;
+}
 export function carveCycleways(segments, cross = []) {
   let n = 0;
   for (const c of cross.filter((x) => isCycleWay(x.tags || {}))) {
@@ -181,6 +201,7 @@ export function carveCycleways(segments, cross = []) {
     const part = segments[i];
     if (part.type === "lane" && laneTrack(segments, i, x, c)) { n++; continue; }
     if (kerbTrack(segments, i, x, c)) { n++; continue; }
+    if (parkedTrack(segments, i, x, c)) { n++; continue; }
     // A strip a map calls parking at the kerb, with a separate cycle track of OSM running in it, is that track with its
     // buffer (a visitor's report of 14. 12. 2026, L Street in Washington: the planimetrics' 3 m of parking at the north kerb
     // are the protected cycle lane with its posts; OSM's highway=cycleway lies in it, the street tags cycleway:left=separate).

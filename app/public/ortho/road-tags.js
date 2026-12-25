@@ -1,4 +1,4 @@
-import { sameLevel } from "./osm-along.js";
+import { levelOf, sameLevel } from "./osm-along.js";
 import { P } from "./settings.js";
 
 // ---------- the carriageway OSM implies ----------
@@ -84,9 +84,15 @@ export function withRails(road, o) {
 // sidewalk's middle), short of a walking area OSM maps beside the street (its edge; not one under the axis or within
 // WALK_AREA_MIN of it: the street's own roadway mapped inside a plaza), halfway to a partner carriageway (ways of the
 // street's own level only); at most 25 m. ?off=osmpedarea: no walking areas.
+// A road of another level beside the street, seen on the image as well (Nelson Street in Auckland: the street on a ramp, layer=1,
+// a residential carriageway on the ground 13 m off; the model's roadway of 22 m held both and got a lane too many; the street
+// database 25. 12. 2026): the kerb lies halfway to it, but never within the street's own lanes (a road under a wide viaduct).
+// ?off=levelroads: only the roads of the street's level bound it.
+const besideOnImage = (w, o) => !P.off?.has("levelroads") && STREET.test(w.tags.highway || "") && !["service", "pedestrian"].includes(w.tags.highway) && !(w.tags.tunnel && w.tags.tunnel !== "no") && !w.tags.covered
+  && levelOf(w.tags) >= 0 && Math.abs(w.d[1]) / Math.hypot(...w.d) > ALONG_COS && Math.abs(w.t - o.own.t) > 4;
 const WALK_AREA_MIN = 2; // m from the axis: a narrower stretch is no room for a carriageway, so the area overlaps it
 export function limits(o, axis, { noAreas = false } = {}) {
-  const lim = { A: axis - 25, B: axis + 25 };
+  const lim = { A: axis - 25, B: axis + 25 }, ownHalf = osmRoad({ ...o.own, along: 1 }).w / 2;
   const near = (side, t, back = 0) => { if (side === "A" && t < axis && t + back > lim.A) lim.A = t + back; if (side === "B" && t > axis && t - back < lim.B) lim.B = t - back; };
   for (const side of ["A", "B"]) if (o.facade[side] !== null) near(side, o.facade[side]);
   if (!P.off?.has("osmpedarea") && !noAreas) for (const w of o.walks || []) {
@@ -95,7 +101,7 @@ export function limits(o, axis, { noAreas = false } = {}) {
     if (w.s > axis && w.s - axis >= WALK_AREA_MIN) near("B", w.s);
   }
   for (const w of o.ways) {
-    if (!sameLevel(w, o)) continue;
+    if (!sameLevel(w, o)) { if (besideOnImage(w, o)) near(w.t < axis ? "A" : "B", w.t < axis ? Math.min((w.t + axis) / 2, axis - ownHalf) : Math.max((w.t + axis) / 2, axis + ownHalf)); continue; }
     const hw = w.tags.highway, side = w.t < axis ? "A" : "B";
     if (hw === "footway" && w.tags.footway === "sidewalk") near(side, w.t, 0.75);
     if ((w.id === o.pairId || ["motorway", "trunk", "primary", "secondary", "tertiary"].includes(String(hw).replace("_link", "")) && w.tags.oneway === "yes") && Math.abs(w.t - axis) > 4) near(side, (w.t + axis) / 2);
@@ -105,6 +111,15 @@ export function limits(o, axis, { noAreas = false } = {}) {
   }
   return lim;
 }
+// Two carriageways of different names that are one road: the same number (ref) and class (Avenue Franklin Roosevelt and
+// Chaussée de La Hulpe in Brussels, both R22: on a municipal border each half has its own name; the street database 25. 12.
+// 2026). Only for two that run along each other, opposite ways, and are no ring round a square (Boulevard du
+// Midi and Boulevard Poincaré in Brussels, R20). ?off=refpair: only the same name.
+export const sameRoad = (a, b) => !P.off?.has("refpair") && !!a.tags.ref && a.tags.ref === b.tags.ref && a.tags.highway === b.tags.highway
+  && ![a, b].some((w) => ["circular", "roundabout"].includes(w.tags.junction));
+const driving = (w) => w.along * (w.tags.oneway === "-1" ? -1 : 1);
+export const otherHalf = (own, w) => sameRoad(own, w) && driving(w) !== driving(own) && Math.abs(w.d[1]) / Math.hypot(...w.d) > ALONG_COS;
+export const ALONG_COS = 0.94; // some 20° off the cut's street at most
 // The other carriageway of a street of two one-way ones (Suché mýto in Bratislava; Bára 16. 11. 2026): the nearest
 // one-way street way of the same level and name (unnamed: of the same class), 4 to 35 m from the clicked one. Its
 // kerbs are read as the clicked one's; the strip between them is a median.
@@ -112,7 +127,8 @@ export function partnerOf(o) {
   const own = o.own, tg = own.tags;
   if (!ONEWAY(tg)) return null;
   const same = (w) => (tg.name ? w.tags.name === tg.name : String(w.tags.highway).replace("_link", "") === String(tg.highway).replace("_link", ""));
-  const c = o.ways.filter((w) => STREET.test(w.tags.highway || "") && !w.tags.railway && ONEWAY(w.tags) && sameLevel(w, o) && same(w) && Math.abs(w.t - own.t) > 4 && Math.abs(w.t - own.t) < 35);
+  const beside = o.ways.filter((w) => STREET.test(w.tags.highway || "") && !w.tags.railway && ONEWAY(w.tags) && sameLevel(w, o) && Math.abs(w.t - own.t) > 4 && Math.abs(w.t - own.t) < 35);
+  const named = beside.filter(same), c = named.length ? named : beside.filter((w) => otherHalf(own, w));
   // Of the same class first (Bára 18. 11. 2026, Košická in Bratislava: the one-lane residential side road 8.5 m off
   // was taken for the other carriageway of the primary 9.9 m off, which then was left out).
   const cls = (w) => String(w.tags.highway).replace("_link", "");

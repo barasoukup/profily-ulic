@@ -15,6 +15,7 @@ import { orthoPatch } from "./lanes-ortho.js";
 import { flag } from "./flags.js";
 import { staleImport } from "./stale.js";
 import { dropLanes } from "./derive/directions.js";
+import { P } from "./ortho/settings.js";
 
 const HALF = 41.6, PX = 416, R = 6378137;
 const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
@@ -252,7 +253,10 @@ export function hatchMetres(cut, s, e) {
 // (below PARK_OFF in the 2.5 m at the kerb) goes back to the roadway. Parking the data put there stays.;
 // skip.old (?off=parkshare): the strip back to the lane beside it only, and the law's strip kept where the model sees
 // other cars (before 25. 11. 2026).
-export const PARK = { on: 0.4, off: 0.2, minW: 1.6, laneLeft: 2.75, road: 3 };
+// laneCounted: the least lane beside the model's cars where OSM counts the lanes (lanes=2 and more): Avenue de la Corse in
+// Marseille has 5.4 m between its rows of cars and lanes=2, the profile had one lane of 4 m and a shoulder (the street database
+// 25. 12. 2026). ?off=countedlanes: laneLeft there too.
+export const PARK = { on: 0.4, off: 0.2, minW: 1.6, laneLeft: 2.75, laneCounted: 2.5, road: 3 };
 const STRADDLE = { beyond: 2, walk: 0.9 }; // m: the most of a row beyond a measured kerb, the least sidewalk left beside it
 const ROADISH = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "tram_mixed", "tram_lane", "shoulder", "cycle_lane", "advisory_cycle_lane", "access_road", "parking"]);
 const KERBSIDE = new Set(["sidewalk", "paved_area", "green"]);
@@ -270,7 +274,7 @@ const PARK_KEYS = (side) => [`parking:${side}`, "parking:both", `parking:lane:${
   `parking:condition:${side}`, "parking:condition:both"];
 export function parkSkip(tags = {}, alongWay = true, data = false) {
   const tagged = (side) => PARK_KEYS(side).some((k) => tags[k] !== undefined);
-  return { all: !!data, hi: tagged(alongWay ? "left" : "right"), lo: tagged(alongWay ? "right" : "left") };
+  return { all: !!data, hi: tagged(alongWay ? "left" : "right"), lo: tagged(alongWay ? "right" : "left"), counted: !P.off?.has("countedlanes") && +tags.lanes >= 2 };
 }
 // In a surface map's roadway (skip.straddle): a row the model sees on both sides of the map's kerb stands half on the sidewalk,
 // when it leaves a way to walk there (Van Halewijnlaan in The Hague, a visitor's correction of 15. 12. 2026; ?off=kerbrow).
@@ -374,7 +378,7 @@ export function parkFromAi(result, pAt, skip = {}) {
       if (need > 0 && (!lanes.length || total - need < PARK.road - 1e-6)) continue;
       X.width = r2(X.width - fromX);
       if (need > 0) {
-        const n = Math.max(1, Math.min(lanes.length, Math.floor((total - need) / PARK.laneLeft + 1e-9))), each = r2((total - need) / n);
+        const n = Math.max(1, Math.min(lanes.length, Math.floor((total - need) / (skip.counted ? PARK.laneCounted : PARK.laneLeft) + 1e-9))), each = r2((total - need) / n);
         // The one lane left of a two-way run goes both ways; of a one-way carriageway's lanes (all one direction) it keeps
         // its direction (Bára 27. 11. 2026, Avenue de l'Europe in Amiens: the lane read "↑↓" and the sign pointed the wrong
         // way).

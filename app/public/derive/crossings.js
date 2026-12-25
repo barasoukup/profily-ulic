@@ -1,5 +1,6 @@
 // What the cut line crosses: OSM ways, technical-map lines and tracks; the other carriageway of a divided street.
 import { P as ORTHO_P } from "../ortho-osm.js";
+import { ALONG_COS, sameRoad } from "../ortho/road-tags.js";
 import { MINOR, busOnly, drivingDot, inTunnel, isOnewayTags, levelTag } from "./tags.js";
 import { segIntersect } from "./geometry.js";
 
@@ -66,10 +67,12 @@ export const OD_TREE = "od_strom", OD_ROW = "od_stromorad", OD_SECTION = "od_use
 export function dualPartner(cross, way, half) {
   const own = cross.find((c) => c.way.id === way.id);
   if (!own || !isOnewayTags(way.tags) || !way.tags.name) return null;
-  return cross
-    .filter((c) => c.way.id !== way.id && isOnewayTags(c.way.tags) && c.way.tags.name === way.tags.name && (!MINOR.has(c.way.tags.highway) || busOnly(c.way.tags)) &&
-      drivingDot(c, own) < 0 && Math.abs(c.t - own.t) < half)
+  // Of the same name; without one, the road's other half under another name (ortho/road-tags.js sameRoad).
+  const half2 = (same, dot = 0) => cross
+    .filter((c) => c.way.id !== way.id && isOnewayTags(c.way.tags) && same(c.way) && (!MINOR.has(c.way.tags.highway) || busOnly(c.way.tags)) &&
+      drivingDot(c, own) < dot && Math.abs(c.t - own.t) < half)
     // A bus-only carriageway only when no other is there (Evropská in Prague: the buses' ways on the tram belt are not
     // the street's other half).
     .sort((a, b) => busOnly(a.way.tags) - busOnly(b.way.tags) || Math.abs(a.t - own.t) - Math.abs(b.t - own.t))[0] || null;
+  return half2((w) => w.tags.name === way.tags.name) || half2((w) => sameRoad(way, w), -ALONG_COS);
 }

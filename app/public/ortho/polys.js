@@ -5,10 +5,11 @@ import { offDecks } from "./bridges.js";
 import { TRACK_HALF, heavyRail, railHalf, railTracks } from "./rail.js";
 import { ONEWAY, OSM_CYCLEWAY, OSM_SHARED, OSM_SIDEWALK, STREET, num, osmRoad, partnerOf, withRails } from "./road-tags.js";
 import { P } from "./settings.js";
-import { fitLanes, kerbsOnImage } from "./kerbs.js";
+import { LANE_FIT, fitLanes, kerbsOnImage } from "./kerbs.js";
 import { ALONG, GREEN_AREA } from "./measures.js";
 import { houseSources } from "./estimate-info.js";
 import { DECK_MIN, findSideEnds, capAtDecks, addRailBeds } from "./polys-ends.js";
+import { addFurtherRoads } from "./further-roads.js";
 import { readyRest, addSidewalks, addNearThings, addBackground } from "./polys-sides.js";
 
 const CROWN = 4;
@@ -56,6 +57,7 @@ function canopyMask(st, osm, tu) {
 export function orthoOsmPolys({ osm, frame, dir, way, st, mapRuns = [], edges = [], widths = [], areas = [], symbols = [], ai = null, aiSurf = null, decks = null, stretch = null }) {
   const cx = openCut({ osm, frame, dir, way, st, mapRuns, edges, widths, areas, symbols, ai, aiSurf, decks, stretch });
   if (!cx || !findKerbs(cx)) return null;
+  addFurtherRoads(cx);
   startPolys(cx);
   addOsmSidewalks(cx);
   addOsmCycleTracks(cx);
@@ -117,6 +119,15 @@ function openCut({ osm, frame, dir, way, st, mapRuns, edges, widths, areas, symb
 const TWO_CARS = 4; // m
 const tooNarrow = (width, tags, k) => !P.off?.has("narrowmodel") && width < TWO_CARS && !ONEWAY(tags) && +tags.lanes >= 2 && k.B - k.A >= 2 * 2.5;
 
+// Whether the tagged lanes of a half of a divided street fit about its axis beside every other carriageway: only then a half
+// read too narrow for its two lanes is widened (kerbs.js fitLanes). Carriageways whose axes OSM draws nearer (Blumauerstraße in
+// Linz 4.6 m, where they part before a junction; Obere Augartenstraße in Vienna 3.6 m) would take each other's lanes.
+// BETWEEN: m for what lies between them (Makariou III in Limassol, 4.4 m: the widened halves took its median).
+// ?off=duallanes: only from three lanes on, the clicked half alone.
+const BETWEEN = 1;
+const roomBeside = (w, o) => !P.off?.has("duallanes") && [...o.ways, o.own].every((x) => x === w || x.tags.railway || x.tags.highway === "service" || !STREET.test(x.tags.highway || "")
+  || !sameLevel(x, o) || Math.abs(x.t - w.t) >= ((osmRoad(x).lanes + osmRoad(w).lanes) * LANE_FIT) / 2 + BETWEEN);
+
 // The kerbs of the clicked carriageway (read on the image, or the model's, within OSM's limits) and of the other carriageway
 // of the street. false: no kerbs to make a street of.
 function findKerbs(cx) {
@@ -128,7 +139,7 @@ function findKerbs(cx) {
     if (B - A >= 2 && A < o.own.t && o.own.t < B && !tooNarrow(B - A, o.own.tags, k)) { k.A = A; k.B = B; k.why = { A: "ai", B: "ai" }; k.image = true; }
   }
   if (!Number.isFinite(k.A) || !Number.isFinite(k.B) || k.B - k.A < 2) return false;
-  fitLanes(k, { road, o, axis: o.own.t, aiRaw: byAi, mapBound: mapRuns.length > 0 });
+  fitLanes(k, { road, o, axis: o.own.t, aiRaw: byAi, mapBound: mapRuns.length > 0, divided: !!pair && roomBeside(o.own, o) });
   // No kerb across a track: with trams in the roadway it reaches at least as far as withRails says.
   if (road.embeddedOnly) { k.A = Math.min(k.A, o.own.t - road.reach.A); k.B = Math.max(k.B, o.own.t + road.reach.B); }
   // The other carriageway, its side (pSide) and the clicked one's kerb towards it.
@@ -137,11 +148,15 @@ function findKerbs(cx) {
     const o2 = { ...o, own: pair, ways: [...o.ways.filter((w) => w !== pair), o.own], pairId: o.own.id, pairT: o.own.t };
     road2 = withRails(mapWidth(osmRoad(pair), pair.t), o2);
     k2 = kerbsOnImage(st, o2, road2, mapRuns, edgeT);
+    if (roomBeside(pair, o) && Number.isFinite(k2.A) && Number.isFinite(k2.B)) fitLanes(k2, { road: road2, o: o2, axis: pair.t, mapBound: mapRuns.length > 0, divided: true });
     pSide = pair.t < o.own.t ? "A" : "B";
     const inner = k2[pSide === "A" ? "B" : "A"];
     if (!Number.isFinite(k2.A) || !Number.isFinite(k2.B) || k2.B - k2.A < 2 || (pSide === "A" ? inner > k.A : inner < k.B)) k2 = null;
   }
-  Object.assign(cx, { road, k, k2, road2, pSide });
+  // The outermost carriageway of the street on each side: its kerb, its axis and its road (further-roads.js may add one beyond).
+  const outer = {};
+  for (const side of ["A", "B"]) outer[side] = k2 && side === pSide ? { kerb: k2[side], t: pair.t, road: road2 } : { kerb: k[side], t: o.own.t, road, own: true };
+  Object.assign(cx, { road, k, k2, road2, pSide, outer });
   return true;
 }
 
@@ -155,6 +170,7 @@ function startPolys(cx) {
   const rect = (code, label, s, e) => { const ring = [xy(s, -ALONG), xy(e, -ALONG), xy(e, ALONG), xy(s, ALONG), xy(s, -ALONG)]; return { code, label, guess: true, orthoOsm: true, rings: [ring], bbox: bboxOf(ring) }; };
   const polys = [rect(701, "vozovka (ortofoto a OSM)", k.A, k.B)];
   if (k2) polys.push(rect(701, "vozovka (ortofoto a OSM)", k2.A, k2.B));
+  for (const f of cx.further) polys.push(rect(701, "vozovka (ortofoto a OSM)", f.A, f.B));
   // The sidewalk under a roof's outline (osm-along.js walkUnderRoof) comes before the house that covers it.
   for (const [s, e] of Object.values(o.roofWalk || {})) polys.push(rect(702, "chodník pod přesahem střechy (OSM)", Math.min(s, e), Math.max(s, e)));
   for (const { el } of o.outlines) {
@@ -168,10 +184,10 @@ function startPolys(cx) {
 // green (Bára: Štúrova in Nitra, ZBGIS's lawns up to the houses over the sidewalks). Between the map's lines around
 // it (within 3 m; outwards the house within 4 m), else 2 m about its line. P.off "osmwalk": off (the A/B).
 function addOsmSidewalks(cx) {
-  const { o, edgeT, k, k2, pSide, rect, polys } = cx;
+  const { o, edgeT, outer, rect, polys } = cx;
   for (const [side, sg] of [["A", -1], ["B", 1]]) {
     if (P.off?.has("osmwalk")) break;
-    const out = k2 && side === pSide, kerb = out ? k2[side] : k[side], f = o.facade[side];
+    const kerb = outer[side].kerb, f = o.facade[side];
     for (const w of o.ways.filter((x) => OSM_SIDEWALK(x.tags) && sameLevel(x, o) && sg * (x.t - kerb) > 0.5 && (f === null || sg * (f - x.t) > 0.3))) {
       // Its outer side: a line of the map, else the house within 4 m (a sidewalk along the house), else 1 m.
       const houseNear = f !== null && Math.abs(f - w.t) < 4 ? f : null;
@@ -189,9 +205,9 @@ function addOsmSidewalks(cx) {
 // about its line, within the map's lines around it, never over the roadway or past the house. Before the sidewalks'
 // stretches below, so it wins where both would be.
 function addOsmCycleTracks(cx) {
-  const { o, edgeT, k, k2, pSide, rect, polys } = cx;
+  const { o, edgeT, outer, rect, polys } = cx;
   for (const [side, sg] of [["A", -1], ["B", 1]]) {
-    const out = k2 && side === pSide, kerb = out ? k2[side] : k[side], f = o.facade[side];
+    const kerb = outer[side].kerb, f = o.facade[side];
     for (const w of o.ways.filter((x) => OSM_CYCLEWAY(x.tags) && sameLevel(x, o) && sg * (x.t - kerb) > 0.5 && (f === null || sg * (f - x.t) > 0.3))) {
       const width = num(w.tags.width) || (["yes", "-1"].includes(OSM_SHARED(w.tags) ? w.tags["oneway:bicycle"] ?? w.tags.oneway : w.tags.oneway) ? 2 : 2.5);
       const lo = edgeT.filter((t) => t < w.t - 0.3 && t > w.t - width / 2 - 0.5).at(-1) ?? w.t - width / 2;
@@ -215,10 +231,10 @@ function addOsmCycleTracks(cx) {
 // before OSM's green (a plaza in a park is paved). ?off=osmpedarea: as before.
 function addOsmWalkAreas(cx) {
   if (P.off?.has("osmpedarea")) return;
-  const { o, k, k2, pSide, rect, polys } = cx;
+  const { o, outer, rect, polys } = cx;
   for (const w of o.walks) {
     for (const [side, sg] of [["A", -1], ["B", 1]]) {
-      const out = k2 && side === pSide, kerb = out ? k2[side] : k[side], f = o.facade[side];
+      const kerb = outer[side].kerb, f = o.facade[side];
       const [a, b] = sg < 0 ? [Math.max(w.s, f ?? -Infinity), Math.min(w.e, kerb)] : [Math.max(w.s, kerb), Math.min(w.e, f ?? Infinity)];
       if (b - a >= WALK_AREA_PART) polys.push(rect(702, "pěší plocha (OSM)", a, b));
     }
@@ -266,11 +282,11 @@ function addOsmGreens(cx) {
   cx.overGround = overGround;
 }
 
-// The median between the two carriageways: greenery where the image is mostly green, else a paved strip.
+// The medians between the carriageways: greenery where the image is mostly green, else a paved strip.
 function addMedian(cx) {
   const { o, k, k2, pSide, rect, polys } = cx;
-  if (k2) {
-    const [a, b] = pSide === "A" ? [k2.B, k.A] : [k.B, k2.A];
+  const gaps = k2 ? [pSide === "A" ? [k2.B, k.A] : [k.B, k2.A]] : [];
+  for (const [a, b] of [...gaps, ...cx.further.map((f) => f.gap)]) {
     if (b - a >= 0.3) {
       // Tram tracks of OSM in it: the street's tram bed (as MTVU's 705: derive.js makes its tracks).
       let rails = o.ways.filter((w) => w.tags.railway === "tram" && sameLevel(w, o) && w.t > a && w.t < b);

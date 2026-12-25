@@ -20,12 +20,12 @@ const LAST_WALK = 15, LAST_NONE = 2; // m: the next thing of the street at most 
 // Where the carriageway OSM says ends on a side (its lanes' width about the axis): a track beyond it is no embedded one,
 // whatever kerb the image found (the track's bed reads as roadway on it).
 export function findSideEnds(cx) {
-  const { stretch, tu, o, pair, road, k, k2, road2, pSide } = cx;
-  const edgeOf = (side) => { const out = k2 && side === pSide; return (out ? pair.t : o.own.t) + (side === "A" ? -1 : 1) * (out ? road2 : road).reach[side]; };
+  const { stretch, tu, o, outer } = cx;
+  const edgeOf = (side) => outer[side].t + (side === "A" ? -1 : 1) * outer[side].road.reach[side];
   const ends = { A: null, B: null }, hard = { A: null, B: null }, chain = { A: [], B: [] }, reached = { A: null, B: null };
   for (const [side, sg] of [["A", -1], ["B", 1]]) {
     if (o.facade[side] !== null) continue;
-    const kerbT = (k2 && side === pSide ? k2 : k)[side];
+    const kerbT = outer[side].kerb;
     const cand = [
       ...o.ways.filter((w) => sameLevel(w, o) && (w.tags.highway === "steps" || ["fence", "wall", "retaining_wall", "city_wall"].includes(w.tags.barrier))).map((w) => w.t),
       // A fenced green area's edge (barrier on the area; tools/build_osm_tiles.mjs keeps it), not where a tile cut it.
@@ -76,12 +76,12 @@ export function findSideEnds(cx) {
 // street's own last part) stays soft, only never past the deck (cap). A road of another name on the next deck (a
 // motorway's slip road beside N579a, e-12) is not the street's.
 export function capAtDecks(cx) {
-  const { decks, o, k, k2, pSide, overGround, ends } = cx;
+  const { decks, o, outer, overGround, ends } = cx;
   const own = o.own.tags;
   const sameStreet = (w) => STREET.test(w.tags.highway || "") && sameLevel(w, o) && Math.abs(w.t - o.own.t) < 40 &&
     ((own.name && w.tags.name === own.name) || (own.ref && w.tags.ref === own.ref) || ((!own.name || !w.tags.name) && w.tags.highway === own.highway && ONEWAY(w.tags) && ONEWAY(own)));
   if (decks && overGround) for (const [side, sg] of [["A", -1], ["B", 1]]) {
-    const kerbT = (k2 && side === pSide ? k2 : k)[side];
+    const kerbT = outer[side].kerb;
     let d = deckAt(decks, kerbT, 0.3);
     if (!d) continue;
     for (const w of o.ways.filter((x) => sg * (x.t - kerbT) > 0 && sg * (x.t - kerbT) <= TWIN_DECK && sameStreet(x))) {
@@ -100,10 +100,10 @@ export function capAtDecks(cx) {
 // carriageway (the bed of gravel reads as roadway on the image, and the sidewalk and the rest come after it). On a
 // side with a house up to it; the side without one has its tracks in chain (the end of the side reaches them).
 export function addRailBeds(cx) {
-  const { o, k, k2, pSide, rect, polys, edgeOf } = cx;
+  const { o, outer, rect, polys, edgeOf } = cx;
   if (!P.off?.has("railway")) for (const [side, sg] of [["A", -1], ["B", 1]]) {
-    const out = k2 && side === pSide, kerb = out ? k2[side] : k[side], f = o.facade[side];
-    if (out) continue;
+    const kerb = outer[side].kerb, f = o.facade[side];
+    if (!outer[side].own) continue;
     const all = o.ways.filter((w) => heavyRail(w, o) && sg * (w.t - edgeOf(side)) > 0.3 && sg * (w.t - o.own.t) < 40);
     const tracks = railTracks(all).sort((a, b) => sg * (a.t - b.t));
     const beds = [];

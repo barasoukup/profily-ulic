@@ -393,3 +393,29 @@ směr jediného pruhu; chybějící pruh dostaly zpět Largo das Palmeiras (Lisa
 (u Charleroi) a Dlhý rad (Bardejov). První podoba `shoulderlane` (pruhy podle pravidel vždy) byla v Salcburku horší, proto
 změřená šířka. `kerbtrack` a `mediantrack` ve vzorcích nic nezměnily, ověřené jsou jen na příkladech. Regrese proti MTVU
 Prahy a Brna beze změny (model obrub v ní neběží).
+
+**Další vozovky a počet pruhů, druhá várka z Databáze řešení ulic (25. 12. 2026).** Platí ve všech státech, každá má vypínač:
+- Protější vozovka dělené ulice se pozná i pod jiným jménem, když má stejné číslo silnice (`ref`), stejnou třídu a jede opačně
+  (Brusel, Franklin Roosevelt a Chaussée de La Hulpe, R22; `?off=refpair`, `ortho/road-tags.js` `sameRoad`).
+- Odhad kreslí i třetí a další jednosměrnou vozovku téže ulice, ne sjezdy `_link` (Katovice, Chorzowska; `?off=furtherroads`,
+  `ortho/further-roads.js`). Dřív jen jednu další, ostatní byly zpevněná plocha.
+- Vlámská mapa GRB: pás za čarou okraje vozovky, ve kterém leží osa jednosměrné vozovky ulice, je vozovka (Antverpy,
+  Groenendaallaan; `?off=grbroads`).
+- Obrubu omezí i souběžná silnice jiné úrovně, která je na snímku vidět, nikdy ne uvnitř vlastních pruhů ulice (Auckland,
+  Nelson Street: 22 m a pět pruhů místo čtyř; `?off=levelroads`).
+- Vedle aut z modelu stačí pruhu 2,5 m (jinak 2,75), když OSM počítá dva pruhy a víc (Marseille, Avenue de la Corse;
+  `?off=countedlanes`).
+- Polovina dělené ulice, užší než její dva pruhy z OSM, se rozšíří na 2,75 m na pruh (Aarhus, Hasle Ringvej). Jen kde se pruhy
+  všech vozovek kolem svých os vejdou: Blumauerstraße v Linci (osy 4,6 m od sebe) jinak dostala tři pruhy jedním směrem
+  (`?off=duallanes`).
+- Ve chodníku přes 8 m, kde OSM vede chodník a vedle něj společnou stezku, je stezka vlastní část (Auckland, Hamer Street;
+  `?off=pathinwalk`).
+- Samostatná cyklostezka OSM ve stání u obruby nebo do 1,5 m za ním leží mezi stáním a chodníkem, šířku jí dá odhadnutý
+  chodník (Wellington, Molesworth Street; `?off=parkedtrack`). Na ortofotu tam stání u stezky není, v OSM ale zapsané je.
+- Klik na dálnici na estakádě, pod kterou do 8 m vede souběžná ulice, patří ulici, a pruhy dvou cest nad sebou se nesčítají
+  (Melbourne, Footscray Road pod West Gate Tunnel; `?off=viaduct`).
+
+Měření: `sample`, `sample-cz`, `sample-states`, `sample-more`, 15 z 1480 řezů jinak, řezy ČR žádný; regrese proti MTVU Prahy a Brna
+beze změny. Nejvíc řezů mění `countedlanes` (druhý pruh místo širokého pruhu s krajnicí); u jednosměrek mezi auty
+(Varšava, Emilii Plater; Lutych, Quai de la Boverie) se z ortofota nedá poznat, zda se tam jezdí ve dvou pruzích. Cestou vyřazeno, co
+zhoršovalo: spojení dvou stran kruhového náměstí (Brusel, R20) a rozšíření vozovek s osami blízko u sebe (Linec, Limassol).

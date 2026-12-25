@@ -44,6 +44,16 @@ Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí.
   uvnitř chodníku 10,9 m.
 - Neplatí: Niestachowska, Poznaň (řez má 3 + 3) a Dąbrowského, Řešov (2 + 4), obojí jako OSM.
 
+**Opraveno 25. 12. 2026, všech 9 potvrzených** (`docs/profile-derivation.md`, konec; testy `tests/other-carriageways.test.js`):
+~~Groenendaallaan~~ (`grbroads`), ~~Franklin Roosevelt~~ (`refpair`), ~~Chorzowska~~ (`furtherroads`), ~~Avenue de la Corse~~
+(`countedlanes`), ~~Nelson Street~~ (`levelroads`), ~~Hasle Ringvej~~ (`duallanes`), ~~Molesworth Street~~ (`parkedtrack`),
+~~Hamer Street~~ (`pathinwalk`), ~~Footscray Road~~ (`viaduct`). Zbývá:
+- Molesworth Street: vpravo je v řezu dál stání 2 m podle značky OSM (`parking:both=lane`); na ortofotu tam u stezky auta nestojí.
+- Tam, kde jsou osy obou vozovek blíž, než potřebují jejich pruhy (před křižovatkou: Linec, Blumauerstraße, 4,6 m), směry a
+  počty pruhů dál nesedí; `duallanes` se tam schválně neuplatní.
+- Kontrolní sada (`evaluation/lib/control.mjs`) hlásí 2 změněné řezy ze 47 (Podbabská, Prokopa Veľkého) i s těmito opravami
+  vypnutými: starší změna, uložený stav neobnoven.
+
 ## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
 
 Zdroj: `~/Street database countries-2/docs/profily-input-errors.md`. 1360 posouzených ulic (FI, ES, PT, IT, SI, EE, LT),
