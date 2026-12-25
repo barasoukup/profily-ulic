@@ -54,6 +54,15 @@ Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí.
 - Kontrolní sada (`evaluation/lib/control.mjs`) hlásí 2 změněné řezy ze 47 (Podbabská, Prokopa Veľkého) i s těmito opravami
   vypnutými: starší změna, uložený stav neobnoven.
 
+**59 řezů dál od `lanes` v OSM po `57f7ae8b`** (podnět databáze, 25. 12. 2026; seznam v jejím `docs/cuts-recompute-57f7.md`).
+Všech 59 spočteno v Node dnešním kódem s devíti opravami a bez nich: 47 stejně, opravy mění 12. Starý stav databáze je z 16 různých
+verzí (nejčastěji `aeaca1a0`, 17. 12.), takže těch 47 změnilo něco dřívějšího; příčina nezjištěna. Neopraveno, k prověření:
+- `countedlanes`: Brostykkevej (55.637846,12.480122), obousměrná s `lanes=2`, dostala 1+2 pruhy místo 1+1.
+- `furtherroads`: Sølvgade (55.689185,12.574893 a 55.689346,12.574576), stejnojmenná vozovka odbočující o 18–19° se bere jako
+  další souběžná: zmizel pruh, v druhém řezu chodník vpravo. Legnicka (51.113025,17.007217): pruhy 2,38 a 4,00 místo 3,47 a 3,59.
+- `duallanes`: Rødovre Parkvej (55.680611,12.452858), OSM 1+3, řez 2+2 (bez opravy 1+1).
+- U 19 z 59 dává Node jiný počet pruhů než jejich běh v prohlížeči nad stejným bodem (u některých i jiný azimut); příčina nezjištěna.
+
 ## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
 
 Zdroj: `~/Street database countries-2/docs/profily-input-errors.md`. 1360 posouzených ulic (FI, ES, PT, IT, SI, EE, LT),
