@@ -356,6 +356,10 @@ jinak je od 1 m krajnice a užší se přidá k sousedovi (koleje, pruh, dělic�
 a obrubou nebo stáním zbývá méně než 3 m, je zbytek cyklopruh (u stání 1,75 m), co přebývá, patří ke kolejím a auta jedou po nich
 (tramvaj v pruhu: Brno, Údolní po přeznačení 2026). Jen obousměrné ulice.
 
+**Poloha kolejí v pruhu (Bára 26. 12. 2026, `?off=railplace`, `derive/rail-places.js`):** kde díl s kolejí tvoří zčásti kolej a zčásti
+volné místo, kreslí se kolejnice i tramvaj v ose koleje (technická mapa, jinak OSM), ne ve středu dílu; `rail` = metry od středu dílu.
+Díly a šířky se nemění. Více kolejí v jednom dílu zůstává uprostřed.
+
 **Stezky přes ulici a dělené stezky (9. 12. 2026, hlášení Databáze řešení):** cyklostezka, která se k ulici připojuje nebo ji
 kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod; kde na ulici volné místo není (krátký úsek mezi křižovatkami),
 klik na přechod nebo stezku se posune jen na nejbližší místo mimo ně, ne na „nejvolnější“ (Amsterdam, Prinses Irenestraat:

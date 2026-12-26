@@ -1117,6 +1117,7 @@
  "types.merge": "becsatlakozás",
  "types.onSidewalk": "a járdán",
  "types.ordinary": "szokásos",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Vendéglátóterasz",
  "types.overheadLinePole": "Felsővezeték-tartó oszlop",
  "types.parklet": "Parklet",

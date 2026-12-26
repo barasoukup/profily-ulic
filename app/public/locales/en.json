@@ -1117,6 +1117,7 @@
  "types.merge": "merge",
  "types.onSidewalk": "on the pavement",
  "types.ordinary": "ordinary",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Outdoor seating",
  "types.overheadLinePole": "Overhead line pole",
  "types.parklet": "Parklet",

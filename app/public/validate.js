@@ -62,6 +62,9 @@ export function cleanProfile(p, what = "profil") {
     if ("bed" in s && !(s.bed in TRAM_BEDS)) delete s.bed;
     if ("narrow" in s && !(s.narrow === true && s.type === "railway")) delete s.narrow;
     if ("bay" in s && !(s.bay === true && s.type === "bus")) delete s.bay; // a stop's bay (derive/bus-bay.js)
+    // Where the rails lie, metres from the part's middle (derive/rail-places.js).
+    if ("rail" in s && !num(s.rail, -100, 100)) delete s.rail;
+    if ("deadRails" in s && !(Array.isArray(s.deadRails) && s.deadRails.length <= 12 && s.deadRails.every((x) => num(x, -100, 100)))) delete s.deadRails;
     for (const k of ["withBus", "bedGuess"]) if (k in s && s[k] !== true) delete s[k];
     if ("permeable" in s && s.permeable !== true && !Object.hasOwn(LOOSE, s.permeable)) delete s.permeable;
     // A rainwater object under the part (types.js HDV_UNDER), a known one on a part that may have it.
@@ -119,7 +122,7 @@ const FIELD_TYPES = {
   bed: Object.keys(TYPES).filter((k) => TYPES[k].bed), bedGuess: Object.keys(TYPES).filter((k) => TYPES[k].bed),
   narrow: ["railway"],
   zone: [...ZONE_LANES],
-  withBus: Object.keys(TYPES).filter((k) => TYPES[k].tracks), trolley: LANES, wires: LANES, roadClass: LANES,
+  withBus: Object.keys(TYPES).filter((k) => TYPES[k].tracks), rail: Object.keys(TYPES).filter((k) => TYPES[k].tracks), trolley: LANES, wires: LANES, roadClass: LANES,
   under: UNDER_TYPES, underSize: UNDER_TYPES, permeable: PERMEABLE_TYPES,
 };
 // Gives a part a new type and drops the settings that do not belong to it; a directional type gets a direction.

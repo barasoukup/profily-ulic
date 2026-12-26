@@ -1117,6 +1117,7 @@
  "types.merge": "Einfädeln",
  "types.onSidewalk": "auf dem Gehweg",
  "types.ordinary": "Standard",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Außengastronomie",
  "types.overheadLinePole": "Fahrleitungsmast",
  "types.parklet": "Parklet",

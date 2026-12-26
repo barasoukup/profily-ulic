@@ -1117,6 +1117,7 @@
  "types.merge": "immissione",
  "types.onSidewalk": "sul marciapiede",
  "types.ordinary": "standard",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Dehors",
  "types.overheadLinePole": "Palo della linea aerea",
  "types.parklet": "Parklet",

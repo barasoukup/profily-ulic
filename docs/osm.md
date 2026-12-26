@@ -39,6 +39,12 @@ zahrádky a hřbitovy** se rozřežou po dlaždicích (každá dlaždice má sv�
 vede silnice. Pražský výřez: 88 → 116 MB (+32 %), celá ČR 0,84 → 1,39 GB (domy bez výšky 279 MB, zeleň 236 MB):
 přes limit GitHub Pages 1 GB, proto se čeká na dlaždice na Cloudflare R2 (Bára 15. 11. 2026: zatím nepushovat).
 
+**Tramvajové koleje mimo provoz** (Bára 26. 12. 2026: kreslit, bez tramvaje, s popiskem; Krakov, Królewska; `?off=deadtram`):
+`railway=disused` s `disused=tram` nebo `disused:railway=tram` je v dlaždicích `railway=tram` s `disused=yes`, v aplikaci prvek druhu
+`deadtram` (`gis.js`), takže díly ulice nemění. Kolejnice se jen zapíšou do povrchu dílu, kde leží (`deadRails`, `derive/rail-places.js`), a díl
+má v popisku „koleje mimo provoz“. Projeví se až po nové stavbě dlaždic státu (workflow OSM tiles); aplikaci nasadit dřív než dlaždice,
+stará by tam kreslila tramvaj.
+
 Na webu (Bára 15. 11. 2026) jsou dlaždice každého státu (ČR, Slovensko) zabalené do jednoho souboru
 (`tools/pack_osm_tiles.mjs`, formát v `app/public/osmpack.js`: slovník tagů, krátký zápis prvků, každá dlaždice
 zvlášť gzip, dvouúrovňový index) a aplikace z něj čte jen potřebné kousky přes HTTP Range. Soubory leží na

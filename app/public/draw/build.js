@@ -14,7 +14,7 @@ import { drawZone } from "./zones.js";
 import { bloom, castFor, driver, rider, walker } from "./cast.js";
 import { edgeHeight, facades } from "./buildings/form.js";
 import { edgeInfo } from "./buildings/info.js";
-import { spanPlan, spanWire, tramSprite, WIRE_H, wiredLanes } from "./overhead.js";
+import { railX, spanPlan, spanWire, tramSprite, WIRE_H, wiredLanes } from "./overhead.js";
 
 const SIGN_SIZE = 125; // traffic signs under the labels in an export: width of a basic sign (cm)
 
@@ -157,8 +157,9 @@ function drawSegment(hs) {
   }
   // Hatching (V 13) read on the orthophoto: oblique stripes of paint in the top layer of the roadway.
   if (s.hatched) for (let hx = x + 6; hx + 30 <= x + w - 4; hx += 40) el("polygon", { class: "hatch", points: `${hx},${top} ${hx + 16},${top} ${hx + 30},${top + 36} ${hx + 14},${top + 36}`, fill: "#f2f0ea", "fill-opacity": 0.8 }, g);
+  for (const dx of s.deadRails || []) if (Math.abs(dx * 100) <= w / 2 - 6) el("rect", { x: cx + dx * 100 - 6, y: top - 6, width: 12, height: 8, fill: "#3d3b36" }, g);
   if (t.tracks) {
-    for (const dx of [-72, 72]) el("rect", { x: cx + dx - 6, y: top - 6, width: 12, height: 8, fill: "#3d3b36" }, g);
+    for (const dx of [-72, 72]) el("rect", { x: railX(s, x) + dx - 6, y: top - 6, width: 12, height: 8, fill: "#3d3b36" }, g);
   }
   Object.assign(hs, { cx, forward, g, half, i, kerbLeft, s, segs, t, top, total, w, x });
   drawSegmentSprites(hs);
@@ -310,7 +311,7 @@ function drawSegmentSprites(hs) {
   } else if (t.sprite === "car" && w >= 180) {
     sprite(g, driver(forward, w, s.type), cx, top);
   } else if (t.sprite === "streetcar" && w >= 240) {
-    tramSprite(g, forward ? "streetcar-outbound" : "streetcar-inbound", cx, top - 2);
+    tramSprite(g, forward ? "streetcar-outbound" : "streetcar-inbound", railX(s, x), top - 2);
   } else if (t.sprite === "bus" && w >= 250) {
     // Under trolley wires a trolleybus, where the city's illustrations have one (else the bus).
     const trolley = s.trolley && cityArt() && CITY_ART[artKey()]?.["trolleybus-inbound"];
@@ -383,6 +384,7 @@ function drawSegmentLabels(hs) {
       : s.type === "sharrow_lane" ? `${TYPES.lane.label}${s.dir ? (forward ? " ↑" : " ↓") : ""}, ${tr("profile.cycleSymbols")}${contra ? (s.bikeDir === "backward" ? " ↓" : " ↑") : ""}`
       : partLabel(s) + (t.directional && s.dir ? (forward ? " ↑" : " ↓") : s.type === "lane" ? (paired ? (forward ? " ↑" : " ↓") : " ↑↓") : "") +
         (contra ? `, ${tr("common.cyclists")} ${s.bikeDir === "backward" ? "↓" : "↑"}` : "");
+    if (s.deadRails?.length > 1) label += `, ${tr("types.outOfService")}`;
     // Trees between the stalls are named with the parking (Bára).
     if (s.type === "parking" && s.items?.some((it) => it.kind === "tree")) label += tr("profile.trees");
     // What lies under it (rainwater, types.js HDV_UNDER) and permeable paving, in the name.

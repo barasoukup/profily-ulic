@@ -1117,6 +1117,7 @@
  "types.merge": "pripojenie",
  "types.onSidewalk": "na chodníku",
  "types.ordinary": "bežný",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Letná terasa",
  "types.overheadLinePole": "Stĺp trakčného vedenia",
  "types.parklet": "Parklet",

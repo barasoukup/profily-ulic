@@ -1117,6 +1117,7 @@
  "types.merge": "fletning",
  "types.onSidewalk": "på fortovet",
  "types.ordinary": "almindelig",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Udeservering",
  "types.overheadLinePole": "Køreledningsmast",
  "types.parklet": "Parklet",

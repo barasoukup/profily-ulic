@@ -1117,6 +1117,7 @@
  "types.merge": "invoegen",
  "types.onSidewalk": "op het trottoir",
  "types.ordinary": "standaard",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Terras",
  "types.overheadLinePole": "Bovenleidingmast",
  "types.parklet": "Parklet",

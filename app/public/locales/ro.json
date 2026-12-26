@@ -1117,6 +1117,7 @@
  "types.merge": "rabatere",
  "types.onSidewalk": "pe trotuar",
  "types.ordinary": "obișnuit",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Terasă",
  "types.overheadLinePole": "Stâlp al liniei de contact",
  "types.parklet": "Parklet",

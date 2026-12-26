@@ -1117,6 +1117,7 @@
  "types.merge": "liittyminen",
  "types.onSidewalk": "jalkakäytävällä",
  "types.ordinary": "tavallinen",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Terassi",
  "types.overheadLinePole": "Ajojohdinpylväs",
  "types.parklet": "Parklet",

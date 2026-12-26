@@ -1117,6 +1117,7 @@
  "types.merge": "għaqda",
  "types.onSidewalk": "fuq il-bankina",
  "types.ordinary": "standard",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Imwejjed ta' barra",
  "types.overheadLinePole": "Arblu tal-linja ta' fuq",
  "types.parklet": "Parklet",

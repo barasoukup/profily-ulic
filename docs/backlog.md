@@ -77,12 +77,24 @@ CZ-0105 Mariánské hradby dnešní kód kreslí správně; GB-0006 není řez P
   Údolní je od roku 2026 přeznačená (Google Street View 8/2026, ukázala Bára): stání z městských dat po obou stranách je správně,
   zastaralé jsou OSM, naše ortofoto a fotky z let 2023 a 2024. OSM v obou ulicích by stálo za opravu.
 - **Bern, Erlachstrasse** (46.951938,7.431584): stání na severní straně na ortofotu je, v OSM není, model ho v bodě řezu nenašel.
-- **Krakov, Królewska** (50.074051,19.911025): koleje jsou v OSM od 22. 12. 2026 `railway=disused`, `disused=tram` (mimo provoz, na ortofotu
-  leží). Bára 26. 12. 2026: kreslit, ale bez tramvaje.
+- **Krakov, Królewska** (50.074051,19.911025): koleje `railway=disused` od 26. 12. 2026 v kódu (`deadtram`: jen kolejnice v povrchu a popisek, pruhy zůstávají). Zbývá: po
+  nasazení aplikace postavit dlaždice Polska (workflow OSM tiles), ostatní státy při nejbližší obnově; dát vědět databázi.
 - **Praha, Spálená**: řez vyšel bez technické mapy a stání IPR (služba neodpověděla); zopakovat.
 - Chybí podklad: Vídeň, Florianigasse, Mons, Rue Valenciennoise (OSM i ortofoto před přestavbou),
   Klaipėda, Šilutės pl. (vpravo do 60 m v OSM žádná stezka).
 - Bez chyby: Varšava, Jana Kazimierza: řez vede vjezdem, kde se nestojí (OSM `parking:both=separate`), auta stojí vedle.
+
+**Obohacené dlaždice OSM** (Bára 26. 12. 2026: jeden společný balík s Databází řešení, „můžeš si o to obohatit Profily“): zadání
+`~/Street database/.claude/worktrees/merge-countries/docs/osm-tiles.md`. Nové druhy prvků dnešní řezy nemění; co z nich Profily použijí, vždy
+za vypínačem a s měřením. Kandidáti: přechody a semafory (posun řezu mimo ně, kresba), závory a zákazy vjezdu, linky autobusů a tramvají,
+silnice ve stavbě, areály škol a nemocnic. Nasadit dřív aplikaci než balíky.
+
+**Pět oprav od návštěvníků** (záznam z 21. 12. 2026, předalo sezení Statistiky; přepočteno 26. 12., na ortofotu zatím neprohlédnuto):
+- **Gdaňsk, Aleja Grunwaldzka** (way 236832905, 54.375368,18.617583): `tram_lane` 5,33 a `tramway` 1,40 vedle sebe, trvá i v dnešním kódu.
+- **Tadeusza Kościuszki** (way 173468011, 52.40331,20.93644): dnes vozovka 6,2 m a stání 5,55 m, uživatel měl 4,5 a opravil na 7,6. Porovnat s ortofotem.
+- **Plac Jagielloński** (way 802622134; 53.264933,23.772854 a 53.264859,23.773523): krajnice po obou stranách jednoho pruhu 4 m, uživatel kreslí druhý pruh.
+- **Generała Józefa Bema** (way 41552350, 53.270423,23.769889): zpevněná plocha u domu 11,9 m je dnes zeleň 11,6 m; uživatel: předzahrádka.
+- **Praha, Olbrachtova** (way 587038361, 50.044769,14.448049): vpravo příliš široký chodník; přepočet neplatí, IPR neodpovědělo, zopakovat.
 
 ## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
 

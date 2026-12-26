@@ -1117,6 +1117,7 @@
  "types.merge": "körfältsbyte",
  "types.onSidewalk": "på gångbanan",
  "types.ordinary": "standard",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Uteservering",
  "types.overheadLinePole": "Kontaktledningsstolpe",
  "types.parklet": "Parklet",

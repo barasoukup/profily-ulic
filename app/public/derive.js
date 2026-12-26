@@ -17,3 +17,4 @@ export { deriveProfile } from "./derive/profile.js";
 export { MAX_REACH } from "./derive/profile-reach.js";
 export { classGroup, osmGroup, isOnewayTags } from "./derive/tags.js";
 export { bedSurfaces, snapTracksToBeds, widenNarrowTrams, carveTramTracks } from "./derive/tram.js";
+export { placeRails } from "./derive/rail-places.js";

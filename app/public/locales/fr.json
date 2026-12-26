@@ -1117,6 +1117,7 @@
  "types.merge": "insertion",
  "types.onSidewalk": "sur le trottoir",
  "types.ordinary": "standard",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Terrasse",
  "types.overheadLinePole": "Poteau de ligne aérienne",
  "types.parklet": "Parklet",

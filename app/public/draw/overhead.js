@@ -50,6 +50,13 @@ const DIAMOND = new Set(["prague/t3-inbound", "prague/t3-outbound"]);
 // and Streetmix's streetcar have a dark one.
 const PANTO_YELLOW = new Set(["prague", "brno", "plzen", "ostrava", "olomouc", "liberec"]);
 
+// The axis of a part's track in the drawing (cm): where the rails lie (s.rail), in its middle where that is not known, and
+// always with the tram inside the part. x: the part's left edge.
+const TRAM_ROOM = 130;
+export function railX(s, x) {
+  const w = s.width * 100, room = Math.max(0, w / 2 - TRAM_ROOM);
+  return x + w / 2 + Math.max(-room, Math.min(room, (s.rail || 0) * 100));
+}
 export function tramSprite(g, name, cx, bottom) {
   const s = (cityArt() && sprites[`${artKey()}/${CITY_ART[artKey()]?.[name]}`]) || sprites[name];
   if (!s) return;
@@ -112,7 +119,7 @@ export function spanPlan(segs, edges, total, walls = {}) {
   }));
   segs.forEach((s, j) => {
     if (!TYPES[s.type]?.tracks) return;
-    const mid = at[j] + s.width * 50, last = runs.at(-1);
+    const mid = railX(s, at[j]), last = runs.at(-1);
     const held = (s.items || []).some((it) => it.kind === "overhead_pole" && it.center);
     if (last && last.j === j - 1) { Object.assign(last, { j, x1: at[j] + s.width * 100 }).xs.push(mid); last.held ||= held; }
     else runs.push({ j, x0: at[j], x1: at[j] + s.width * 100, xs: [mid], held });

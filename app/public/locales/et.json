@@ -1117,6 +1117,7 @@
  "types.merge": "liitumine",
  "types.onSidewalk": "kõnniteel",
  "types.ordinary": "tavaline",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Välikohvik",
  "types.overheadLinePole": "Kontaktvõrgu mast",
  "types.parklet": "Parklet",

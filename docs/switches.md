@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (148)
+## Opravy (výchozí zapnuto) (150)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -47,6 +47,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dcarterials` | zapnuto | Washington: tepny podle inventáře DDOT a ostrůvky vedle nich. | 2026-11-25 | `evaluation/usa/arterials/REPORT.md` |
 | `?off=ddotfit` | zapnuto | Washington: inventář DDOT se věří jen tam, kde se vejde do změřené šířky. | 2026-11-27 | `evaluation/usa/ddot-fit/REPORT.md` |
 | `?off=ddotside` | zapnuto | Washington: jediné stání z inventáře DDOT bez strany jde k druhé obrubě, když u první leží jiná cesta ulice (L Street NW). | 2026-12-01 | `docs/countries/US.md` |
+| `?off=deadtram` | zapnuto | Tramvajové koleje mimo provoz (OSM railway=disused, disused=tram) se kreslí jen do povrchu tam, kde leží, s popiskem „koleje mimo provoz“; díly ulice nemění (Krakov, Królewska). | 2026-12-26 | `docs/osm.md` |
 | `?off=demarks` | zapnuto | Čáry na vozovce z mapy Berlína (Fahrbahnmarkierung_Linie 2014) jako druhá vrstva: zpřesní čáry ortofota, když každá z nich má v mapě protějšek do 0,5 m (čáry navíc jen podle složení vozovky z OSM); kde ortofoto žádné nenajde, projdou stejnými kontrolami jako čáry ortofota. | 2026-12-10 | `docs/orthophoto.md` |
 | `?off=demedian` | zapnuto | Dělicí pás Berlína (Trennstreifen) podle materiálu z mapy (15 = zeleň, jinak dělicí pás); u „jiného materiálu“ rozhodne ortofoto nebo trávník OSM. Dřív zpevněná plocha (Müllerstraße: trávník s keři 5,2 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
@@ -121,6 +122,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=plotgarden` | zapnuto | Soukromý pozemek domu z mapy povrchů (erf z BGT) na konci profilu u malého domu (půdorys do 150 m²), široký aspoň 3 m, je předzahrádka; užší a u bytových domů zůstává zpevněná plocha (Amersfoort, Vermeerstraat; opravy návštěvníků 15. 12. 2026). | 2026-12-16 | `docs/countries/NL.md` |
 | `?off=railbike` | zapnuto | Značený cyklopruh u kolejí, kde mezi kolejemi a obrubou nebo stáním zbývá méně než 3 m: zbytek je cyklopruh a auta jedou po kolejích (Brno, Údolní). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=railing` | zapnuto | Zábradlí mostu na okraji ulice na mostě. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
+| `?off=railplace` | zapnuto | Koleje a tramvaj se kreslí tam, kde v pruhu leží, ne v jeho středu (pruh zčásti z kolejí a zčásti z volného místa). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=railway` | zapnuto | Železniční kolej z OSM vedle ulice jako štěrkové lože. | 2026-11-27 | `docs/rail.md` |
 | `?reach=0` | zapnuto | Strana, kterou uživatel natáhl, pokračuje za poslední cestu nebo chodník. | 2026-11-27 | – |
 | `?off=refpair` | zapnuto | Druhá polovina dělené ulice se pozná i pod jiným jménem, když má stejné číslo silnice (ref) a třídu a jede opačně (Brusel, Avenue Franklin Roosevelt a Chaussée de La Hulpe, obojí R22). Dřív jen stejné jméno, protější vozovka byla zpevněná plocha. | 2026-12-25 | `docs/profile-derivation.md` |

@@ -1117,6 +1117,7 @@
  "types.merge": "incorporación",
  "types.onSidewalk": "sobre la acera",
  "types.ordinary": "convencional",
+ "types.outOfService": "tracks out of service",
  "types.outdoorSeating": "Terraza",
  "types.overheadLinePole": "Poste de catenaria",
  "types.parklet": "Parklet",

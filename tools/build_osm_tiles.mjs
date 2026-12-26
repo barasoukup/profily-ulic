@@ -58,6 +58,9 @@ const dropWay = (t, coords) => DROP_HW.has(t.highway) || (PATHS.has(t.highway) &
 // level (no tunnel, no layer below 0) and near a road (as the paths): the rest of a country's tracks is no part of a
 // street. A bridge is kept (a street under it: the profile reads its level). Tram and light_rail stay as before.
 const RAIL_KEEP = new Set(["rail", "narrow_gauge", "subway"]);
+// Tram tracks out of service (Bára 26. 12. 2026: drawn, without a tram; Królewska in Kraków): in the tiles a tram track
+// with disused=yes, so what places the tracks reads them as any others.
+const isDeadTram = (t) => t.railway === "disused" && (t.disused === "tram" || t["disused:railway"] === "tram");
 const dropRail = (t, coords) => RAIL_KEEP.has(t.railway) && !t.highway && ((t.tunnel && t.tunnel !== "no") || Number(t.layer) < 0 || Number(t.level) < 0 || !nearRoad(coords));
 
 const tileOf = (x, y) => [Math.floor(x / TILE), Math.floor(y / TILE)];
@@ -134,6 +137,7 @@ for (const src of sources) {
       continue;
     }
     const tags = Object.fromEntries(Object.entries(all).filter(([k]) => (building ? BUILDING_KEYS.has(k) : KEEP.test(k))));
+    if (isDeadTram(all)) Object.assign(tags, { railway: "tram", disused: "yes" });
     if (g.type === "Point") {
       const key = tileOf(...g.coordinates).join("_");
       put(key, JSON.stringify({ t: "n", i: Number(p.osm_id), k: tags, g: enc([g.coordinates], 1e6) }));
