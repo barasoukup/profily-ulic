@@ -79,6 +79,9 @@ CZ-0105 Mariánské hradby dnešní kód kreslí správně; GB-0006 není řez P
 - ~~Brno, Údolní a Tvrdého~~ opraveno 26. 12. 2026 (`brnocycle`, `railbike`): město mělo cyklopruhy v datech, přebilo je `cycleway:both=no` z OSM.
   Údolní je od roku 2026 přeznačená (Google Street View 8/2026, ukázala Bára): stání z městských dat po obou stranách je správně,
   zastaralé jsou OSM, naše ortofoto a fotky z let 2023 a 2024. OSM v obou ulicích by stálo za opravu.
+- **Braga** (41.561087,-8.43186): profil vyjde prázdný (v nahrávce `ax-south:177` „stav: chybí části profilu“; stejné už 8. 12.
+  2026, jediný takový ze 673 řezů). Zjistit proč, a kde nic nevyjde, dát hlášku místo prázdného profilu (26. 12. 2026).
+- **Kontrolní sada bez Dánska** (26. 12. 2026): nahrávka nemá odpovědi dnešního dánského ortofota, řezy v ní nejdou přehrát celé.
 - **Bern, Erlachstrasse** (46.951938,7.431584): stání na severní straně na ortofotu je (řada začíná asi 3 m východně od řezu), v OSM není. Model v bodě řezu nejvýš 0,18, o 14 až 29 m dál 0,36 až 0,39, tedy těsně pod prahem 0,4 (26. 12. 2026). Práh se kvůli jedné ulici nemění; pomůže stání v OSM, nebo přeměřit práh na vzorku (viz i Jette).
 - **Švýcarsko a Lichtenštejnsko: úřední vyměřování jen pro některé země** (26. 12. 2026): `geodienste.ch` pouští jen Švýcarsko, Německo, Rakousko, Francii a Itálii (zkouška ze 40 míst), odjinud 403. Curych, Basilej-město a Uri se odjinud berou od kantonu (hotovo 26. 12. 2026, `towns/switzerland-cantons.js`). Zbývá: ostatní kantony a Lichtenštejnsko (napsat provozovateli); hláška „Zkuste kliknout znovu za chvíli“ je tam matoucí.
 - **Krakov, Królewska** (50.074051,19.911025): koleje `railway=disused` od 26. 12. 2026 v kódu (`deadtram`: jen kolejnice v povrchu a popisek, pruhy zůstávají). Zbývá: po
@@ -1073,6 +1076,8 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   nezhoršit). Zrychlit: v běžném běhu menší výběr míst, plný průchod jen na požádání (`FULL=1`).~~ Hotovo 29. 11. 2026: v běžném
   běhu PNG a časový limit (každý čte celý snímek) jen na prvním místě zdroje, 404 dál na všech 72 místech; `FULL=1` celé. Test 4 s,
   celé testy asi 8,5 s.
+- `tests/eval-control.test.js` na vytíženém počítači spadne na poli `misses` (26. 12. 2026): vyprší časový limit, řez se zeptá ČÚZK
+  na obrázky DTM navíc a nahrávka je nemá; profil je stejný, sám test projde. Časovače přehrávky nemají záviset na zátěži.
 - `tests/cut-core.test.js`, „recorded cut sample-cz:17 (hradec) gives its profile again“ (7. 12. 2026): v celém běhu
   `node --test tests/*.test.js` občas spadne (2 ze 6 běhů, řez pak trvá 5–6 s), sám a ve zbylých bězích projde. Příčina
   nezjištěna (souběh nebo čas?).

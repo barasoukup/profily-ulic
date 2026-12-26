@@ -110,10 +110,12 @@ sample in processes `collectRun`), `ab.js` (profile measures, `differs`, the ver
    stretch without free space". `loadSample("sample-cz")` gives the cuts, `targets(cuts, predicate)` selects the affected ones,
    `randomSubset(targets, 40, seed)` reduces them to 20–40 for the blind A/B (every changed cut is looked at). Output: a list of
    cuts the fix may change.
-3. **The control set**: `node evaluation/lib/control.mjs` replays in Node 47 cuts in 24 states (`control.json`, in git; Prague,
+3. **The control set**: `node evaluation/lib/control.mjs` replays in Node 45 cuts in 23 states (`control.json`, in git; Prague,
    Brno, regions, SK, AT, 20 further states two each) and compares the hash of every output field with the stored one (state,
    cut, credits, town, status line…). **0 changes = OK**, otherwise it lists the changed cuts (field, profile before and after).
-   It takes about 6 s. The order of cuts in the file does not change (a cut remembers the one before it, `AGAIN_M`).
+   It takes about a minute, each recording in a process of its own (26. 12. 2026: before, 38 of the 47 cuts found no street and
+   carried the profile of the cut before, so results of the control set until then say nothing about the states abroad; the
+   samples of `measure_change` were not affected). The order of cuts in the file does not change (a cut remembers the one before it, `AGAIN_M`).
    `--switches='off=mapfill'` shows which cuts a switch changes. A change that is meant to show: check the changed cuts, then
    `node evaluation/lib/control.mjs --make` (the new `control.json` goes in the same commit; the choice of cuts is held by the
    seed; add a new state to `replay/sample.mjs`, not here).

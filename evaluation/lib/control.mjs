@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { collect, fieldsOf, hash, partsLine, FIELDS, DATA } from "./collect.js";
 import { loadSample, spread } from "./sample.js";
 
@@ -25,17 +25,40 @@ const describe = (out) => ({ title: out.title ?? null, parts: partsLine(out), ha
 const keep = (cut) => ({ name: cut.name, sample: cut.sample, id: cut.id, town: cut.town, lat: cut.lat, lon: cut.lon, ...(cut.highway ? { highway: cut.highway } : {}), country: cut.country });
 const point = (c) => ({ id: c.id, lat: c.lat, lon: c.lon, town: c.town, name: c.name, sample: c.sample });
 
+// ---------- Playing ----------
+// The recording a cut comes from ("sample:230" → sample, "ax-ab1:1" → ax-ab1). The app reads the index of the OSM packs once and
+// each recording has its own (the older one knows only CZ, SK and AT), so one process plays the cuts of one recording: until
+// 26. 12. 2026 all went in one and 38 of the 47 found no street and kept the profile of the cut before, so they checked nothing.
+const recordingOf = (c) => c.name.split(":")[0];
+async function playApart(cuts, { switches = "", data, lang, canvases, onCut = () => {} }) {
+  const groups = Map.groupBy(cuts, recordingOf);
+  if (groups.size < 2) return (await collect({ cuts, switches, lang, data, canvases, onCut })).cuts.map((c) => c.out);
+  const outs = new Map();
+  await Promise.all([...groups.values()].map((list) => new Promise((ok, no) => {
+    const child = execFile(process.execPath, [new URL(import.meta.url).pathname, "--play", `--switches=${switches}`, `--data=${data}`, `--lang=${lang}`, ...(canvases ? [] : ["--no-canvas"])],
+      { encoding: "utf8", maxBuffer: 1 << 28 }, (err, stdout) => {
+        if (err) return no(err);
+        for (const [i, out] of JSON.parse(stdout).entries()) { outs.set(list[i], out); onCut(list[i], out, outs.size - 1); }
+        ok();
+      });
+    child.stdin.end(JSON.stringify(list));
+  })));
+  return cuts.map((c) => outs.get(c));
+}
+// A cut that found no street carries the profile shown before it: its cut lies elsewhere than the click.
+const ownProfile = (c, out) => !!out.existing?.segments?.length && !!out.cut && Math.hypot((out.cut.lat - c.lat) * 111320, (out.cut.lon - c.lon) * 111320 * Math.cos(c.lat * Math.PI / 180)) < 100;
+
 // ---------- Check ----------
 // control: the parsed file. Returns { total, changed: [{ name, town, country, fields, before, after }] }.
 export async function checkControl({ control, switches = "", data = DATA, lang = control.lang || "cs", canvases = control.canvases !== false, onCut } = {}) {
-  const { cuts } = await collect({ cuts: control.cuts.map(point), switches, lang, data, canvases, onCut });
+  const outs = await playApart(control.cuts.map(point), { switches, lang, data, canvases, onCut });
   const changed = [];
-  for (const [i, { out }] of cuts.entries()) {
+  for (const [i, out] of outs.entries()) {
     const was = control.cuts[i], now = describe(out);
     const fields = FIELDS.filter((k) => (was.hash[k] ?? null) !== now.hash[k]);
     if (fields.length) changed.push({ name: was.name, town: was.town, country: was.country, fields, before: { title: was.title, parts: was.parts }, after: { title: now.title, parts: now.parts } });
   }
-  return { total: cuts.length, changed };
+  return { total: outs.length, changed };
 }
 export function formatCheck({ total, changed }) {
   if (!changed.length) return `kontrolní sada: ${total} řezů, 0 změn, OK`;
@@ -67,10 +90,11 @@ export async function pickControl({ seed = 20261128, per = 2, data = DATA, lang 
   // Three candidates per wanted cut (some have no profile or lack recorded answers); the ones that work are kept.
   const quota = Object.fromEntries([...new Set(all.map((c) => c.country))].map((g) => [g, want(g) * 3]));
   const cand = spread(all, { groupBy: (c) => c.country, spreadBy: (c) => `${kindOf(c)}/${c.town}`, per: quota, seed });
-  const { cuts } = await collect({ cuts: cand, lang, data, canvases, onCut: (c, o, i) => log(`kandidát ${i + 1}/${cand.length} ${c.name}`) });
+  const outs = await playApart(cand, { lang, data, canvases, onCut: (c, o, i) => log(`kandidát ${i + 1}/${cand.length} ${c.name}`) });
   const ok = new Map();
-  for (const { cut, out } of cuts) {
-    if (!out.existing?.segments?.length || out.failed || out.misses?.length) continue;
+  for (const [i, cut] of cand.entries()) {
+    const out = outs[i];
+    if (out.failed || out.misses?.length || !ownProfile(cut, out)) continue;
     if ((ok.get(cut.country)?.length || 0) < want(cut.country)) ok.set(cut.country, [...(ok.get(cut.country) || []), cut.name]);
   }
   return [...ok.values()].flat();
@@ -78,10 +102,12 @@ export async function pickControl({ seed = 20261128, per = 2, data = DATA, lang 
 // Pass 2 (a fresh process): the chosen cuts played in the order they have in the file; their hashes are what the check compares.
 export async function makeControl({ names, seed, data = DATA, lang = "cs", canvases = true, log = () => {} }) {
   const all = allCuts(), list = names.map((n) => all.find((c) => c.name === n) || (() => { throw new Error(`no cut ${n}`); })());
-  const { cuts } = await collect({ cuts: list, lang, data, canvases, onCut: (c, o, i) => log(`řez ${i + 1}/${list.length} ${c.name}`) });
+  const outs = await playApart(list, { lang, data, canvases, onCut: (c, o, i) => log(`řez ${i + 1}/${list.length} ${c.name}`) });
+  const lost = list.filter((c, i) => !ownProfile(c, outs[i]));
+  if (lost.length) throw new Error(`no profile of their own: ${lost.map((c) => c.name).join(", ")}`);
   return {
     about: "Kontrolní sada (evaluation/lib/control.mjs): řezy nahraných vzorků, které se oprava nesmí změnit; hash polí výstupu přehrávky v Node.",
-    seed, lang, canvases, cuts: list.map((c, i) => ({ ...keep(c), ...describe(cuts[i].out) })),
+    seed, lang, canvases, cuts: list.map((c, i) => ({ ...keep(c), ...describe(outs[i]) })),
   };
 }
 
@@ -91,8 +117,14 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = opt("file") || CONTROL, data = opt("data") || DATA, canvases = !flag("no-canvas"), lang = opt("lang") || "cs";
   const t0 = Date.now(), progress = (m) => process.stdout.isTTY && process.stdout.write(`\r${m}   `);
   const seed = Number(opt("seed") || 20261128), per = Number(opt("per") || 2);
+  const print = (v) => new Promise((ok) => process.stdout.write(JSON.stringify(v) + "\n", ok)); // all of it before exit()
+  if (flag("play")) {
+    const { cuts } = await collect({ cuts: JSON.parse(fs.readFileSync(0, "utf8")), switches: opt("switches") || "", lang, data, canvases });
+    await print(cuts.map((c) => c.out));
+    process.exit(0);
+  }
   if (flag("pick")) {
-    console.log(JSON.stringify(await pickControl({ seed, per, data, lang, canvases, log: progress })));
+    await print(await pickControl({ seed, per, data, lang, canvases, log: progress }));
     process.exit(0);
   }
   if (flag("make")) {
