@@ -32,12 +32,17 @@ function tilesOf(a, b) {
 const pick = (t, re) => Object.fromEntries(Object.entries(t).filter(([k]) => re.test(k)));
 
 const ROAD_POINT = (t) => /^(crossing|traffic_signals|give_way|stop|mini_roundabout)$/.test(t.highway) || t.traffic_calming
-  || /^(level_crossing|crossing|tram_crossing|tram_level_crossing)$/.test(t.railway) || /^(gate|lift_gate|swing_gate|cycle_barrier|block|bollard|sliding_gate|chain|kerb)$/.test(t.barrier) || /^(lowered|flush|raised)$/.test(t.kerb);
-const ROAD_POINT_KEYS = /^(highway|railway|barrier|traffic_calming|crossing|traffic_signals|direction|tactile_paving|kerb|button_operated|access|bicycle|foot|motor_vehicle)(:|$)/;
+  || t.cycleway === "asl" || /^(level_crossing|crossing|tram_crossing|tram_level_crossing)$/.test(t.railway) || /^(gate|lift_gate|swing_gate|cycle_barrier|block|bollard|sliding_gate|chain|kerb)$/.test(t.barrier) || /^(lowered|flush|raised)$/.test(t.kerb);
+const ROAD_POINT_KEYS = /^(crossing_ref|cycleway|highway|railway|barrier|traffic_calming|crossing|traffic_signals|direction|tactile_paving|kerb|button_operated|access|bicycle|foot|motor_vehicle)(:|$)/;
+// Stations, the places vehicles stop at, squares mapped as points.
+const STOP = (t) => /^(station|halt)$/.test(t.railway) || /^(station|stop_position)$/.test(t.public_transport) || t.place === "square";
+const STOP_KEYS = /^(railway|public_transport|station|train|subway|tram|light_rail|bus|trolleybus|place|name)$/;
 const GOAL = ["shop", "amenity", "office", "craft", "tourism", "historic"];
 const NO_GOAL = /^(bench|waste_basket|bicycle_parking|parking|parking_space|parking_entrance|shelter|vending_machine|recycling|waste_disposal|hunting_stand|street_lamp|post_box|telephone|clock|grit_bin|information|yes|no)$/;
 const AREA = (t) => /^(residential|industrial|commercial|retail|railway|military|education|construction)$/.test(t.landuse)
   || /^(school|kindergarten|college|university|hospital)$/.test(t.amenity) || /^(water_works|wastewater_plant)$/.test(t.man_made);
+// Plots nobody may enter that nothing else in the tiles tells (parking and buildings are there already).
+const CLOSED = (t) => /^(private|no)$/.test(t.access) && !t.highway && !t.building && !t.parking && !/^(parking|parking_space)$/.test(t.amenity) && t.leisure !== "swimming_pool";
 const WAY_MORE = /^(source:maxspeed|vehicle|motorcar|motorroad|moped|motorcycle|hgv|lane_markings|alt_name|old_name|official_name|proposed|construction|disused|informal)$/;
 const NEW_WAY = /^(highway|name|ref|surface|smoothness|width|bicycle|foot|access|segregated|oneway|lit|layer|bridge|tunnel|tracktype|maxspeed|lanes|cycleway|footway|motor_vehicle)(:|$)/;
 const BIKE = (t) => /^(yes|designated)$/.test(t.bicycle) || t.highway === "cycleway";
@@ -47,8 +52,9 @@ const ways = new Set(), roadTiles = new Set(), names = fs.readdirSync(dir).filte
 for (const f of names) for (const line of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
   if (!line.startsWith('{"t":"w"')) continue;
   const e = JSON.parse(line);
+  if (e.k?.highway || e.k?.railway) ways.add(e.i); // rails too: the numbers of the lines on them
   if (!e.k?.highway) continue;
-  ways.add(e.i); roadTiles.add(f.slice(0, -5));
+  roadTiles.add(f.slice(0, -5));
 }
 
 const add = new Map(), count = {}; // tile → its new lines
@@ -56,7 +62,7 @@ const put = (key, el) => { if (!add.has(key)) add.set(key, []); add.get(key).pus
 
 // 1. Relations: the routes of each way, the restrictions; the points and first points of ways they need.
 const rel = path.join(tmp, "rel.osm.pbf");
-osmium("tags-filter", pbf, "r/type=restriction", "r/route=bicycle,bus,tram,trolleybus", "-o", rel, "--overwrite");
+osmium("tags-filter", pbf, "r/type=restriction", "r/route=bicycle,bus,tram,light_rail,trolleybus", "-o", rel, "--overwrite");
 const unesc = (s) => s.replace(/%([0-9a-f]+)%/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)));
 const routes = [], routesOf = new Map(), restrictions = [], point = new Map();
 for await (const line of linesOf("osmium", ["cat", rel, "-f", "opl"])) {
@@ -95,7 +101,7 @@ for (const r of restrictions) {
 
 // 2. Points, ways and areas.
 const sel = path.join(tmp, "sel.osm.pbf");
-osmium("tags-filter", pbf, "w/highway", "n/highway", "n/railway", "n/barrier", "n/kerb", "n/traffic_calming", "n/place", ...GOAL.map((k) => `nwr/${k}`),
+osmium("tags-filter", pbf, "w/highway", "n/highway", "n/railway", "n/barrier", "n/kerb", "n/traffic_calming", "n/place", "n/public_transport", "n/cycleway=asl", "wr/access=private,no", ...GOAL.map((k) => `nwr/${k}`),
   "wr/landuse=residential,industrial,commercial,retail,railway,military,education,construction", "wr/man_made=water_works,wastewater_plant", "-o", sel, "--overwrite");
 // A line simplified to tol metres (Douglas–Peucker), its ends kept.
 function simplify(pts, tol) {
@@ -135,6 +141,7 @@ for await (const raw of linesOf("osmium", ["export", sel, "-f", "geojsonseq", "-
   const f = JSON.parse(raw), t = f.properties, g = f.geometry, id = Number(String(f.id).slice(1));
   if (g.type === "Point") {
     if (ROAD_POINT(t)) put(keyOf(...g.coordinates), { t: "xn", i: id, k: pick(t, ROAD_POINT_KEYS), g: enc([g.coordinates], 1e6) });
+    if (STOP(t)) put(keyOf(...g.coordinates), { t: "xn", i: id, k: pick(t, STOP_KEYS), g: enc([g.coordinates], 1e6) });
     const goal = goalOf(t) || (t.place && t.population ? pick(t, /^(place|population|name)$/) : null);
     if (goal) { const at = metre(g.coordinates); put(keyOf(...at), { t: "xn", i: id, k: goal, g: enc([at], 1e6) }); }
   } else if (g.type === "LineString") {
@@ -149,7 +156,7 @@ for await (const raw of linesOf("osmium", ["export", sel, "-f", "geojsonseq", "-
       const at = metre([mid(0), mid(1)]);
       put(keyOf(...at), { t: "xn", i: own, k: goal, g: enc([at], 1e6) });
     }
-    if (!AREA(t)) continue;
+    if (!AREA(t) && !CLOSED(t)) continue;
     const k = pick(t, /^(landuse|amenity|man_made|access|military)$/);
     for (const poly of g.coordinates) {
       const rings = poly.map((r) => simplify(r, 2)).filter((r) => r.length > 3);
@@ -157,6 +164,8 @@ for await (const raw of linesOf("osmium", ["export", sel, "-f", "geojsonseq", "-
     }
   }
 }
+
+for (const [id, on] of routesOf) if (ways.has(id) && !wayMore.has(id)) wayMore.set(id, { routes: [...on].join(",") }); // the rails
 
 // 3. Into the tiles: the additions of each way on its lines, the new elements at the end.
 let marked = 0;
