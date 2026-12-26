@@ -404,6 +404,11 @@ jeho střed na řezu. Dřív zpevněná plocha (Müllerstraße: trávník s keř
   `?off=kerbwalk`, 26. 12. 2026). Pás 1 až 3 m od obruby k domu, ve kterém model žádný chodník nevidí a OSM ho na té straně má,
   je chodník (Lublaň, Dunajska cesta; `?off=taggedwalk`). Měření: vlastní vzorky 673 řezů, změny jen „zpevněná plocha“ → chodník
   (5 řezů: Villach, Eisenstadt, Madrid, Mosta, Lublaň), regrese beze změny.
+- **Stání u středního pásu nebo trati** (`derive/median-parking.js`, 26. 12. 2026): má-li jednosměrná vozovka v OSM stání i na straně pásu
+  (`parking:both`, `parking:left/right` = `yes`, `lane`, `street_side`, `on_kerb`, `half_on_kerb`), odhadnutý profil ho kreslí do odhadnutého pásu,
+  chybějící šířku vezme z pruhu, kterému zbude aspoň 2,75 m (Brusel, Avenue de Jette; `?off=medianpark`). Dřív se u obruby k pásu nekreslilo nikdy.
+  Bez údaje v OSM se tam auta nekreslí: model je vidí slabě (viz `docs/backlog.md`, Jette). Měření: vlastní vzorky 673 řezů a kontrolní sada
+  beze změny (žádný takový řez v nich není), z devíti ulic se stáním u trati v OSM se změnily tři, dvě ověřené na ortofotu.
 - Plocha z mapy povrchů, kterou vede jediná stezka OSM: cyklostezka přes 6 m a společná stezka přes 8 m má jen šířku z OSM
   (jinak 2–2,5 a 4 m), zbytek je chodník (Milán, Via Dezza: 15,5 m; `?off=widepath`).
 

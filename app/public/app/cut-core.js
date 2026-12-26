@@ -8,7 +8,7 @@
 // city of the point became another: the page loads its drawings), wait (the timer of the model's first download).
 import { refloor } from "../floors.js";
 import { flag } from "../flags.js";
-import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, placeRails, lanesFromShoulders, trackAlongRoad, contraStrips, narrowLanes, cycleBesideRails, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings } from "../derive.js";
+import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, placeRails, lanesFromShoulders, trackAlongRoad, contraStrips, narrowLanes, cycleBesideRails, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings, medianParking } from "../derive.js";
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, marksAcross, orthoHereAt } from "../lanes-ortho.js";
 import { countedAxes } from "../derive/crossings.js";
@@ -475,6 +475,7 @@ function lanesAndParking(cx) {
     const old = ORTHO_P.off?.has("parkshare");
     if (parkFromAi(result, aiPark, { ...parkSkip(tags, along, inZps === true || parking.length > 0), old, noKerb: country.parkOnKerb === false && !ORTHO_P.off?.has("nzkerbpark") }) > 0 && !old) capWideLanes(result.segments, tags);
   }
+  if (orthoOsm && result.extent) medianParking(result.segments, { osm: cx.osm, frame: cx.frame, dir, extent: result.extent, way: near.way });
   // In a surface map's roadway (mapFill above) the same, but never over the map's own sidewalk or green (inside).
   const mapPark = mapCut && aiParking(mapCut);
   cx.mapParked = false;

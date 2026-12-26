@@ -71,8 +71,11 @@ CZ-0105 Mariánské hradby dnešní kód kreslí správně; GB-0006 není řez P
 **12 řezů proti fotkám z ulice** (podnět databáze, 26. 12. 2026; podle ní posoudila Bára na Mapillary). Přepočteno dnešním kódem a prohlédnuto na ortofotu:
 - ~~Lisabon, Fontes Pereira de Melo (chybí pravá stezka)~~ opraveno (`kerbwalk`). ~~Lublaň, Dunajska (chybí levý chodník)~~ opraveno
   (`taggedwalk`); „BUS“ 1,9 m je tam zastávkový záliv (`bus_bay=right`), ne pruh.
-- **Jette, Avenue Charles Woeste** (50.872084,4.334335): na ortofotu stojí auta podél středního pásu po obou stranách, řez je nemá; OSM
-  parkování nezná a model obrub se tu nepoužil (`sources.aiKerbs` chybí). Zjistit proč.
+- **Jette, Avenue Charles Woeste** (50.872084,4.334335): na ortofotu stojí auta podél středního pásu po obou stranách, řez je nemá. Příčina (26. 12. 2026):
+  OSM tam stání nezná a model obrub běžel, ale auta vidí jen na 0,18–0,21 (práh 0,4); chybějící `sources.aiKerbs` jen znamená, že obruby určilo OSM.
+  Spraví to údaj v OSM (`parking:left` u cest 530581494 a 22972037). ~~Údaj z OSM se u pásu zahazoval~~ opraveno (`medianpark`, vedlejší Avenue de Jette).
+  Námět: model u trati bez údaje OSM. Na 49 úsecích s údajem v OSM (21 se stáním u trati, 28 bez) nad 0,4 našel 8 z 21 a žádné falešné, nad 0,2 12 z 21
+  a žádné falešné; proti mluví Amiens, Avenue de l'Europe (0,5 přes trávník bez aut). Práh nesnižovat podle jedné ulice.
 - ~~Brno, Údolní a Tvrdého~~ opraveno 26. 12. 2026 (`brnocycle`, `railbike`): město mělo cyklopruhy v datech, přebilo je `cycleway:both=no` z OSM.
   Údolní je od roku 2026 přeznačená (Google Street View 8/2026, ukázala Bára): stání z městských dat po obou stranách je správně,
   zastaralé jsou OSM, naše ortofoto a fotky z let 2023 a 2024. OSM v obou ulicích by stálo za opravu.

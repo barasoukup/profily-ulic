@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (150)
+## Opravy (výchozí zapnuto) (151)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -85,6 +85,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=looseground` | zapnuto | Sypké povrchy podle mapy povrchů: mlat a štěrk, písek, kůra (Nizozemsko, Hamburk, Helsinky) místo běžné dlažby; nizozemský písek, který ortofoto ukazuje holý (světlý, bez zeleně), je písek místo zeleně (Bára 17. 12. 2026). | 2026-12-17 | `docs/countries/NL.md` |
 | `?off=mapfill` | zapnuto | Doplnění kolem mapy povrchů: zeleň, chodníky a stání z modelu za koncem mapy. | 2026-11-24 | `evaluation/archive/mapfill-cz/REPORT.md` |
 | `?off=mapgaps` | zapnuto | Mezery mezi vozovkami mapy povrchů (Toronto, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
+| `?off=medianpark` | zapnuto | Stání, které má OSM u jednosměrné vozovky na straně středního pásu nebo trati, se kreslí i u odhadnutého pásu (Brusel, Avenue de Jette). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=mediantrack` | zapnuto | Cyklostezka OSM vedená odhadnutým středním pásem se do něj vyřízne (Barcelona, Eduard Maristany). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=mediantree` | zapnuto | Strom na dělicím pásu (od 0,9 m) stojí na něm, dřív se vynechal. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=narrowlane` | zapnuto | Zbytek vozovky pod 1,5 m není jízdní pruh: u kolejí, po kterých se v tom směru jinak nejede, se jede po nich (tramvaj v pruhu), jinak je od 1 m krajnice a užší se přidá k sousedovi (Brno, Merhautova; Berlín, Julie-Wolfthorn-Straße). | 2026-12-08 | `docs/profile-derivation.md` |
