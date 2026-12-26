@@ -159,12 +159,16 @@ function laneTrack(segments, i, x, c) {
 // just beyond the kerb: the track is that strip, OSM's line or the kerb is drawn a little off (Ronda del Guinardó in Barcelona,
 // Tyynenmerenkatu in Helsinki; the street database 22. 12. 2026). ?off=kerbtrack: no track.
 const KERB_OFF = 1.5; // m
+const WALK_KEEPS = 1.5; // m left to walk beside a track cut out of the sidewalk
 function kerbTrack(segments, i, x, c) {
   if (ORTHO_P.off?.has("kerbtrack") || !["lane", "bus"].includes(segments[i].type)) return false;
   for (const [step, off] of [[-1, c.at - x], [1, x + segments[i].width - c.at]]) {
     const strip = segments[i + step];
-    if (off > KERB_OFF || strip?.type !== "paved_area" || strip.width < TRACK_LEAST || BIKE_PARTS.has(segments[i + 2 * step]?.type)) continue;
     const want = parseFloat(String(c.tags.width || "").replace(",", ".")) || (c.tags.oneway === "yes" ? 2 : 2.5);
+    // An estimated sidewalk with room for both: the track is its strip at the kerb (Avenida Fontes Pereira de Melo in Lisbon;
+    // the street database 26. 12. 2026). ?off=kerbwalk: only paving.
+    const walk = strip?.type === "sidewalk" && strip.source === "estimate" && c.tags.highway === "cycleway" && strip.width - want >= WALK_KEEPS && !ORTHO_P.off?.has("kerbwalk");
+    if (off > KERB_OFF || !(strip?.type === "paved_area" || walk) || strip.width < TRACK_LEAST || BIKE_PARTS.has(segments[i + 2 * step]?.type)) continue;
     const width = strip.width - want < 0.3 ? strip.width : round(want), track = { type: "cycle_track", width, source: "osm" };
     const rest = width < strip.width ? [{ ...strip, width: round(strip.width - width) }] : [];
     segments.splice(i + step, 1, ...(step < 0 ? [...rest, track] : [track, ...rest]));
@@ -175,7 +179,6 @@ function kerbTrack(segments, i, x, c) {
 // ...and in the parking at the kerb, or no more than KERB_OFF beyond it: a track between the parked cars and the sidewalk, OSM's
 // line or the kerb is drawn a little off (Molesworth Street in Wellington; the street database 25. 12. 2026). Its width comes out of the sidewalk or paving the
 // estimate has there, with WALK_KEEPS left to walk. Not where a map measured that strip. ?off=parkedtrack: no track.
-const WALK_KEEPS = 1.5; // m
 function parkedTrack(segments, i, x, c) {
   if (ORTHO_P.off?.has("parkedtrack") || c.tags.highway !== "cycleway") return false;
   for (const step of [-1, 1]) {

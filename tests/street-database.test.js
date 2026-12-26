@@ -2,6 +2,7 @@
 // the model read too narrow for two cars, cycle tracks of OSM at the kerb and in the median.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { addSidewalks } from "../app/public/ortho/polys-sides.js";
 import { localFrame, carveCycleways } from "../app/public/derive.js";
 import { orthoOsmPolys, P } from "../app/public/ortho-osm.js";
 import { applyLanes } from "../app/public/lanes-ortho.js";
@@ -56,6 +57,36 @@ test("a cycle track of OSM just inside the kerb is the paved strip beyond it (Ro
   assert.deepEqual(run(7)[1], ["paved_area", 1.9], "2.6 m inside the kerb");
   assert.deepEqual(run(5.1, 1)[1], ["paved_area", 1], "too narrow a strip");
   assert.deepEqual(without("kerbtrack", () => run(5.1))[1], ["paved_area", 1.9]);
+});
+
+test("...or the strip of an estimated sidewalk at the kerb, with room left to walk (Fontes Pereira de Melo); ?off=kerbwalk", () => {
+  const run = (width = 4.2, source = "estimate", highway = "cycleway") => {
+    const segs = [{ type: "lane", width: 3.5, source: "osm" }, { type: "bus", width: 3.5, source: "orthophoto" }, { type: "sidewalk", width, source }];
+    carveCycleways(segs, [{ at: 6.5, tags: { highway, bicycle: "designated", width: "1.60", oneway: "yes" } }]);
+    return types(segs).slice(2);
+  };
+  assert.deepEqual(run(), [["cycle_track", 1.6], ["sidewalk", 2.6]]);
+  assert.deepEqual(run(3), [["sidewalk", 3]], "1.4 m left to walk");
+  assert.deepEqual(run(4.2, "dtm"), [["sidewalk", 4.2]], "a sidewalk a map measured");
+  assert.deepEqual(run(4.2, "estimate", "path"), [["sidewalk", 4.2]], "a path for both");
+  assert.deepEqual(without("kerbwalk", run), [["sidewalk", 4.2]]);
+});
+
+test("a narrow stretch up to the house without a sidewalk by the model is one where OSM has it (Dunajska cesta); ?off=taggedwalk", () => {
+  const run = (says = "yes", house = -6.2) => {
+    const polys = [], rect = (code, label, s, e) => ({ code, s, e });
+    const road = { sidewalk: { A: says, B: "no" }, sidewalkW: {} }, was = P.aiWalk;
+    P.aiWalk = true;
+    try {
+      addSidewalks({ aiSurf: () => "zeleň", o: { facade: { A: house, B: null }, facadeU: { A: 0, B: 0 }, own: { t: 0 } }, edgeT: [], k: {}, outer: { A: { kerb: -4.3, road }, B: { kerb: 4.3, road } }, rect, polys, reached: {} });
+    } finally { P.aiWalk = was; }
+    return polys.map((p) => p.code);
+  };
+  assert.deepEqual(run(), [702]);
+  assert.deepEqual(run(null), [401], "OSM says nothing");
+  assert.deepEqual(run("yes", -4.8), [401], "half a metre is no sidewalk");
+  assert.deepEqual(run("yes", -9), [401], "a wide stretch may be a lawn");
+  assert.deepEqual(without("taggedwalk", run), [401]);
 });
 
 test("a cycle track of OSM in an estimated median is carved out of it (Eduard Maristany); ?off=mediantrack", () => {

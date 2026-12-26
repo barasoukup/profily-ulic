@@ -392,6 +392,10 @@ jeho střed na řezu. Dřív zpevněná plocha (Müllerstraße: trávník s keř
 - Cyklostezka OSM nejvýš 1,5 m uvnitř krajního pruhu, za jehož obrubou leží zpevněná plocha aspoň 1,5 m, je ta plocha
   (Barcelona, Ronda del Guinardó; Helsinky, Tyynenmerenkatu; `?off=kerbtrack`). Cyklostezka v odhadnutém středním pásu se do
   něj vyřízne (Eduard Maristany; `?off=mediantrack`).
+- Totéž, když je za obrubou odhadnutý chodník, ve kterém vedle stezky zbude aspoň 1,5 m (Lisabon, Fontes Pereira de Melo;
+  `?off=kerbwalk`, 26. 12. 2026). Pás 1 až 3 m od obruby k domu, ve kterém model žádný chodník nevidí a OSM ho na té straně má,
+  je chodník (Lublaň, Dunajska cesta; `?off=taggedwalk`). Měření: vlastní vzorky 673 řezů, změny jen „zpevněná plocha“ → chodník
+  (5 řezů: Villach, Eisenstadt, Madrid, Mosta, Lublaň), regrese beze změny.
 - Plocha z mapy povrchů, kterou vede jediná stezka OSM: cyklostezka přes 6 m a společná stezka přes 8 m má jen šířku z OSM
   (jinak 2–2,5 a 4 m), zbytek je chodník (Milán, Via Dezza: 15,5 m; `?off=widepath`).
 

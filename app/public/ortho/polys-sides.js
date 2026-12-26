@@ -71,7 +71,7 @@ function addSidewalkOf(cx, side, sg) {
   // the kerb) or by the map's symbol in it. Without such lines a sidewalk from the kerb as before.
   const roadGreen = (() => { if (!k.cols) return 0; const g = []; for (let i = k.cols.ti(o.own.t - 1.5); i <= k.cols.ti(o.own.t + 1.5); i++) if (i >= 0 && i < k.cols.nt && Number.isFinite(k.cols.green[i])) g.push(k.cols.green[i]); return g.length ? g.reduce((x, y) => x + y, 0) / g.length : 0; })();
   const cuts = says === "no" ? [] : edgeT.filter((t) => sg * (t - kerb) >= 1 && sg * (far - t) > 0.5).sort((x, y) => sg * (x - y));
-  const sc = { side, sg, kerb, far, span, swEnd, roadGreen, cuts };
+  const sc = { side, sg, kerb, far, span, swEnd, roadGreen, cuts, says: says && says !== "no", toHouse: f !== null };
   if (cuts.length) addPiecesByMapLines(cx, sc);
   else if (aiSurf && P.aiWalk) addPiecesByModel(cx, sc);
   else addPiecesByImage(cx, sc);
@@ -126,6 +126,10 @@ function addPiecesByModel(cx, sc) {
     out.push({ ...r, e: lim }, { c: 1003, s: lim, e: r.e });
   }
   runs.splice(0, runs.length, ...out);
+  // OSM says there is a sidewalk and the model saw none in the narrow stretch up to the house (a tree's crown over it): it is
+  // the sidewalk (Dunajska cesta in Ljubljana; the street database 26. 12. 2026). ?off=taggedwalk: as the model says.
+  const narrow = Math.abs(far - kerb) >= WALK_MIN && Math.abs(far - kerb) <= SIDEWALK;
+  if (sc.says && sc.toHouse && narrow && !runs.some((r) => r.c === 702) && !P.off?.has("taggedwalk")) runs.splice(0, runs.length, { c: 702, s: kerb, e: far });
   const LBL = { 702: "chodník (AI)", 401: "zeleň (AI)", 1003: "zpevněná plocha (AI)" };
   for (const r of runs) polys.push(rect(r.c, LBL[r.c], ...span(r.s, r.e)));
 }

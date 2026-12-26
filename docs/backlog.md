@@ -68,6 +68,21 @@ Prověřeno 26. 12. 2026:
 **Cyklopruhy podle fotek z ulice** (podnět databáze, 26. 12. 2026): ~~NL-0034 Tolsteegsingel, NL-0107 Hoogstraat~~ opraveno (`lanepair`);
 CZ-0105 Mariánské hradby dnešní kód kreslí správně; GB-0006 není řez Profilů (Británie není pokrytá).
 
+**12 řezů proti fotkám z ulice** (podnět databáze, 26. 12. 2026; podle ní posoudila Bára na Mapillary). Přepočteno dnešním kódem a prohlédnuto na ortofotu:
+- ~~Lisabon, Fontes Pereira de Melo (chybí pravá stezka)~~ opraveno (`kerbwalk`). ~~Lublaň, Dunajska (chybí levý chodník)~~ opraveno
+  (`taggedwalk`); „BUS“ 1,9 m je tam zastávkový záliv (`bus_bay=right`), ne pruh.
+- **Jette, Avenue Charles Woeste** (50.872084,4.334335): na ortofotu stojí auta podél středního pásu po obou stranách, řez je nemá; OSM
+  parkování nezná a model obrub se tu nepoužil (`sources.aiKerbs` chybí). Zjistit proč.
+- **Brno, Údolní** (49.197434,16.599795): vpravo OSM `busway:right=lane`, `lanes=4`, řez tam má stání z městských dat; na ortofotu auta
+  stojí jen vlevo. Rozhodnout, co má přednost.
+- **Bern, Erlachstrasse** (46.951938,7.431584): stání na severní straně na ortofotu je, v OSM není, model ho v bodě řezu nenašel.
+- **Krakov, Królewska** (50.074051,19.911025): koleje jsou v OSM od 22. 12. 2026 `railway=disused`, `disused=tram` (mimo provoz, na ortofotu
+  leží). Rozhodnout, zda takové koleje kreslit.
+- **Praha, Spálená**: řez vyšel bez technické mapy a stání IPR (služba neodpověděla); zopakovat.
+- Chybí podklad: Brno, Tvrdého (OSM `cycleway:both=no`), Vídeň, Florianigasse, Mons, Rue Valenciennoise (OSM i ortofoto před přestavbou),
+  Klaipėda, Šilutės pl. (vpravo do 60 m v OSM žádná stezka).
+- Bez chyby: Varšava, Jana Kazimierza: řez vede vjezdem, kde se nestojí (OSM `parking:both=separate`), auta stojí vedle.
+
 ## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
 
 Zdroj: `~/Street database countries-2/docs/profily-input-errors.md`. 1360 posouzených ulic (FI, ES, PT, IT, SI, EE, LT),

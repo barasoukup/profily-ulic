@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (144)
+## Opravy (výchozí zapnuto) (146)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -67,6 +67,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=kerbout` | zapnuto | Odhadnutá obruba ustoupí, když pruhy z OSM nevycházejí na 2,5 m a odhadnutý chodník vedle je širší než 3 m (Colombo Street v Christchurchi). | 2026-12-02 | – |
 | `?off=kerbrow` | zapnuto | Řada aut, kterou model vidí na obou stranách obruby z mapy povrchů (nejvýš 2 m za ní), stojí napůl na chodníku, když na něm zbude aspoň 0,9 m; dřív se zahodila (Haag, Van Halewijnlaan; oprava návštěvníka 15. 12. 2026). | 2026-12-16 | `docs/parking.md` |
 | `?off=kerbtrack` | zapnuto | Cyklostezka OSM nejvýš 1,5 m uvnitř krajního pruhu, za jehož obrubou je zpevněná plocha aspoň 1,5 m, je ta plocha (Barcelona, Ronda del Guinardó). | 2026-12-22 | `docs/profile-derivation.md` |
+| `?off=kerbwalk` | zapnuto | Cyklostezka OSM nejvýš 1,5 m uvnitř krajního pruhu, za jehož obrubou je odhadnutý chodník, ve kterém vedle ní zbude aspoň 1,5 m, je pás chodníku u obruby (Lisabon, Fontes Pereira de Melo). Dřív jen zpevněná plocha (kerbtrack). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=lanecount` | zapnuto | Obousměrka se dělí od 4,0 m, kde je počet pruhů známý a u vozovky je stání. | 2026-11-24 | `evaluation/usa/REPORT.md` |
 | `?off=laneless` | zapnuto | Vozovka, ze které čáry ortofota udělaly samé krajnice, si nechá pruhy podle pravidel (Espoo, Karvasmäentie: druhá vozovka dělené silnice byla bez pruhu). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=lanepair` | zapnuto | Vyhrazené cyklopruhy po obou stranách obousměrné ulice bez počtu pruhů v OSM, kde se mezi ně nevejdou dva jízdní pruhy, zůstanou oba a uprostřed je jeden pruh pro oba směry (Eindhoven, Hoogstraat). Dřív jeden nebo oba zmizely. | 2026-12-26 | `docs/profile-derivation.md` |
@@ -135,6 +136,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=slivers` | zapnuto | Pás pod 0,7 m (chodník, stromořadí, zeleň) mezi dvěma díly se připojí k sousedovi, který dává smysl (Karangahape Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=stoopfit` | zapnuto | Schody před americkým domem (brownstone, řadový dům) nechají na chodníku aspoň 1,5 m volných: užší stupně (nejméně 18 cm), a když se ani tak nevejdou, schodiště otočené podél fasády (Bára 2. 12. 2026: v New Yorku zasahovaly skoro přes celý chodník). | 2026-12-02 | `docs/house-types-north-america.md` |
 | `?off=stopfar` | zapnuto | Zastávka z OSM do 50 m podél ulice (dřív 15 m): krajnici z ortofota u její obruby, širokou jako záliv (2,5–4 m), kreslí jako zastávkový záliv; pruhy zůstávají, jak je ortofoto přečetlo (Praha, Bubenečská: zastávkový pruh přes 50 m). | 2026-12-12 | `docs/orthophoto.md` |
+| `?off=taggedwalk` | zapnuto | Úzký pás od obruby k domu, ve kterém model žádný chodník nevidí, ale OSM ho na té straně má, je chodník, ne zeleň (Lublaň, Dunajska cesta). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=tallnew` | zapnuto | Dům s 8 a více podlažími bez známého roku stavby je novější dům (podle pravidla domů s plochou střechou: poválečný, panelový, moderní), ne činžák: činžák 19. století má nejvýš 6 podlaží, s vestavbou v podkroví 7 (Bára 4. 12. 2026, Vídeň, Praterstraße). Vzorek: 15 z 613 domů na konci řezu, 7podlažní vídeňské (29,5–30,5 m) zůstávají činžáky. | 2026-12-04 | `evaluation/tallnew-count.mjs` |
 | `?off=trackaxis` | zapnuto | Cyklostezka z OSM přes osu mapy povrchů. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=trackgap` | zapnuto | Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road). | 2026-12-02 | `docs/countries/NZ.md` |
