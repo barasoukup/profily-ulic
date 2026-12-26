@@ -4,7 +4,7 @@
 // Kinds of their own (osmtile.js MORE), so what draws the profiles never takes them for its streets, areas and points:
 //   xn  points on the roads (crossings, signals, gates …), destinations (their kind, no name) and places with a population
 //   xw  ways the tiles leave out: for bicycles away from the roads, roads being built or planned
-//   xa  land use, schools and hospitals, waterworks, simplified to 2 m, in the tiles with a road
+//   xa  land use, schools, hospitals, town halls and marketplaces, waterworks, simplified to 2 m, in the tiles with a road
 //   r   turn restrictions, at their via point: { from, via, to } in m
 //   m   on a way that is there: more of its tags and the numbers of its routes ("12+,15-": + along the way, - against it)
 // The table of routes (number → id, route, ref, name …) and the extract's date go to more.json beside the tiles (the packer
@@ -51,7 +51,7 @@ const CROSSING_WAY = (t) => /^(footway|path|steps|pedestrian)$/.test(t.highway) 
 const GOAL = ["shop", "amenity", "office", "craft", "tourism", "historic"];
 const NO_GOAL = /^(bench|waste_basket|bicycle_parking|parking|parking_space|parking_entrance|shelter|vending_machine|recycling|waste_disposal|hunting_stand|street_lamp|post_box|telephone|clock|grit_bin|information|yes|no)$/;
 const AREA = (t) => /^(residential|industrial|commercial|retail|railway|military|education|construction)$/.test(t.landuse)
-  || /^(school|kindergarten|college|university|hospital)$/.test(t.amenity) || /^(water_works|wastewater_plant)$/.test(t.man_made);
+  || /^(school|kindergarten|college|university|hospital|townhall|marketplace)$/.test(t.amenity) || /^(water_works|wastewater_plant)$/.test(t.man_made);
 // Plots nobody may enter that nothing else in the tiles tells (parking and buildings are there already).
 const CLOSED = (t) => /^(private|no)$/.test(t.access) && !t.highway && !t.building && !t.parking && !/^(parking|parking_space)$/.test(t.amenity) && t.leisure !== "swimming_pool";
 const WAY_MORE = /^(source:maxspeed|vehicle|motorcar|motorroad|moped|motorcycle|hgv|lane_markings|alt_name|old_name|official_name|proposed|construction|disused|informal)$/;

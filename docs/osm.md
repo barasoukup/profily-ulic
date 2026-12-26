@@ -46,7 +46,7 @@ je dává stranou do `osm.more`, takže z nich dnešní řez nic nečte:
 | Druh | V balíku | Co to je |
 |---|---|---|
 | `moreway` | 4 | cesty pro kola mimo silnice, cesty s cyklotrasou, silnice ve stavbě a v plánu, lávky a podchody pro pěší, osy řek a kanálů (`waterway`) |
-| `morearea` | 5 | využití území, školy, nemocnice, vodárny a čistírny, uzavřené pozemky (`access=private/no`); zjednodušené na 2 m, jen dlaždice se silnicí |
+| `morearea` | 5 | využití území, školy, nemocnice, radnice, tržiště, vodárny a čistírny, uzavřené pozemky (`access=private/no`); zjednodušené na 2 m, jen dlaždice se silnicí |
 | `morenode` | 6 | přechody, světla, stop, dej přednost, zpomalení, přejezdy, závory, obruby, box pro kola (`cycleway=asl`); stanice, místa zastavení, náměstí se jménem; cíle (jen druh, na 1 m); sídla s počtem obyvatel |
 | `restriction` | 7 | zákaz odbočení v bodě „via“ (přes cestu: ve všech jejích dlaždicích, souřadnice prvního bodu); `more` = `{ from, via, to }` jako `w123` nebo `n123` |
 
