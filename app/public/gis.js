@@ -7,7 +7,7 @@ import { flag } from "./flags.js";
 import { city } from "./city.js";
 import { inside } from "./places.js";
 
-import { TILE, decodeTile, mergePieces } from "./osmtile.js";
+import { MORE, TILE, decodeTile, mergePieces } from "./osmtile.js";
 import { PackSet } from "./osmpack.js";
 export { TILE };
 const TIMEOUT = 25000;
@@ -97,9 +97,11 @@ export async function osmTiles(lat, lon, radius) {
   for (let ix = Math.floor((lon - dLon) / TILE); ix <= Math.floor((lon + dLon) / TILE); ix++) {
     for (let iy = Math.floor((lat - dLat) / TILE); iy <= Math.floor((lat + dLat) / TILE); iy++) names.push(`${ix}_${iy}`);
   }
-  const elements = mergePieces(packs ? await packs.tiles(names) : await Promise.all(names.map(tile)));
   // Tram tracks out of service (tools/build_osm_tiles.mjs isDeadTram) as a type of their own: only derive/rail-places.js reads them.
-  return { source: "local", elements: elements.map((e) => (e.tags?.disused === "yes" && e.tags.railway === "tram" ? { ...e, type: "deadtram" } : e)) };
+  const all = mergePieces(packs ? await packs.tiles(names) : await Promise.all(names.map(tile)))
+    .map((e) => (e.tags?.disused === "yes" && e.tags.railway === "tram" ? { ...e, type: "deadtram" } : e));
+  // more: the additions of the pack (osmtile.js MORE), apart from what the profile is made of.
+  return { source: "local", elements: all.filter((e) => !MORE.has(e.type)), more: all.filter((e) => MORE.has(e.type)) };
 }
 
 // Metres per degree of longitude and latitude around a latitude.

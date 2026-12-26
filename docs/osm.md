@@ -39,6 +39,22 @@ zahrádky a hřbitovy** se rozřežou po dlaždicích (každá dlaždice má sv�
 vede silnice. Pražský výřez: 88 → 116 MB (+32 %), celá ČR 0,84 → 1,39 GB (domy bez výšky 279 MB, zeleň 236 MB):
 přes limit GitHub Pages 1 GB, proto se čeká na dlaždice na Cloudflare R2 (Bára 15. 11. 2026: zatím nepushovat).
 
+**Doplňky společné s Databází řešení** (Bára 26. 12. 2026: jeden balík pro obě, „můžeš si o to obohatit Profily“): `tools/build_osm_more.mjs`,
+ve stavbě zatím vypnuté, zapíná se `MORE=1 tools/build_osm_data.sh …` (potřebuje `osmium`). Nové prvky mají vlastní druh (`osmtile.js` `MORE`), `gis.js`
+je dává stranou do `osm.more`, takže z nich dnešní řez nic nečte:
+
+| Druh | V balíku | Co to je |
+|---|---|---|
+| `moreway` | 4 | cesty pro kola mimo silnice, cesty s cyklotrasou, silnice ve stavbě a v plánu |
+| `morearea` | 5 | využití území, školy, nemocnice, vodárny a čistírny; zjednodušené na 2 m, jen dlaždice se silnicí |
+| `morenode` | 6 | přechody, světla, stop, dej přednost, zpomalení, přejezdy, závory, obruby; cíle (jen druh, na 1 m); sídla s počtem obyvatel |
+| `restriction` | 7 | zákaz odbočení v bodě „via“; `more` = `{ from, via, to }` jako `w123` nebo `n123` |
+
+U dnešních cest (druh 0) je sedmé pole `more`: další značky a `routes` = čísla tras oddělená čárkou (`12+` po směru cesty, `15-` proti).
+V hlavičce je `date` (stáří dat) a `routes` = `[posun od konce hlavičky, délka]` tabulky tras (gzip JSON `{ fields, rows }`, číslo trasy = řádek).
+Id ploch a bodů bývají 0 (zmenšení `ids`). Zkouška na Lucembursku: 18,1 → 20,1 MB (+11 %), stavba o 10 s delší, 694 251 dnešních prvků
+i 40 míst beze změny. **Pořadí nasazení: nejdřív aplikace, pak balíky** (starší aplikace nové druhy nezná).
+
 **Tramvajové koleje mimo provoz** (Bára 26. 12. 2026: kreslit, bez tramvaje, s popiskem; Krakov, Królewska; `?off=deadtram`):
 `railway=disused` s `disused=tram` nebo `disused:railway=tram` je v dlaždicích `railway=tram` s `disused=yes`, v aplikaci prvek druhu
 `deadtram` (`gis.js`), takže díly ulice nemění. Kolejnice se jen zapíšou do povrchu dílu, kde leží (`deadRails`, `derive/rail-places.js`), a díl

@@ -16,31 +16,34 @@
 //   string is a key followed by its value (names and other rare values stay in the tile);
 //   g: coordinates as in osmtile.js (differences, integers of 1e-6° or 1e-5°), only the first point is
 //   counted from the south-west corner of the tile; o: index of the first point of a cut line (or null),
-//   h: holes.
+//   h: holes; m: more tags of a way or a restriction's ways, written as tags. Types 4–7: moreway, morearea (to 1e-5°),
+//   morenode, restriction (osmtile.js MORE). head.routes: [offset, length] of the table of routes (gzip JSON).
 export const MAGIC = "POSM", VERSION = 1;
-const TYPES = ["way", "area", "node", "area"];
-const CODE = { way: 0, area: 1, node: 2 };
+const TYPES = ["way", "area", "node", "area", "moreway", "morearea", "morenode", "restriction"];
+const CODE = { w: 0, a: 1, n: 2, xw: 4, xa: 5, xn: 6, r: 7 };
 
 // Encoding (the packer): a line of an osmtile.js tile (parsed: { t, i, k, g, o, h, q }) → the short array.
 // dict: { pair(k, v) → index or undefined, key(k) → index or undefined }; ix, iy: the tile.
 export function encodeElement(el, dict, ix, iy) {
   // Areas come to 1e-6° or, with "q": 5, to 1e-5° (buildings, green, water); another precision needs a type of its own.
-  if (el.q !== undefined && !(el.q === 5 && el.t === "a")) throw new Error(`přesnost q=${el.q} u prvku ${el.t} formát nezná`);
+  if (el.q !== undefined && !(el.q === 5 && (el.t === "a" || el.t === "xa"))) throw new Error(`přesnost q=${el.q} u prvku ${el.t} formát nezná`);
   const step = el.q === 5 ? 500 : 5000; // TILE in integers of the coordinates
-  const tags = [];
-  for (const [k, v] of Object.entries(el.k || {})) {
-    const p = dict.pair(k, v);
-    if (p !== undefined) { tags.push(p); continue; }
-    const ki = dict.key(k);
-    tags.push(ki !== undefined ? -1 - ki : k, v);
-  }
+  const listOf = (map) => {
+    const tags = [];
+    for (const [k, v] of Object.entries(map || {})) {
+      const p = dict.pair(k, v);
+      if (p !== undefined) { tags.push(p); continue; }
+      const ki = dict.key(k);
+      tags.push(ki !== undefined ? -1 - ki : k, v);
+    }
+    return tags;
+  };
   const g = [...el.g];
   if (g.length) { g[0] -= ix * step; g[1] -= iy * step; }
-  const out = [el.t === "a" && el.q === 5 ? 3 : CODE[TYPES_SHORT[el.t]], el.i, tags, g, el.o ?? null, el.h ?? null];
+  const out = [el.t === "a" && el.q === 5 ? 3 : CODE[el.t], el.i, listOf(el.k), g, el.o ?? null, el.h ?? null, el.m ? listOf(el.m) : null];
   while (out.length > 4 && out[out.length - 1] === null) out.pop();
   return out;
 }
-const TYPES_SHORT = { w: "way", a: "area", n: "node" };
 
 const decodeGeom = (g, q, x0, y0) => {
   const pts = [];
@@ -55,17 +58,21 @@ const decodeGeom = (g, q, x0, y0) => {
 // A tile (its JSON text) → the elements of decodeTile (osmtile.js), the same objects.
 export function decodePackedTile(text, head, ix, iy) {
   const out = [];
-  for (const [type, id, tagList, g = [], o, h] of JSON.parse(text)) {
-    const q = type === 3 ? 1e5 : 1e6, step = Math.round(0.005 * q);
+  const tagsOf = (list) => {
     const tags = {};
-    for (let i = 0; i < tagList.length; i++) {
-      const t = tagList[i];
+    for (let i = 0; i < list.length; i++) {
+      const t = list[i];
       if (typeof t === "number" && t >= 0) { const [k, v] = head.pairs[t]; tags[head.keys[k]] = v; }
-      else tags[typeof t === "number" ? head.keys[-1 - t] : t] = tagList[++i];
+      else tags[typeof t === "number" ? head.keys[-1 - t] : t] = list[++i];
     }
-    const el = { type: TYPES[type], id, tags, geometry: decodeGeom(g, q, ix * step, iy * step) };
+    return tags;
+  };
+  for (const [type, id, tagList, g = [], o, h, m] of JSON.parse(text)) {
+    const q = type === 3 || type === 5 ? 1e5 : 1e6, step = Math.round(0.005 * q);
+    const el = { type: TYPES[type], id, tags: tagsOf(tagList), geometry: decodeGeom(g, q, ix * step, iy * step) };
     if (h) el.holes = h.map((r) => decodeGeom(r, q, 0, 0));
     if (o !== undefined && o !== null) el.o = o;
+    if (m) el.more = tagsOf(m);
     out.push(el);
   }
   return out;

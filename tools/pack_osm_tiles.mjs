@@ -35,7 +35,7 @@ export function tilesBox(names) {
 
 // slim: rules of tools/osm_slim.mjs (none by default: the tiles whole; the command below takes them all): what the app
 // never reads goes, the rest stays.
-export function packTiles(names, text, { source = "", minPair = MIN_PAIR, minKey = MIN_KEY, slim = [], stats = {} } = {}) {
+export function packTiles(names, text, { source = "", minPair = MIN_PAIR, minKey = MIN_KEY, slim = [], stats = {}, more = null } = {}) {
   const parsed = (n) => text(n).split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const slimOf = slim.length ? slimmer(names, text, { rules: slim, stats }) : null;
   const lines = slimOf ? (n) => slimOf(n, parsed(n)) : parsed;
@@ -43,7 +43,7 @@ export function packTiles(names, text, { source = "", minPair = MIN_PAIR, minKey
   const pairN = new Map(), keyN = new Map();
   for (const f of names) {
     for (const e of lines(f)) {
-      for (const [k, v] of Object.entries(e.k || {})) {
+      for (const [k, v] of [...Object.entries(e.k || {}), ...Object.entries(e.m || {})]) {
         keyN.set(k, (keyN.get(k) || 0) + 1);
         if (NAMES.test(k)) continue;
         const p = `${k}\u0000${v}`;
@@ -93,10 +93,13 @@ export function packTiles(names, text, { source = "", minPair = MIN_PAIR, minKey
     at = dataAt + dataLen;
   }
 
+  // The table of routes (tools/build_osm_more.mjs) after the tiles: the app never reads it, so it is not in the head.
+  const routes = more?.routes && zlib.gzipSync(JSON.stringify(more.routes), { level: 9 });
+  if (routes) chunks.push(routes);
   const head = zlib.gzipSync(JSON.stringify({
     v: VERSION, tile: TILE, block: BLOCK, extent, tiles: names.length, created: new Date().toISOString(),
     source, attribution: "© OpenStreetMap contributors, ODbL 1.0",
-    keys, pairs, blocks,
+    keys, pairs, blocks, ...(more && { date: more.date, routes: [at, routes.length] }),
   }), { level: 9 });
   const pre = Buffer.alloc(12);
   pre.write(MAGIC, 0, "ascii");
@@ -114,7 +117,8 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
   const names = fs.readdirSync(dir).filter((f) => /^-?\d+_-?\d+\.json$/.test(f)).map((f) => f.slice(0, -5));
   // SLIM=none packs the tiles whole (as before 26. 11. 2026), SLIM=ids a rule of tools/osm_slim.mjs only.
   const slim = process.env.SLIM === "none" ? [] : process.env.SLIM ? process.env.SLIM.split(",") : RULES;
-  const r = packTiles(names, (n) => fs.readFileSync(path.join(dir, `${n}.json`), "utf8"), { source: path.basename(dir), slim });
+  const moreAt = path.join(dir, "more.json"), more = fs.existsSync(moreAt) ? JSON.parse(fs.readFileSync(moreAt, "utf8")) : null;
+  const r = packTiles(names, (n) => fs.readFileSync(path.join(dir, `${n}.json`), "utf8"), { source: path.basename(dir), slim, more });
   // "{hash}" in the name becomes the start of the file's SHA-256: a rebuilt file never takes the name of another.
   const out = outArg.replace("{hash}", crypto.createHash("sha256").update(r.file).digest("hex").slice(0, 10));
   fs.mkdirSync(path.dirname(out), { recursive: true });

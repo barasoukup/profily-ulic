@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SITES } from "../tools/cities.mjs";
 import { LEGACY } from "./public/legacy-ids.js";
-import { TILE, decodeTile, mergePieces } from "./public/osmtile.js";
+import { MORE, TILE, decodeTile, mergePieces } from "./public/osmtile.js";
 import { PackSet } from "./public/osmpack.js";
 import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKOVANI, PARKING_LAYERS, parkingFields, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./public/queries.js";
 
@@ -71,7 +71,7 @@ async function localOsm(lat, lon, radius) {
       } catch {}
     }
   }
-  if (lists.length) return JSON.stringify({ source: "local", elements: mergePieces(lists) });
+  if (lists.length) return JSON.stringify({ source: "local", elements: mergePieces(lists).filter((e) => !MORE.has(e.type)) });
   // No local tile here (a fresh clone without tools/build_osm_data.sh, or a place outside the local extract): the packs
   // the web reads, on R2.
   r2packs ??= new PackSet("https://data.streetspace.eu/osm", { timeout: TIMEOUT });
@@ -80,7 +80,7 @@ async function localOsm(lat, lon, radius) {
     for (let iy = Math.floor((lat - dLat) / TILE); iy <= Math.floor((lat + dLat) / TILE); iy++) names.push(`${ix}_${iy}`);
   }
   const els = await r2packs.tiles(names);
-  return els.length ? JSON.stringify({ source: "local", elements: mergePieces(els) }) : null;
+  return els.length ? JSON.stringify({ source: "local", elements: mergePieces(els).filter((e) => !MORE.has(e.type)) }) : null;
 }
 let r2packs = null;
 

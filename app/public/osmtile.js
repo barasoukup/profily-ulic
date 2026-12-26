@@ -6,6 +6,9 @@
 // line is cut by tiles: a tile keeps the segments that touch it, "o" is the index of its first point in
 // the whole line, so the pieces of the tiles around a cut join again (mergePieces).
 export const TILE = 0.005; // degrees
+// The additions shared with the street database (tools/build_osm_more.mjs, Bára 26. 12. 2026) come as kinds of their own, so
+// what reads the streets, areas and points never meets them; "m" of a way: more of its tags. gis.js puts them apart.
+export const MORE = new Set(["moreway", "morearea", "morenode", "restriction"]);
 
 const decode = (g, q) => {
   const pts = [];
@@ -16,7 +19,7 @@ const decode = (g, q) => {
   }
   return pts;
 };
-const TYPES = { w: "way", a: "area", n: "node" };
+const TYPES = { w: "way", a: "area", n: "node", xw: "moreway", xa: "morearea", xn: "morenode", r: "restriction" };
 
 export function decodeTile(text) {
   const out = [];
@@ -27,6 +30,7 @@ export function decodeTile(text) {
     const el = { type: TYPES[e.t], id: e.i, tags: e.k || {}, geometry: decode(e.g, q) };
     if (e.h) el.holes = e.h.map((h) => decode(h, q));
     if (e.o !== undefined) el.o = e.o;
+    if (e.m) el.more = e.m;
     out.push(el);
   }
   return out;
@@ -60,7 +64,7 @@ export function mergePieces(lists) {
         if (end > last) cur.geometry.push(...p.geometry.slice(last - p.o + 1));
       } else {
         if (cur) out.push(cur);
-        cur = { type: p.type, id: p.id, tags: p.tags, geometry: [...p.geometry] };
+        cur = { type: p.type, id: p.id, tags: p.tags, geometry: [...p.geometry], ...(p.more && { more: p.more }) };
       }
       last = Math.max(last, end);
     }
