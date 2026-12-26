@@ -13,15 +13,21 @@ import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import readline from "node:readline";
 import { TILE } from "../app/public/osmtile.js";
+import { linesOf } from "./lines.mjs";
 import { enc, ringArea, tilePieces } from "./osm_areas.mjs";
 
 const [pbf, dir] = process.argv.slice(2);
 if (!pbf || !dir) { console.error("node tools/build_osm_more.mjs <extract.osm.pbf> <tiles>"); process.exit(1); }
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "osm-more-"));
 const osmium = (...args) => execFileSync("osmium", args, { stdio: ["ignore", "pipe", "inherit"], maxBuffer: 1 << 26 }).toString();
-const linesOf = (cmd, args) => readline.createInterface({ input: spawn(cmd, args, { stdio: ["ignore", "pipe", "inherit"] }).stdout, crlfDelay: Infinity });
+// The lines a command writes; a command that fails fails the build.
+async function* linesFrom(cmd, args) {
+  const child = spawn(cmd, args, { stdio: ["ignore", "pipe", "inherit"] }), done = new Promise((ok, no) => { child.on("close", ok); child.on("error", no); });
+  yield* linesOf(child.stdout);
+  const code = await done;
+  if (code) throw new Error(`${cmd} ${args[0]}: ${code}`);
+}
 const keyOf = (x, y) => `${Math.floor(x / TILE)}_${Math.floor(y / TILE)}`;
 // The tiles the box of a segment touches.
 function tilesOf(a, b) {
@@ -71,7 +77,7 @@ const rel = path.join(tmp, "rel.osm.pbf");
 osmium("tags-filter", pbf, "r/type=restriction", "r/route=bicycle,bus,tram,light_rail,trolleybus", "-o", rel, "--overwrite");
 const unesc = (s) => s.replace(/%([0-9a-f]+)%/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)));
 const routes = [], routesOf = new Map(), restrictions = [], point = new Map();
-for await (const line of linesOf("osmium", ["cat", rel, "-f", "opl"])) {
+for await (const line of linesFrom("osmium", ["cat", rel, "-f", "opl"])) {
   const parts = line.split(" "), kind = line[0], id = Number(parts[0].slice(1)), field = (c) => parts.find((p, i) => i && p[0] === c)?.slice(1) || "";
   if (kind === "n") { point.set(id, [Number(field("x")), Number(field("y"))]); continue; }
   if (kind === "w") continue;
@@ -90,7 +96,7 @@ for await (const line of linesOf("osmium", ["cat", rel, "-f", "opl"])) {
 }
 // The points of the ways a restriction leads over (read again: few of the ways of the routes are needed).
 const viaWays = new Map(restrictions.flatMap((r) => r.via.filter((v) => v.kind === "w").map((v) => [v.id, []])));
-if (viaWays.size) for await (const line of linesOf("osmium", ["cat", rel, "-t", "way", "-f", "opl"])) {
+if (viaWays.size) for await (const line of linesFrom("osmium", ["cat", rel, "-t", "way", "-f", "opl"])) {
   const id = Number(line.slice(1, line.indexOf(" ")));
   if (viaWays.has(id)) viaWays.set(id, line.slice(line.lastIndexOf(" N") + 2).split(",").map((n) => point.get(Number(n.slice(1)))).filter(Boolean));
 }
@@ -142,7 +148,7 @@ function addWay(id, t, coords) {
 }
 const goalOf = (t) => { const k = GOAL.find((g) => t[g] && !NO_GOAL.test(t[g])); return k ? { [k]: t[k] } : null; };
 const metre = ([x, y]) => [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5]; // a destination to about a metre
-for await (const raw of linesOf("osmium", ["export", sel, "-f", "geojsonseq", "-u", "type_id", "-x", "print_record_separator=false"])) {
+for await (const raw of linesFrom("osmium", ["export", sel, "-f", "geojsonseq", "-u", "type_id", "-x", "print_record_separator=false"])) {
   if (!raw) continue;
   const f = JSON.parse(raw), t = f.properties, g = f.geometry, id = Number(String(f.id).slice(1));
   if (PLATFORM(t) && t.name) stopNames.set(g.type === "Point" ? `n${id}` : `w${g.type === "MultiPolygon" ? Math.floor(id / 2) : id}`, t.name);

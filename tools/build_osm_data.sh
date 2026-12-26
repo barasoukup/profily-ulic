@@ -71,6 +71,6 @@ export_layer bridges multipolygons "man_made = 'bridge'" osm_id,osm_way_id,name,
 export_layer green multipolygons "landuse IN ('grass', 'meadow', 'village_green', 'flowerbed', 'forest', 'orchard', 'recreation_ground') OR leisure IN ('park', 'garden') OR natural IN ('grass', 'grassland', 'scrub', 'wood', 'heath')" osm_id,osm_way_id,name,landuse,leisure,natural,barrier,other_tags
 
 node tools/build_osm_tiles.mjs "$OUT" "$DIR"/"$NAME"_{ways,parking,trees,treerows,platforms_area,furniture,barriers,outdoor,outdoor_pts,buildings,green,areas,water,bridges,walkareas}.geojsonl
-# The additions shared with the street database (Bára 26. 12. 2026; docs/osm.md): only with MORE=1, until the app that knows
-# their kinds is deployed.
+# The additions shared with the street database (Bára 26. 12. 2026; docs/osm.md): only with MORE=1 (osm-tiles.yml), as they
+# need osmium.
 if [ "${MORE:-}" = 1 ]; then node tools/build_osm_more.mjs "$PBF" "$OUT"; fi

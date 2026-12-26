@@ -40,7 +40,7 @@ vede silnice. Pražský výřez: 88 → 116 MB (+32 %), celá ČR 0,84 → 1,39 
 přes limit GitHub Pages 1 GB, proto se čeká na dlaždice na Cloudflare R2 (Bára 15. 11. 2026: zatím nepushovat).
 
 **Doplňky společné s Databází řešení** (Bára 26. 12. 2026: jeden balík pro obě, „můžeš si o to obohatit Profily“): `tools/build_osm_more.mjs`,
-ve stavbě zatím vypnuté, zapíná se `MORE=1 tools/build_osm_data.sh …` (potřebuje `osmium`). Nové prvky mají vlastní druh (`osmtile.js` `MORE`), `gis.js`
+zapíná se `MORE=1 tools/build_osm_data.sh …` (potřebuje `osmium`); denní workflow OSM tiles je má zapnuté od nasazení této verze. Nové prvky mají vlastní druh (`osmtile.js` `MORE`), `gis.js`
 je dává stranou do `osm.more`, takže z nich dnešní řez nic nečte:
 
 | Druh | V balíku | Co to je |
@@ -53,7 +53,9 @@ je dává stranou do `osm.more`, takže z nich dnešní řez nic nečte:
 U dnešních zastávek a nástupišť je v `more` jejich jméno. U dnešních cest (druh 0) je sedmé pole `more`: další značky a `routes` = čísla tras oddělená čárkou (`12+` po směru cesty, `15-` proti).
 V hlavičce je `date` (stáří dat) a `routes` = `[posun od konce hlavičky, délka]` tabulky tras (gzip JSON `{ fields, rows }`, číslo trasy = řádek).
 Id ploch a bodů bývají 0 (zmenšení `ids`). Zkouška na Lucembursku: 18,1 → 20,4 MB (+13 %), stavba o 10 s delší, 694 251 dnešních prvků
-i 40 míst beze změny. **Pořadí nasazení: nejdřív aplikace, pak balíky** (starší aplikace nové druhy nezná).
+i 40 míst beze změny. Česko a celé Polsko (17 balíků, 26. 12. 2026,
+lokálně v `data/osm-more/`): 1 157 → 1 297 MB (+12 %), Česko 270 → 300 MB, dnešní prvky beze změny. Zápis se nemění bez domluvy s Databází řešení.
+**Pořadí nasazení: nejdřív aplikace, pak balíky** (starší aplikace nové druhy nezná).
 
 **Tramvajové koleje mimo provoz** (Bára 26. 12. 2026: kreslit, bez tramvaje, s popiskem; Krakov, Królewska; `?off=deadtram`):
 `railway=disused` s `disused=tram` nebo `disused:railway=tram` je v dlaždicích `railway=tram` s `disused=yes`, v aplikaci prvek druhu

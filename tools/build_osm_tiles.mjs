@@ -7,7 +7,7 @@
 //   node tools/build_osm_tiles.mjs app/data/osm-tiles data/osm/cz_ways.geojsonl data/osm/cz_parking.geojsonl …
 import fs from "node:fs";
 import path from "node:path";
-import readline from "node:readline";
+import { linesOf } from "./lines.mjs";
 import { TILE } from "../app/public/osmtile.js";
 import { clipRing, ringArea, enc, tilePieces, BRIDGE_AREA, bridgeTags } from "./osm_areas.mjs";
 
@@ -95,7 +95,7 @@ function flush() {
 
 // First pass over the ways: the cells the roads run through (segments sampled every ~10 m).
 for (const src of sources.filter((f) => /_ways\.geojsonl$/.test(f))) {
-  const rl = readline.createInterface({ input: fs.createReadStream(src), crlfDelay: Infinity });
+  const rl = linesOf(fs.createReadStream(src));
   for await (const line of rl) {
     if (!line.includes('"highway"')) continue;
     const f = JSON.parse(line);
@@ -111,7 +111,7 @@ for (const src of sources.filter((f) => /_ways\.geojsonl$/.test(f))) {
 }
 
 for (const src of sources) {
-  const rl = readline.createInterface({ input: fs.createReadStream(src), crlfDelay: Infinity });
+  const rl = linesOf(fs.createReadStream(src));
   for await (const line of rl) {
     if (!line.trim()) continue;
     const f = JSON.parse(line);

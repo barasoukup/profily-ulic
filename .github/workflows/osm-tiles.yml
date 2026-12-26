@@ -105,13 +105,13 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           df -h /
       # A slow mirror of the runner's packages timed the step out (3 of 12 failed jobs, 1.–7. 12. 2026): tried again.
-      - name: Install GDAL (ogr2ogr)
+      - name: Install GDAL (ogr2ogr) and osmium
         timeout-minutes: 25
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
           for i in 1 2 3; do
-            sudo timeout 6m apt-get update -q && sudo -E timeout 6m apt-get install -y -q --no-install-recommends gdal-bin && break
+            sudo timeout 6m apt-get update -q && sudo -E timeout 6m apt-get install -y -q --no-install-recommends gdal-bin osmium-tool && break
             sudo dpkg --configure -a || true
             sleep 30
           done
@@ -130,7 +130,6 @@ jobs:
           if [ -z "$box" ] && [ "${e#*+}" = "$e" ]; then
             curl -fL --retry 3 --retry-delay 60 --retry-all-errors --connect-timeout 30 -o "data/osm/${{ matrix.code }}.osm.pbf" "$(url "$e")"
           else
-            sudo apt-get install -y -q --no-install-recommends osmium-tool
             i=0; parts=()
             for x in ${e//+/ }; do
               i=$((i + 1))
@@ -146,7 +145,8 @@ jobs:
         run: |
           c=${{ matrix.code }}
           mkdir -p site-osm
-          NAME=$c tools/build_osm_data.sh "data/osm/$c.osm.pbf" "tiles-$c"
+          # MORE=1: with the additions shared with the street database (Bára 26. 12. 2026; docs/osm.md).
+          MORE=1 NAME=$c tools/build_osm_data.sh "data/osm/$c.osm.pbf" "tiles-$c"
           rm -f "data/osm/$c.osm.pbf" data/osm/${c}_*.geojsonl
           # Slimmed as it is packed (tools/osm_slim.mjs: what the app never reads; the ids of its areas and points are counted in memory).
           node --max-old-space-size=12000 tools/pack_osm_tiles.mjs "tiles-$c" "site-osm/$c-$(date -u +%F)-{hash}.posm"
