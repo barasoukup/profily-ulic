@@ -23,6 +23,12 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "osm-more-"));
 const osmium = (...args) => execFileSync("osmium", args, { stdio: ["ignore", "pipe", "inherit"], maxBuffer: 1 << 26 }).toString();
 const linesOf = (cmd, args) => readline.createInterface({ input: spawn(cmd, args, { stdio: ["ignore", "pipe", "inherit"] }).stdout, crlfDelay: Infinity });
 const keyOf = (x, y) => `${Math.floor(x / TILE)}_${Math.floor(y / TILE)}`;
+// The tiles the box of a segment touches.
+function tilesOf(a, b) {
+  const [x0, y0] = keyOf(Math.min(a[0], b[0]), Math.min(a[1], b[1])).split("_").map(Number), [x1, y1] = keyOf(Math.max(a[0], b[0]), Math.max(a[1], b[1])).split("_").map(Number), out = [];
+  for (let ix = x0; ix <= x1; ix++) for (let iy = y0; iy <= y1; iy++) out.push(`${ix}_${iy}`);
+  return out;
+}
 const pick = (t, re) => Object.fromEntries(Object.entries(t).filter(([k]) => re.test(k)));
 
 const ROAD_POINT = (t) => /^(crossing|traffic_signals|give_way|stop|mini_roundabout)$/.test(t.highway) || t.traffic_calming
@@ -52,11 +58,11 @@ const put = (key, el) => { if (!add.has(key)) add.set(key, []); add.get(key).pus
 const rel = path.join(tmp, "rel.osm.pbf");
 osmium("tags-filter", pbf, "r/type=restriction", "r/route=bicycle,bus,tram,trolleybus", "-o", rel, "--overwrite");
 const unesc = (s) => s.replace(/%([0-9a-f]+)%/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)));
-const routes = [], routesOf = new Map(), restrictions = [], point = new Map(), firstNode = new Map();
+const routes = [], routesOf = new Map(), restrictions = [], point = new Map();
 for await (const line of linesOf("osmium", ["cat", rel, "-f", "opl"])) {
   const parts = line.split(" "), kind = line[0], id = Number(parts[0].slice(1)), field = (c) => parts.find((p, i) => i && p[0] === c)?.slice(1) || "";
   if (kind === "n") { point.set(id, [Number(field("x")), Number(field("y"))]); continue; }
-  if (kind === "w") { firstNode.set(id, Number(field("N").split(",")[0].slice(1))); continue; }
+  if (kind === "w") continue;
   const t = Object.fromEntries(field("T").split(",").filter(Boolean).map((p) => p.split("=").map(unesc)));
   const members = field("M").split(",").filter(Boolean).map((m) => { const at = m.indexOf("@"); return { kind: m[0], id: Number(m.slice(1, at)), role: unesc(m.slice(at + 1)) }; });
   if (t.type === "restriction") {
@@ -70,10 +76,21 @@ for await (const line of linesOf("osmium", ["cat", rel, "-f", "opl"])) {
     }
   }
 }
+// The points of the ways a restriction leads over (read again: few of the ways of the routes are needed).
+const viaWays = new Map(restrictions.flatMap((r) => r.via.filter((v) => v.kind === "w").map((v) => [v.id, []])));
+if (viaWays.size) for await (const line of linesOf("osmium", ["cat", rel, "-t", "way", "-f", "opl"])) {
+  const id = Number(line.slice(1, line.indexOf(" ")));
+  if (viaWays.has(id)) viaWays.set(id, line.slice(line.lastIndexOf(" N") + 2).split(",").map((n) => point.get(Number(n.slice(1)))).filter(Boolean));
+}
 for (const r of restrictions) {
-  const at = point.get(r.via[0].kind === "n" ? r.via[0].id : firstNode.get(r.via[0].id));
+  const pts = r.via.flatMap((v) => (v.kind === "n" ? [point.get(v.id)] : viaWays.get(v.id))).filter(Boolean);
+  if (!pts.length) continue;
   const list = (ms) => ms.map((m) => `${m.kind}${m.id}`).join(",");
-  if (at) put(keyOf(...at), { t: "r", i: r.id, k: r.tags, g: enc([at], 1e6), m: { from: list(r.from), via: list(r.via), to: list(r.to) } });
+  const el = { t: "r", i: r.id, k: r.tags, g: enc([pts[0]], 1e6), m: { from: list(r.from), via: list(r.via), to: list(r.to) } };
+  // Over a way: in every tile the way goes through (the street database, 26. 12. 2026), so the tiles round a place are enough.
+  const keys = new Set([keyOf(...pts[0])]);
+  for (let i = 0; i + 1 < pts.length; i++) for (const key of tilesOf(pts[i], pts[i + 1])) keys.add(key);
+  for (const key of keys) put(key, el);
 }
 
 // 2. Points, ways and areas.
@@ -104,9 +121,8 @@ function addWay(id, t, coords) {
   // As build_osm_tiles.mjs cuts a line: each tile the runs of segments that touch it.
   const runs = new Map();
   for (let i = 0; i < coords.length - 1; i++) {
-    const [a, b] = [coords[i], coords[i + 1]], [x0, y0] = keyOf(Math.min(a[0], b[0]), Math.min(a[1], b[1])).split("_").map(Number), [x1, y1] = keyOf(Math.max(a[0], b[0]), Math.max(a[1], b[1])).split("_").map(Number);
-    for (let ix = x0; ix <= x1; ix++) for (let iy = y0; iy <= y1; iy++) {
-      const key = `${ix}_${iy}`, r = runs.get(key) || runs.set(key, []).get(key), last = r.at(-1);
+    for (const key of tilesOf(coords[i], coords[i + 1])) {
+      const r = runs.get(key) || runs.set(key, []).get(key), last = r.at(-1);
       if (last && last[1] === i) last[1] = i + 1; else r.push([i, i + 1]);
     }
   }

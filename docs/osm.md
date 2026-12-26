@@ -48,7 +48,7 @@ je dává stranou do `osm.more`, takže z nich dnešní řez nic nečte:
 | `moreway` | 4 | cesty pro kola mimo silnice, cesty s cyklotrasou, silnice ve stavbě a v plánu |
 | `morearea` | 5 | využití území, školy, nemocnice, vodárny a čistírny; zjednodušené na 2 m, jen dlaždice se silnicí |
 | `morenode` | 6 | přechody, světla, stop, dej přednost, zpomalení, přejezdy, závory, obruby; cíle (jen druh, na 1 m); sídla s počtem obyvatel |
-| `restriction` | 7 | zákaz odbočení v bodě „via“; `more` = `{ from, via, to }` jako `w123` nebo `n123` |
+| `restriction` | 7 | zákaz odbočení v bodě „via“ (přes cestu: ve všech jejích dlaždicích, souřadnice prvního bodu); `more` = `{ from, via, to }` jako `w123` nebo `n123` |
 
 U dnešních cest (druh 0) je sedmé pole `more`: další značky a `routes` = čísla tras oddělená čárkou (`12+` po směru cesty, `15-` proti).
 V hlavičce je `date` (stáří dat) a `routes` = `[posun od konce hlavičky, délka]` tabulky tras (gzip JSON `{ fields, rows }`, číslo trasy = řádek).
