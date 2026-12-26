@@ -7,6 +7,7 @@ import { STATIC } from "./config.js";
 import { city, country, MTVU_LABELS } from "./city.js";
 import { TILE, getJSON, query, envelope, osmTiles, OSM_PACK } from "./gis.js";
 import { TOWNS } from "./towns/index.js";
+import { addCycling } from "./towns/brno-cycling.js";
 import { t, mark, text as textOf, place, ucfirst } from "./i18n.js";
 import { part } from "./data.js";
 import { inside } from "./places.js";
@@ -326,49 +327,6 @@ async function brnoLines(bbox) {
     if (code !== null && r.geometry?.paths) features.push({ attributes: { CTMTP_KOD: code }, geometry: r.geometry });
   }
   return { features };
-}
-
-// Cycling measures of the city (data.brno.cz, Cykloopatření – zrealizovaná) as OSM tags of the street
-// they lie on: what OSM itself says about cycling wins (a street with any cycleway tag is left alone).
-const CYKLO = {
-  "Vyhrazený jízdní pruh pro cyklisty - V14": "lane", "Ochranný jízdní pruh pro cyklisty": "soft_lane",
-  "Piktogramový koridor pro cyklisty - V20": "shared_lane", "Jízda cyklistů v protisměru (jízdní pruh)": "opposite_lane",
-};
-const CONTRAFLOW = /^Jízda cyklistů v protisměru/;
-function addCycling(elements, measures, kx, ky) {
-  const xy = (lon, lat) => [lon * kx, lat * ky];
-  const streets = elements.filter((e) => e.type === "way" && e.tags?.highway && !["footway", "path", "cycleway", "steps", "pedestrian"].includes(e.tags.highway) && e.geometry?.length > 1);
-  for (const m of measures) {
-    const kind = m.attributes?.typ_opatreni || "";
-    if (!CYKLO[kind] && !CONTRAFLOW.test(kind)) continue;
-    const pts = (m.geometry?.paths || []).flat().map(([x, y]) => xy(x, y));
-    if (pts.length < 2) continue;
-    // the street whose axis runs closest along the measure (mean distance of its points, under 8 m)
-    let best = null;
-    for (const w of streets) {
-      const g = w.geometry.map((q) => xy(q.lon, q.lat));
-      let sum = 0, side = 0;
-      for (const p of pts) {
-        let dmin = Infinity, cross = 0;
-        for (let i = 0; i < g.length - 1; i++) {
-          const [ax, ay] = g[i], [bx, by] = g[i + 1], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1;
-          const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / l2));
-          const d = Math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy);
-          if (d < dmin) { dmin = d; cross = dx * (p[1] - ay) - dy * (p[0] - ax); }
-        }
-        sum += dmin;
-        side += Math.sign(cross);
-      }
-      const mean = sum / pts.length;
-      if (mean < 8 && (!best || mean < best.mean)) best = { w, mean, side };
-    }
-    if (!best || Object.keys(best.w.tags).some((k) => k.startsWith("cycleway") || k === "oneway:bicycle")) continue;
-    const i = elements.indexOf(best.w);
-    const tags = { ...best.w.tags };
-    if (CONTRAFLOW.test(kind)) tags["oneway:bicycle"] = "no";
-    if (CYKLO[kind]) tags[`cycleway:${best.side >= 0 ? "left" : "right"}`] = CYKLO[kind];
-    elements[i] = { ...best.w, tags }; // a copy: the cached tile keeps OSM's own tags
-  }
 }
 
 // OSM around a point plus the lamps, trees, benches and bollards of the technical map, where OSM does

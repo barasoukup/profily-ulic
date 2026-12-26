@@ -1,6 +1,7 @@
 // Derive a street profile from a cut line, IPR MTVU surfaces and OSM ways: the entry. The work lies in derive/<topic>.js;
 // this file exports what the rest of the app imports (docs/code-health-plan.md, step 12).
 export { narrowLanes } from "./derive/slivers.js";
+export { cycleBesideRails } from "./derive/rail-cycle.js";
 export { TWO_WAY_SPLIT, TWO_WAY_SPLIT_COUNTED, splitTwoWayLane, pedestrianZone, capWideLanes, carveCycleways, trackAlongRoad, contraStrips, lanesFromShoulders } from "./derive/adjust.js";
 export { buildingAt } from "./derive/buildings.js";
 export { surfaceLook, linePieces } from "./derive/classify.js";

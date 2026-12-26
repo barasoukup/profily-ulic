@@ -73,13 +73,14 @@ CZ-0105 Mariánské hradby dnešní kód kreslí správně; GB-0006 není řez P
   (`taggedwalk`); „BUS“ 1,9 m je tam zastávkový záliv (`bus_bay=right`), ne pruh.
 - **Jette, Avenue Charles Woeste** (50.872084,4.334335): na ortofotu stojí auta podél středního pásu po obou stranách, řez je nemá; OSM
   parkování nezná a model obrub se tu nepoužil (`sources.aiKerbs` chybí). Zjistit proč.
-- **Brno, Údolní** (49.197434,16.599795): vpravo OSM `busway:right=lane`, `lanes=4`, řez tam má stání z městských dat; na ortofotu auta
-  stojí jen vlevo. Rozhodnout, co má přednost.
+- ~~Brno, Údolní a Tvrdého~~ opraveno 26. 12. 2026 (`brnocycle`, `railbike`): město mělo cyklopruhy v datech, přebilo je `cycleway:both=no` z OSM.
+  Údolní je od roku 2026 přeznačená (Google Street View 8/2026, ukázala Bára): stání z městských dat po obou stranách je správně,
+  zastaralé jsou OSM, naše ortofoto a fotky z let 2023 a 2024. OSM v obou ulicích by stálo za opravu.
 - **Bern, Erlachstrasse** (46.951938,7.431584): stání na severní straně na ortofotu je, v OSM není, model ho v bodě řezu nenašel.
 - **Krakov, Królewska** (50.074051,19.911025): koleje jsou v OSM od 22. 12. 2026 `railway=disused`, `disused=tram` (mimo provoz, na ortofotu
-  leží). Rozhodnout, zda takové koleje kreslit.
+  leží). Bára 26. 12. 2026: kreslit, ale bez tramvaje.
 - **Praha, Spálená**: řez vyšel bez technické mapy a stání IPR (služba neodpověděla); zopakovat.
-- Chybí podklad: Brno, Tvrdého (OSM `cycleway:both=no`), Vídeň, Florianigasse, Mons, Rue Valenciennoise (OSM i ortofoto před přestavbou),
+- Chybí podklad: Vídeň, Florianigasse, Mons, Rue Valenciennoise (OSM i ortofoto před přestavbou),
   Klaipėda, Šilutės pl. (vpravo do 60 m v OSM žádná stezka).
 - Bez chyby: Varšava, Jana Kazimierza: řez vede vjezdem, kde se nestojí (OSM `parking:both=separate`), auta stojí vedle.
 

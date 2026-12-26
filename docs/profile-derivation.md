@@ -352,6 +352,10 @@ Budovatelů).
 není jízdní pruh. Kde jeho směr jiný pruh nemá, jede se po kolejích vedle (tramvaj v pruhu: Brno, Merhautova, Údolní, Cejl);
 jinak je od 1 m krajnice a užší se přidá k sousedovi (koleje, pruh, dělicí pás, zeleň).
 
+**Cyklopruh u kolejí (26. 12. 2026, `?off=railbike`, `derive/rail-cycle.js`):** kde je na straně značený cyklopruh a mezi kolejemi
+a obrubou nebo stáním zbývá méně než 3 m, je zbytek cyklopruh (u stání 1,75 m), co přebývá, patří ke kolejím a auta jedou po nich
+(tramvaj v pruhu: Brno, Údolní po přeznačení 2026). Jen obousměrné ulice.
+
 **Stezky přes ulici a dělené stezky (9. 12. 2026, hlášení Databáze řešení):** cyklostezka, která se k ulici připojuje nebo ji
 kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod; kde na ulici volné místo není (krátký úsek mezi křižovatkami),
 klik na přechod nebo stezku se posune jen na nejbližší místo mimo ně, ne na „nejvolnější“ (Amsterdam, Prinses Irenestraat:

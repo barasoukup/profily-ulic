@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (146)
+## Opravy (výchozí zapnuto) (148)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -34,6 +34,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=bothways` | zapnuto | Obousměrné vozovce, které stání z modelu nebo čáry z ortofota ubraly pruhy, zůstanou oba směry (krajní pruhy si směr nechají, jediný pruh je pro oba směry). Dřív zbyly vždy první pruhy, tedy jeden směr (Neapol, Corso Secondigliano; Porto, Fernão de Magalhães). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=bridgedeck` | zapnuto | Odhad končí na hraně mostovky. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
 | `?off=bridgewater` | zapnuto | Voda pod mostem a za krajním chodníkem mostu. | 2026-11-26 | `evaluation/archive/bridge-water/REPORT.md` |
+| `?off=brnocycle` | zapnuto | Brno: cyklopruh, který má město mezi realizovanými opatřeními, platí i proti „žádný“ v OSM (Údolní, Tvrdého); jiný údaj OSM má dál přednost. | 2026-12-26 | `docs/countries/CZ.md` |
 | `?off=busaxes` | zapnuto | Buspruh z bus:lanes cesty jedné vozovky v ploše vozovky se dvěma jednosměrnými cestami (Manchester Street, Christchurch). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=busbay` | zapnuto | Zastávkový záliv autobusu u obruby jako pruh BUS: ze značky OSM bus_bay=both\|left\|right na ulici, nebo z čar na ortofotu u zastávky z OSM (úzký kus za čárou u obruby, kus širší než pruh nebo pruh o 1,2 m širší než ostatní; Trenčín, Hodžova, hlášení uživatele 6. 12. 2026). | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=busduo` | zapnuto | Vozovka jen pro autobusy je druhá polovina ulice (bulvár v Paříži). | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
@@ -118,6 +119,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=platformarea` | zapnuto | Nástupiště zastávky mapované jako plocha (highway=platform) je díl nástupiště, ne zeleň; zbytky vedle něj se k němu přidají. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=platformbelow` | zapnuto | Nástupiště s layer nebo level pod nulou je pod zemí, i když nemá tunnel. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=plotgarden` | zapnuto | Soukromý pozemek domu z mapy povrchů (erf z BGT) na konci profilu u malého domu (půdorys do 150 m²), široký aspoň 3 m, je předzahrádka; užší a u bytových domů zůstává zpevněná plocha (Amersfoort, Vermeerstraat; opravy návštěvníků 15. 12. 2026). | 2026-12-16 | `docs/countries/NL.md` |
+| `?off=railbike` | zapnuto | Značený cyklopruh u kolejí, kde mezi kolejemi a obrubou nebo stáním zbývá méně než 3 m: zbytek je cyklopruh a auta jedou po kolejích (Brno, Údolní). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=railing` | zapnuto | Zábradlí mostu na okraji ulice na mostě. | 2026-11-27 | `evaluation/archive/bridge-water/edge/REPORT.md` |
 | `?off=railway` | zapnuto | Železniční kolej z OSM vedle ulice jako štěrkové lože. | 2026-11-27 | `docs/rail.md` |
 | `?reach=0` | zapnuto | Strana, kterou uživatel natáhl, pokračuje za poslední cestu nebo chodník. | 2026-11-27 | – |

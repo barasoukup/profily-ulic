@@ -161,7 +161,9 @@ stáním u vozovky a s počtem pruhů z OSM ≥ 2 se dělí na dva pruhy už od 
   (`tools/build_parking_brno.mjs`, `data/brno/parking/`); export na data.brno.cz je starší. Oblasti
   rezidentního parkování se nepoužívají (ohraničují celé čtvrti, i ulice bez placeného stání): kde u řezu
   úsek není, profil stání odhadne;
-- cyklopruhy, piktokoridory a protisměr: Cykloopatření – zrealizovaná (data.brno.cz), jen kde OSM nic neříká;
+- cyklopruhy, piktokoridory a protisměr: Cykloopatření – zrealizovaná (data.brno.cz), kde OSM nic neříká, a pruhy a piktokoridory i proti
+  „žádný“ v OSM (`towns/brno-cycling.js`, `?off=brnocycle`; Bára 26. 12. 2026: Údolní přeznačená 2026, Tvrdého 2021, OSM zastaralé nebo
+  chybné). Strana podle polohy čáry, u osy a v jednosměrkách podle jejího směru (ověřeno na 160 úsecích proti OSM);
 - mosty: nadzemní plochy MTVU (`PUBLIC/ted_MTVU_plochy_nadzemni`), jen pro řez na mostě;
 - budovy: Průzkum budov v Brně (KAM): podlaží, podlaží ve střeše, střecha.
 
