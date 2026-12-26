@@ -181,6 +181,7 @@ export const FLAGS = [
   town("aachen", "app/public/towns/germany.js", "Mapa povrchů Cách (WFS města).", "2026-11-17", "evaluation/germany/ab/REPORT.md"),
   source("mapillary", "Fotka z ulice z Mapillary tam, kde Mapy.com nemají panoramata (mimo Česko); tlačítko jen u řezu, kde je fotka do 40 m (Bára 4. 12. 2026).", "2026-12-04"),
   source("aarbyg", "Budovy Aarhusu z BBR (CC BY 4.0).", "2026-11-23", "evaluation/denmark/buildings-ab/REPORT.md"),
+  source("avcanton", "Švýcarsko: plochy přímo ze služeb kantonů (Curych, Basilej-město, Uri), když geodienste.ch odmítne (mimo Švýcarsko a sousedy).", "2026-12-26", "docs/countries/CH.md"),
   source("av", "Švýcarsko: plochy z úředního vyměřování (Amtliche Vermessung).", "2026-11-17", "evaluation/switzerland/ab/REPORT.md"),
   source("bag", "Nizozemsko: budovy BAG a 3D BAG.", "2026-11-20", "evaluation/netherlands/ab/BUILDINGS.md"),
   source("bdtopo", "Francie: budovy BD TOPO (podlaží, výška).", "2026-11-22"),

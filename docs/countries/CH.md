@@ -13,6 +13,10 @@ Stav nasazení: větev `switzerland`, 17. 11. 2026, nenasazené. Přehled všech
 - Plochy z úředního vyměřování (Amtliche Vermessung, `LCSF`) přes WFS geodienste.ch, všechny kantony, které ho sdílejí,
   i Lichtenštejnsko; Vaud (Lausanne) a Luzern ne. Jen když je pod středem řezu vozovka, chodník nebo dráha (ne
   `uebrige_befestigte`: most, nábřeží, molo). Fair use 10 dotazů WFS za minutu: v testech pauza 7 s. `?av=0` vypne.
+  Od prosince 2026 `geodienste.ch` pouští jen Švýcarsko a sousední země, jinde (i v Česku) 403. Kde odmítne, bere se totéž
+  vyměřování přímo od kantonu (`towns/switzerland-cantons.js`, Bára 26. 12. 2026): Curych (`maps.zh.ch`), Basilej-město
+  (`data.bs.ch`, CC BY 4.0), Uri (`geo.ur.ch`); jinde odhad. Ostatní zkoušené kantony (BE, GE, SO, SG, TG, NE, BL) z Česka
+  neodpovídají. `?avcanton=0` vypne. Shoda s dřívějšími odpověďmi geodienste.ch: Curych 99,8–100 % plochy (6 míst), Basilej 99,5–99,9 % (6 míst); Uri nemá s čím srovnat.
   A/B 42 řezů: po opravě lépe 15, hůř 1. Licence po kantonech neprověřené.
 - Měření přesnosti 17. 11.: shoda složení CH 59 % (18 řezů), LI 69 % (6); s vyměřováním 69 %, bez něj 41 % (`evaluation/switzerland/REPORT.md`).
 - Normy VSS jen podle kantonálních a městských příruček (Bern, Basel-Stadt, Curych, Schwyz), kde chybí, bez varování.

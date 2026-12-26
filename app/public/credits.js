@@ -15,7 +15,9 @@ import { orthoCredit } from "./ortho/credit.js";
 export const CANTONS = ["AG", "AI", "AR", "BE", "BL", "BS", "FR", "GE", "GL", "GR", "JU", "LU", "NE", "NW", "OW", "SG", "SH", "SO", "SZ", "TG", "TI", "UR", "VD", "VS", "ZG", "ZH", "FL", "LI"];
 
 // The official survey of a canton (or the cantons, Liechtenstein): the holder in the words of the language.
-const surveyCredit = (holder) => cr(W("cadastralSurvey"), holder, { detail: ["Bodenbedeckung"], note: ["geodienste.ch"] });
+const surveyCredit = (holder, note = ["geodienste.ch"]) => cr(W("cadastralSurvey"), holder, { detail: ["Bodenbedeckung"], note });
+// The cantons asked themselves where geodienste.ch refuses (towns/switzerland-cantons.js).
+const CANTON_SERVICES = { ZH: ["maps.zh.ch"], BS: ["data.bs.ch", "CC BY 4.0"], UR: ["geo.ur.ch"] };
 
 export const SOURCE_CREDITS = {
   // A Czech town's passport over the DTM (towns/passports.js).
@@ -58,7 +60,7 @@ export const SOURCE_CREDITS = {
   },
   // The land cover of the official cadastral survey of Switzerland and Liechtenstein (towns/switzerland.js), by the
   // canton whose survey it is (geodienste.ch).
-  chAv: Object.fromEntries([...CANTONS, "CH"].map((c) => [c, () => surveyCredit(c === "FL" || c === "LI" ? "Fürstentum Liechtenstein" : c === "CH" ? W("cantons") : t("credits.canton", { canton: c }))])),
+  chAv: Object.fromEntries([...Object.entries(CANTON_SERVICES).map(([c, note]) => [`${c}-own`, () => surveyCredit(t("credits.canton", { canton: c }), note)]), ...[...CANTONS, "CH"].map((c) => [c, () => surveyCredit(c === "FL" || c === "LI" ? "Fürstentum Liechtenstein" : c === "CH" ? W("cantons") : t("credits.canton", { canton: c }))])]),
   // The Netherlands' national large-scale topography (towns/netherlands.js).
   // Kraków's base map (towns/poland.js).
   plTown: { krakow: () => CR["credits.surfaceMapMjoGmina"]() },

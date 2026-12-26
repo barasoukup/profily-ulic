@@ -161,7 +161,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=widepath` | zapnuto | Zpevněná plocha z mapy povrchů, kterou vede jediná stezka OSM: cyklostezka přes 6 m a společná stezka přes 8 m má jen šířku z OSM (jinak 2–2,5 a 4 m), zbytek je chodník (Milán, Via Dezza: stezka 15,5 m). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
-## Zdroje dat (61)
+## Zdroje dat (62)
 
 Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=1` zapne.
 
@@ -171,6 +171,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?aarbyg=0` | zapnuto | Budovy Aarhusu z BBR (CC BY 4.0). | 2026-11-23 | `evaluation/denmark/buildings-ab/REPORT.md` |
 | `?agea=0` | zapnuto | Itálie, San Marino, Vatikán: ortofoto AGEA 2022–2024 (CC BY 4.0, dlaždice do úrovně 18, asi 45 cm) tam, kde město nemá vlastní; ?agea=1 přednostně před ortofoty měst, ?agea=none Itálie bez ortofota (srovnání). | 2026-12-18 | `evaluation/italy/agea/REPORT.md` |
 | `?av=0` | zapnuto | Švýcarsko: plochy z úředního vyměřování (Amtliche Vermessung). | 2026-11-17 | `evaluation/switzerland/ab/REPORT.md` |
+| `?avcanton=0` | zapnuto | Švýcarsko: plochy přímo ze služeb kantonů (Curych, Basilej-město, Uri), když geodienste.ch odmítne (mimo Švýcarsko a sousedy). | 2026-12-26 | `docs/countries/CH.md` |
 | `?bag=0` | zapnuto | Nizozemsko: budovy BAG a 3D BAG. | 2026-11-20 | `evaluation/netherlands/ab/BUILDINGS.md` |
 | `?bdtopo=0` | zapnuto | Francie: budovy BD TOPO (podlaží, výška). | 2026-11-22 | – |
 | `?berlin=0` | zapnuto | Mapa povrchů Berlína. | 2026-11-17 | `evaluation/germany/ab/REPORT.md` |

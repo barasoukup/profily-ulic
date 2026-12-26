@@ -8,6 +8,7 @@
 //   the water. Some cantons do not share it freely (Vaud and Lucerne answered empty, 17. 11. 2026): the estimate there.
 //   The use as each canton's terms say (geodienste.ch Betriebsbestimmungen, "fair use": 10 requests a minute for a
 //   WFS, a web application of about 10 000 users a day is fair use). ?av=0 leaves it out (the A/B test).
+//   Where it refuses (from most countries, since December 2026): the canton's own service (switzerland-cantons.js).
 // As in Germany's city maps: the survey's surfaces with OSM's green and water after them, the survey's own buildings
 // (a building of the survey, Gebaeude, is the land registry's footprint) before them, only where the survey has a
 // surface of the street at the cut's centre (elsewhere the estimate); a survey that does not answer: the estimate, with
@@ -18,7 +19,8 @@ import { MTVU_LABELS } from "../city.js";
 import { osmAreas } from "./slovakia.js";
 import { CANTONS } from "../credits.js";
 import { inside } from "../places.js";
-import { ringsOf, cachedBy, boxKey } from "./shared.js";
+import { ringsOf, cachedBy, boxKey, askJson } from "./shared.js";
+import { cantonService, cantonSurfaces } from "./switzerland-cantons.js";
 
 const flag = flagsOf("PROFILY_CH");
 
@@ -39,12 +41,32 @@ export const avCode = (p) => AV_KIND[p.Art] ?? null;
 // 30 (geodienste.ch fair use: 10 WFS requests a minute).
 const memo = new Map();
 async function av(bbox) {
-  return cachedBy(memo, boxKey(bbox), () => avAsk(bbox));
+  return cachedBy(memo, boxKey(bbox), () => avOrCanton(bbox));
 }
-async function avAsk(bbox) {
+// Refused once (it answers only some countries), geodienste.ch is asked once a cut from then on, without retries.
+let refused = false;
+async function avOrCanton(bbox) {
+  const [x0, y0, x1, y1] = bbox.split(",").map(Number), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const service = flag("avcanton") === "0" ? null : cantonService(cx, cy);
+  if (service && refused) return askCanton(service, bbox, cx, cy);
+  try {
+    return await avAsk(bbox, service || refused ? (url) => askJson(url, 12000) : getJSON);
+  } catch (err) {
+    refused = true;
+    if (!service) throw err;
+    return askCanton(service, bbox, cx, cy);
+  }
+}
+// The box around a canton reaches past its border: there its survey has nothing under the cut's centre.
+async function askCanton(service, bbox, cx, cy) {
+  const got = await cantonSurfaces(service, bbox, AV_KIND);
+  if (!got.features.some((f) => inside(f.geometry.rings, cx, cy))) throw new Error(`${service.canton}: outside the canton`);
+  return got;
+}
+async function avAsk(bbox, ask) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
   // WFS 2.0 in EPSG:4326 with the URN: the axes lat, lon (the answer's GeoJSON is lon, lat).
-  const json = await getJSON(`${AV_WFS}?${new URLSearchParams({ SERVICE: "WFS", VERSION: "2.0.0", REQUEST: "GetFeature", TYPENAMES: "ms:LCSF",
+  const json = await ask(`${AV_WFS}?${new URLSearchParams({ SERVICE: "WFS", VERSION: "2.0.0", REQUEST: "GetFeature", TYPENAMES: "ms:LCSF",
     SRSNAME: "urn:ogc:def:crs:EPSG::4326", BBOX: `${y0},${x0},${y1},${x1},urn:ogc:def:crs:EPSG::4326`, COUNT: "3000",
     OUTPUTFORMAT: "application/json; subtype=geojson" })}`);
   const features = (json?.features || []).map((f) => {
@@ -84,7 +106,7 @@ async function surfaces(bbox) {
   if (!at) return { features: [], abroad: true, ...(own.features.length && { noStreet: true }) };
   // The survey's buildings stand; OSM's green and water fill what the survey leaves (it covers all land, so little).
   const o = await osmAreas(bbox);
-  return { features: [...asPassport(own).features, ...o.rest], chAv: CANTONS.includes(canton) ? canton : "CH", passport: true };
+  return { features: [...asPassport(own).features, ...o.rest], chAv: got.own ? `${canton}-own` : CANTONS.includes(canton) ? canton : "CH", passport: true };
 }
 
 async function osm(lat, lon, radius) {

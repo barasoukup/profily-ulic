@@ -144,3 +144,43 @@ test("Švýcarsko: obousměrka 10 m s cyklopruhy nemá odhadnuté stání (VRV �
     assert.ok(plain.segments.some((x) => x.type === "parking" && x.source === "estimate"), s(plain));
   } finally { C.setCity("prague"); }
 });
+
+test("Švýcarsko: když geodienste.ch odmítne, plochy dá služba kantonu (Curych, Basilej, Uri); za hranicí kantonu odhad", async () => {
+  const S = await import("../app/public/towns/switzerland.js");
+  const { SOURCE_CREDITS } = await import("../app/public/credits.js");
+  const html = fs.readFileSync(new URL("../app/public/index.html", import.meta.url), "utf8"), connect = html.match(/connect-src [^;]*/)[0];
+  const sq = (x, y, d) => [[[x - d, y - d], [x + d, y - d], [x + d, y + d], [x - d, y + d], [x - d, y - d]]];
+  const merc = ([x, y]) => [(x * Math.PI * 6378137) / 180, 6378137 * Math.log(Math.tan(Math.PI / 4 + (y * Math.PI) / 360))];
+  const places = {
+    ZH: { host: "maps.zh.ch", at: [8.5312, 47.3741], answer: (g) => ({ features: [{ properties: { artchid: 1 }, geometry: { type: "Polygon", coordinates: g } }] }) },
+    BS: { host: "data.bs.ch", at: [7.5882, 47.5566], answer: (g) => ({ results: [{ bodenbedeckungsart: "befestigt.Strasse_Weg", geo_shape: { type: "Feature", geometry: { type: "GeometryCollection", geometries: [{ type: "LineString", coordinates: g[0].slice(0, 2) }, { type: "Polygon", coordinates: g }] } } }] }) },
+    UR: { host: "geo.ur.ch", at: [8.6441, 46.8801], answer: (g) => ({ features: [{ properties: { art: "befestigt.Strasse_Weg" }, geometry: { type: "MultiPolygon", coordinates: [g.map((r) => r.map(merc))] } }] }) },
+  };
+  const box = ([x, y]) => `${x - 0.0005},${y - 0.0005},${x + 0.0005},${y + 0.0005}`;
+  const fetch0 = globalThis.fetch, asked = [];
+  let empty = false;
+  globalThis.fetch = async (u) => {
+    const host = new URL(String(u), "http://localhost").hostname;
+    if (host === "localhost") return new Response("", { status: 200 }); // the OSM tiles, empty
+    asked.push(host);
+    const p = Object.values(places).find((x) => x.host === host);
+    if (!p) return new Response("Forbidden", { status: 403 });
+    return new Response(JSON.stringify(empty ? { features: [], results: [] } : p.answer(sq(...p.at, 0.0003))), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  try {
+    for (const [canton, p] of Object.entries(places)) {
+      const out = await S.sources.surfaces(box(p.at));
+      assert.equal(out.chAv, `${canton}-own`);
+      const ring = out.features[0].geometry.rings[0];
+      assert.ok(Math.abs(ring[0][0] - (p.at[0] - 0.0003)) < 1e-7 && Math.abs(ring[0][1] - (p.at[1] - 0.0003)) < 1e-7, `${canton} ${ring[0]}`);
+      assert.match(SOURCE_CREDITS.chAv[`${canton}-own`](), new RegExp(p.host.replaceAll(".", "\\.")));
+      assert.ok(connect.includes(`https://${p.host}`), p.host);
+    }
+    assert.equal(asked.filter((h) => h === "geodienste.ch").length, 1, "po odmítnutí se v kantonu se službou znovu neptá");
+    empty = true;
+    assert.equal((await S.sources.surfaces(box([8.4, 47.2]))).chFailed, true, "za hranicí kantonu Curych");
+    asked.length = 0;
+    assert.equal((await S.sources.surfaces(box([7.4316, 46.9519]))).chFailed, true, "Bern službu nemá");
+    assert.deepEqual(asked, ["geodienste.ch"]);
+  } finally { globalThis.fetch = fetch0; }
+});
