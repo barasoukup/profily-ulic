@@ -25,6 +25,16 @@ test("dva ochranné pruhy na 6,4 m vozovky: uprostřed jeden pruh; na 8,5 m dva,
   assert.equal(advisoryPair([both[0], { bike: null }], 6.42, false, 2.5), null);
 });
 
+test("vyhrazené pruhy po obou stranách bez počtu pruhů v OSM zůstanou oba (Hoogstraat v Eindhovenu); ?off=lanepair", () => {
+  const plain = [{ bike: "cycle_lane" }, { bike: "cycle_lane" }], pair = (uncounted, w = 5.94) => advisoryPair(plain, w, false, 2.5, w, uncounted);
+  assert.equal(pair(true), 1.5);
+  assert.equal(pair(false), null, "OSM counts two lanes");
+  assert.equal(pair(true, 8.5), null, "two lanes fit");
+  P.off = new Set(["lanepair"]);
+  assert.equal(pair(true), null);
+  P.off = null;
+});
+
 test("ulice s jedním jízdním pruhem má značku rychlosti", async () => {
   const { deriveSigns } = await import("../app/public/signs.js");
   const p = { segments: [{ type: "lane", width: 3.2 }] };

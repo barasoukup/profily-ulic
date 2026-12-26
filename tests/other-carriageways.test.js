@@ -6,7 +6,8 @@ import assert from "node:assert/strict";
 import { localFrame, carveCycleways, nearestStreet } from "../app/public/derive.js";
 import { dualPartner } from "../app/public/derive/crossings.js";
 import { orthoOsmPolys, P } from "../app/public/ortho-osm.js";
-import { limits } from "../app/public/ortho/road-tags.js";
+import { limits, partnerOf } from "../app/public/ortho/road-tags.js";
+import { fitLanes } from "../app/public/ortho/kerbs.js";
 import { sidewalkUse } from "../app/public/derive/walkways.js";
 import { parkFromAi, parkSkip } from "../app/public/ai-kerbs.js";
 import { grbAlong } from "../app/public/towns/belgium.js";
@@ -34,6 +35,13 @@ test("the other half under another name is found by the road's number; ?off=refp
   assert.equal(without("refpair", () => dualPartner(cross, own, 40)), null);
 });
 
+test("of two carriageways about as far the other half is the one that drives the other way (Sølvgade); ?off=furtherroads", () => {
+  const ways = [road(1, 0, true), road(2, 9, true, { lanes: "1" }), road(3, -9.5, false)];
+  const other = () => partnerOf({ own: { t: 0, d: [0, 1], along: 1, id: 1, tags: ways[0].tags }, ways: [{ t: -9, d: [0, 1], along: 1, id: 2, tags: ways[1].tags }, { t: 9.5, d: [0, -1], along: -1, id: 3, tags: ways[2].tags }], level: 0 }).id;
+  assert.equal(other(), 3);
+  assert.equal(without("furtherroads", other), 2);
+});
+
 test("a third carriageway of the street is drawn too (Chorzowska); ?off=furtherroads", () => {
   const ways = [road(1, 15, true, { highway: "secondary" }), road(2, -2, true), road(3, -15, false)];
   assert.deepEqual(middles(...ways), [-15, -2, 15]);
@@ -41,6 +49,8 @@ test("a third carriageway of the street is drawn too (Chorzowska); ?off=furtherr
   assert.deepEqual(middles(ways[1], ways[0], ways[2]), [-15, -2, 15], "clicked on the middle one");
   assert.equal(middles(...ways.slice(0, 2), road(3, -15, false, { name: "B" })).length, 2, "another street");
   assert.equal(middles(...ways.slice(0, 2), road(3, -15, false, { highway: "primary_link" })).length, 2, "a slip road");
+  const branch = road(3, -15, false); branch.geometry[1].lon += (branch.geometry[1].lat - branch.geometry[0].lat) * 0.5;
+  assert.equal(middles(...ways.slice(0, 2), branch).length, 2, "one that turns off");
 });
 
 test("a strip of the Flemish map with a carriageway of the street in it is a roadway (Groenendaallaan)", () => {
@@ -64,13 +74,14 @@ test("a road of another level beside the street bounds its kerb, one under its o
 
 test("beside the model's cars two counted lanes need 2.5 m each (Avenue de la Corse); ?off=countedlanes", () => {
   const cars = (t) => (Math.abs(t) > 2.75 && Math.abs(t) < 4.7 ? 0.9 : 0);
-  const lanes = (tags) => {
-    const r = { extent: [-6.7, 6.7], segments: [{ type: "sidewalk", width: 2 }, ...["backward", "forward"].map((dir) => ({ type: "lane", width: 4.7, dir })), { type: "sidewalk", width: 2 }] };
+  const lanes = (tags, n = 2) => {
+    const r = { extent: [-6.7, 6.7], segments: [{ type: "sidewalk", width: 2 }, ...["backward", "forward", "forward"].slice(0, n).map((dir) => ({ type: "lane", width: 9.4 / n, dir })), { type: "sidewalk", width: 2 }] };
     parkFromAi(r, cars, parkSkip(tags));
     return r.segments.filter((s) => s.type === "lane").length;
   };
   assert.equal(lanes({ lanes: "2" }), 2);
   assert.equal(lanes({}), 1);
+  assert.equal(lanes({ lanes: "2" }, 3), 2, "never more than OSM counts by the lesser width (Brostykkevej)");
   assert.equal(without("countedlanes", () => lanes({ lanes: "2" })), 1);
 });
 
@@ -81,6 +92,10 @@ test("a half of a divided street read too narrow for its two lanes widens (Hasle
     return +(k.B - k.A).toFixed(1);
   };
   assert.equal(width(14), 5.5);
+  const k = { A: -2, B: 2, why: {} }, tags = { highway: "primary", oneway: "yes", lanes: "2" };
+  fitLanes(k, { road: { lanes: 2, from: "lanes", reach: { A: 3.25, B: 3.25 } }, o: { own: { t: 0, d: [0, 1], along: 1, tags }, ways: [], facade: { A: null, B: null }, pairT: 5 }, axis: 0, divided: true });
+  assert.equal(k.B, 2, "0.5 m short of the middle between the halves (Rødovre Parkvej)");
+  assert.ok(k.A < -3);
   assert.equal(width(4.6), 4, "axes too near each other for the lanes of both (Blumauerstraße)");
   assert.equal(without("duallanes", () => width(14)), 4);
 });

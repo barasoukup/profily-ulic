@@ -272,9 +272,15 @@ function stallOf(w) {
 // (`hi`: the side at larger t, the profile's L; `lo`: the other). parkSkip gives them from the way's tags.
 const PARK_KEYS = (side) => [`parking:${side}`, "parking:both", `parking:lane:${side}`, "parking:lane:both", `parking:${side}:restriction`, "parking:both:restriction",
   `parking:condition:${side}`, "parking:condition:both"];
+// How many of the run's lanes (had) stay on what the cars leave (w): the lesser width counts only up to OSM's own number
+// (Brostykkevej in Copenhagen drew three for lanes=2; the street database 25. 12. 2026).
+const lanesBeside = (w, had, counted) => {
+  const hold = (each) => Math.floor(w / each + 1e-9);
+  return Math.max(1, Math.min(had, Math.max(hold(PARK.laneLeft), Math.min(counted || 0, hold(PARK.laneCounted)))));
+};
 export function parkSkip(tags = {}, alongWay = true, data = false) {
   const tagged = (side) => PARK_KEYS(side).some((k) => tags[k] !== undefined);
-  return { all: !!data, hi: tagged(alongWay ? "left" : "right"), lo: tagged(alongWay ? "right" : "left"), counted: !P.off?.has("countedlanes") && +tags.lanes >= 2 };
+  return { all: !!data, hi: tagged(alongWay ? "left" : "right"), lo: tagged(alongWay ? "right" : "left"), counted: !P.off?.has("countedlanes") && +tags.lanes >= 2 ? +tags.lanes : 0 };
 }
 // In a surface map's roadway (skip.straddle): a row the model sees on both sides of the map's kerb stands half on the sidewalk,
 // when it leaves a way to walk there (Van Halewijnlaan in The Hague, a visitor's correction of 15. 12. 2026; ?off=kerbrow).
@@ -378,7 +384,7 @@ export function parkFromAi(result, pAt, skip = {}) {
       if (need > 0 && (!lanes.length || total - need < PARK.road - 1e-6)) continue;
       X.width = r2(X.width - fromX);
       if (need > 0) {
-        const n = Math.max(1, Math.min(lanes.length, Math.floor((total - need) / (skip.counted ? PARK.laneCounted : PARK.laneLeft) + 1e-9))), each = r2((total - need) / n);
+        const n = lanesBeside(total - need, lanes.length, skip.counted), each = r2((total - need) / n);
         // The one lane left of a two-way run goes both ways; of a one-way carriageway's lanes (all one direction) it keeps
         // its direction (Bára 27. 11. 2026, Avenue de l'Europe in Amiens: the lane read "↑↓" and the sign pointed the wrong
         // way).

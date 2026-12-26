@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (142)
+## Opravy (výchozí zapnuto) (143)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -68,6 +68,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=kerbtrack` | zapnuto | Cyklostezka OSM nejvýš 1,5 m uvnitř krajního pruhu, za jehož obrubou je zpevněná plocha aspoň 1,5 m, je ta plocha (Barcelona, Ronda del Guinardó). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=lanecount` | zapnuto | Obousměrka se dělí od 4,0 m, kde je počet pruhů známý a u vozovky je stání. | 2026-11-24 | `evaluation/usa/REPORT.md` |
 | `?off=laneless` | zapnuto | Vozovka, ze které čáry ortofota udělaly samé krajnice, si nechá pruhy podle pravidel (Espoo, Karvasmäentie: druhá vozovka dělené silnice byla bez pruhu). | 2026-12-22 | `docs/profile-derivation.md` |
+| `?off=lanepair` | zapnuto | Vyhrazené cyklopruhy po obou stranách obousměrné ulice bez počtu pruhů v OSM, kde se mezi ně nevejdou dva jízdní pruhy, zůstanou oba a uprostřed je jeden pruh pro oba směry (Eindhoven, Hoogstraat). Dřív jeden nebo oba zmizely. | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=lanesbywidth` | zapnuto | Hlavní silnice bez počtu pruhů v OSM: počet pruhů podle šířky vozovky (asi 4 m na pruh), ne jeden nebo dva roztažené s krajnicí; kruhové objezdy ne. Test se schovanými pruhy (193 vozovek, kde OSM pruhy počítá): přesně 71 % proti 30 % dosud. | 2026-12-01 | `docs/profile-derivation.md` |
 | `?off=lanesfit` | zapnuto | Odhadnuté obruby (z ortofota nebo modelu) se rozestoupí, když mezi nimi nevycházejí pruhy z lanes=N po 2,75 m a stání či cyklopruhy z OSM; kam to limity dovolí (fasáda, chodník, bez okrajů pěších ploch), k dosahu OSM nebo k obrubě modelu (Eisenhowerstraße ve Welsu, Kent Terrace ve Wellingtonu). | 2026-12-02 | – |
 | `?off=lanesparkfirst` | zapnuto | Počet pruhů podle šířky na silnici tertiary: nejdřív se odečte místo na neznačené stání (2 m u každé obruby, kde ho zákonný odhad zkouší), pruhy se počítají ze zbytku (Fable 2. 12. 2026: Nezvalova, Picton Street, Dalton Street). | 2026-12-02 | `docs/profile-derivation.md` |

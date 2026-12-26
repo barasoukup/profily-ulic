@@ -419,3 +419,10 @@ Měření: `sample`, `sample-cz`, `sample-states`, `sample-more`, 15 z 1480 řez
 beze změny. Nejvíc řezů mění `countedlanes` (druhý pruh místo širokého pruhu s krajnicí); u jednosměrek mezi auty
 (Varšava, Emilii Plater; Lutych, Quai de la Boverie) se z ortofota nedá poznat, zda se tam jezdí ve dvou pruzích. Cestou vyřazeno, co
 zhoršovalo: spojení dvou stran kruhového náměstí (Brusel, R20) a rozšíření vozovek s osami blízko u sebe (Linec, Limassol).
+
+Zpřesněno 26. 12. 2026 po přepočtu Databáze řešení ulic: další vozovka (`furtherroads`) musí ležet do 10° od směru ulice a ze dvou
+stejně vzdálených vozovek je druhou polovinou ta protisměrná (Kodaň, Sølvgade; Vratislav, Legnicka); `countedlanes` nedá víc pruhů, než
+počítá OSM (Kodaň, Brostykkevej); `duallanes` nechá mezi polovinami aspoň 0,5 m od středu mezi osami (Rødovre Parkvej).
+`lanepair` (`?off=lanepair`): vyhrazené cyklopruhy po obou stranách obousměrné ulice, kde OSM nepočítá pruhy a dva jízdní pruhy se mezi
+ně nevejdou, zůstanou oba a uprostřed je jeden pruh pro oba směry (Eindhoven, Hoogstraat; Utrecht, Tolsteegsingel); dřív jeden
+nebo oba zmizely. Měření: 2 z 1480 řezů jinak, regrese Prahy a Brna stejná (rozdíly do 1 % bodu).

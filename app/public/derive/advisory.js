@@ -19,8 +19,12 @@ export function bikeKind(cycle, lane) {
 // (or two lanes of minLane fit between them, or not even one beside lanes of WIDTH_MIN).
 // inner is the width left for the lanes beside the tagged parking; where not even one lane fits beside that, the parking
 // does not stay and the whole width (all) decides.
-export function advisoryPair(sides, inner, oneway, minLane, all = inner) {
-  if (off() || oneway || !sides.every((st) => st.bike === "advisory_cycle_lane")) return null;
+// uncounted: OSM counts no lanes there. Then a pair of plain cycle lanes is such a pair too: OSM says there are two, the two lanes
+// of cars are only today's default (Hoogstraat in Eindhoven, 5.9 m, drew none; Tolsteegsingel in Utrecht, 6.5 m, one; the street
+// database 26. 12. 2026). ?off=lanepair: protective ones only.
+export function advisoryPair(sides, inner, oneway, minLane, all = inner, uncounted = false) {
+  const plain = uncounted && !ORTHO_P.off?.has("lanepair");
+  if (off() || oneway || !sides.every((st) => st.bike === "advisory_cycle_lane" || (plain && st.bike === "cycle_lane"))) return null;
   const room = inner - 2 * WIDTH_MIN < minLane - 1e-6 ? all : inner;
   if (room - 2 * WIDTH >= 2 * minLane - 1e-6 || room - 2 * WIDTH_MIN < minLane - 1e-6) return null;
   return Math.min(WIDTH, (room - minLane) / 2);

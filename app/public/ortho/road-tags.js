@@ -132,7 +132,10 @@ export function partnerOf(o) {
   // Of the same class first (Bára 18. 11. 2026, Košická in Bratislava: the one-lane residential side road 8.5 m off
   // was taken for the other carriageway of the primary 9.9 m off, which then was left out).
   const cls = (w) => String(w.tags.highway).replace("_link", "");
-  const rank = (w) => (cls(w) === cls(own) ? 0 : 1000) + Math.abs(w.t - own.t);
+  // Of two about as far the one that drives the other way (Sølvgade in Copenhagen: a branch of the same direction 6.78 m off, the
+  // other half 6.79 m; the street database 25. 12. 2026). ?off=furtherroads: the nearest.
+  const against = (w) => (!P.off?.has("furtherroads") && driving(w) !== driving(own) ? 3 : 0); // m
+  const rank = (w) => (cls(w) === cls(own) ? 0 : 1000) + Math.abs(w.t - own.t) - against(w);
   return c.length ? c.reduce((a, b) => (rank(b) < rank(a) ? b : a)) : null;
 }
 export const STREET = /^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|pedestrian|road)(_link)?$/;

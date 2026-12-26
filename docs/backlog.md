@@ -56,12 +56,12 @@ Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí.
 
 **59 řezů dál od `lanes` v OSM po `57f7ae8b`** (podnět databáze, 25. 12. 2026; seznam v jejím `docs/cuts-recompute-57f7.md`).
 Všech 59 spočteno v Node dnešním kódem s devíti opravami a bez nich: 47 stejně, opravy mění 12. Starý stav databáze je z 16 různých
-verzí (nejčastěji `aeaca1a0`, 17. 12.), takže těch 47 změnilo něco dřívějšího; příčina nezjištěna. Neopraveno, k prověření:
-- `countedlanes`: Brostykkevej (55.637846,12.480122), obousměrná s `lanes=2`, dostala 1+2 pruhy místo 1+1.
-- `furtherroads`: Sølvgade (55.689185,12.574893 a 55.689346,12.574576), stejnojmenná vozovka odbočující o 18–19° se bere jako
-  další souběžná: zmizel pruh, v druhém řezu chodník vpravo. Legnicka (51.113025,17.007217): pruhy 2,38 a 4,00 místo 3,47 a 3,59.
-- `duallanes`: Rødovre Parkvej (55.680611,12.452858), OSM 1+3, řez 2+2 (bez opravy 1+1).
+verzí (nejčastěji `aeaca1a0`, 17. 12.), takže těch 47 změnilo něco dřívějšího; příčina nezjištěna. K prověření:
+- ~~`countedlanes` Brostykkevej, `furtherroads` Sølvgade a Legnicka, `duallanes` Rødovre Parkvej~~ opraveno 26. 12. 2026.
 - U 19 z 59 dává Node jiný počet pruhů než jejich běh v prohlížeči nad stejným bodem (u některých i jiný azimut); příčina nezjištěna.
+
+**Cyklopruhy podle fotek z ulice** (podnět databáze, 26. 12. 2026): ~~NL-0034 Tolsteegsingel, NL-0107 Hoogstraat~~ opraveno (`lanepair`);
+CZ-0105 Mariánské hradby dnešní kód kreslí správně; GB-0006 není řez Profilů (Británie není pokrytá).
 
 ## Vstupní chyby řezů z posudků Databáze řešení ulic (22. 12. 2026)
 

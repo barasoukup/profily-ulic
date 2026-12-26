@@ -105,9 +105,11 @@ export function kerbsOnImage(st, o, road, mapRuns = [], edges = []) {
 // moving more. Only with an explicit lanes tag and no width tag, never beside tram tracks or where a map bounds the kerbs.
 // ?off=lanesfit: as before.
 export const LANE_FIT = 2.75; // m: a driving lane the tags are taken to need (OSM's residential lane, road-tags.js laneWidth)
+const HALF_KEEP = 0.5; // m
 const FACADE_KEEP = 1.5; // m of sidewalk left between a widened kerb and the facade
 // divided: a carriageway of a divided street, where two tagged lanes are a proof too (Hasle Ringvej in Aarhus: 4.2 m for the two
-// lanes of one half, 7 m for the other's; the street database 25. 12. 2026). ?off=duallanes: as before.
+// lanes of one half, 7 m for the other's; the street database 25. 12. 2026). Towards the other half it keeps HALF_KEEP from the
+// middle between them, or both would be one roadway (Rødovre Parkvej in Copenhagen). ?off=duallanes: as before.
 export function fitLanes(k, { road, o, axis, aiRaw = null, mapBound = false, divided = false }) {
   if (P.off?.has("lanesfit") || road.from !== "lanes" || road.rails || road.embeddedOnly || mapBound) return false;
   if (k.why.A === "mapa" || k.why.B === "mapa") return false;
@@ -119,7 +121,8 @@ export function fitLanes(k, { road, o, axis, aiRaw = null, mapBound = false, div
   const hard = limits(o, axis, { noAreas: true }), room = {};
   for (const [side, sg] of [["A", -1], ["B", 1]]) {
     const keep = o.facade[side] !== null && Math.abs(hard[side] - o.facade[side]) < 1e-6 ? FACADE_KEEP : 0;
-    const far = Math.max(road.reach[side], need / 2, aiRaw ? Math.abs(aiRaw[side] - axis) : 0), cap = Math.abs((sg < 0 ? hard.A + keep : hard.B - keep) - axis);
+    const far = Math.max(road.reach[side], need / 2, aiRaw ? Math.abs(aiRaw[side] - axis) : 0), toHalf = divided && o.pairT !== undefined && sg * (o.pairT - axis) > 0 ? Math.abs(o.pairT - axis) / 2 - HALF_KEEP : Infinity;
+    const cap = Math.min(toHalf, Math.abs((sg < 0 ? hard.A + keep : hard.B - keep) - axis));
     room[side] = Math.max(0, Math.min(far, cap) - Math.abs(k[side] - axis));
   }
   const total = room.A + room.B;

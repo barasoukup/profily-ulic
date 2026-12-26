@@ -270,7 +270,7 @@ export function splitRoadway(run, ctx) {
     edge.push({ side, type: "parking", w, orient: st.parkingOrient, source: "osm", position: "half_on_kerb" });
     room -= w; clear[side] -= w;
   }
-  const inner = width - edge.reduce((a, x) => a + x.w, 0), pair = trams.length || (ctx.lanesImage && centreLine(ctx.lanesImage, run.s, run.e)?.found) ? null : advisoryPair([sideL, sideR], inner - parkedByOsm(sideL, sideR, parked), isOnewayTags(tags) || tags.junction === "roundabout", MIN_LANE, inner); // a centre line seen on the photo: two lanes
+  const inner = width - edge.reduce((a, x) => a + x.w, 0), pair = trams.length || (ctx.lanesImage && centreLine(ctx.lanesImage, run.s, run.e)?.found) ? null : advisoryPair([sideL, sideR], inner - parkedByOsm(sideL, sideR, parked), isOnewayTags(tags) || tags.junction === "roundabout", MIN_LANE, inner, !(tags.lanes || tags["lanes:forward"] || tags["lanes:backward"])); // a centre line seen on the photo: two lanes
   // A roadway too narrow for the tagged (or default) lanes holds as many as fit, at least one.
   let lanesTotal = pair ? 1 : Math.max(1, Math.min(ctx.lanesTotal, Math.floor(inner / MIN_LANE + 1e-9)));
   // Curb strips are added while the driving lanes keep at least MIN_LANE each.
