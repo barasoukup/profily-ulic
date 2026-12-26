@@ -45,14 +45,14 @@ je dává stranou do `osm.more`, takže z nich dnešní řez nic nečte:
 
 | Druh | V balíku | Co to je |
 |---|---|---|
-| `moreway` | 4 | cesty pro kola mimo silnice, cesty s cyklotrasou, silnice ve stavbě a v plánu |
+| `moreway` | 4 | cesty pro kola mimo silnice, cesty s cyklotrasou, silnice ve stavbě a v plánu, lávky a podchody pro pěší, osy řek a kanálů (`waterway`) |
 | `morearea` | 5 | využití území, školy, nemocnice, vodárny a čistírny, uzavřené pozemky (`access=private/no`); zjednodušené na 2 m, jen dlaždice se silnicí |
 | `morenode` | 6 | přechody, světla, stop, dej přednost, zpomalení, přejezdy, závory, obruby, box pro kola (`cycleway=asl`); stanice, místa zastavení, náměstí se jménem; cíle (jen druh, na 1 m); sídla s počtem obyvatel |
 | `restriction` | 7 | zákaz odbočení v bodě „via“ (přes cestu: ve všech jejích dlaždicích, souřadnice prvního bodu); `more` = `{ from, via, to }` jako `w123` nebo `n123` |
 
-U dnešních cest (druh 0) je sedmé pole `more`: další značky a `routes` = čísla tras oddělená čárkou (`12+` po směru cesty, `15-` proti).
+U dnešních zastávek a nástupišť je v `more` jejich jméno. U dnešních cest (druh 0) je sedmé pole `more`: další značky a `routes` = čísla tras oddělená čárkou (`12+` po směru cesty, `15-` proti).
 V hlavičce je `date` (stáří dat) a `routes` = `[posun od konce hlavičky, délka]` tabulky tras (gzip JSON `{ fields, rows }`, číslo trasy = řádek).
-Id ploch a bodů bývají 0 (zmenšení `ids`). Zkouška na Lucembursku: 18,1 → 20,2 MB (+11 %), stavba o 10 s delší, 694 251 dnešních prvků
+Id ploch a bodů bývají 0 (zmenšení `ids`). Zkouška na Lucembursku: 18,1 → 20,4 MB (+13 %), stavba o 10 s delší, 694 251 dnešních prvků
 i 40 míst beze změny. **Pořadí nasazení: nejdřív aplikace, pak balíky** (starší aplikace nové druhy nezná).
 
 **Tramvajové koleje mimo provoz** (Bára 26. 12. 2026: kreslit, bez tramvaje, s popiskem; Krakov, Królewska; `?off=deadtram`):

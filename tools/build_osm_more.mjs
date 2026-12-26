@@ -36,7 +36,12 @@ const ROAD_POINT = (t) => /^(crossing|traffic_signals|give_way|stop|mini_roundab
 const ROAD_POINT_KEYS = /^(crossing_ref|cycleway|highway|railway|barrier|traffic_calming|crossing|traffic_signals|direction|tactile_paving|kerb|button_operated|access|bicycle|foot|motor_vehicle)(:|$)/;
 // Stations, the places vehicles stop at, squares mapped as points.
 const STOP = (t) => /^(station|halt)$/.test(t.railway) || /^(station|stop_position)$/.test(t.public_transport) || t.place === "square";
-const STOP_KEYS = /^(railway|public_transport|station|train|subway|tram|light_rail|bus|trolleybus|place|name)$/;
+const STOP_KEYS = /^(railway|highway|public_transport|station|train|subway|tram|light_rail|bus|trolleybus|place|name)$/;
+// A stop or platform of today's tiles gets its name (their points and areas have none).
+const PLATFORM = (t) => t.highway === "bus_stop" || t.highway === "platform" || t.railway === "platform" || t.public_transport === "platform";
+// The axes of rivers and canals (the tiles have only the areas of water), and the bridges and tunnels for walking.
+const RIVER = (t) => /^(river|canal)$/.test(t.waterway);
+const CROSSING_WAY = (t) => /^(footway|path|steps|pedestrian)$/.test(t.highway) && [t.bridge, t.tunnel].some((v) => v && v !== "no");
 const GOAL = ["shop", "amenity", "office", "craft", "tourism", "historic"];
 const NO_GOAL = /^(bench|waste_basket|bicycle_parking|parking|parking_space|parking_entrance|shelter|vending_machine|recycling|waste_disposal|hunting_stand|street_lamp|post_box|telephone|clock|grit_bin|information|yes|no)$/;
 const AREA = (t) => /^(residential|industrial|commercial|retail|railway|military|education|construction)$/.test(t.landuse)
@@ -44,12 +49,13 @@ const AREA = (t) => /^(residential|industrial|commercial|retail|railway|military
 // Plots nobody may enter that nothing else in the tiles tells (parking and buildings are there already).
 const CLOSED = (t) => /^(private|no)$/.test(t.access) && !t.highway && !t.building && !t.parking && !/^(parking|parking_space)$/.test(t.amenity) && t.leisure !== "swimming_pool";
 const WAY_MORE = /^(source:maxspeed|vehicle|motorcar|motorroad|moped|motorcycle|hgv|lane_markings|alt_name|old_name|official_name|proposed|construction|disused|informal)$/;
-const NEW_WAY = /^(highway|name|ref|surface|smoothness|width|bicycle|foot|access|segregated|oneway|lit|layer|bridge|tunnel|tracktype|maxspeed|lanes|cycleway|footway|motor_vehicle)(:|$)/;
+const NEW_WAY = /^(highway|waterway|name|ref|surface|smoothness|width|bicycle|foot|access|segregated|oneway|lit|layer|bridge|tunnel|tracktype|maxspeed|lanes|cycleway|footway|motor_vehicle)(:|$)/;
 const BIKE = (t) => /^(yes|designated)$/.test(t.bicycle) || t.highway === "cycleway";
 
 // What the tiles hold: the ways, and which tiles have a road.
-const ways = new Set(), roadTiles = new Set(), names = fs.readdirSync(dir).filter((f) => /^-?\d+_-?\d+\.json$/.test(f));
+const ways = new Set(), points = new Set(), roadTiles = new Set(), names = fs.readdirSync(dir).filter((f) => /^-?\d+_-?\d+\.json$/.test(f));
 for (const f of names) for (const line of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
+  if (line.startsWith('{"t":"n"')) points.add(JSON.parse(line).i);
   if (!line.startsWith('{"t":"w"')) continue;
   const e = JSON.parse(line);
   if (e.k?.highway || e.k?.railway) ways.add(e.i); // rails too: the numbers of the lines on them
@@ -101,7 +107,7 @@ for (const r of restrictions) {
 
 // 2. Points, ways and areas.
 const sel = path.join(tmp, "sel.osm.pbf");
-osmium("tags-filter", pbf, "w/highway", "n/highway", "n/railway", "n/barrier", "n/kerb", "n/traffic_calming", "n/place", "n/public_transport", "n/cycleway=asl", "wr/access=private,no", ...GOAL.map((k) => `nwr/${k}`),
+osmium("tags-filter", pbf, "w/highway", "n/highway", "n/railway", "n/barrier", "n/kerb", "n/traffic_calming", "n/place", "nwr/public_transport", "nwr/railway=platform", "w/waterway=river,canal", "n/cycleway=asl", "wr/access=private,no", ...GOAL.map((k) => `nwr/${k}`),
   "wr/landuse=residential,industrial,commercial,retail,railway,military,education,construction", "wr/man_made=water_works,wastewater_plant", "-o", sel, "--overwrite");
 // A line simplified to tol metres (Douglas–Peucker), its ends kept.
 function simplify(pts, tol) {
@@ -118,12 +124,12 @@ function simplify(pts, tol) {
   }
   return pts.filter((_, i) => keep[i]);
 }
-const wayMore = new Map();
+const wayMore = new Map(), stopNames = new Map(); // stopNames: "n" or "w" + id → name
 function addWay(id, t, coords) {
   const m = pick(t, WAY_MORE), on = routesOf.get(id);
   if (on) m.routes = [...on].join(",");
   if (ways.has(id)) { if (Object.keys(m).length) wayMore.set(id, m); return; }
-  if (!(t.highway === "construction" || t.highway === "proposed" || BIKE(t) || [...(on || [])].some((r) => routes[parseInt(r, 10)][1] === "bicycle"))) return;
+  if (!(t.highway === "construction" || t.highway === "proposed" || BIKE(t) || RIVER(t) || CROSSING_WAY(t) || [...(on || [])].some((r) => routes[parseInt(r, 10)][1] === "bicycle"))) return;
   // As build_osm_tiles.mjs cuts a line: each tile the runs of segments that touch it.
   const runs = new Map();
   for (let i = 0; i < coords.length - 1; i++) {
@@ -139,13 +145,14 @@ const metre = ([x, y]) => [Math.round(x * 1e5) / 1e5, Math.round(y * 1e5) / 1e5]
 for await (const raw of linesOf("osmium", ["export", sel, "-f", "geojsonseq", "-u", "type_id", "-x", "print_record_separator=false"])) {
   if (!raw) continue;
   const f = JSON.parse(raw), t = f.properties, g = f.geometry, id = Number(String(f.id).slice(1));
+  if (PLATFORM(t) && t.name) stopNames.set(g.type === "Point" ? `n${id}` : `w${g.type === "MultiPolygon" ? Math.floor(id / 2) : id}`, t.name);
   if (g.type === "Point") {
     if (ROAD_POINT(t)) put(keyOf(...g.coordinates), { t: "xn", i: id, k: pick(t, ROAD_POINT_KEYS), g: enc([g.coordinates], 1e6) });
-    if (STOP(t)) put(keyOf(...g.coordinates), { t: "xn", i: id, k: pick(t, STOP_KEYS), g: enc([g.coordinates], 1e6) });
+    if (STOP(t) || (PLATFORM(t) && !points.has(id))) put(keyOf(...g.coordinates), { t: "xn", i: id, k: pick(t, STOP_KEYS), g: enc([g.coordinates], 1e6) });
     const goal = goalOf(t) || (t.place && t.population ? pick(t, /^(place|population|name)$/) : null);
     if (goal) { const at = metre(g.coordinates); put(keyOf(...at), { t: "xn", i: id, k: goal, g: enc([at], 1e6) }); }
   } else if (g.type === "LineString") {
-    if (t.highway) addWay(id, t, g.coordinates);
+    if (t.highway || RIVER(t)) addWay(id, t, g.coordinates);
   } else if (g.type === "MultiPolygon") {
     // osmium numbers an area by its way (even) or relation (odd).
     const own = Math.floor(id / 2), from = id % 2 ? "relation" : "way";
@@ -172,9 +179,9 @@ let marked = 0;
 for (const name of new Set([...names.map((f) => f.slice(0, -5)), ...add.keys()])) {
   const file = path.join(dir, `${name}.json`), old = fs.existsSync(file) ? fs.readFileSync(file, "utf8").split("\n").filter(Boolean) : [];
   const lines = old.map((line) => {
-    if (!line.startsWith('{"t":"w"')) return line;
-    const e = JSON.parse(line), m = wayMore.get(e.i);
-    if (!m) return line;
+    const e = JSON.parse(line), name = PLATFORM(e.k || {}) && !e.k.name && stopNames.get(`${e.t === "n" ? "n" : "w"}${e.i}`);
+    const m = { ...(e.t === "w" && wayMore.get(e.i)), ...(name && { name }) };
+    if (!Object.keys(m).length) return line;
     marked++;
     return JSON.stringify({ ...e, m });
   });
