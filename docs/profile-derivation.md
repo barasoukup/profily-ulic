@@ -379,6 +379,14 @@ jeho střed na řezu. Dřív zpevněná plocha (Müllerstraße: trávník s keř
 - Čáry nechají z více pruhů obousměrky jediný a vedle něj „krajnici“ od 2,5 m: je to druhý pruh se změřenou šířkou,
   a když je širší než pruh, zůstanou pruhy podle pravidel (Milán, Longanesi: 3,1 + 3,8 m; `?off=shoulderlane`). Když by z vozovky zbyly samé krajnice, zůstanou pruhy podle pravidel (Espoo,
   Karvasmäentie: druhá vozovka dělené silnice; `?off=laneless`).
+- Čáry nechají o jeden pruh méně, než počítá OSM (`lanes` na každé ose ve vozovce), a u obruby zbude „krajnice“ od 1,7 m bez
+  šraf: je to ten chybějící pruh (`ortho/kerb-lane.js`, `?off=kerblane`, 26. 12. 2026). Na ortofotu to bývá úzký odbočovací
+  pruh se šipkami, jen obruba vyšla o půl metru blíž (Værløse, Fiskebækvej: 2,2 + 3,6 + 4,1 + 2,8 m pro čtyři pruhy).
+  Nechá si šířku, nejméně 2,5 m, zbytek dají širší pruhy. Krajnice u obou obrub: pruh je ta širší (Aalborg, Humlebakken:
+  druhá je cyklopruh); pás s cyklostezkou OSM zůstává jí (Berlín, Schönhauser Allee); liší-li se o méně než 0,4 m, zůstanou pruhy podle pravidel. Opačný případ (čáry dají víc pruhů než
+  OSM) se nemění: před křižovatkou bývají pruhy opravdu nakreslené. Měření: z 1483 nahraných řezů databáze ulic se změnilo
+  61, 20 z nich prohlédnuto na ortofotu, horší jen Schönhauser Allee (proto podmínka s cyklostezkou, vrácená i Bastille);
+  vlastní vzorky 2 řezy z 673 (Nitra, Turín), regrese Prahy a Brna beze změny.
 - Vozovka z modelu pod 4 m na obousměrce s `lanes` ≥ 2, když obruby z ortofota dávají aspoň 5 m: platí obruby z ortofota
   (Ferrara, Via Bacchelli: 3,8 m, na snímku asi 9 m; `?off=narrowmodel`).
 - Cyklostezka OSM nejvýš 1,5 m uvnitř krajního pruhu, za jehož obrubou leží zpevněná plocha aspoň 1,5 m, je ta plocha

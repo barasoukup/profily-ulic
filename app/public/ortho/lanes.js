@@ -4,6 +4,7 @@ import { HATCH, hatchBands } from "./hatch.js";
 import { P } from "./settings.js";
 import { BAY_MIN, BAY_MAX, STOP_NEAR } from "../derive/bus-bay.js";
 import { keepBothWays } from "../derive/directions.js";
+import { lostKerbLane } from "./kerb-lane.js";
 
 // ---------- parking on its own surface ----------
 // Parking bays paved differently from the roadway (paving stones beside asphalt: Konopná, Plzeň; Bára): a band at
@@ -130,7 +131,7 @@ export function withMapMarks(read, marks, c, boundaries = Infinity) {
 
 // result: deriveProfile's { segments, runs, extent }; img: laneImage(). Returns the number of carriageways changed
 // (the segments are changed in place).
-export function applyLanes(result, img, { stops = [], marks = [] } = {}) {
+export function applyLanes(result, img, { stops = [], marks = [], axes = [] } = {}) {
   if (!img || !result?.segments?.length || !result.runs?.length || !result.extent) return 0;
   const H = brightMap(img.st);
   const mapped = [];
@@ -185,6 +186,7 @@ export function applyLanes(result, img, { stops = [], marks = [] } = {}) {
     const segs = (blocks && withBaySurface(img.st, H, { w, c, bays: { s: bays.s === true, e: bays.e === true }, parts })) || (blocks ? measured(w, c, found, { solid: found.solid, fine: img.st.fine, bays }) : redraw(w, found.map(toProfile), img.st.fine));
     if (segs && laneless(w.parts, segs)) { why(c, "samé krajnice, pravidla mají pruh"); continue; }
     if (segs && shoulderToLane(w.parts, segs)) { why(c, "krajnice širší než pruh, pravidla mají víc pruhů"); continue; }
+    if (segs && lostKerbLane(w.parts, segs, c, axes)) { why(c, "krajnice u obou obrub, OSM počítá víc pruhů"); continue; }
     if (segs) { keepBothWays(segs.filter((x) => x.type === "lane"), w.parts.filter((p) => p.seg.type === "lane").map((p) => p.seg.dir)); farBays(segs, bays); out.push({ w, segs }); changed++; why(c, `změněno${found.fromMap ? (found.onlyMap ? " (mapa sama)" : " (mapa souhlasí)") : ""}, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, `${found.fromMap ? `mapa ${found.onlyMap ? "sama" : "souhlasí"}, ` : marks.length ? `mapa nesouhlasí (${marks.filter((m) => m.t > c.s && m.t < c.e).map((m) => m.t.toFixed(2) + (m.solid ? "=" : "-")).join(" ")}), ` : ""}${lastWhy || "zamítnuto"} [${found.map((l) => l.toFixed(2)).join(" ")}]`);
     lastWhy = "";
   }

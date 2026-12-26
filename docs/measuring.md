@@ -132,6 +132,17 @@ What is still outside the library: tools that are not used get rewritten when th
 `ortho-osm/regression.mjs`, `variants/`, `streetview/`, `universal/` except `score-states.mjs`; that one, `ab.mjs` and
 `sample.mjs` use the library).
 
+## Recomputing a saved cut (26. 12. 2026)
+
+- Send its centre **with its bearing and way** (`cut.wayId`; `#cut=lat,lon,bearing,left,right,way`,
+  `evaluation/live-cut.mjs <lat> <lon> <bearing> --way=<OSM id>`). The centre of a street of two carriageways lies between them:
+  a plain click there takes either one, and the comparison then shows a "change" the code did not make (47 of the street
+  database's 59 cuts). With them a cut opened from its link is the same (54 of 54).
+- A click within 200 m of the cut shown is placed by it: compare only cuts made in the same order, or each on its own.
+- Throw away runs in which a service failed (surface map, lines, parcels, kerb model): the cut comes out without that source and
+  looks like a worse derivation.
+- To tell the code from its input, play the old code over today's recorded answers.
+
 ## Testing a new source (A/B)
 
 **Rule: a new source (or a new use of an old one) goes into the application only if it wins over the orthophoto.**

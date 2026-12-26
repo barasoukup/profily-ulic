@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (143)
+## Opravy (výchozí zapnuto) (144)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -63,6 +63,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=indoorway` | zapnuto | Cesta uvnitř budovy nebo na střeše (indoor, service ve vyšším podlaží bez mostu: layer, u uličky parkoviště i level) není ulice řezu. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=islandtram` | zapnuto | Zpevněný pruh mezi vozovkami se dvěma kolejemi je tramvajové těleso, ne dělicí pás. | 2026-12-08 | – |
 | `?off=kerbbays` | zapnuto | Zálivy stání v obrubách mapy povrchů (Toronto, New York, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
+| `?off=kerblane` | zapnuto | Když čáry z ortofota nechají o jeden pruh méně, než počítá OSM, a u jedné obruby zbude krajnice od 1,7 m, je to ten chybějící pruh (odhadnutá obruba byla o půl metru blíž); do 2,5 m mu dají širší pruhy. Dvě stejně široké krajnice u obou obrub: zůstanou pruhy podle pravidel (Værløse, Fiskebækvej: 2,2 + 3,6 + 4,1 + 2,8 m pro čtyři pruhy). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=kerbout` | zapnuto | Odhadnutá obruba ustoupí, když pruhy z OSM nevycházejí na 2,5 m a odhadnutý chodník vedle je širší než 3 m (Colombo Street v Christchurchi). | 2026-12-02 | – |
 | `?off=kerbrow` | zapnuto | Řada aut, kterou model vidí na obou stranách obruby z mapy povrchů (nejvýš 2 m za ní), stojí napůl na chodníku, když na něm zbude aspoň 0,9 m; dřív se zahodila (Haag, Van Halewijnlaan; oprava návštěvníka 15. 12. 2026). | 2026-12-16 | `docs/parking.md` |
 | `?off=kerbtrack` | zapnuto | Cyklostezka OSM nejvýš 1,5 m uvnitř krajního pruhu, za jehož obrubou je zpevněná plocha aspoň 1,5 m, je ta plocha (Barcelona, Ronda del Guinardó). | 2026-12-22 | `docs/profile-derivation.md` |

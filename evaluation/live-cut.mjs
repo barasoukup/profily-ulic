@@ -1,6 +1,8 @@
 // One cut anywhere, in Node, over live answers kept in a cache (a new place to try a fix on before it is recorded in a
 // sample): today's core of a cut (app/public/app/cut-core.js) with today's OSM of the web (R2), the parts printed.
-//   node evaluation/live-cut.mjs <lat> <lon> [bearing] [--switches='wien=0&off=x'] [--save=<file>]
+//   node evaluation/live-cut.mjs <lat> <lon> [bearing] [--way=<OSM id>] [--switches='wien=0&off=x'] [--save=<file>]
+// A cut made before is made again from its centre only with its bearing and --way, as a link has them: the centre of a street
+// of two carriageways lies between them, and a plain click there takes either (docs/measuring.md).
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -10,7 +12,7 @@ import { useAddress, useCanvas } from "./replay/node-browser.mjs";
 const HERE = path.dirname(new URL(import.meta.url).pathname), PUBLIC = path.join(HERE, "..", "app", "public");
 const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const switches = (process.argv.find((a) => a.startsWith("--switches=")) || "").slice("--switches=".length);
-const [lat, lon, bearing] = args.map(Number);
+const [lat, lon, bearing] = args.map(Number), way = Number((process.argv.find((a) => a.startsWith("--way=")) || "").slice("--way=".length)) || null;
 if (!Number.isFinite(lat) || !Number.isFinite(lon)) { console.error("node evaluation/live-cut.mjs <lat> <lon> [bearing] [--switches=…]"); process.exit(2); }
 const MAIN = path.resolve(HERE, execSync("git rev-parse --git-common-dir", { cwd: HERE, encoding: "utf8" }).trim(), "..");
 const CACHE = path.join(MAIN, "data", "live-cut-cache");
@@ -50,7 +52,7 @@ globalThis.fetch = async (input, init = {}) => {
 };
 for (const k of ["error", "warn", "log"]) console[k] = () => {};
 const core = await import("../app/public/app/cut-core.js");
-const done = await core.computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
+const done = await core.computeCut({ lat, lon, bearing: Number.isFinite(bearing) ? bearing : null, wantWay: way, shown: () => null, proposalEdited: () => false }, { wait: (ms) => new Promise((r) => setTimeout(r, ms).unref()) });
 // --save=<file>: the cut as a replay run keeps it ({ existing, cut, title }), for evaluation/ortho-judge/judge.mjs.
 const save = (process.argv.find((a) => a.startsWith("--save=")) || "").slice("--save=".length);
 if (save) { fs.mkdirSync(path.dirname(save), { recursive: true }); fs.writeFileSync(save, JSON.stringify({ existing: done.existing, cut: done.cut, title: done.cut?.name })); }
