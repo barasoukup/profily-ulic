@@ -6,6 +6,8 @@ Stav nasazení: 17. 11. 2026, nenasazené. Přehled všech států: [docs/countr
 
 ### Německo (Bára 17. 11. 2026, přeneseno na přestavbu států, nenasazené)
 
+- **Mapa povrchů Erfurtu** (27. 12. 2026) jen s `?erfurt=1`: podmínky geoportálu zakazují zpracování bez souhlasu města.
+  Lipsko a Moers jen ke stažení, viz `evaluation/new-surface-maps/REPORT.md`.
 - Stát `germany` (`country` DE): `countries/DE.js` (normy, značky, zákon o stání, ortofota zemí, domy, hledání),
   `towns/germany.js` (mapy povrchů měst), `signs-DE/`, `evaluation/germany/` (ZDROJE, NORMY, RECENZE, ab/). Hranice GISCO 1 : 1 M za Českem,
   Slovenskem a Rakouskem (`node tools/build_boundaries.mjs states germany` přestaví jen Německo).

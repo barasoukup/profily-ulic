@@ -6,6 +6,8 @@ Stav nasazení: větev `france`, 22. 11. 2026, nenasazené. Přehled všech stá
 
 ### Francie (větev france z poland, Bára 22. 11. 2026, nenasazené)
 
+- **Mapa povrchů Bordeaux** (dp_usage_s, 27. 12. 2026, lokálně, nenasazeno): `?bordeaux=0`; `tcsp` je tramvajový pás, pod osou ulice pro auta
+  vozovka. `evaluation/new-surface-maps/REPORT.md`.
 - Stát `france` (FR): `countries/FR.js`, `towns/france.js`, `search/geopf.js`, `signs-FR/`, `evaluation/france/` (ZDROJE, NORMY,
   ab/). Hranice GISCO (pevnina a Korsika). OSM po 22 regionech (`fr_*`, jen R2). viz seznam v `docs/deployment.md`
 - Ortofoto IGN (Géoplateforme, CORS *, mimo Francii bílé: v mapě jen nad Francií), budovy BD TOPO (`?bdtopo=0`),  hledání Géoplateforme (BAN).

@@ -161,7 +161,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=widepath` | zapnuto | Zpevněná plocha z mapy povrchů, kterou vede jediná stezka OSM: cyklostezka přes 6 m a společná stezka přes 8 m má jen šířku z OSM (jinak 2–2,5 a 4 m), zbytek je chodník (Milán, Via Dezza: stezka 15,5 m). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
-## Zdroje dat (62)
+## Zdroje dat (67)
 
 Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=1` zapne.
 
@@ -179,6 +179,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?bo2026=1` | vypnuto | Boloňa: ortofoto 2026 z dlaždic města (Comune di Bologna, ODbL, úroveň 20, asi 10 cm) místo snímku 2023 z WMS regionu (?bo2026=1; soudce 3 lepší : 4 horší, proto vypnuté; mapa ho ukazuje). | 2026-12-18 | `evaluation/italy/bologna-2026/REPORT.md` |
 | `?bologna=1` | vypnuto | Mapa povrchů Boloně (plochy silnic jsou celé uliční prostory). | 2026-11-23 | `evaluation/italy/ab/REPORT.md` |
 | `?bolognahouses=0` | zapnuto | Výšky budov Boloně. | 2026-11-23 | `evaluation/italy/ab/REPORT.md` |
+| `?bordeaux=0` | zapnuto | Mapa povrchů Bordeaux (dp_usage_s). | 2026-12-27 | `evaluation/new-surface-maps/REPORT.md` |
 | `?boston=0` | zapnuto | Mapa povrchů Bostonu (dlaždice z Street Edges a Sidewalk Inventory). | 2026-11-26 | `evaluation/usa/boston/REPORT.md` |
 | `?bostonhouse=0` | zapnuto | Budovy Bostonu s podlažími. | 2026-11-26 | `evaluation/usa/boston/REPORT.md` |
 | `?cama=0` | zapnuto | Washington: domy z CAMA (podlaží, rok). | 2026-11-25 | `evaluation/north-america-art/cama` |
@@ -189,6 +190,8 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?ddot=0` | zapnuto | Washington: inventář DDOT Roadway SubBlock (pruhy, stání, cyklopruhy). | 2026-11-27 | `evaluation/usa/REPORT.md` |
 | `?dls=0` | zapnuto | Kypr: budovy z DLS s podlažími. | 2026-11-23 | `evaluation/cyprus/REPORT.md` |
 | `?edges=0` | zapnuto | Čáry map povrchů jako kandidáti obrub (Belgie GRB a PICC, Slovensko). | 2026-11-16 | `evaluation/belgium/ab/REPORT.md` |
+| `?erfurt=1` | vypnuto | Mapa povrchů Erfurtu (Stadtgrundkarte). | 2026-12-27 | `evaluation/new-surface-maps/REPORT.md` |
+| `?espoo=0` | zapnuto | Mapa povrchů Espoo (InfStreet). | 2026-12-27 | `evaluation/new-surface-maps/REPORT.md` |
 | `?etak=0` | zapnuto | Estonsko: budovy ETAK s výškou. | 2026-11-23 | `evaluation/estonia/REPORT.md` |
 | `?foral=0` | zapnuto | Baskicko a Navarra: budovy z foralních katastrů (?foral=1 všechny čtyři, ?foral=nc,gi jmenované). | 2026-11-23 | `evaluation/spain/foral-ab/REPORT.md` |
 | `?grpk=0` | zapnuto | Litva: obrysy budov GRPK, které ukončují řez u fasády. | 2026-11-24 | `evaluation/lithuania/REPORT.md` |
@@ -221,8 +224,10 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?sfhouse=0` | zapnuto | San Francisco: podlaží z výšek obrysů budov. | 2026-11-26 | `evaluation/usa/sf/REPORT.md` |
 | `?symbols=0` | zapnuto | Bratislava: symboly druhů ploch technické mapy. | 2026-11-16 | `evaluation/slovakia/ab/REPORT.md` |
 | `?tallinn=0` | zapnuto | Mapa povrchů Tallinnu. | 2026-11-23 | `evaluation/estonia/ab/REPORT.md` |
+| `?tampere=1` | vypnuto | Mapa povrchů Tampere (locus). | 2026-12-27 | `evaluation/new-surface-maps/REPORT.md` |
 | `?toronto=0` | zapnuto | Mapa povrchů Toronta (OGL – Toronto). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?torontohouse=0` | zapnuto | Domy Toronta z mapy. | 2026-11-25 | `evaluation/canada/REPORT.md` |
+| `?turku=0` | zapnuto | Mapa povrchů Turku a Kaariny (Katualueet). | 2026-12-27 | `evaluation/new-surface-maps/REPORT.md` |
 | `?vilnius=1` | vypnuto | Vilnius: topografické plochy 1 : 500 (licence neuvedená). | 2026-11-24 | `evaluation/lithuania/REPORT.md` |
 | `?wbn=0` | zapnuto | Flandry: Wegenbouwkundige Noodzaak (WBN) z GRB. | 2026-11-24 | `evaluation/belgium/ab-wbn/REPORT.md` |
 | `?wcckerb=0` | zapnuto | Wellington: čáry obrubníků Wellington City Council (Kerb) jako kandidáti obrub. | 2026-12-01 | `evaluation/new-zealand/REPORT.md` |

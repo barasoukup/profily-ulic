@@ -33,11 +33,11 @@ const SK_PLACE = { nitra: "nitra", piestany: "piestany", zvolen: "zvolen", hloho
 // surfaces, the orthophoto, OSM. Nothing known: undefined (the city's own short line then).
 const BY_MAP = {
   atTown: { wien: [part("surfaceMap", place("wien")), OSM] },
-  deTown: { berlin: [part("surfaceMap", place("berlin")), OSM], hamburg: [part("surfaceMap", place("hamburg")), OSM], aachen: [part("streetInventory", place("aachen")), OSM] },
+  deTown: { berlin: [part("surfaceMap", place("berlin")), OSM], hamburg: [part("surfaceMap", place("hamburg")), OSM], aachen: [part("streetInventory", place("aachen")), OSM], erfurt: [part("surfaceMap", place("erfurt")), OSM] },
   plTown: { krakow: [part("surfaceMap", place("krakow")), part("orthophoto", "GUGiK"), OSM] },
-  frTown: { paris: [part("surfaceMap", place("paris")), part("orthophoto", "IGN"), OSM] },
+  frTown: { paris: [part("surfaceMap", place("paris")), part("orthophoto", "IGN"), OSM], bordeaux: [part("surfaceMap", place("bordeaux")), part("orthophoto", "IGN"), OSM] },
   eeTown: { tallinn: [part("surfaceMap", place("tallinn")), bare("orthophoto"), OSM] },
-  fiTown: { helsinki: [part("surfaceMap", place("helsinki")), bare("orthophoto"), OSM] },
+  fiTown: Object.fromEntries(["helsinki", "espoo", "turku", "tampere"].map((id) => [id, [part("surfaceMap", place(id)), ...(id === "tampere" ? [] : [bare("orthophoto")]), OSM]])),
   ltTown: { vilnius: [part("surfaceMap", place("vilnius")), OSM] },
   cityMap: {
     dc: [part("surfaceMap", place("washington")), part("inventory", "DDOT"), bare("orthophoto"), OSM],

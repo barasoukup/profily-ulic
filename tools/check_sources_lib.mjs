@@ -22,6 +22,9 @@ export const POINTS = {
   lombardia: { of: "italy", at: "45.474379, 9.189057" }, // Via Goito, Milan
   tallinn: { of: "estonia", at: "59.435198, 24.753544" }, // Estonia pst
   helsinki: { of: "finland", at: "60.168852, 24.943633" }, // Aleksanterinkatu
+  espoo: { of: "finland", at: "60.161012, 24.634099" }, // Ruukinkuja
+  turku: { of: "finland", at: "60.451027, 22.252635" }, // Rauhankatu
+  bordeaux: { of: "france", at: "44.806491, -0.637557" }, // Rue de la Paix, Gradignan
   zaragoza: { of: "spain", at: "41.650391, -0.877306" }, // Calle de Hermanos Ibarra
   toronto: { of: "canada", at: "43.658890, -79.416460" }, // Jersey Avenue, Toronto
   dc: { of: "usa", at: "38.932773, -77.036860" }, // Monroe Street NW, Washington

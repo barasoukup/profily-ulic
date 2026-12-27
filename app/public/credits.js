@@ -57,6 +57,7 @@ export const SOURCE_CREDITS = {
     berlin: () => CR["credits.streetSurfacesStraEnbefahrung"](),
     hamburg: () => CR["credits.streetSurfacesFeinkartierungStra"](),
     aachen: () => CR["credits.streetSurfacesStraEndatenbank"](),
+    erfurt: () => CR["credits.surfaceMapErfurt"](),
   },
   // The land cover of the official cadastral survey of Switzerland and Liechtenstein (towns/switzerland.js), by the
   // canton whose survey it is (geodienste.ch).
@@ -65,7 +66,7 @@ export const SOURCE_CREDITS = {
   // Kraków's base map (towns/poland.js).
   plTown: { krakow: () => CR["credits.surfaceMapMjoGmina"]() },
   // Paris's Plan de voirie (towns/france.js).
-  frTown: { paris: () => CR["credits.surfaceMapPlanDe"]() },
+  frTown: { paris: () => CR["credits.surfaceMapPlanDe"](), bordeaux: () => CR["credits.surfaceMapBordeaux"]() },
   // Zaragoza's paving map (towns/spain.js).
   esTown: { zaragoza: () => CR["credits.surfaceMapAyuntamientoDe"]() },
   // The buildings of the foral cadastres of Navarre and the Basque provinces (towns/spain-foral.js), in the words each
@@ -131,7 +132,7 @@ export const SOURCE_CREDITS = {
     dc: () => cr(W("cadastre"), "Office of the Chief Technology Officer, DC"),
   },
   // Helsinki's register of public areas (towns/finland.js).
-  fiTown: { helsinki: () => CR["credits.surfaceMapYleistenAlueiden"]() },
+  fiTown: { helsinki: () => CR["credits.surfaceMapYleistenAlueiden"](), espoo: () => CR["credits.surfaceMapEspoo"](), turku: () => CR["credits.surfaceMapTurku"](), tampere: () => CR["credits.surfaceMapTampere"]() },
   // The buildings of Helsinki's register or of Ryhti (towns/finland.js), where they told of a house.
   // The buildings of Copenhagen or Aarhus (towns/denmark.js), where they told of a house.
   dkBuild: {

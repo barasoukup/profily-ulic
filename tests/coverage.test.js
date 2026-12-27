@@ -79,7 +79,7 @@ test("pokrytí: každá třída má plochu, každý modul je zařazený, města 
   const at = [
     [14.42, 50.08, "surface", "Praha"], [9.19, 45.46, "surface", "Milán (DBT)"], [25.28, 54.69, "osm", "Vilnius bez mapy"],
     [11.58, 48.14, "ortho", "Mnichov"], [23.76, 61.50, "osm", "Tampere"], [23.90, 54.90, "osm", "Kaunas"], [11.35, 46.50, "ortho", "Bolzano"], [24.94, 60.17, "surface", "Helsinky"],
-    [24.66, 60.21, "ortho", "Espoo"], [17.11, 48.15, "surface", "Bratislava"], [13.40, 52.52, "surface", "Berlín"],
+    [24.66, 60.21, "surface", "Espoo"], [17.11, 48.15, "surface", "Bratislava"], [13.40, 52.52, "surface", "Berlín"],
     // Inside the towns' boxes but outside the towns: their maps have nothing there (the boxes were drawn before).
     [13.24, 52.40, "ortho", "Kleinmachnow (u Berlína)"], [2.24, 48.835, "ortho", "Boulogne-Billancourt (u Paříže)"],
     [19.85, 50.10, "ortho", "Zabierzów (u Krakova)"], [10.51, 46.26, "surface", "Ponte di Legno (Lombardie)"],

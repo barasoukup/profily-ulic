@@ -6,6 +6,8 @@ Stav nasazení: větev `estonia`, 23. 11. 2026, nenasazené. Přehled všech st�
 
 ### Finsko (větev estonia, Bára 23. 11. 2026, nenasazené)
 
+- **Mapy povrchů Espoo a Turku s Kaarinou** (27. 12. 2026, lokálně, nenasazeno): `towns/finland-towns.js`, `?espoo=0`, `?turku=0`; Tampere jen
+  s `?tampere=1` (licence ploch nepotvrzená). Servery Tekla ignorují `bbox`, okno jde ve filtru. `evaluation/new-surface-maps/REPORT.md`.
 - `countries/FI.js`, `towns/finland.js`, `search/ryhti.js` (Photon + adresy Ryhti), `signs-FI/`, `evaluation/finland/`
   (ZDROJE, NORMY, ab/, buildings-ab/). Hranice GISCO s Alandami, pobřeží 400 m. OSM balík `fi` (jen R2, celé Finsko 366 MB;
   viz seznam v `docs/deployment.md`). Bez klíče MML (Bára): ortofoto jen Helsinek, Espoo a Turku (CC BY 4.0), jinde

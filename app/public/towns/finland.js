@@ -24,13 +24,14 @@ import { inArea, inside } from "../places.js";
 import { osmAreas } from "./slovakia.js";
 import { HELSINKI_RINGS } from "./finland-helsinki.js";
 import { polygonsOf, cachedBy, boxKey, askJson } from "./shared.js";
+import { FI_TOWNS, TOWN_MAPS, townOn, TOWN_AREAS } from "./finland-towns.js";
 
 const flag = flagsOf("PROFILY_FI");
 export const HEL_WFS = "https://kartta.hel.fi/ws/geoserver/avoindata/wfs";
 // Helsinki: its box and its border with its waters (the city's districts; the box alone took parts of Espoo and Vantaa,
 // where the register is empty: a request for nothing and, when Helsinki did not answer, a note about its map there).
 const ringsBox = (rings) => { const p = rings.flat(); return [Math.min(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[0])), Math.max(...p.map((q) => q[1]))]; };
-export const AREAS = { helsinki: { box: ringsBox(HELSINKI_RINGS) } };
+export const AREAS = { helsinki: { box: ringsBox(HELSINKI_RINGS) }, ...TOWN_AREAS };
 export const inHelsinki = (lon, lat) => inArea(AREAS.helsinki, lon, lat) && inside(HELSINKI_RINGS, lon, lat);
 
 // ---------- YLRE: the parts of Helsinki's streets ----------
@@ -82,7 +83,11 @@ export const ylreUrl = (bbox) => {
     bbox: `${y0},${x0},${y1},${x1},urn:ogc:def:crs:EPSG::4326` })}`;
 };
 const memo = new Map();
-const cached = (bbox) => cachedBy(memo, boxKey(bbox), () => getJSON(ylreUrl(bbox)).then(ylreFeatures));
+const TOWNS = { helsinki: (bbox) => getJSON(ylreUrl(bbox)).then(ylreFeatures), ...FI_TOWNS };
+const cached = (id, bbox) => cachedBy(memo, `${id} ${boxKey(bbox)}`, () => TOWNS[id](bbox));
+// Helsinki by its border, the others by their box (their registers are empty beyond their own streets).
+export const fiTownAt = (lon, lat) => (inHelsinki(lon, lat) ? (flag("helsinki") !== "0" ? "helsinki" : null)
+  : Object.keys(FI_TOWNS).find((id) => townOn(id) && inArea(AREAS[id], lon, lat)) ?? null);
 // The register has the street when a part of its kind lies under the cut's centre (within 3 m): a roadway under a
 // street for cars, a roadway, sidewalk or cycle track under a footway, path or cycleway (the hostile review of
 // 24. 11. 2026, bod 1: the old rule, a roadway or sidewalk within 15 m, took the register 29 m beside a park path and
@@ -121,16 +126,17 @@ async function hkiHouses(bbox) {
 async function surfaces(bbox, tags = null) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  if (flag("helsinki") === "0" || !inHelsinki(cx, cy)) return { features: [], abroad: true };
+  const id = fiTownAt(cx, cy);
+  if (!id) return { features: [], abroad: true };
   let own;
   try {
-    own = asMtvu([[await cached(bbox), (a) => a.code]], MTVU_LABELS);
+    own = asMtvu([[await cached(id, bbox), (a) => a.code]], MTVU_LABELS);
   } catch {
-    return { features: [], abroad: true, fiFailed: "helsinki" };
+    return { features: [], abroad: true, fiFailed: id };
   }
   if (!hasStreet(own.features, cx, cy, tags)) return { features: [], abroad: true };
-  const [o, h] = await Promise.all([osmAreas(bbox), hkiHouses(bbox)]);
-  return { features: [...h, ...o.buildings, ...asPassport(own).features, ...o.rest], fiTown: "helsinki", passport: true };
+  const [o, h] = await Promise.all([osmAreas(bbox), id === "helsinki" ? hkiHouses(bbox) : []]);
+  return { features: [...h, ...o.buildings, ...asPassport(own).features, ...o.rest], fiTown: id, passport: true };
 }
 
 // ---------- buildings ----------
@@ -245,5 +251,5 @@ export const national = true;
 export const ortho = null;
 
 // The overview map of the About dialog (tools/build_coverage.mjs): where this module's own map of the street surfaces
-// answers: Helsinki's register of public areas.
-export const SURFACE_MAPS = ["helsinki"];
+// answers: the cities' street registers.
+export const SURFACE_MAPS = ["helsinki", ...TOWN_MAPS];

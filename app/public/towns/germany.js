@@ -10,6 +10,9 @@
 // - Aachen: the surfaces of the Straßendatenbank, mostly from a survey of 2022 (geoserver.aachen.de WFS, CORS *,
 //   dl-de/zero-2-0 "Stadt Aachen"): roadway, gutter, sidewalk, cycle tracks and lanes, parking, green, islands.
 //   ?aachen=0 leaves it out.
+// - Erfurt: the Stadtgrundkarte 1 : 500 (geoportal.erfurt.de ArcGIS, CORS): roadway, sidewalk and path in one kind, cycle
+//   track, parking bays, tram beds, islands, verges and lawns (27. 12. 2026). Off by default, ?erfurt=1 asks for it: the geoportal's terms forbid
+//   processing its data without the city's written consent.
 // As in Slovakia's passports: the city's surfaces with OSM's buildings before them and OSM's green and water after,
 // only where the city has a surface of the street at the cut's centre (elsewhere the estimate); a city whose service
 // does not answer: the estimate, with a note.
@@ -23,7 +26,7 @@ import { P as ORTHO_P } from "../ortho/settings.js";
 
 const flag = flagsOf("PROFILY_DE");
 // The territories of the cities' maps (places.js inArea; the services are empty outside the city anyway).
-export const AREAS = { berlin: { box: [13.08, 52.33, 13.77, 52.68] }, hamburg: { box: [9.72, 53.39, 10.34, 53.74] }, aachen: { box: [5.97, 50.63, 6.22, 50.86] } };
+export const AREAS = { berlin: { box: [13.08, 52.33, 13.77, 52.68] }, hamburg: { box: [9.72, 53.39, 10.34, 53.74] }, aachen: { box: [5.97, 50.63, 6.22, 50.86] }, erfurt: { box: [10.86, 50.88, 11.16, 51.08] } };
 
 // Berlin: the area layers of the Straßenbefahrung → MTVU codes (city.js MTVU_LABELS). Tree pits, driveway crossings,
 // stairs and ramps belong to the sidewalk they lie in; a median (Trennstreifen) is paved or green, its material code
@@ -76,6 +79,29 @@ async function aachen(bbox) {
   return geoRings(json, (f) => aachenCode(f.properties || {}));
 }
 
+// Erfurt: the kind (FUNKTION) of the map's surfaces → MTVU codes. The layer has the whole city map; what is no part of a
+// street or its green (plots, buildings' parts, furniture, a river under a bridge) is left to OSM. Its where clause is
+// refused by the city's firewall, so the box is read whole, page after page of 1000 (a cut's box has a few hundred).
+export const ERFURT_API = "https://geoportal.erfurt.de/arcgis/rest/services/WebOffice/Stadtgrundkarte/MapServer/31/query";
+const ERFURT_USE = { Fahrbahn: 701, Richtungsfahrbahn: 701, Mischverkehrsbereich: 701, "befestigter Fahrbahnrandbereich": 701, "befahrbarer Gleisbereich (VB)": 705,
+  "besonderer Gleiskörper (VB)": 705, "Weg in Verkehrsbereich (öffentlich)": 702, "Fuss- und Radweg": 702, "Fußgängerzone / -bereich": 702, Zufahrt: 702, "Parkweg, allgemein": 702,
+  "Treppe im Verkehrsbereich": 702, "Treppe mit Rampe im Verkehrsbereich": 702, "Mülltonnenstandplatz im Verkehrsbereich": 702, "Radbahn, Radweg": 703, Parkbucht: 704, Parkplatz: 704,
+  Verkehrsinsel: 1003, Haltestelleninsel: 1003, Kappen: 1003, "Seitenstreifen, Bankett": 1003, Bankett: 401, Begleitgrün: 401, "Grünfläche, nicht näher spezifiziert": 401, Beet: 401 };
+export const erfurtCode = (p) => (/ueberdeckt/.test(p.LAYER || "") ? null : ERFURT_USE[p.FUNKTION] ?? null);
+async function erfurt(bbox) {
+  const features = [];
+  for (let page = 0; page < 3; page++) {
+    const json = await getJSON(`${ERFURT_API}?${new URLSearchParams({ geometry: bbox, geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326",
+      outFields: "LAYER,FUNKTION", resultOffset: String(page * 1000), resultRecordCount: "1000", f: "geojson" })}`);
+    features.push(...(json.features || []));
+    if (!(json.exceededTransferLimit || json.properties?.exceededTransferLimit)) break;
+  }
+  const out = geoRings({ features }, (f) => erfurtCode(f.properties || {}));
+  // Its tram beds take in tracks lying in the roadway: OSM tells (derive.js), as with Berlin's Gleiskörper.
+  for (const f of out.features) if (f.attributes.code === 705) f.attributes.ANY_TRAM = 1;
+  return out;
+}
+
 // GeoJSON polygons as the ESRI-like features asMtvu takes, with their code.
 function geoRings(json, code, loose = () => null) {
   return {
@@ -98,8 +124,9 @@ function geoRings(json, code, loose = () => null) {
 }
 
 const STREET = new Set([701, 702, 703, 704, 705, 1003, 9950]);
-export const DE_TOWNS = { berlin, hamburg, aachen };
-export const deTownAt = (lon, lat) => Object.keys(DE_TOWNS).find((id) => flag(id) !== "0" && inArea(AREAS[id], lon, lat)) ?? null;
+export const DE_TOWNS = { berlin, hamburg, aachen, erfurt };
+const DE_OFF = new Set(["erfurt"]); // only with ?<id>=1
+export const deTownAt = (lon, lat) => Object.keys(DE_TOWNS).find((id) => (DE_OFF.has(id) ? flag(id) === "1" : flag(id) !== "0") && inArea(AREAS[id], lon, lat)) ?? null;
 
 async function surfaces(bbox) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
@@ -160,4 +187,4 @@ export const ortho = null;
 
 // The overview map of the About dialog (tools/build_coverage.mjs): where this module's own map of the street surfaces
 // answers: the cities' street surfaces (their AREAS).
-export const SURFACE_MAPS = Object.keys(DE_TOWNS);
+export const SURFACE_MAPS = Object.keys(DE_TOWNS).filter((id) => !DE_OFF.has(id));

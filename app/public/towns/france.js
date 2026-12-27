@@ -5,6 +5,9 @@
 //   sidewalks (trottoirs), cycle tracks, bus lanes and the parking and delivery bays cut into the sidewalk (one layer,
 //   "Piste": on IGN's orthophoto the bays along the kerb where the cars stand), medians (terre-pleins) and the mixed
 //   areas of crossings and raised junctions. ?paris=0 leaves it out (the A/B test, evaluation/france/ab/).
+// - Bordeaux Métropole: dp_usage_s (opendata.bordeaux-metropole.fr, Opendatasoft API, CORS *, Licence Ouverte): the roadway
+//   and its islands; all the rest of the street is one kind (ANNEXE_VOIRIE), taken for the sidewalk (Bára 27. 12. 2026).
+//   ?bordeaux=0 leaves it out.
 // - Buildings everywhere: IGN's BD TOPO (data.geopf.fr WFS, CORS *, Licence Ouverte 2.0): floors, height, year,
 //   dwellings and use (?bdtopo=0 leaves them out).
 // As Kraków's base map: the city's surfaces with OSM's buildings before them and OSM's green and water after, only
@@ -20,7 +23,7 @@ import { ringsOf, cachedBy, boxKey, opendataRecords } from "./shared.js";
 const flag = flagsOf("PROFILY_FR");
 
 export const PARIS_API = "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets";
-export const AREAS = { paris: { box: [2.22, 48.81, 2.47, 48.91] } };
+export const AREAS = { paris: { box: [2.22, 48.81, 2.47, 48.91] }, bordeaux: { box: [-0.9, 44.72, -0.43, 45.05] } };
 // The Plan de voirie's layers, in the order a point takes the first surface it lies in (derive.js classify): the bays
 // and cycle tracks drawn over the roadway or the sidewalk first.
 export const PARIS_LAYERS = ["plan-de-voirie-pistes-cyclables-et-couloirs-de-bus", "plan-de-voirie-terre-pleins", "plan-de-voirie-aires-mixtes-vehicules-et-pietons",
@@ -45,26 +48,42 @@ async function paris(bbox) {
   return parisFeatures(await Promise.all(PARIS_LAYERS.map((l) => parisLayer(l, bbox))));
 }
 
+// Bordeaux: a roadway of public transport alone (tcsp) is a tram bed, OSM tells whether the tracks lie in the street;
+// what lies over or under another street (NIVEAUX_SUPERPOSES) is left out.
+const BORDEAUX_API = "https://opendata.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/dp_usage_s";
+const yes = (v) => String(v).toLowerCase() === "true"; // the field is a text
+export const bordeauxCode = (r) => (r?.nature === "CHAUSSEE" ? (yes(r.tcsp) ? 705 : 701) : r?.nature === "ANNEXE_VOIRIE" ? (yes(r.ilot) ? 1003 : 702) : null);
+async function bordeaux(bbox) {
+  const [x0, y0, x1, y1] = bbox.split(",").map(Number);
+  const records = await opendataRecords(BORDEAUX_API, { where: `in_bbox(geo_shape,${y0},${x0},${y1},${x1})`, select: "nature,ilot,tcsp,geo_shape" });
+  return { features: records.map((r) => ({ attributes: { code: bordeauxCode(r), ...(yes(r.tcsp) && { ANY_TRAM: 1 }) }, geometry: { rings: ringsOf(r.geo_shape?.geometry) } })).filter((f) => f.attributes.code && f.geometry.rings) };
+}
+
 // A roadway, a cycle track or a parking bay near the cut's centre (a sidewalk alone is not enough, as in the
 // Netherlands); up to 4 m when a sidewalk lies at the centre, else up to 10 m (a median between two roadways).
 const STREET = new Set([701, 703, 704]);
 const ring = (r) => Array.from({ length: 8 }, (_, i) => [r * Math.cos((i * Math.PI) / 4), r * Math.sin((i * Math.PI) / 4)]);
 const NEAR = [[0, 0], ...[1.5, 4].flatMap(ring)], WIDE = [...NEAR, ...[7, 10].flatMap(ring)];
-export const FR_TOWNS = { paris };
+export const FR_TOWNS = { paris, bordeaux };
 const townAt = (lon, lat) => Object.keys(FR_TOWNS).find((id) => flag(id) !== "0" && inArea(AREAS[id], lon, lat)) ?? null;
 
 // One request a box (a cut moved a little asks the same box again: the box rounded to about 10 m), at most 30 kept.
 const memo = new Map();
 const cached = (id, bbox) => cachedBy(memo, `${id} ${boxKey(bbox)}`, () => FR_TOWNS[id](bbox));
 
-async function surfaces(bbox) {
+// Bordeaux's tram bed under the axis of a street for cars (Place Bir-Hakeim, a junction the tram crosses) is roadway.
+const NOT_CARS = new Set(["footway", "path", "pedestrian", "cycleway", "steps", "busway"]);
+const bedAsRoad = (got, tags, cx, cy) => (!tags?.highway || NOT_CARS.has(tags.highway) ? got
+  : { features: got.features.map((f) => (f.attributes.ANY_TRAM && inside(f.geometry.rings, cx, cy) ? { ...f, attributes: { code: 701 } } : f)) });
+
+async function surfaces(bbox, tags = null) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const id = townAt(cx, cy);
   if (!id) return { features: [], abroad: true };
   let own;
   try {
-    const got = await cached(id, bbox);
+    const got = bedAsRoad(await cached(id, bbox), tags, cx, cy);
     own = asMtvu([[got, (a) => a.code]], MTVU_LABELS);
   } catch {
     return { features: [], abroad: true, frFailed: id };

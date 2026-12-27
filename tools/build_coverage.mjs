@@ -30,7 +30,7 @@ const SNAP_FILE = new URL("coverage-snap.json", import.meta.url);
 const LAU_URL = "https://gisco-services.ec.europa.eu/distribution/v2/lau/geojson/LAU_RG_01M_2024_4326.geojson";
 // The towns of the modules' AREAS without a boundary of their own in the repo: their GISCO LAU 2024 id.
 export const LAU_TOWNS = { berlin: "DE_11000000", hamburg: "DE_02000000", aachen: "DE_05334002", krakow: "PL_1001121216101", paris: "FR_75056",
-  zaragoza: "ES_50297", tallinn: "EE_0784", helsinki: "FI_091", vilnius: "LT_13" };
+  zaragoza: "ES_50297", tallinn: "EE_0784", helsinki: "FI_091", espoo: "FI_049", turku: "FI_853", bordeaux: "FR_33063", vilnius: "LT_13" };
 // Regions of the modules' AREAS drawn by a boundary kept in tools/ (Lombardy: its box within the state was the state's shape cut to the
 // box while Italy was a few towns, with all of Italy it took in South Tyrol and Emilia; 18. 12. 2026).
 const AREA_BORDERS = { lombardia: "lombardy-border.json" };

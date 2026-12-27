@@ -756,20 +756,12 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   chyba je na jejich straně; přeověřit při další kontrole.
 
 ### Nové mapy povrchů z rešerše Databáze ulic (27. 12. 2026)
-Neprověřeno u nás: rešerše ověřila jen vzorky dat, ne CORS, úplnost ani přesnost. Začít jen po dohodě s Bárou, každé město s A/B.
-Celý seznam s odkazy a s tím, co se nenašlo: `docs/surface-map-downloads.md` v repozitáři Databáze ulic.
-- Živé služby, nejdřív ověřit CORS a licenci: **Espoo** (`https://kartat.espoo.fi/teklaogcweb/wfs.ashx`, `GIS:InfStreet`, CC BY 4.0, část ulic
-  označená jako nedokončená) a **Turku s Kaarinou** (`https://turku.asiointi.fi/TeklaOGCWeb/WFS.ashx`, `GIS:Katualueet`, CC BY 4.0) mají
-  vozovku, chodník, stezku; **Erfurt** (`https://geoportal.erfurt.de/arcgis/rest/services/WebOffice/Stadtgrundkarte/MapServer`, vrstvy 30 a 31,
-  1 : 500, chodník a cesta jako jeden druh, licence u služby neuvedená); **Bordeaux** (`dp_usage_s`, Licence Ouverte, zvlášť jen
-  vozovka, plochy rozsekané).
-- Živé, ale s překážkou: Tampere (bez CORS, licence vrstvy nepotvrzená), Kiel (`Strassenbestandsflaechen`, CC BY 4.0, server měl údržbu),
-  Vorarlbersko (WFS `vogis:strassenquerschnitt`, CC BY 4.0, čáry s druhem a šířkou, ne plochy; pokrytí a přesnost neznámé).
-- Jen ke stažení (chtělo by vlastní dlaždice na R2): **Lipsko** (Digitale Stadtgrundkarte, 1 : 1000, dl-de/by-2-0; podle rešerše
-  nejlepší nález), Brusel (UrbIS StreetSurfaces, CC0, bez cyklostezky), Moers a Postupim (dl-de/zero-2-0), Piemont (BDTRE, CC BY 4.0,
-  Turín neověřený), Florencie (zaměření asi 2014, licence nepotvrzená).
-- Česko, sady DMVS po obcích (JVF): stejná data, která už čteme z WFS krajů a obrázků DMVS, takže nepokryjí víc ulic; pomohla by jen
-  tam, kde máme obrázky. Skládání ploch už umí `tools/build_dtm_brno.py` (`docs/countries/CZ.md`), pro Brno vyšlo hůř než MTVU.
+~~Vyzkoušet~~ 27. 12. 2026, vše v `evaluation/new-surface-maps/REPORT.md`; celý seznam rešerše `docs/surface-map-downloads.md` v repozitáři
+Databáze ulic. Lokálně zapojené Espoo, Turku, Bordeaux (zapnuté), Erfurt a Tampere (vypnuté kvůli licenci).
+- Před nasazením Espoo, Turku a Bordeaux: slepé A/B aspoň 30 ulic pro auta na město (dosavadní vzorek výhru nedokazuje).
+- Erfurt: zapnout jen s písemným souhlasem města. Tampere: zeptat se města na licenci ploch.
+- Vlastní dlaždice pro **Lipsko** a **Brusel** (případně Moers), rozhodne Bára; Lipsko má někde chodník ve vozovce.
+- Florencie: data dobrá, ověřit licenci. Kiel: zkusit znovu, služba 27. 12. neodpovídala.
 
 ### Melbourne (17. 12. 2026, `evaluation/australia/REPORT.md`)
 - ~~Volné povrchy mapy (Granitic Gravel, Crushed Rock, Mulch) převést ze zeleně na volné povrchy.~~ 17. 12. 2026
