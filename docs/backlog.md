@@ -760,7 +760,7 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 Databáze ulic. Lokálně zapojené Espoo, Turku, Bordeaux (zapnuté), Erfurt a Tampere (vypnuté kvůli licenci).
 - Před nasazením Espoo, Turku a Bordeaux: slepé A/B aspoň 30 ulic pro auta na město (dosavadní vzorek výhru nedokazuje).
 - Erfurt: zapnout jen s písemným souhlasem města. Tampere: zeptat se města na licenci ploch.
-- Vlastní dlaždice pro **Lipsko** a **Brusel** (případně Moers), rozhodne Bára; Lipsko má někde chodník ve vozovce.
+- ~~Vlastní dlaždice pro Lipsko a Brusel (případně Moers)~~ Bára 27. 12. 2026: ne.
 - Florencie: data dobrá, ověřit licenci. Kiel: zkusit znovu, služba 27. 12. neodpovídala.
 
 ### Melbourne (17. 12. 2026, `evaluation/australia/REPORT.md`)
