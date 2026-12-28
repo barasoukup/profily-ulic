@@ -22,7 +22,7 @@ export const POINTS = {
   lombardia: { of: "italy", at: "45.474379, 9.189057" }, // Via Goito, Milan
   tallinn: { of: "estonia", at: "59.435198, 24.753544" }, // Estonia pst
   helsinki: { of: "finland", at: "60.168852, 24.943633" }, // Aleksanterinkatu
-  espoo: { of: "finland", at: "60.161012, 24.634099" }, // Ruukinkuja
+  espoo: { of: "finland", at: "60.160992, 24.634039" }, // Ruukinkuja, on the roadway (the map counts only under the cut)
   turku: { of: "finland", at: "60.451027, 22.252635" }, // Rauhankatu
   zaragoza: { of: "spain", at: "41.650391, -0.877306" }, // Calle de Hermanos Ibarra
   toronto: { of: "canada", at: "43.658890, -79.416460" }, // Jersey Avenue, Toronto
@@ -30,6 +30,7 @@ export const POINTS = {
   nyc: { of: "usa", at: "40.729030, -74.000350" }, // Bleecker Street, New York
   sf: { of: "usa", at: "37.760000, -122.414800" }, // Folsom Street, San Francisco
   boston: { of: "usa", at: "42.352044, -71.081746" }, // Marlborough Street, Boston (the site's tiles, data/us-plan)
+  melbourne: { of: "melbourne", at: "-37.8141, 144.9631" }, // the city centre
   cambridge: { of: "usa", at: "42.373870, -71.102450" }, // Cambridge Street, Cambridge
 };
 const latLon = (s) => s.split(",").map(Number);

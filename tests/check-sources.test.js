@@ -95,3 +95,11 @@ test("kontrola zdrojů: načítá všechny části z late.js", () => {
   assert.ok(parts.includes("oceania.js") && parts.includes("states-oceania.json"));
   for (const f of parts) assert.ok(check.includes(f), f);
 });
+
+// The parts loaded on the spot (late.js) are not in PLAN: Melbourne's map had no point for two weeks and only the run said so.
+test("kontrola zdrojů: bod mají i mapy států načítaných až na místě", async () => {
+  await Promise.all(["america", "australia", "oceania"].map((f) => import(`../app/public/${f}.js`)));
+  const late = plan({ ...C, TOWNS });
+  assert.ok(late.find((p) => p.key === "melbourne"));
+  for (const p of late) assert.ok(p.at, `${p.id}: ${p.key} nemá bod v POINTS`);
+});
