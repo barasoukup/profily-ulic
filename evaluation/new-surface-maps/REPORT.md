@@ -40,3 +40,20 @@ Devět náhodných míst na město přes ortofoto, **profily se z nich nepočít
   (51.339912, 12.334030), takže by potřebovalo doplnění z ortofota.
 - Florencie: obruby sedí k ortofotu AGEA 2022 v mezích jeho rozlišení (45 cm); parkování ani cyklostezky spolehlivě ne.
 Dlaždice by šly stavět jako pro Boston (`tools/build_planimetrics_us.mjs`).
+
+## Slepé porovnání před nasazením (28. 12. 2026)
+
+`blind.mjs`: v každém městě 33 náhodných pojmenovaných ulic pro auta (centrum a čtyři další části, každá ulice jednou), řez na stejném
+místě s mapou a bez ní, oba profily na ortofotu vedle sebe v náhodném pořadí. Posuzoval agent Sonnet, jeden na město, bez klíče.
+
+| město | mapa | odhad | stejné | nejde poznat | znaménkový test (p) |
+|---|---|---|---|---|---|
+| Espoo | 15 | 3 | 13 | 2 | 0,008 |
+| Turku | 10 | 2 | 12 | 9 | 0,04 |
+| Bordeaux | 17 | 10 | 3 | 3 | 0,25 |
+
+- Turku: 7 z 9 neposouzených leží v Kaarině, kam ortofoto Turku nesahá (bílý obrázek), takže tam mapa ověřená není.
+- Bordeaux prohrává z větší části jednou chybou: ANNEXE_VOIRIE je všechno mimo vozovku, tedy i zeleň, porost a volná plocha, a my ji
+  celou kreslíme jako chodník (Rue de Gironde 18,4 m, Rue des Étrangers 15,1 m, Rue du Professeur Sabrazès 8,1 m, Rue Pierre Bérégovoy
+  6,8 m, Avenue Pierre Mendès-France 8,1 m, Place du Professeur Daguin 9,6 m). V sevřených ulicích centra naopak vyhrává.
+- Jeden posuzovatel na město, část snímků ve stínu; výsledek je orientační.
