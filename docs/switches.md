@@ -179,7 +179,7 @@ Zdroj dat nebo mapa povrchů města; `?<id>=0` ho vynechá, u vypnutých `?<id>=
 | `?bo2026=1` | vypnuto | Boloňa: ortofoto 2026 z dlaždic města (Comune di Bologna, ODbL, úroveň 20, asi 10 cm) místo snímku 2023 z WMS regionu (?bo2026=1; soudce 3 lepší : 4 horší, proto vypnuté; mapa ho ukazuje). | 2026-12-18 | `evaluation/italy/bologna-2026/REPORT.md` |
 | `?bologna=1` | vypnuto | Mapa povrchů Boloně (plochy silnic jsou celé uliční prostory). | 2026-11-23 | `evaluation/italy/ab/REPORT.md` |
 | `?bolognahouses=0` | zapnuto | Výšky budov Boloně. | 2026-11-23 | `evaluation/italy/ab/REPORT.md` |
-| `?bordeaux=0` | zapnuto | Mapa povrchů Bordeaux (dp_usage_s). | 2026-12-27 | `evaluation/new-surface-maps/REPORT.md` |
+| `?bordeaux=1` | vypnuto | Mapa povrchů Bordeaux (dp_usage_s). | 2026-12-27 | `evaluation/new-surface-maps/REPORT.md` |
 | `?boston=0` | zapnuto | Mapa povrchů Bostonu (dlaždice z Street Edges a Sidewalk Inventory). | 2026-11-26 | `evaluation/usa/boston/REPORT.md` |
 | `?bostonhouse=0` | zapnuto | Budovy Bostonu s podlažími. | 2026-11-26 | `evaluation/usa/boston/REPORT.md` |
 | `?cama=0` | zapnuto | Washington: domy z CAMA (podlaží, rok). | 2026-11-25 | `evaluation/north-america-art/cama` |

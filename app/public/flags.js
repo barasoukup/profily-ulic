@@ -207,7 +207,7 @@ export const FLAGS = [
   source("hkibuild", "Helsinky: budovy z registru města.", "2026-11-23", "evaluation/finland/buildings-ab/REPORT.md"),
   source("hkihouses", "Helsinky: obrysy budov registru.", "2026-11-24", "evaluation/finland/buildings-ab/REPORT.md"),
   town("erfurt", "app/public/towns/germany.js", "Mapa povrchů Erfurtu (Stadtgrundkarte).", "2026-12-27", "evaluation/new-surface-maps/REPORT.md", false),
-  town("bordeaux", "app/public/towns/france.js", "Mapa povrchů Bordeaux (dp_usage_s).", "2026-12-27", "evaluation/new-surface-maps/REPORT.md"),
+  town("bordeaux", "app/public/towns/france.js", "Mapa povrchů Bordeaux (dp_usage_s).", "2026-12-27", "evaluation/new-surface-maps/REPORT.md", false),
   town("espoo", "app/public/towns/finland-towns.js", "Mapa povrchů Espoo (InfStreet).", "2026-12-27", "evaluation/new-surface-maps/REPORT.md"),
   town("turku", "app/public/towns/finland-towns.js", "Mapa povrchů Turku a Kaariny (Katualueet).", "2026-12-27", "evaluation/new-surface-maps/REPORT.md"),
   town("tampere", "app/public/towns/finland-towns.js", "Mapa povrchů Tampere (locus).", "2026-12-27", "evaluation/new-surface-maps/REPORT.md", false),

@@ -7,7 +7,8 @@
 //   areas of crossings and raised junctions. ?paris=0 leaves it out (the A/B test, evaluation/france/ab/).
 // - Bordeaux Métropole: dp_usage_s (opendata.bordeaux-metropole.fr, Opendatasoft API, CORS *, Licence Ouverte): the roadway
 //   and its islands; all the rest of the street is one kind (ANNEXE_VOIRIE), taken for the sidewalk (Bára 27. 12. 2026).
-//   ?bordeaux=0 leaves it out.
+//   Off by default, ?bordeaux=1 asks for it: that kind holds verges and open ground too, drawn as sidewalks 7–18 m wide
+//   (blind A/B of 28. 12. 2026, 17 : 10, evaluation/new-surface-maps/REPORT.md).
 // - Buildings everywhere: IGN's BD TOPO (data.geopf.fr WFS, CORS *, Licence Ouverte 2.0): floors, height, year,
 //   dwellings and use (?bdtopo=0 leaves them out).
 // As Kraków's base map: the city's surfaces with OSM's buildings before them and OSM's green and water after, only
@@ -65,7 +66,8 @@ const STREET = new Set([701, 703, 704]);
 const ring = (r) => Array.from({ length: 8 }, (_, i) => [r * Math.cos((i * Math.PI) / 4), r * Math.sin((i * Math.PI) / 4)]);
 const NEAR = [[0, 0], ...[1.5, 4].flatMap(ring)], WIDE = [...NEAR, ...[7, 10].flatMap(ring)];
 export const FR_TOWNS = { paris, bordeaux };
-const townAt = (lon, lat) => Object.keys(FR_TOWNS).find((id) => flag(id) !== "0" && inArea(AREAS[id], lon, lat)) ?? null;
+const FR_OFF = new Set(["bordeaux"]); // only with ?<id>=1
+export const frTownAt = (lon, lat) => Object.keys(FR_TOWNS).find((id) => (FR_OFF.has(id) ? flag(id) === "1" : flag(id) !== "0") && inArea(AREAS[id], lon, lat)) ?? null;
 
 // One request a box (a cut moved a little asks the same box again: the box rounded to about 10 m), at most 30 kept.
 const memo = new Map();
@@ -79,7 +81,7 @@ const bedAsRoad = (got, tags, cx, cy) => (!tags?.highway || NOT_CARS.has(tags.hi
 async function surfaces(bbox, tags = null) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const id = townAt(cx, cy);
+  const id = frTownAt(cx, cy);
   if (!id) return { features: [], abroad: true };
   let own;
   try {
@@ -178,4 +180,4 @@ export const ortho = null;
 
 // The overview map of the About dialog (tools/build_coverage.mjs): where this module's own map of the street surfaces
 // answers: the towns' maps (their AREAS).
-export const SURFACE_MAPS = Object.keys(FR_TOWNS);
+export const SURFACE_MAPS = Object.keys(FR_TOWNS).filter((id) => !FR_OFF.has(id));

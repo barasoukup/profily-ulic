@@ -87,7 +87,7 @@ licence neuvedena; čteno při kliknutí, nešíří se.** Nejsou to otevřená 
 | **Francie:** BD TOPO IGN (data.geopf.fr WFS: budovy, úseky silnic) | podlaží a stáří domů | Licence Ouverte 2.0 (Etalab), „© IGN“. Čteno při kliknutí. | ✓ |
 | **Francie:** hledání adres Géoplateforme (IGN, BAN) | hledání adres | Licence Ouverte 2.0; hledaný text jde IGN. | ✓ |
 | **Francie:** mapa povrchů Paříže (Plan de voirie, opendata.paris.fr) | plochy řezu v Paříži | ODbL (Ville de Paris), uvádíme „© Ville de Paris“; odvozené profily jsou výstup z databáze. Čteno při kliknutí. | ✓ |
-| **Francie:** povrchy ulic Bordeaux Métropole (dp_usage_s, opendata.bordeaux-metropole.fr) | plochy řezu v Bordeaux a okolí | Licence Ouverte, „Bordeaux Métropole“. Čteno při kliknutí. | ✓ |
+| **Francie:** povrchy ulic Bordeaux Métropole (dp_usage_s, opendata.bordeaux-metropole.fr) | jen s `?bordeaux=1` | Licence Ouverte, „Bordeaux Métropole“. Čteno při kliknutí. | ✓ |
 | **Francie:** parkovací místa Paříže (stationnement-voie-publique-emplacements, opendata.paris.fr) | stání u obruby v Paříži | ODbL (Ville de Paris), uvádí se s mapou povrchů „© Ville de Paris“. Čteno při kliknutí. | ✓ |
 | **Španělsko:** ortofoto IGN PNOA (www.ign.es WMS pnoa-ma) | pruhy, obruby a podkladová mapa | CC BY 4.0 (scne.es), „PNOA © IGN“. Čteno při kliknutí. Melilla je snímek Airbus (jiná licence, zatím neřešeno): pruhy se tam z něj nečtou, mapová vrstva ano. | ✓ |
 | **Španělsko:** budovy katastru (Catastro INSPIRE WFS) | podlaží a stáří domů | volné užití s uvedením „Dirección General del Catastro“ (podle dokumentace). Čteno při kliknutí. | ✓ |

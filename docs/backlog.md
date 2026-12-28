@@ -757,11 +757,11 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 
 ### Nové mapy povrchů z rešerše Databáze ulic (27. 12. 2026)
 ~~Vyzkoušet~~ 27. 12. 2026, vše v `evaluation/new-surface-maps/REPORT.md`; celý seznam rešerše `docs/surface-map-downloads.md` v repozitáři
-Databáze ulic. Lokálně zapojené Espoo, Turku, Bordeaux (zapnuté), Erfurt a Tampere (vypnuté kvůli licenci).
+Databáze ulic. Zapnuté Espoo a Turku (nasazeno 28. 12. 2026), vypnuté Bordeaux (široké chodníky), Erfurt a Tampere (licence).
 - ~~Před nasazením Espoo, Turku a Bordeaux: slepé A/B aspoň 30 ulic pro auta na město~~ 28. 12. 2026: Espoo 15 : 3, Turku 10 : 2 pro mapu,
   Bordeaux 17 : 10 neprůkazné (`evaluation/new-surface-maps/REPORT.md`).
-- **Bordeaux: chodník 7–18 m do zeleně a volné plochy.** ANNEXE_VOIRIE je všechno mimo vozovku, kreslíme ji celou jako chodník. Před
-  nasazením omezit (třeba šířkou z ortofota nebo druhem povrchu), nebo mapu nechat vypnutou.
+- **Bordeaux: chodník 7–18 m do zeleně a volné plochy.** ANNEXE_VOIRIE je všechno mimo vozovku, kreslíme ji celou jako chodník. Bára
+  28. 12. 2026: mapa vypnutá (`?bordeaux=1`). Před zapnutím omezit (třeba šířkou z ortofota nebo druhem povrchu) a znovu slepé A/B.
 - Erfurt: zapnout jen s písemným souhlasem města. Tampere: zeptat se města na licenci ploch.
 - ~~Vlastní dlaždice pro Lipsko a Brusel (případně Moers)~~ Bára 27. 12. 2026: ne.
 - Florencie: data dobrá, ověřit licenci. Kiel: zkusit znovu, služba 27. 12. neodpovídala.

@@ -57,3 +57,4 @@ místě s mapou a bez ní, oba profily na ortofotu vedle sebe v náhodném pořa
   celou kreslíme jako chodník (Rue de Gironde 18,4 m, Rue des Étrangers 15,1 m, Rue du Professeur Sabrazès 8,1 m, Rue Pierre Bérégovoy
   6,8 m, Avenue Pierre Mendès-France 8,1 m, Place du Professeur Daguin 9,6 m). V sevřených ulicích centra naopak vyhrává.
 - Jeden posuzovatel na město, část snímků ve stínu; výsledek je orientační.
+- Rozhodnutí (Bára 28. 12. 2026): Espoo a Turku nasadit, Bordeaux vypnout (`?bordeaux=1`), dokud se chodník neomezí.

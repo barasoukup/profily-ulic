@@ -51,17 +51,21 @@ test("Bordeaux a Erfurt: druhy ploch", () => {
   assert.equal(G.erfurtCode({ FUNKTION: "Fahrbahn", LAYER: "Verkehrsflaeche_Fahrbahnueberdeckt_von_Bauwerk" }), null);
 });
 
-test("Erfurt a Tampere jen na vyžádání, Espoo a Turku zapnuté", () => {
+test("Erfurt, Tampere a Bordeaux jen na vyžádání, Espoo a Turku zapnuté", () => {
   assert.equal(F.fiTownAt(22.267, 60.4515), "turku");
   assert.equal(F.fiTownAt(24.656, 60.205), "espoo");
   assert.equal(F.fiTownAt(24.943, 60.169), "helsinki");
   assert.equal(F.fiTownAt(23.761, 61.498), null);
   assert.equal(G.deTownAt(11.029, 50.978), null);
+  assert.equal(B.frTownAt(-0.5792, 44.8378), null);
+  assert.equal(B.frTownAt(2.3545, 48.8568), "paris");
   globalThis.PROFILY_FI = { tampere: "1", turku: "0" };
   globalThis.PROFILY_DE = { erfurt: "1" };
+  globalThis.PROFILY_FR = { bordeaux: "1" };
   try {
     assert.equal(F.fiTownAt(23.761, 61.498), "tampere");
     assert.equal(F.fiTownAt(22.267, 60.4515), null);
     assert.equal(G.deTownAt(11.029, 50.978), "erfurt");
-  } finally { delete globalThis.PROFILY_FI; delete globalThis.PROFILY_DE; }
+    assert.equal(B.frTownAt(-0.5792, 44.8378), "bordeaux");
+  } finally { delete globalThis.PROFILY_FI; delete globalThis.PROFILY_DE; delete globalThis.PROFILY_FR; }
 });
