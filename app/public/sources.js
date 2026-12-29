@@ -14,7 +14,7 @@ import { inside } from "./places.js";
 import { staleImport } from "./stale.js";
 export { events } from "./gis.js";
 
-import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKOVANI, PARKING_LAYERS, parkingFields, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./queries.js";
+import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKING_LAYERS, parkingLayer, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./queries.js";
 // Brno asks the city's services on a click, as Prague asks IPR's; only the OSM tiles are files.
 // A town (towns/<id>.js, also "czechia" anywhere else) brings its own sources; read for the city of the
 // current cut each time.
@@ -412,10 +412,8 @@ export async function parkovani(bbox, inZone) {
 }
 async function iprParking(bbox, inZone) {
   if (!STATIC) return getJSON(`/api/parking?bbox=${bbox}${inZone ? "&zone=1" : ""}`);
-  const layer = async (n, kind) => {
-    const json = await query(`${PARKOVANI}/${n}/query`, { ...envelope(bbox), outFields: parkingFields(n) });
-    return (json.features || []).map((f) => ({ ...f, attributes: { ...f.attributes, KIND: kind } }));
-  };
+  // The first server once only: the second stands in at once.
+  const layer = (n, kind) => parkingLayer(n, kind, (url, outFields, backup) => query(url, { ...envelope(bbox), outFields }, { retry: backup }));
   if (inZone) {
     const parts = await Promise.all(Object.entries(PARKING_LAYERS).map(([n, kind]) => layer(n, kind)));
     return { features: parts.flat() };

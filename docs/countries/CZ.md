@@ -111,6 +111,8 @@ Stav nasazení: nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `htt
 - **Parkování v zónách placeného stání:** úseky parkovacích stání TSK (`gs-pub.praha.eu/.../dop/zony_placeneho_stani/MapServer/3`,
   polygony). Stejná data používá i Golemio, ale bez API klíče. Mají přednost před plochami parkování z OSM.
   **Zásobování, ZTP, speciální stání:** vrstvy 5–8 stejné služby; parkovací pruh dostane účel.
+  **Záloha** (Bára 29. 12. 2026): když `gs-pub.praha.eu` neodpoví, ptá se hned stejných vrstev na `mp.iprpraha.cz` (`Hosted/DOP_CUR_DOP_ZPS_…`,
+  denně obnovované; `queries.js parkingLayer`). Mapa povrchů, koleje a ploty tam nejsou, povrchy zastoupí DMVS.
 - **Parkovací zálivy:** plochy parkování z OSM (`amenity=parking` s `parking=street_side`, `lane`, `on_kerb`…).
   Technická mapa je samostatně nerozlišuje, proto mají přednost před MTVU; úzké zbytky vozovky
   nebo chodníku vedle nich se k parkování přičtou.

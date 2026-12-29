@@ -14,10 +14,21 @@ export const LINE_WHERE = `CTMTP_KOD IN (${LINE_CODES.join(",")})`;
 export const TM_POINTS = `${IPR}/dtmp/dtmp/MapServer/9/query`;
 export const POINT_CODES = [26015, 75240, 75241, 74110, 83130, 76010];
 export const POINT_WHERE = `CTMTP_KOD IN (${POINT_CODES.join(",")})`;
-export const PARKOVANI =`${IPR}/dop/zony_placeneho_stani/MapServer`;
+const PARKOVANI = `${IPR}/dop/zony_placeneho_stani/MapServer`;
 // Parking sections (layer 3) and special stalls: ZTP (5, 6), deliveries (7), special (8).
 export const PARKING_LAYERS = { 3: "useky", 5: "disabled", 6: "disabled", 7: "loading", 8: "reserved" };
 export const parkingFields = (layer) => (String(layer) === "3" ? "ZPS_ID,TYPZONY,PS_ZPS" : "ZPS_ID");
+// The same layers on IPR's second server (as of the day before), asked when the first does not answer (Bára 29. 12. 2026:
+// gs-pub.praha.eu refused every connection for two days); it writes the fields in small letters.
+const HOSTED = "https://mp.iprpraha.cz/arcgis/rest/services/Hosted";
+const PARKING_BACKUP = { 3: "USEKY_P", 5: "ZTP_RZ_P", 6: "ZTP_SDR_P", 7: "ZAS_P", 8: "SPEC_P" };
+// ask(url, fields, backup) → the answer's JSON or an error. The features of a layer with their KIND, from either server.
+export async function parkingLayer(n, kind, ask) {
+  const fields = parkingFields(n);
+  const json = await ask(`${PARKOVANI}/${n}/query`, fields, false)
+    .catch(() => ask(`${HOSTED}/DOP_CUR_DOP_ZPS_${PARKING_BACKUP[n]}/FeatureServer/0/query`, fields.toLowerCase(), true));
+  return (json.features || []).map((f) => ({ ...f, attributes: { ...Object.fromEntries(Object.entries(f.attributes).map(([k, v]) => [k.toUpperCase(), v])), KIND: kind } }));
+}
 export const PODLAZNOST = "https://mp.iprpraha.cz/arcgis/rest/services/Hosted/URK_CUR_URK_SS_PODLAZNOST_P/FeatureServer/0/query";
 export const PODLAZNOST_FIELDS = "pocet_podlazi,ustup_stres,podlaz_celk,strecha,typ,nova_budova,SHAPE__Area";
 

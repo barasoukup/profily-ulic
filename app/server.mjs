@@ -9,7 +9,7 @@ import { SITES } from "../tools/cities.mjs";
 import { LEGACY } from "./public/legacy-ids.js";
 import { MORE, TILE, decodeTile, mergePieces } from "./public/osmtile.js";
 import { PackSet } from "./public/osmpack.js";
-import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKOVANI, PARKING_LAYERS, parkingFields, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./public/queries.js";
+import { MTVU, MTVU_FIELDS, TM_LINES, LINE_WHERE, TM_POINTS, POINT_WHERE, PARKING_LAYERS, parkingLayer, PODLAZNOST, PODLAZNOST_FIELDS, podlaznostInfo } from "./public/queries.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, "public");
@@ -106,32 +106,32 @@ async function koleje(bbox, layer = TM_LINES, where = LINE_WHERE) {
 // special stalls (queries.js). The special stalls lie inside paid zones: in a zone (by the zone
 // file, inZone) all layers are asked for at once; elsewhere they are asked for only where the
 // sections found something, which spares IPR four requests per cut.
-async function parkingLayer(bbox, layer, kind) {
+const parkingAt = (bbox) => (layer, kind) => parkingLayer(layer, kind, async (url, outFields) => {
   const params = new URLSearchParams({
     geometry: bbox,
     geometryType: "esriGeometryEnvelope",
     inSR: "4326",
     outSR: "4326",
     spatialRel: "esriSpatialRelIntersects",
-    outFields: parkingFields(layer),
+    outFields,
     f: "json",
   });
-  const r = await upstream(`${PARKOVANI}/${layer}/query?${params}`);
+  const r = await upstream(`${url}?${params}`);
   if (!r.ok) throw new Error(`parkovani ${layer} ${r.status}`);
   const json = await r.json();
   // Re-serialised below, so an ArcGIS error must be caught here or it would be cached as "no parking".
   if (json.error) throw new Error(`parkovani ${layer}: ${json.error.code} ${json.error.message}`);
-  return (json.features || []).map((f) => ({ ...f, attributes: { ...f.attributes, KIND: kind } }));
-}
+  return json;
+});
 
 async function parkovani(bbox, inZone) {
-  const special = Object.entries(PARKING_LAYERS).filter(([n]) => n !== "3");
+  const layerAt = parkingAt(bbox), special = Object.entries(PARKING_LAYERS).filter(([n]) => n !== "3");
   if (inZone) {
-    const parts = await Promise.all(Object.entries(PARKING_LAYERS).map(([n, kind]) => parkingLayer(bbox, n, kind)));
+    const parts = await Promise.all(Object.entries(PARKING_LAYERS).map(([n, kind]) => layerAt(n, kind)));
     return JSON.stringify({ features: parts.flat() });
   }
-  const sections = await parkingLayer(bbox, "3", PARKING_LAYERS[3]);
-  const rest = sections.length ? await Promise.all(special.map(([n, kind]) => parkingLayer(bbox, n, kind))) : [];
+  const sections = await layerAt("3", PARKING_LAYERS[3]);
+  const rest = sections.length ? await Promise.all(special.map(([n, kind]) => layerAt(n, kind))) : [];
   return JSON.stringify({ features: [...sections, ...rest.flat()] });
 }
 
