@@ -110,7 +110,7 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     try {
       let done;
       try {
-        done = await computeCut({ lat: p.lat, lon: p.lon, shown: () => shown?.cut ?? null, proposalEdited: () => false, ...input }, { wait, ...deps });
+        done = await computeCut({ lat: p.lat, lon: p.lon, bearing: p.bearing ?? null, reach: p.reach ?? null, wantWay: p.wayId ?? null, shown: () => shown?.cut ?? null, proposalEdited: () => false, ...input }, { wait, ...deps });
       } catch (err) {
         // The page's cutAt: the error on the status line, the cut shown before stays.
         notes.push(`error: ${err?.message}`);

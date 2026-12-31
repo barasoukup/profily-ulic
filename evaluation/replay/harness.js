@@ -222,7 +222,8 @@ async function main() {
     H.progress = `${n + 1}/${sample.length} ${cutId}`;
     let out;
     try {
-      await Promise.race([window.cutAt(p.lat, p.lon), sleep(180000).then(() => { throw new Error("cut timeout"); })]);
+      // An item with bearing and wayId (and reach) of an earlier cut is made again as its link would be, not as a click.
+      await Promise.race([window.cutAt(p.lat, p.lon, false, p.bearing ?? null, p.reach ?? null, null, p.wayId ?? null), sleep(180000).then(() => { throw new Error("cut timeout"); })]);
       await settle();
       out = await capture(p, mods);
     } catch (e) {

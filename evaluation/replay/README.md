@@ -24,6 +24,8 @@ Co jde v Node, hlídá `tables.mjs`.
    Jedna složka pro všechny pracovní kopie, žádný symlink. Nahrávky jiných pracovních kopií se do ní přenesou
    `node evaluation/replay/import.mjs <…/evaluation/replay/data>` (těla jednou podle hashe, řez z prvního zdroje, který ho má;
    nic se v cizích složkách nemění). Nahrávky se pozná podle jména řezu `vzorek:id` (`sample:5`, `ax-west:185`, `holdout:7`).
+   Položka vzorku smí nést i `bearing`, `wayId` a `reach` (`{ left, right }`) dřívějšího řezu, jak je má jeho `cut`: řez se pak zopakuje jako
+   z odkazu, na stejném místě a téže cestě OSM (ulice o dvou jednosměrkách); bez nich je to klik.
 3. Přehrání: `?replay=play&run=<jméno>&lang=cs&osm=balik` (bez `osm=balik` se ptá na jiné dlaždice, než jaké jsou nahrané, a
    každý řez skončí „Tady jsem žádnou ulici nenašla“; `compare.mjs` proto píše, kolik řezů má profil) (a `sk`, `en`, `de`; přepínače aplikace jako `&wien=0` fungují).
    Dotaz, který nahrávka nemá, selže jako výpadek sítě a je v `misses` (změněný dotaz je změna).
