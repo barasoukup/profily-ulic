@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (170)
+## Opravy (výchozí zapnuto) (172)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -60,6 +60,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=duallanes` | zapnuto | Vozovka dělené ulice, která je užší, než potřebují dva pruhy z OSM, se rozšíří (dřív až od tří pruhů), i ta druhá (Aarhus, Hasle Ringvej: 4,2 m pro dva pruhy). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=estimatedir` | zapnuto | Profil jen z tagů OSM má strany a směry podle toho, kudy cesta v řezu vede; dřív vyšla cesta kreslená proti řezu zrcadlově (Kodaň, Rantzausgade; Sevilla, Calle Resolana). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=evenpair` | zapnuto | Tramvajový pás s dvěma kolejemi, který hrana vozovky rozřízla na díly, kam se tramvaj nevejde, má dvě stejné koleje (Gdaňsk, Aleja Grunwaldzka 5,33 a 1,40 m; Vídeň, Schottenring). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=floorsh` | zapnuto | Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5. | 2026-11-27 | `evaluation/archive/floors-height/REPORT.md` |
 | `?off=furtherroads` | zapnuto | Odhad kreslí i třetí a další jednosměrnou vozovku téže ulice (Katovice, Chorzowska: místní vozovka a dvě hlavní). Dřív jen jednu další, ostatní byly zpevněná plocha. | 2026-12-25 | `docs/profile-derivation.md` |
@@ -106,6 +107,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=oldhouse` | zapnuto | Starý dům, pro který pravidlo státu nevybralo vzhled, má vzhled svého státu (countries/<ISO>.js oldHouse: Haussmann ve Francii, cihlový v Nizozemsku, středomořský na jihu, americký cihlový v Americe), středoevropský činžák jen ve střední Evropě; jinde prostý omítaný (Bára 4. 12. 2026: La Samaritaine v Paříži). Vypnuto: středoevropský činžák všude. | 2026-12-04 | `docs/buildings.md` |
 | `?off=oldmap` | zapnuto | Pole nebo les mapy tam, kde odhad našel domy a chodníky, jde za odhad (mapa ještě nepřekreslená). | 2026-11-23 | `docs/profile-derivation.md` |
 | `?off=onelanespeed` | zapnuto | Značka rychlosti i u ulice s jediným jízdním pruhem: chybějící maxspeed:lanes se nepočítá jako hodnota jednoho pruhu. | 2026-12-08 | `docs/profile-derivation.md` |
+| `?off=onewaydir` | zapnuto | Vozovka jednosměrné ulice, ve které žádná osa OSM neleží, má směr té cesty, když řez neprotíná silnici opačným směrem; dřív měla směr řezu (Vídeň, Vorgartenstraße). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=opposite` | zapnuto | Výběr místa řezu mezi křižovatkami: nejbližší volné místo, ne obslužná cesta. | 2026-11-25 | – |
 | `?off=osmhouses` | zapnuto | Budovy z OSM doplňují plochy mapy tam, kde mapa budovy nemá. | 2026-11-27 | `docs/osm.md` |
 | `?off=osmpedarea` | zapnuto | Pěší plocha z OSM (highway=pedestrian jako plocha, chodník jako plocha, dlážděné náměstí) je v odhadu chodník a omezuje vozovku; ulice obytná zóna se s ní neslévá do jednoho pruhu. | 2026-12-02 | `docs/orthophoto.md` |

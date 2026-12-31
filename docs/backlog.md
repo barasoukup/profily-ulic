@@ -566,6 +566,8 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 - **Plzeň blokuje čtení z prohlížeče (31. 12. 2026).** `ags.plzen.eu` neposílá `Access-Control-Allow-Origin`, všechny řezy ve městě jdou ze
   zálohy ČÚZK (bez plotů, stání, stromů a městského ortofota). Napsat správci (Bára). Aplikace se přitom ptá třikrát, řez se kvůli tomu
   čeká zbytečně dlouho. Kontrola zdrojů to od 31. 12. 2026 hlásí (`tools/check_sources_lib.mjs watched`).
+- **Vídeň, Vorgartenstraße (databáze ulic 1. 1. 2027, 48.224326, 16.401581, cesta 422435672):** směr vozovky bez vlastní osy opravený
+  (`onewaydir`), na místě neověřený: vrstvy FMZK `FMZKVERKEHR1OGD` a `FMZKVERKEHR2OGD` vracely HTTP 500. Zkontrolovat, až poběží.
 - **Kontrola zdrojů 31. 12. 2026, dvakrát po sobě:** Přerov (`gis.prerov.eu`, neodpoví včas), Vídeň (`data.wien.gv.at` HTTP 500), Hamburk
   (`api.hamburg.de` HTTP 503), linie Bratislavy (`geoportal.bratislava.sk` HTTP 403). Zkusit znovu po svátcích.
 

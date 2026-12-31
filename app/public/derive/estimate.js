@@ -89,17 +89,27 @@ function toFacade(parts, gap) {
   return out;
 }
 
+// Whether OSM draws the way against the direction of the cut, at its crossing nearest to the street's axis.
+function runsAgainst(way, { cross = [], dir, axisT = 0 } = {}) {
+  const own = cross.filter((c) => c.way.id === way.id).sort((a, b) => Math.abs(a.t - axisT) - Math.abs(b.t - axisT))[0];
+  return !!own && own.d[0] * dir[0] + own.d[1] * dir[1] < 0;
+}
+
 export function estimateFromOsm(way, ctx = null) {
   const tags = way.tags || {};
   if (PATH_WAYS.has(tags.highway)) return estimatePath(tags);
   const oneway = isOnewayTags(tags);
+  // OSM may draw the way against the cut: its left is then the profile's right and its lanes run the other way (Rantzausgade in
+  // Copenhagen; the street database, 1. 1. 2027). ?off=estimatedir: the way's own left, right and direction.
+  const against = !off("estimatedir") && runsAgainst(way, ctx || {}), back = oneway && !off("estimatedir") && tags.oneway === "-1";
   const lanes = tags.highway === "pedestrian" || tags.highway === "living_street" ? 1 : parseInt(tags.lanes, 10) || (oneway ? 1 : 2);
   const total = parseFloat(tags.width) || null;
   const lw = total ? total / lanes : DEFAULT_WIDTH.lane;
-  const roadway = [];
+  let roadway = [];
   for (let i = 0; i < lanes; i++) {
-    roadway.push({ type: "lane", width: round(lw), source: total ? "osm" : "estimate", dir: oneway || (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
+    roadway.push({ type: "lane", width: round(lw), source: total ? "osm" : "estimate", dir: oneway ? (back ? "backward" : "forward") : (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
   }
+  if (against) roadway = roadway.reverse().map((p) => ({ ...p, dir: p.dir === "forward" ? "backward" : "forward" }));
   // ?off=osmsides: the sidewalk of `sidewalk=*` on both sides only, as before.
   if (off("osmsides")) {
     const sw = tags.sidewalk && tags.sidewalk !== "no" && tags.sidewalk !== "none";
@@ -109,7 +119,7 @@ export function estimateFromOsm(way, ctx = null) {
   // Each side by its own tags (Bára 4. 12. 2026, Praterstraße by the Tegetthoff column: sidewalk:right=separate,
   // parking:right=lane and cycleway:right=separate drawn as two lanes alone), from the kerb out on the right, mirrored on
   // the left (A, the way's left side).
-  let right = sideParts(tags, "right"), left = sideParts(tags, "left");
+  let right = sideParts(tags, against ? "left" : "right"), left = sideParts(tags, against ? "right" : "left");
   // As far as the houses (OSM buildings along the cut), where there are any within its reach.
   const f = facades(ctx), half = roadway.reduce((a, p) => a + p.width, 0) / 2, sum = (ps) => ps.reduce((a, p) => a + p.width, 0);
   const edges = { left: "open", right: "open" };

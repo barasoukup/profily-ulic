@@ -3,7 +3,7 @@
 import { isBuilding } from "../types.js";
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { CAR_ROADS, MINOR, carsBanned, classGroup, isOnewayTags, levelTag, osmGroup, transitAllowed, transitOnly } from "./tags.js";
+import { CAR_ROADS, MINOR, carsBanned, classGroup, drivingDot, isOnewayTags, levelTag, osmGroup, transitAllowed, transitOnly } from "./tags.js";
 import { OD_SECTION } from "./crossings.js";
 import { MEDIAN } from "./classify.js";
 import { OSM_PARKING, isTskParking } from "./polygons.js";
@@ -145,6 +145,16 @@ function busRoad({ cross, runs }, r) {
   return cross.filter((c) => c.t > whole.s && c.t < whole.e && c.way.tags?.highway === "service" && transitOnly(c.way.tags)).slice(0, 1);
 }
 
+// The direction of a roadway without an axis of its own: the cut's way, as OSM draws it (Lidická in Brno runs against the cut).
+// A one-way way too, unless a road the other way crosses the cut: the roadway may then be that one's (Schottenring in Vienna),
+// null: along the cut. ?off=axisdir: always along the cut, ?off=onewaydir: a one-way way tells nothing.
+function drawnDir({ cross, way, axisT }, road) {
+  if (ORTHO_P.off?.has("axisdir")) return null;
+  const own = cross.filter((c) => c.way.id === way.id).sort((a, b) => Math.abs(a.t - axisT) - Math.abs(b.t - axisT))[0];
+  if (!own || !isOnewayTags(way.tags || {})) return own?.d;
+  return ORTHO_P.off?.has("onewaydir") || cross.some((c) => c !== own && road(c) && (!isOnewayTags(c.way.tags) || drivingDot(c, own) < 0)) ? null : own.d;
+}
+
 // The roadway's OSM axes and the tram axes in it. Returns null (after adding an access way or a cycle track as the
 // part) for a surface that is no street with lanes.
 function roadwayAxes(ctx, r) {
@@ -184,8 +194,7 @@ function roadwayAxes(ctx, r) {
   if (!here.length && !ownRoad && !inside.length) here = busRoad(ctx, r);
   const own = here.find((c) => c.way.id === way.id) || here[0];
   const tags = own?.way.tags || (transit ? (minor.find((c) => c.way.tags.highway === "pedestrian") || minor[0])?.way.tags : null) || way.tags || {};
-  // (No axis in it: the cut's way, as OSM draws it: Lidická in Brno runs against the cut. A one-way way tells nothing of another roadway: Schottenring in Vienna. ?off=axisdir: along the cut.)
-  const drawn = ORTHO_P.off?.has("axisdir") || isOnewayTags(way.tags || {}) ? null : cross.find((c) => c.way.id === way.id)?.d;
+  const drawn = here.length ? null : drawnDir(ctx, road);
   const axes = (here.length ? here : [{ t: axisT, way, d: drawn || dir }]).map((c) => {
     const t2 = c.way.tags || {};
     const oneway = isOnewayTags(t2) || t2.junction === "roundabout";

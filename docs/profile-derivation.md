@@ -373,6 +373,9 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
   Křenová a Lidická v Brně měly pruh BUS navíc; v Kounicově auta do pruhu s kolejemi smějí, počet zůstává). `?off=raillanes`.
 - Vozovka obousměrné ulice, ve které neleží žádná osa OSM, bere směr řezané cesty tak, jak je nakreslená (Lidická vede proti řezu, její půlky
   měly prohozené pruhy). `?off=axisdir`.
+  U jednosměrné cesty platí totéž, jen když řez neprotíná silnici opačným směrem (1. 1. 2027; Vídeň, Vorgartenstraße). `?off=onewaydir`.
+- Profil jen z tagů OSM (`derive/estimate.js`) má levou a pravou stranu i směry podle řezu, i když je cesta v OSM nakreslená proti němu,
+  a čte i `oneway=-1` (1. 1. 2027; Kodaň, Rantzausgade; Sevilla, Calle Resolana). `?off=estimatedir`.
 - Vozovka vedle pásu, kterou mapa kreslí až k domům a ve které OSM vede jen chodník, se rozdělí: u pásu pruhy podle
   `railway:lanes` (3,25 m na pruh), zbytek chodník (`walkInHalf` v `derive/road-in-walk.js`; Křenová měla místo pruhu chodník 12,7 m,
   na snímku je pruh). Šířka je odhad. `?off=walkinhalf`.
