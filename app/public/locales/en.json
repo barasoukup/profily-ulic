@@ -1077,6 +1077,7 @@
  "sources.nameNotRespondingRightNowServer": "{name} is not responding right now (the server is overloaded).",
  "sources.nameNotRespondingRightNowSurfaces": "{name} is not responding right now, the surfaces are from the ČÚZK technical map.",
  "sources.notResponding": "{name} is not responding right now.",
+ "sources.notRespondingSomeCountries": "{name} is not responding; its server may be reachable only from some countries.",
  "sources.parkingSpaces": "parking spaces",
  "sources.surfaceMapHasOnly": "The surface map has only lines here, no areas: the widths are measured between them, the carriageway and pavements are estimated.",
  "sources.surfaceMapNoStreet": "The surface map has no street under the cut here (a footway or a square), the profile is an estimate.",

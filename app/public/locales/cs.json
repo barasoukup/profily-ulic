@@ -1077,6 +1077,7 @@
  "sources.nameNotRespondingRightNowServer": "{name} teď neodpovídá (server je přetížený).",
  "sources.nameNotRespondingRightNowSurfaces": "{name} teď neodpovídá, plochy jsou z technické mapy ČÚZK.",
  "sources.notResponding": "{name} teď neodpovídá.",
+ "sources.notRespondingSomeCountries": "{name} neodpovídá, server může být dostupný jen z některých zemí.",
  "sources.parkingSpaces": "parkovacích stání",
  "sources.surfaceMapHasOnly": "Mapa povrchů tu má jen čáry bez ploch: šířky jsou změřené mezi nimi, vozovka a chodníky odhadnuté.",
  "sources.surfaceMapNoStreet": "Mapa povrchů tu pod řezem ulici nemá (je tam chodník nebo náměstí), profil je odhad.",

@@ -105,6 +105,8 @@ export function outage({ surfaces, lines, parking }, dataName = city.dataName, {
     const noteKey = mark(orthophoto ? "note.mapDownOrthoOsm" : "note.mapDownOsm", { name: what });
     // Boston's and Cambridge's tiles missing from the site: the build failed at the deploy, clicking again will not help.
     if (s.mapMissing && ["boston", "cambridge"].includes(s.mapFailed)) return { note: noteKey, text: `${t("sources.missingOnSite", { name })} ${estimate}`, error: true };
+    // The Swiss survey's server refuses most countries (403 without CORS, so a browser cannot tell it from an outage): no advice to click again.
+    if (s.chFailed) return { note: noteKey, text: `${t("sources.notRespondingSomeCountries", { name })} ${estimate}`, error: true };
     return { note: noteKey, text: `${t("sources.notResponding", { name })} ${estimate}${again}`, error: true };
   }
   // The surface map answered, but has no street under the cut (a footway or a square at its centre: towns/*.js noStreet; Fable

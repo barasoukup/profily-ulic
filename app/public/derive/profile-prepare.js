@@ -25,7 +25,10 @@ export function prepareCut(ctx) {
   const { center, dir, half, osm, frame, way, tracks, lanesImage, normal } = ctx;
   let { polys } = ctx;
   const cross = crossings(osm, frame, center, normal, half, way);
-  const own = cross.find((c) => c.way.id === way?.id);
+  // A way that turns back crosses the cut more than once (the loop of a service road in Braga: the first crossing 35 m off, and the
+  // profile came out empty): the crossing nearest the cut's centre. ?off=nearaxis: the first one.
+  const nearer = (a, b) => (b.way.id === way?.id && (!a || (!ORTHO_P.off?.has("nearaxis") && Math.abs(b.t) < Math.abs(a.t))) ? b : a);
+  const own = cross.reduce(nearer, null);
   polys = linePieces(polys, way?.tags || {}, center, normal, lanesImage, own ? own.d[0] * dir[0] + own.d[1] * dir[1] >= 0 : true);
   // A tram area that maps the tracks in the asphalt too (Berlin's Gleiskörper; Neue Schönhauser Straße: Bára 17. 11.
   // 2026, two tracks in a one-way street with parking both sides) is roadway where OSM puts the rails in the street
@@ -47,7 +50,7 @@ export function prepareCut(ctx) {
     }
     return !(hi - lo >= PASSAGE_MIN && cross.some((c) => c.t >= lo && c.t <= hi && STREETS.has(c.way.tags?.highway)));
   });
-  let axisT = cross.find((c) => c.way.id === way.id)?.t ?? 0;
+  let axisT = own?.t ?? 0;
   // Tram track axes: measured ones from the technical map when available, else OSM.
   const measured = lineCrossings(tracks, center, normal, half);
   // A road tagged as the tram line itself (highway + railway=tram, the tracks not mapped apart: Smetanovo nábřeží in OSM

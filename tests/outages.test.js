@@ -216,3 +216,11 @@ test("domy ZBGIS: vzhled paneláku jen bytovým domům, jiné užití jako kance
   assert.equal(zbgisType("Sklad"), undefined);
   assert.equal(zbgisType("Neznámy"), undefined);
 });
+
+test("the Swiss survey, refused in most countries, gives no advice to click again", () => {
+  const ok = (value) => ({ status: "fulfilled", value }), rest = { lines: ok({ features: [] }), parking: ok({ features: [] }) };
+  const down = (flags) => outage({ surfaces: ok({ features: [], abroad: true, ...flags }), ...rest }, "x");
+  assert.match(down({ chFailed: true }).text, /některých zemí/);
+  assert.doesNotMatch(down({ chFailed: true }).text, /znovu/);
+  assert.match(down({ plFailed: true }).text, /znovu/);
+});

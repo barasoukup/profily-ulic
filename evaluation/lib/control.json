@@ -455,14 +455,14 @@
    "title": "Bezejmenná ulice",
    "parts": "sidewalk 2",
    "hash": {
-    "status": "ef8287b1e9",
-    "statusClass": "ae33bf4307",
+    "status": "1a2383f090",
+    "statusClass": "146748b081",
     "title": "c3b24972bb",
     "city": "529315937f",
-    "cut": "7062d4ab60",
+    "cut": "0da30741f1",
     "existing": "0bfb7dbf2a",
     "credits": "f6015037e4",
-    "misses": "97d170e155",
+    "misses": "64928b8dbe",
     "failed": null,
     "errors": "97d170e155"
    }
@@ -478,14 +478,14 @@
    "title": "Säterinkatu",
    "parts": "paved_area 3.75 · shared_path 6.2 · lane 3.47 · lane 3.73 · paved_area 0.45 · green 3.75 · lane 4.47 · lane 2.79 · green 2.45 · shared_path 2.5",
    "hash": {
-    "status": "fd2fd8a105",
-    "statusClass": "ae33bf4307",
+    "status": "4d4e1c2dce",
+    "statusClass": "146748b081",
     "title": "1356ec3110",
     "city": "529315937f",
-    "cut": "fc2f7390cb",
+    "cut": "5ed8b2db67",
     "existing": "778d2d8ec1",
     "credits": "5d97b88b81",
-    "misses": "97d170e155",
+    "misses": "cd31c75ad1",
     "failed": null,
     "errors": "97d170e155"
    }

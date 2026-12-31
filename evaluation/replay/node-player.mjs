@@ -32,6 +32,26 @@ async function fillLive(data, index, key, href, cut) {
 // The fields this player writes (compare.mjs compares only these against a run in the page).
 export const FIELDS = ["status", "statusClass", "title", "city", "cut", "existing", "credits", "misses", "failed", "errors"];
 
+// The app's longer timers (a second server asked when the first is slow: dmvs.js HEDGE) must not run out because the computer is
+// loaded: the recorded answers come at once, so such a timer waits until none was given for QUIET turns of the event loop (31. 12.
+// 2026: the tests of the recorded cuts failed now and then, the map images asked too and not recorded).
+const LONG_MS = 500, QUIET = 30;
+function patientTimers(given) {
+  const set = globalThis.setTimeout, clear = globalThis.clearTimeout, cleared = new WeakSet();
+  globalThis.setTimeout = (f, ms, ...args) => {
+    if (!(ms >= LONG_MS)) return set(f, ms, ...args);
+    const timer = set(async () => {
+      for (let was = given(), quiet = 0; quiet < QUIET; quiet++) {
+        await new Promise((r) => setImmediate(r));
+        if (given() !== was) { was = given(); quiet = 0; }
+      }
+      if (!cleared.has(timer)) f(...args);
+    }, ms);
+    return timer;
+  };
+  globalThis.clearTimeout = (timer) => { if (timer && typeof timer === "object") cleared.add(timer); clear(timer); };
+}
+
 // data: the folder of index.jsonl and bodies/; search: the page's address after its "?" (switches, language).
 // onServe(entry): told of every recorded answer given (fixture.mjs keeps those of a few cuts for a test); canvases: false
 // draws every canvas in Node (the recorded readbacks left out).
@@ -40,7 +60,7 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
   useCorrectMath(); // the page's engine rounds Math.sin, cos … correctly, Node's does not (cr-math.mjs)
   const index = readIndex(fs.readFileSync(path.join(data, "index.jsonl"), "utf8"));
   const served = new Map(), misses = [], notes = [];
-  let cutId = null;
+  let cutId = null, given = 0; // given: the recorded answers handed out so far
   const body = (e) => { const b = fs.readFileSync(path.join(data, "bodies", e.sha.slice(0, 2), e.sha)); return e.gz ? zlib.gunzipSync(b) : b; };
   useCanvas(canvases && ((key) => {
     const e = answerFor(index, served, cutId, key);
@@ -58,6 +78,7 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
     if (FILL && !index.has(key) && FILL.test(key) && (!init.method || init.method === "GET")) await fillLive(data, index, key, u.href, cutId);
     const e = answerFor(index, served, cutId, key);
     if (!e) { misses.push(key); throw new TypeError("replay: not recorded"); }
+    given++;
     onServe(e);
     if (e.error) throw toError(e.error);
     const buf = body(e);
@@ -70,6 +91,8 @@ export async function startPlayer({ data, search, onServe = () => {}, canvases =
   }
   process.on("uncaughtException", (e) => notes.push(`uncaught: ${e?.message}`));
   process.on("unhandledRejection", (e) => notes.push(`unhandled: ${e?.message || e}`));
+
+  patientTimers(() => given);
 
   const { computeCut } = await import("../../app/public/app/cut-core.js");
   const { city } = await import("../../app/public/city.js");

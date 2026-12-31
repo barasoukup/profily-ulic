@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (168)
+## Opravy (výchozí zapnuto) (169)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -99,6 +99,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=mediantree` | zapnuto | Strom na dělicím pásu (od 0,9 m) stojí na něm, dřív se vynechal. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=narrowlane` | zapnuto | Zbytek vozovky pod 1,5 m není jízdní pruh: u kolejí, po kterých se v tom směru jinak nejede, se jede po nich (tramvaj v pruhu), jinak je od 1 m krajnice a užší se přidá k sousedovi (Brno, Merhautova; Berlín, Julie-Wolfthorn-Straße). | 2026-12-08 | `docs/profile-derivation.md` |
 | `?off=narrowmodel` | zapnuto | Vozovka z modelu užší než 4 m na obousměrné ulici, kde OSM počítá dva pruhy a víc a obruby z ortofota jsou od sebe aspoň 5 m, neplatí: vezmou se obruby z ortofota (Ferrara, Via Bacchelli: 3,8 m, na snímku asi 9 m). | 2026-12-22 | `docs/profile-derivation.md` |
+| `?off=nearaxis` | zapnuto | Cesta, kterou řez protíná víckrát (smyčka), má osu v průsečíku nejblíž středu řezu, ne v prvním (Braga: profil vyšel prázdný). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=nzkerbpark` | zapnuto | Nový Zéland: odhad stání z modelu nedává auta na obrubu (stání na chodníku je zakázáno, Road User Rule 6.14); jen ta v jízdní dráze. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=nzlowfloors` | zapnuto | Nový Zéland: dům bez známých podlaží a výšky mimo centra měst (CBD) je nízký, 1 podlaží při velké stopě (hala, obchod), jinak 2; dřív 4 až 5 podlaží z výchozích hodnot vysokých vzhledů. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=oldhouse` | zapnuto | Starý dům, pro který pravidlo státu nevybralo vzhled, má vzhled svého státu (countries/<ISO>.js oldHouse: Haussmann ve Francii, cihlový v Nizozemsku, středomořský na jihu, americký cihlový v Americe), středoevropský činžák jen ve střední Evropě; jinde prostý omítaný (Bára 4. 12. 2026: La Samaritaine v Paříži). Vypnuto: středoevropský činžák všude. | 2026-12-04 | `docs/buildings.md` |

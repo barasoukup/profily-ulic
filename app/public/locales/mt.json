@@ -1077,6 +1077,7 @@
  "sources.nameNotRespondingRightNowServer": "{name}: m'hemmx tweġiba bħalissa (is-server huwa mgħobbi żżejjed).",
  "sources.nameNotRespondingRightNowSurfaces": "{name}: m'hemmx tweġiba bħalissa, l-erji huma mill-mappa teknika tal-ČÚZK.",
  "sources.notResponding": "{name}: bla tweġiba bħalissa.",
+ "sources.notRespondingSomeCountries": "{name} is not responding; its server may be reachable only from some countries.",
  "sources.parkingSpaces": "tal-postijiet tal-parkeġġ",
  "sources.surfaceMapHasOnly": "Il-mappa tal-uċuħ għandha biss linji mingħajr erji hawn: il-wisgħat huma mkejla bejniethom, il-karreġġjata u l-bankini huma stmati.",
  "sources.surfaceMapNoStreet": "Il-mappa tal-uċuħ m'għandhiex triq taħt is-sezzjoni hawn (bankina jew pjazza), il-profil huwa stima.",

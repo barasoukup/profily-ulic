@@ -51,8 +51,7 @@ Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí.
 - Molesworth Street: vpravo je v řezu dál stání 2 m podle značky OSM (`parking:both=lane`); na ortofotu tam u stezky auta nestojí.
 - Tam, kde jsou osy obou vozovek blíž, než potřebují jejich pruhy (před křižovatkou: Linec, Blumauerstraße, 4,6 m), směry a
   počty pruhů dál nesedí; `duallanes` se tam schválně neuplatní.
-- Kontrolní sada (`evaluation/lib/control.mjs`) hlásí 2 změněné řezy ze 47 (Podbabská, Prokopa Veľkého) i s těmito opravami
-  vypnutými: starší změna, uložený stav neobnoven.
+- ~~Kontrolní sada hlásí 2 změněné řezy ze 47 (Podbabská, Prokopa Veľkého)~~ 31. 12. 2026: uložený stav obnoven.
 
 **59 řezů dál od `lanes` v OSM po `57f7ae8b`** (podnět databáze, 25. 12. 2026; seznam v jejím `docs/cuts-recompute-57f7.md`).
 Prověřeno 26. 12. 2026:
@@ -79,11 +78,10 @@ CZ-0105 Mariánské hradby dnešní kód kreslí správně; GB-0006 není řez P
 - ~~Brno, Údolní a Tvrdého~~ opraveno 26. 12. 2026 (`brnocycle`, `railbike`): město mělo cyklopruhy v datech, přebilo je `cycleway:both=no` z OSM.
   Údolní je od roku 2026 přeznačená (Google Street View 8/2026, ukázala Bára): stání z městských dat po obou stranách je správně,
   zastaralé jsou OSM, naše ortofoto a fotky z let 2023 a 2024. OSM v obou ulicích by stálo za opravu.
-- **Braga** (41.561087,-8.43186): profil vyjde prázdný (v nahrávce `ax-south:177` „stav: chybí části profilu“; stejné už 8. 12.
-  2026, jediný takový ze 673 řezů). Zjistit proč, a kde nic nevyjde, dát hlášku místo prázdného profilu (26. 12. 2026).
+- ~~**Braga** (41.561087,-8.43186): prázdný profil~~ 31. 12. 2026 (`nearaxis`): cesta je smyčka a řez ji protíná dvakrát, osa se brala z průsečíku 35 m vedle. Dnes příjezdová cesta 7,8 m.
 - **Kontrolní sada bez Dánska** (26. 12. 2026): nahrávka nemá odpovědi dnešního dánského ortofota, řezy v ní nejdou přehrát celé.
 - **Bern, Erlachstrasse** (46.951938,7.431584): stání na severní straně na ortofotu je (řada začíná asi 3 m východně od řezu), v OSM není. Model v bodě řezu nejvýš 0,18, o 14 až 29 m dál 0,36 až 0,39, tedy těsně pod prahem 0,4 (26. 12. 2026). Práh se kvůli jedné ulici nemění; pomůže stání v OSM, nebo přeměřit práh na vzorku (viz i Jette).
-- **Švýcarsko a Lichtenštejnsko: úřední vyměřování jen pro některé země** (26. 12. 2026): `geodienste.ch` pouští jen Švýcarsko, Německo, Rakousko, Francii a Itálii (zkouška ze 40 míst), odjinud 403. Curych, Basilej-město a Uri se odjinud berou od kantonu (hotovo 26. 12. 2026, `towns/switzerland-cantons.js`). Zbývá: ostatní kantony a Lichtenštejnsko (napsat provozovateli); hláška „Zkuste kliknout znovu za chvíli“ je tam matoucí.
+- **Švýcarsko a Lichtenštejnsko: úřední vyměřování jen pro některé země** (26. 12. 2026): `geodienste.ch` pouští jen Švýcarsko, Německo, Rakousko, Francii a Itálii (zkouška ze 40 míst), odjinud 403. Curych, Basilej-město a Uri se odjinud berou od kantonu (hotovo 26. 12. 2026, `towns/switzerland-cantons.js`). Zbývá: ostatní kantony a Lichtenštejnsko (napsat provozovateli); ~~hláška „Zkuste kliknout znovu za chvíli“ je tam matoucí~~ (31. 12. 2026: říká, že server může být dostupný jen z některých zemí; prohlížeč zákaz od výpadku nerozezná).
 - **Krakov, Królewska** (50.074051,19.911025): koleje `railway=disused` od 26. 12. 2026 v kódu (`deadtram`: jen kolejnice v povrchu a popisek, pruhy zůstávají). Zbývá: po
   nasazení aplikace postavit dlaždice Polska (workflow OSM tiles), ostatní státy při nejbližší obnově; dát vědět databázi.
 - **Praha, Spálená**: řez vyšel bez technické mapy a stání IPR (služba neodpověděla); zopakovat.
@@ -186,8 +184,7 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
-- Kontrolní sada (`evaluation/lib/control.mjs`) hlásí 2 řezy i na nezměněném `main` 22. 12. 2026 (Podbabská, Prokopa Veľkého): uložená předloha
-  je stará, prohlédnout a obnovit.
+- ~~Kontrolní sada (`evaluation/lib/control.mjs`) hlásí starší změny (Podbabská, Prokopa Veľkého, pak Espoo)~~ 31. 12. 2026: uložený stav obnoven, lišily se jen dva řezy z Espoo (nová mapa povrchů, záměr).
 - **Obecná řešení místo pravidel na míru (Bára 15. 12. 2026: „co možná nejobecněji“, platit všude; pořadí schválené):**
   1. ~~Hranice veřejného prostoru z parcel~~ 15. 12. 2026: `parcelgreen` (vozovka bez parcely, 1 řez stejně) a `parcelplot`
      (krátká parcela u malého domu, 11 lépe : 1 hůř, Bojnická), `docs/profile-derivation.md`. Zbývá: Státy bez parcel (Rakousko, Švýcarsko, Polsko): hledání otevřeného katastru (Haiku; geodienste.ch,
@@ -267,9 +264,8 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   snímku na mostě nad zelenou řekou (Turín) a ~~mezera mezi dvěma oddělenými mosty~~ (hotovo: mostovky `man_made=bridge` v dlaždicích, větev bridge-edge 27. 11., `evaluation/archive/bridge-water/edge/REPORT.md`; po nasazení
   přestavět balíky OSM). Zbývá z toho: jiná ulice na vedlejší mostovce (e-34 Bruggy, řez končí uprostřed komunikace) a
   krajní chodník užší než na ortofotu, kde je mostovka OSM nakreslená hrubě.
-- Úzké ulice: jeden široký pruh a chybějící stání (Brusel Rue aux Choux 10,4 m, Rue du Vautour 6,6 m, Antverpy
-  Koninginnestraat 5,4 m; stejně dřív Rakousko a Německo). Proč se u jednosměrky s jedním pruhem zákonné stání nepřidá,
-  když místo je (`evaluation/universal/REPORT.md`, Belgie).
+- ~~Úzké ulice: jeden široký pruh a chybějící stání (Belgie)~~ 31. 12. 2026 přepočteno: Koninginnestraat má stání 2,0 a pruh 3,8 m; Rue aux Choux a Rue du
+  Vautour jsou `living_street`, kde se smí stát jen na vyznačených místech, zákonné stání tam nepatří.
 - Strop šířky pruhu 4 m (4,5 místní) neplatí u map povrchů: Kraków kr24 pruh 4,9 m, kr31 4,62 + 4,48 m.
 ~~- Chodník s cyklostezkou (`segregated=yes`) se dělí přesně napůl (`derive.js sidewalkUse`). Někde to odpovídá (Most
   Kotlarski), jinde ne: šířka z OSM `width` nebo z norem státu, případně hranice podle červené barvy na ortofotu.
@@ -1095,11 +1091,8 @@ Databáze ulic. Zapnuté Espoo a Turku (nasazeno 28. 12. 2026), vypnuté Bordeau
   nezhoršit). Zrychlit: v běžném běhu menší výběr míst, plný průchod jen na požádání (`FULL=1`).~~ Hotovo 29. 11. 2026: v běžném
   běhu PNG a časový limit (každý čte celý snímek) jen na prvním místě zdroje, 404 dál na všech 72 místech; `FULL=1` celé. Test 4 s,
   celé testy asi 8,5 s.
-- `tests/eval-control.test.js` na vytíženém počítači spadne na poli `misses` (26. 12. 2026): vyprší časový limit, řez se zeptá ČÚZK
-  na obrázky DTM navíc a nahrávka je nemá; profil je stejný, sám test projde. Časovače přehrávky nemají záviset na zátěži.
-- `tests/cut-core.test.js`, „recorded cut sample-cz:17 (hradec) gives its profile again“ (7. 12. 2026): v celém běhu
-  `node --test tests/*.test.js` občas spadne (2 ze 6 běhů, řez pak trvá 5–6 s), sám a ve zbylých bězích projde. Příčina
-  nezjištěna (souběh nebo čas?).
+- ~~`tests/eval-control.test.js` a `tests/cut-core.test.js` (hradec) na vytíženém počítači občas spadnou~~ 31. 12. 2026: časový limit náhradního zdroje
+  (`dmvs.js` HEDGE 1,5 s) vypršel i nad nahrávkou; přehrávka teď s dlouhými časovači čeká, až jsou nahrané odpovědi rozdané (`node-player.mjs`).
 
 ## Angličtina v datech řezů a parametrech (Bára 28. 11. 2026)
 - Nové řezy a uložené soubory (JSON: `cut`, `stav`, `navrh`, typy dílů `chodnik`, `pruh`, `parkovani`…, klíče značek,
@@ -1164,7 +1157,7 @@ Celá zpráva: `evaluation/user-testing/2026-12-01-fable.md` (2 vážné, 10 st�
     nezkoušeno. Díl 0,13 m „zpevněná plocha“ u kolejiště je zbytek odhadu. Milán (Via Giovanni Masera, chodníky 4,50 a 7,05 m): neověřeno, stejná příčina je pravděpodobná.
   - Nález 35: při startu se načte kolem 250 modulů ES (bez bundleru) a 35 ilustrací Streetmixu (`draw/art.js loadSprites`), sada státu až při řezu v něm, takže „všechny sady najednou“
     neplatí; 365 požadavků je moduly + ilustrace. Doladit by šlo bundlerem nebo `modulepreload`, mimo rozsah (kreslení patří jinam).
-  - Nález 36: bílé spáry mezi dlaždicemi: známá chyba Leafletu 1.9.4 při zlomkovém přiblížení (Chrome). Obvyklá oprava `mix-blend-mode: plus-lighter` na `img.leaflet-tile`
+  - Nález 36: bílé spáry mezi dlaždicemi: známá chyba Leafletu 1.9.4 při zlomkovém přiblížení (Chrome). Obvyklá oprava `mix-blend-mode: plus-lighter` na `img.leaflet-tile` (31. 12. 2026: `leaflet/leaflet.css` pravidlo `plus-lighter` ve skutečnosti má od začátku; ověřit, jestli spáry ještě jsou vidět.)
     by zesvětlila průhledné vrstvy (čáry technické mapy nad ortofotem), proto nenasazena; vhodná je jen pro neprůhledné podklady (třída vrstvy v `basemaps.js`).
 
 - Kontrolní sada (1. 12. 2026): řez `ax-ab1:100` (Amsterdam) se liší ve „city“ proti uloženému stavu už bez dnešních změn; zjistit proč, případně obnovit výchozí stav sady.

@@ -1077,6 +1077,7 @@
  "sources.nameNotRespondingRightNowServer": "{name}: gan freagra faoi láthair (tá an freastalaí rólódáilte).",
  "sources.nameNotRespondingRightNowSurfaces": "{name}: gan freagra faoi láthair; is ó léarscáil theicniúil ČÚZK na dromchlaí.",
  "sources.notResponding": "Níl freagra ó {name} faoi láthair.",
+ "sources.notRespondingSomeCountries": "{name} is not responding; its server may be reachable only from some countries.",
  "sources.parkingSpaces": "faoi spásanna páirceála",
  "sources.surfaceMapHasOnly": "Níl ach línte gan dromchlaí ar an léarscáil dromchlaí anseo: tomhaiseadh na leithid eatarthu, measadh an carrbhealach agus na cosáin.",
  "sources.surfaceMapNoStreet": "Níl sráid faoin ngearradh anseo ar léarscáil na ndromchlaí (cosán nó cearnóg), meastachán is ea an phróifíl.",
