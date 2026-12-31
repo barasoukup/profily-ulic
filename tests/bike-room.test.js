@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bikeFloor, bikeFromWalk, bikeRoom, missedBikes } from "../app/public/derive/bike-room.js";
+import { bikeFloor, bikeFromWalk, bikeRoom, missedBetween, missedBikes } from "../app/public/derive/bike-room.js";
 import { sideTags } from "../app/public/derive/lanes.js";
 import { sidewalkUse } from "../app/public/derive/walkways.js";
 import { P } from "../app/public/ortho/settings.js";
@@ -58,4 +58,12 @@ test("a cycle lane with no room in a measured roadway lies in the wide sidewalk 
   assert.equal(a.bikeMissed, undefined);
   for (const b of [street(3.2), street(5.05, "estimate")]) { assert.equal(bikeFromWalk(b), 0); assert.equal(b.bikeMissed.length, 1); }
   assert.equal(without("bikewalk", () => bikeFromWalk(street(5.05))), 0);
+});
+
+test("a cycle lane between two ways of one roadway that is not drawn is told (Ke Štvanici, Prague)", () => {
+  const street = { id: 1, t: 0, geomAlong: true, tags: { highway: "tertiary", "cycleway:left": "soft_lane" } }, other = { id: 2, t: 8, geomAlong: false, tags: { highway: "residential", oneway: "yes" } };
+  const run = { s: -5, e: 11 }, sides = { L: { bike: null }, R: { bike: null } }, lanes = [{ type: "lane", s: -5, e: 3 }, { type: "lane", s: 3, e: 11 }];
+  assert.deepEqual(missedBetween([street, other], run, sides, lanes, sideTags), [{ side: "left", type: "advisory_cycle_lane", reason: "between" }]);
+  assert.deepEqual(missedBetween([street], run, sides, lanes, sideTags), []);
+  assert.deepEqual(missedBetween([street, other], run, sides, [...lanes, { type: "advisory_cycle_lane", s: 2, e: 3.5 }], sideTags), []);
 });

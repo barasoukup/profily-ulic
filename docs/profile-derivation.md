@@ -360,7 +360,8 @@ Vrbenského). Není-li místo ve změřené vozovce, leží pruh v chodníku hne
 Matiční). Cesta jen pro kola (`highway=cycleway`, `foot=no`) je v ploše chodníku cyklostezka, i když je její čára do 1 m vedle
 (`biketrack`; Ostrava, Havlíčkovo nábřeží). Řez dojde přes široký trávník i hranici pozemku k vlastní stezce ulice
 (`cycleway:<strana>=track`) v dosahu 22 m (`trackreach`; Bohumín, Šunychelská). Co se ani tak nevejde, je ve výstupu řezu
-v `existing.bikeMissed` (strana, druh, důvod `room`).
+v `existing.bikeMissed` (strana, druh, důvod `room`); cyklopruh mezi dvěma cestami OSM v jedné vozovce, který se nenakreslil, tam má
+důvod `between` (Praha, Ke Štvanici).
 
 **Dvě cesty stejným směrem v jedné vozovce (31. 12. 2026, Praha, nábřeží Kapitána Jaroše, `derive/slip-lane.js`):** má-li ulice a její
 odbočovací větev společnou vozovku, leží cyklopruh jedné z nich na straně druhé mezi nimi a zbytek šířky (od 1 m) je šrafovaný

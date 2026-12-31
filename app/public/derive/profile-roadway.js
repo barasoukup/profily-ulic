@@ -11,7 +11,7 @@ import { orientFromDepth } from "./parking.js";
 import { parkingRows } from "./parking-rows.js";
 import { inside } from "./geometry.js";
 import { TUNED_BUILDING } from "./buildings.js";
-import { missedBikes } from "./bike-room.js";
+import { missedBetween, missedBikes } from "./bike-room.js";
 import { sideTags, splitRoadway } from "./lanes.js";
 
 const SECTION_NEAR = 12; // the line of a TSK street section within this of the roadway's middle is its section (m)
@@ -333,7 +333,8 @@ function roadwayLanes(ctx, r, rw) {
   const busOf = (x) => x.type === "lane" && r.busSpans?.find((b) => (x.s + x.e) / 2 > b.s && (x.s + x.e) / 2 < b.e)?.bus;
   const ownBus = (x) => ({ 1: { type: "bus" }, 2: { type: "bus_bike" } })[busOf(x)];
   const parts = splitRoadway(r, { guessPark, osmParkGive, hatchAt, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass, bed: rw.bed });
-  (ctx.bikeMissed ||= []).push(...missedBikes(sideTagsLR, parts));
+  // A surface with no way of its own (a lone track) only borrows the street's tags: nothing is missing there.
+  if (here.length || rw.half) (ctx.bikeMissed ||= []).push(...missedBikes(sideTagsLR, parts), ...missedBetween(axes, r, sideTagsLR, parts, sideTags));
   const lanes = parts.filter((x) => x.type === "lane").sort((x, y) => x.s - y.s);
   segs.push(...parts.map((x) => ({ ...x, ...(x.type === "lane" && bannedOf(x, lanes)), ...ownBus(x) })).map((x) => ({ ...x, mtvu: r.code,
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport

@@ -34,6 +34,29 @@ export function missedBikes(sides, parts) {
     .map((side) => ({ side: side === "L" ? "left" : "right", type: sides[side].bike, reason: "room", ...(sides[side].contra && { contra: true }) }));
 }
 
+/**
+ * The cycle lanes OSM tags on a side of a way that faces another way of the same roadway and that are not drawn there (Ke
+ * Štvanici in Prague: a two-way street and a one-way one in one surface, the lane between them; the street database 31. 12. 2026).
+ * @param {object[]} axes the roadway's ways (profile-roadway.js roadwayAxes)
+ * @param {{s: number, e: number}} run the roadway
+ * @param {object} sides the tags of its two kerbs, L and R
+ * @param {object[]} parts what was drawn
+ * @param {Function} sideTags lanes.js sideTags
+ */
+export function missedBetween(axes, run, sides, parts, sideTags) {
+  const ways = [...new Map(axes.map((a) => [a.id, a])).values()], inner = [];
+  if (ways.length < 2) return [];
+  const nearest = (t) => axes.reduce((b, x) => (Math.abs(x.t - t) < Math.abs(b.t - t) ? x : b));
+  for (const a of ways) for (const osm of ["left", "right"]) {
+    const st = sideTags(a.tags, osm), side = (osm === "left") === a.geomAlong ? "L" : "R", kerb = nearest(side === "L" ? run.e : run.s);
+    // The kerb's own way, or a kerb that took this street's lane over (bikeramp): missedBikes tells.
+    if (!st.bike || kerb.id === a.id || (sides[side].bike && !sideTags(kerb.tags, (side === "L") === kerb.geomAlong ? "left" : "right").bike)) continue;
+    inner.push({ side: side === "L" ? "left" : "right", type: st.bike, reason: "between", ...(st.contra && { contra: true }) });
+  }
+  const atKerbs = 2 - ["L", "R"].filter((k) => !sides[k].bike).length - missedBikes(sides, parts).length;
+  return inner.slice(Math.max(0, parts.filter((x) => BIKES.has(x.type)).length - atKerbs));
+}
+
 const ROAD = new Set(["lane", "sharrow_lane", "bus", "bus_bike", "shoulder"]);
 const LANE_WIDTH = 1.5, WALK_KEEPS = 2; // m: the cycle lane, and what the sidewalk keeps beside it
 
@@ -47,6 +70,7 @@ export function bikeFromWalk(profile) {
   const segments = profile.segments, missed = profile.bikeMissed || [];
   if (ORTHO_P.off?.has("bikewalk")) return 0;
   const placed = missed.filter((m) => {
+    if (m.reason !== "room") return false;
     const left = m.side === "left", i = left ? segments.findIndex((x) => ROAD.has(x.type)) : segments.findLastIndex((x) => ROAD.has(x.type));
     const lane = segments[i], walk = segments[left ? i - 1 : i + 1];
     if (!lane || walk?.type !== "sidewalk" || walk.source !== "dtm" || walk.width < LANE_WIDTH + WALK_KEEPS) return false;
