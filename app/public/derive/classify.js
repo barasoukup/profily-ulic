@@ -16,6 +16,7 @@ export function classify(center, normal, half, polys) {
     for (const p of polys) {
       const [x0, y0, x1, y1] = p.bbox;
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      if (p.only && !p.only.some(([a, b]) => t >= a && t <= b)) continue; // streetPieces
       // An OSM building the map lacks: it takes the place of what is open (paving, yard, green), not of a road, a
       // sidewalk, a tram bed or a stall (withOsmBuildings).
       if (p.osmBuilding) { if (!weak && inside(p.rings, x, y)) weak = p; continue; }
@@ -35,6 +36,28 @@ export function classify(center, normal, half, polys) {
   runs[0].s = -half;
   runs[runs.length - 1].e = half;
   return runs;
+}
+
+// The roadway read from the DTM's lines (dmvs.js fromLines) is the whole area between them, and where a line is missing (a
+// driveway without a gate) it runs out into the yards and comes back under the cut beside the street (Jasanová in Rožnov pod
+// Radhoštěm: the yard was a second roadway, 12.9 m in all; the street database 31. 12. 2026). Of such an area only the pieces
+// along the cut with a road's axis in them are roadway (axes: their t), or the one nearest the street's axis; what the
+// others are the next surface tells (a parcel).
+const PIECE_GAP = 1; // a break in the area this short is no end of the roadway (m)
+export function streetPieces(polys, axes, axisT, center, normal, half) {
+  return polys.map((p) => {
+    if (!p.fromLines || p.code !== 701) return p;
+    const pieces = [];
+    for (let t = -half; t <= half + 1e-9; t += STEP) {
+      if (!inside(p.rings, center[0] + normal[0] * t, center[1] + normal[1] * t)) continue;
+      const last = pieces[pieces.length - 1];
+      if (last && t - last[1] <= PIECE_GAP) last[1] = t; else pieces.push([t, t]);
+    }
+    if (pieces.length < 2) return p;
+    const off = ([a, b]) => Math.max(a - axisT, axisT - b, 0), near = Math.min(...pieces.map(off));
+    const only = pieces.filter((q) => off(q) === near || axes.some((t) => t >= q[0] && t <= q[1]));
+    return { ...p, only: only.map(([a, b]) => [a - STEP / 2, b + STEP / 2]) };
+  });
 }
 
 export function mergeTiny(runs) {

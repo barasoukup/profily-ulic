@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (169)
+## Opravy (výchozí zapnuto) (170)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -90,6 +90,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=lawlanes` | zapnuto | Zákonné stání čeká na pruhy a auta modelu (lawKerbs, layLaw). | 2026-11-25 | `evaluation/archive/unification/measure2/REPORT.md` |
 | `?lawparking=0` | zapnuto | Zákonný odhad stání (podle zákona o provozu státu). | 2026-11-17 | – |
 | `?off=levelroads` | zapnuto | Obrubu z ortofota a modelu omezí i souběžná silnice jiné úrovně, která je na snímku vidět (Auckland, Nelson Street: rampa a místní vozovka pod ní splynuly do 22 m s pěti pruhy místo čtyř). Nikdy ne uvnitř vlastních pruhů ulice. | 2026-12-25 | `docs/profile-derivation.md` |
+| `?off=linepieces` | zapnuto | Vozovka z čar technické mapy je jen ten kus plochy, kterým vede osa silnice; kus, který přetekl mezerou v čarách na dvůr vedle, vozovka není (Rožnov pod Radhoštěm, Jasanová: 12,9 m). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=livingwidth` | zapnuto | Obytná zóna (living_street) s šířkou z OSM (width) aspoň o 1 m menší než vozovka: pruh zóny podle width, zbytek po stranách dlažba, ne chodník (Bára 4. 12. 2026, Barcelona, Consell de Cent). | 2026-12-04 | `docs/profile-derivation.md` |
 | `?off=looseground` | zapnuto | Sypké povrchy podle mapy povrchů: mlat a štěrk, písek, kůra (Nizozemsko, Hamburk, Helsinky) místo běžné dlažby; nizozemský písek, který ortofoto ukazuje holý (světlý, bez zeleně), je písek místo zeleně (Bára 17. 12. 2026). | 2026-12-17 | `docs/countries/NL.md` |
 | `?off=mapfill` | zapnuto | Doplnění kolem mapy povrchů: zeleň, chodníky a stání z modelu za koncem mapy. | 2026-11-24 | `evaluation/archive/mapfill-cz/REPORT.md` |

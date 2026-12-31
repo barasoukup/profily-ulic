@@ -2,9 +2,9 @@
 // surfaces along it.
 import { isMinorStructure } from "../types.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { CAR_ROADS, STREETS } from "./tags.js";
+import { CAR_ROADS, MINOR, STREETS } from "./tags.js";
 import { crossings, lineCrossings } from "./crossings.js";
-import { absorbParkingSlivers, capParallelBay, classify, linePieces, mergeTiny } from "./classify.js";
+import { absorbParkingSlivers, capParallelBay, classify, linePieces, mergeTiny, streetPieces } from "./classify.js";
 import { mapTramBeds, mergeTrackAxes, snapTracksToBeds, splitPairAxes, withoutBranches } from "./tram.js";
 import { inside } from "./geometry.js";
 import { estimateFromOsm } from "./estimate.js";
@@ -51,6 +51,7 @@ export function prepareCut(ctx) {
     return !(hi - lo >= PASSAGE_MIN && cross.some((c) => c.t >= lo && c.t <= hi && STREETS.has(c.way.tags?.highway)));
   });
   let axisT = own?.t ?? 0;
+  if (!ORTHO_P.off?.has("linepieces")) polys = streetPieces(polys, cross.filter((c) => c.way.tags?.highway && !MINOR.has(c.way.tags.highway)).map((c) => c.t), axisT, center, normal, half);
   // Tram track axes: measured ones from the technical map when available, else OSM.
   const measured = lineCrossings(tracks, center, normal, half);
   // A road tagged as the tram line itself (highway + railway=tram, the tracks not mapped apart: Smetanovo nábřeží in OSM

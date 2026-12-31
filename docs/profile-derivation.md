@@ -378,6 +378,8 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
   na snímku je pruh). Šířka je odhad. `?off=walkinhalf`.
 - Cesta, kterou řez protíná víckrát (smyčka, vratná cesta), má osu v průsečíku nejblíž středu řezu (`derive/profile-prepare.js`;
   Braga: osa 35 m vedle, prázdný profil). `?off=nearaxis`.
+- Vozovka přečtená z čar technické mapy (`dmvs.js` `fromLines`) je jen ten kus plochy, kterým vede osa silnice, jinak kus nejblíž
+  osy ulice (`streetPieces` v `derive/classify.js`; Rožnov pod Radhoštěm, Jasanová: plocha přetekla na dvůr, 12,9 m vozovky). `?off=linepieces`.
 - Tramvajový pás s dvěma kolejemi rozříznutý hranou vozovky na díly užší než 2,2 m má dvě stejné koleje (`evenPairs` v
   `derive/tram.js`; Gdaňsk, Aleja Grunwaldzka 5,33 a 1,40 → 3,18 a 3,18 m). `?off=evenpair`.
 - Vlastní vozovka služební cesty jen pro veřejnou dopravu má její pruhy a směr, kreslí se jako BUS (Roztylská). `?off=busroad`.
