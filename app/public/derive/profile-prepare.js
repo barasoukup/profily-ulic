@@ -10,7 +10,7 @@ import { inside } from "./geometry.js";
 import { estimateFromOsm } from "./estimate.js";
 import { OSM_PARKING, TSK_CODES, TSK_PARKING, osmOutdoorPolygons, osmParkingPolygons, osmPlatformPolygons } from "./polygons.js";
 import { orientFromStalls } from "./parking.js";
-import { roadInWalk } from "./road-in-walk.js";
+import { roadInWalk, walkInHalf } from "./road-in-walk.js";
 import { sideTags } from "./lanes.js";
 
 const PASSAGE_MIN = 10; // an "ostatní stavby" piece this long along the cut with a street through it is a passage over the street (m)
@@ -94,5 +94,5 @@ export function classifyRuns(ctx) {
     const roads = cross.filter((c) => CAR_ROADS.has(c.way.tags?.highway) && c.way.tags?.area !== "yes");
     runs = runs.map((r) => (r.code === 702 && r.e - r.s >= ROAD_ON_PATH_MIN && roads.some((c) => c.t > r.s && c.t < r.e) ? { ...r, code: 701, guess: true } : r));
   }
-  ctx.runs = roadInWalk(runs, cross, way, dir, sideTags);
+  ctx.runs = walkInHalf(roadInWalk(runs, cross, way, dir, sideTags), ctx, sideTags);
 }

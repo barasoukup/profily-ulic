@@ -187,6 +187,7 @@ export function applyLanes(result, img, { stops = [], marks = [], axes = [] } = 
     if (segs && laneless(w.parts, segs)) { why(c, "samé krajnice, pravidla mají pruh"); continue; }
     if (segs && shoulderToLane(w.parts, segs)) { why(c, "krajnice širší než pruh, pravidla mají víc pruhů"); continue; }
     if (segs && lostKerbLane(w.parts, segs, c, axes)) { why(c, "krajnice u obou obrub, OSM počítá víc pruhů"); continue; }
+    if (segs && !blocks && tooManyLanes(w.parts, segs, c, axes)) { why(c, "víc pruhů, než počítá OSM"); continue; }
     if (segs) { keepBothWays(segs.filter((x) => x.type === "lane"), w.parts.filter((p) => p.seg.type === "lane").map((p) => p.seg.dir)); farBays(segs, bays); out.push({ w, segs }); changed++; why(c, `změněno${found.fromMap ? (found.onlyMap ? " (mapa sama)" : " (mapa souhlasí)") : ""}, čáry ${found.map((l, i) => `${l.toFixed(2)}${found.solid?.[i] ? "=" : "-"}`).join(" ")}, pravidla ${w.parts.map((p) => p.seg.type + p.seg.width).join(" ")}`); } else why(c, `${found.fromMap ? `mapa ${found.onlyMap ? "sama" : "souhlasí"}, ` : marks.length ? `mapa nesouhlasí (${marks.filter((m) => m.t > c.s && m.t < c.e).map((m) => m.t.toFixed(2) + (m.solid ? "=" : "-")).join(" ")}), ` : ""}${lastWhy || "zamítnuto"} [${found.map((l) => l.toFixed(2)).join(" ")}]`);
     lastWhy = "";
   }
@@ -196,6 +197,15 @@ export function applyLanes(result, img, { stops = [], marks = [], axes = [] } = 
     result.segments.splice(i, w.parts.length, ...segs.reverse());
   }
   return changed + bands;
+}
+// Beside a cycle or a bus lane the lines give more lanes than OSM counts on the roadway's ways, all of them counted, and the
+// rules drew that count: the piece more is a hatched strip or a bay (Ocelkova and Za Viaduktem in Prague; the street database,
+// 31. 12. 2026). The rules' lanes stay. ?off=photolanes: the lines'.
+function tooManyLanes(parts, segs, c, axes) {
+  if (P.off?.has("photolanes")) return false;
+  const here = axes.filter((a) => !a.bike && a.t > c.s && a.t < c.e), count = (xs) => xs.filter((x) => /lane$|^bus/.test(x.type) && !/cycle_lane$/.test(x.type)).length;
+  const had = count(parts.map((p) => p.seg));
+  return here.length > 0 && here.every((a) => a.lanes) && had >= here.reduce((n, a) => n + a.lanes, 0) && count(segs) > had;
 }
 // The lines cut a roadway with lanes into shoulders only (Karvasmäentie in Espoo: one line in the middle of a carriageway of
 // 4.2 m gave shoulders of 1.97 and 2.23 m, and the divided road ran one way): the rules' lanes stay. lanesFromShoulders

@@ -101,10 +101,22 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
 // tracks ride with their way, two-way tracks split into two halves (keep right). One surface with several one-way
 // cycleways in it going different ways (Paris, rue de Rivoli: 10.45 m of the Plan de voirie, a way each direction;
 // Bára 30. 11. 2026) is a track per way, the borders halfway between them.
+// One way of OSM for cyclists there, signed as shared with the walkers.
+export const sharedBySign = (ways) => {
+  const bikes = ways.filter(({ way: { tags: t } }) => t.highway === "cycleway" || t.bicycle === "designated"), t = bikes[0]?.way.tags;
+  return !ORTHO_P.off?.has("tracksign") && bikes.length === 1 && t.foot === "designated" && t.segregated === "no";
+};
+const walkersOnly = (r, cross) => {
+  const ways = cross.filter((x) => x.t > r.s && x.t < r.e && ["footway", "path", "cycleway"].includes(x.way.tags?.highway));
+  return ways.length === 1 && ways[0].way.tags.highway === "footway" && ways[0].way.tags.foot === "designated" && !ways[0].way.tags.bicycle;
+};
 export function cycleTrack(r, cross, dir) {
   const ways = cross.filter((x) => x.t > r.s && x.t < r.e &&
     (x.way.tags?.highway === "cycleway" || x.way.tags?.bicycle === "designated")).sort((a, b) => a.t - b.t);
   const c = ways[0];
+  // A surface the map calls a cycle track, OSM by its sign a path shared with the walkers (Šafaříkovy sady in Plzeň) or for the
+  // walkers alone (K Hrnčířům in Prague; the street database, 31. 12. 2026). ?off=tracksign: the map's.
+  if (sharedBySign(ways) || (!ORTHO_P.off?.has("tracksign") && !c && walkersOnly(r, cross))) return sidewalkUse(r, cross, {}, 0, dir);
   if (!c) return [{ type: "cycle_track", s: r.s, e: r.e, source: "dtm" }];
   const dirs = ways.map((x) => bikeDir(x.way.tags, x.d, dir));
   if (ways.length > 1 && dirs.every(Boolean) && new Set(dirs).size > 1) {

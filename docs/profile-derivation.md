@@ -368,6 +368,20 @@ polovinou ulice jeden „chodník“ široký 10 m. Vede-li vnitřkem takové pl
 vozovka bez vlastní cesty OSM, je tam vozovka v šířce pruhů a cyklopruhů z OSM (3,25 a 1,5 m) a zbytek zůstane chodníkem. Vyjde to
 do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské `roadOnPath` platí dál jen tam, kde v řezu není žádná vozovka.)
 
+**Půlky ulice u tramvajového pásu a další opravy z databáze ulic (31. 12. 2026):**
+- Pruhy s kolejemi, kam auta nesmějí (`railway:lanes…=tram|no` a `access:lanes…=no|yes` nebo `psv:lanes…=yes|no`), nejsou pruhy vozovky vedle samostatného tramvajového pásu (`derive/rail-lanes.js`;
+  Křenová a Lidická v Brně měly pruh BUS navíc; v Kounicově auta do pruhu s kolejemi smějí, počet zůstává). `?off=raillanes`.
+- Vozovka obousměrné ulice, ve které neleží žádná osa OSM, bere směr řezané cesty tak, jak je nakreslená (Lidická vede proti řezu, její půlky
+  měly prohozené pruhy). `?off=axisdir`.
+- Vozovka vedle pásu, kterou mapa kreslí až k domům a ve které OSM vede jen chodník, se rozdělí: u pásu pruhy podle
+  `railway:lanes` (3,25 m na pruh), zbytek chodník (`walkInHalf` v `derive/road-in-walk.js`; Křenová měla místo pruhu chodník 12,7 m,
+  na snímku je pruh). Šířka je odhad. `?off=walkinhalf`.
+- Vlastní vozovka služební cesty jen pro veřejnou dopravu má její pruhy a směr, kreslí se jako BUS (Roztylská). `?off=busroad`.
+  Stezka pro cyklisty mezi ní a ulicí není dělicí pás. `?off=islandpath`.
+- Plocha „cyklostezka“ je společná stezka při foot=designated a segregated=no, a chodník, když je v ní jen cesta pro chodce
+  (foot=designated bez bicycle; K Hrnčířům). `?off=tracksign`.
+- Vedle cyklopruhu nebo pruhu BUS nepřidají čáry z ortofota pruh nad počet z OSM (Ocelkova: šrafy, Za Viaduktem: záliv). `?off=photolanes`.
+
 **Dvě cesty stejným směrem v jedné vozovce (31. 12. 2026, Praha, nábřeží Kapitána Jaroše, `derive/slip-lane.js`):** má-li ulice a její
 odbočovací větev společnou vozovku, leží cyklopruh jedné z nich na straně druhé mezi nimi a zbytek šířky (od 1 m) je šrafovaný
 ostrůvek mezi ním a pruhem jeho cesty (`slipbike`). Vedle kolejí se nekreslí víc pruhů, než kolik jich jednosměrné cesty OSM počítají

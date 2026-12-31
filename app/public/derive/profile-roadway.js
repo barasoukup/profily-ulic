@@ -13,6 +13,8 @@ import { inside } from "./geometry.js";
 import { TUNED_BUILDING } from "./buildings.js";
 import { missedBetween, missedBikes } from "./bike-room.js";
 import { sideTags, splitRoadway } from "./lanes.js";
+import { withoutRailLanes } from "./rail-lanes.js";
+import { sharedBySign } from "./walkways.js";
 
 const SECTION_NEAR = 12; // the line of a TSK street section within this of the roadway's middle is its section (m)
 const KERB_PARK_TOL = 1; // a register's parking point: slack across the kerb (m)
@@ -134,6 +136,15 @@ function overEachOther(here, way) {
   return here.filter((c) => levelTag(c.way.tags) === level || !own.some((x) => Math.abs(x.t - c.t) < half(x)));
 }
 
+// A service road for public transport alone, on a roadway of its own beside the street (the buses' loop by Roztylská in Prague,
+// access=private, psv=yes; the street database, 31. 12. 2026): its lanes and direction are its own, not the street's.
+// ?off=busroad: the street's.
+function busRoad({ cross, runs }, r) {
+  if (ORTHO_P.off?.has("busroad")) return [];
+  const whole = runs.find((x) => x.code === r.code && x.s <= r.s + 0.01 && x.e >= r.e - 0.01) || r; // past the reach too
+  return cross.filter((c) => c.t > whole.s && c.t < whole.e && c.way.tags?.highway === "service" && transitOnly(c.way.tags)).slice(0, 1);
+}
+
 // The roadway's OSM axes and the tram axes in it. Returns null (after adding an access way or a cycle track as the
 // part) for a surface that is no street with lanes.
 function roadwayAxes(ctx, r) {
@@ -165,14 +176,17 @@ function roadwayAxes(ctx, r) {
     // A cycle way (OSM highway=cycleway, or a path for bicycles) over the surface is a cycle track: a map that
     // draws it as a roadway (Bratislava's town map, Dunajská; Bára 16. 11. 2026) does not make it an access road.
     const bike = minor.some((c) => c.way.tags.highway === "cycleway" || (c.way.tags.highway === "path" && c.way.tags.bicycle === "designated"));
-    if (bike || foot || ORTHO_P.off?.has("accessroad")) ctx.segs.push({ type: bike ? "cycle_track" : foot ? "sidewalk" : "access_road", s: r.s, e: r.e, source: "dtm" });
+    if (bike || foot || ORTHO_P.off?.has("accessroad")) ctx.segs.push({ type: bike ? (sharedBySign(minor) ? "shared_path" : "cycle_track") : foot ? "sidewalk" : "access_road", s: r.s, e: r.e, source: "dtm" });
     else ctx.segs.push(...accessParts(ctx, r, minor));
     return null;
   }
   if (!here.length) here = axisBeside(ctx, r, road);
+  if (!here.length && !ownRoad && !inside.length) here = busRoad(ctx, r);
   const own = here.find((c) => c.way.id === way.id) || here[0];
   const tags = own?.way.tags || (transit ? (minor.find((c) => c.way.tags.highway === "pedestrian") || minor[0])?.way.tags : null) || way.tags || {};
-  const axes = (here.length ? here : [{ t: axisT, way, d: dir }]).map((c) => {
+  // (No axis in it: the cut's way, as OSM draws it: Lidická in Brno runs against the cut. A one-way way tells nothing of another roadway: Schottenring in Vienna. ?off=axisdir: along the cut.)
+  const drawn = ORTHO_P.off?.has("axisdir") || isOnewayTags(way.tags || {}) ? null : cross.find((c) => c.way.id === way.id)?.d;
+  const axes = (here.length ? here : [{ t: axisT, way, d: drawn || dir }]).map((c) => {
     const t2 = c.way.tags || {};
     const oneway = isOnewayTags(t2) || t2.junction === "roundabout";
     const along = (c.d[0] * dir[0] + c.d[1] * dir[1] >= 0) !== (t2.oneway === "-1");
@@ -196,9 +210,11 @@ function roadwayAxes(ctx, r) {
   const ownAxis = own ? axes.find((a) => a.id === own.way.id) : null;
   const half = here.length ? null : halfBesideTrams(ctx, r, way, dirAt);
   if (!half) return { here, inside, tags, axes, dirAt, lanesTotal, ownAxis };
-  const n = parseInt(tags[`lanes:${(half === "forward") === axes[0].along ? "forward" : "backward"}`], 10) || Math.max(1, Math.floor(axes[0].lanes / 2));
+  if (!ORTHO_P.off?.has("raillanes")) axes[0].tags = withoutRailLanes(axes[0].tags);
+  const halfTags = axes[0].tags;
+  const n = parseInt(halfTags[`lanes:${(half === "forward") === axes[0].along ? "forward" : "backward"}`], 10) || Math.max(1, Math.floor(axes[0].lanes / 2));
   axes[0].lanes = n;
-  return { here, inside, tags, axes, dirAt, lanesTotal: n, ownAxis, half };
+  return { here, inside, tags: halfTags, axes, dirAt, lanesTotal: n, ownAxis, half };
 }
 
 // A two-way street mapped as one way down a tram bed, a roadway on each side of it (Ostrava, 28. října west of 1. máje):
@@ -318,7 +334,7 @@ function roadwayLanes(ctx, r, rw) {
   const roadClass = classGroup(cls) ?? (country.roadClassFromOsm ? osmGroup(tags.highway) : null);
   // fwd: the roadway's traffic runs along the cut's direction (undefined: not known); signs.js, a one-way roadway of a divided street.
   roads.push({ s: r.s, e: r.e, tags, fwd: ownAxis ? ownAxis.along !== (tags.oneway === "-1") : undefined });
-  const noCars = carsBanned(tags), toBus = noCars && transitAllowed(tags);
+  const noCars = carsBanned(tags) || (tags.highway === "service" && transitOnly(tags)), toBus = noCars && transitAllowed(tags);
   // A roadway with a road for cars and a busway in it (Van Ness Avenue: the general lanes' trunk and the centre-running
   // "Van Ness Bus Rapid Transit" between the same kerbs, Bára 1. 12. 2026): the lanes on the busway's side are the buses',
   // as many as the cars' ways leave (at least one, at most the busway's count), not all of them as the roadway's first
@@ -332,7 +348,7 @@ function roadwayLanes(ctx, r, rw) {
   // A lane over the town's bus lane (classify.js busSpans: Paris's Couloir bus) is the buses' (2: buses and bikes).
   const busOf = (x) => x.type === "lane" && r.busSpans?.find((b) => (x.s + x.e) / 2 > b.s && (x.s + x.e) / 2 < b.e)?.bus;
   const ownBus = (x) => ({ 1: { type: "bus" }, 2: { type: "bus_bike" } })[busOf(x)];
-  const parts = splitRoadway(r, { guessPark, osmParkGive, hatchAt, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass, bed: rw.bed });
+  const parts = splitRoadway(r, { guessPark, osmParkGive, hatchAt, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: (ownAxis || axes[0]).along !== (tags.oneway === "-1"), single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass, bed: rw.bed });
   // A surface with no way of its own (a lone track) only borrows the street's tags: nothing is missing there.
   if (here.length || rw.half) (ctx.bikeMissed ||= []).push(...missedBikes(sideTagsLR, parts), ...missedBetween(axes, r, sideTagsLR, parts, sideTags));
   const lanes = parts.filter((x) => x.type === "lane").sort((x, y) => x.s - y.s);

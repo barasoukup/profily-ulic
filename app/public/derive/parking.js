@@ -41,6 +41,8 @@ export function markIslands(segs, keep = [], rails = []) {
   const beds = [];
   segs.forEach((x, i) => {
     if (!WALK.has(x.type) || x.e - x.s > ISLAND_MAX) return;
+    // OSM leads a path for cyclists along the strip: it stays a path (Roztylská in Prague, between the street and the buses' road).
+    if (["shared_path", "sidewalk_bikes"].includes(x.type) && !ORTHO_P.off?.has("islandpath")) return;
     if (keep.some(({ t, sg }) => Math.abs((sg < 0 ? x.s : x.e) - t) < 0.3)) return;
     // Between two carriageways: a parking strip (e.g. a small car park beyond the sidewalk) does not count.
     const lane = (y) => ROADWAY.has(y?.type) && y.type !== "parking";

@@ -1,6 +1,8 @@
 // The cut's own street on a surface the map calls a sidewalk: one area drawn over a roadway and its sidewalk (Plzeň, Kaplířova:
 // ČÚZK's technical map has the northbound half 10 m wide as "chodník"; the street database, 31. 12. 2026).
 import { P as ORTHO_P } from "../ortho-osm.js";
+import { country } from "../city.js";
+import { withoutRailLanes } from "./rail-lanes.js";
 import { CAR_ROADS, isOnewayTags } from "./tags.js";
 
 const INSIDE = 2; // m: the way runs at least this far from the area's edges (nearer, OSM or the map may be a little off)
@@ -32,5 +34,30 @@ export function roadInWalk(runs, cross, way, dir, sideTags) {
     if (s - r.s < REST) { s = r.s; e = Math.min(r.e, s + width); } else if (r.e - e < REST) { e = r.e; s = Math.max(r.s, e - width); }
     if (r.e - e < REST) e = r.e;
     return [{ ...r, e: s }, { ...r, s, e, code: 701, guess: true }, { ...r, s: e }].filter((x) => x.e - x.s > 0.01);
+  });
+}
+
+// The half of a street beside the tram bed in its middle that the map draws as one roadway up to the houses, with OSM's sidewalk
+// in it and no way for cars (Brno's map, Křenová: 12.7 m, all of it drawn as a sidewalk; the photo shows a lane at the bed; the street
+// database, 31. 12. 2026). Only where OSM says that direction has lanes without rails (railway:lanes): they lie at the bed, the
+// rest is the sidewalk. ?off=walkinhalf: not.
+const BED_AXIS = 5; // m: a track this near the street's axis
+export function walkInHalf(runs, { cross, way, dir, axisT, tramTs }, sideTags) {
+  const tags = way.tags || {}, own = cross.find((c) => c.way.id === way.id);
+  if (ORTHO_P.off?.has("walkinhalf") || !own || !CAR_ROADS.has(tags.highway) || isOnewayTags(tags)) return runs;
+  const track = tramTs.find((t) => Math.abs(t - axisT) < BED_AXIS), at = runs.findIndex((r) => r.code === 705 && track > r.s && track < r.e);
+  if (at < 0) return runs;
+  const along = own.d[0] * dir[0] + own.d[1] * dir[1] >= 0;
+  return runs.flatMap((r, i) => {
+    if (Math.abs(i - at) !== 1 || !ROAD.has(r.code)) return [r];
+    const up = i > at, inIt = cross.filter((c) => c.t > r.s && c.t < r.e && c.way.tags?.highway);
+    // That side's direction of travel, seen along the way.
+    const travel = (up === !!country.leftHand) === along ? "forward" : "backward";
+    const free = withoutRailLanes(tags), lanes = free[`railway:lanes:${travel}`] !== tags[`railway:lanes:${travel}`] ? parseInt(free[`lanes:${travel}`], 10) : 0;
+    const width = lanes * LANE + (sideTags(tags, up === along ? "left" : "right").bike ? BIKE : 0), kerb = up ? r.s + width : r.e - width;
+    const beyond = (c) => c.way.tags.footway === "sidewalk" && (up ? c.t > kerb : c.t < kerb);
+    if (!lanes || !inIt.length || !inIt.every(beyond) || r.e - r.s < width + REST) return [r];
+    const walk = { ...r, code: 702, guess: true };
+    return up ? [{ ...r, e: kerb, guess: true }, { ...walk, s: kerb }] : [{ ...walk, e: kerb }, { ...r, s: kerb, guess: true }];
   });
 }

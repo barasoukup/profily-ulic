@@ -222,6 +222,8 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   - `aa_verkehrszeichen` se značkami StVO (237/240/241 povinná stezka, 314/315 parkování) pro řádek značek; `al_durchfahrtshoehe`.
 - **Hlášení Databáze řešení 8. 12. 2026** (podklady v `~/Street database/docs/profily-bug*.md`):
   - ~~Souběžná obslužná vozovka se stáním v řezu~~ (Bára 9. 12. 2026: zůstává, kreslíme od fasády k fasádě; Databáze si ji odřízne sama).
+  - Měšťanská v Hodoníně (48.856228, 17.134325; databáze ulic W-1-7, 31. 12. 2026): mapa povrchů má vedle sebe plochu cyklostezky 2,65 m
+    a chodníku 1,65 m, OSM jednu společnou stezku (segregated=no); vychází cyklostezka a společná stezka. Chce to fotku z místa.
   - Kaplířova u Klatovské (49.726351, 13.365622): řez v ploše křižovatky, krajnice 12,74 m; aplikace hlásí „Řez nejspíš vede
     křižovatkou“, Databáze vezme bod dál od křižovatky. Nechat.
   - ~~Řez umístěný podél stezky, která ulici kříží (Amsterdam)~~ 9. 12. 2026 (`?off=pathjoin`). Berlín, Skalitzer Straße (bod
