@@ -214,7 +214,7 @@ Služby města (`gis.jihlava-city.cz`, CORS povolený):
   (`info_dtm_plochy_find/0`, pole `POPIS`; vozovky ulic jsou čtyři polygony přes celé město, tři s chybným popisem,
   čtou se zvlášť a zjednodušené), stání placených zón (`dopr_zps`), stromy, lavičky, kryté zastávky, stojany.
   Služby jsou 4 m vedle OSM, dotazy s `datumTransformation=1623`. Kontrola 50 řezů: `evaluation/opava/REPORT.md`.
-- **Plzeň** (`ags.plzen.eu`): technická mapa ve struktuře JVF DTM (`GIS_DTM/GIS_DTM_ZPS_kesovana/FeatureServer`,
+- **Plzeň** (`ags.plzen.eu`; 31. 12. 2026: server přestal povolovat čtení z prohlížeče, CORS, řezy jdou ze zálohy ČÚZK): technická mapa ve struktuře JVF DTM (`GIS_DTM/GIS_DTM_ZPS_kesovana/FeatureServer`,
   jeden dotaz na asi 45 vrstev ploch a linií), 3D budovy s výškou okapu a hřebene (`GIS_3D_budovy`), stromy,
   lavičky, stojany a sloupky z pasportů, ortofoto 2024. Služby jsou 12 m vedle OSM: dotazy s 1623, kde to vrstva
   nepřijme, posun vstupu. Osy kolejí město nezveřejňuje (z OSM), tramvajová tělesa jsou výchozí z panelů.

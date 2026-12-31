@@ -565,6 +565,12 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 
 ## Mapy povrchů a data měst
 
+- **Plzeň blokuje čtení z prohlížeče (31. 12. 2026).** `ags.plzen.eu` neposílá `Access-Control-Allow-Origin`, všechny řezy ve městě jdou ze
+  zálohy ČÚZK (bez plotů, stání, stromů a městského ortofota). Napsat správci (Bára). Aplikace se přitom ptá třikrát, řez se kvůli tomu
+  čeká zbytečně dlouho. Kontrola zdrojů to od 31. 12. 2026 hlásí (`tools/check_sources_lib.mjs watched`).
+- **Kontrola zdrojů 31. 12. 2026, dvakrát po sobě:** Přerov (`gis.prerov.eu`, neodpoví včas), Vídeň (`data.wien.gv.at` HTTP 500), Hamburk
+  (`api.hamburg.de` HTTP 503), linie Bratislavy (`geoportal.bratislava.sk` HTTP 403). Zkusit znovu po svátcích.
+
 - ~~Prešov: vrstvy `vw_dp_*` za tokenem~~ (Bára 25. 11. 2026: pasport vyřazený, zůstaly stromy a čáry mapy; kdyby se vrstvy vrátily, kód je v historii).
 - Nizozemsko: BGT kreslí červené cyklopruhy na vozovce jako „fietspad“ (měření: 13× cyklostezka navíc). Pokus
   `?fietsstrook=1` nepomohl; zkusit jinak (barva na ortofotu, OSM `cycleway=lane` a šířka).

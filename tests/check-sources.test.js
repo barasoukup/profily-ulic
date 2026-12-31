@@ -34,7 +34,7 @@ test("kontrola zdrojů: bod mapy leží v jejím modulu", async () => {
 });
 
 // The app's sources as fakes asking through a watched fetch whose net answers as the test says: net(host) → "ok", "empty",
-// "down" (refused), "slow" (a timeout), "quiet" (500, the source goes on), a list: one a request.
+// "nocors" (no permission for browsers), "down" (refused), "slow" (a timeout), "quiet" (500, the source goes on), a list: one a request.
 const HOSTS = { osm: "osm.example", mtvu: "map.example", linie: "lines.example", parkovani: "park.example", podlaznost: "houses.example" };
 async function run(net, only) {
   const asks = {};
@@ -43,7 +43,7 @@ async function run(net, only) {
     if (s === "down") throw Object.assign(new TypeError("fetch failed"), { cause: { code: "ECONNREFUSED" } });
     if (s === "slow") throw new DOMException("The operation was aborted due to timeout", "TimeoutError");
     if (s === "quiet") return new Response("", { status: 500 });
-    return Response.json({ features: s === "empty" ? [] : [1, 2] });
+    return Response.json({ features: s === "empty" ? [] : [1, 2] }, { headers: s === "nocors" ? {} : { "Access-Control-Allow-Origin": "*" } });
   }, "https://site.example/");
   const ask = (k, swallow) => async () => {
     try { const r = await fetchIt(`https://${HOSTS[k]}/q`); return r.ok ? await r.json() : { features: [] }; } catch (err) { if (swallow) return { features: [] }; throw err; }
@@ -102,4 +102,12 @@ test("kontrola zdrojů: bod mají i mapy států načítaných až na místě", 
   const late = plan({ ...C, TOWNS });
   assert.ok(late.find((p) => p.key === "melbourne"));
   for (const p of late) assert.ok(p.at, `${p.id}: ${p.key} nemá bod v POINTS`);
+});
+
+test("kontrola zdrojů: server, který nepovoluje čtení z prohlížeče, je chyba", async () => {
+  const rows = await run((h) => (h === "map.example" ? "nocors" : "ok"), ["brno"]);
+  const map = rows.find((r) => r.name.startsWith("plochy"));
+  assert.equal(map.state, "CHYBA");
+  assert.match(map.note, /nepovoluje čtení z prohlížeče/);
+  assert.ok(rows.filter((r) => r !== map).every((r) => !isBad(r)));
 });

@@ -63,11 +63,20 @@ export const answered = new Set(); // the hosts that answered some request of th
 const host = (url) => new URL(String(url)).hostname;
 // Every request is watched: the sources often leave a failed layer out (a town's lines, the points of Prague's technical
 // map) and the profile is then built without it, so a quiet failure counts as one.
+// A browser reads another host's answer only where that host allows it (CORS), Node reads any: the requests carry the site's
+// Origin and an answer without the permission fails as in a browser (31. 12. 2026: Plzeň's server stopped sending it, every cut
+// there came from the backup and this check saw nothing).
 export const watched = (native, site) => async (url, opts) => {
   url = /^(https?|data|file):/.test(String(url?.url || url)) ? url : new URL(String(url), site);
   const at = String(url?.url || url), say = (text, kind) => asked.getStore()?.push({ text, kind, host: host(at) });
   try {
-    const r = await native(url, opts);
+    const origin = new URL(site).origin, foreign = /^https?:/.test(at) && new URL(at).origin !== origin;
+    const headers = new Headers(opts?.headers ?? url?.headers);
+    if (foreign) headers.set("Origin", origin);
+    const r = await native(url, foreign ? { ...opts, headers } : opts);
+    if (r.ok && foreign && !["*", origin].includes(r.headers.get("access-control-allow-origin"))) {
+      throw Object.assign(new TypeError("Failed to fetch"), { cause: { message: "nepovoluje čtení z prohlížeče (CORS)" } });
+    }
     if (!r.ok) say(`${host(at)} HTTP ${r.status}`, r.status === 504 ? "slow" : "failed");
     else {
       let error = null;
