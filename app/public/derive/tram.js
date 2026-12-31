@@ -32,6 +32,27 @@ export function bedOf(cross, r) {
   }
   return { kind: "panels", source: "estimate" };
 }
+// The tram parts beside each other that hold one double track, cut by the edge of a roadway into pieces no tram fits in (Aleja
+// Grunwaldzka in Gdańsk 5.33 + 1.40 m, a visitor's correction; Schottenring in Vienna 0.6 + 1.5 + 1.45 + 1.45 + 1.05 m): a track
+// each way, half the belt each. A bed where one of the pieces is, else as the widest piece. ?off=evenpair: the pieces.
+const PAIR_WIDTH = [5, 8], PIECE_MIN = 2.2, KINDS = new Set(["tram_mixed", "tram_lane", "tramway"]);
+export function evenPairs(segs, rails) {
+  if (ORTHO_P.off?.has("evenpair")) return;
+  for (let i = 0; i < segs.length; i++) {
+    if (!KINDS.has(segs[i].type)) continue;
+    let j = i;
+    while (KINDS.has(segs[j + 1]?.type) && Math.abs(segs[j + 1].s - segs[j].e) < 0.02) j++;
+    const belt = segs.slice(i, j + 1), s = belt[0].s, e = belt.at(-1).e, mine = rails.filter((t) => t > s && t < e);
+    const gap = mine.length === 2 ? Math.abs(mine[1] - mine[0]) : 0;
+    if (belt.length > 1 && belt.some((x) => x.e - x.s < PIECE_MIN) && e - s >= PAIR_WIDTH[0] && e - s <= PAIR_WIDTH[1] && gap >= PAIR_SPACING[0] && gap <= PAIR_SPACING[1]) {
+      const like = belt.find((x) => x.type === "tramway") || belt.reduce((a, b) => (b.e - b.s > a.e - a.s ? b : a));
+      const pair = trackPair(s, e).map(([a, b, dir]) => ({ ...like, s: a, e: b, dir }));
+      segs.splice(i, belt.length, ...pair);
+      j = i + 1;
+    }
+    i = j;
+  }
+}
 // A bed no source describes (Bára 10. 11. 2026, A/B in evaluation/archive/rules-2026-11/REPORT.md, section 4): grass
 // where the orthophoto is green (ortho.js), else the rules: asphalt where buses use the tracks (nowadays mostly
 // asphalt); panels in a pedestrian street; gravel for a bed beside the street (a roadway on one side only) or

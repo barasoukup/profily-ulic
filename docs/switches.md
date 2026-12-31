@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (167)
+## Opravy (výchozí zapnuto) (168)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -60,6 +60,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=duallanes` | zapnuto | Vozovka dělené ulice, která je užší, než potřebují dva pruhy z OSM, se rozšíří (dřív až od tří pruhů), i ta druhá (Aarhus, Hasle Ringvej: 4,2 m pro dva pruhy). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=evenpair` | zapnuto | Tramvajový pás s dvěma kolejemi, který hrana vozovky rozřízla na díly, kam se tramvaj nevejde, má dvě stejné koleje (Gdaňsk, Aleja Grunwaldzka 5,33 a 1,40 m; Vídeň, Schottenring). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=floorsh` | zapnuto | Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5. | 2026-11-27 | `evaluation/archive/floors-height/REPORT.md` |
 | `?off=furtherroads` | zapnuto | Odhad kreslí i třetí a další jednosměrnou vozovku téže ulice (Katovice, Chorzowska: místní vozovka a dvě hlavní). Dřív jen jednu další, ostatní byly zpevněná plocha. | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=gapfacade` | zapnuto | Řez mezerou mezi dvěma domy končí na jejich uliční čáře, ne za posledním chodníkem (Zvolen, Jozefa Kozáčeka): mezera do 8 m (průchod, ulička), do 20 m, když jí vede cesta z OSM (boční ulice; vjezd k domu ne). Širší mezera bez cesty je zahrada mezi vilami. | 2026-12-04 | `docs/profile-derivation.md` |

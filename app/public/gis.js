@@ -15,9 +15,20 @@ const TIMEOUT = 25000;
 // (or not at all): a failed request is tried again after a pause.
 const RETRY_DELAYS = [1500, 4000];
 
-async function getOnce(url, quota) {
+// A server that could not be reached at all (refused, blocked for browsers: Plzeň's stopped sending CORS, IPR's was down for days; or no
+// answer in time) is remembered for DOWN_FOR: each further request asks it once and briefly, so the next cuts go to the backup at
+// once, and the first answer clears it (Bára 31. 12. 2026: every cut in Plzeň waited over 5 s for the retries). An error the server
+// itself answered (503) is no such thing: that one is worth the retries.
+const DOWN_FOR = 5 * 60e3, DOWN_TIMEOUT = 8000;
+const downSince = new Map();
+const hostOf = (url) => new URL(url, "http://localhost").hostname;
+const isDown = (host) => Date.now() - (downSince.get(host) ?? -Infinity) < DOWN_FOR;
+const unreachable = (err) => err.name === "TypeError" || err.name === "TimeoutError";
+
+async function getOnce(url, quota, down) {
   // Brno asks the city's servers from the browser also on the local server: with a timeout there too.
-  const r = await fetch(url, STATIC || !city.slowServer ? { signal: AbortSignal.timeout(TIMEOUT) } : undefined);
+  const r = await fetch(url, down || STATIC || !city.slowServer ? { signal: AbortSignal.timeout(down ? DOWN_TIMEOUT : TIMEOUT) } : undefined);
+  downSince.delete(hostOf(url));
   if (!r.ok) throw Object.assign(new Error(await r.text()), { refused: r.status >= 400 && r.status < 500 && (quota || r.status !== 429) });
   const json = await r.json();
   // ArcGIS reports failures with HTTP 200 and an "error" field; under load also "400 Unable to complete operation",
@@ -31,14 +42,16 @@ async function getOnce(url, quota) {
 export const events = new EventTarget();
 // quota: a 429 of this service is a day's quota spent (Melbourne), not a moment's load: not asked again.
 export async function getJSON(url, { quota = false, retry = true } = {}) {
+  const host = hostOf(url);
   for (let i = 0; ; i++) {
     try {
-      return await getOnce(url, quota);
+      return await getOnce(url, quota, isDown(host));
     } catch (err) {
+      if (unreachable(err) && (isDown(host) || i >= RETRY_DELAYS.length || err.name === "TimeoutError")) { downSince.set(host, Date.now()); throw err; }
       // A query the server refuses (an HTTP 4xx, or ArcGIS naming a wrong field or parameter) would be refused again.
       if (!retry || i >= RETRY_DELAYS.length || err.name === "TimeoutError" || err.name === "AbortError" || err.refused) throw err;
       console.warn("opakuji dotaz", url.slice(0, 80), err.message);
-      events.dispatchEvent(new CustomEvent("retry", { detail: { attempt: i + 2, of: RETRY_DELAYS.length + 1, host: new URL(url, "http://localhost").hostname } }));
+      events.dispatchEvent(new CustomEvent("retry", { detail: { attempt: i + 2, of: RETRY_DELAYS.length + 1, host } }));
       await new Promise((res) => setTimeout(res, RETRY_DELAYS[i]));
     }
   }

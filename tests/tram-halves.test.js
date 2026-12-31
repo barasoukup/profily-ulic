@@ -6,6 +6,7 @@ import { walkInHalf } from "../app/public/derive/road-in-walk.js";
 import { cycleTrack } from "../app/public/derive/walkways.js";
 import { markIslands } from "../app/public/derive/parking.js";
 import { dividedByMap } from "../app/public/derive/profile-parts.js";
+import { evenPairs } from "../app/public/derive/tram.js";
 import { P } from "../app/public/ortho/settings.js";
 
 const off = (name, f) => { const was = P.off; P.off = new Set([name]); try { return f(); } finally { P.off = was; } };
@@ -62,4 +63,13 @@ test("a cycle track and a sidewalk of the map side by side are a divided path", 
   assert.equal(dividedByMap([track, foot], foot), true);
   assert.equal(dividedByMap([track, foot], track), true);
   assert.equal(dividedByMap([track, away], track), false);
+});
+
+test("a double track cut into pieces no tram fits in is two equal tracks", () => {
+  const cut = (segs, rails) => { evenPairs(segs, rails); return segs.map((x) => [x.type, +(x.e - x.s).toFixed(2), x.dir]); };
+  const belt = () => [{ type: "lane", s: -6, e: -2 }, { type: "tramway", s: -2, e: -0.6, bed: "panels" }, { type: "tram_lane", s: -0.6, e: 4.73, dir: "backward" }];
+  assert.deepEqual(cut(belt(), [-0.4, 3.2]), [["lane", 4, undefined], ["tramway", 3.37, "forward"], ["tramway", 3.37, "backward"]]);
+  assert.equal(cut(belt(), [1.2]).length, 3); // one track
+  assert.equal(cut([{ type: "tram_lane", s: 0, e: 3 }, { type: "tram_lane", s: 3, e: 6 }], [1.5, 4.5])[0][0], "tram_lane"); // both fit
+  assert.equal(off("evenpair", () => cut(belt(), [-0.4, 3.2])[1][1]), 1.4);
 });

@@ -376,6 +376,8 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
 - Vozovka vedle pásu, kterou mapa kreslí až k domům a ve které OSM vede jen chodník, se rozdělí: u pásu pruhy podle
   `railway:lanes` (3,25 m na pruh), zbytek chodník (`walkInHalf` v `derive/road-in-walk.js`; Křenová měla místo pruhu chodník 12,7 m,
   na snímku je pruh). Šířka je odhad. `?off=walkinhalf`.
+- Tramvajový pás s dvěma kolejemi rozříznutý hranou vozovky na díly užší než 2,2 m má dvě stejné koleje (`evenPairs` v
+  `derive/tram.js`; Gdaňsk, Aleja Grunwaldzka 5,33 a 1,40 → 3,18 a 3,18 m). `?off=evenpair`.
 - Vlastní vozovka služební cesty jen pro veřejnou dopravu má její pruhy a směr, kreslí se jako BUS (Roztylská). `?off=busroad`.
   Stezka pro cyklisty mezi ní a ulicí není dělicí pás. `?off=islandpath`.
 - Plocha „cyklostezka“ je společná stezka při foot=designated a segregated=no, a chodník, když je v ní jen cesta pro chodce

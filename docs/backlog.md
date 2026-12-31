@@ -11,18 +11,18 @@ a dnešním OSM z webu (`evaluation/live-cut.mjs … --dirs --ways`, výchozí s
 
 **Skutečné chyby řezu (5), v pořadí podle dopadu:**
 
-- **Groenendaallaan, Antverpy (51.244728, 4.422354):** protější vozovka w515263382 (4 pruhy) je „jiná zpevněná plocha“ 15,9 m.
+- ~~**Groenendaallaan, Antverpy (51.244728, 4.422354):**~~ (opraveno 25. 12.) protější vozovka w515263382 (4 pruhy) je „jiná zpevněná plocha“ 15,9 m.
   Příčina v `towns/belgium.js`, `grbAlong` a `sideCode`: čtení jde od osy ven, za čarou `wrb` začíná „side“ a pás nad 3 m dostane
   1003, i když v něm leží osa druhé vozovky z OSM. S `?surfacemap=0` má řez oba směry (4 + 4). Nápad: pás s osou protisměrné
   jednosměrky číst jako vozovku (701); za vypínačem, změřit na belgických řezech.
-- **Avenue Franklin Roosevelt, Brusel (50.797080, 4.396382):** protější vozovka w40151773 (2 pruhy, −10,3 m) se jmenuje jinak
+- ~~**Avenue Franklin Roosevelt, Brusel (50.797080, 4.396382):**~~ (opraveno 25. 12.) protější vozovka w40151773 (2 pruhy, −10,3 m) se jmenuje jinak
   (Chaussée de La Hulpe), řez z ní má plochu 10,8 m. Pravděpodobná příčina: druhá vozovka se páruje jen se stejným jménem
   (`dualPartner` v `derive/crossings.js`; odhad z OSM jsem netrasoval). Opatrně: souběžné ulice jiného jména se spojit nesmějí.
-- **Avenue de la Corse, Marseille (43.289066, 5.358150, w754344787, obousměrná, `lanes=2`):** jeden pruh 4 m bez směru a krajnice
+- ~~**Avenue de la Corse, Marseille (43.289066, 5.358150, w754344787, obousměrná, `lanes=2`):**~~ (opraveno 25. 12.) jeden pruh 4 m bez směru a krajnice
   1,4. S `?ai=0` 1 + 1. Stejný druh jako „model obrub zúží vozovku pod počet pruhů“ z první várky.
-- **Nelson Street, Auckland (-36.852059, 174.758184, w620912262, `lanes=4` a `turn:lanes` na čtyři):** pět pruhů 3,75.
+- ~~**Nelson Street, Auckland (-36.852059, 174.758184, w620912262, `lanes=4` a `turn:lanes` na čtyři):**~~ (opraveno 25. 12.) pět pruhů 3,75.
   S `?ai=0` čtyři. Zase model obrub, tentokrát vozovka moc široká; počet pruhů z OSM se má držet.
-- **Footscray Road, Melbourne (-37.808169, 144.922225):** cyklostezka w1247063693 je na estakádě (`layer=2`), v řezu být nemá.
+- ~~**Footscray Road, Melbourne (-37.808169, 144.922225):**~~ (opraveno 25. 12.) cyklostezka w1247063693 je na estakádě (`layer=2`), v řezu být nemá.
   Chyba je jiná: řez se chytí dálnice West Gate Tunnel na mostě (`layer=3`) a její pruhy kreslí vedle pruhů ulice pod ní.
 
 **Nejasné:** Albert Street, Melbourne (-37.809358, 144.974001): w316160748 `lanes=2`, řez jeden pruh 3,5 a stání 2,5. Bez ortofota
@@ -34,13 +34,13 @@ Quint: stezka v řezu je (1,8 m), při některých směrech řezu ale zmizí.
 
 **Doplnění téhož dne** (databáze opravila svou kontrolu a poslala 5 dalších ulic; přepočítáno stejně, příčiny netrasované):
 
-- **Chorzowska, Katovice platí**, ale jen z původního bodu (50.266098, 19.017079): řez se chytí souběžné w199697434 (2 pruhy vpřed),
+- ~~**Chorzowska, Katovice platí**~~ (opraveno 25. 12.), ale jen z původního bodu (50.266098, 19.017079): řez se chytí souběžné w199697434 (2 pruhy vpřed),
   hlavní vozovka w37834167 (3 vpřed) je správně a protější w1442802763 (2 pruhy, −15,3 m) je v ploše 13 m. Stejný projev jako
   Groenendaallaan a Roosevelt, tady při stejném jménu. Z bodu 50.265969, 19.017005 vychází řez správně.
-- **Hasle Ringvej, Aarhus (56.178866, 10.185107, směr 56.9):** w161226645 `lanes=2`, řez jeden pruh 4,2 m; s `?ai=0` také jeden.
-- **Molesworth Street, Wellington (-41.276815, 174.777772, směr 3):** cyklostezka w1524820922 je 3,4 m od osy
+- ~~**Hasle Ringvej, Aarhus (56.178866, 10.185107, směr 56.9):**~~ (opraveno 25. 12.) w161226645 `lanes=2`, řez jeden pruh 4,2 m; s `?ai=0` také jeden.
+- ~~**Molesworth Street, Wellington (-41.276815, 174.777772, směr 3):**~~ (opraveno 25. 12.) cyklostezka w1524820922 je 3,4 m od osy
   (`cycleway:right=separate`), řez tam má stání 2 m a chodník.
-- **Hamer Street, Auckland (-36.83833, 174.756626, směr 42.1):** stezka w1115395846 (kola i chodci) 11,8 m od osy leží v řezu
+- ~~**Hamer Street, Auckland (-36.83833, 174.756626, směr 42.1):**~~ (opraveno 25. 12.) stezka w1115395846 (kola i chodci) 11,8 m od osy leží v řezu
   uvnitř chodníku 10,9 m.
 - Neplatí: Niestachowska, Poznaň (řez má 3 + 3) a Dąbrowského, Řešov (2 + 4), obojí jako OSM.
 
@@ -97,7 +97,7 @@ za vypínačem a s měřením. Kandidáti: přechody a semafory (posun řezu mim
 silnice ve stavbě, areály škol a nemocnic. Nasadit dřív aplikaci než balíky.
 
 **Pět oprav od návštěvníků** (záznam z 21. 12. 2026, předalo sezení Statistiky; přepočteno 26. 12., na ortofotu zatím neprohlédnuto):
-- **Gdaňsk, Aleja Grunwaldzka** (way 236832905, 54.375368,18.617583): `tram_lane` 5,33 a `tramway` 1,40 vedle sebe, trvá i v dnešním kódu.
+- ~~**Gdaňsk, Aleja Grunwaldzka** (way 236832905, 54.375368,18.617583): `tram_lane` 5,33 a `tramway` 1,40 vedle sebe, trvá i v dnešním kódu.~~ 31. 12. 2026 (`evenpair`): dvě koleje po 3,18 m.
 - **Tadeusza Kościuszki** (way 173468011, 52.40331,20.93644): dnes vozovka 6,2 m a stání 5,55 m, uživatel měl 4,5 a opravil na 7,6. Porovnat s ortofotem.
 - **Plac Jagielloński** (way 802622134; 53.264933,23.772854 a 53.264859,23.773523): krajnice po obou stranách jednoho pruhu 4 m, uživatel kreslí druhý pruh.
 - **Generała Józefa Bema** (way 41552350, 53.270423,23.769889): zpevněná plocha u domu 11,9 m je dnes zeleň 11,6 m; uživatel: předzahrádka.
@@ -413,7 +413,7 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
   v témže místě vrací i „provozní plochu pozemní komunikace“ s úrovní 0. Návrh: u téhle barvy se ptát na typ na úrovni 0, ve víc bodech
   řezu (pod jednou růžovou plochou leží vozovka i chodník), případně okraje z čar nebo z modelu obrub.
 - Opravy návštěvníků 20.–22. 12. 2026 (8, posouzené z ortofota 22. 12.):
-  - Aleja Grunwaldzka, Gdaňsk (`way/236832905`, 54.375368, 18.617583, −70,2°): tramvajový pás má dvě stejné koleje, profil dal 5,4 a 1,4 m,
+  - ~~Aleja Grunwaldzka, Gdaňsk~~ (31. 12. 2026, `evenpair`) (`way/236832905`, 54.375368, 18.617583, −70,2°): tramvajový pás má dvě stejné koleje, profil dal 5,4 a 1,4 m,
     návštěvník má pravdu (3,6 a 3,15). Okraj vozovky z modelu obrub leží mezi kolejemi OSM (osy −3,26 a 0,37 m, okraj 0,02), jedna
     kolej je pak `tram_lane` ve vozovce, druhá zbytek `tramway`. Návrh: dvě sousední koleje dělit v půli mezi osami a dát jim stejný druh.
   - Plac Jagielloński, Krynki (`way/802622134`, 53.264933, 23.772854, kruhový objezd bez `lanes`): na 8,8 m vozovky jeden pruh 4 m a dvě krajnice
@@ -551,7 +551,7 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
     použije se jen pro ten řez a nezapamatuje se; test `tests/alkis-parcels.test.js`)
   - `germany-alkis.js`: řez se středem v Berlíně, Hamburku nebo Brémách se ptá jen městského státu, vnější strana přes
     hranici zůstane bez parcel (vědomý kompromis).
-  - `evaluation/ortho-judge/street-photos.mjs`: nepovedené stažení fotky se zapamatuje jako „bez fotky“.
+  - ~~`evaluation/ortho-judge/street-photos.mjs`: nepovedené stažení fotky se zapamatuje jako „bez fotky“.~~ (31. 12. 2026: chyba, příště se stáhne znovu)
 
 - **Kontrola Fable 15. 12. 2026 před pushem (neblokující):**
   - ~~Typický řez přepíná globální město řezem za hranicí~~ (15. 12.: typický řez smazán)
@@ -560,12 +560,13 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
     `PEAK_HOURS` v `types.js` pro odvození i kontrolu)
   - `parcelgreen`: díra v katastru pod vozovkou (nebo nedostupná země ALKIS) udělá ze zeleně na cizí parcele zahradu i u
     obecního pásu; sledovat při plném měření před nasazením.
-  - `evaluation/ortho-judge/parking-check.mjs` čte běhy smazaného vypínače `aikeeplanes`.
+  - ~~`evaluation/ortho-judge/parking-check.mjs` čte běhy smazaného vypínače `aikeeplanes`.~~ (31. 12. 2026: v kódu vysvětleno, `-old` je dnešní kód)
 
-- Polsko: vrstva mapy Ortofoto se ptá HighResolution, který při zátěži vrací bílé dlaždice (pruhy a model obrub mají od 18. 12. 2026 zálohu StandardResolution, mapa ne). Ověřit, jestli je na mapě bílo, případně záloha i pro vrstvu mapy. Po nasazení ověřit v logu podíl `kerb_model=no_image` v Polsku (předtím 61 %).
+- Polsko: vrstva mapy Ortofoto se ptá HighResolution, který při zátěži vrací bílé dlaždice (pruhy a model obrub mají od 18. 12. 2026 zálohu StandardResolution, mapa ne). Ověřit, jestli je na mapě bílo, případně záloha i pro vrstvu mapy. Po nasazení ověřit v logu podíl `kerb_model=no_image` v Polsku (předtím 61 %). 31. 12. 2026 (svátek): 16 dlaždic ze čtyř měst bez bílé; zkusit v pracovní den.
 
 ## Mapy povrchů a data měst
 
+- ~~Opakované čekání na server, na který se nedá dostat~~ 31. 12. 2026 (`gis.js`): po prvním neúspěchu se 5 minut ptá jen jednou.
 - **Plzeň blokuje čtení z prohlížeče (31. 12. 2026).** `ags.plzen.eu` neposílá `Access-Control-Allow-Origin`, všechny řezy ve městě jdou ze
   zálohy ČÚZK (bez plotů, stání, stromů a městského ortofota). Napsat správci (Bára). Aplikace se přitom ptá třikrát, řez se kvůli tomu
   čeká zbytečně dlouho. Kontrola zdrojů to od 31. 12. 2026 hlásí (`tools/check_sources_lib.mjs watched`).

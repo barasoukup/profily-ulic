@@ -4,7 +4,7 @@ import { typeFromMtvu, isMinorStructure } from "../types.js";
 import { roadwayParts } from "./profile-roadway.js";
 import { tramWithBus } from "./tags.js";
 import { MEDIAN } from "./classify.js";
-import { bedOf, bedSurfaces, trackPair, twoTracks } from "./tram.js";
+import { bedOf, bedSurfaces, evenPairs, trackPair, twoTracks } from "./tram.js";
 import { inside } from "./geometry.js";
 import { OSM_OUTDOOR, OSM_PARKING, OSM_PLATFORM, isTskParking } from "./polygons.js";
 import { cycleTrack, sharedBySign, sidewalkUse } from "./walkways.js";
@@ -91,6 +91,7 @@ function fixTramParts(ctx) {
       i = j;
     }
   }
+  evenPairs(segs, tramTs);
   // Buses on the tram tracks (psv / bus = yes or designated, highway=busway on a tram way): the tram part is
   // a lane for trams and buses (Prague: about 186 such tracks).
   const busTracks = cross.filter((c) => c.way.tags?.railway === "tram" && tramWithBus(c.way.tags)).map((c) => c.t);

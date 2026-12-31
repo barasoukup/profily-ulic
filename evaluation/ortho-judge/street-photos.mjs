@@ -37,7 +37,8 @@ export async function streetPhotos({ lat, lon, bearing }) {
     for (const [way, im] of Object.entries(chosen)) {
       if (!im) continue;
       const r = await fetch(im.url, { headers: UA, signal: AbortSignal.timeout(20000) });
-      if (r.ok) fs.writeFileSync(path.join(DIR, `${key}-${way}.jpg`), Buffer.from(await r.arrayBuffer()));
+      if (!r.ok) throw new Error(`Mapillary photo ${r.status}`); // not kept as "no photo": asked again next time
+      fs.writeFileSync(path.join(DIR, `${key}-${way}.jpg`), Buffer.from(await r.arrayBuffer()));
       await new Promise((ok) => setTimeout(ok, 200));
     }
     fs.writeFileSync(meta, JSON.stringify(Object.fromEntries(Object.entries(chosen).map(([k, v]) => [k, v && { id: v.id, year: new Date(v.at).getFullYear(), pano: v.pano, d: Math.round(v.d) }]))));
