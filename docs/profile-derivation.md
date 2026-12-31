@@ -363,6 +363,11 @@ Matiční). Cesta jen pro kola (`highway=cycleway`, `foot=no`) je v ploše chodn
 v `existing.bikeMissed` (strana, druh, důvod `room`); cyklopruh mezi dvěma cestami OSM v jedné vozovce, který se nenakreslil, tam má
 důvod `between` (Praha, Ke Štvanici).
 
+**Ulice uvnitř plochy „chodník“ (31. 12. 2026, Plzeň, Kaplířova, `derive/road-in-walk.js`):** technická mapa ČÚZK má pod druhou
+polovinou ulice jeden „chodník“ široký 10 m. Vede-li vnitřkem takové plochy (aspoň 2 m od okrajů) řezaná ulice a není u ní do 10 m
+vozovka bez vlastní cesty OSM, je tam vozovka v šířce pruhů a cyklopruhů z OSM (3,25 a 1,5 m) a zbytek zůstane chodníkem. Vyjde to
+do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské `roadOnPath` platí dál jen tam, kde v řezu není žádná vozovka.)
+
 **Dvě cesty stejným směrem v jedné vozovce (31. 12. 2026, Praha, nábřeží Kapitána Jaroše, `derive/slip-lane.js`):** má-li ulice a její
 odbočovací větev společnou vozovku, leží cyklopruh jedné z nich na straně druhé mezi nimi a zbytek šířky (od 1 m) je šrafovaný
 ostrůvek mezi ním a pruhem jeho cesty (`slipbike`). Vedle kolejí se nekreslí víc pruhů, než kolik jich jednosměrné cesty OSM počítají

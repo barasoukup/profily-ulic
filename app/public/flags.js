@@ -173,6 +173,7 @@ export const FLAGS = [
   fix("trackreach", "Řez neskončí na širokém trávníku, když má ulice v OSM na té straně cyklostezku (cycleway:<strana>=track) a ta leží za ním v dosahu řezu (Bohumín, Šunychelská).", "2026-12-31", "docs/profile-derivation.md"),
   fix("slipbike", "Dvě jednosměrné cesty OSM stejným směrem v jedné vozovce (ulice a její odbočovací větev): cyklopruh jedné z nich na straně druhé leží mezi nimi, zbytek šířky je šrafovaný ostrůvek (Praha, nábřeží Kapitána Jaroše).", "2026-12-31", "docs/profile-derivation.md"),
   fix("wayslanes", "Vedle kolejí nejvýš tolik jízdních pruhů, kolik jich počítají jednosměrné cesty OSM ve vozovce; dřív jen podle šířky (Praha, nábřeží Kapitána Jaroše).", "2026-12-31", "docs/profile-derivation.md"),
+  fix("roadinwalk", "Plocha „chodník“, jejímž vnitřkem vede řezaná ulice bez vlastní vozovky, je u ní vozovka v šířce pruhů z OSM, zbytek zůstane chodníkem (Plzeň, Kaplířova v technické mapě ČÚZK).", "2026-12-31", "docs/profile-derivation.md"),
   fix("deadtram", "Tramvajové koleje mimo provoz (OSM railway=disused, disused=tram) se kreslí jen do povrchu tam, kde leží, s popiskem „koleje mimo provoz“; díly ulice nemění (Krakov, Królewska).", "2026-12-26", "docs/osm.md"),
   fix("railplace", "Koleje a tramvaj se kreslí tam, kde v pruhu leží, ne v jeho středu (pruh zčásti z kolejí a zčásti z volného místa).", "2026-12-26", "docs/profile-derivation.md"),
   fix("mediantrack", "Cyklostezka OSM vedená odhadnutým středním pásem se do něj vyřízne (Barcelona, Eduard Maristany).", "2026-12-22", "docs/profile-derivation.md"),

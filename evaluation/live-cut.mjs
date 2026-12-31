@@ -22,6 +22,8 @@ useAddress(`${ORIGIN}/?${/(^|&)osm=/.test(switches) ? "" : "osm=r2&"}lang=cs${sw
 useCanvas(null);
 
 const realFetch = globalThis.fetch;
+// --fail=<regexp>: the requests whose address matches fail, as a server that is down (the cut made from its backup).
+const failing = (process.argv.find((a) => a.startsWith("--fail=")) || "").slice("--fail=".length), FAIL = failing ? new RegExp(failing) : null;
 // A part of a file on the disk, as the local server gives it (the OSM packs of app/data/osm-pack with --switches=osm=pack).
 const part = (file, range) => {
   const [a, b] = /bytes=(\d+)-(\d+)/.exec(range).slice(1).map(Number), size = fs.statSync(file).size, end = Math.min(b, size - 1);
@@ -40,6 +42,7 @@ globalThis.fetch = async (input, init = {}) => {
     if (fs.existsSync(file)) return range ? part(file, range) : own(file);
     u = new URL("https://streetspace.eu/profiles/data/" + u.pathname.slice("/data/".length));
   } else if (u.origin === ORIGIN) return own(path.join(PUBLIC, decodeURIComponent(u.pathname)));
+  if (FAIL?.test(u.href)) throw new TypeError("fetch failed (--fail)");
   const key = crypto.createHash("sha1").update(`${init.method || "GET"} ${u.href} ${init.body || ""}${new Headers(init.headers || {}).get("Range") || ""}`).digest("hex"), file = path.join(CACHE, key);
   // The index of the OSM packs names the packs of today: kept for a day, or it would ask for packs R2 no longer has (404).
   const fresh = !/\/index\.json$/.test(u.pathname) || (fs.existsSync(file) && Date.now() - fs.statSync(file).mtimeMs < 86400e3);

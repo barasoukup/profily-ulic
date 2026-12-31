@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (159)
+## Opravy (výchozí zapnuto) (160)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -133,6 +133,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?reach=0` | zapnuto | Strana, kterou uživatel natáhl, pokračuje za poslední cestu nebo chodník. | 2026-11-27 | – |
 | `?off=refpair` | zapnuto | Druhá polovina dělené ulice se pozná i pod jiným jménem, když má stejné číslo silnice (ref) a třídu a jede opačně (Brusel, Avenue Franklin Roosevelt a Chaussée de La Hulpe, obojí R22). Dřív jen stejné jméno, protější vozovka byla zpevněná plocha. | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=ridgeoutside` | zapnuto | Činžovní dům se sedlovou střechou: hřeben za okrajem obrázku, v pruhu taškový svah s vikýřem (štít zakrývá soused) a sklon 33°; dřív štít s hřebenem 3 m od fasády a volským okem, s nímž dům vypadal 6 m hluboký (Bára 2. 12. 2026). | 2026-12-02 | `docs/illustrations.md` |
+| `?off=roadinwalk` | zapnuto | Plocha „chodník“, jejímž vnitřkem vede řezaná ulice bez vlastní vozovky, je u ní vozovka v šířce pruhů z OSM, zbytek zůstane chodníkem (Plzeň, Kaplířova v technické mapě ČÚZK). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=roadtracks` | zapnuto | Cyklostezky z OSM ve vozovce mapy povrchů (Toronto, New York, Boston). | 2026-11-25 | `evaluation/canada/REPORT.md` |
 | `?off=roofwalk` | zapnuto | Chodník, který OSM vede jako vlastní cestu 1–5 m uvnitř obrysu prvního domu (obrys střechy s přesahem nad chodníkem; Adelaide Road ve Wellingtonu, chodník 0,35 m místo 3 m): fasáda je až půl chodníku za jeho čarou a úsek pod obrysem je chodník. Ne u podloubí a průchodů z OSM. | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=roomylane` | zapnuto | Vozovka se dvěma a více pruhy, kde i při běžném stropu zbývá krajnice: pruhy 3,75 m (medián čar na ortofotu v takových ulicích), zbytek krajnice, ne pruhy 4–4,5 m (Varšava, Marszałkowska). | 2026-12-17 | `docs/profile-derivation.md` |

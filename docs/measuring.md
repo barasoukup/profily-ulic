@@ -142,7 +142,7 @@ What is still outside the library: tools that are not used get rewritten when th
   database's 59 cuts). With them a cut opened from its link is the same (54 of 54).
 - A click within 200 m of the cut shown is placed by it: compare only cuts made in the same order, or each on its own.
 - Throw away runs in which a service failed (surface map, lines, parcels, kerb model): the cut comes out without that source and
-  looks like a worse derivation.
+  looks like a worse derivation. `evaluation/live-cut.mjs … --fail='ags\.plzen\.eu'` makes such an outage on purpose, to see the backup's cut.
 - To tell the code from its input, play the old code over today's recorded answers.
 
 ## Testing a new source (A/B)
