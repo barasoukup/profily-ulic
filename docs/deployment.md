@@ -77,7 +77,9 @@ chybou (překlep v cestě nesmaže cizí složku).
 **Spadlé balíky OSM (7. 12. 2026):** z 12 spadlých úloh od 1. 12. jich 9 skončilo na stahování z Geofabriku (odmítnuté
 spojení, u téhož stroje při všech pokusech; ostatní úlohy běhu stahovaly) a 3 na instalaci GDAL přes limit 8 minut.
 Stahování teď zkusí jen třikrát po minutě a úloha `retry` spadlé balíky postaví znovu v novém běhu na čerstvých strojích,
-nejvýš dvakrát; instalace GDAL se při pomalém zrcadle zopakuje. Balík, který nevyjde ani tak, si nechá předchozí soubor.
+nejvýš pětkrát, vždy po 10 minutách (Bára 31. 12. 2026; dřív dvakrát, nestačilo pro es_clm a it_c 26. a 27. 12.); instalace GDAL se při pomalém zrcadle zopakuje. Balík, který nevyjde ani tak, si nechá předchozí soubor.
+Běh skončí chybou (a GitHub pošle e-mail), až když balík nevyjde ani při posledním pokusu. Žádost o obnovu seznamu balíků, kterou
+GitHub občas odmítne (HTTP 500), se zopakuje a balík kvůli ní neselže.
 
 ## Před nasazením: workflow OSM tiles ručně pro nové státy
 

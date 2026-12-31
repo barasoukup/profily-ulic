@@ -86,6 +86,9 @@ jobs:
       max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ubuntu-latest
+    # A pack that fails does not fail the run while the job "retry" will still build it again: GitHub's e-mail then means a pack
+    # that failed all its tries (Bára 31. 12. 2026).
+    continue-on-error: ${{ fromJSON(github.event.inputs.retry || '0') < 5 }}
     # Each well under an hour (the largest: Austria, Czechia, Bavaria, North Rhine-Westphalia).
     timeout-minutes: 330
     permissions:
@@ -163,6 +166,7 @@ jobs:
           done
       # The index at once (osm-index.yml, one run at a time): the new file is read from now on and the old one goes.
       - name: Ask for the index
+        continue-on-error: true
         run: gh workflow run osm-index.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"
         env:
           GH_TOKEN: ${{ github.token }}
@@ -176,15 +180,22 @@ jobs:
     permissions:
       actions: write
     steps:
-      - run: gh workflow run osm-index.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"
+      - run: |
+          for i in 1 2 3 4; do
+            gh workflow run osm-index.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" && exit 0
+            sleep 30
+          done
+          exit 1
         env:
           GH_TOKEN: ${{ github.token }}
 
-  # The packs that failed, once more in a run of their own (fresh runners, other addresses), at most twice; it waits for
-  # this run to end (the concurrency group). A pack that fails all three keeps its previous file.
+  # The packs not uploaded, once more in a run of their own (fresh runners, other addresses) after a pause, at most five times
+  # (twice was too few: Castile-La Mancha and central Italy, 26.–27. 12. 2026); it waits for this run to end (the concurrency
+  # group). A pack that fails all six keeps its previous file. The upload step tells, not the job: a pack uploaded whose
+  # request for the index failed (Murcia, 31. 12. 2026) is in the index by the job "index".
   retry:
-    needs: build
-    if: failure() && fromJSON(github.event.inputs.retry || '0') < 2
+    needs: [plan, build]
+    if: "!cancelled() && needs.plan.outputs.any == 'true' && fromJSON(github.event.inputs.retry || '0') < 5"
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -194,6 +205,13 @@ jobs:
           RETRY: ${{ github.event.inputs.retry || '0' }}
         run: |
           failed=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100" \
-            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out") | .name | select(startswith("build (")) | ltrimstr("build (") | split(",")[0]' | paste -sd, -)
+            --jq '.jobs[] | select(.name | startswith("build (")) | select(any(.steps[]?; .name == "Upload to R2" and .conclusion == "success") | not) | .name | ltrimstr("build (") | split(",")[0]' | paste -sd, -)
           echo "failed: $failed"
-          [ -z "$failed" ] || gh workflow run osm-tiles.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" -f states="$failed" -f retry=$((RETRY + 1))
+          [ -n "$failed" ] || exit 0
+          sleep 600
+          # GitHub answers a request to start a workflow with HTTP 500 now and then (31. 12. 2026): asked again.
+          for i in 1 2 3 4; do
+            gh workflow run osm-tiles.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" -f states="$failed" -f retry=$((RETRY + 1)) && exit 0
+            sleep 30
+          done
+          exit 1
