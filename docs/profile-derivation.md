@@ -379,7 +379,8 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
 - Vlastní vozovka služební cesty jen pro veřejnou dopravu má její pruhy a směr, kreslí se jako BUS (Roztylská). `?off=busroad`.
   Stezka pro cyklisty mezi ní a ulicí není dělicí pás. `?off=islandpath`.
 - Plocha „cyklostezka“ je společná stezka při foot=designated a segregated=no, a chodník, když je v ní jen cesta pro chodce
-  (foot=designated bez bicycle; K Hrnčířům). `?off=tracksign`.
+  (foot=designated bez bicycle; K Hrnčířům). Má-li mapa cyklostezku a chodník hned vedle sebe, je to dělená stezka podle mapy, i když OSM říká
+  segregated=no (Hodonín, Měšťanská: značka C 10 na fotce). `?off=tracksign`.
 - Vedle cyklopruhu nebo pruhu BUS nepřidají čáry z ortofota pruh nad počet z OSM (Ocelkova: šrafy, Za Viaduktem: záliv). `?off=photolanes`.
 
 **Dvě cesty stejným směrem v jedné vozovce (31. 12. 2026, Praha, nábřeží Kapitána Jaroše, `derive/slip-lane.js`):** má-li ulice a její

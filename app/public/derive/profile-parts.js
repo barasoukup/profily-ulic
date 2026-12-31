@@ -7,13 +7,18 @@ import { MEDIAN } from "./classify.js";
 import { bedOf, bedSurfaces, trackPair, twoTracks } from "./tram.js";
 import { inside } from "./geometry.js";
 import { OSM_OUTDOOR, OSM_PARKING, OSM_PLATFORM, isTskParking } from "./polygons.js";
-import { cycleTrack, sidewalkUse } from "./walkways.js";
+import { cycleTrack, sharedBySign, sidewalkUse } from "./walkways.js";
 import { TRAFFIC, TRAM_KINDS } from "./part-types.js";
 
 const GRASS_BED_MIN = 2.5; // a green area at least this wide with tracks in it is a grass tram bed (m)
 
 // Is a run the national DTM's tram area (dmvs.js: in the roadway or apart from it), not MTVU's separate bed?
 function dtmTramIn(ctx, r) {  const { at, polys } = ctx; const [x, y] = at((r.s + r.e) / 2); return polys.some((p) => p.dtmTram && x >= p.bbox[0] && x <= p.bbox[2] && y >= p.bbox[1] && y <= p.bbox[3] && inside(p.rings, x, y)); }
+
+// The map has a cycle track and a sidewalk side by side: a divided path, whatever OSM's way over both says (Měšťanská in Hodonín is
+// segregated=no in OSM, the photos show the sign C 10 and a red and a grey half; Bára 31. 12. 2026). ?off=tracksign: not.
+const BESIDE = 0.05; // m
+export const dividedByMap = (kept, r) => kept.some((x) => x.code !== r.code && [702, 703].includes(x.code) && [702, 703].includes(r.code) && (Math.abs(x.s - r.e) < BESIDE || Math.abs(x.e - r.s) < BESIDE));
 
 // A run that is no roadway as a part.
 function otherPart(ctx, r) {
@@ -57,9 +62,9 @@ function otherPart(ctx, r) {
     // A railway track of OSM beside the street (ortho-osm.js heavyRail): a gravel bed; a narrow gauge is drawn narrower.
     segs.push({ type: "railway", s: r.s, e: r.e, source: "osm", ...(cross.some((c) => c.way.tags?.railway === "narrow_gauge" && c.t > r.s - 0.3 && c.t < r.e + 0.3) && { narrow: true }) });
   } else if (type === "cycle_track") {
-    segs.push(...cycleTrack(r, cross, dir));
+    segs.push(...cycleTrack(r, dividedByMap(kept, r) ? cross.filter((c) => !sharedBySign([c])) : cross, dir));
   } else {
-    if (type === "sidewalk") segs.push(...sidewalkUse(r, cross, way, axisT, dir));
+    if (type === "sidewalk") segs.push(...sidewalkUse(r, dividedByMap(kept, r) ? cross.filter((c) => !sharedBySign([c])) : cross, way, axisT, dir));
     else segs.push({ type, s: r.s, e: r.e, source: r.code === null ? "estimate" : "dtm", ...(type === "parking" && r.orient && { orient: r.orient }) });
   }
 }

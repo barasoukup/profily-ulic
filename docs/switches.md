@@ -158,7 +158,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=trackaxis` | zapnuto | Cyklostezka z OSM přes osu mapy povrchů. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=trackgap` | zapnuto | Cyklostezka z OSM do 0,6 m od obruby k ní dosedá: pruh „chodníku“ 0,35 m mezi obrubou a cyklostezkou se nekreslí (Wellington, Adelaide Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=trackreach` | zapnuto | Řez neskončí na širokém trávníku, když má ulice v OSM na té straně cyklostezku (cycleway:<strana>=track) a ta leží za ním v dosahu řezu (Bohumín, Šunychelská). | 2026-12-31 | `docs/profile-derivation.md` |
-| `?off=tracksign` | zapnuto | Plocha „cyklostezka“ z mapy povrchů je společná stezka, když ji tak značí OSM (foot=designated, segregated=no), a chodník, když je cesta OSM jen pro chodce (Plzeň, Šafaříkovy sady; Praha, K Hrnčířům). | 2026-12-31 | `docs/profile-derivation.md` |
+| `?off=tracksign` | zapnuto | Plocha „cyklostezka“ z mapy povrchů je společná stezka, když ji tak značí OSM (foot=designated, segregated=no), a chodník, když je cesta OSM jen pro chodce; má-li mapa plochu cyklostezky a chodníku hned vedle sebe, platí mapa (Plzeň, Šafaříkovy sady; Praha, K Hrnčířům). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=trambranch` | zapnuto | Odbočující koleje u přímé dvojkolejky se nepočítají (dřív se slily do jedné). | 2026-12-08 | – |
 | `?off=tramhalves` | zapnuto | Vozovky po obou stranách tramvajového tělesa dostanou jen pruhy svého směru a značky vnější strany. | 2026-12-08 | – |
 | `?off=tramlanecount` | zapnuto | Vedle kolejí ve vozovce se nekreslí víc pruhů směru, než počítá OSM (lanes:forward / backward). | 2026-12-08 | – |

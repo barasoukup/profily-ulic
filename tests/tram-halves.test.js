@@ -5,6 +5,7 @@ import { withoutRailLanes } from "../app/public/derive/rail-lanes.js";
 import { walkInHalf } from "../app/public/derive/road-in-walk.js";
 import { cycleTrack } from "../app/public/derive/walkways.js";
 import { markIslands } from "../app/public/derive/parking.js";
+import { dividedByMap } from "../app/public/derive/profile-parts.js";
 import { P } from "../app/public/ortho/settings.js";
 
 const off = (name, f) => { const was = P.off; P.off = new Set([name]); try { return f(); } finally { P.off = was; } };
@@ -54,4 +55,11 @@ test("a path for cyclists between two roadways is no island", () => {
   assert.equal(between("shared_path"), "shared_path");
   assert.equal(between("sidewalk"), "median");
   assert.equal(off("islandpath", () => between("shared_path")), "median");
+});
+
+test("a cycle track and a sidewalk of the map side by side are a divided path", () => {
+  const track = { s: 8.5, e: 11.15, code: 703 }, foot = { s: 11.15, e: 12.8, code: 702 }, away = { s: 13, e: 15, code: 702 };
+  assert.equal(dividedByMap([track, foot], foot), true);
+  assert.equal(dividedByMap([track, foot], track), true);
+  assert.equal(dividedByMap([track, away], track), false);
 });
