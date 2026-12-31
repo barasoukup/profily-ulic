@@ -196,5 +196,6 @@ export function profileOf(ctx) {
     // A roadway this wide along the cut usually means the cut crosses a junction.
     junction: forks || kept.some((r) => (r.code === 701 || r.code === 700) && r.e - r.s > 25),
     ...(kerbNotes.length ? { notice: kerbNotes.join(" ") } : {}),
+    ...(ctx.bikeMissed?.length ? { bikeMissed: ctx.bikeMissed } : {}), // cycle lanes OSM has that found no room (bike-room.js)
   };
 }

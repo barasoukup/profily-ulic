@@ -141,6 +141,22 @@ export function reachLimits(ctx) {
   Object.assign(ctx, { ref, inMedian, houseAhead, reachL, reachR });
 }
 
+// The street's own cycle track beyond a wide lawn (cycleway:<side>=track on the street, its way of OSM along the street within the
+// reach): the lawn is the street's and the profile goes on to the track (Šunychelská in Bohumín, 12 m of lawn; the street
+// database 31. 12. 2026), past the edge of the street's parcel too (ctx.toTrack). r: the lawn, step 1 to the left (larger t). ?off=trackreach: the lawn ends it.
+function trackBeyond(ctx, r, step, limit) {
+  const { cross, way, dir, ref } = ctx;
+  if (ORTHO_P.off?.has("trackreach")) return false;
+  const own = cross.find((c) => c.way.id === way.id), tags = way.tags || {};
+  if (!own) return false;
+  const side = (step > 0) === (own.d[0] * dir[0] + own.d[1] * dir[1] >= 0) ? "left" : "right";
+  if ((tags[`cycleway:${side}`] ?? tags["cycleway:both"] ?? tags.cycleway) !== "track") return false;
+  const found = cross.some((c) => (c.way.tags?.highway === "cycleway" || (c.way.tags?.highway === "path" && c.way.tags.bicycle === "designated"))
+    && step * (c.t - (step > 0 ? r.e : r.s)) > -0.5 && Math.abs(c.t - ref) <= limit && Math.abs(c.d[0] * dir[0] + c.d[1] * dir[1]) >= OTHER_ANGLE);
+  if (found) ctx.toTrack = { ...ctx.toTrack, [step]: true };
+  return found;
+}
+
 // Phase 4b: walk out from the start run to the first building, garden, water or the end of the reach on each side;
 // sets ctx.lo, hi (the first and last run), edges (what ends each side), forks (another street inside) and byHand.
 export function walkToEdges(ctx) {
@@ -170,7 +186,7 @@ export function walkToEdges(ctx) {
     // Open land with a fence or wall across it within the reach (a lawn before the fence of an area): the street ends at the
     // fence, the lawn up to it is the street's (the street database, 13. 12. 2026: Jičínská in Prague, the lawn before the fence
     // of PVK's waterworks ended as "green"; Bára: "ta zeď nebo plot ohraničuje profil"). ?off=greenfence: the lawn ends it.
-    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) return fenceIn(r, limit, step) ? null : "green";
+    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) return fenceIn(r, limit, step) || trackBeyond(ctx, r, step, limit) ? null : "green";
     // A large parking area beside the street is the edge of the profile, not a parking lane.
     if (r.code === 704 && r.e - r.s >= OPEN_LAND) return "car_park";
     // No technical-map surface over a wide stretch: nothing more to measure on this side.
@@ -247,8 +263,8 @@ export function keepRuns(ctx) {
   const fenceL = byHand.L || fenceAway("left") ? Infinity : Math.min(Infinity, ...fenceTs.filter((t) => t > roadMax + 0.3 && t < runs[hi].e - nearL && !railing(t, 1) && !roadBehind(t, 1)));
   const fenceR = byHand.R || fenceAway("right") ? -Infinity : Math.max(-Infinity, ...fenceTs.filter((t) => t < roadMin - 0.3 && t > runs[lo].s + nearR && !railing(t, -1) && !roadBehind(t, -1)));
   // The edge of the street's parcels nearer than the fence ends the side (derive/parcel-edge.js).
-  const parcelL = byHand.L || fenceAway("left") ? null : parcelEnd(ctx, { from: roadMax, to: Math.min(fenceL, runs[hi].e - nearL), step: 1 });
-  const parcelR = byHand.R || fenceAway("right") ? null : parcelEnd(ctx, { from: roadMin, to: Math.max(fenceR, runs[lo].s + nearR), step: -1 });
+  const parcelL = byHand.L || ctx.toTrack?.[1] || fenceAway("left") ? null : parcelEnd(ctx, { from: roadMax, to: Math.min(fenceL, runs[hi].e - nearL), step: 1 });
+  const parcelR = byHand.R || ctx.toTrack?.[-1] || fenceAway("right") ? null : parcelEnd(ctx, { from: roadMin, to: Math.max(fenceR, runs[lo].s + nearR), step: -1 });
 
   // A run cut by the reach is kept whole when little of it is left out, and dropped when
   // little of it is inside, so the profile does not end in a sliver.

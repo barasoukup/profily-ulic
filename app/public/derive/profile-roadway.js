@@ -11,6 +11,7 @@ import { orientFromDepth } from "./parking.js";
 import { parkingRows } from "./parking-rows.js";
 import { inside } from "./geometry.js";
 import { TUNED_BUILDING } from "./buildings.js";
+import { missedBikes } from "./bike-room.js";
 import { sideTags, splitRoadway } from "./lanes.js";
 
 const SECTION_NEAR = 12; // the line of a TSK street section within this of the roadway's middle is its section (m)
@@ -226,8 +227,13 @@ function roadwaySides(ctx, r, rw) {
   const edgeTags = (side) => {
     const at = side === "L" ? r.e : r.s;
     const a = axes.reduce((b, x) => (Math.abs(x.t - at) < Math.abs(b.t - at) ? x : b));
-    const osmSide = (side === "L") === a.geomAlong ? "left" : "right";
-    return sideTags(a.tags || tags, osmSide);
+    const own = sideTags(a.tags || tags, (side === "L") === a.geomAlong ? "left" : "right");
+    // A slip road that says nothing of cycling, joining a two-way street: the kerb keeps the street's cycle lane (Hlinky in
+    // Brno, the ramp's axis lay nearest to the kerb; the street database 31. 12. 2026). ?off=bikeramp: the ramp decides.
+    const st = rw.ownAxis;
+    if (own.bike || !st || st.oneway || st.id === a.id || !/_link$/.test(a.tags?.highway) || Object.keys(a.tags).some((k) => k.startsWith("cycleway")) || ORTHO_P.off?.has("bikeramp")) return own;
+    const street = sideTags(st.tags, (side === "L") === st.geomAlong ? "left" : "right");
+    return street.bike ? { ...own, bike: street.bike, contra: street.contra, osmSide: street.osmSide, bikeColor: street.bikeColor, separation: street.separation } : own;
   };
   const sideTagsLR = { L: edgeTags("L"), R: edgeTags("R") };
   // The kerb of a half roadway at the tram bed has none of the street's side tags.
@@ -327,6 +333,7 @@ function roadwayLanes(ctx, r, rw) {
   const busOf = (x) => x.type === "lane" && r.busSpans?.find((b) => (x.s + x.e) / 2 > b.s && (x.s + x.e) / 2 < b.e)?.bus;
   const ownBus = (x) => ({ 1: { type: "bus" }, 2: { type: "bus_bike" } })[busOf(x)];
   const parts = splitRoadway(r, { guessPark, osmParkGive, hatchAt, lanesImage, tags, trams: inside, dirAt, lanesTotal, along: ownAxis ? (ownAxis.along !== (tags.oneway === "-1")) : true, single: new Set(axes.map((a) => a.id)).size === 1, parked, sides: sideTagsLR, kerbOpen, kerbBare, inZps, axesOneway: axes.every((a) => a.oneway), axes, axisInside: here.length > 0, divided, roadClass, bed: rw.bed });
+  (ctx.bikeMissed ||= []).push(...missedBikes(sideTagsLR, parts));
   const lanes = parts.filter((x) => x.type === "lane").sort((x, y) => x.s - y.s);
   segs.push(...parts.map((x) => ({ ...x, ...(x.type === "lane" && bannedOf(x, lanes)), ...ownBus(x) })).map((x) => ({ ...x, mtvu: r.code,
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport

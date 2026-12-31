@@ -28,9 +28,9 @@ const SEG_WIDE = 6;
 // line, the rest is the walking area. Only a surface over `from` m. ?off=widepath: the whole area.
 const WIDE_PATH = { cycle_track: { from: 6 }, shared_path: { from: 8, usual: 4 } }; // m
 const REST_LEAST = 1; // m: a narrower rest stays with the path
-function widePath(part, c, usual = WIDE_PATH[part.type].usual) {
+function widePath(part, c, usual = WIDE_PATH[part.type].usual, from = WIDE_PATH[part.type].from) {
   const told = parseFloat(String(c?.way.tags.width ?? "").replace(",", ".")), w = told > 0 ? told : usual, all = part.e - part.s;
-  if (!c || ORTHO_P.off?.has("widepath") || all <= WIDE_PATH[part.type].from || w + REST_LEAST > all) return null;
+  if (!c || ORTHO_P.off?.has("widepath") || all <= from || w + REST_LEAST > all) return null;
   let s = Math.max(part.s, Math.min(c.t - w / 2, part.e - w)), e = s + w;
   if (s - part.s < REST_LEAST) { s = part.s; e = s + w; }
   if (part.e - e < REST_LEAST) { e = part.e; s = Math.max(part.s, e - w); }
@@ -44,10 +44,15 @@ function pathBeside(r, paths) {
   if (ORTHO_P.off?.has("pathinwalk") || paths.length < 2 || r.e - r.s <= WIDE_PATH.shared_path.from || BIKE_OK.has(paths[0].way.tags.bicycle) || paths[0].way.tags.highway === "cycleway") return null;
   return paths.find(({ way: { tags: t } }) => t.segregated !== "yes" && t.bicycle === "designated" && (t.highway !== "cycleway" || t.foot === "designated" || t.segregated === "no"));
 }
+// OSM's line of a way for cyclists alone a little beside the surface it belongs to, when no path of OSM lies in that surface
+// (Havlíčkovo nábřeží in Ostrava: 0.75 m off the red track; the street database 31. 12. 2026).
+const TRACK_OFF = 1; // m
+const trackNear = (r, cross) => ORTHO_P.off?.has("biketrack") ? undefined
+  : cross.find((x) => x.way.tags?.highway === "cycleway" && x.way.tags.foot === "no" && x.t > r.s - TRACK_OFF && x.t < r.e + TRACK_OFF);
 export function sidewalkUse(r, cross, way, axisT, dir) {
   const plain = [{ type: "sidewalk", s: r.s, e: r.e, source: "dtm" }];
   const paths = cross.filter((x) => x.t > r.s && x.t < r.e && ["footway", "path", "cycleway", "pedestrian"].includes(x.way.tags?.highway));
-  const c = pathBeside(r, paths) || paths[0];
+  const c = pathBeside(r, paths) || paths[0] || trackNear(r, cross);
   let t = c?.way.tags;
   if (!t) {
     const own = cross.find((x) => x.way.id === way.id);
@@ -57,6 +62,12 @@ export function sidewalkUse(r, cross, way, axisT, dir) {
     const b = way.tags?.[`sidewalk:${osmSide}:bicycle`] ?? way.tags?.["sidewalk:both:bicycle"] ?? way.tags?.["sidewalk:bicycle"];
     if (!BIKE_OK.has(b)) return plain;
     t = { highway: "footway", bicycle: b };
+  }
+  // A way for cyclists alone (foot=no) is a cycle track, whatever the map of surfaces calls it (Havlíčkovo nábřeží). ?off=biketrack.
+  if (c && t.highway === "cycleway" && t.foot === "no" && !ORTHO_P.off?.has("biketrack")) {
+    const at = { ...c, t: Math.min(Math.max(c.t, r.s + 0.01), r.e - 0.01) }, usual = bikeDir(t, c.d, dir) ? 2 : 2.5;
+    const own = widePath({ type: "cycle_track", s: r.s, e: r.e, source: "dtm" }, at, usual, usual + REST_LEAST);
+    return own ? [...own.before, ...cycleTrack({ ...r, s: own.s, e: own.e }, [at], dir), ...own.after] : cycleTrack(r, [at], dir);
   }
   const bikes = t.highway === "cycleway" ? "designated" : t.bicycle;
   if (!BIKE_OK.has(bikes)) return plain;

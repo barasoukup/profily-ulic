@@ -8,7 +8,7 @@
 // city of the point became another: the page loads its drawings), wait (the timer of the model's first download).
 import { refloor } from "../floors.js";
 import { flag } from "../flags.js";
-import { streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, placeRails, lanesFromShoulders, trackAlongRoad, contraStrips, narrowLanes, cycleBesideRails, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings, medianParking } from "../derive.js";
+import { bikeFloor, bikeFromWalk, streetAround, localFrame, nearestStreet, savedStreet, snapToWay, dragAlong, placeCut, centerOnStreet, mtvuPolygons, trackLines, techLines, esriPolygons, deriveProfile, splitTwoWayLane, capWideLanes, pedestrianZone, widenNarrowTrams, carveCycleways, carveTramTracks, placeRails, lanesFromShoulders, trackAlongRoad, contraStrips, narrowLanes, cycleBesideRails, crossFromA, lawNeedFor, isOnewayTags, MAX_REACH, withOsmBuildings, medianParking } from "../derive.js";
 import { bedOrtho } from "../ortho.js";
 import { laneImage, applyLanes, marksAcross, orthoHereAt } from "../lanes-ortho.js";
 import { countedAxes } from "../derive/crossings.js";
@@ -90,7 +90,7 @@ export async function computeCut(input, deps = {}) {
   cx.dropped = !cx.keepWay && !!input.proposalEdited?.();
   const { result, orthoOsm } = cx;
   return {
-    cut, existing: { segments: result.segments, edges: result.edges }, status: statusLine(cx, cut), dropped: cx.dropped, logCut: cx.logCut,
+    cut, existing: { segments: result.segments, edges: result.edges, ...(result.bikeMissed && { bikeMissed: result.bikeMissed }) }, status: statusLine(cx, cut), dropped: cx.dropped, logCut: cx.logCut,
     // For the evaluation (evaluation/holdout, the replay's light capture): the surfaces along the cut and how the profile came.
     eval: { runs: result.runs || null, extent: result.extent || null, estimate: !!(orthoOsm || result.estimate), kerbs: orthoOsm?.kerbs || null },
     view: { frame: cx.frame, normal: cx.normal, dir: cx.dir, osm: cx.osm, way: cx.near.way, polys: cx.polys, tracks: cx.tracks, lines: cx.lines, parking: cx.parking, facades: cx.facades, at: [cx.clat, cx.clon] },
@@ -496,6 +496,7 @@ function lanesAndParking(cx) {
   parkStrips(result.segments, tags);
   markPeakBus(result.segments, tags);
   restoreCycleLanes(result.segments);
+  bikeFloor(result.segments);
   moveKerbsOut(result.segments, !!orthoOsm);
   // A cycle track OSM tags on the road (cycleway:<side>=track) beside its roadway (derive.js trackAlongRoad), before the
   // cycle ways mapped on their own are carved, so one track is not drawn twice. Not over a map's own surfaces (they
@@ -506,7 +507,8 @@ function lanesAndParking(cx) {
     carveCycleways(result.segments, crossA);
     carveTramTracks(result.segments, crossA);
   }
-  cycleBesideRails(result.segments, tags, along);
+  if (cycleBesideRails(result.segments, tags, along)) delete result.bikeMissed;
+  bikeFromWalk(result);
   narrowLanes(result.segments);
   contraStrips(result.segments, tags, along);
   if (result.extent) placeRails(result.segments, { osm: cx.osm, frame: cx.frame, dir, extent: result.extent, way: near.way, tracks: cx.tracks });

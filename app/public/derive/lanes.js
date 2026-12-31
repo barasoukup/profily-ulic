@@ -1,5 +1,6 @@
 // Lanes of a roadway: the tags of a kerb side, the split into lanes with directions, parking and the law, the lane tags.
 import { advisoryPair, advisoryShare, bikeKind } from "./advisory.js";
+import { bikeRoom } from "./bike-room.js";
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
 import { flagsOf, offOf } from "../flags.js";
@@ -9,6 +10,7 @@ import { cycleOwnDir, drivingLeft, isOnewayTags } from "./tags.js";
 import { CAR_MIN, RAIL_HALF, TRAM_HALF, TRAM_LANE_HALF, lanesByDirection, trackPair, tramLanes } from "./tram.js";
 import { TRAM_KINDS } from "./part-types.js";
 import { dualCarriageways } from "./dual-roadway.js";
+import { layByWays } from "./slip-lane.js";
 
 const KERB_POSITIONS = new Set(["on_kerb", "half_on_kerb"]);
 
@@ -31,7 +33,10 @@ export function sideTags(tags, side) {
   const opposite = String(tags.cycleway || "").startsWith("opposite");
   // A side-less lane or track of a one-way street with the left side's own contraflow is on both sides (Bremerholm).
   const twin = !generic && tags[`cycleway:${side}:oneway`] === "-1" && ["lane", "track"].includes(tags.cycleway) && !ORTHO_P.off?.has("contradir");
-  const cycle = tag(tags, `cycleway:${side}`, "cycleway:both") ??
+  // cycleway=lane beside cycleway:both=no contradict each other: the lane somebody mapped wins over the "none" (Vrbenského in
+  // Prague, on the orthophoto and in the note of OSM since 2020; the street database 31. 12. 2026). ?off=bikeno: "none" wins.
+  const denied = tags.cycleway === "lane" && tags["cycleway:both"] === "no" && !ORTHO_P.off?.has("bikeno");
+  const cycle = tag(tags, `cycleway:${side}`, ...(denied ? [] : ["cycleway:both"])) ??
     (generic || twin ? (opposite ? undefined : tags.cycleway) : opposite ? tags.cycleway : undefined);
   return {
     twin,
@@ -236,6 +241,9 @@ function layDualRoad(ctx, { s, e, tags, dirAt }, { rightEdge, leftEdge, mid }) {
 const parkedByOsm = (sideL, sideR, parked) => [["L", sideL], ["R", sideR]].reduce((n, [side, st]) => n + (st.parking && !parked.includes(side) ? st.parkingWidth : 0), 0);
 // The width of a side's cycle lane, beside the parking there (tagged or measured).
 const bikeAt = (st, side, parked) => bikeWidth(st.bike, st.parking || parked.includes(side) ? st.parkingOrient || "parallel" : null);
+// The tagged cycle lanes where they do not fit at their usual width (bike-room.js), the room of the tagged parking left alone.
+const tightBikes = (sideL, sideR, parked, left, lanes, clear) => bikeRoom([["L", sideL], ["R", sideR]].filter(([, st]) => st.bike).map(([side, st]) => ({ side, w: bikeAt(st, side, parked) })),
+  left - parkedByOsm(sideL, sideR, parked), lanes, clear);
 // How many of OSM's lanes give way to a stall with `left` metres over: a stall of a register standing at the cut
 // (profile-roadway.js kerbParking) is there, whatever OSM counts (La Trobe Street in Melbourne: lanes=2 counts the lane with the rails,
 // beside them are the stalls and one lane). ?off=baylanes: none. The cycle lane beside them is tried again then (Bourke Street; ?off=baybike: not).
@@ -278,10 +286,10 @@ export function splitRoadway(run, ctx) {
   const fits = (side, w) => left >= w - 1e-9 && clear[side] >= w - 0.1;
   const take = (side, w) => { left -= w; clear[side] -= w; };
   const shared = pair ? null : advisoryShare([sideL, sideR], left - parkedByOsm(sideL, sideR, parked), isOnewayTags(tags) || tags.junction === "roundabout", [bikeAt(sideL, "L", parked), bikeAt(sideR, "R", parked)]);
+  let tight = pair || shared ? null : tightBikes(sideL, sideR, parked, left, lanesTotal, clear);
   const layBikes = () => [["L", sideL], ["R", sideR]].filter(([side, x]) => x.bike && !edge.some((y) => y.side === side && y.type === x.bike)).forEach(([side, st]) => {
-    const w = pair ?? shared ?? bikeAt(st, side, parked); if (fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); }
-  });
-  layBikes();
+    const own = tight?.find((x) => x.side === side), w = pair ?? shared ?? own?.w ?? bikeAt(st, side, parked); if (tight ? own : fits(side, w)) { edge.push({ side, type: st.bike, w }); take(side, w); } });
+  layBikes(); tight = null;
   // Parking the data put there (OSM) stays when a little room is missing in an estimated roadway (the universal
   // judging, 17. 11. 2026: an estimated roadway of 4.4 m dropped the tagged parallel parking of Großer Brockhaus for
   // 0.1 m): the stall keeps its width and the lanes give up to OSM_LANE_GIVE each (the review of the port: a narrowed
@@ -423,7 +431,7 @@ export function splitRoadway(run, ctx) {
   // the traffic, or against it on a contraflow side.
   const flip = (d) => (d === "backward" ? "forward" : "backward");
   // tramLanes() lists car lanes before the tram envelopes: sort so the ends are the curb lanes.
-  mid.sort((a, b) => a.s - b.s);
+  mid = layByWays(mid, ctx.axes, trams.length > 0, sideTags);
   const curbLane = { R: mid[0], L: mid.at(-1) };
   for (const [side, st] of [["R", sideR], ["L", sideL]]) {
     const lane = curbLane[side];

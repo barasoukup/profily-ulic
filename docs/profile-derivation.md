@@ -352,6 +352,21 @@ Budovatelů).
 není jízdní pruh. Kde jeho směr jiný pruh nemá, jede se po kolejích vedle (tramvaj v pruhu: Brno, Merhautova, Údolní, Cejl);
 jinak je od 1 m krajnice a užší se přidá k sousedovi (koleje, pruh, dělicí pás, zeleň).
 
+**Cyklopruh z OSM se neztratí (31. 12. 2026, podnět databáze ulic, `derive/bike-room.js`):** značený cyklopruh, na který chybí
+kousek místa, se zúží až na 1,2 m a jízdní pruhy mu ustoupí nejvýš o 0,3 m každý; u kolejí stačí 1,2 m mezi průjezdem tramvaje a
+obrubou; čáry z ortofota ho nezúží pod 1,2 m (`bikeroom`; Kolín, Třídvorská; Praha, Bubenské nábřeží). Rampa (`*_link`) bez údaje o
+kolech nezruší cyklopruh obousměrné ulice (`bikeramp`; Brno, Hlinky). `cycleway=lane` platí proti `cycleway:both=no` (`bikeno`; Praha,
+Vrbenského). Není-li místo ve změřené vozovce, leží pruh v chodníku hned za obrubou, zbude-li v něm 2 m (`bikewalk`; Ostrava,
+Matiční). Cesta jen pro kola (`highway=cycleway`, `foot=no`) je v ploše chodníku cyklostezka, i když je její čára do 1 m vedle
+(`biketrack`; Ostrava, Havlíčkovo nábřeží). Řez dojde přes široký trávník i hranici pozemku k vlastní stezce ulice
+(`cycleway:<strana>=track`) v dosahu 22 m (`trackreach`; Bohumín, Šunychelská). Co se ani tak nevejde, je ve výstupu řezu
+v `existing.bikeMissed` (strana, druh, důvod `room`).
+
+**Dvě cesty stejným směrem v jedné vozovce (31. 12. 2026, Praha, nábřeží Kapitána Jaroše, `derive/slip-lane.js`):** má-li ulice a její
+odbočovací větev společnou vozovku, leží cyklopruh jedné z nich na straně druhé mezi nimi a zbytek šířky (od 1 m) je šrafovaný
+ostrůvek mezi ním a pruhem jeho cesty (`slipbike`). Vedle kolejí se nekreslí víc pruhů, než kolik jich jednosměrné cesty OSM počítají
+(`wayslanes`); dřív rozhodovala jen šířka po 2,75 m.
+
 **Cyklopruh u kolejí (26. 12. 2026, `?off=railbike`, `derive/rail-cycle.js`):** kde je na straně značený cyklopruh a mezi kolejemi
 a obrubou nebo stáním zbývá méně než 3 m, je zbytek cyklopruh (u stání 1,75 m), co přebývá, patří ke kolejím a auta jedou po nich
 (tramvaj v pruhu: Brno, Údolní po přeznačení 2026). Jen obousměrné ulice.
