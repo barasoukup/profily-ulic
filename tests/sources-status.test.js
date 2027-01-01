@@ -58,11 +58,15 @@ test("the history holds a letter a run, for a service that came later or was not
   assert.deepEqual(d.services.map((s) => [s.key, s.history.length]), [["a", MAX_RUNS]]);
 });
 
-test("only what broke since the run before is new", () => {
-  const svc = (key, state) => ({ key, state, country: "CZ", note: "x" });
-  const a = addRun(null, { at: "1", services: [svc("a", "down"), svc("b", "ok")] }), b = addRun(a, { at: "2", services: [svc("a", "down"), svc("b", "down")] });
-  assert.deepEqual(newTroubles(a, b), ["b: x"]);
-  assert.deepEqual(newTroubles(b, addRun(b, { at: "3", services: [svc("b", "down")] })), []);
+test("an e-mail only for what is down twice in a row and was not before; the database's own service is not named", () => {
+  const svc = (key, state, uses = [{}]) => ({ key, state, uses, country: "CZ", note: "x" });
+  let d = null;
+  const run = (services, lost = []) => { const before = d; d = addRun(before, { at: "t", services, lost }); return newTroubles(before, d); };
+  const lost = [{ place: "Brno", kind: "parkování", note: "n" }];
+  assert.deepEqual(run([svc("a", "down"), svc("b", "ok"), svc("c", "ok", [])], lost), []);
+  assert.deepEqual(run([svc("a", "slow"), svc("b", "down"), svc("c", "down", [])], lost), ["a: x", "Brno parkování: n"]);
+  assert.deepEqual(run([svc("a", "down"), svc("b", "ok"), svc("c", "down", [])], lost), ["služba jen Databáze (je na stránce)"]);
+  assert.deepEqual(run([svc("b", "down")]), []);
 });
 
 test("the street database's use stands beside the app's on one service", async () => {

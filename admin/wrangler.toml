@@ -1,0 +1,20 @@
+# The admin pages (admin/worker.js, admin/README.md). The secret ADMIN_EMAIL: the one address let in.
+name = "profily-ulic-admin"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ACCESS_TEAM = ""
+ACCESS_AUD = ""
+
+[assets]
+directory = "../status"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "profily-ulic-log"
+database_id = "6674c597-2e83-4a25-aa8c-e65d7db75ed9"

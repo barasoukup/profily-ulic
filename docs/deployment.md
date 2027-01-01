@@ -30,14 +30,14 @@ z otevřených služeb při tvorbě, ne při kliknutí, a leží v repozitáři.
 
 ### Kontrola zdrojů dat
 
-**Statusová stránka** (Bára 1. 1. 2027) je ve složce `status/` a není veřejná: nenasazuje se na web ani její data nejdou na veřejné R2. Ukazuje služby,
-které čtou Profily a Databáze ulic: jestli odpovídají a povolují CORS, odkdy ne, a stáří a velikost balíků OSM. Data zapisuje
-`node tools/check_sources.mjs --status=status/sources.json` (`tools/sources_status.mjs`, historie 80 běhů, bez klíčů), prohlíží se přes server `status` z
-`.claude/launch.json`. Ortofota, katastry a hledání adres se ptá `tools/check_sources_more.mjs` (nové ortofoto potřebuje místo v `ORTHO_AT`, hlídá test).
-Seznam služeb Databáze je jen v `private/status-database.json`. Tlačítko na stránce ověří služby přímo z prohlížeče. Druhá záložka jsou statistiky (`status/stats.html`): souhrny z databáze záznamu řezů zapíše
-`node logging/stats.mjs status/stats.json` (jen SELECT; bez čísel návštěv a bez e-mailů).
+**Administrátorské stránky** (Bára 1. 1. 2027; stav zdrojů a statistiky) jsou ve složce `status/` a nejsou veřejné: na web se nenasazují, běží na
+Cloudflaru za přihlášením (`admin/README.md`). Stav zdrojů ukazuje služby, které čtou Profily a Databáze ulic: jestli odpovídají a povolují CORS, odkdy
+ne, a stáří a velikost balíků OSM (`tools/sources_status.mjs`, historie 80 běhů, bez klíčů). Ortofota, katastry a hledání adres se ptá
+`tools/check_sources_more.mjs` (nové ortofoto potřebuje místo v `ORTHO_AT`, hlídá test). Seznam služeb Databáze je jen v `private/status-database.json`
+a v databázi, ne v repozitáři. Náhled na tomto počítači (server `status` z `.claude/launch.json`): `node tools/check_sources.mjs --status=status/sources.json`
+a `node logging/stats-file.mjs status/stats.json`. Běh kontroly spadne a pošle e-mail, až když něco nefunguje podruhé za sebou.
 
-Každé pondělí ráno (po nasazení) a ručně běží `.github/workflows/zdroje.yml`: `node tools/check_sources.mjs` udělá
+V pondělí a ve čtvrtek ráno a ručně běží `.github/workflows/zdroje.yml`: `node tools/check_sources.mjs` udělá
 v každém městě jeden řez v jeho ukázkovém bodě (`example` v `city.js`) stejnými moduly jako zveřejněná aplikace
 (`STATIC = true`, dlaždice OSM a soubory `data/` z webu) a stáhne po jednom obrázku podkladových map. Vypíše
 tabulku zdroj × stav: `ok`, `prázdné`, `náhrada ČÚZK` (služba města nic nevrátila, plochy jsou z technické mapy

@@ -1,15 +1,21 @@
 # Weekly check of the data sources (tools/check_sources.mjs): one cut in every city asks the sources as the
-# published app does, plus one image of each base map. A failed or quietly skipped source (asked twice) fails the run, so
-# GitHub sends its e-mail; the table is in the run's summary. Monday morning, after the weekly deploy; also by hand.
+# published app does, plus an image of each orthophoto and base map, the cadastres and the street database's services. The result goes
+# to the admin pages (admin/, not public; Bára 1. 1. 2027), which hold the earlier runs and the database's list too: the log of
+# a run is public and names none of its own. A source down for the second time in a row fails the run, so GitHub sends its e-mail.
+# Monday morning, after the weekly deploy, and Thursday; also by hand.
 name: Kontrola zdrojů dat
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "13 7 * * 1"
+    - cron: "13 7 * * 1,4"
 
 permissions:
   contents: read
+
+concurrency:
+  group: sources-check
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -20,4 +26,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/check_sources.mjs
+      - name: The earlier runs and the database's services
+        env:
+          CHECK_TOKEN: ${{ secrets.ADMIN_CHECK_TOKEN }}
+          CHECK_URL: ${{ vars.ADMIN_CHECK_URL }}
+        run: |
+          if [ -z "$CHECK_TOKEN" ] || [ -z "$CHECK_URL" ]; then echo "::error::chybí ADMIN_CHECK_TOKEN nebo ADMIN_CHECK_URL (admin/README.md)"; exit 1; fi
+          mkdir -p private
+          for f in sources database; do
+            code=$(curl -sS --retry 3 -m 30 -H "Authorization: Bearer $CHECK_TOKEN" -o "$f.json" -w "%{http_code}" "$CHECK_URL/$f.json")
+            if [ "$code" = 404 ]; then rm -f "$f.json"; elif [ "$code" != 200 ]; then echo "::error::$f: HTTP $code"; exit 1; fi
+          done
+          if [ -f database.json ]; then mv database.json private/status-database.json; fi
+      - name: Ask the sources
+        id: ask
+        env:
+          DK_DATAFORDELER_KEY: ${{ vars.DK_DATAFORDELER_KEY }}
+          NZ_LINZ_KEY: ${{ vars.NZ_LINZ_KEY }}
+        run: node tools/check_sources.mjs --status=sources.json
+      - name: Bring the result to the admin pages
+        if: always() && (steps.ask.outcome == 'success' || steps.ask.outcome == 'failure')
+        env:
+          CHECK_TOKEN: ${{ secrets.ADMIN_CHECK_TOKEN }}
+          CHECK_URL: ${{ vars.ADMIN_CHECK_URL }}
+        run: curl -sS --fail --retry 3 -m 60 -X PUT -H "Authorization: Bearer $CHECK_TOKEN" -H "Content-Type: application/json" --data-binary @sources.json "$CHECK_URL/sources.json"

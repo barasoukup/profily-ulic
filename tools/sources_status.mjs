@@ -79,14 +79,16 @@ export function lostRows(rows, services, isBad) {
   return rows.filter((r) => (isBad(r) || /nemá klíč/.test(r.note || "")) && !(r.requests || []).some((q) => bad.has(serviceOf(q.url).key)))
     .map((r) => ({ place: placeOf(r.city) || r.city, kind: kindOf(r.name), note: r.note || r.state }));
 }
-// What is newly in trouble since the run before: only that fails the run and sends Bára an e-mail (the rest is on the page).
+// What is in trouble in two runs one after the other and was not before: only that fails the run and sends Bára an e-mail (a short
+// outage is on the page alone). The output of the run is public (GitHub), so a service of the street database alone is not named.
+const isDown = (c) => !!c && c !== "o" && c !== "-";
 export function newTroubles(previous, now) {
-  const was = new Map((previous?.services || []).map((s) => [s.key, s.state])), lost = new Set((previous?.lost || []).map((l) => `${l.place} ${l.kind}`));
-  return [...now.services.filter((s) => !s.history.endsWith("-") && s.state !== "ok" && (was.get(s.key) ?? "ok") === "ok").map((s) => `${s.key}: ${s.note}`),
-    ...now.lost.filter((l) => !lost.has(`${l.place} ${l.kind}`)).map((l) => `${l.place}, ${l.kind}: ${l.note}`)];
+  const id = (l) => `${l.place} ${l.kind}`, was = new Map((previous?.lost || []).map((l) => [id(l), l.times || 1]));
+  return [...now.services.filter(({ history: h }) => isDown(h.at(-1)) && isDown(h.at(-2)) && !isDown(h.at(-3))).map((s) => (s.uses?.length ? `${s.key}: ${s.note}` : "služba jen Databáze (je na stránce)")),
+    ...now.lost.filter((l) => was.get(id(l)) === 1).map((l) => `${id(l)}: ${l.note}`)];
 }
 
-// The street database's own services (private/status-database.json, never in the repository; its project's list: [{ country, what, url, expect, browser, headers? }]). One the
+// The street database's own services (private/status-database.json, in the workflow from the admin Worker, never in the repository; its project's list: [{ country, what, url, expect, browser, headers? }]). One the
 // app's check has asked already (known: the keys) is not asked again, only named; one the database reads outside a browser needs no CORS.
 const LOOKS = { image: /^image\/|octet-stream/, json: /json/, xml: /xml|gml/, text: /./ };
 export async function databaseRows(list, known, check, options) {
@@ -129,7 +131,8 @@ export function addRun(previous, { at, services, lost = [], packs = null }) {
   // A service not asked in this run stays while some run on the page asked it, in its last state.
   for (const s of old.values()) if (!now.has(s.key) && /[^-]/.test(line(s))) all.push({ ...s, history: `${line(s)}-` });
   all.sort((a, b) => a.country.localeCompare(b.country) || a.key.localeCompare(b.key));
-  return { updated: at, runs, services: all, lost, packs: packs || previous?.packs || null };
+  const times = new Map((previous?.lost || []).map((l) => [`${l.place} ${l.kind}`, l.times || 1]));
+  return { updated: at, runs, services: all, lost: lost.map((l) => ({ ...l, times: (times.get(`${l.place} ${l.kind}`) || 0) + 1 })), packs: packs || previous?.packs || null };
 }
 // Since when a service is in trouble: the time of the first run of its last unbroken row of troubles, null where it is fine.
 export function since(service, runs) {

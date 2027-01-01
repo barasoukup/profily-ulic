@@ -10,7 +10,7 @@
 //   node tools/check_sources.mjs praha brno wien    only these cities or maps; podklad: the base maps, more: the orthophotos,
 //                                                   the cadastres and the address search (check_sources_more.mjs); database: the street database's own
 //   --status=<file>   the status page's data (tools/sources_status.mjs), the runs already in the file kept; the run then fails only on
-//                     what has broken since the one before
+//                     what is down for the second time in a row
 import { register } from "node:module";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -97,9 +97,10 @@ if (wanted("podklad")) {
 }
 
 if (wanted("database")) rows.push(...(await databaseRows(databaseList, keysOf(rows), check, { pause })));
-const bad = rows.filter(isBad), warned = rows.filter((r) => r.state === "varování");
-const table = ["| město | zdroj | stav | poznámka | čas |", "|---|---|---|---|---|", ...rows.map((r) => `| ${[r.city, r.name, r.state, r.note, r.time].join(" | ")} |`)].join("\n");
-const head = (bad.length ? `**Některé zdroje nefungují** (${bad.length} z ${rows.length}).` : `Všechny zdroje odpovídají (${rows.length}).`) + (warned.length ? ` Varování: ${warned.length}.` : "");
+// The street database's own services are not named: the output of a run on GitHub is public.
+const shown = rows.filter((r) => !r.database || !process.env.GITHUB_ACTIONS), bad = shown.filter(isBad), warned = shown.filter((r) => r.state === "varování");
+const table = ["| město | zdroj | stav | poznámka | čas |", "|---|---|---|---|---|", ...shown.map((r) => `| ${[r.city, r.name, r.state, r.note, r.time].join(" | ")} |`)].join("\n");
+const head = (bad.length ? `**Některé zdroje nefungují** (${bad.length} z ${shown.length}).` : `Všechny zdroje odpovídají (${shown.length}).`) + (warned.length ? ` Varování: ${warned.length}.` : "");
 console.log(`${head}\n\n${table}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Kontrola zdrojů dat\n\n${head}\n\n${table}\n`);
 if (statusFile) {
@@ -107,7 +108,7 @@ if (statusFile) {
   const packs = await ownPacks(new URL("osm/", "https://data.streetspace.eu/").href, native).catch((err) => { console.log(`balíky OSM: ${err.message}`); return null; });
   const services = servicesOf(rows), now = addRun(previous, { at: new Date().toISOString(), services, lost: lostRows(rows, services, isBad), packs }), fresh = newTroubles(previous, now);
   fs.writeFileSync(statusFile, JSON.stringify(now));
-  console.log(fresh.length ? `\n**Nově nefunguje:**\n${fresh.map((x) => `- ${x}`).join("\n")}` : "\nOd minulé kontroly se nic nezhoršilo.");
+  console.log(fresh.length ? `\n**Nefunguje už podruhé za sebou:**\n${fresh.map((x) => `- ${x}`).join("\n")}` : "\nNic nového nefunguje dvakrát za sebou.");
   process.exit(fresh.length ? 1 : 0);
 }
 process.exit(bad.length ? 1 : 0);

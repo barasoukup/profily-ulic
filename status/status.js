@@ -107,10 +107,11 @@ async function tryAll() {
   $("said").replaceChildren(el("p", {}, `Ověřuji: 0 z ${list.length}`));
   const next = async () => { for (let s = queue.shift(); s; s = queue.shift()) { mine.set(s.key, await tryOne(s)); $("said").replaceChildren(el("p", {}, `Ověřuji: ${++done} z ${list.length}`)); } };
   await Promise.all(Array.from({ length: 10 }, next));
-  const wrong = list.filter((s) => mine.get(s.key) !== "ok"), better = list.filter((s) => s.state !== "ok" && mine.get(s.key) === "ok"), worse = wrong.filter((s) => s.state === "ok");
+  const wrong = list.filter((s) => mine.get(s.key) !== "ok"), better = list.filter((s) => s.state !== "ok" && mine.get(s.key) === "ok"), ours = wrong.filter((s) => s.state === "ok" && mine.get(s.key) === "cors"), worse = wrong.filter((s) => s.state === "ok" && !ours.includes(s));
   $("said").replaceChildren(el("p", {}, `Z tohoto prohlížeče teď funguje ${list.length - wrong.length} z ${many(list.length, "služby", "služeb", "služeb")}.`),
     ...(better.length ? [el("p", {}, `Odsud fungují, i když je kontrola hlásí: ${better.map((s) => s.host).join(", ")}`)] : []),
     ...(worse.length ? [el("p", { className: "s-down" }, `Nově nefungují: ${worse.map((s) => `${s.host} (${WORDS[mine.get(s.key)]})`).join(", ")}`)] : []),
+    ...(ours.length ? [el("p", { className: "soft" }, `Čtení z prohlížeče povolují jen webu streetspace.eu, tady proto ověřit nejdou: ${ours.map((s) => s.host).join(", ")}`)] : []),
     ...(data.services.length > list.length ? [el("p", { className: "soft" }, `${many(data.services.length - list.length, "služba", "služby", "služeb")} se odsud ověřit nedá (potřebuje klíč nebo jiný druh dotazu).`)] : []));
   $("try").disabled = false;
   draw();

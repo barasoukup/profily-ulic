@@ -1,0 +1,11 @@
+# The door of the sources' check (admin/check.js): wrangler deploy --config check.toml. The secret CHECK_TOKEN, at least 32 characters.
+name = "profily-ulic-check"
+main = "check.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "profily-ulic-log"
+database_id = "6674c597-2e83-4a25-aa8c-e65d7db75ed9"
