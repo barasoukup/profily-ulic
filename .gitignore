@@ -34,6 +34,7 @@ evaluation/*/data/
 
 # The status page's data for a look at it here (tools/check_sources.mjs --status=status/sources.json); the site's are on R2
 status/sources.json
+status/stats.json
 
 # Certificates joined for one run of tools/check_sources.mjs
 tools/.ca-check.pem
