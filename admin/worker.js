@@ -2,13 +2,13 @@
 // the e-mail and a code and remembers the browser for a month. Access stands before the Worker; the Worker proves its signature
 // again, so that a switched-off or a loosened Access opens nothing, and lets in only the address in the secret ADMIN_EMAIL.
 //   GET /              the pages of status/ (the binding ASSETS, run_worker_first in wrangler.toml)
-//   GET /stats.json    the numbers of logging/stats.mjs from the log's database, kept for STATS_HOURS (the free D1 counts rows read)
+//   GET /stats.json    the numbers of logging/stats.mjs from the log's database, kept for STATS_HOURS (the free D1 gives 5 million rows read a day, one count takes most of a million)
 //   GET /sources.json  the last result of the sources' check (brought by check.js)
 // ACCESS_TEAM (https://<team>.cloudflareaccess.com) and ACCESS_AUD (the application's tag) are in wrangler.toml; neither is a secret.
 import { statsOf } from "../logging/stats.mjs";
 import { SAFE, answer, json, stored, store } from "./shared.js";
 
-const STATS_HOURS = 12, KEYS_MS = 36e5;
+const STATS_HOURS = 24, KEYS_MS = 36e5;
 let keys = null; // { at, team, list }: Access's public keys, asked anew after an hour or for a key not among them
 
 async function keyOf(team, kid, now) {

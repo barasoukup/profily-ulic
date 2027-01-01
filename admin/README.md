@@ -3,7 +3,7 @@
 Stav zdrojů a statistiky (`status/`) na Cloudflaru za přihlášením Cloudflare Access: e-mail, kód a prohlížeč si přihlášení
 pamatuje měsíc (Bára 1. 1. 2027). Dva Workery nad databází záznamu řezů (`logging/`):
 
-- `worker.js` (`wrangler.toml`): stránky, `/stats.json` (souhrny `logging/stats.mjs`, nejvýš 12 hodin staré) a `/sources.json`. Podpis
+- `worker.js` (`wrangler.toml`): stránky, `/stats.json` (souhrny `logging/stats.mjs`, nejvýš den staré) a `/sources.json`. Podpis
   Accessu ověřuje i sám a pustí jen adresu v `ADMIN_EMAIL`; bez nastavení nepustí nikoho.
 - `check.js` (`check.toml`): dveře pro kontrolu zdrojů (`.github/workflows/zdroje.yml`) s tajným `CHECK_TOKEN`: vydá seznam služeb
   Databáze a dřívější běhy, převezme nový výsledek.
