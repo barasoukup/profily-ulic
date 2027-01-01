@@ -96,6 +96,22 @@ export function kerbsOnImage(st, o, road, mapRuns = [], edges = []) {
   return { ...k, lim, cols, image: k.why.A !== "osm" || k.why.B !== "osm" };
 }
 
+// Whether the model's roadway (A to B) is narrower than any while one surface goes on between the two edges the image shows (k):
+// Flugplatzstrasse in Bern, 2.4 m up to a painted line, 4.8 m between the edges of the asphalt (the street database 1. 1. 2027).
+// Only on that proof: in Brno the model is the better of the two elsewhere. The opposite (the model wider by what looks like
+// grass) was tried and is no proof: treetops and shadows over the roadway look the same (docs/orthophoto.md).
+// ?off=modelproof: the model's.
+const PROOF = { narrow: 3, max: 8, one: 0.8 }; // m, m: the image's roadway at most; the share of its columns that look like the roadway
+export function modelTooNarrow(k, A, B, axis) {
+  const c = k.cols, width = k.B - k.A;
+  if (P.off?.has("modelproof") || !c || k.why.A !== "hrana" || k.why.B !== "hrana") return false;
+  if (B - A >= PROOF.narrow || width < PROOF.narrow || width > PROOF.max || k.A > A || k.B < B) return false;
+  const ref = roadRef(c, axis);
+  let n = 0, like = 0;
+  for (let i = Math.max(0, c.ti(k.A)); i < Math.min(c.nt, c.ti(k.B)); i++) if (c.seen[i] >= 0.5) { n++; if (roadLike(c, ref, i)) like++; }
+  return n > 0 && like / n >= PROOF.one;
+}
+
 // The roadway the tags need (Bára's check of 2. 12. 2026: Eisenhowerstraße in Wels, three lanes of 2.27 m between kerbs
 // 8.8 m apart, the model's kerbs stopping at the shadow of a house; Kent Terrace in Wellington, a mapped walking area cut
 // the model's kerb short): the lanes OSM tags (lanes=N) at LANE_FIT each plus the parking and cycle lanes it tags

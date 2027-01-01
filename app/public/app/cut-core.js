@@ -552,6 +552,11 @@ function signsOf(cx) {
   Object.assign(cx, { atSigns, signTags });
 }
 
+// Where the estimate's kerbs of the clicked carriageway come from, by the side of the cut (its left is B): "edge" an edge the photo
+// shows, "line" a painted edge line, "model" read on the photo by the kerb model, "map" a line of a map, "osm" nobody saw it: OSM's
+// width, lanes or tracks (the street database, 1. 1. 2027: a width from OSM must not pass for a measured one). None for a path.
+const kerbsFrom = ({ kerbs }) => (kerbs?.from ? { kerbs: { left: kerbs.from.B, right: kerbs.from.A } } : {});
+
 // The cut as it is kept (state.cut, a saved file, a link): its place and turn, its street, reach and ends, and what the
 // export credits beyond the city's own data (city.js creditLines).
 function cutRecord(cx) {
@@ -565,7 +570,7 @@ function cutRecord(cx) {
   if (cx.parcels?.ended && cx.parcels.credit) cut.sources.parcels = cx.parcels.credit;
   // The profile is the estimate (no map surface at the axis): the three lines of data (the note, the Stav's, the footer's)
   // name its sources, not the city's map that stands beside it (Fable 1. 12. 2026: New York, Kolín).
-  if (cx.orthoOsm) cut.sources.estimate = { image: !!cx.orthoOsm.image, houses: cx.orthoOsm.houses?.length ? cx.orthoOsm.houses : ["OSM"] };
+  if (cx.orthoOsm) cut.sources.estimate = { image: !!cx.orthoOsm.image, houses: cx.orthoOsm.houses?.length ? cx.orthoOsm.houses : ["OSM"], ...kerbsFrom(cx.orthoOsm) };
   // The log of cuts (log.js): the cut exactly, and how it came (a click, a moved cut, a link).
   cx.logCut = {
     detail: keepWay ? "move" : bearing !== null ? "link" : "click", city: city.id, country: city.country, street: name, highway: near.way.tags.highway,

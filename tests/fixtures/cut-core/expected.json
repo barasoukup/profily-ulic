@@ -92,7 +92,11 @@
       "image": true,
       "houses": [
        "OSM"
-      ]
+      ],
+      "kerbs": {
+       "left": "model",
+       "right": "model"
+      }
      }
     },
     "note": ""

@@ -6,7 +6,7 @@ import { offDecks } from "./bridges.js";
 import { TRACK_HALF, heavyRail, railHalf, railTracks } from "./rail.js";
 import { ONEWAY, OSM_CYCLEWAY, OSM_SHARED, OSM_SIDEWALK, PATH_WAYS, STREET, num, osmRoad, partnerOf, withRails } from "./road-tags.js";
 import { P } from "./settings.js";
-import { LANE_FIT, fitLanes, kerbsOnImage } from "./kerbs.js";
+import { LANE_FIT, fitLanes, kerbsOnImage, modelTooNarrow } from "./kerbs.js";
 import { ALONG, GREEN_AREA } from "./measures.js";
 import { houseSources } from "./estimate-info.js";
 import { DECK_MIN, findSideEnds, capAtDecks, addRailBeds } from "./polys-ends.js";
@@ -132,6 +132,9 @@ const BETWEEN = 1;
 const roomBeside = (w, o) => !P.off?.has("duallanes") && [...o.ways, o.own].every((x) => x === w || x.tags.railway || x.tags.highway === "service" || !STREET.test(x.tags.highway || "")
   || !sameLevel(x, o) || Math.abs(x.t - w.t) >= ((osmRoad(x).lanes + osmRoad(w).lanes) * LANE_FIT) / 2 + BETWEEN);
 
+// What the kerb search says of a kerb (kerbs.js why), as the cut keeps it (cut.sources.estimate.kerbs).
+const KERB_FROM = { hrana: "edge", "čára": "line", mapa: "map", ai: "model", osm: "osm" };
+
 // The kerbs of the clicked carriageway (read on the image, or the model's, within OSM's limits) and of the other carriageway
 // of the street. false: no kerbs to make a street of.
 function findKerbs(cx) {
@@ -140,12 +143,15 @@ function findKerbs(cx) {
   const byAi = ai?.(o.own.t);
   if (byAi) {
     const A = Math.max(byAi.A, k.lim?.A ?? -Infinity), B = Math.min(byAi.B, k.lim?.B ?? Infinity);
-    if (B - A >= 2 && A < o.own.t && o.own.t < B && !tooNarrow(B - A, o.own.tags, k)) { k.A = A; k.B = B; k.why = { A: "ai", B: "ai" }; k.image = true; }
+    if (B - A >= 2 && A < o.own.t && o.own.t < B && !tooNarrow(B - A, o.own.tags, k) && !modelTooNarrow(k, A, B, o.own.t)) { k.A = A; k.B = B; k.why = { A: "ai", B: "ai" }; k.image = true; }
   }
   if (!Number.isFinite(k.A) || !Number.isFinite(k.B) || k.B - k.A < 2) return false;
+  const read = { A: k.A, B: k.B };
   fitLanes(k, { road, o, axis: o.own.t, aiRaw: byAi, mapBound: mapRuns.length > 0, divided: !!pair && roomBeside(o.own, o) });
   // No kerb across a track: with trams in the roadway it reaches at least as far as withRails says.
   if (road.embeddedOnly) { k.A = Math.min(k.A, o.own.t - road.reach.A); k.B = Math.max(k.B, o.own.t + road.reach.B); }
+  // Where each kerb comes from, for who reads the cut: one moved by OSM's lanes or tracks was not seen where it is drawn.
+  k.from = Object.fromEntries(["A", "B"].map((s) => [s, Math.abs(k[s] - read[s]) > 0.05 ? "osm" : KERB_FROM[k.why[s]]]));
   // The other carriageway, its side (pSide) and the clicked one's kerb towards it.
   let k2 = null, road2 = null, pSide = null;
   if (pair) {
@@ -324,7 +330,7 @@ function finishPolys(cx) {
   // Whether a line of the town's map decided a kerb or a sidewalk's edge (the credits).
   polys.edges = !!cx.edgeUsed;
   polys.widthFrom = road.from;
-  polys.kerbs = { A: k.A, B: k.B, why: k.why, ...(k2 && { pair: { A: k2.A, B: k2.B, why: k2.why } }) };
+  polys.kerbs = { A: k.A, B: k.B, why: k.why, from: k.from, ...(k2 && { pair: { A: k2.A, B: k2.B, why: k2.why } }) };
   // Whether the orthophoto decided anything (a kerb found on it); else the kerbs are OSM's (the status says so).
   polys.image = k.image;
   // Where the houses come from (the note under the street's name, estimateNote): the facades' sources, else those of

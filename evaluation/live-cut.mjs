@@ -67,6 +67,8 @@ if (process.argv.includes("--items")) {
   process.stdout.write(`${JSON.stringify({ name: done.cut?.name, sources: done.cut?.sources, items: items.map((i) => (typeof i === "string" ? i : i.kind || i.type)).sort(),
     houses: ["left", "right"].map((k) => { const h = e[`${k}Info`] || {}; return `${h.levels ?? "?"} NP ${h.built ?? ""} ${h.type ?? ""}`.trim(); }) })}\n`);
 }
+// --kerbs: where the estimate has the kerbs (m from the centre) and what each comes from.
+if (process.argv.includes("--kerbs")) process.stdout.write(`${JSON.stringify(done.eval?.kerbs)}\n`);
 // --ways: the OSM ways the cut crosses within 30 m, from the left: metres from its centre, the angle to the street, the tags.
 if (process.argv.includes("--ways") && done.cut) {
   const { lat: y0, lon: x0, bearing: b } = done.cut, kx = 111320 * Math.cos((y0 * Math.PI) / 180), rad = (b * Math.PI) / 180, found = [];

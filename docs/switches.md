@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (179)
+## Opravy (výchozí zapnuto) (180)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -104,6 +104,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=medianpark` | zapnuto | Stání, které má OSM u jednosměrné vozovky na straně středního pásu nebo trati, se kreslí i u odhadnutého pásu (Brusel, Avenue de Jette). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=mediantrack` | zapnuto | Cyklostezka OSM vedená odhadnutým středním pásem se do něj vyřízne (Barcelona, Eduard Maristany). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=mediantree` | zapnuto | Strom na dělicím pásu (od 0,9 m) stojí na něm, dřív se vynechal. | 2026-12-17 | `evaluation/australia/REPORT.md` |
+| `?off=modelproof` | zapnuto | Obruby modelu do 3 m od sebe neplatí, když je mezi oběma hranami na snímku (3–8 m) jeden povrch: vezmou se hrany (Bern, Flugplatzstrasse: 2,4 m, na snímku 4,8 m). | 2027-01-01 | `docs/orthophoto.md` |
 | `?off=narrowlane` | zapnuto | Zbytek vozovky pod 1,5 m není jízdní pruh: u kolejí, po kterých se v tom směru jinak nejede, se jede po nich (tramvaj v pruhu), jinak je od 1 m krajnice a užší se přidá k sousedovi (Brno, Merhautova; Berlín, Julie-Wolfthorn-Straße). | 2026-12-08 | `docs/profile-derivation.md` |
 | `?off=narrowmodel` | zapnuto | Vozovka z modelu užší než 4 m na obousměrné ulici, kde OSM počítá dva pruhy a víc a obruby z ortofota jsou od sebe aspoň 5 m, neplatí: vezmou se obruby z ortofota (Ferrara, Via Bacchelli: 3,8 m, na snímku asi 9 m). | 2026-12-22 | `docs/profile-derivation.md` |
 | `?off=nearaxis` | zapnuto | Cesta, kterou řez protíná víckrát (smyčka), má osu v průsečíku nejblíž středu řezu, ne v prvním (Braga: profil vyšel prázdný). | 2026-12-31 | `docs/profile-derivation.md` |

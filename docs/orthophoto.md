@@ -42,6 +42,13 @@ Pruhy z ortofota a záložní odhad z ortofota a OSM.
   lepší než samotné OSM (obruba do 0,5 m 39–49 % proti 26–35 %), ale zůstává hrubým odhadem. Rozlišení 20 cm stačí.
 - Bára: použít jako záložní případ, když technická mapa chybí. `app/public/ortho-osm.js`, zapojené v `app/cut.js`, když
   `deriveProfile` vrátí odhad z OSM (`estimate`). Plochy jsou označené jako odhad. Popis v `docs/profile-derivation.md` (bod 11a).
+- **Původ obrubníku** (Bára 1. 1. 2027 přes Databázi ulic): řez nese `cut.sources.estimate.kerbs = { left, right }`, kde je `edge` (hrana na
+  snímku), `line` (krajní čára na snímku), `model` (přečetl ho model ze snímku), `map` (čára mapy) nebo `osm` (nikdo ho neviděl: šířka z OSM,
+  nebo ho posunuly pruhy či koleje z OSM). Platí pro vozovku, na kterou se kliklo; stezky a profily z mapy povrchů pole nemají.
+- **Model užší než pruh** (`?off=modelproof`): vozovka modelu do 3 m neplatí, když je mezi oběma hranami na snímku (3–8 m) jeden povrch (Bern,
+  Flugplatzstrasse 2,4 → 4,8 m). Opačné pravidlo (model o 2 m a víc širší, navíc je tráva nebo jiný povrch) se zkusilo a zahodilo: koruny a
+  stíny nad vozovkou vypadají stejně (Via Gandino v Boloni by měla 2,1 m, Via Aosta v Turíně končila o stín). V Brně je model jinak lepší než
+  hrany: kde je o 1,5 m širší, má chybu šířky v průměru 2,8 m, hrany 4,2 m.
 - Pro rozšíření do ciziny: nejdřív hledat místní mapy povrchů (NL BGT, Vídeň FMZK…), tohle je až záloha.
 - Dlaždice OSM (Bára 15. 11. 2026): všechny budovy (ne jen s výškou; v ČR dál primárně RÚIAN, OSM navíc pro zahraničí),
   zeleň, voda, zahrádky, hřbitovy, obruby `barrier=kerb`, `area:highway`, u budov rok a střecha. Změřeno na celé ČR:
