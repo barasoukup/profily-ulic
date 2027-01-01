@@ -200,7 +200,7 @@
    "title": "Bezejmenná ulice",
    "parts": "paved_area 5 · sidewalk 1.5 · paved_area 5",
    "hash": {
-    "status": "108c78d1b8",
+    "status": "9af44df8e1",
     "statusClass": "ae33bf4307",
     "title": "c3b24972bb",
     "city": "58ea47d274",
@@ -455,7 +455,7 @@
    "title": "Bezejmenná ulice",
    "parts": "green 16.05 · sidewalk 2 · paved_area 10.8",
    "hash": {
-    "status": "9b4f5f4278",
+    "status": "bdd1daa16b",
     "statusClass": "146748b081",
     "title": "c3b24972bb",
     "city": "529315937f",
@@ -522,16 +522,16 @@
    "lon": 4.831201,
    "country": "FR",
    "title": "Bezejmenná ulice",
-   "parts": "sidewalk 2",
+   "parts": "paved_area 3.04 · tree_row 1.5 · paved_area 5.11 · tree_row 1.5 · paved_area 0.92 · tree_row 1.5 · paved_area 3.19 · sidewalk 2 · paved_area 2.43 · tree_row 1.5 · paved_area 6.13 · tree_row 1.7 · tree_row 1.5 · paved_area 4.82 · tree_row 1.5 · paved_area 0.72",
    "hash": {
-    "status": "108c78d1b8",
+    "status": "9af44df8e1",
     "statusClass": "ae33bf4307",
     "title": "c3b24972bb",
     "city": "e64b9ecad7",
-    "cut": "c2b7970a16",
-    "existing": "036c24fb5f",
+    "cut": "1d10ea71d0",
+    "existing": "b81d4e11cb",
     "credits": "f6015037e4",
-    "misses": "97d170e155",
+    "misses": "fe60807bf4",
     "failed": null,
     "errors": "97d170e155"
    }
@@ -639,7 +639,7 @@
    "title": "Bezejmenná ulice",
    "parts": "green 5 · sidewalk 2",
    "hash": {
-    "status": "8acacb0fd3",
+    "status": "9af44df8e1",
     "statusClass": "ae33bf4307",
     "title": "c3b24972bb",
     "city": "c091e4aa5a",
@@ -915,7 +915,7 @@
    "title": "Pelikanova pot na Stari Grad",
    "parts": "green 5 · sidewalk 2 · green 5",
    "hash": {
-    "status": "108c78d1b8",
+    "status": "9af44df8e1",
     "statusClass": "ae33bf4307",
     "title": "8121686c91",
     "city": "5a7ef0f37a",

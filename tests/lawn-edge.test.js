@@ -11,10 +11,10 @@ const ring = (a, b) => [[a, -60], [b, -60], [b, 60], [a, 60], [a, -60]];
 const box = (code, a, b) => ({ code, label: "", bbox: [a, -60, b, 60], rings: [ring(a, b)] });
 
 // The right side of a 6 m roadway with a lawn from its kerb: [what is drawn beyond the roadway, the edge].
-function side({ fence = null, wood = null, beyond = null } = {}) {
+function side({ fence = null, wood = null, land = { natural: "wood" }, beyond = null } = {}) {
   const elements = [{ type: "way", id: 1, tags: { highway: "residential" }, geometry: [ll(0, -60), ll(0, 60)] }];
   if (fence) elements.push({ type: "way", id: 2, tags: { barrier: "fence" }, geometry: [ll(3 + fence, -60), ll(3 + fence, 60)] });
-  if (wood !== null) elements.push({ type: "area", id: 3, tags: { natural: "wood" }, geometry: ring(3 + wood, 45).map(([x, y]) => ll(x, y)) });
+  if (wood !== null) elements.push({ type: "area", id: 3, tags: land, geometry: ring(3 + wood, 45).map(([x, y]) => ll(x, y)) });
   const p = deriveProfile({ center: [0, 0], dir, half: 40, polys: [box(701, -3, 3), ...(beyond ? [box(401, 3, 3 + beyond[1]), box(beyond[0], 3 + beyond[1], 45)] : [box(401, 3, 45)])], osm: { elements }, frame, way: elements[0], noParkGuess: true });
   return [p.segments.filter((s) => s.type === "green").map((s) => Math.round(s.width * 5) / 5), p.edges.right];
 }
@@ -39,6 +39,16 @@ test("a lawn goes up to a wood, a field, a garden or water within the reach, a f
   assert.deepEqual(side({ beyond: [100, 12] }), [[12], "green"]);
   assert.deepEqual(side({ beyond: [300, 12] }), [[12], "garden"]);
   assert.deepEqual(side({ beyond: [501, 12] }), [[12], "water"]);
+});
+
+test("other land of OSM that ends the street's space: a field, water, allotments, a pitch; a residential zone does not", () => {
+  const upTo = (land) => side({ wood: 12, land });
+  assert.deepEqual(upTo({ landuse: "farmland" }), [[12], "green"]);
+  assert.deepEqual(upTo({ natural: "water" }), [[12], "water"]);
+  assert.deepEqual(upTo({ landuse: "allotments" }), [[12], "garden"]);
+  assert.deepEqual(upTo({ leisure: "pitch" }), [[12], "open"]);
+  assert.deepEqual(side({ wood: 10, land: { natural: "water" }, beyond: [501, 12] }), [[12], "water"]); // the map's river is the more exact one
+  assert.deepEqual(upTo({ landuse: "residential" }), [[5], "green"]);
 });
 
 test("?off=lawnaround: the profile ends where the lawn begins", () => {

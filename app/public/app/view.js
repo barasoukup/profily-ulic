@@ -2,7 +2,7 @@
 // of the rules and the width check.
 import { TYPES, partLabel, TRAM_BEDS, HDV_UNDER, underSize } from "../types.js";
 import { loadSigns, buildSvg, mountEditor, totalWidth, underDepth } from "../profile.js";
-import { shares, surfaces } from "../shares.js";
+import { shares, streetParts, surfaces } from "../shares.js";
 import { checkRules, checkUnder, checkTrees } from "../rules.js";
 import { city } from "../city.js";
 import { cutDataParts, dataText } from "../data.js";
@@ -144,6 +144,8 @@ function renderShares() {
   shareBars(box, tr("app.shareStreetSpace"), shares, ["auta", "mhd", "cyclists"], tr("app.sharedLanesPathsCount"));
   // How much of it lets the rain in (Magdalena, 13. 11. 2026), by the parts' surfaces.
   shareBars(box, tr("app.streetSurface"), surfaces, ["nepropustne"]);
+  const shown = state.mode === "compare" ? [state.existing, state.proposal] : [current()];
+  if (shown.some((p) => streetParts(p).length < p.segments.length)) box.append(Object.assign(document.createElement("div"), { className: "share-note", textContent: tr("app.outerLawnNotCounted") }));
 }
 // One bar per profile (Stav and Návrh in Porovnat) of the groups of fn (shares.js), with the groups' metres and per
 // cent, in Porovnat with the share before; dark: groups with white figures.

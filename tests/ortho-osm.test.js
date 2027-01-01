@@ -71,6 +71,18 @@ test("ortofoto a OSM: řez pěšinou má i okolí: dům na jedné straně, 5 m n
   try { assert.equal(read(), null); } finally { P.off = null; }
 });
 
+test("a path inside a cemetery has it around as greenery; across a square wider than 12 m the paving goes up to the house", () => {
+  const path = { type: "way", id: 1, tags: { highway: "footway" }, geometry: [ll(0, -60), ll(0, 60)] };
+  const box = (x0, x1, tags, id) => ({ type: "area", id, tags, geometry: [ll(x0, -60), ll(x1, -60), ll(x1, 60), ll(x0, 60), ll(x0, -60)] });
+  const read = (...areas) => orthoOsmPolys({ osm: { elements: [path, ...areas] }, frame, dir, way: path, st: image() });
+  const grave = read(box(-50, 50, { landuse: "cemetery" }, 2));
+  assert.ok(grave.some((p) => p.code === 401) && !grave.some((p) => p.code === 300));
+  assert.equal(grave.path, true);
+  assert.ok(read(box(5, 50, { landuse: "cemetery" }, 2)).some((p) => p.code === 300)); // beside the path it ends the profile
+  const wide = read(box(17, 30, { building: "yes" }, 3)).filter((p) => p.code === 1003);
+  assert.ok(wide.some((p) => Math.abs(p.bbox[2] - p.bbox[0] - 16) < 0.1), JSON.stringify(wide.map((p) => p.bbox)));
+});
+
 test("ortofoto a OSM: bez snímku, s prázdným nebo bílým snímkem obruby podle OSM a image false; se snímkem true", () => {
   const blank = image(0, 0), white = image(0, 0);
   for (let q = 0; q < white.L.length; q++) white.L[q] = 255;

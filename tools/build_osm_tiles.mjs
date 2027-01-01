@@ -36,10 +36,18 @@ const ROADS = new Set(["motorway", "trunk", "primary", "secondary", "tertiary", 
   "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link", "busway", "road"]);
 const CELL = 0.0004, ROAD_NEAR = 1; // cells of about 30 × 45 m; a path counts as near within one cell of a road
 const cell = (x, y) => Math.floor(x / CELL) * 1e6 + Math.floor(y / CELL);
-const roadCells = new Set();
-const nearRoad = (coords, near = ROAD_NEAR) => coords.some(([x, y]) => {
-  for (let dx = -near; dx <= near; dx++) for (let dy = -near; dy <= near; dy++) if (roadCells.has(cell(x + dx * CELL, y + dy * CELL))) return true;
+const roadCells = new Set(), townCells = new Set(); // townCells: the cells of the streets of a town or a village (TOWN)
+const TOWN = new Set(["residential", "living_street", "pedestrian"]);
+const nearRoad = (coords, near = ROAD_NEAR, cells = roadCells) => coords.some(([x, y]) => {
+  for (let dx = -near; dx <= near; dx++) for (let dy = -near; dy <= near; dy++) if (cells.has(cell(x + dx * CELL, y + dy * CELL))) return true;
   return false;
+});
+// Whether an edge of a ring in a tile's box comes near a road of cells (sampled every ~20 m; a side of the box is the cut, no edge).
+const edgeNear = (cells, ring, [x0, y0, x1, y1]) => ring.some((a, i) => {
+  const b = ring[(i + 1) % ring.length];
+  if ((a[0] === b[0] && (a[0] === x0 || a[0] === x1)) || (a[1] === b[1] && (a[1] === y0 || a[1] === y1))) return false;
+  const n = Math.max(1, Math.ceil(Math.hypot((b[0] - a[0]) * 71000, (b[1] - a[1]) * 111000) / 20));
+  return Array.from({ length: n + 1 }, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]).some((p) => nearRoad([p], ROAD_NEAR, cells));
 });
 // Buildings with no height or floors only near a road (within two cells, 60–90 m: a cut reaches 40 m from its street).
 const BUILDING_NEAR = 2;
@@ -48,6 +56,10 @@ const hasLevels = (t) => t["building:levels"] !== undefined || t.height !== unde
 // Water and plots that end a profile, cut alike.
 const WATER = (t) => t.natural === "water" || t.water !== undefined || ["reservoir", "basin", "allotments", "cemetery"].includes(t.landuse) || t.waterway === "riverbank";
 const GREEN = (t) => ["grass", "meadow", "village_green", "flowerbed", "forest", "orchard", "recreation_ground"].includes(t.landuse) || ["park", "garden"].includes(t.leisure) || ["grass", "grassland", "scrub", "wood", "heath"].includes(t.natural);
+// Land whose edge ends the space of a street (Bára 1. 1. 2027; app/public/ortho/osm-along.js edgeLand), cut alike; only its kind is
+// kept (no name), as nothing else of it is read.
+const EDGE_LAND = (t) => ["farmland", "vineyard", "plant_nursery", "greenhouse_horticulture", "railway", "quarry"].includes(t.landuse)
+  || ["pitch", "playground", "golf_course"].includes(t.leisure) || ["wetland", "beach", "sand", "bare_rock"].includes(t.natural);
 // Walking areas (Bára 2. 12. 2026): a pedestrian area or a paved square is kept only near a road (as a building without floors);
 // the footpaths mapped as areas in parks and woods are no part of a street.
 const WALK_AREA = (t) => t.highway === "pedestrian" || t.highway === "footway" || t.place === "square";
@@ -104,7 +116,7 @@ for (const src of sources.filter((f) => /_ways\.geojsonl$/.test(f))) {
     for (const c of g.type === "LineString" ? [g.coordinates] : g.coordinates) {
       for (let i = 0; i < c.length - 1; i++) {
         const [ax, ay] = c[i], [bx, by] = c[i + 1], n = Math.max(1, Math.ceil(Math.hypot((bx - ax) * 71000, (by - ay) * 111000) / 10));
-        for (let k = 0; k <= n; k++) { const x = ax + ((bx - ax) * k) / n, y = ay + ((by - ay) * k) / n; roadCells.add(cell(x, y)); roadTiles.add(tileOf(x, y).join("_")); }
+        for (let k = 0; k <= n; k++) { const x = ax + ((bx - ax) * k) / n, y = ay + ((by - ay) * k) / n; roadCells.add(cell(x, y)); if (TOWN.has(f.properties.highway)) townCells.add(cell(x, y)); roadTiles.add(tileOf(x, y).join("_")); }
       }
     }
   }
@@ -128,7 +140,7 @@ for (const src of sources) {
     if (building && (Number(all.layer) < 0 || Number(all.level) < 0 || ["underground", "underwater"].includes(all.location) || all.building === "underground")) continue;
     if (!building && WALK_AREA(all) && (g.type === "Polygon" || g.type === "MultiPolygon")
       && !nearRoad(g.type === "Polygon" ? g.coordinates[0] : g.coordinates.flatMap((pl) => pl[0]), WALK_NEAR)) continue;
-    const green = !building && (g.type === "Polygon" || g.type === "MultiPolygon") && (GREEN(all) || WATER(all));
+    const green = !building && (g.type === "Polygon" || g.type === "MultiPolygon") && (GREEN(all) || WATER(all) || EDGE_LAND(all));
     // The deck of a bridge (Bára 26. 11. 2026: a street on a bridge ends at its edge): cut by the road tiles like green.
     if (!building && !green && (g.type === "Polygon" || g.type === "MultiPolygon") && BRIDGE_AREA(all)) {
       const id = Number(p.osm_way_id || p.osm_id);
@@ -160,7 +172,7 @@ for (const src of sources) {
         }
       }
     } else if (green) {
-      const id = Number(p.osm_way_id || p.osm_id), tags = Object.fromEntries(Object.entries(all).filter(([k]) => /^(landuse|leisure|natural|water|waterway|name|barrier)$/.test(k)));
+      const id = Number(p.osm_way_id || p.osm_id), edgeOnly = !GREEN(all) && !WATER(all), keys = !edgeOnly ? /^(landuse|leisure|natural|water|waterway|name|barrier)$/ : /^(landuse|leisure|natural)$/, tags = Object.fromEntries(Object.entries(all).filter(([k]) => keys.test(k)));
       for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) {
         // The box of the ring by a loop: a spread of a big wood or lake (over ~125 000 points) overflows the stack.
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -171,7 +183,9 @@ for (const src of sources) {
           if (!roadTiles.has(key)) continue;
           const box = [ix * TILE, iy * TILE, (ix + 1) * TILE, (iy + 1) * TILE];
           const outer = clipRing(poly[0], box);
-          if (!outer) continue;
+          // Of land that only ends a street its edge is read: a piece with no edge near a road says nothing. Fields lie by every
+          // road of the country (+11 % of a pack): only those by the streets of a town or a village.
+          if (!outer || (edgeOnly && !edgeNear(all.landuse === "farmland" ? townCells : roadCells, outer, box))) continue;
           const holes = poly.slice(1).map((r) => clipRing(r, box)).filter(Boolean);
           // A hole over the whole tile (a lake in a wood) leaves nothing of the area there.
           if (holes.some((h) => Math.abs(ringArea(h)) >= 0.999 * Math.abs(ringArea(outer)))) continue;

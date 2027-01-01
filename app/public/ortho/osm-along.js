@@ -28,8 +28,14 @@ const GAP_WAY = (t) => !!t.highway && t.service !== "driveway" && !underground(t
 // Water, allotments and cemeteries (kept alike): where a profile ends, as MTVU's water (501) and gardens (300).
 export const WATER = (t) => t.natural === "water" || t.water !== undefined || ["reservoir", "basin", "allotments", "cemetery"].includes(t.landuse) || t.waterway === "riverbank";
 export const GREEN = (t) => ["grass", "meadow", "village_green", "flowerbed", "forest", "orchard", "recreation_ground"].includes(t.landuse) || ["park", "garden"].includes(t.leisure) || ["grass", "grassland", "scrub", "wood", "heath"].includes(t.natural);
-// A wood among them: no lawn of the street, a lawn goes up to it (derive/lawn-edge.js, polys-path.js).
-export const WOOD = (t = {}) => ["wood", "scrub", "heath"].includes(t.natural) || t.landuse === "forest";
+// Land whose edge ends the space of a street (Bára 1. 1. 2027: "až k poli nebo k lesu", "možná jsou ještě další povrchy, které jasně
+// značí konec uličního prostoru"): a lawn goes up to it (derive/lawn-edge.js, polys-path.js). What the profile ends with there, or
+// null. Only land OSM draws by its real edge: a residential or an industrial zone is drawn roughly, often down the middle of a street.
+// tools/build_osm_tiles.mjs (EDGE_LAND) keeps the same kinds.
+const EDGE_GREEN = new Set(["forest", "farmland", "vineyard", "orchard", "plant_nursery", "greenhouse_horticulture"]), EDGE_OPEN = new Set(["railway", "quarry"]);
+export const edgeLand = (t = {}) => (WATER(t) ? (["allotments", "cemetery"].includes(t.landuse) ? "garden" : "water")
+  : EDGE_GREEN.has(t.landuse) || ["wood", "scrub", "heath", "wetland"].includes(t.natural) || t.leisure === "golf_course" ? "green"
+    : EDGE_OPEN.has(t.landuse) || ["pitch", "playground"].includes(t.leisure) || ["beach", "sand", "bare_rock"].includes(t.natural) ? "open" : null);
 // A walking area OSM maps as a polygon (Bára 2. 12. 2026, Wellington: Oriental Parade, Arthur Street): a pedestrian area
 // (highway=pedestrian), a footway mapped as an area, an area:highway of footway or pedestrian, a paved square. Not a crossing
 // or a traffic island (they lie in the roadway), not a path across grass or sand, not under the ground.
@@ -42,11 +48,12 @@ export const WALK_AREA = (t) => (["pedestrian", "footway"].includes(t.highway) |
 // buildings' outlines (in [t, u]), the walking areas' stretches (walks).
 export function osmAlong(elements, tu, wayId, half = 45) {
   const toTU = (g) => g.map((p) => tu(p.lon, p.lat));
-  const buildings = [], ways = [], outlines = [], greens = [], walkAreas = [], houseRings = [], gapWays = [];
+  const buildings = [], ways = [], outlines = [], greens = [], bounds = [], walkAreas = [], houseRings = [], gapWays = [];
   let own = null;
   for (const el of elements || []) {
     const tags = el.tags || {};
     if (!el.geometry) continue;
+    if (el.type === "area" && !tags.building && el.geometry.length > 2 && edgeLand(tags)) bounds.push(el);
     if (el.type === "area" && !tags.building && (GREEN(tags) || WATER(tags))) { greens.push(el); continue; }
     if (el.type === "area" && !tags.building && WALK_AREA(tags)) { walkAreas.push(el); continue; }
     if (el.type === "area" && tags.building && tags.building !== "no" && tags.building !== "roof" && !underground(tags)) {
@@ -125,7 +132,7 @@ export function osmAlong(elements, tu, wayId, half = 45) {
     const xs = rings.flatMap((r) => crossT([...r, r[0]], Infinity).map((x) => x.t)).sort((a, b) => a - b);
     for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] - xs[i] > 0.05) walks.push({ s: xs[i], e: xs[i + 1], tags: el.tags });
   }
-  return { own, buildings, ways, facade, facadeU, facadeFrom, roofWalk, outlines, greens, walks };
+  return { own, buildings, ways, facade, facadeU, facadeFrom, roofWalk, outlines, greens, bounds, walks };
 }
 // A sidewalk OSM maps as its own way under the outline of the first house (Adelaide Road in Wellington, the user test of
 // 2. 12. 2026: a sidewalk of 0.35 m where the street has 3 m): the outline is the roof's with a verandah over the

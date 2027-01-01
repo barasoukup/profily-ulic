@@ -28,10 +28,22 @@ const SHARE_OF = {
   swale: "green", infiltration_trench: "green", retention_basin: "green",
 };
 
-export function shares(profile) {
-  const total = profile.segments.reduce((a, s) => a + s.width, 0) || 1;
+// The lawn beyond the street's last sidewalk, roadway or trees, shown up to a fence or a river, is its surroundings, not its space: it is not
+// shared out (Bára 1. 1. 2027; Gargulákova in Brno: 17 m of lawn made the street 68 % green). Green the user drew there is.
+const outerLawn = (s) => s.type === "green" && s.source !== "user";
+export function streetParts(profile) {
+  const segs = profile.segments;
+  let a = 0, b = segs.length;
+  while (a < b && outerLawn(segs[a])) a++;
+  while (b > a && outerLawn(segs[b - 1])) b--;
+  return a < b ? segs.slice(a, b) : segs;
+}
+
+export const shares = (profile) => shareOut(streetParts(profile));
+function shareOut(segments) {
+  const total = segments.reduce((a, s) => a + s.width, 0) || 1;
   const m = Object.fromEntries(SHARE_GROUPS.map((g) => [g.key, 0]));
-  for (const s of profile.segments) {
+  for (const s of segments) {
     const to = [SHARE_OF[s.type] || "ostatni"].flat();
     for (const k of to) m[k] += s.width / to.length;
   }
@@ -39,10 +51,10 @@ export function shares(profile) {
 }
 
 // What a design changes in the shares, in metres: the groups that gained first, the biggest change first. "Other" (walls,
-// empty places) says nothing to anyone.
+// empty places) says nothing to anyone. Of the whole profile, the lawn at its end too: a roadway taken back for it is a gain.
 export function balance(before, after) {
-  const was = Object.fromEntries(shares(before).map((g) => [g.key, g.m]));
-  return shares(after).map((g) => ({ key: g.key, label: g.label, color: g.color, d: +(g.m - was[g.key]).toFixed(2) }))
+  const was = Object.fromEntries(shareOut(before.segments).map((g) => [g.key, g.m]));
+  return shareOut(after.segments).map((g) => ({ key: g.key, label: g.label, color: g.color, d: +(g.m - was[g.key]).toFixed(2) }))
     .filter((g) => g.key !== "ostatni" && Math.abs(g.d) >= 0.05).sort((a, b) => b.d - a.d);
 }
 
@@ -72,8 +84,8 @@ function surfaceOf(s) {
   return "nepropustne";
 }
 export function surfaces(profile) {
-  const total = profile.segments.reduce((a, s) => a + s.width, 0) || 1;
+  const segments = streetParts(profile), total = segments.reduce((a, s) => a + s.width, 0) || 1;
   const m = Object.fromEntries(SURFACE_GROUPS.map((g) => [g.key, 0]));
-  for (const s of profile.segments) m[surfaceOf(s)] += s.width;
+  for (const s of segments) m[surfaceOf(s)] += s.width;
   return SURFACE_GROUPS.map((g) => ({ ...g, m: +m[g.key].toFixed(2), pct: (100 * m[g.key]) / total }));
 }

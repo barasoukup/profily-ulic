@@ -39,6 +39,9 @@ zahrádky a hřbitovy** se rozřežou po dlaždicích (každá dlaždice má sv�
 vede silnice. Pražský výřez: 88 → 116 MB (+32 %), celá ČR 0,84 → 1,39 GB (domy bez výšky 279 MB, zeleň 236 MB):
 přes limit GitHub Pages 1 GB, proto se čeká na dlaždice na Cloudflare R2 (Bára 15. 11. 2026: zatím nepushovat).
 
+**Plochy, které končí uliční prostor** (Bára 1. 1. 2027): pole, vinice, školky, hřiště, golf, mokřady, pláže, kolejiště a lomy jako zeleň (rozřezané
+po dlaždicích, jen kde vede silnice), jen s druhem, bez jména. Tvar zápisu se nemění.
+
 **Doplňky společné s Databází řešení** (Bára 26. 12. 2026: jeden balík pro obě, „můžeš si o to obohatit Profily“): `tools/build_osm_more.mjs`,
 zapíná se `MORE=1 tools/build_osm_data.sh …` (potřebuje `osmium`); denní workflow OSM tiles je má zapnuté od nasazení této verze. Nové prvky mají vlastní druh (`osmtile.js` `MORE`), `gis.js`
 je dává stranou do `osm.more`, takže z nich dnešní řez nic nečte:

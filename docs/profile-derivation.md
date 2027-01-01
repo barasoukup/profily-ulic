@@ -399,9 +399,14 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
   nespouští. Dřív byla v profilu jen cesta, 1,5–2,5 m. `?off=pathsides`.
 - Ulice na straně bez domu a bez dalšího prvku OSM ukáže také 5 m okolí; dřív končila u vozovky nebo 2 m za ní (`LAST_NONE`,
   pravidlo ze 17. 11. 2026) a široká zpevněná plocha se nekreslila vůbec. Jen se snímkem. `?off=streetaround`.
+- Pěšina přes náměstí: zpevněná plocha až k domům, i širší než 12 m (Lyon). Pěšina uvnitř hřbitova nebo zahrádek je má kolem sebe jako zeleň (Cáchy).
+- Trávník za krajem ulice (za posledním chodníkem, vozovkou nebo stromořadím) se nepočítá do podílu prostoru ani povrchu (`streetParts` v `shares.js`);
+  zeleň přidaná v Návrhu ano.
 - Široký trávník vedle ulice stejně s mapou povrchů i bez ní (`derive/lawn-edge.js`, Bára: „sjednotit chování“): ukáže se celý až k plotu,
-  zdi, lesu, poli, zahradě nebo vodě v dosahu řezu (22 m od osy), jako k domu; bez nich 5 m (`LAWN_AROUND`) a okraj „zeleň“. Les je z OSM, pole, zahrada a voda
-  z mapy povrchů (pole v našich dlaždicích OSM nejsou, v odhadu se jeho hranice nepozná). U samotného lesa (OSM `natural=wood/scrub/heath`,
+  zdi, lesu, poli, zahradě nebo vodě v dosahu řezu (22 m od osy), jako k domu; bez nich 5 m (`LAWN_AROUND`) a okraj „zeleň“. Co ulici končí: z mapy povrchů
+  pole, zahrada a voda, z OSM (`edgeLand` v `ortho/osm-along.js`) les, pole, vinice, sad, školka, voda, zahrádky, hřbitov, hřiště, golf, mokřad,
+  pláž, skála, kolejiště a lom. Obytné a průmyslové zóny ne, jejich okraj je v OSM hrubý. Pole, vinice, školky, hřiště, golf, mokřady, pláže,
+  kolejiště a lomy jsou v dlaždicích až od obnovy po nasazení (1. 1. 2027, `EDGE_LAND` v `tools/build_osm_tiles.mjs`). U samotného lesa (OSM `natural=wood/scrub/heath`,
   `landuse=forest`) a pole platí plot jen do 5 m (Bedľová v Bratislavě). Dřív profil končil tam, kde trávník začíná, a plot platil jen do 5 m.
   `?off=lawnaround`.
 - Měření: z 673 řezů se změnilo 305, u 12 i něco jiného než okolí (řezy na konci cesty, autobusový pruh, zpřesněný okraj). Regrese Praha

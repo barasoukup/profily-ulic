@@ -11,7 +11,7 @@
 // facade.js (the ends), estimate-info.js (the notes), measures.js (the metres the rules share), settings.js (P);
 // this file only names what the app imports.
 
-export { BUILDING_U, WATER, GREEN, WOOD, osmAlong, onBridge } from "./ortho/osm-along.js";
+export { BUILDING_U, WATER, GREEN, edgeLand, osmAlong, onBridge } from "./ortho/osm-along.js";
 export { deckSpans, deckAt, offDecks, bridgeWalks, bridgeRailings } from "./ortho/bridges.js";
 export { heavyRail } from "./ortho/rail.js";
 export { PATH_WAYS, pathWidth, taggedPathWidth, laneWidth, parkingOrient, osmRoad, withRails, limits, partnerOf } from "./ortho/road-tags.js";

@@ -5,7 +5,6 @@
 import { OSM_SHARED, num, osmRoad, pathWidth } from "./road-tags.js";
 import { kerbsOnImage } from "./kerbs.js";
 import { inside } from "../derive/geometry.js";
-import { WOOD } from "./osm-along.js";
 import { HOUSE } from "./measures.js";
 import { P } from "./settings.js";
 
@@ -24,17 +23,17 @@ export function pathKerbs(cx) {
 // The code and the label of the path's own surface.
 export const pathSurface = (t) => (t.highway === "cycleway" && !OSM_SHARED(t) ? [703, "cyklostezka (OSM)"] : [702, "cesta pro chodce (OSM)"]);
 
-// Where a wood of OSM begins on a soft side (a lawn goes up to it, as on a surface map: derive/lawn-edge.js), at most WOOD_REACH from
-// the axis; null: none, or the wood begins at the kerb.
-const WOOD_REACH = 22, WOOD_MIN = 1, STEP = 0.25, FINE = 0.05; // m
-function woodFrom({ o, tu }, from, sg) {
-  const woods = P.off?.has("lawnaround") ? [] : o.greens.filter((g) => WOOD(g.tags)).map((g) => [g.geometry, ...(g.holes || [])].map((r) => r.map((q) => tu(q.lon, q.lat))));
-  const wood = (t) => woods.some((w) => inside(w, t, 0));
+// Where land that ends the street's space begins on a soft side (osm-along.js edgeLand: a wood, a field, water, a pitch; a lawn goes
+// up to it, as on a surface map: derive/lawn-edge.js), at most EDGE_REACH from the axis; null: none, or it begins at the kerb.
+const EDGE_REACH = 22, EDGE_MIN = 1, STEP = 0.25, FINE = 0.05; // m
+function landFrom({ o, tu }, from, sg) {
+  const lands = P.off?.has("lawnaround") ? [] : o.bounds.map((g) => [g.geometry, ...(g.holes || [])].map((r) => r.map((q) => tu(q.lon, q.lat))));
+  const land = (t) => lands.some((w) => inside(w, t, 0));
   let t = from;
-  while (woods.length && !wood(t) && Math.abs(t - o.own.t) <= WOOD_REACH) t += sg * STEP;
-  if (!woods.length || !wood(t)) return null;
-  while (sg * (t - from) > FINE && wood(t - sg * FINE)) t -= sg * FINE;
-  return Math.abs(t - from) >= WOOD_MIN ? t : null;
+  while (lands.length && !land(t) && Math.abs(t - o.own.t) <= EDGE_REACH) t += sg * STEP;
+  if (!lands.length || !land(t)) return null;
+  while (sg * (t - from) > FINE && land(t - sg * FINE)) t -= sg * FINE;
+  return Math.abs(t - from) >= EDGE_MIN ? t : null;
 }
 
 // From the last thing OSM maps on a side (polys-sides.js addNearThings, which leaves its outer edge in reached) to the house or the
@@ -44,13 +43,16 @@ export function addAround(cx) {
   const { path, o, k, ends, reached, rect, polys, rest } = cx;
   for (const [side, sg] of [["A", -1], ["B", 1]]) {
     if (!path && (!ends.soft?.[side] || P.off?.has("streetaround"))) continue;
-    const f = o.facade[side], from = reached[side], wood = f === null && ends.soft?.[side] && k.cols ? woodFrom(cx, from, sg) : null;
-    if (wood !== null) ends[side] = wood;
+    const f = o.facade[side], from = reached[side], land = f === null && ends.soft?.[side] && k.cols ? landFrom(cx, from, sg) : null;
+    if (land !== null) ends[side] = land;
     const to = f ?? ends[side];
     const span = (x, y) => (sg < 0 ? [y, x] : [x, y]);
     if (to !== null && sg * (to - from) >= 0.3) {
+      const n = polys.length;
       if (k.cols || f !== null) rest(...span(from, to));
       else if (path && ends.soft?.[side]) ends[side] = from;
+      // Paving too wide for a lot of a street (polys-sides.js REST_MAX) is the square the path runs over (Lyon): up to the house too.
+      if (path && f !== null && k.cols && polys.length === n) polys.push(rect(1003, "zpevněná plocha (odhad)", ...span(from, to)));
     }
     if (f !== null && o.facadeU[side] !== 0) polys.push({ ...rect(601, "budova (OSM, vedle řezu)", ...span(f, f + sg * HOUSE)), guess: false });
   }

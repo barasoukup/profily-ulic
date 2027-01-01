@@ -1,4 +1,5 @@
 import { RAILWAY_CODE } from "../types.js";
+import { inside } from "../derive/geometry.js";
 import { GREEN, WATER, crossT, levelOf, osmAlong, sameLevel } from "./osm-along.js";
 import { greenValues, meanOf } from "./columns.js";
 import { offDecks } from "./bridges.js";
@@ -269,8 +270,10 @@ function addOsmGreens(cx) {
   const overGround = levelOf(o.own.tags) > 0 && o.own.tags.bridge && o.own.tags.bridge !== "no" && !P.off?.has("bridgewater");
   // With the bridge's deck mapped (deckSpans) only what lies under the deck goes: water or green beside it or between
   // two decks of one bridge (Vilnius, w-9 of evaluation/archive/bridge-water/blind) stays.
+  // A path inside a cemetery or allotments: they are its surroundings, not what it ends at (Aachen).
+  const around = (el) => cx.path && inside([el.geometry, ...(el.holes || [])].map((r) => r.map((q) => tu(q.lon, q.lat))), o.own.t, 0);
   for (const el of o.greens) {
-    const [code, label] = GREEN(el.tags) ? [401, "zeleň (OSM)"] : ["allotments", "cemetery"].includes(el.tags.landuse) ? [300, "zahrady (OSM)"] : [501, "voda (OSM)"];
+    const [code, label] = GREEN(el.tags) || (["allotments", "cemetery"].includes(el.tags.landuse) && around(el)) ? [401, "zeleň (OSM)"] : ["allotments", "cemetery"].includes(el.tags.landuse) ? [300, "zahrady (OSM)"] : [501, "voda (OSM)"];
     if (overGround && Number(el.tags.layer || 0) < levelOf(o.own.tags) && (WATER(el.tags) || GREEN(el.tags))) {
       if (!decks) continue;
       const rings = [el.geometry, ...(el.holes || [])].map((r) => { const g = r.map((q) => tu(q.lon, q.lat)); return [...g, g[0]]; });
@@ -317,6 +320,7 @@ function addMedian(cx) {
 function finishPolys(cx) {
   const { o, road, k, k2, polys, ends } = cx;
   polys.ends = ends;
+  polys.path = cx.path; // the note under the name (estimateNote)
   // Whether a line of the town's map decided a kerb or a sidewalk's edge (the credits).
   polys.edges = !!cx.edgeUsed;
   polys.widthFrom = road.from;
