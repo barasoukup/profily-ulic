@@ -58,7 +58,7 @@ test("ortofoto a OSM: bez hran na snímku platí šířka podle OSM (width), bez
   assert.ok(sw[0].bbox[0] < -5); // west of the axis
 });
 
-test("ortofoto a OSM: řez pěšinou má i okolí: dům na jedné straně, 5 m na druhé; ?off=pathsides: nepočítá se", () => {
+test("ortofoto a OSM: řez pěšinou má i okolí: dům na jedné straně, na druhé bez hranice končí u pěšiny; ?off=pathsides: nepočítá se", () => {
   const els = { elements: [{ type: "way", id: 1, tags: { highway: "footway" }, geometry: [ll(0, -60), ll(0, 60)] },
     { type: "area", id: 2, tags: { building: "yes" }, geometry: [ll(8, -60), ll(20, -60), ll(20, 60), ll(8, 60), ll(8, -60)] }] };
   const read = () => orthoOsmPolys({ osm: els, frame, dir, way: els.elements[0], st: image() });
@@ -66,7 +66,7 @@ test("ortofoto a OSM: řez pěšinou má i okolí: dům na jedné straně, 5 m n
   assert.equal(own.code, 702);
   assert.equal(own.bbox[2] - own.bbox[0], 2);
   assert.ok(polys.some((p) => p.code === 601));
-  assert.deepEqual([polys.ends.A, polys.ends.B].map((x) => x === null || Math.abs(x)).sort(), [6, true]);
+  assert.deepEqual([polys.ends.A, polys.ends.B].map((x) => x === null || Math.abs(x)).sort(), [1, true]); // no made-up width
   P.off = new Set(["pathsides"]);
   try { assert.equal(read(), null); } finally { P.off = null; }
 });

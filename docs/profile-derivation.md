@@ -395,22 +395,25 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
 
 **Okolí v řezech bez mapy povrchů (Bára 1. 1. 2027: „je to vždy useknuté hrozně blízko ulice“):**
 - Řez stezkou, chodníkem, pěšinou nebo schody má kolem cesty i okolí jako ulice (`ortho/polys-path.js`): věci z OSM, mezery zelené nebo zpevněné
-  podle ortofota, až k domu; kde OSM nic nemá, 5 m (`AROUND`). Šířka cesty je z OSM nebo obvyklá, na snímku se nehledá a model obrub se
+  podle ortofota, až k domu; kde OSM nic nemá, končí u cesty. Šířka cesty je z OSM nebo obvyklá, na snímku se nehledá a model obrub se
   nespouští. Dřív byla v profilu jen cesta, 1,5–2,5 m. `?off=pathsides`.
-- Ulice na straně bez domu a bez dalšího prvku OSM ukáže také 5 m okolí; dřív končila u vozovky nebo 2 m za ní (`LAST_NONE`,
-  pravidlo ze 17. 11. 2026) a široká zpevněná plocha se nekreslila vůbec. Jen se snímkem. `?off=streetaround`.
+- Strana bez domu, plotu i jiné hranice končí poslední částí ulice nebo cesty; žádná šířka se nevymýšlí. Je-li za ní podle ortofota zeleň
+  (5 m za okrajem, `ends.green`), okraj se kreslí jako zeleň bez kóty. Trávník až k lesu, poli nebo vodě se ukáže (`addAround`).
+  Najde-li hranici až profil (zahrada nebo jiný pozemek katastru, parkoviště, plot), ukáže se prostor až k ní, zpevněný nejvýš 12 m (`boundSides`).
+  Jeden den se tu kreslilo 5 m okolí navíc (Bára: „A fakt chceme těch 5 m přidávat?“): vypadalo jako změřené a zvětšovalo celkovou šířku
+  (Serifou v Pafosu 17 m místo 7). Ještě dřív byly za vozovkou 2 m (`LAST_NONE`). `?off=streetaround`.
 - Pěšina přes náměstí: zpevněná plocha až k domům, i širší než 12 m (Lyon). Pěšina uvnitř hřbitova nebo zahrádek je má kolem sebe jako zeleň (Cáchy).
 - Trávník za krajem ulice (za posledním chodníkem, vozovkou nebo stromořadím) se nepočítá do podílu prostoru ani povrchu (`streetParts` v `shares.js`);
   zeleň přidaná v Návrhu ano.
 - Široký trávník vedle ulice stejně s mapou povrchů i bez ní (`derive/lawn-edge.js`, Bára: „sjednotit chování“): ukáže se celý až k plotu,
-  zdi, lesu, poli, zahradě nebo vodě v dosahu řezu (22 m od osy), jako k domu; bez nich 5 m (`LAWN_AROUND`) a okraj „zeleň“. Co ulici končí: z mapy povrchů
+  zdi, lesu, poli, zahradě nebo vodě v dosahu řezu (22 m od osy), jako k domu; bez nich profil končí tam, kde trávník začíná, a okraj je „zeleň“. Co ulici končí: z mapy povrchů
   pole, zahrada a voda, z OSM (`edgeLand` v `ortho/osm-along.js`) les, pole, vinice, sad, školka, voda, zahrádky, hřbitov, hřiště, golf, mokřad,
   pláž, skála, kolejiště a lom. Obytné a průmyslové zóny ne, jejich okraj je v OSM hrubý. Pole, vinice, školky, hřiště, golf, mokřady, pláže,
   kolejiště a lomy jsou v dlaždicích až od obnovy po nasazení (1. 1. 2027, `EDGE_LAND` v `tools/build_osm_tiles.mjs`). U samotného lesa (OSM `natural=wood/scrub/heath`,
-  `landuse=forest`) a pole platí plot jen do 5 m (Bedľová v Bratislavě). Dřív profil končil tam, kde trávník začíná, a plot platil jen do 5 m.
+  `landuse=forest`) a pole platí plot jen do 5 m (Bedľová v Bratislavě). Dřív platil plot jen do 5 m i u trávníku.
   `?off=lawnaround`.
-- Měření: z 673 řezů se změnilo 305, u 12 i něco jiného než okolí (řezy na konci cesty, autobusový pruh, zpřesněný okraj). Regrese Praha
-  a Brno: obruby téměř beze změny, porovnává se o 54–71 m víc, složení správně o 1 bod níž (67, 68, 68, 59 %), správných metrů víc.
+- Měření (bez 5 m): z 673 řezů se proti stavu před úpravou okolí změnilo 119. Regrese Praha a Brno: obruby beze změny, složení správně
+  71, 71, 70, 62 % (s 5 m okolí 67, 68, 68, 59 %).
 - Autobusová ulice (`highway=busway`) se odhaduje jako jiné ulice (`?off=buswaysides`) a její pruhy jsou pro autobusy, i v profilu jen z tagů
   (`?off=buswaybus`).
 - Řez přesně na konci cesty ji najde půl metru vedle (`?off=endcut`).

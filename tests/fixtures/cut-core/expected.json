@@ -81,8 +81,8 @@
      "right": 22
     },
     "span": {
-     "left": 7.32,
-     "right": 9.28
+     "left": 2.32,
+     "right": 4.28
     },
     "sources": {
      "region": "Královéhradecký kraj",
@@ -100,11 +100,6 @@
    "existing": {
     "segments": [
      {
-      "type": "green",
-      "width": 5,
-      "source": "estimate"
-     },
-     {
       "type": "lane",
       "width": 3.3,
       "source": "osm",
@@ -115,11 +110,6 @@
       "width": 3.3,
       "source": "osm",
       "dir": "forward"
-     },
-     {
-      "type": "green",
-      "width": 5,
-      "source": "dtm"
      }
     ],
     "edges": {

@@ -5,10 +5,11 @@
 import { OSM_SHARED, num, osmRoad, pathWidth } from "./road-tags.js";
 import { kerbsOnImage } from "./kerbs.js";
 import { inside } from "../derive/geometry.js";
-import { HOUSE } from "./measures.js";
+import { greenValues, meanOf } from "./columns.js";
+import { GREEN_AREA, HOUSE } from "./measures.js";
 import { P } from "./settings.js";
 
-export const AROUND = 5; // m shown beyond the path, or beyond a street, on a side where OSM maps nothing and no house stands
+const GREEN_SEEN = 5; // m: the photo beyond the end of a side looked at for greenery
 
 // The edges of the path in the place of the carriageway's kerbs, never into a house.
 export function pathKerbs(cx) {
@@ -23,7 +24,7 @@ export function pathKerbs(cx) {
 // The code and the label of the path's own surface.
 export const pathSurface = (t) => (t.highway === "cycleway" && !OSM_SHARED(t) ? [703, "cyklostezka (OSM)"] : [702, "cesta pro chodce (OSM)"]);
 
-// Where land that ends the street's space begins on a soft side (osm-along.js edgeLand: a wood, a field, water, a pitch; a lawn goes
+// Where land that ends the street's space begins beyond the end of a side (osm-along.js edgeLand: a wood, a field, water, a pitch; a lawn goes
 // up to it, as on a surface map: derive/lawn-edge.js), at most EDGE_REACH from the axis; null: none, or it begins at the kerb.
 const EDGE_REACH = 22, EDGE_MIN = 1, STEP = 0.25, FINE = 0.05; // m
 function landFrom({ o, tu }, from, sg) {
@@ -36,24 +37,30 @@ function landFrom({ o, tu }, from, sg) {
   return Math.abs(t - from) >= EDGE_MIN ? t : null;
 }
 
-// From the last thing OSM maps on a side (polys-sides.js addNearThings, which leaves its outer edge in reached) to the house or the
-// end of the side. Without a photo and a house nothing is known there: the side ends at that thing.
-// A street's side without a house and without anything of OSM (a soft end) the same way: it used to end at the kerb (Serifou in Paphos).
+// What lies between the last thing of a side and what bounds it. Of a path: from that thing (polys-sides.js addNearThings leaves its
+// outer edge in reached) to the house. Of any side without a house, a fence or a deck's edge: a lawn up to the land that ends the
+// street's space (landFrom). Nothing bounds it: the side ends at its last thing, no width is made up, and where the photo is green
+// beyond it the edge is drawn as greenery (ends.green, trimToEnds). ?off=streetaround: of a street none of it.
 export function addAround(cx) {
-  const { path, o, k, ends, reached, rect, polys, rest } = cx;
+  const { path, o, k, ends, hard, reached, rect, polys, rest } = cx;
+  const isGreen = (a, b) => { const g = greenValues(k.cols, Math.min(a, b), Math.max(a, b)); return g.length > 0 && meanOf(g) >= GREEN_AREA; };
   for (const [side, sg] of [["A", -1], ["B", 1]]) {
-    if (!path && (!ends.soft?.[side] || P.off?.has("streetaround"))) continue;
-    const f = o.facade[side], from = reached[side], land = f === null && ends.soft?.[side] && k.cols ? landFrom(cx, from, sg) : null;
-    if (land !== null) ends[side] = land;
-    const to = f ?? ends[side];
-    const span = (x, y) => (sg < 0 ? [y, x] : [x, y]);
-    if (to !== null && sg * (to - from) >= 0.3) {
-      const n = polys.length;
-      if (k.cols || f !== null) rest(...span(from, to));
-      else if (path && ends.soft?.[side]) ends[side] = from;
-      // Paving too wide for a lot of a street (polys-sides.js REST_MAX) is the square the path runs over (Lyon): up to the house too.
-      if (path && f !== null && k.cols && polys.length === n) polys.push(rect(1003, "zpevněná plocha (odhad)", ...span(from, to)));
+    const f = o.facade[side], span = (x, y) => (sg < 0 ? [y, x] : [x, y]);
+    if (!path && P.off?.has("streetaround")) continue;
+    if (f === null) {
+      if (ends[side] === null || hard[side] !== null || ends.deck?.[side] !== undefined || !k.cols) continue;
+      const from = ends[side], land = landFrom(cx, from, sg);
+      if (land !== null && (ends.soft?.[side] || isGreen(from, land))) { ends[side] = land; (ends.land ??= {})[side] = true; rest(...span(from, land)); }
+      (ends.green ??= {})[side] = isGreen(ends[side], ends[side] + sg * GREEN_SEEN);
+      continue;
     }
-    if (f !== null && o.facadeU[side] !== 0) polys.push({ ...rect(601, "budova (OSM, vedle řezu)", ...span(f, f + sg * HOUSE)), guess: false });
+    if (!path) continue;
+    const from = reached[side], n = polys.length;
+    if (sg * (f - from) >= 0.3) {
+      rest(...span(from, f));
+      // Paving too wide for a lot of a street (polys-sides.js REST_MAX) is the square the path runs over (Lyon): up to the house too.
+      if (k.cols && polys.length === n) polys.push(rect(1003, "zpevněná plocha (odhad)", ...span(from, f)));
+    }
+    if (o.facadeU[side] !== 0) polys.push({ ...rect(601, "budova (OSM, vedle řezu)", ...span(f, f + sg * HOUSE)), guess: false });
   }
 }

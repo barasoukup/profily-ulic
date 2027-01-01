@@ -1,5 +1,24 @@
 import { P } from "./settings.js";
 
+// The soft sides (nothing of OSM there) that the profile itself ends at something real: a garden or another plot of the cadastre,
+// a car park, a fence (land of OSM found nearer, ends.land, goes first). What lies up to it is shown, as up to a house; paving at most PAVED_MAX wide. ?off=streetaround: none.
+const PAVED_MAX = 12; // m
+function boundSides({ extent, edges }, ends) {
+  const real = (edge, side, gap) => !P.off?.has("streetaround") && !!ends.soft?.[side] && !ends.land?.[side] && !!edge && edge !== "open" && edge !== "green" && gap > 0 && (ends.green?.[side] || gap <= PAVED_MAX);
+  return { A: real(edges?.right, "A", ends.A - extent[0]), B: real(edges?.left, "B", extent[1] - ends.B) };
+}
+// The parts up to it that no surface was read for: greenery or paving by the photo.
+function filled(result, ends, bound) {
+  if (!bound.A && !bound.B) return result;
+  let t = result.extent[1];
+  const segments = result.segments.map((s) => {
+    const mid = t - s.width / 2, side = bound.A && mid < ends.A ? "A" : bound.B && mid > ends.B ? "B" : null;
+    t -= s.width;
+    return side && s.type === "unknown" ? { ...s, type: ends.green?.[side] ? "green" : "paved_area" } : s;
+  });
+  return { ...result, segments };
+}
+
 // The outermost piece of a side (out[before…], pushed from the street out) when it is paving no wider than FACADE_STRIP,
 // reaches the end `to` and has a sidewalk on its street side (the map's at(t) or the side's piece before it): it becomes
 // sidewalk (deriveProfile then joins it to its neighbour).
@@ -17,9 +36,10 @@ export function facadeStrip(out, before, to, sg, at) {
 }
 // The profile cut to the ends orthoOsmPolys found (polys.ends; t from the cut's centre, A below it, B above): parts
 // beyond them dropped, the part across an end shortened; that end then "open". result: deriveProfile's.
-export function trimToEnds(result, ends) {
-  if (!ends || !result?.extent || !result.segments?.length) return result;
-  let lo = ends.A ?? -Infinity, hi = ends.B ?? Infinity;
+export function trimToEnds(whole, ends) {
+  if (!ends || !whole?.extent || !whole.segments?.length) return whole;
+  const bound = boundSides(whole, ends), result = filled(whole, ends, bound);
+  let lo = bound.A ? -Infinity : ends.A ?? -Infinity, hi = bound.B ? Infinity : ends.B ?? Infinity;
   // A soft end (nothing of OSM there) goes out to the outer edge of the last part that is the street's own (not green,
   // unknown, paving or water beyond it).
   const OPEN = new Set(["green", "unknown", "paved_area", "water", "front_garden"]);
@@ -49,9 +69,9 @@ export function trimToEnds(result, ends) {
   }
   const ext = [Math.max(result.extent[0], lo), Math.min(result.extent[1], hi)];
   const edges = { ...(result.edges || {}) };
-  // (A soft end in a lawn is the lawn's: it goes on there, as with a surface map, derive/lawn-edge.js.)
-  const openEnd = (side, part) => (ends.soft?.[side] && part?.type === "green" && !P.off?.has("lawnaround") ? "green" : "open");
-  if (hi < result.extent[1] - 0.05) edges.left = openEnd("B", kept[0]);
-  if (lo > result.extent[0] + 0.05) edges.right = openEnd("A", kept.at(-1));
+  // (Greenery beyond the end by the photo: the edge is drawn so, as with a surface map; ortho/polys-path.js addAround.)
+  const openEnd = (side) => (ends.green?.[side] ? "green" : "open");
+  if (hi < result.extent[1] - 0.05) edges.left = openEnd("B");
+  if (lo > result.extent[0] + 0.05) edges.right = openEnd("A");
   return { ...result, segments: kept, extent: ext, edges };
 }

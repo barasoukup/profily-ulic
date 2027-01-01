@@ -6,14 +6,13 @@ import { MAX_RAILS, RAIL_GAP, TRACK_HALF, heavyRail, railHalf, railTracks } from
 import { ONEWAY, STREET } from "./road-tags.js";
 import { P } from "./settings.js";
 import { SIDEWALK } from "./measures.js";
-import { AROUND } from "./polys-path.js";
 
 // The ends of the sides of a street, the deck of a bridge and the railway beside it (parts of orthoOsmPolys, polys.js).
 // m: a deck edge nearer the kerb (or inside the roadway) does not end the street: OSM drew the roadway only, or roughly
 // (e-18, e-13: sidewalks of 0.34 and 0.82 m left)
 export const DECK_MIN = 1.0;
 const TWIN_DECK = 20; // m: the axis of the street's other carriageway on a deck of its own at most this far past the kerb (Route des Jeunes, e-43: its twin 35 m off, beyond a motorway's two decks, is not the same cross-section)
-const LAST_WALK = 15, LAST_NONE = 2; // m: the next thing of the street at most this far on; with none, this past the kerb
+const LAST_WALK = 15, LAST_NONE = 2; // m: the next thing of the street at most this far on; with none, this past the kerb (?off=streetaround)
 
 // Where a side without a house ends (Bára 17. 11. 2026, Smetanovo nábřeží: the profile ran on over the ground below
 // the street on both sides): at the first steps (a change of level), fence or wall OSM maps across the cut beyond the
@@ -41,7 +40,7 @@ export function findSideEnds(cx) {
     ].filter((t) => sg * (t - kerbT) > 0.5 && Math.abs(t - o.own.t) < 40);
     if (cand.length && house === null) { ends[side] = hard[side] = cand.reduce((a, b) => (sg * (b - a) < 0 ? b : a)); continue; }
     // No such end: the side ends just beyond the last thing of the street OSM maps there (a sidewalk or path, a cycle
-    // track, tram tracks, another carriageway), each LAST_WALK within the one before; nothing there: LAST_NONE past the
+    // track, tram tracks, another carriageway), each LAST_WALK within the one before; nothing there: the
     // kerb (Bára 17. 11. 2026, Generála Šišky: "když nic pak není, tak se řez vezme jen po poslední zajímavý prvek").
     // A sidewalk mapped apart is drawn as one.
     const things0 = o.ways.filter((w) => sameLevel(w, o) && (heavyRail(w, o) ? sg * (w.t - edgeOf(side)) > 0.3 : sg * (w.t - kerbT) > 0.3) && Math.abs(w.t - o.own.t) < 40 && (house === null || sg * (house - w.t) > 0.3) && (w.tags.railway === "tram" || heavyRail(w, o) || ["footway", "path", "pedestrian", "cycleway", "steps"].includes(w.tags.highway) || (STREET.test(w.tags.highway || "") && w.tags.highway !== "service")))
@@ -63,8 +62,7 @@ export function findSideEnds(cx) {
     // from app.js (a reach beyond MAX_REACH that the user set). on by default, ?dosah=0 off (Bára 27. 11. 2026; evaluation/archive/railway/REPORT.md).
     if (house !== null) continue;
     if (stretch?.[side] && P.stretchOn) { ends[side] = null; continue; }
-    ends[side] = lastW ? (sg > 0 ? Math.max : Math.min)(last + sg * halfOf(lastW), ...chain[side].map((w) => w.t + sg * halfOf(w))) : kerbT + sg * (cx.path || (cx.k.cols && !P.off?.has("streetaround")) ? AROUND : LAST_NONE);
-    if (cx.path && lastW) ends[side] = (sg > 0 ? Math.max : Math.min)(ends[side], kerbT + sg * AROUND);
+    ends[side] = lastW ? (sg > 0 ? Math.max : Math.min)(last + sg * halfOf(lastW), ...chain[side].map((w) => w.t + sg * halfOf(w))) : kerbT + sg * (cx.path || !P.off?.has("streetaround") ? 0 : LAST_NONE);
     if (!lastW) (ends.soft ??= {})[side] = true;
   }
   Object.assign(cx, { ends, hard, chain, reached, edgeOf });
