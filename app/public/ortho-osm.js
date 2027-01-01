@@ -21,4 +21,4 @@ export { KERB_SCORE, roadRef, roadLike, kerbs, kerbsOnImage } from "./ortho/kerb
 export { orthoOsmPolys } from "./ortho/polys.js";
 export { medianGapsByImage, sandByImage, houseSources, estimateNote } from "./ortho/estimate-info.js";
 export { besidePassport } from "./ortho/beside.js";
-export { facadeStrip, trimToEnds } from "./ortho/facade.js";
+export { facadeStrip, trimToEnds, gardenEnds } from "./ortho/facade.js";

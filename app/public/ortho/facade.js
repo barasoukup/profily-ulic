@@ -34,6 +34,19 @@ export function facadeStrip(out, before, to, sg, at) {
   out[k] = { ...p, code: 702, label: "chodník u fasády (odhad)" };
   if (P.dbg) P.dbg.facade = (P.dbg.facade || 0) + 1;
 }
+// The garden beyond a lawn on a soft side: its edge is the parcels' (derive/parcel-edge.js), which look for it only through greenery drawn
+// up to it. So the profile is made once more with that lawn (polys.beyond) and only the garden's place is taken from it, into ends.garden:
+// drawn in the profile itself, the lawn changed lanes and parking inside the street. Returns whether it found any.
+export function gardenEnds(ends, probe) {
+  let found = false;
+  for (const [side, edge, t, sg] of [["A", probe.edges?.right, probe.extent?.[0], -1], ["B", probe.edges?.left, probe.extent?.[1], 1]]) {
+    if (!ends.soft?.[side] || !ends.green?.[side] || ends.land?.[side] || edge !== "garden" || sg * (t - ends[side]) < GARDEN_MIN) continue;
+    (ends.garden ??= {})[side] = t;
+    found = true;
+  }
+  return found;
+}
+const GARDEN_MIN = 0.5; // m of lawn before it
 // The profile cut to the ends orthoOsmPolys found (polys.ends; t from the cut's centre, A below it, B above): parts
 // beyond them dropped, the part across an end shortened; that end then "open". result: deriveProfile's.
 export function trimToEnds(whole, ends) {
@@ -73,5 +86,13 @@ export function trimToEnds(whole, ends) {
   const openEnd = (side) => (ends.green?.[side] ? "green" : "open");
   if (hi < result.extent[1] - 0.05) edges.left = openEnd("B");
   if (lo > result.extent[0] + 0.05) edges.right = openEnd("A");
+  // The lawn up to a garden found apart (gardenEnds).
+  for (const [side, k, edge, sg] of [["B", 1, "left", 1], ["A", 0, "right", -1]]) {
+    const t = ends.garden?.[side], width = t === undefined ? 0 : +(sg * (t - ext[k])).toFixed(2);
+    if (bound[side] || width < GARDEN_MIN || !kept.length) continue;
+    kept[sg > 0 ? "unshift" : "push"]({ type: "green", width, source: "estimate" });
+    ext[k] = t;
+    edges[edge] = "garden";
+  }
   return { ...result, segments: kept, extent: ext, edges };
 }

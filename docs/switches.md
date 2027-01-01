@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (178)
+## Opravy (výchozí zapnuto) (179)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -70,6 +70,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=gapfacade` | zapnuto | Řez mezerou mezi dvěma domy končí na jejich uliční čáře, ne za posledním chodníkem (Zvolen, Jozefa Kozáčeka): mezera do 8 m (průchod, ulička), do 20 m, když jí vede cesta z OSM (boční ulice; vjezd k domu ne). Širší mezera bez cesty je zahrada mezi vilami. | 2026-12-04 | `docs/profile-derivation.md` |
 | `?off=gapsortho` | zapnuto | Mezery mezi vozovkami mapy povrchů podle ortofota (Toronto, Boston, sdílené). | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
 | `?off=gapswide` | zapnuto | Mezera nad 10 m mezi vozovkami s jiným jménem jsou dvě ulice. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |
+| `?off=gardenbeyond` | zapnuto | Trávník vedle ulice bez mapy povrchů se ukáže až k zahradě, jejíž hranici zná jen katastr (Michalovce, Športová; Zlín, U Hřiště); dřív profil končil u ulice (Bára). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=grbroads` | zapnuto | Vlámská mapa (GRB): pás, ve kterém leží osa další jednosměrné vozovky ulice, je vozovka, ne zpevněná plocha (Antverpy, Groenendaallaan: protější čtyři pruhy). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=greenfence` | zapnuto | Zeleň za ulicí, přes kterou v dosahu vede plot nebo zeď (technická mapa, OSM barrier): profil jde přes zeleň k plotu a okraj je plot, ne zeleň (Praha, Jičínská u vodárny). | 2026-12-13 | `docs/profile-derivation.md` |
 | `?off=hatching` | zapnuto | Šrafy (pruhy mezi plnými čarami) v pruzích z ortofota. | 2026-11-27 | `evaluation/orthophoto/REPORT.md` |

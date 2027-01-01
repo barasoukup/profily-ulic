@@ -186,7 +186,7 @@ export function walkToEdges(ctx) {
     // fence, the lawn up to it is the street's (the street database, 13. 12. 2026: Jičínská in Prague, the lawn before the fence
     // of PVK's waterworks ended as "green"; Bára: "ta zeď nebo plot ohraničuje profil"). ?off=greenfence: the lawn ends it.
     if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) {
-      const end = lawnEnd(ctx, r, { step, limit, fences, next: runs[k + step] });
+      const end = lawnEnd(ctx, r, { step, limit, fences, next: runs[k + step] }) || lawnToGarden(ctx, r, step, limit);
       if (end?.fence || trackBeyond(ctx, r, step, limit)) return null;
       if (!end) return "green";
       cap[step] = end;
@@ -230,6 +230,16 @@ export function walkToEdges(ctx) {
   }
   const edges = { right, left };
   Object.assign(ctx, { lo, hi, edges, forks, byHand, cap });
+}
+
+// A wide lawn that no house, fence or land of OSM bounds (lawnEnd) goes up to a garden of the cadastre's parcels within the reach, as up
+// to a house (Športová in Michalovce: the gardens 5.5 m from the roadway; Bára 1. 1. 2027). ?off=gardenbeyond: it is not shown.
+const GARDEN_MIN = 0.5; // m of lawn before it
+function lawnToGarden(ctx, r, step, limit) {
+  if (ORTHO_P.off?.has("gardenbeyond") || ORTHO_P.off?.has("lawnaround") || r.code < 400 || r.code >= 500) return null;
+  const from = step > 0 ? r.s : r.e, far = step > 0 ? Math.min(r.e, ctx.ref + limit) : Math.max(r.s, ctx.ref - limit);
+  const end = parcelEnd(ctx, { from, to: far, step });
+  return end?.edge === "garden" && step * (end.t - from) >= GARDEN_MIN ? { from, cap: end.t, edge: "garden" } : null;
 }
 
 // Phase 5: the runs inside the reach, cut at a fence or wall; sets ctx.kept and the edges of the profile ("open",

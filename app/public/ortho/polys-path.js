@@ -52,6 +52,9 @@ export function addAround(cx) {
       const from = ends[side], land = landFrom(cx, from, sg);
       if (land !== null && (ends.soft?.[side] || isGreen(from, land))) { ends[side] = land; (ends.land ??= {})[side] = true; rest(...span(from, land)); }
       (ends.green ??= {})[side] = isGreen(ends[side], ends[side] + sg * GREEN_SEEN);
+      // The lawn beyond it, not of the profile: only to look for a garden's edge in the cadastre (facade.js gardenEnds).
+      const reach = o.own.t + sg * EDGE_REACH;
+      if (ends.green[side] && ends.soft?.[side] && !ends.land?.[side] && sg * (reach - ends[side]) > 1) (polys.beyond ??= []).push(rect(401, "zeleň za ulicí (ortofoto)", ...span(ends[side], reach)));
       continue;
     }
     if (!path) continue;

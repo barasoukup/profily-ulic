@@ -400,6 +400,8 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
 - Strana bez domu, plotu i jiné hranice končí poslední částí ulice nebo cesty; žádná šířka se nevymýšlí. Je-li za ní podle ortofota zeleň
   (5 m za okrajem, `ends.green`), okraj se kreslí jako zeleň bez kóty. Trávník až k lesu, poli nebo vodě se ukáže (`addAround`).
   Najde-li hranici až profil (zahrada nebo jiný pozemek katastru, parkoviště, plot), ukáže se prostor až k ní, zpevněný nejvýš 12 m (`boundSides`).
+  Zahradu, jejíž hranici zná jen katastr, najde široký trávník sám (`lawnToGarden`, i s mapou povrchů); bez nakreslené zeleně se profil
+  sestaví ještě jednou nanečisto s trávníkem za krajem a vezme se z něj jen poloha zahrady (`gardenEnds`). `?off=gardenbeyond`.
   Jeden den se tu kreslilo 5 m okolí navíc (Bára: „A fakt chceme těch 5 m přidávat?“): vypadalo jako změřené a zvětšovalo celkovou šířku
   (Serifou v Pafosu 17 m místo 7). Ještě dřív byly za vozovkou 2 m (`LAST_NONE`). `?off=streetaround`.
 - Pěšina přes náměstí: zpevněná plocha až k domům, i širší než 12 m (Lyon). Pěšina uvnitř hřbitova nebo zahrádek je má kolem sebe jako zeleň (Cáchy).

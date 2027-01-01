@@ -187,8 +187,7 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 - **Okolí ulice (1. 1. 2027, zbytek po `lawnaround`, `streetaround`, `pathsides`):**
   - ~~Pole v dlaždicích OSM nejsou~~ 1. 1. 2027: pole a další plochy, které končí ulici, jsou ve stavbě dlaždic (`EDGE_LAND`); pole jen u ulic v obcích
     (jinak +11 % balíku; takto +4 %, Kujavsko-pomořské). Po nasazení změřit, o kolik balíky narostly (na R2 je 9,6 GB, zdarma 10 GB), a projít řezy u polí.
-  - Hranice zahrady podle katastru se na straně bez věcí z OSM najde, jen když je před ní nakreslená zeleň (`parcelEnd`); Michalovce, Športová
-    (zahrada 5,5 m za vozovkou) a Zlín, U Hřiště tak končí u ulice s okrajem „zeleň“.
+  - ~~Trávník až k zahradě podle katastru chyběl (Michalovce, Športová; Zlín, U Hřiště)~~ 1. 1. 2027 (`gardenbeyond`).
   - ~~Podíl prostoru ulice počítá i široký trávník~~ 1. 1. 2027: trávník za krajem ulice se nepočítá (`streetParts` v `shares.js`).
   - ~~Hláška u pěšiny o obrubách~~ 1. 1. 2027: pěšina má vlastní hlášku.
   - Toulouse, Rue de la Dalbade (43.597082, 1.442322): odhad dává dva pruhy po 1,5 m stejným směrem. Zlín, U Hřiště (49.235602, 17.649553): parkování 5,56 m.

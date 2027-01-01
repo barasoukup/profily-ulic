@@ -17,7 +17,7 @@ import { markPeakBus } from "../derive/peak-bus.js";
 import { busBaysByTag, busStopsAcross } from "../derive/bus-bay.js";
 import { hatchMatters } from "../derive/lanes.js";
 import { restoreCycleLanes, moveKerbsOut } from "../derive/squeeze.js";
-import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, sandByImage, deckSpans, bridgeRailings, bridgeWalks, PATH_WAYS, P as ORTHO_P } from "../ortho-osm.js";
+import { orthoOsmPolys, besidePassport, trimToEnds, gardenEnds, estimateNote, medianGapsByImage, sandByImage, deckSpans, bridgeRailings, bridgeWalks, PATH_WAYS, P as ORTHO_P } from "../ortho-osm.js";
 import { aiCut, hatchMetres, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
 import { markZones } from "../zones.js";
@@ -405,7 +405,10 @@ async function estimate(cx) {
   // A field or a forest of the map (100, 200) where the estimate finds houses and sidewalks is a map not yet
   // redrawn (a new estate: Devětsilová in Prague, MTVU's farmland): it goes behind the estimate (?off=staramapa).
   const stale = (p) => (p.code === 100 || p.code === 200) && !ORTHO_P.off?.has("oldmap");
-  const again = deriveProfile({ ...args, hatchAt: cx.hatchAt, polys: [fb[0], ...polys.filter((p) => !stale(p)), ...fb.slice(1), ...polys.filter(stale)] });
+  const whole = (...more) => deriveProfile({ ...args, hatchAt: cx.hatchAt, polys: [fb[0], ...polys.filter((p) => !stale(p)), ...fb.slice(1), ...polys.filter(stale), ...more] });
+  const again = whole(), ended = args.parcels?.ended;
+  // The parcels are credited only where the garden found by them is used.
+  if (!again.estimate && fb.beyond && !ORTHO_P.off?.has("gardenbeyond") && !gardenEnds(fb.ends, whole(...fb.beyond)) && args.parcels) args.parcels.ended = ended;
   // A side without a house ends where orthoOsmPolys found (steps, a fence, the last thing of the street).
   if (!again.estimate) { cx.result = trimToEnds(again, fb.ends); cx.orthoOsm = fb; cx.lastPolys = [fb[0], ...polys, ...fb.slice(1)]; cx.lastEnds = fb.ends; }
 }
