@@ -5,7 +5,7 @@ import { P } from "./settings.js";
 export const num = (v) => { const x = parseFloat(String(v ?? "").replace(",", ".")); return Number.isFinite(x) ? x : null; };
 export const ONEWAY = (t) => t.oneway === "yes" || t.oneway === "1" || t.oneway === "-1" || t.junction === "roundabout" || t.highway === "motorway";
 // Lane width by the road's class (the app's 3 m, wider on main roads, narrower in residential streets).
-const LANE_W = { motorway: 3.5, trunk: 3.5, primary: 3.25, secondary: 3.25, tertiary: 3.0 };
+const LANE_W = { busway: 3.25, motorway: 3.5, trunk: 3.5, primary: 3.25, secondary: 3.25, tertiary: 3.0 };
 export const laneWidth = (hw) => LANE_W[String(hw).replace("_link", "")] ?? 2.75;
 // Parking at one side of the way (left / right of its drawing direction), the street-parking schemes old and new:
 // its kind and how much of the carriageway it takes (m).
@@ -139,6 +139,11 @@ export function partnerOf(o) {
   return c.length ? c.reduce((a, b) => (rank(b) < rank(a) ? b : a)) : null;
 }
 export const STREET = /^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|pedestrian|road)(_link)?$/;
+// The ways that are no road: a cut of one is the path with its surroundings (polys-path.js), its width (m) OSM's or its kind's.
+export const PATH_WAYS = new Set(["footway", "path", "cycleway", "steps", "bridleway", "corridor"]);
+const PATH_WIDTH = { footway: 2, path: 1.5, cycleway: 2.5, steps: 2, bridleway: 2, corridor: 2 };
+export const taggedPathWidth = (t) => { const w = num(t.width); return w > 0.5 && w < 12 ? w : null; };
+export const pathWidth = (t) => taggedPathWidth(t) ?? PATH_WIDTH[t.highway] ?? 2;
 // A path for walkers and cyclists in one (C 9): a footway or path with bicycle=designated and not segregated=yes (the
 // segregated one stays a cycle track as before: its two halves are not measured), a cycle way with foot=designated and not
 // segregated, or segregated=no. One part along the street, not a cycle track

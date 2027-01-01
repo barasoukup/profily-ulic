@@ -188,6 +188,7 @@ export function addNearThings(cx) {
       polys.push(rect(kind[0], kind[1], ...span(sg * (a - outer) > 0 ? a : outer, b)));
       outer = b;
     }
+    reached[side] = outer;
   }
 }
 

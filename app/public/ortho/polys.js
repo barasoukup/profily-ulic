@@ -3,12 +3,13 @@ import { GREEN, WATER, crossT, levelOf, osmAlong, sameLevel } from "./osm-along.
 import { greenValues, meanOf } from "./columns.js";
 import { offDecks } from "./bridges.js";
 import { TRACK_HALF, heavyRail, railHalf, railTracks } from "./rail.js";
-import { ONEWAY, OSM_CYCLEWAY, OSM_SHARED, OSM_SIDEWALK, STREET, num, osmRoad, partnerOf, withRails } from "./road-tags.js";
+import { ONEWAY, OSM_CYCLEWAY, OSM_SHARED, OSM_SIDEWALK, PATH_WAYS, STREET, num, osmRoad, partnerOf, withRails } from "./road-tags.js";
 import { P } from "./settings.js";
 import { LANE_FIT, fitLanes, kerbsOnImage } from "./kerbs.js";
 import { ALONG, GREEN_AREA } from "./measures.js";
 import { houseSources } from "./estimate-info.js";
 import { DECK_MIN, findSideEnds, capAtDecks, addRailBeds } from "./polys-ends.js";
+import { addAround, pathKerbs, pathSurface } from "./polys-path.js";
 import { addFurtherRoads } from "./further-roads.js";
 import { readyRest, addSidewalks, addNearThings, addBackground } from "./polys-sides.js";
 
@@ -56,8 +57,8 @@ function canopyMask(st, osm, tu) {
 // clicked way) giving { A, B } or null: they replace the carriageway's kerbs found here, within OSM's limits.
 export function orthoOsmPolys({ osm, frame, dir, way, st, mapRuns = [], edges = [], widths = [], areas = [], symbols = [], ai = null, aiSurf = null, decks = null, stretch = null }) {
   const cx = openCut({ osm, frame, dir, way, st, mapRuns, edges, widths, areas, symbols, ai, aiSurf, decks, stretch });
-  if (!cx || !findKerbs(cx)) return null;
-  addFurtherRoads(cx);
+  if (!cx || !(cx.path ? pathKerbs(cx) : findKerbs(cx))) return null;
+  if (!cx.path) addFurtherRoads(cx);
   startPolys(cx);
   addOsmSidewalks(cx);
   addOsmCycleTracks(cx);
@@ -67,8 +68,9 @@ export function orthoOsmPolys({ osm, frame, dir, way, st, mapRuns = [], edges = 
   readyRest(cx);
   addMedian(cx);
   findSideEnds(cx);
-  addSidewalks(cx);
+  if (!cx.path) addSidewalks(cx);
   addNearThings(cx);
+  addAround(cx);
   addBackground(cx);
   capAtDecks(cx);
   addRailBeds(cx);
@@ -79,7 +81,8 @@ export function orthoOsmPolys({ osm, frame, dir, way, st, mapRuns = [], edges = 
 // the town's map across it (edgeT), the other carriageway of the street (pair), the widths of the national map, the crowns
 // of the trees. null: not a street, or OSM has not the clicked way.
 function openCut({ osm, frame, dir, way, st, mapRuns, edges, widths, areas, symbols, ai, aiSurf, decks, stretch }) {
-  if (!way || !STREET.test(way.tags?.highway || "")) return null;
+  const hw = way?.tags?.highway || "", path = PATH_WAYS.has(hw) && hw !== "corridor" && !P.off?.has("pathsides");
+  if (!path && !STREET.test(hw) && (hw !== "busway" || P.off?.has("buswaysides"))) return null;
   const normal = [-dir[1], dir[0]];
   const tu = (lon, lat) => { const [x, y] = frame.toXY(lon, lat); return [x * normal[0] + y * normal[1], x * dir[0] + y * dir[1]]; };
   const xy = (t, u) => [normal[0] * t + dir[0] * u, normal[1] * t + dir[1] * u];
@@ -109,7 +112,7 @@ function openCut({ osm, frame, dir, way, st, mapRuns, edges, widths, areas, symb
   // The crowns of the trees OSM knows (natural=tree, tree rows), CROWN m round each: their green is no lawn
   // (Bára 17. 11. 2026, Václavské náměstí: paving under the crowns read as grass).
   if (st) st = { ...st, canopy: canopyMask(st, osm, tu) };
-  return { osm, frame, dir, way, st, mapRuns, edges, widths, areas, symbols, ai, aiSurf, decks, stretch, normal, tu, xy, o, edgeT, pair, mapWidth };
+  return { path, osm, frame, dir, way, st, mapRuns, edges, widths, areas, symbols, ai, aiSurf, decks, stretch, normal, tu, xy, o, edgeT, pair, mapWidth };
 }
 
 // A roadway the model read too narrow for two cars to pass (TWO_CARS) where OSM counts two lanes or more of a two-way street, and
@@ -168,7 +171,7 @@ function startPolys(cx) {
   const { frame, xy, o, k, k2 } = cx;
   const bboxOf = (pts) => [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
   const rect = (code, label, s, e) => { const ring = [xy(s, -ALONG), xy(e, -ALONG), xy(e, ALONG), xy(s, ALONG), xy(s, -ALONG)]; return { code, label, guess: true, orthoOsm: true, rings: [ring], bbox: bboxOf(ring) }; };
-  const polys = [rect(701, "vozovka (ortofoto a OSM)", k.A, k.B)];
+  const polys = [rect(...(cx.path ? pathSurface(o.own.tags) : [701, "vozovka (ortofoto a OSM)"]), k.A, k.B)];
   if (k2) polys.push(rect(701, "vozovka (ortofoto a OSM)", k2.A, k2.B));
   for (const f of cx.further) polys.push(rect(701, "vozovka (ortofoto a OSM)", f.A, f.B));
   // The sidewalk under a roof's outline (osm-along.js walkUnderRoof) comes before the house that covers it.

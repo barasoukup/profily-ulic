@@ -8,6 +8,7 @@ import { dualPartner, lineCrossings } from "./crossings.js";
 import { splitMedians } from "./classify.js";
 import { estimateFromOsm } from "./estimate.js";
 import { runUnder } from "./profile-prepare.js";
+import { lawnEnd } from "./lawn-edge.js";
 import { parcelEnd } from "./parcel-edge.js";
 
 export const MAX_REACH = 22; // default reach of the profile from the street axis on each side (m)
@@ -168,11 +169,9 @@ export function walkToEdges(ctx) {
   const byHand = { L: (reach?.left ?? 0) > MAX_REACH + 0.5, R: (reach?.right ?? 0) > MAX_REACH + 0.5 };
   const onBridgeWay = way.tags?.bridge && way.tags.bridge !== "no", SIDEWALKS = new Set([702, 703]);
   const fences = ORTHO_P.off?.has("greenfence") ? [] : fenceCrossings(ctx);
-  // The fence within GREEN_FENCE of where the open land begins (Bedľová in Bratislava: a wood beyond the verge, its fence 10.8 m in,
-  // is no lawn of the street).
-  const GREEN_FENCE = 5;
-  const fenceIn = (r, limit, step) => fences.some((t) => t > r.s + 0.3 && t < r.e - 0.3 && (step > 0 ? t - r.s : r.e - t) <= GREEN_FENCE && Math.abs(t - ref) <= limit);
+  let cap = {}; // where a lawn ends and as what ({ cap: t, edge }), by the side's step (lawn-edge.js)
   const stopAt = (r, limit, k, step) => {
+    if (cap[step]) return cap[step].edge;
     if (isBuilding(r.code)) return "building";
     if (byHand[step > 0 ? "L" : "R"]) return Math.min(Math.abs(r.s - ref), Math.abs(r.e - ref)) > limit ? "open" : null;
     // A narrow "other structure" is a wall or parapet (e.g. an embankment wall): the profile goes on.
@@ -186,7 +185,13 @@ export function walkToEdges(ctx) {
     // Open land with a fence or wall across it within the reach (a lawn before the fence of an area): the street ends at the
     // fence, the lawn up to it is the street's (the street database, 13. 12. 2026: Jičínská in Prague, the lawn before the fence
     // of PVK's waterworks ended as "green"; Bára: "ta zeď nebo plot ohraničuje profil"). ?off=greenfence: the lawn ends it.
-    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) return fenceIn(r, limit, step) || trackBeyond(ctx, r, step, limit) ? null : "green";
+    if (isOpenLand(r.code) && r.e - r.s >= OPEN_LAND && !houseAhead(k + step, step, limit)) {
+      const end = lawnEnd(ctx, r, { step, limit, fences, next: runs[k + step] });
+      if (end?.fence || trackBeyond(ctx, r, step, limit)) return null;
+      if (!end) return "green";
+      cap[step] = end;
+      return null;
+    }
     // A large parking area beside the street is the edge of the profile, not a parking lane.
     if (r.code === 704 && r.e - r.s >= OPEN_LAND) return "car_park";
     // No technical-map surface over a wide stretch: nothing more to measure on this side.
@@ -196,6 +201,7 @@ export function walkToEdges(ctx) {
   };
   const walk = () => {
     let lo = i0, hi = i0, right = "open", left = "open";
+    cap = {};
     while (lo > 0) { const s = stopAt(runs[lo - 1], reachR, lo - 1, -1); if (s) { right = s; break; } lo--; }
     while (hi < runs.length - 1) { const s = stopAt(runs[hi + 1], reachL, hi + 1, 1); if (s) { left = s; break; } hi++; }
     return { lo, hi, right, left };
@@ -223,7 +229,7 @@ export function walkToEdges(ctx) {
     ({ lo, hi, right, left } = walk());
   }
   const edges = { right, left };
-  Object.assign(ctx, { lo, hi, edges, forks, byHand });
+  Object.assign(ctx, { lo, hi, edges, forks, byHand, cap });
 }
 
 // Phase 5: the runs inside the reach, cut at a fence or wall; sets ctx.kept and the edges of the profile ("open",
@@ -237,7 +243,7 @@ const fenceCrossings = ({ center, normal, half, cross, lines }) => [
 ];
 
 export function keepRuns(ctx) {
-  const { center, normal, half, way, cross, runs, lines, reach, lo, hi, ref, edges, byHand, reachL, reachR } = ctx;
+  const { center, normal, half, way, cross, runs, lines, reach, lo, hi, ref, edges, byHand, reachL, reachR, cap } = ctx;
   const fenceTs = fenceCrossings(ctx);
   const isCarriage = (r) => r.code === 700 || r.code === 701 || r.code === 705;
   const road = runs.slice(lo, hi + 1).filter(isCarriage);
@@ -277,13 +283,16 @@ export function keepRuns(ctx) {
   };
   const kept = splitMedians(runs.slice(lo, hi + 1).map((r) => ({
     ...r,
-    s: Math.max(clip(r, ref - reachR, false), fenceR, parcelR?.t ?? -Infinity),
-    e: Math.min(clip(r, ref + reachL, true), fenceL, parcelL?.t ?? Infinity),
+    s: Math.max(clip(r, ref - reachR, false), fenceR, parcelR?.t ?? -Infinity, cap[-1]?.cap ?? -Infinity),
+    e: Math.min(clip(r, ref + reachL, true), fenceL, parcelL?.t ?? Infinity, cap[1]?.cap ?? Infinity),
   })).filter((r) => r.e - r.s > 0.05), cross, lineCrossings(lines.filter((l) => isLine(l) && GUARD_RAILS.has(l.code)).map((l) => l.pts), center, normal, half));
   // A profile cut short by the user ends in open space, not at the building behind.
   if (!kept.length) return { ...estimateFromOsm(way, ctx), runs };
   if (kept[0].s > runs[lo].s + 0.05) edges.right = "open";
   if (kept.at(-1).e < runs[hi].e - 0.05) edges.left = "open";
+  // (The reach may cut the lawn before its end: it is a lawn all the same.)
+  if (cap[-1] && kept[0].s < cap[-1].from + 0.06) edges.right = Math.abs(kept[0].s - cap[-1].cap) < 0.06 ? cap[-1].edge : "green";
+  if (cap[1] && kept.at(-1).e > cap[1].from - 0.06) edges.left = Math.abs(kept.at(-1).e - cap[1].cap) < 0.06 ? cap[1].edge : "green";
   if (Math.abs(kept[0].s - fenceR) < 0.06) edges.right = "fence";
   if (Math.abs(kept.at(-1).e - fenceL) < 0.06) edges.left = "fence";
   // The parcels are credited (app/cut-core.js) only where they ended the profile, not where the reach or a fence came first

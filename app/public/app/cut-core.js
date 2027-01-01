@@ -17,7 +17,7 @@ import { markPeakBus } from "../derive/peak-bus.js";
 import { busBaysByTag, busStopsAcross } from "../derive/bus-bay.js";
 import { hatchMatters } from "../derive/lanes.js";
 import { restoreCycleLanes, moveKerbsOut } from "../derive/squeeze.js";
-import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, sandByImage, deckSpans, bridgeRailings, bridgeWalks, P as ORTHO_P } from "../ortho-osm.js";
+import { orthoOsmPolys, besidePassport, trimToEnds, estimateNote, medianGapsByImage, sandByImage, deckSpans, bridgeRailings, bridgeWalks, PATH_WAYS, P as ORTHO_P } from "../ortho-osm.js";
 import { aiCut, hatchMetres, aiKerbs, aiSurface, aiParking, parkFromAi, parkSkip, lawKerbs, layLaw, lawUnsplits, widenLaw, aiReady, aiCachedAlready, onAiProgress } from "../ai-kerbs.js";
 import { deriveSigns, keepDrawable, roadTagsOf } from "../signs.js";
 import { markZones } from "../zones.js";
@@ -390,7 +390,7 @@ async function estimate(cx) {
   let ai = null, aiSurf = null;
   // Not where there is no orthophoto it may use (Lithuania: countries/LT.js laneOrtho "none"; Lombardy and the rest of
   // Italy and Finland outside their orthophotos' boxes; the reviews of 24. 11. 2026).
-  if (AI_KERBS && cx.orthoHere) {
+  if (AI_KERBS && cx.orthoHere && !PATH_WAYS.has(near.way.tags?.highway)) { // a path has no kerbs to read
     const cut = await modelCut(cx);
     if (cut) { ai = (axis) => aiKerbs(cut, axis); aiSurf = aiSurface(cut); cx.aiPark = aiParking(cut); cx.hatchAt = cut.hat ? (s, e) => hatchMetres(cut, s, e) : null; }
   }

@@ -166,7 +166,8 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
     Open land (a lawn, at least 8 m) that would end the profile as "green" does not end it where such a fence or wall crosses
     it within 5 m of where it begins: the lawn up to the fence belongs to the street and the edge is "fence" (13. 12. 2026,
     the street database: Jičínská in Prague, the fence of PVK's waterworks; `?off=greenfence`). A fence deeper in (a wood
-    beyond the verge, Bedľová in Bratislava) leaves "green". Measured: 13 of 673 cuts changed, each a lawn of 0.75–4.9 m
+    beyond the verge, Bedľová in Bratislava) leaves "green". (Since 1. 1. 2027 a lawn goes up to a fence
+    anywhere within the reach, and 5 m of it is shown without one: `derive/lawn-edge.js`.) Measured: 13 of 673 cuts changed, each a lawn of 0.75–4.9 m
     before a fence.
     Such a fence or hedge with the same street's own side road behind it (an OSM road of the same name, the map drawing a paved
     surface under it) is no edge: the profile goes on past it (17. 12. 2026, a visitor: Hintham near 's-Hertogenbosch, hedges
@@ -391,6 +392,23 @@ do 0,15 m stejně jako z mapy Plzně. `?off=roadinwalk`: jako dřív. (Pražské
   (foot=designated bez bicycle; K Hrnčířům). Má-li mapa cyklostezku a chodník hned vedle sebe, je to dělená stezka podle mapy, i když OSM říká
   segregated=no (Hodonín, Měšťanská: značka C 10 na fotce). `?off=tracksign`.
 - Vedle cyklopruhu nebo pruhu BUS nepřidají čáry z ortofota pruh nad počet z OSM (Ocelkova: šrafy, Za Viaduktem: záliv). `?off=photolanes`.
+
+**Okolí v řezech bez mapy povrchů (Bára 1. 1. 2027: „je to vždy useknuté hrozně blízko ulice“):**
+- Řez stezkou, chodníkem, pěšinou nebo schody má kolem cesty i okolí jako ulice (`ortho/polys-path.js`): věci z OSM, mezery zelené nebo zpevněné
+  podle ortofota, až k domu; kde OSM nic nemá, 5 m (`AROUND`). Šířka cesty je z OSM nebo obvyklá, na snímku se nehledá a model obrub se
+  nespouští. Dřív byla v profilu jen cesta, 1,5–2,5 m. `?off=pathsides`.
+- Ulice na straně bez domu a bez dalšího prvku OSM ukáže také 5 m okolí; dřív končila u vozovky nebo 2 m za ní (`LAST_NONE`,
+  pravidlo ze 17. 11. 2026) a široká zpevněná plocha se nekreslila vůbec. Jen se snímkem. `?off=streetaround`.
+- Široký trávník vedle ulice stejně s mapou povrchů i bez ní (`derive/lawn-edge.js`, Bára: „sjednotit chování“): ukáže se celý až k plotu,
+  zdi, lesu, poli, zahradě nebo vodě v dosahu řezu (22 m od osy), jako k domu; bez nich 5 m (`LAWN_AROUND`) a okraj „zeleň“. Les je z OSM, pole, zahrada a voda
+  z mapy povrchů (pole v našich dlaždicích OSM nejsou, v odhadu se jeho hranice nepozná). U samotného lesa (OSM `natural=wood/scrub/heath`,
+  `landuse=forest`) a pole platí plot jen do 5 m (Bedľová v Bratislavě). Dřív profil končil tam, kde trávník začíná, a plot platil jen do 5 m.
+  `?off=lawnaround`.
+- Měření: z 673 řezů se změnilo 305, u 12 i něco jiného než okolí (řezy na konci cesty, autobusový pruh, zpřesněný okraj). Regrese Praha
+  a Brno: obruby téměř beze změny, porovnává se o 54–71 m víc, složení správně o 1 bod níž (67, 68, 68, 59 %), správných metrů víc.
+- Autobusová ulice (`highway=busway`) se odhaduje jako jiné ulice (`?off=buswaysides`) a její pruhy jsou pro autobusy, i v profilu jen z tagů
+  (`?off=buswaybus`).
+- Řez přesně na konci cesty ji najde půl metru vedle (`?off=endcut`).
 
 **Dvě cesty stejným směrem v jedné vozovce (31. 12. 2026, Praha, nábřeží Kapitána Jaroše, `derive/slip-lane.js`):** má-li ulice a její
 odbočovací větev společnou vozovku, leží cyklopruh jedné z nich na straně druhé mezi nimi a zbytek šířky (od 1 m) je šrafovaný

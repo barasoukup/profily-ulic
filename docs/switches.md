@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (172)
+## Opravy (výchozí zapnuto) (178)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -47,6 +47,8 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=busleft` | zapnuto | Pruh BUS z lanes:bus\|psv u jednosměrky je tam, kde se jezdí vlevo, od levé obruby. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=busroad` | zapnuto | Vlastní vozovka služební cesty jen pro veřejnou dopravu má pruhy a směr té cesty, ne ulice vedle (Praha, Roztylská). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=busshoulder` | zapnuto | Buspruh z krajnice, kterou omezení šířky pruhu nechalo u obruby. | 2026-11-23 | `evaluation/france/ab/boulevards/REPORT.md` |
+| `?off=buswaybus` | zapnuto | Ulice jen pro autobusy (highway=busway, nebo bez aut s povolenou veřejnou dopravou) má v profilu jen z tagů OSM pruh pro autobusy, ne pro auta (Sevilla, Calle Resolana). | 2027-01-01 | `docs/profile-derivation.md` |
+| `?off=buswaysides` | zapnuto | Autobusová ulice (highway=busway) bez mapy povrchů se odhaduje z ortofota a OSM i s okolím jako jiné ulice (Kodaň, Rantzausgade). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=buswaystreet` | zapnuto | Řez na busway mezi dvěma jednosměrnými vozovkami jedné ulice patří ulici; v jedné vozovce s cestou pro auta a buswayí jsou buspruhy jen na straně buswaye (Van Ness Avenue). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=contradir` | zapnuto | Protisměrná stezka nebo pruh pro kola jede proti autům: cycleway:<strana>:oneway=yes\|-1 platí po směru kreslení cesty; obecné cycleway=track\|lane s vlastním protisměrem vlevo je na obou stranách (Kodaň, Bremerholm); pás stezky z mapy bez směru na protisměrné straně jednosměrky dostane protisměr (Roudnice n. L., Budovatelů). | 2026-12-08 | `docs/profile-derivation.md` |
 | `?off=countedlanes` | zapnuto | Vedle aut z modelu stačí pruhům 2,5 m (jinak 2,75 m), když OSM počítá dva pruhy a víc (Marseille, Avenue de la Corse: 5,4 m mezi auty, jeden pruh a krajnice místo dvou pruhů). | 2026-12-25 | `docs/profile-derivation.md` |
@@ -60,6 +62,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=dualbarrier` | zapnuto | Střední pás mezi dvěma jednosměrnými vozovkami (dualroad) dostane odhadnuté svodidlo jen na rychlé silnici (motorway, trunk nebo rychlost od 70 km/h); ve městě je to spíš ostrůvek nebo zeleň (Bára 2. 12. 2026). Vypnuto: svodidlo všude. | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=duallanes` | zapnuto | Vozovka dělené ulice, která je užší, než potřebují dva pruhy z OSM, se rozšíří (dřív až od tří pruhů), i ta druhá (Aarhus, Hasle Ringvej: 4,2 m pro dva pruhy). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=dualroad` | zapnuto | Dvě jednosměrné vozovky nakreslené jako jedna plocha (Panónska cesta): pruhy kolem os, mezi nimi střední pás se svodidlem. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=endcut` | zapnuto | Řez přesně na konci nebo v ohybu cesty se odhaduje z ortofota a OSM jako jinde; dřív se cesta v řezu nenašla a zbyl profil jen z tagů (Vilnius, Žirmūnai). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=estimatedir` | zapnuto | Profil jen z tagů OSM má strany a směry podle toho, kudy cesta v řezu vede; dřív vyšla cesta kreslená proti řezu zrcadlově (Kodaň, Rantzausgade; Sevilla, Calle Resolana). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=evenpair` | zapnuto | Tramvajový pás s dvěma kolejemi, který hrana vozovky rozřízla na díly, kam se tramvaj nevejde, má dvě stejné koleje (Gdaňsk, Aleja Grunwaldzka 5,33 a 1,40 m; Vídeň, Schottenring). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=floorsh` | zapnuto | Počet podlaží z výšky přes sdílenou funkci (floors.js); vypnuto: starý výpočet výška / 3,5. | 2026-11-27 | `evaluation/archive/floors-height/REPORT.md` |
@@ -89,6 +92,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=lanespread` | zapnuto | Když čára z ortofota posune vnější hranici skupiny jízdních pruhů (třeba k parkování), posun si pruhy rozdělí poměrně, místo aby ho celý vzal pruh vedle (Vídeň, Czartoryskigasse). | 2026-12-12 | `docs/orthophoto.md` |
 | `?off=lanetrack` | zapnuto | Samostatná cyklostezka OSM přes odhadnutý pruh na kraji vozovky se vyřízne na kraj, krajnice a pruhy (do 3 m) ustoupí (Berlín, Müllerstraße: levá vozovka měla místo chráněného cyklopruhu dva pruhy po 4 m). | 2026-12-10 | `docs/profile-derivation.md` |
 | `?off=lawlanes` | zapnuto | Zákonné stání čeká na pruhy a auta modelu (lawKerbs, layLaw). | 2026-11-25 | `evaluation/archive/unification/measure2/REPORT.md` |
+| `?off=lawnaround` | zapnuto | Široký trávník vedle ulice se ukáže až k plotu, zdi, lesu, poli, zahradě nebo vodě v dosahu řezu, bez nich 5 m, s mapou povrchů i bez ní; u lesa a pole platí plot jen do 5 m. Dřív profil končil tam, kde trávník začíná (Bára). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?lawparking=0` | zapnuto | Zákonný odhad stání (podle zákona o provozu státu). | 2026-11-17 | – |
 | `?off=levelroads` | zapnuto | Obrubu z ortofota a modelu omezí i souběžná silnice jiné úrovně, která je na snímku vidět (Auckland, Nelson Street: rampa a místní vozovka pod ní splynuly do 22 m s pěti pruhy místo čtyř). Nikdy ne uvnitř vlastních pruhů ulice. | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=linepieces` | zapnuto | Vozovka z čar technické mapy je jen ten kus plochy, kterým vede osa silnice; kus, který přetekl mezerou v čarách na dvůr vedle, vozovka není (Rožnov pod Radhoštěm, Jasanová: 12,9 m). | 2026-12-31 | `docs/profile-derivation.md` |
@@ -127,6 +131,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=parktrack` | zapnuto | Pás parkování z mapy povrchů (nejvýš 4 m), kterým vede samostatná cyklostezka OSM (highway=cycleway) a do 2 m od ní není jiný cyklistický pás, je ta stezka i s odstupem (Washington, L Street: chráněný cyklopruh u severní obruby; hlášení návštěvníka 14. 12. 2026). | 2026-12-14 | `docs/profile-derivation.md` |
 | `?off=pathinwalk` | zapnuto | V ploše chodníku přes 8 m, kde vede chodník a vedle něj společná stezka z OSM, je stezka vlastní část se šířkou z OSM (jinak 4 m); dřív rozhodla první cesta (Auckland, Hamer Street). | 2026-12-25 | `docs/profile-derivation.md` |
 | `?off=pathjoin` | zapnuto | Cyklostezka, která se k ulici připojuje nebo ji kříží v bodě její osy, odsune kliknutý řez o 6 m jako přechod (Amsterdam, Prinses Irenestraat: řez vedl podél stezky, pásy 7,7 m). | 2026-12-09 | `docs/profile-derivation.md` |
+| `?off=pathsides` | zapnuto | Řez stezkou, chodníkem nebo schody, kde není mapa povrchů, ukazuje i okolí: domy, zeleň a cesty vedle; dřív jen samotnou stezku (Bára). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=peakbus` | zapnuto | Stání u obruby, které je podle OSM v některých hodinách pruhem BUS (lanes:psv\|bus:<směr>:conditional), má popisek „Parkování, ve špičce BUS“ a hodiny v datech řezu. Washington, 16th Street NW. | 2026-12-15 | `docs/profile-derivation.md` |
 | `?off=pedzone` | zapnuto | Pěší zóna je chodník (kreslí se s lidmi a stromy jako chodník). | 2026-11-17 | – |
 | `?off=pedzonelane` | zapnuto | Pruh v pěší zóně (highway=pedestrian) se jmenuje Pěší zóna a kreslí se v něm lidé, ne auto (Fable 2. 12. 2026, Brno, Květinářská). | 2026-12-02 | `docs/decisions.md` |
@@ -158,6 +163,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=slivers` | zapnuto | Pás pod 0,7 m (chodník, stromořadí, zeleň) mezi dvěma díly se připojí k sousedovi, který dává smysl (Karangahape Road). | 2026-12-02 | `docs/countries/NZ.md` |
 | `?off=stoopfit` | zapnuto | Schody před americkým domem (brownstone, řadový dům) nechají na chodníku aspoň 1,5 m volných: užší stupně (nejméně 18 cm), a když se ani tak nevejdou, schodiště otočené podél fasády (Bára 2. 12. 2026: v New Yorku zasahovaly skoro přes celý chodník). | 2026-12-02 | `docs/house-types-north-america.md` |
 | `?off=stopfar` | zapnuto | Zastávka z OSM do 50 m podél ulice (dřív 15 m): krajnici z ortofota u její obruby, širokou jako záliv (2,5–4 m), kreslí jako zastávkový záliv; pruhy zůstávají, jak je ortofoto přečetlo (Praha, Bubenečská: zastávkový pruh přes 50 m). | 2026-12-12 | `docs/orthophoto.md` |
+| `?off=streetaround` | zapnuto | Ulice bez mapy povrchů ukazuje na straně, kde OSM nemá dům ani nic dalšího, 5 m okolí podle ortofota (zeleň nebo zpevněná plocha); dřív končila u vozovky nebo 2 m za ní (Pafos, Serifou; Bára). | 2027-01-01 | `docs/profile-derivation.md` |
 | `?off=taggedwalk` | zapnuto | Úzký pás od obruby k domu, ve kterém model žádný chodník nevidí, ale OSM ho na té straně má, je chodník, ne zeleň (Lublaň, Dunajska cesta). | 2026-12-26 | `docs/profile-derivation.md` |
 | `?off=tallnew` | zapnuto | Dům s 8 a více podlažími bez známého roku stavby je novější dům (podle pravidla domů s plochou střechou: poválečný, panelový, moderní), ne činžák: činžák 19. století má nejvýš 6 podlaží, s vestavbou v podkroví 7 (Bára 4. 12. 2026, Vídeň, Praterstraße). Vzorek: 15 z 613 domů na konci řezu, 7podlažní vídeňské (29,5–30,5 m) zůstávají činžáky. | 2026-12-04 | `evaluation/tallnew-count.mjs` |
 | `?off=trackaxis` | zapnuto | Cyklostezka z OSM přes osu mapy povrchů. | 2026-11-27 | `evaluation/canada/losses/FIXES.md` |

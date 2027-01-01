@@ -184,6 +184,14 @@ s vypínači `?ai=0` (bez modelu obrub) a `?surfacemap=0` (bez městské mapy). 
 
 ## Odhad profilu (ortofoto a OSM, společný kód)
 
+- **Okolí ulice (1. 1. 2027, zbytek po `lawnaround`, `streetaround`, `pathsides`):**
+  - Pole v dlaždicích OSM nejsou (`landuse=farmland` tools/build_osm_tiles.mjs nebere): bez mapy povrchů končí trávník u pole po 5 m.
+    Chtělo by to přestavbu dlaždic všech států.
+  - Podíl prostoru ulice teď počítá i široký trávník až k plotu nebo k řece (Brno, Gargulákova: zeleň 68 %). Zvážit, jestli do podílu patří.
+  - Hláška u pěšiny „Ortofoto tu nepomohlo: obruby jsou podle OSM“ nesedí, pěšina obruby nemá.
+  - Toulouse, Rue de la Dalbade (43.597082, 1.442322): odhad dává dva pruhy po 1,5 m stejným směrem. Zlín, U Hřiště (49.235602, 17.649553): parkování 5,56 m.
+  - Lyon (45.757514, 4.831221): pěšina bez okolí, zpevněná plocha širší než 12 m se nekreslí. Ženeva (46.200239, 6.159086): pěšina splyne s plochou kolem.
+
 - ~~Kontrolní sada (`evaluation/lib/control.mjs`) hlásí starší změny (Podbabská, Prokopa Veľkého, pak Espoo)~~ 31. 12. 2026: uložený stav obnoven, lišily se jen dva řezy z Espoo (nová mapa povrchů, záměr).
 - **Obecná řešení místo pravidel na míru (Bára 15. 12. 2026: „co možná nejobecněji“, platit všude; pořadí schválené):**
   1. ~~Hranice veřejného prostoru z parcel~~ 15. 12. 2026: `parcelgreen` (vozovka bez parcely, 1 řez stejně) a `parcelplot`

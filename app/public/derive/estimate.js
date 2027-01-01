@@ -4,7 +4,8 @@ import { country } from "../city.js";
 import { crossings } from "./crossings.js";
 import { bikeKind } from "./advisory.js";
 import { round, inside } from "./geometry.js";
-import { isOnewayTags } from "./tags.js";
+import { carsBanned, isOnewayTags, transitAllowed } from "./tags.js";
+import { PATH_WAYS, pathWidth, taggedPathWidth } from "../ortho-osm.js";
 import { offOf } from "../flags.js";
 
 const off = offOf("PROFILY_OPTS");
@@ -18,16 +19,12 @@ export function crossFromA(osm, frame, dir, extent, way = null) {
 // Fallback outside MTVU coverage: a typical profile from OSM tags.
 // A path, footway, cycle way or flight of steps (a cut that caught one, not a street): one part of its kind and width
 // (OSM width, else a typical one), not a road of two lanes (1000 Slovak cuts: 238 such paths drawn as 2 × 3 m lanes).
-const PATH_WAYS = new Set(["footway", "path", "cycleway", "steps", "bridleway", "corridor"]);
-const PATH_WIDTH = { footway: 2, path: 1.5, cycleway: 2.5, steps: 2, bridleway: 2, corridor: 2 };
 function estimatePath(tags) {
   // A cycle way with walkers on it unsegregated, or a footway or path for bicycles, is shared; a cycle way alone a cycle
   // track; anything else a sidewalk-like walk.
   const shared = tags.highway === "cycleway" ? ["designated", "yes"].includes(tags.foot) && tags.segregated !== "yes" : tags.bicycle === "designated";
   const type = shared ? "shared_path" : tags.highway === "cycleway" ? "cycle_track" : "sidewalk";
-  const w = parseFloat(String(tags.width || "").replace(",", "."));
-  const width = w > 0.5 && w < 12 ? w : PATH_WIDTH[tags.highway] || 2;
-  return { segments: [{ type, width: round(width), source: w > 0.5 && w < 12 ? "osm" : "estimate" }], edges: { left: "open", right: "open" }, runs: [], axisT: 0, estimate: true, path: true };
+  return { segments: [{ type, width: round(pathWidth(tags)), source: taggedPathWidth(tags) ? "osm" : "estimate" }], edges: { left: "open", right: "open" }, runs: [], axisT: 0, estimate: true, path: true };
 }
 
 // The parts beside the roadway on one side of a way by its tags (OSM's side: the left or right of the way's direction),
@@ -103,11 +100,12 @@ export function estimateFromOsm(way, ctx = null) {
   // Copenhagen; the street database, 1. 1. 2027). ?off=estimatedir: the way's own left, right and direction.
   const against = !off("estimatedir") && runsAgainst(way, ctx || {}), back = oneway && !off("estimatedir") && tags.oneway === "-1";
   const lanes = tags.highway === "pedestrian" || tags.highway === "living_street" ? 1 : parseInt(tags.lanes, 10) || (oneway ? 1 : 2);
+  const type = !carsBanned(tags) || off("buswaybus") ? "lane" : transitAllowed(tags) ? "bus" : "lane", noCar = type === "lane" && carsBanned(tags) && !off("buswaybus");
   const total = parseFloat(tags.width) || null;
-  const lw = total ? total / lanes : DEFAULT_WIDTH.lane;
+  const lw = total ? total / lanes : type === "bus" ? DEFAULT_WIDTH.bus : DEFAULT_WIDTH.lane;
   let roadway = [];
   for (let i = 0; i < lanes; i++) {
-    roadway.push({ type: "lane", width: round(lw), source: total ? "osm" : "estimate", dir: oneway ? (back ? "backward" : "forward") : (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
+    roadway.push({ type, ...(noCar && { noCar }), width: round(lw), source: total ? "osm" : "estimate", dir: oneway ? (back ? "backward" : "forward") : (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
   }
   if (against) roadway = roadway.reverse().map((p) => ({ ...p, dir: p.dir === "forward" ? "backward" : "forward" }));
   // ?off=osmsides: the sidewalk of `sidewalk=*` on both sides only, as before.

@@ -6,6 +6,7 @@ import { MAX_RAILS, RAIL_GAP, TRACK_HALF, heavyRail, railHalf, railTracks } from
 import { ONEWAY, STREET } from "./road-tags.js";
 import { P } from "./settings.js";
 import { SIDEWALK } from "./measures.js";
+import { AROUND } from "./polys-path.js";
 
 // The ends of the sides of a street, the deck of a bridge and the railway beside it (parts of orthoOsmPolys, polys.js).
 // m: a deck edge nearer the kerb (or inside the roadway) does not end the street: OSM drew the roadway only, or roughly
@@ -24,7 +25,9 @@ export function findSideEnds(cx) {
   const edgeOf = (side) => outer[side].t + (side === "A" ? -1 : 1) * outer[side].road.reach[side];
   const ends = { A: null, B: null }, hard = { A: null, B: null }, chain = { A: [], B: [] }, reached = { A: null, B: null };
   for (const [side, sg] of [["A", -1], ["B", 1]]) {
-    if (o.facade[side] !== null) continue;
+    // (A path's side with a house: its things are wanted too, its end is the house.)
+    const house = o.facade[side];
+    if (!cx.path) { if (house !== null) continue; } else reached[side] = outer[side].kerb;
     const kerbT = outer[side].kerb;
     const cand = [
       ...o.ways.filter((w) => sameLevel(w, o) && (w.tags.highway === "steps" || ["fence", "wall", "retaining_wall", "city_wall"].includes(w.tags.barrier))).map((w) => w.t),
@@ -36,12 +39,12 @@ export function findSideEnds(cx) {
         return out;
       }),
     ].filter((t) => sg * (t - kerbT) > 0.5 && Math.abs(t - o.own.t) < 40);
-    if (cand.length) { ends[side] = hard[side] = cand.reduce((a, b) => (sg * (b - a) < 0 ? b : a)); continue; }
+    if (cand.length && house === null) { ends[side] = hard[side] = cand.reduce((a, b) => (sg * (b - a) < 0 ? b : a)); continue; }
     // No such end: the side ends just beyond the last thing of the street OSM maps there (a sidewalk or path, a cycle
     // track, tram tracks, another carriageway), each LAST_WALK within the one before; nothing there: LAST_NONE past the
     // kerb (Bára 17. 11. 2026, Generála Šišky: "když nic pak není, tak se řez vezme jen po poslední zajímavý prvek").
     // A sidewalk mapped apart is drawn as one.
-    const things0 = o.ways.filter((w) => sameLevel(w, o) && (heavyRail(w, o) ? sg * (w.t - edgeOf(side)) > 0.3 : sg * (w.t - kerbT) > 0.3) && Math.abs(w.t - o.own.t) < 40 && (w.tags.railway === "tram" || heavyRail(w, o) || ["footway", "path", "pedestrian", "cycleway", "steps"].includes(w.tags.highway) || (STREET.test(w.tags.highway || "") && w.tags.highway !== "service")))
+    const things0 = o.ways.filter((w) => sameLevel(w, o) && (heavyRail(w, o) ? sg * (w.t - edgeOf(side)) > 0.3 : sg * (w.t - kerbT) > 0.3) && Math.abs(w.t - o.own.t) < 40 && (house === null || sg * (house - w.t) > 0.3) && (w.tags.railway === "tram" || heavyRail(w, o) || ["footway", "path", "pedestrian", "cycleway", "steps"].includes(w.tags.highway) || (STREET.test(w.tags.highway || "") && w.tags.highway !== "service")))
       .sort((a, b) => sg * (a.t - b.t));
     const things = things0.filter((w) => !heavyRail(w, o) || railTracks(things0.filter((x) => heavyRail(x, o))).includes(w));
     let last = kerbT, lastW = null;
@@ -58,8 +61,10 @@ export function findSideEnds(cx) {
     // the profile stopped at the cycle track or sidewalk with a lawn and a wood beyond it): no end at the last thing; the
     // lawn, other areas and things go on to the reach, or to a house, a fence or a wall (above). stretch: { A: true, B: false }
     // from app.js (a reach beyond MAX_REACH that the user set). on by default, ?dosah=0 off (Bára 27. 11. 2026; evaluation/archive/railway/REPORT.md).
+    if (house !== null) continue;
     if (stretch?.[side] && P.stretchOn) { ends[side] = null; continue; }
-    ends[side] = lastW ? (sg > 0 ? Math.max : Math.min)(last + sg * halfOf(lastW), ...chain[side].map((w) => w.t + sg * halfOf(w))) : kerbT + sg * LAST_NONE;
+    ends[side] = lastW ? (sg > 0 ? Math.max : Math.min)(last + sg * halfOf(lastW), ...chain[side].map((w) => w.t + sg * halfOf(w))) : kerbT + sg * (cx.path || (cx.k.cols && !P.off?.has("streetaround")) ? AROUND : LAST_NONE);
+    if (cx.path && lastW) ends[side] = (sg > 0 ? Math.max : Math.min)(ends[side], kerbT + sg * AROUND);
     if (!lastW) (ends.soft ??= {})[side] = true;
   }
   Object.assign(cx, { ends, hard, chain, reached, edgeOf });

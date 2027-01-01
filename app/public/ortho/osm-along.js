@@ -28,6 +28,8 @@ const GAP_WAY = (t) => !!t.highway && t.service !== "driveway" && !underground(t
 // Water, allotments and cemeteries (kept alike): where a profile ends, as MTVU's water (501) and gardens (300).
 export const WATER = (t) => t.natural === "water" || t.water !== undefined || ["reservoir", "basin", "allotments", "cemetery"].includes(t.landuse) || t.waterway === "riverbank";
 export const GREEN = (t) => ["grass", "meadow", "village_green", "flowerbed", "forest", "orchard", "recreation_ground"].includes(t.landuse) || ["park", "garden"].includes(t.leisure) || ["grass", "grassland", "scrub", "wood", "heath"].includes(t.natural);
+// A wood among them: no lawn of the street, a lawn goes up to it (derive/lawn-edge.js, polys-path.js).
+export const WOOD = (t = {}) => ["wood", "scrub", "heath"].includes(t.natural) || t.landuse === "forest";
 // A walking area OSM maps as a polygon (Bára 2. 12. 2026, Wellington: Oriental Parade, Arthur Street): a pedestrian area
 // (highway=pedestrian), a footway mapped as an area, an area:highway of footway or pedestrian, a paved square. Not a crossing
 // or a traffic island (they lie in the roadway), not a path across grass or sand, not under the ground.
@@ -66,6 +68,12 @@ export function osmAlong(elements, tu, wayId, half = 45) {
       const w = { t: x.t, along: Math.sign(x.d[1]) || 1, d: x.d, tags, id: el.id };
       if (el.id === wayId) { if (!own || Math.abs(w.t) < Math.abs(own.t)) own = w; } else ways.push(w);
     }
+  }
+  // The cut at the very end of the way (or at its turn) crosses no piece of it: half a metre aside (Žirmūnai in Vilnius). ?off=endcut: no street then.
+  if (!own && !P.off?.has("endcut")) {
+    const el = (elements || []).find((x) => x.type === "way" && x.id === wayId && x.geometry);
+    const x = el && [0.5, -0.5].flatMap((u) => crossT(toTU(el.geometry), half, u)).sort((a, b) => Math.abs(a.t) - Math.abs(b.t))[0];
+    if (x) own = { t: x.t, along: Math.sign(x.d[1]) || 1, d: x.d, tags: el.tags || {}, id: wayId };
   }
   // The cut through a gap between two houses (a passage, a side street; Bára 4. 12. 2026, Zvolen, Jozefa Kozáčeka: "to B dát
   // v úrovni uliční fronty těch okolních domů", the side ended at the sidewalk's middle): the nearest facade on each side of

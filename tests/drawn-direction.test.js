@@ -44,3 +44,10 @@ test("a roadway without an axis of its own in a one-way street runs as the stree
 test("where a road the other way crosses the cut, the roadway may be that one's: along the cut as before", () => {
   assert.deepEqual(lanes(false, [line(2, 8, true, { ...street, name: "Kai" })]), ["forward"]);
 });
+
+test("a street for buses alone has bus lanes in the profile of its tags, a busway with cars let in has not", () => {
+  const bus = { highway: "busway", oneway: "yes" };
+  assert.deepEqual(estimate(bus, 1), ["bus forward"]);
+  assert.deepEqual(estimate({ ...bus, highway: "residential", motor_vehicle: "no", bus: "yes" }, 1), ["bus forward"]);
+  assert.deepEqual(estimate({ ...bus, motor_vehicle: "yes" }, 1), ["lane forward"]);
+});

@@ -49,7 +49,9 @@ export function trimToEnds(result, ends) {
   }
   const ext = [Math.max(result.extent[0], lo), Math.min(result.extent[1], hi)];
   const edges = { ...(result.edges || {}) };
-  if (hi < result.extent[1] - 0.05) edges.left = "open";
-  if (lo > result.extent[0] + 0.05) edges.right = "open";
+  // (A soft end in a lawn is the lawn's: it goes on there, as with a surface map, derive/lawn-edge.js.)
+  const openEnd = (side, part) => (ends.soft?.[side] && part?.type === "green" && !P.off?.has("lawnaround") ? "green" : "open");
+  if (hi < result.extent[1] - 0.05) edges.left = openEnd("B", kept[0]);
+  if (lo > result.extent[0] + 0.05) edges.right = openEnd("A", kept.at(-1));
   return { ...result, segments: kept, extent: ext, edges };
 }

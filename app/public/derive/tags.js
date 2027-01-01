@@ -8,8 +8,10 @@ export const transitOnly = (t) => ["yes", "designated"].includes(t.psv || t.trol
 // lanes are not drawn with a passenger car (Bára 27. 11. 2026: Augustusbrücke in Dresden, motor_vehicle=no, B 11 in the
 // signs and a car in the lanes): a lane for buses where OSM lets public transport in (psv, bus, trolleybus yes or
 // designated), else a lane with no vehicle (seg.noCar).
-export const carsBanned = (t) => ["motorcar", "motor_vehicle", "vehicle", "access"].map((k) => t[k]).find((v) => v !== undefined) === "no";
-export const transitAllowed = (t) => ["psv", "bus", "trolleybus"].some((k) => ["yes", "designated"].includes(t[k]));
+// A busway is the buses' alone unless a tag says who else may use it (Calle Resolana in Seville). ?off=buswaybus: a road for cars.
+const busesOnly = (t) => t.highway === "busway" && !["motorcar", "motor_vehicle", "vehicle", "access"].some((k) => t[k] !== undefined) && !ORTHO_P.off?.has("buswaybus");
+export const carsBanned = (t) => ["motorcar", "motor_vehicle", "vehicle", "access"].map((k) => t[k]).find((v) => v !== undefined) === "no" || busesOnly(t);
+export const transitAllowed = (t) => ["psv", "bus", "trolleybus"].some((k) => ["yes", "designated"].includes(t[k])) || (t.highway === "busway" && !ORTHO_P.off?.has("buswaybus"));
 export const tramWithBus = (t) => ["yes", "designated"].includes(t.psv) || ["yes", "designated"].includes(t.bus) || t.highway === "busway";
 
 export const MINOR = new Set(["footway", "path", "steps", "cycleway", "pedestrian", "service", "track", "corridor", "platform", "construction", "proposed"]);
