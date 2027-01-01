@@ -7,12 +7,17 @@
 // e-mail. About two hundred small requests a week, one city after another.
 //   node tools/check_sources.mjs                 against the published site (its OSM tiles and data files)
 //   SITE=http://localhost:5173/ node tools/check_sources.mjs   against the local server
-//   node tools/check_sources.mjs praha brno wien    only these cities or maps
+//   node tools/check_sources.mjs praha brno wien    only these cities or maps; podklad: the base maps, more: the orthophotos,
+//                                                   the cadastres and the address search (check_sources_more.mjs); database: the street database's own
+//   --status=<file>   the status page's data (tools/sources_status.mjs), the runs already in the file kept; the run then fails only on
+//                     what has broken since the one before
 import { register } from "node:module";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
-import { runChecks, settle, isBad, watched } from "./check_sources_lib.mjs";
+import { runChecks, settle, isBad, watched, check } from "./check_sources_lib.mjs";
+import { moreChecks } from "./check_sources_more.mjs";
+import { servicesOf, addRun, lostRows, newTroubles, databaseRows, keysOf, ownPacks } from "./sources_status.mjs";
 
 // Intermediate certificates some towns' servers do not send (Frýdek-Místek sends an old one): browsers find
 // them themselves, Node takes them from tools/ca at its start, so the script starts itself again with them.
@@ -54,27 +59,30 @@ cityModule.loadStates({ ...json("states.json"), ...json("states-america.json"), 
 if (json("towns-sk.json")) cityModule.loadSkTowns(json("towns-sk.json"));
 for (const f of fs.readdirSync(new URL("../app/public/", import.meta.url)).filter((f) => /^towns-[a-z]{2}\.json$/.test(f))) cityModule.loadTowns(json(f));
 
-const only = process.argv.slice(2);
+const args = process.argv.slice(2), statusFile = args.find((a) => a.startsWith("--status="))?.slice(9), only = args.filter((a) => !a.startsWith("--"));
 const pause = process.env.CHECK_PAUSE ? Number(process.env.CHECK_PAUSE) : 15000; // ms before a failed check is asked again
-const rows = only.length === 1 && only[0] === "podklad" ? [] : settle(await runChecks({ ...cityModule, sources, TOWNS }, { only, pause }));
+const databaseFile = new URL("../private/status-database.json", import.meta.url), databaseList = fs.existsSync(databaseFile) ? JSON.parse(fs.readFileSync(databaseFile, "utf8")) : [];
+const parts = new Set(["podklad", "more", "database"]), towns = only.filter((x) => !parts.has(x));
+const wanted = (part) => !only.length || only.includes(part);
+// The towns and the orthophotos beside each other: other servers mostly, each list one request after another.
+const moreOf = async () => {
+  const [{ SOURCES }, { urlOf, tileUrlOf }, { ruianParcels }, { alkisParcels }, { skParcels }, { frParcels, esParcels, nlParcels }, { usaParcels }] = await Promise.all(["ortho/registry.js", "ortho/service.js", "gis.js",
+    "towns/germany-alkis.js", "towns/slovakia-parcels.js", "towns/parcels.js", "towns/usa-parcels.js"].map((f) => import(`../app/public/${f}`)));
+  return moreChecks({ SOURCES, urlOf, tileUrlOf, parcels: { ruian: ruianParcels, alkis: alkisParcels, ugkk: skParcels, fr: frParcels, es: esParcels, nl: nlParcels, us: usaParcels } }, { pause });
+};
+const rows = settle((await Promise.all([only.length && !towns.length ? [] : runChecks({ ...cityModule, sources, TOWNS }, { only: towns, pause }), wanted("more") ? moreOf() : []])).flat());
 
 // One image of each base map around Prague's centre (Mapa IPR, Ortofoto ČÚZK, Technická mapa ČÚZK, OSM).
 async function image(name, url) {
-  const t = Date.now();
-  let state, note;
-  for (let i = 0; i < 2; i++) {
-    if (i) await new Promise((res) => setTimeout(res, pause));
-    state = "ok"; note = "";
-    try {
-      const r = await native(url, { signal: AbortSignal.timeout(25000), headers: { "User-Agent": "profily-ulic weekly check (github.com/barasoukup/profily-ulic)" } });
-      const type = r.headers.get("content-type") || "";
-      if (!r.ok || !type.startsWith("image/")) { state = "CHYBA"; note = `HTTP ${r.status} ${type}`; }
-    } catch (err) { state = "CHYBA"; note = err.message; }
-    if (state === "ok") break;
-  }
-  rows.push({ city: "podklad", name, state, note, time: `${((Date.now() - t) / 1000).toFixed(1)} s` });
+  const ask = async () => {
+    const r = await fetch(url, { signal: AbortSignal.timeout(25000), headers: { "User-Agent": "profily-ulic weekly check (github.com/barasoukup/profily-ulic)" } });
+    const type = r.headers.get("content-type") || "";
+    if (!r.ok || !type.startsWith("image/")) throw new Error(`HTTP ${r.status} ${type}`);
+    return { ok: true };
+  };
+  rows.push({ city: "podklad", name, country: "CZ", ...(await check(ask, { pause })) });
 }
-if (!only.length || only.includes("podklad")) {
+if (wanted("podklad")) {
   // Staroměstské náměstí: a tile of z 18 (17 for OSM) and a box of 256 m in Web Mercator.
   const [lon, lat] = [14.4213, 50.0875];
   const tile = (z) => { const n = 2 ** z, r = (lat * Math.PI) / 180; return [Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)]; };
@@ -88,9 +96,18 @@ if (!only.length || only.includes("podklad")) {
   await image("OpenStreetMap", `https://tile.openstreetmap.org/17/${ox}/${oy}.png`);
 }
 
+if (wanted("database")) rows.push(...(await databaseRows(databaseList, keysOf(rows), check, { pause })));
 const bad = rows.filter(isBad), warned = rows.filter((r) => r.state === "varování");
 const table = ["| město | zdroj | stav | poznámka | čas |", "|---|---|---|---|---|", ...rows.map((r) => `| ${[r.city, r.name, r.state, r.note, r.time].join(" | ")} |`)].join("\n");
 const head = (bad.length ? `**Některé zdroje nefungují** (${bad.length} z ${rows.length}).` : `Všechny zdroje odpovídají (${rows.length}).`) + (warned.length ? ` Varování: ${warned.length}.` : "");
 console.log(`${head}\n\n${table}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Kontrola zdrojů dat\n\n${head}\n\n${table}\n`);
+if (statusFile) {
+  const previous = fs.existsSync(statusFile) ? JSON.parse(fs.readFileSync(statusFile, "utf8")) : null;
+  const packs = await ownPacks(new URL("osm/", "https://data.streetspace.eu/").href, native).catch((err) => { console.log(`balíky OSM: ${err.message}`); return null; });
+  const services = servicesOf(rows), now = addRun(previous, { at: new Date().toISOString(), services, lost: lostRows(rows, services, isBad), packs }), fresh = newTroubles(previous, now);
+  fs.writeFileSync(statusFile, JSON.stringify(now));
+  console.log(fresh.length ? `\n**Nově nefunguje:**\n${fresh.map((x) => `- ${x}`).join("\n")}` : "\nOd minulé kontroly se nic nezhoršilo.");
+  process.exit(fresh.length ? 1 : 0);
+}
 process.exit(bad.length ? 1 : 0);

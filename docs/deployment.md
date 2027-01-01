@@ -30,6 +30,12 @@ z otevřených služeb při tvorbě, ne při kliknutí, a leží v repozitáři.
 
 ### Kontrola zdrojů dat
 
+**Statusová stránka** (Bára 1. 1. 2027) je ve složce `status/` a není veřejná: nenasazuje se na web ani její data nejdou na veřejné R2. Ukazuje služby,
+které čtou Profily a Databáze ulic: jestli odpovídají a povolují CORS, odkdy ne, a stáří a velikost balíků OSM. Data zapisuje
+`node tools/check_sources.mjs --status=status/sources.json` (`tools/sources_status.mjs`, historie 80 běhů, bez klíčů), prohlíží se přes server `status` z
+`.claude/launch.json`. Ortofota, katastry a hledání adres se ptá `tools/check_sources_more.mjs` (nové ortofoto potřebuje místo v `ORTHO_AT`, hlídá test).
+Seznam služeb Databáze je jen v `private/status-database.json`. Tlačítko na stránce ověří služby přímo z prohlížeče.
+
 Každé pondělí ráno (po nasazení) a ručně běží `.github/workflows/zdroje.yml`: `node tools/check_sources.mjs` udělá
 v každém městě jeden řez v jeho ukázkovém bodě (`example` v `city.js`) stejnými moduly jako zveřejněná aplikace
 (`STATIC = true`, dlaždice OSM a soubory `data/` z webu) a stáhne po jednom obrázku podkladových map. Vypíše

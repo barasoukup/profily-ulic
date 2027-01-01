@@ -1205,3 +1205,9 @@ Zpráva: `evaluation/user-testing/2026-12-02-fable-check.md`. Smazány `lanelast
 - Mapy povrchů regionů (`evaluation/italy/surfaces-survey-2026-12-18.md`): Sardinie DBGT 10K má vozovky i chodníky (WFS, CORS `*`), ale 1 : 10 000; zkusit A/B. Ověřit: Friuli CTRN 1 : 2000, Marche DBGT (AC_VEI, AC_PED), Florencie (záznam INSPIRE s chodníky), Benátsko (`idt2-geoserver.regione.veneto.it` neodpověděl ani za 75 s), Janov a Padova (DBT obcí).
 - Univerzální měření přesnosti mimo města s vlastním ortofotem (AGEA 45 cm).
 - ~~Zahraniční texty San Marina a Vatikánu (věta o zákoně) jen anglicky v 22 jazycích.~~ Přeloženo 18. 12. 2026 (strojově).
+
+## Zdroje: výpadky a sjednocení s Databází (1. 1. 2027)
+- Brno: městské ortofoto 2025 chce od 30. 12. 2026 přihlášení (ArcGIS 499), Plzeň nepovoluje CORS; obě města nemají za ortofoto náhradu (ČÚZK).
+- Ústí: parkovací zóny hlásí chybu dotazu (ArcGIS 400), zjistit, jestli se změnily názvy polí.
+- Databáze navrhuje převzít od Profilů: záloha polského snímku, výjimka Melilly, rakouská úroveň 20 se zálohou 19, ortofota EE, SI, PT, NZ. Nejdřív změřit: úroveň 19 proti 20 v CH, NL, LU a Massachusetts, Slovensko export proti dlaždicím, krajské technické mapy 17 proti 79 typům ploch. Rozhodne Bára.
+- **Obrubníky ze snímku ve Švýcarsku** (Databáze 1. 1. 2027, posouzeno jejich okem, neověřeno): Altenbergrain v Bernu (46.9530,7.4460) řez 6,0 m, na snímku asi 4,7 m pod stromy; Flugplatzstrasse (46.919593,7.485377) řez 2,4 m, na snímku asi 4,5 m. `ortho/kerbs.js` `kerbs()`: bez hrany bere šířku z OSM, `why[strana] = "osm"`. Prověřit oba body a zvážit, aby uložený řez nesl pro každou stranu, odkud obrubník je (snímek / OSM / mapa); Databáze by pak neříkala „ze snímku“, kde snímek nic neukázal.

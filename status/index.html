@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- The status page of Street Profiles and the street database (Bára 1. 1. 2027; not public): which services the two projects read, which
+     of them answer and let a browser read them, since when one does not, and the age and size of the OSM packs. The data: sources.json
+     beside it, written by tools/check_sources.mjs --status (tools/sources_status.mjs); no key is in it. -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Statusová stránka</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23c0403a'/%3E%3Cpath d='M3 9h3l2-4 2 6 1-2h2' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light dark; --bg: #f3f0e9; --card: #fff; --text: #22211f; --soft: #66625a; --line: #dcd6ca; --ok: #2f7d4f; --bad: #b8322c; --warn: #a86400; --none: #cfc9bd; --accent: #b93d37; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1a18; --card: #262522; --text: #efece5; --soft: #aca69a; --line: #3d3a35; --ok: #62b885; --bad: #f08079; --warn: #e6ab4f; --none: #4b4740; --accent: #e5726b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 28px; margin: 0; } h2 { font-size: 20px; margin: 40px 0 12px; }
+  p { margin: 6px 0; } .soft { color: var(--soft); }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .nums { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 22px 0 0; }
+  .nums b { display: block; font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .item { padding: 14px 16px; border-top: 1px solid var(--line); } .item:first-child { border-top: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .name { font-weight: 600; overflow-wrap: anywhere; } .path { font-size: 13px; color: var(--soft); overflow-wrap: anywhere; }
+  .state { font-weight: 600; white-space: nowrap; } .state::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; background: currentColor; }
+  .s-ok { color: var(--ok); } .s-down, .s-cors, .s-empty { color: var(--bad); } .s-partial, .s-slow, .s-blocked, .s-nokey { color: var(--warn); }
+  .grow { flex: 1 1 300px; min-width: 0; }
+  .hist { display: inline-flex; gap: 2px; vertical-align: middle; } .hist i { width: 6px; height: 16px; border-radius: 1px; background: var(--none); }
+  .hist .s-ok { background: var(--ok); } .hist .s-down, .hist .s-cors, .hist .s-empty { background: var(--bad); } .hist .s-partial, .hist .s-slow, .hist .s-blocked, .hist .s-nokey { background: var(--warn); }
+  button, select, input { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-height: 42px; }
+  button { cursor: pointer; } button.main { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; } @media (prefers-color-scheme: dark) { button.main { color: #1b1a18; } }
+  button:disabled { opacity: .6; cursor: default; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; } .tools input { flex: 1 1 200px; min-width: 0; }
+  details > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; } details { border-top: 1px solid var(--line); } details:first-child { border-top: 0; }
+  details.item { padding: 0; } details.item > summary { padding: 14px 16px; } .row .soft { font-weight: 400; } .what { display: block; font-weight: 400; margin-top: 4px; } summary .row { display: inline-flex; width: calc(100% - 20px); vertical-align: top; }
+  .bar { height: 12px; border-radius: 6px; background: var(--none); overflow: hidden; margin: 8px 0; } .bar i { display: block; height: 100%; background: var(--ok); }
+  .bar.near i { background: var(--warn); } .bar.over i { background: var(--bad); }
+  .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 20px; padding: 6px 16px 14px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .packs div { display: flex; justify-content: space-between; gap: 8px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Statusová stránka</h1><p class="soft">Zdroje Profilů ulic a Databáze ulic</p></div>
+    <button class="main" id="try" type="button" disabled>Ověřit teď z prohlížeče</button>
+  </header>
+  <div id="said" role="status" aria-live="polite"><p class="soft">Načítám výsledky…</p></div>
+  <div class="nums" id="nums"></div>
+  <section id="bad"></section>
+  <section id="all"></section>
+  <section id="packs"></section>
+</main>
+<script type="module" src="status.js"></script>
+</body>
+</html>

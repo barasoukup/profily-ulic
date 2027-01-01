@@ -68,12 +68,17 @@ const host = (url) => new URL(String(url)).hostname;
 // there came from the backup and this check saw nothing).
 export const watched = (native, site) => async (url, opts) => {
   url = /^(https?|data|file):/.test(String(url?.url || url)) ? url : new URL(String(url), site);
-  const at = String(url?.url || url), say = (text, kind) => asked.getStore()?.push({ text, kind, host: host(at) });
+  const at = String(url?.url || url), trouble = asked.getStore();
+  // Every request of the check, for the page of the sources (tools/sources_status.mjs): kind null where it was answered.
+  const seen = { url: at, get: !opts?.method || opts.method === "GET", kind: null, text: "", ms: 0 }, t0 = Date.now();
+  if (trouble && /^https?:/.test(at)) (trouble.requests ??= []).push(seen);
+  const say = (text, kind) => { Object.assign(seen, { kind, text }); trouble?.push({ text, kind, host: host(at) }); };
   try {
     const origin = new URL(site).origin, foreign = /^https?:/.test(at) && new URL(at).origin !== origin;
     const headers = new Headers(opts?.headers ?? url?.headers);
     if (foreign) headers.set("Origin", origin);
     const r = await native(url, foreign ? { ...opts, headers } : opts);
+    seen.ms = Date.now() - t0;
     if (r.ok && foreign && !["*", origin].includes(r.headers.get("access-control-allow-origin"))) {
       throw Object.assign(new TypeError("Failed to fetch"), { cause: { message: "nepovoluje čtení z prohlížeče (CORS)" } });
     }
@@ -89,6 +94,7 @@ export const watched = (native, site) => async (url, opts) => {
     const code = err.cause?.code || err.cause?.message || err.message;
     if (CHAIN.has(code)) say(`${host(at)} neposílá celý řetězec certifikátů (prohlížeče si poradí)`, "chain");
     else say(`${host(at)} ${code}`, err.name === "TimeoutError" || SLOW.has(code) ? "slow" : "failed");
+    seen.ms = Date.now() - t0;
     throw err;
   }
 };
@@ -120,7 +126,7 @@ export async function attempt(run, need) {
   }
   // Only slow: nothing but timeouts (an exception without a request of its own is a fault of the data or the code).
   const real = trouble.filter((x) => x.kind !== "chain");
-  return { state, note, thrown, slow: real.length > 0 && real.every((x) => x.kind === "slow"), hosts: [...new Set(real.map((x) => x.host))] };
+  return { state, note, thrown, slow: real.length > 0 && real.every((x) => x.kind === "slow"), hosts: [...new Set(real.map((x) => x.host))], requests: trouble.requests || [] };
 }
 export const GOOD = new Set(["ok", "prázdné", "varování"]);
 export const isBad = (r) => !GOOD.has(r.state);
