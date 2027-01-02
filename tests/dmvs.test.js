@@ -104,3 +104,22 @@ test("JVF DTM 1.5: typ podle kódu JVF, ne podle skupiny (Plumlovská, Rybova: v
   assert.equal(typeCode(name("0100009999", "Dopravní stavby")), undefined);
   assert.equal(typeCode(jvfName({ objektovytypnazev: "plocha chodníku" })), 702); // the old names still read
 });
+
+// The image paints the metro under a street over the street's own areas (Wilsonova in Prague, 2. 1. 2027; ?off=undertrack).
+test("a railway's colour is asked for its type: the metro under a street leaves the street's roadway", async () => {
+  const { dtmAreas } = await import("../app/public/dmvs.js");
+  const real = globalThis.fetch, feature = (code_base, urovenumisteniobjektuzps) => ({ properties: { code_base, urovenumisteniobjektuzps } });
+  const codes = async (features) => {
+    globalThis.fetch = async (url) => {
+      const q = new URL(url).searchParams;
+      if (q.get("request") === "GetFeatureInfo") { if (!features) throw Object.assign(new Error("off"), { name: "TimeoutError" }); return Response.json({ features }); }
+      const w = Number(q.get("width")), h = Number(q.get("height")), areas = q.get("layers") === "dtm_zps_plochy_bar";
+      return new Response(png(w, h, [[0, 0, 0], [212, 189, 199]], [0, 255], new Array(w * h).fill(areas ? 1 : 0)));
+    };
+    try { return (await dtmAreas("14.43000,50.07960,14.43030,50.07980")).features.map((f) => [f.attributes.code, f.attributes.level]); } finally { globalThis.fetch = real; }
+  };
+  assert.deepEqual(await codes([feature("0100000035", -2), feature("0100000005", 0)]), [[701, 0]]);
+  assert.deepEqual(await codes([feature("0100000035", 0)]), [[1100, 0]]); // a railway on the ground
+  assert.deepEqual(await codes([feature("0100000035", 1), feature("0100000005", 0)]), [[701, 0], [1100, 1]]); // on a bridge over the street
+  assert.deepEqual(await codes(null), [[1100, 0]]); // no answer: the colour
+});

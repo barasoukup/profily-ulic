@@ -17,6 +17,7 @@
 // fills in: its buildings, then the use of its parcels (gardens, yards, green).
 import { query, envelope, asMtvu, metres } from "./gis.js";
 import { wfsAreas } from "./dtmwfs.js";
+import { offOf } from "./flags.js";
 
 const WMS = "https://dmvs.cuzk.gov.cz/api/wms";
 export const DMVS_AREAS = `${WMS}/dtm_zps_plochy_bar`;
@@ -117,7 +118,7 @@ const PALETTE = [
   [[255, 254, 232], 702], // chodník, schodiště
   [[246, 236, 222], 703], // cyklostezka
   [[240, 236, 235], 705], // tramvajová dráha
-  [[215, 211, 237], 1100], [[212, 189, 199], 1100], // železnice, speciální dráha
+  [[215, 211, 237], 1100, true], [[212, 189, 199], 1100, true], // železnice, speciální dráha (asked: asksType)
   [[227, 240, 216], 401], [[212, 240, 194], 401], // udržovaná zeleň, vegetační mísa, parková zeleň, stromy a keře
   [[211, 224, 188], 200], [[249, 252, 245], 300], [[255, 249, 239], 100], // les, zahrada, zemědělská půda
   [[217, 242, 255], 502], [[230, 246, 255], 501], [[222, 235, 255], 602], // jezero, vodní tok, bazén
@@ -126,6 +127,11 @@ const PALETTE = [
   [[222, 214, 204], 1003], [[232, 229, 225], 1003], [[222, 227, 209], 1003], // průmysl a hospodářství
   [[210, 212, 188], 901], [[255, 250, 219], 901], // rekreační stavby
 ];
+// A railway is asked too, although its colour tells it: the image paints the metro under a street over the street's own areas
+// (Wilsonova in Prague by Muzeum: a roadway of 1.65 m, the rest "railway"; the street database 2. 1. 2027), and a railway's bridge
+// over the street under it. Not answered: the colour. ?off=undertrack: the colour alone.
+const off = offOf("PROFILY_OPTS");
+const asksType = ([, code, hides]) => code === null || (hides && !off("undertrack"));
 const SNAP = 10; // farthest colour (RGB distance) still read as a fill; more: an edge, a line or text
 const BLANK = -1, OPEN = -2;
 
@@ -479,7 +485,7 @@ export async function dtmAreas(bbox, { cut } = {}) {
 
   // Ask the type where the colour does not tell it: the areas nearest the centre first, those with a
   // stretch of at least 0.3 m on the cut.
-  const ask = [...onCut].filter(([id, o]) => PALETTE[colour[id]][1] === null && o.run * v.res >= 0.3)
+  const ask = [...onCut].filter(([id, o]) => asksType(PALETTE[colour[id]]) && o.run * v.res >= 0.3)
     .sort((a, b) => a[1].near - b[1].near).slice(0, MAX_INFO);
   const types = new Map();
   let region;
@@ -510,9 +516,9 @@ export async function dtmAreas(bbox, { cut } = {}) {
   const features = [];
   for (const id of onCut.keys()) {
     const own = PALETTE[colour[id]][1];
-    const t = own === null ? typeOf(id) : null;
+    const t = asksType(PALETTE[colour[id]]) ? typeOf(id) : null;
     // Colour alone (white: the roadway, light grey: an island) where the type could not be asked: an estimate.
-    const code = own ?? (t ? t.ground : { 0: 701, 1: 1003, 2: 702 }[colour[id]]);
+    const code = t ? t.ground ?? (own && t.above ? own : undefined) : own ?? ({ 0: 701, 1: 1003, 2: 702 }[colour[id]]);
     const rings = trace(label, w, h, id, boxes.get(id)).map((r) => simplify(r, SIMPLIFY / v.res))
       .filter((r) => r.length >= 3 && ringArea(r) * v.res ** 2 >= 0.05)
       .map((r) => { const ll = r.map(v.toLonLat); ll.push(ll[0]); return ll; });

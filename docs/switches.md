@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (183)
+## Opravy (výchozí zapnuto) (184)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -183,6 +183,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?trim=0` | zapnuto | Kde pasport města má vozovku pod středem řezu, vozovky, které DTM jen hádá kolem ní, se ořežou (overlay.js). | 2026-11-26 | – |
 | `?off=tunnelroads` | zapnuto | Silnice a cesty v tunelu pod ulicí se do řezu nepočítají. | 2026-12-08 | – |
 | `?off=tunneltracks` | zapnuto | Koleje v tunelu pod ulicí se nekreslí. | 2026-11-25 | `evaluation/canada/review/results/score.md` |
+| `?off=undertrack` | zapnuto | Dráha v obrázku technické mapy ČÚZK se ptá na typ plochy: metro pod ulicí se v něm kreslí přes její vozovku a chodníky (Praha, Wilsonova u Muzea: vozovka 1,65 m místo asi 13 m). | 2027-01-02 | `docs/countries/CZ.md` |
 | `?off=unknownhouse` | zapnuto | Konec řezu bez domu v OSM přebírá údaje nejbližšího domu do 25 m (v sevřeném městě činžák jako sousedé, v zahradní čtvrti rodinný dům); dům, o kterém nic nevíme (ani soused, ani registr), se kreslí jako drobný dvoupatrový rodinný dům, ne pětipatrový činžák (Bára 4. 12. 2026; St. Pölten, Waldstraße; Villach, Kaigasse). | 2026-12-04 | `docs/buildings.md` |
 | `?off=usparkroads` | zapnuto | USA: odhad stání u obruby i na třídách tertiary, secondary, primary (praxe a pravidla NYC). | 2026-12-01 | `docs/countries/US.md` |
 | `?off=viaduct` | zapnuto | Klik na dálnici na estakádě, pod níž vede souběžná ulice, patří ulici, a pruhy cesty nad ní se do její vozovky nepočítají (Melbourne, Footscray Road pod West Gate Tunnel). | 2026-12-25 | `docs/profile-derivation.md` |
