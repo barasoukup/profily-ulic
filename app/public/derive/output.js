@@ -1,5 +1,6 @@
 // The result parts: a working part to a profile segment, the parking aisle's orientation.
 import { round } from "./geometry.js";
+import { TRAFFIC } from "./part-types.js";
 import { PERP_MIN, orientFromDepth } from "./parking.js";
 
 // The three kinds of tram (Bára): in a lane with cars, a reserved tram lane in the roadway, a separate tram bed.
@@ -7,6 +8,7 @@ const LANE_TYPES = new Set(["lane", "sharrow_lane", "bus", "bus_bike"]); // part
 
 export function toSegment(x) {
   const seg = { type: x.type, width: round(x.e - x.s), source: x.source };
+  if (x.wayId && TRAFFIC.has(x.type)) seg.wayId = x.wayId;
   if (x.dir) seg.dir = x.dir;
   if (x.turn && x.turn !== "none") seg.turn = x.turn;
   if (x.bikeDir) seg.bikeDir = x.bikeDir;

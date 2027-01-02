@@ -177,6 +177,7 @@ export const isMinorStructure = (code) => code === 602;
  * @property {string} type id of the type, a key of TYPES ("sidewalk", "lane", "parking", "tramway"…)
  * @property {number} width width across the street (m)
  * @property {string} [source] where the width comes from, a key of SOURCES ("dtm", "osm", "estimate", "orthophoto", "user"…)
+ * @property {number} [wayId] the road of OSM whose axis lies in the part's roadway (a part of a roadway; missing: not known)
  * @property {"forward"|"backward"} [dir] direction of a lane (by the direction of the cut's street)
  * @property {Array<{ kind: string, [k: string]: any }>} [items] street furniture and barriers in the part (ITEMS)
  * @property {string} [orient] parking: "parallel", "perpendicular" or "angled"

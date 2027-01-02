@@ -136,12 +136,15 @@ function overEachOther(here, way) {
   return here.filter((c) => levelTag(c.way.tags) === level || !own.some((x) => Math.abs(x.t - c.t) < half(x)));
 }
 
+// The roadway's whole surface, past the profile's reach too.
+const wholeRun = (runs, r) => runs.find((x) => x.code === r.code && x.s <= r.s + 0.01 && x.e >= r.e - 0.01) || r;
+
 // A service road for public transport alone, on a roadway of its own beside the street (the buses' loop by Roztylská in Prague,
 // access=private, psv=yes; the street database, 31. 12. 2026): its lanes and direction are its own, not the street's.
 // ?off=busroad: the street's.
 function busRoad({ cross, runs }, r) {
   if (ORTHO_P.off?.has("busroad")) return [];
-  const whole = runs.find((x) => x.code === r.code && x.s <= r.s + 0.01 && x.e >= r.e - 0.01) || r; // past the reach too
+  const whole = wholeRun(runs, r);
   return cross.filter((c) => c.t > whole.s && c.t < whole.e && c.way.tags?.highway === "service" && transitOnly(c.way.tags)).slice(0, 1);
 }
 
@@ -154,6 +157,23 @@ function drawnDir({ cross, way, axisT }, road) {
   if (!own || !isOnewayTags(way.tags || {})) return own?.d;
   return ORTHO_P.off?.has("onewaydir") || cross.some((c) => c !== own && road(c) && (!isOnewayTags(c.way.tags) || drivingDot(c, own) < 0)) ? null : own.d;
 }
+
+// A surface the map calls roadway with no road of OSM in it is no street with lanes where the street's own roadway, apart from it,
+// holds all its lanes (Těžební in Brno: a garage yard 11 m off took the street's three lanes, all one way; the street database
+// 2. 1. 2027). Else it may be the other half of a street OSM draws as one line (an island, a median between). ?off=yardlanes: lanes.
+function yardBeside({ cross, runs, way, axisT }, r, road) {
+  if (ORTHO_P.off?.has("yardlanes") || !cross.some((c) => c.way.id === way.id)) return false;
+  const own = runs.find((x) => (x.code === 700 || x.code === 701) && axisT > x.s && axisT < x.e);
+  // A road the profile's end cuts through, its axis past the end (Plzeňská in Prague), is a road.
+  const whole = wholeRun(runs, r);
+  if (cross.some((c) => road(c) && c.t > whole.s - AXIS_BESIDE && c.t < whole.e + AXIS_BESIDE)) return false;
+  const lanes = parseInt(way.tags?.lanes, 10) || (isOnewayTags(way.tags || {}) ? 1 : 2);
+  return !!own && (own.s >= r.e || own.e <= r.s) && (own.e - own.s) / lanes >= YARD_LANE;
+}
+const YARD_LANE = 2.75; // m a lane in the street's own roadway
+
+// The road of OSM a part of the roadway is of (segment.wayId): the crossing nearest to the part's middle.
+const nearestWay = (crossed, x) => crossed.reduce((a, b) => (Math.abs(b.t - (x.s + x.e) / 2) < Math.abs(a.t - (x.s + x.e) / 2) ? b : a)).way.id;
 
 // The roadway's OSM axes and the tram axes in it. Returns null (after adding an access way or a cycle track as the
 // part) for a surface that is no street with lanes.
@@ -187,11 +207,15 @@ function roadwayAxes(ctx, r) {
     // draws it as a roadway (Bratislava's town map, Dunajská; Bára 16. 11. 2026) does not make it an access road.
     const bike = minor.some((c) => c.way.tags.highway === "cycleway" || (c.way.tags.highway === "path" && c.way.tags.bicycle === "designated"));
     if (bike || foot || ORTHO_P.off?.has("accessroad")) ctx.segs.push({ type: bike ? (sharedBySign(minor) ? "shared_path" : "cycle_track") : foot ? "sidewalk" : "access_road", s: r.s, e: r.e, source: "dtm" });
-    else ctx.segs.push(...accessParts(ctx, r, minor));
+    else ctx.segs.push(...accessParts(ctx, r, minor).map((x) => (x.type === "access_road" ? { ...x, wayId: nearestWay(minor, x) } : x)));
     return null;
   }
   if (!here.length) here = axisBeside(ctx, r, road);
   if (!here.length && !ownRoad && !inside.length) here = busRoad(ctx, r);
+  if (!here.length && !ownRoad && !inside.length && !transit && yardBeside(ctx, r, road)) {
+    ctx.segs.push({ type: "paved_area", s: r.s, e: r.e, source: "dtm" });
+    return null;
+  }
   const own = here.find((c) => c.way.id === way.id) || here[0];
   const tags = own?.way.tags || (transit ? (minor.find((c) => c.way.tags.highway === "pedestrian") || minor[0])?.way.tags : null) || way.tags || {};
   const drawn = here.length ? null : drawnDir(ctx, road);
@@ -361,7 +385,8 @@ function roadwayLanes(ctx, r, rw) {
   // A surface with no way of its own (a lone track) only borrows the street's tags: nothing is missing there.
   if (here.length || rw.half) (ctx.bikeMissed ||= []).push(...missedBikes(sideTagsLR, parts), ...missedBetween(axes, r, sideTagsLR, parts, sideTags));
   const lanes = parts.filter((x) => x.type === "lane").sort((x, y) => x.s - y.s);
-  segs.push(...parts.map((x) => ({ ...x, ...(x.type === "lane" && bannedOf(x, lanes)), ...ownBus(x) })).map((x) => ({ ...x, mtvu: r.code,
+  // wayId: only a road whose axis lies in this roadway, else whose it is is not known.
+  segs.push(...parts.map((x) => ({ ...x, wayId: here.length ? nearestWay(here, x) : undefined, ...(x.type === "lane" && bannedOf(x, lanes)), ...ownBus(x) })).map((x) => ({ ...x, mtvu: r.code,
     // Bus lanes carry trolleybuses; so does the lane of a zone closed to cars but open to public transport
     // (třída Míru in Pardubice: motor_vehicle=delivery, psv=yes).
     trolley: trolley && (x.type === "bus" || x.type === "bus_bike" || (toBus && !banned) || (x.type === "lane" && transitOnly(tags))),

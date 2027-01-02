@@ -78,6 +78,7 @@ export function cleanProfile(p, what = "profil") {
     }
     if (s.permeable && !PERMEABLE_TYPES.includes(s.type)) delete s.permeable;
     if ("roadClass" in s && !/^(motorway|local[1-4]|road[1-3])$/.test(s.roadClass)) delete s.roadClass;
+    if ("wayId" in s && !(Number.isSafeInteger(s.wayId) && s.wayId > 0)) delete s.wayId;
     if ("signs" in s) s.signs = cleanSigns(s.signs).slice(0, MAX_PER_PART);
     if (s.signs && !s.signs.length) delete s.signs;
     s.items = Array.isArray(s.items) ? s.items.filter((it) => it && it.kind in ITEMS && num(it.f, 0, 1)) : [];

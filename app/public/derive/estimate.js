@@ -105,7 +105,7 @@ export function estimateFromOsm(way, ctx = null) {
   const lw = total ? total / lanes : type === "bus" ? DEFAULT_WIDTH.bus : DEFAULT_WIDTH.lane;
   let roadway = [];
   for (let i = 0; i < lanes; i++) {
-    roadway.push({ type, ...(noCar && { noCar }), width: round(lw), source: total ? "osm" : "estimate", dir: oneway ? (back ? "backward" : "forward") : (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
+    roadway.push({ type, ...(way.id && { wayId: way.id }), ...(noCar && { noCar }), width: round(lw), source: total ? "osm" : "estimate", dir: oneway ? (back ? "backward" : "forward") : (i >= lanes / 2) !== !!country.leftHand ? "forward" : "backward" });
   }
   if (against) roadway = roadway.reverse().map((p) => ({ ...p, dir: p.dir === "forward" ? "backward" : "forward" }));
   // ?off=osmsides: the sidewalk of `sidewalk=*` on both sides only, as before.

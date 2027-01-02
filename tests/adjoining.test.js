@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { adjoiningAreas } from "../app/public/derive/adjoining.js";
 import { splitRoadway } from "../app/public/derive/lanes.js";
+import { roadwayParts } from "../app/public/derive/profile-roadway.js";
 
 const area = (code, x0, x1, more) => ({ code, rings: [[[x0, -5], [x1, -5], [x1, 5], [x0, 5], [x0, -5]]], ...more });
 const at = { center: [0, 0], normal: [1, 0], half: 20, axisT: 0 };
@@ -26,4 +27,25 @@ test("a bay beside the carriageway takes nothing of a measured main road whose l
   assert.equal(parked(10.46, { highway: "residential" }), 1);
   assert.equal(parked(10.46, { "parking:right": "lane" }), 1);
   assert.equal(parked(10.46, {}, true), 1); // an estimated roadway
+});
+
+// A roadway surface no road of OSM crosses (derive/profile-roadway.js yardBeside), and the road each part is of (segment.wayId).
+const way = (id, x, tags, y0 = -50, y1 = 50) => ({ type: "way", id, tags: { highway: "residential", ...tags }, geometry: [{ lat: y0 * 1e-5, lon: x * 1e-5 }, { lat: y1 * 1e-5, lon: x * 1e-5 }] });
+const frame = { toXY: (lon, lat) => [lon * 1e5, lat * 1e5] };
+const ends = { center: [0, 0], dir: [0, 1], normal: [-1, 0], axisT: 0, half: 22 };
+const derive = (runs, ways) => {
+  const cross = ways.map((w) => ({ way: w, t: -w.geometry[0].lon * 1e5, d: [0, 1] }));
+  const ctx = { ...ends, runs, kept: runs, cross, way: ways[0], tramTs: [], lines: [], roads: [], segs: [], osm: { elements: ways }, frame, polys: [], edges: {}, inMedian: () => false, at: (t) => [-t, 0], inZps: true };
+  for (const r of runs.filter((x) => x.code === 701)) roadwayParts(ctx, r);
+  return ctx.segs;
+};
+test("a yard beside the street is no street with lanes, the street's other half is", () => {
+  const street = way(1, 0, { lanes: "3" }), road = { s: -5, e: 5, code: 701 }, walk = { s: 5, e: 8, code: 702 }, yard = { s: 8, e: 19, code: 701 };
+  const segs = derive([road, walk, yard], [street]);
+  assert.deepEqual(segs.filter((x) => x.s >= 8).map((x) => x.type), ["paved_area"]);
+  assert.ok(segs.filter((x) => x.type === "lane").every((x) => x.wayId === 1));
+  // The street's roadway too narrow for its lanes: the surface beside may be its other half.
+  assert.ok(derive([{ ...road, s: -2, e: 2 }, { ...walk, s: 2, e: 4 }, { ...yard, s: 4, e: 8 }], [street]).some((x) => x.s >= 4 && x.type === "lane" && !x.wayId));
+  // A road of its own.
+  assert.ok(derive([road, walk, yard], [street, way(2, -13, {})]).some((x) => x.s >= 8 && x.type === "lane" && x.wayId === 2));
 });

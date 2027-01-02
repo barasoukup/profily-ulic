@@ -107,12 +107,14 @@
       "type": "lane",
       "width": 3.3,
       "source": "osm",
+      "wayId": 33858696,
       "dir": "backward"
      },
      {
       "type": "lane",
       "width": 3.3,
       "source": "osm",
+      "wayId": 33858696,
       "dir": "forward"
      }
     ],
@@ -238,6 +240,7 @@
       "type": "lane",
       "width": 3.5,
       "source": "osm",
+      "wayId": 26328791,
       "dir": "forward",
       "signs": [
        {

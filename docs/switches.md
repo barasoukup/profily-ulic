@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (182)
+## Opravy (výchozí zapnuto) (183)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -190,6 +190,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=walktree` | zapnuto | Strom na úzkém jediném chodníku stojí na něm a nenahradí ho stromořadím. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=wayslanes` | zapnuto | Vedle kolejí nejvýš tolik jízdních pruhů, kolik jich počítají jednosměrné cesty OSM ve vozovce; dřív jen podle šířky (Praha, nábřeží Kapitána Jaroše). | 2026-12-31 | `docs/profile-derivation.md` |
 | `?off=widepath` | zapnuto | Zpevněná plocha z mapy povrchů, kterou vede jediná stezka OSM: cyklostezka přes 6 m a společná stezka přes 8 m má jen šířku z OSM (jinak 2–2,5 a 4 m), zbytek je chodník (Milán, Via Dezza: stezka 15,5 m). | 2026-12-22 | `docs/profile-derivation.md` |
+| `?off=yardlanes` | zapnuto | Plocha vozovky, kterou v řezu neprochází žádná silnice z OSM, je zpevněná plocha, ne ulice s pruhy, když vlastní vozovka ulice leží jinde a všechny její pruhy se do ní vejdou (Brno, Těžební: dvůr u garáží dostal tři pruhy ulice). | 2027-01-02 | `docs/profile-derivation.md` |
 | `?off=zones` | zapnuto | Lidé a vozidla v pruzích obytné, sdílené zóny a cyklistické ulice, jednolitá plocha sdíleného prostoru. | 2026-11-29 | `evaluation/zones/REPORT.md` |
 
 ## Zdroje dat (67)
