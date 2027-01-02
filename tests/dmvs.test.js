@@ -123,3 +123,14 @@ test("a railway's colour is asked for its type: the metro under a street leaves 
   assert.deepEqual(await codes([feature("0100000035", 1), feature("0100000005", 0)]), [[701, 0], [1100, 1]]); // on a bridge over the street
   assert.deepEqual(await codes(null), [[1100, 0]]); // no answer: the colour
 });
+
+test("a slow answer is asked for once more and the first good one wins", async () => {
+  const { twice } = await import("../app/public/dmvs.js");
+  const later = (ms, v, bad) => new Promise((ok, no) => setTimeout(() => (bad ? no(new Error(v)) : ok(v)), ms));
+  const go = async (...answers) => { let n = 0; const r = await twice(() => answers[n++](), 20).catch((e) => `err ${e.message}`); return [r, n]; };
+  assert.deepEqual(await go(() => later(1, "a")), ["a", 1]);
+  assert.deepEqual(await go(() => later(200, "a"), () => later(1, "b")), ["b", 2]);
+  assert.deepEqual(await go(() => later(60, "a"), () => later(1, "b", true)), ["a", 2]);
+  assert.deepEqual(await go(() => later(1, "a", true)), ["err a", 1]);
+  assert.deepEqual(await go(() => later(40, "a", true), () => later(1, "b", true)), ["err a", 2]);
+});

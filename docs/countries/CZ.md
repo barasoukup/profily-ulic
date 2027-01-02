@@ -113,6 +113,9 @@ Stav nasazení: nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `htt
   **Zásobování, ZTP, speciální stání:** vrstvy 5–8 stejné služby; parkovací pruh dostane účel.
   **Záloha** (Bára 29. 12. 2026): když `gs-pub.praha.eu` neodpoví, ptá se hned stejných vrstev na `mp.iprpraha.cz` (`Hosted/DOP_CUR_DOP_ZPS_…`,
   denně obnovované; `queries.js parkingLayer`). Mapa povrchů, koleje a ploty tam nejsou, povrchy zastoupí DMVS.
+- **Výpadek mapy města** (2. 1. 2027, `sources.js` `withNational`): mapa ČÚZK se začne stahovat hned po prvním neúspěchu, ne až po všech
+  opakováních (5,5 s); odpoví-li mezitím město, platí jeho mapa. Dotaz na typ plochy (`dmvs.js` `twice`), který netrvá obvyklých 1,5 s,
+  ale přes 3 s, se položí ještě jednou a platí první dobrá odpověď.
 - **Metro pod ulicí** (ČÚZK DMVS, 2. 1. 2027, `dmvs.js` `asksType`, `?off=undertrack`): obrázek služby kreslí podzemní dráhu přes vozovku
   a chodníky nad ní, barva dráhy se proto ptá na typ plochy (GetFeatureInfo) a platí plocha na povrchu. Týká se Prahy, když mapa IPR
   neodpovídá. Zkoušeno živě na 16 místech: Wilsonova 1,65 → 12,5 m, Legerova u I. P. Pavlova zpevněná plocha → čtyři pruhy jako na

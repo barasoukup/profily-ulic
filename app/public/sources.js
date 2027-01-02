@@ -5,7 +5,7 @@
 // Layers, fields and the reading of answers are shared with server.mjs (queries.js).
 import { STATIC } from "./config.js";
 import { city, country, MTVU_LABELS } from "./city.js";
-import { TILE, getJSON, query, envelope, osmTiles, OSM_PACK } from "./gis.js";
+import { TILE, events, getJSON, query, envelope, osmTiles, OSM_PACK } from "./gis.js";
 import { TOWNS } from "./towns/index.js";
 import { addCycling } from "./towns/brno-cycling.js";
 import { t, mark, text as textOf, place, ucfirst } from "./i18n.js";
@@ -28,24 +28,34 @@ export const osm = (lat, lon, r) => (town() ? town().osm(lat, lon, r) : isBrno()
 // as for Pardubice. dmvs: the export credits the DMVS and the region (city.js creditLines); fallback: the city's
 // own service failed (app.js says so); dmvsFailed: the city's map was empty and the DMVS did not answer either.
 // When the DMVS has nothing either, the city's failure stands (the profile is an estimate from OSM).
-// read: the DMVS reader (dmvs.js surfaces), given by the tests.
-export const national = async (json, bbox, err, read) => {
+// read: the DMVS reader (dmvs.js surfaces): the tests', or the one already asking (withNational).
+const readNational = async (bbox) => (await import("./dmvs.js").catch(staleImport)).surfaces(bbox, MTVU_LABELS, { wfs: true });
+export const national = async (json, bbox, err, read = readNational) => {
   if (!err && json?.features?.length) return json;
   if (TOWNS[city.id]?.national) { if (err) throw err; return json; }
-  const surfaces = read || (await import("./dmvs.js").catch(staleImport)).surfaces;
   let r;
-  try { r = await surfaces(bbox, MTVU_LABELS, { wfs: true }); } catch {
+  try { r = await read(bbox); } catch {
     if (err) throw err;
     return { ...json, dmvsFailed: true };
   }
   if (!r.features?.length) { if (err) throw err; return json; }
   return { ...r, dmvs: true, ...(err && { fallback: true }) };
 };
+// The city's map, or the national one in its place. The first failed request (gis.js "retry") asks the national map already
+// while the city's retries go on (5.5 s with IPR down, 2. 1. 2027); the city's answer, if it comes, still wins.
+export function withNational(asked, bbox, read = readNational) {
+  let early = null;
+  const ahead = () => { if (!early && !TOWNS[city.id]?.national) { early = read(bbox); early.catch(() => {}); } };
+  events.addEventListener("retry", ahead);
+  const now = () => early ?? read(bbox);
+  return asked.finally(() => events.removeEventListener("retry", ahead))
+    .then((json) => national(json, bbox, undefined, now), (err) => national({ features: [] }, bbox, err, now));
+}
 // tags: the OSM tags of the cut's way (a state's map with several levels, towns/netherlands.js, picks the street's).
 // way: the way itself (towns/usa.js: the inventory's sides by its direction).
-export const mtvu = (bbox, tags, way) => (town() ? town().surfaces(bbox, tags, way) : isBrno() ? brnoSurfaces(bbox) : STATIC
+export const mtvu = (bbox, tags, way) => withNational(town() ? town().surfaces(bbox, tags, way) : isBrno() ? brnoSurfaces(bbox) : STATIC
   ? query(MTVU, { ...envelope(bbox), outFields: MTVU_FIELDS })
-  : getJSON(`/api/mtvu?bbox=${bbox}`)).then((json) => national(json, bbox), (err) => national({ features: [] }, bbox, err));
+  : getJSON(`/api/mtvu?bbox=${bbox}`), bbox);
 
 // What did not answer, by the flag the town's module puts on the answer (towns/*.js), what it is called (data.js) and
 // whether the orthophoto helps the estimate (not in San Francisco, Vilnius and Lombardy: no orthophoto there).

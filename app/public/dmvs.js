@@ -360,6 +360,19 @@ async function get(url, as) {
   }
 }
 
+// The type of an area comes in 1.5 s, now and then in 5 to 8 (2. 1. 2027), and the whole cut waits for it: after TWICE ms it
+// is asked once more and the first good answer wins.
+const TWICE = 3000;
+export async function twice(ask, ms = TWICE) {
+  const first = ask();
+  let timer;
+  const slow = new Promise((r) => { timer = setTimeout(() => r(true), ms); });
+  try {
+    if ((await Promise.race([first.then(() => false), slow])) !== true) return await first;
+  } finally { clearTimeout(timer); }
+  return Promise.any([first, ask()]).catch((err) => { throw err.errors?.[0] ?? err; });
+}
+
 // The view of a cut: its envelope in Web Mercator and the image size at RES.
 export function view(bbox) {
   const [x0, y0, x1, y1] = bbox.split(",").map(Number);
@@ -383,7 +396,7 @@ const infoUrl = (v, [i, j]) => `${DMVS_AREAS}?${new URLSearchParams({
 // The type of the area at a pixel: { code, level } of the surface on the ground (level 0) and of a bridge
 // deck above it (level > 0); objects under the ground are left out. Region (isDtmk) for the report.
 async function typeAt(v, px) {
-  const json = await get(infoUrl(v, px), "json");
+  const json = await twice(() => get(infoUrl(v, px), "json"));
   const out = { region: json.isDtmk?.nazev, names: [] };
   for (const f of json.features || []) {
     const p = f.properties || {}, level = Number(p.urovenumisteniobjektuzps) || 0;

@@ -224,3 +224,25 @@ test("the Swiss survey, refused in most countries, gives no advice to click agai
   assert.doesNotMatch(down({ chFailed: true }).text, /znovu/);
   assert.match(down({ plFailed: true }).text, /znovu/);
 });
+
+// IPR down (2. 1. 2027): its retries take 5.5 s; the national map is asked at the first failure, not after them.
+test("the national map is asked while the city's retries go on, once, and the city's answer wins", async () => {
+  const { withNational, events } = await import("../app/public/sources.js");
+  let asked = 0;
+  const area = { attributes: { CTVUK_KOD: 701 }, geometry: { rings: [] } }, read = async () => { asked++; return { features: [area] }; };
+  const run = async (fail, settle) => {
+    asked = 0;
+    let done;
+    const p = withNational(new Promise((ok, no) => { done = { ok, no }; }), "x", read);
+    for (let i = 0; i < fail; i++) events.dispatchEvent(new CustomEvent("retry", { detail: {} }));
+    const before = asked;
+    settle(done);
+    return [before, await p, asked];
+  };
+  const [before, r, all] = await run(2, (d) => d.no(new Error("down")));
+  assert.deepEqual([before, all, r.fallback], [1, 1, true]);
+  assert.deepEqual(await run(1, (d) => d.ok({ features: [area, area] })), [1, { features: [area, area] }, 1]);
+  assert.deepEqual((await run(0, (d) => d.ok({ features: [area] })))[2], 0);
+  events.dispatchEvent(new CustomEvent("retry", { detail: {} })); // a later retry of another request asks nothing
+  assert.equal(asked, 0);
+});
