@@ -1,5 +1,6 @@
 // Phases 1 and 2 of deriveProfile: what lies under the cut (OSM ways, the polygons, the tram axes) and the runs of the
 // surfaces along it.
+import { adjoiningAreas } from "./adjoining.js";
 import { isMinorStructure } from "../types.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
 import { CAR_ROADS, MINOR, STREETS } from "./tags.js";
@@ -51,6 +52,7 @@ export function prepareCut(ctx) {
     return !(hi - lo >= PASSAGE_MIN && cross.some((c) => c.t >= lo && c.t <= hi && STREETS.has(c.way.tags?.highway)));
   });
   let axisT = own?.t ?? 0;
+  polys = adjoiningAreas(polys, { center, normal, half, axisT });
   if (!ORTHO_P.off?.has("linepieces")) polys = streetPieces(polys, cross.filter((c) => c.way.tags?.highway && !MINOR.has(c.way.tags.highway)).map((c) => c.t), axisT, center, normal, half);
   // Tram track axes: measured ones from the technical map when available, else OSM.
   const measured = lineCrossings(tracks, center, normal, half);

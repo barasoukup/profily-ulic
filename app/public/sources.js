@@ -234,7 +234,7 @@ const BRNO_UMPS = `${BRNO_GIS}/ags3/rest/services/PUBLIC/opendata_umps/MapServer
 const BRNO_MTVU_ABOVE = `${BRNO_GIS}/ags3/rest/services/PUBLIC/ted_MTVU_plochy_nadzemni/MapServer/0/query`;
 const BRNO_KAM = `${BRNO_GIS}/ags1/rest/services/Hosted/KAM_pruzkum_budov_OD_WGS_Projekt/FeatureServer/0/query`;
 const BRNO_OD = "https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services";
-const TCODE = "ted_work.DBO.MTVU_DIL_P.TCODE";
+const TCODE = "ted_work.DBO.MTVU_DIL_P.TCODE", ADJOINING = 757;
 
 // Brno's MTVU codes (5100xxx, the classes of the technical map; legend of PUBLIC/ted_MTVU_plochy_povrch)
 // → Prague's MTVU codes that derive.js and types.js know; null: unknown kind.
@@ -260,7 +260,7 @@ export function brnoMtvuCode(code) {
   if (c === 740) return 704; // parkoviště
   if (c === 751 || c === 752) return 702; // nájezd, dopravní ostrůvek
   if (c === 753) return 401; // dělící pás
-  if (c === 757) return 701; // přidružená plocha (zálivy, krajnice)
+  if (c === ADJOINING) return 1003; // přidružená plocha (krajnice, žlaby; derive/adjoining.js)
   if (c === 755) return 402; // příkop, násep, zářez
   if (c === 750 || c === 754) return 1003; // provozní a manipulační plochy
   if (c === 761) return 705; // tramvajová dráha
@@ -317,7 +317,7 @@ async function brnoSurfaces(bbox) {
   for (const [json, field, level] of [[ground, TCODE, 0], [above, "tcode", 1]]) {
     for (const f of json.features || []) {
       const code = brnoMtvuCode(Number(f.attributes[field]));
-      if (code !== null && f.geometry?.rings) features.push({ attributes: { CTVUK_KOD: code, CTVUK_POPIS: MTVU_LABELS[code] || "", LEVEL: level }, geometry: f.geometry });
+      if (code !== null && f.geometry?.rings) features.push({ attributes: { CTVUK_KOD: code, CTVUK_POPIS: MTVU_LABELS[code] || "", LEVEL: level, ...(Number(f.attributes[field]) % 10000 === ADJOINING && { ADJOINING: 1 }) }, geometry: f.geometry });
     }
   }
   return { features };

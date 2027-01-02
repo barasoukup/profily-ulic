@@ -45,6 +45,8 @@ export function sideTags(tags, side) {
     // the sidewalk are no parking in the roadway either (no estimate there).
     parkingNo: !!kerbPos || ["no", "none", "separate"].includes(parking),
     banned: ["no", "none"].includes(parking) && !!tag(tags, `parking:${side}:restriction`, "parking:both:restriction"),
+    // parking=street_side: a bay beside the carriageway, behind its kerb (baysBeside).
+    bay: parking === "street_side",
     parkingWidth: depth,
     parkingOrient: ORIENT[orientation],
     // Cars parked up on the sidewalk: fully (on_kerb, the whole car on the sidewalk) or across the kerb
@@ -253,13 +255,25 @@ function lanesForStall(st, left, lanes, clear) {
   const n = Math.ceil((w - left) / MIN_LANE - 1e-9);
   return n < lanes ? n : 0;
 }
+// A bay beside the carriageway (parking=street_side) is no part of a roadway measured kerb to kerb (Úvoz in Brno, the street database
+// 1. 1. 2027: a bus lane of 2.8 m, 4 m on the photo). But some maps' roadway takes the bay in (Berlin, Hamburg, Aachen, Amsterdam: four of
+// seven streets on the photo), so the width tells: the bay is left out where a main road's lanes would be under BAY_LANE beside it and
+// are no wider than LANE_CAP_DEFAULT without it. A local street's lanes are narrower anyway: nothing is known there. ?off=baybeside: never.
+const BAY_LANE = 3, MAIN_ROAD = /^(trunk|primary|secondary|tertiary)(_link)?$/;
+function baysBeside(sideL, sideR, run, ctx) {
+  const bays = [["L", sideL], ["R", sideR]].filter(([side, st]) => st.bay && st.parking && !st.surveyed && !ctx.parked.includes(side)).map(([, st]) => st);
+  if (!bays.length || run.guess || off("baybeside") || !MAIN_ROAD.test(ctx.tags.highway)) return [sideL, sideR];
+  const out = (st) => (bays.includes(st) ? { ...st, parking: false, parkingNo: true } : st), L = out(sideL), R = out(sideR);
+  const free = run.e - run.s - parkedByOsm(L, R, ctx.parked) - (L.bike ? bikeAt(L, "L", ctx.parked) : 0) - (R.bike ? bikeAt(R, "R", ctx.parked) : 0);
+  const taken = bays.reduce((n, st) => n + st.parkingWidth, 0), lanes = Math.max(1, ctx.lanesTotal);
+  return (free - taken) / lanes < BAY_LANE && free / lanes <= LANE_CAP_DEFAULT ? [L, R] : [sideL, sideR];
+}
 export function splitRoadway(run, ctx) {
   const { tags, trams, dirAt, along, single, parked, sides } = ctx;
   let s = run.s, e = run.e;
   const width = e - s;
   // OSM left/right follow the way; L/R here follow the cut's street (L = larger t).
-  const sideL = sides?.L ?? sideTags(tags, along ? "left" : "right");
-  const sideR = sides?.R ?? sideTags(tags, along ? "right" : "left");
+  const [sideL, sideR] = baysBeside(sides?.L ?? sideTags(tags, along ? "left" : "right"), sides?.R ?? sideTags(tags, along ? "right" : "left"), run, ctx);
   // With tracks in the roadway a strip at the curb must also stay clear of the tram's swept space
   // (axis ± TRAM_HALF): parking or a bike lane tagged in OSM where the track runs close to the
   // curb is not there (e.g. Seifertova), the tram shares the lane with the cars up to the curb.

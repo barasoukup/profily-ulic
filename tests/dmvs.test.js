@@ -82,7 +82,7 @@ test("DMVS: názvy typů ploch → kódy MTVU", () => {
   assert.equal(typeCode("plocha parkoviště, odstavné plochy"), 704);
   assert.equal(typeCode("plocha chodníku"), 702);
   assert.equal(typeCode("plocha nájezdu, sjezdu, vjezdu"), 702);
-  assert.equal(typeCode("plocha přidružené plochy"), 701);
+  assert.equal(typeCode("plocha přidružené plochy"), 1003); // derive/adjoining.js
   assert.equal(typeCode("plocha dělícího pásu"), 401);
   assert.equal(typeCode("plocha budovy"), 601);
   assert.equal(typeCode("plocha zdi - opěrná zeď"), 602);

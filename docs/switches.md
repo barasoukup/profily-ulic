@@ -3,13 +3,14 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (180)
+## Opravy (výchozí zapnuto) (182)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
 | Vypínač | Výchozí | Co dělá | Od | Měření nebo zpráva |
 |---|---|---|---|---|
 | `?off=accessroad` | zapnuto | Obslužná komunikace na široké ploše (parkoviště) má jen rozumnou šířku (nejvýš 5,5 m, ulička parkoviště 6 m), zbytek jsou stání nebo zpevněná plocha. | 2026-12-02 | `docs/countries/NZ.md` |
+| `?off=adjoining` | zapnuto | Přidružená plocha technické mapy (krajnice, žlab, pás vedle silnice) je zpevněná plocha vedle vozovky, ne vozovka (Smolná: 9 m, na snímku 6,2 m). Vozovkou zůstane, když ji má po obou stranách (mostní závěr) nebo leží pod osou ulice. | 2027-01-02 | `docs/profile-derivation.md` |
 | `?off=advisory` | zapnuto | Ochranný cyklopruh podle OSM (cycleway:*:lane=advisory) a po obou stranách obousměrné vozovky, kde se mezi ně nevejdou dva jízdní pruhy, jeden pruh pro oba směry uprostřed (Utrecht, Maliesingel). | 2026-12-08 | `docs/profile-derivation.md` |
 | `?off=advisoryshare` | zapnuto | Dva ochranné cyklopruhy po stranách dvou jízdních pruhů (středová čára na ortofotu), které se nevejdou v plné šířce, si rozdělí zbylé místo (aspoň 1,2 m každý) místo toho, aby jeden zmizel (Vídeň, Hardtgasse). | 2026-12-12 | `docs/profile-derivation.md` |
 | `?ai=0` | zapnuto | Obruby vozovky odhadu čte natrénovaný model (ai-kerbs.js). | 2026-11-19 | – |
@@ -24,6 +25,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=axismedian` | zapnuto | Dlážděný pás pod osou mezi dvěma vozovkami je střední pás, jeho osa je střed ulice (test osy). | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?axisroad=0` | zapnuto | Vlastní vozovka ulice, kterou osa neprotíná (Lippard Avenue). | 2026-11-26 | `evaluation/axisroad-check/REPORT.md` |
 | `?off=bareland` | zapnuto | Nezpevněný písek z mapy povrchů (BGT onbegroeid terreindeel „onverhard“ s druhem „zand“) je zeleň jako vedle silnice, ne zpevněná plocha (Binnenhof, trávník se stromky mezi stáním a chodníkem; oprava návštěvníka 17. 12. 2026). | 2026-12-17 | `docs/countries/NL.md` |
+| `?off=baybeside` | zapnuto | Stání v zálivu z OSM (parking=street_side) se neubírá ze změřené vozovky hlavní ulice, když by vedle něj zbyly pruhy pod 3 m a bez něj mají nejvýš 4 m: leží za obrubou (Brno, Úvoz: pruh BUS 2,8 m, na snímku 4 m). | 2027-01-02 | `docs/profile-derivation.md` |
 | `?off=baybike` | zapnuto | Cyklopruh, pro který bylo málo místa, se zkusí znovu, když pruh ustoupil stání z registru. | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=baylanes` | zapnuto | Stání z evidence parkovacích míst (Melbourne, Paříž) stojí u řezu doopravdy: když se vedle pruhů podle OSM nevejde, ubere se pruh, ne stání (La Trobe Street). | 2026-12-17 | `evaluation/australia/REPORT.md` |
 | `?off=baysplit` | zapnuto | Záliv zastávky u obruby nebrání rozdělit jediný široký pruh obousměrné ulice na dva (Praha, Bubenečská). | 2026-12-12 | `docs/orthophoto.md` |

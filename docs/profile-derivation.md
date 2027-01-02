@@ -21,6 +21,8 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    cyclists in the opposite direction (`oneway:bicycle=no` on a one-way street, `opposite_lane`, `opposite`,
    `cycleway:*:oneway=-1`) get the direction opposite to cars and the label "cyclists in the opposite direction";
    `parking:*=lane|street_side` → parking lane (unless a car park from the technical map or an OSM area is already there);
+   a bay (`street_side`) is left out of a measured roadway of a main road where the lanes beside it would be under 3 m and are
+   at most 4 m without it (`baysBeside`, 2. 1. 2027; many maps' roadway takes the bay in, so the width tells);
    `lanes:forward`/`lanes:backward` give the number of lanes in each direction and `turn:lanes(:forward|:backward)` their
    order (left, straight, right). A two-way street with one axis has half of the lanes in each direction; a local two-way
    street is split into two lanes from 5.0 m of roadway (2 × 2.5 m). The lane direction is taken from the nearest OSM axis

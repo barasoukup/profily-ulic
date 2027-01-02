@@ -118,6 +118,7 @@ export function mtvuPolygons(json, frame) {
       // A town's tram area that takes in tracks lying in the roadway as well (Berlin's Gleiskörper): OSM tells.
       anyTram: f.attributes.ANY_TRAM === 1,
       fromLines: f.attributes.Z_CAR === 1, // read from the DTM's lines (dmvs.js fromLines), its kind a guess
+      adjoining: f.attributes.ADJOINING === 1, // a technical map's strip beside the roadway (derive/adjoining.js)
       plot: f.attributes.PLOT === 1, // a house's private plot (towns/netherlands.js: the BGT's erf)
       ...(f.attributes.LOOSE && { loose: f.attributes.LOOSE }), // its loose ground (types.js LOOSE): fine gravel, sand, bark
       passport: f.attributes.PASPORT === 1, // a town's passport (gis.js asPassport)

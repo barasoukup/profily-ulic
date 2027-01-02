@@ -113,6 +113,9 @@ Stav nasazení: nasazeno (Praha a Brno 9. 11. 2026, celá ČR 10. 11. 2026, `htt
   **Zásobování, ZTP, speciální stání:** vrstvy 5–8 stejné služby; parkovací pruh dostane účel.
   **Záloha** (Bára 29. 12. 2026): když `gs-pub.praha.eu` neodpoví, ptá se hned stejných vrstev na `mp.iprpraha.cz` (`Hosted/DOP_CUR_DOP_ZPS_…`,
   denně obnovované; `queries.js parkingLayer`). Mapa povrchů, koleje a ploty tam nejsou, povrchy zastoupí DMVS.
+- **Přidružená plocha** (DTM 0320, Brno kód 757; 2. 1. 2027, `derive/adjoining.js`): krajnice, žlaby a pásy podél silnice, kreslí se
+  jako zpevněná plocha vedle vozovky (dřív vozovka; Smolná 9,05 → 6,3 m, na snímku 6,2 m). Vozovkou zůstává, když má vozovku po obou
+  stranách (mostní závěr) nebo leží pod osou. Uložené řezy: změna na 10 místech v ČR, vozovka na snímku sedí; na Žabovřeské profil končí o 3,7 m dřív, u svodidla za krajnicí. Plzeň má vlastní pravidlo.
 - **Parkovací zálivy:** plochy parkování z OSM (`amenity=parking` s `parking=street_side`, `lane`, `on_kerb`…).
   Technická mapa je samostatně nerozlišuje, proto mají přednost před MTVU; úzké zbytky vozovky
   nebo chodníku vedle nich se k parkování přičtou.

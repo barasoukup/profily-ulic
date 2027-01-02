@@ -7,7 +7,7 @@
 // for the browser and Node), the coordinates turned to WGS 84 by towns/sjtsk.js.
 import { t } from "./i18n.js";
 import { toWgs, fromWgs } from "./towns/sjtsk.js";
-import { typeCode, jvfName } from "./dmvs.js";
+import { isAdjoining, typeCode, jvfName } from "./dmvs.js";
 
 // The regions with the WFS (RÚIAN codes of VÚSC in tools/build_boundaries.mjs) and the names for the credit.
 export const REGIONS = {
@@ -149,7 +149,7 @@ export async function wfsAreas(bbox, { cut } = {}) {
     if (code === undefined) console.warn("DTM WFS: neznámý typ", name);
     if (!code) continue;
     const rings = f.polygons.flat().filter((r) => r.length >= 4).map(wgsRing);
-    if (rings.length) all.push({ attributes: { code, guess: false, level: level > 0 ? 1 : 0, type: name }, geometry: { rings } });
+    if (rings.length) all.push({ attributes: { code, guess: false, level: level > 0 ? 1 : 0, type: name, ...(isAdjoining(name) && { ADJOINING: 1 }) }, geometry: { rings } });
   }
   // Only the areas the cut crosses, as dmvs.js reads them from its image: an area elsewhere in the box would
   // keep RÚIAN's parcels under a street the region has not drawn (dmvs.js surfaces).

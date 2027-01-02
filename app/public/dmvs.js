@@ -316,7 +316,7 @@ const TYPES = [
   [/podchod|tunel|podzemní|zastřešen/, null], // under the ground; roofs over it (a stop's canopy)
   [/tramvajov/, 705], [/cyklostezk/, 703], [/parkovišt|odstavn/, 704],
   [/mostní konstrukc|mostovk/, 700], // a bridge deck ("plocha mostovky") too (evaluation/archive/dmvs-comparison: Hlávkův most)
-  [/provozní plocha pozemní komunikace|mostní váh|přidružen/, 701],
+  [/provozní plocha pozemní komunikace|mostní váh/, 701], [/přidružen/, 1003],
   [/chodník|nájezd|nástupišt|ostrův|schodišt|ramp/, 702],
   [/děl[ií]c|zelen|travnat|vegetační mís|stromů a keřů/, 401],
   [/příkop|násep|nevyužívan|hřbitov|meliorační/, 402],
@@ -331,6 +331,9 @@ export const typeCode = (name) => {
   const hit = TYPES.find(([re]) => re.test(t));
   return hit ? hit[1] : undefined;
 };
+
+// "Přidružená plocha": shoulders, gutters and strips beside a road, now and then a joint across it (derive/adjoining.js).
+export const isAdjoining = (name) => /přidružen/i.test(name || "");
 
 // ---------- Requests ----------
 const R = 6378137;
@@ -515,7 +518,7 @@ export async function dtmAreas(bbox, { cut } = {}) {
       .map((r) => { const ll = r.map(v.toLonLat); ll.push(ll[0]); return ll; });
     if (!rings.length) continue;
     const type = t?.names?.join("; ");
-    if (code) features.push({ attributes: { code, guess: own === null && !t, level: 0, type }, geometry: { rings } });
+    if (code) features.push({ attributes: { code, guess: own === null && !t, level: 0, type, ...(code === 1003 && isAdjoining(type) && { ADJOINING: 1 }) }, geometry: { rings } });
     if (t?.above) features.push({ attributes: { code: t.above, guess: false, level: 1, type }, geometry: { rings } });
   }
   if (fromLinesPart) features.push(...fromLinesPart.features);
