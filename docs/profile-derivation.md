@@ -27,6 +27,8 @@ Rules for deriving a profile from data (`derive.js` and its surroundings), numbe
    lies elsewhere and gives each of its lanes 2.75 m (`yardBeside`, 2. 1. 2027; Těžební in Brno; 24 of about 1,280 recorded cuts:
    yards, car parks, drives, track beds); each part of a roadway has in `wayId` the road of OSM whose axis lies in that surface, a
    missing one means it is not known whose it is;
+   a service road (`highway=service` without `service=*`) with `lanes` of 2 or more on a surface of 2.75 to 5 m a lane has those
+   lanes, otherwise it is an access road of at most 5.5 m (`serviceLanes`, 2. 1. 2027; Fajtlova in Prague);
    `lanes:forward`/`lanes:backward` give the number of lanes in each direction and `turn:lanes(:forward|:backward)` their
    order (left, straight, right). A two-way street with one axis has half of the lanes in each direction; a local two-way
    street is split into two lanes from 5.0 m of roadway (2 × 2.5 m). The lane direction is taken from the nearest OSM axis

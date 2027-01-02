@@ -3,7 +3,7 @@
 Vygenerováno z registru `app/public/flags.js` (`node tools/build_switches_doc.mjs`, hlídá `tests/flags.test.js`); neupravovat ručně.
 Nový vypínač se přidává do `flags.js` se záznamem: `id`, druh, výchozí hodnota, popis, datum (první commit, který ho jmenuje) a měření nebo zpráva (`null`, když není).
 
-## Opravy (výchozí zapnuto) (184)
+## Opravy (výchozí zapnuto) (185)
 
 Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou), kde je v tabulce jiný zápis, ten.
 
@@ -160,6 +160,7 @@ Zapnuté opravy a pravidla odhadu; vypíná je `?off=<id>` (víc jich čárkou),
 | `?off=ruianhouses` | zapnuto | Budovy odhadu z RÚIAN, z OSM jen tam, kde RÚIAN žádnou nemá. | 2026-11-23 | `docs/profile-derivation.md` |
 | `?off=segwide` | zapnuto | Dělená stezka (segregated=yes) bez šířky v pásu širším než 6 m: část pro kola 2 m (jednosměrná) nebo 2,5 m, zbytek chodník; dřív půlka celého pásu (Havířov, tř. Osvobození: 7 + 7 m). | 2026-12-09 | `docs/profile-derivation.md` |
 | `?off=separation` | zapnuto | Oddělovač cyklopruhu z OSM (cycleway:*:separation): sloupek, zebra, zebra se sloupkem, nízký obrubník, truhlík, směrovací deska, sloupek (bollard) nebo betonové a ocelové svodidlo na okraji cyklopruhu u jízdního pruhu; čáry, odstup a stání nic (Bára 7. 12. 2026). | 2026-12-07 | `docs/illustrations.md` |
+| `?off=servicelanes` | zapnuto | Obslužná silnice, které OSM dává dva a více pruhů (highway=service, lanes) a vozovka jim šířkou odpovídá, má pruhy, ne obslužnou komunikaci 5,5 m (Praha, Fajtlova). | 2027-01-02 | `docs/profile-derivation.md` |
 | `?off=serviceroads` | zapnuto | Obslužné cesty u řezu jako křižovatky. | 2026-11-25 | `evaluation/archive/unification/AUDIT.md` |
 | `?off=shelterpaved` | zapnuto | Úsek odhadu mezi obrubou a chodníkem (nebo domem), ve kterém stojí přístřešek zastávky z OSM (do 5 m od řezu podél ulice), je zpevněná plocha, i když je snímek podél ulice zelený (Trenčín, Hodžova; hlášení uživatele 6. 12. 2026). | 2026-12-07 | `docs/profile-derivation.md` |
 | `?off=shoulderlane` | zapnuto | Když čáry z ortofota nechají z více pruhů obousměrné vozovky jediný a vedle něj krajnici širokou jako pruh (od 2,5 m), je ta krajnice druhý pruh se změřenou šířkou; je-li širší než pruh, zůstanou pruhy podle pravidel (Milán, Longanesi: pruh 3,1 a krajnice 3,8 m). | 2026-12-22 | `docs/profile-derivation.md` |

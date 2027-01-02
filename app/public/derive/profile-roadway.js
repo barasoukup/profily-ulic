@@ -3,7 +3,7 @@
 import { isBuilding } from "../types.js";
 import { country } from "../city.js";
 import { P as ORTHO_P } from "../ortho-osm.js";
-import { CAR_ROADS, MINOR, carsBanned, classGroup, drivingDot, isOnewayTags, levelTag, osmGroup, transitAllowed, transitOnly } from "./tags.js";
+import { CAR_ROADS, MINOR, carsBanned, classGroup, drivingDot, isOnewayTags, levelTag, osmGroup, serviceLanes, transitAllowed, transitOnly } from "./tags.js";
 import { OD_SECTION } from "./crossings.js";
 import { MEDIAN } from "./classify.js";
 import { OSM_PARKING, isTskParking } from "./polygons.js";
@@ -175,6 +175,15 @@ const YARD_LANE = 2.75; // m a lane in the street's own roadway
 // The road of OSM a part of the roadway is of (segment.wayId): the crossing nearest to the part's middle.
 const nearestWay = (crossed, x) => crossed.reduce((a, b) => (Math.abs(b.t - (x.s + x.e) / 2) < Math.abs(a.t - (x.s + x.e) / 2) ? b : a)).way.id;
 
+// A service road OSM gives two lanes or more (Fajtlova in Prague: lanes=3 on 11 m of asphalt came out as 5.5 m of access road; the
+// street database, 2. 1. 2027), on a surface those lanes fill: a street with its lanes. Narrower or wider per lane (a yard, a car
+// park), and the ways of a car park and to a house, stay access roads. ?off=servicelanes: an access road.
+const SERVICE_LANE = [2.75, 5]; // m a lane
+function laneService(minor, r) {
+  const per = (c) => (r.e - r.s) / parseInt(c.way.tags.lanes, 10);
+  return minor.filter((c) => serviceLanes(c.way.tags) && per(c) >= SERVICE_LANE[0] && per(c) <= SERVICE_LANE[1]).slice(0, 1);
+}
+
 // The roadway's OSM axes and the tram axes in it. Returns null (after adding an access way or a cycle track as the
 // part) for a surface that is no street with lanes.
 function roadwayAxes(ctx, r) {
@@ -190,6 +199,7 @@ function roadwayAxes(ctx, r) {
   // A roadway surface crossed only by a track, service road or footway is an access way,
   // not a street with lanes (e.g. a sidewalk that cars may occasionally use).
   const minor = cross.filter((c) => inRun(c.t) && MINOR.has(c.way.tags?.highway));
+  if (!here.length) here = laneService(minor, r);
   // …unless trams or buses use it (a pedestrian zone with public transport keeps its roadway).
   const inside = tramTs.filter(inRun);
   inside.measured = tramTs.measured;

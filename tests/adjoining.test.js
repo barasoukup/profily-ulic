@@ -49,3 +49,11 @@ test("a yard beside the street is no street with lanes, the street's other half 
   // A road of its own.
   assert.ok(derive([road, walk, yard], [street, way(2, -13, {})]).some((x) => x.s >= 8 && x.type === "lane" && x.wayId === 2));
 });
+
+// Fajtlova in Prague (way 475157693; the street database, 2. 1. 2027): highway=service, lanes=3 on 10.9 m.
+test("a service road with its lanes in OSM has them, on a surface as wide as they are", () => {
+  const types = (width, tags) => derive([{ s: -width / 2, e: width / 2, code: 701 }], [way(3, 0, { highway: "service", ...tags })]).map((x) => x.type);
+  assert.deepEqual(types(10.9, { lanes: "3" }), ["lane", "lane", "lane"]);
+  for (const [width, tags] of [[10.9, {}], [10.9, { lanes: "1" }], [5, { lanes: "2" }], [18, { lanes: "3" }], [10.9, { lanes: "3", service: "driveway" }]])
+    assert.ok(types(width, tags).includes("access_road"), `${width} ${JSON.stringify(tags)}`);
+});

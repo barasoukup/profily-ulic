@@ -1,7 +1,7 @@
 // What the cut line crosses: OSM ways, technical-map lines and tracks; the other carriageway of a divided street.
 import { P as ORTHO_P } from "../ortho-osm.js";
 import { ALONG_COS, sameRoad } from "../ortho/road-tags.js";
-import { MINOR, busOnly, drivingDot, inTunnel, isOnewayTags, isStreet, levelTag } from "./tags.js";
+import { MINOR, busOnly, drivingDot, inTunnel, isOnewayTags, isStreet, levelTag, serviceLanes } from "./tags.js";
 import { segIntersect } from "./geometry.js";
 
 const tunnelTrack = (t, way) => !!t?.railway && !t.highway && inTunnel(t) && !inTunnel(way?.tags) && !ORTHO_P.off?.has("tunneltracks");
@@ -31,7 +31,7 @@ export function crossings(osm, frame, center, normal, half, way = null) {
 // cycleways it draws of their own (bike).
 export function countedAxes(osm, frame, dir, half, way) {
   const crossed = crossings(osm, frame, [0, 0], [-dir[1], dir[0]], half, way);
-  return [...crossed.filter((c) => isStreet(c.way) && !MINOR.has(c.way.tags.highway)).map((c) => ({ t: c.t, lanes: parseInt(c.way.tags.lanes, 10) || 0 })),
+  return [...crossed.filter((c) => isStreet(c.way) && (!MINOR.has(c.way.tags.highway) || serviceLanes(c.way.tags))).map((c) => ({ t: c.t, lanes: parseInt(c.way.tags.lanes, 10) || 0 })),
     ...crossed.filter((c) => c.way.tags?.highway === "cycleway").map((c) => ({ t: c.t, bike: true }))];
 }
 

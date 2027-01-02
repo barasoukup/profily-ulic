@@ -14,6 +14,9 @@ export const carsBanned = (t) => ["motorcar", "motor_vehicle", "vehicle", "acces
 export const transitAllowed = (t) => ["psv", "bus", "trolleybus"].some((k) => ["yes", "designated"].includes(t[k])) || (t.highway === "busway" && !ORTHO_P.off?.has("buswaybus"));
 export const tramWithBus = (t) => ["yes", "designated"].includes(t.psv) || ["yes", "designated"].includes(t.bus) || t.highway === "busway";
 
+// A service road OSM gives two lanes or more (not a car park's aisle, a drive…): a street with lanes, where the surface is as wide as they
+// are (profile-roadway.js laneService). ?off=servicelanes: an access road.
+export const serviceLanes = (t) => (t?.highway === "service" && !t.service && !ORTHO_P.off?.has("servicelanes") ? Math.max(0, parseInt(t.lanes, 10) || 0) : 0) >= 2;
 export const MINOR = new Set(["footway", "path", "steps", "cycleway", "pedestrian", "service", "track", "corridor", "platform", "construction", "proposed"]);
 
 // Indoor corridors and passages through buildings are never the street being cut.
